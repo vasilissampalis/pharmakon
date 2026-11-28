@@ -20,39 +20,157 @@
   "on": "2026-11-28",
   "models": {
    "reader": "gemini:gemini-3.1-flash-lite",
-   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer": "groq:qwen/qwen3.8-27b",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "openrouter:openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.6-flash",
+   "team": "team G",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
    "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "46171843106",
+  "run": "46173518805",
   "read_by": {
-   "gemini-3.1-flash-lite": 4,
-   "gpt-oss-120b": 1
+   "gemini-3.1-flash-lite": 2,
+   "gpt-oss-120b": 1,
+   "llama-4-scout-17b-16e-instruct": 1
   },
-  "read_seconds": 62,
+  "read_seconds": 96,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
-  "neurons": 0.0,
-  "seconds": 201
+  "neurons": 59.4,
+  "seconds": 178
  },
  "status": "none",
  "why": "the second reader did not accept the answer",
  "gates": {
   "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
-  "read": "12 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "12 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Tramadol is a pain reliever that can depress breathing and is addictive. It can cause risky reactions, including serotonin syndrome.”: The passages say tramadol use has been linked with serotonin syndrome, not that tramadol can cause it.",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how3: its source says “self-reported oral tramadol misuse”: that is what people perceived or said of themselves, not what was measured. Keep the word (“perceived”), or say that people said so)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.46, but 0.96, how1 0.86, how2 0.57, how4 0.98",
-  "check": "short: NOT accepted: The passages say tolerance can develop with long-term use; the sentence leaves out that limitation.; but: NOT accepted: it is about something else than the short answer (Sentence 1 directly describes tramadol and its risks. Sentence 2 discusses how long its effects last and how long it remains in the system, rather than limiting or casting doubt on the claims in sentence 1.); how1: accepted; how2: NOT accepted: The NHS passage limits developing tolerance to long-term use; the sentence leaves out that limitation.; how4: NOT accepted: The review says abuse potential varies with both route of administration and whether the population is physically dependent on opioids. The sentence leaves out the population condition and does not clearly identify the potential as abuse po"
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Tramadol is an addictive painkiller and can cause problems, overdosing can kill. People who use tramadol can become addicted to it and develop tolerance”: The passages say tolerance can develop with long-term use; the sentence leaves out that limitation. | the But “The duration of ",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.15, but 0.83, how1 0.75, how2 0.77, how3 0.97, how4 0.87",
+  "check": "short: NOT accepted: It does not state the risk in the plain terms required by the editor’s note: that tramadol is among opioids often involved in harmful reactions, including reactions leading to hospitalisation or death.; but: accepted; how1: accepted; how2: NOT accepted: The passage specifies simultaneous use of pro-convulsant serotonergic cytochrome P-450 inhibitors; “other drugs” is broader than that qualifier.; how3: accepted; how4: accepted"
  },
  "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "edinoff_2021",
+    "type": "article-journal",
+    "title": "Full opioid agonists and tramadol: Pharmacological and clinical considerations",
+    "author": [
+     {
+      "family": "Edinoff",
+      "given": "Amber N."
+     },
+     {
+      "family": "Kaplan",
+      "given": "Leah A."
+     },
+     {
+      "family": "Khan",
+      "given": "Sami"
+     },
+     {
+      "family": "Petersen",
+      "given": "Murray"
+     },
+     {
+      "family": "Sauce",
+      "given": "Emily"
+     },
+     {
+      "family": "Causey",
+      "given": "Christopher D."
+     },
+     {
+      "family": "Cornett",
+      "given": "Elyse M."
+     },
+     {
+      "family": "Imani",
+      "given": "Farnad"
+     },
+     {
+      "family": "Moradi Moghadam",
+      "given": "Omid"
+     },
+     {
+      "family": "Kaye",
+      "given": "Adam M."
+     },
+     {
+      "family": "Kaye",
+      "given": "Alan D."
+     }
+    ],
+    "container-title": "Anesthesiology and Pain Medicine",
+    "issued": {
+     "date-parts": [
+      [
+       2021
+      ]
+     ]
+    },
+    "DOI": "10.5812/aapm.119156",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-11-28",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-11-28"
+     }
+    },
+    "volume": "11",
+    "issue": "4",
+    "PMCID": "PMC8520671"
+   },
+   "doi": "10.5812/aapm.119156",
+   "pmcid": "PMC8520671",
+   "title": "Full Opioid Agonists and Tramadol: Pharmacological and Clinical Considerations",
+   "year": 2021,
+   "journal": "Anesthesiology and pain medicine",
+   "kind": "review",
+   "people": true,
+   "near": 0.79,
+   "money": [],
+   "design": null,
+   "findings": [
+    {
+     "passage": 28,
+     "where": "6. Atypical Opioids",
+     "quote": "Tramadol is considered a mixed-mechanism opioid drug, as it is a centrally acting analgesic that exerts its effects via binding mu receptors and blocking the reuptake of monoamines (serotonin and norepinephrine).",
+     "text": "Tramadol is a mixed‑mechanism opioid that works by binding mu receptors and inhibiting the reuptake of serotonin and norepinephrine.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 29,
+     "where": "6. Atypical Opioids",
+     "quote": "Tramadol’s unique inhibitory mechanism of blocking the reuptake of monoamines, like serotonin and norepinephrine, leads to a risk of side effects associated with increased monoamine availability. Two of these side effects are serotonin syndrome and seizures. These are not so prevalent in the general population but can be extremely dangerous when left unrecognized or untreated.",
+     "text": "Tramadol can cause serotonin syndrome and seizures, especially at high doses or when combined with other serotonergic agents.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 30,
+     "where": "6. Atypical Opioids",
+     "quote": "As tramadol has a milder action on opioid receptors as opposed to typical opioid drugs, the side effects of tramadol administration are also less significant than those of classic opioids. This means that with tramadol administration, there is a less significant risk of respiratory depression and constipation, as well as a lower risk of tolerance and dependence on the drug.",
+     "text": "Tramadol carries a lower risk of respiratory depression, constipation, tolerance, and dependence compared with classic opioids.",
+     "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "A"
+  },
   {
    "read": "full",
    "ref": {
@@ -126,7 +244,7 @@
      "where": "Introduction",
      "quote": "Due to the metabolic delay in formation of M1, tramadol is considered an atypical opioid with less abuse liability than conventional opioids.",
      "text": "Tramadol is an atypical opioid that has less potential for problematic use than conventional opioids because of a metabolic delay in forming its primary metabolite.",
-     "id": "F1",
+     "id": "F4",
      "second_hand": ""
     },
     {
@@ -134,7 +252,7 @@
      "where": "Discussion",
      "quote": "In randomized trials and other studies, the abuse potential for oral tramadol is low in comparison to more potent opioids such as morphine, oxycodone, and hydrocodone",
      "text": "In randomized trials and other studies, the potential for problematic use of oral tramadol is low compared to more potent opioids like morphine, oxycodone, and hydrocodone.",
-     "id": "F2",
+     "id": "F5",
      "second_hand": ""
     },
     {
@@ -142,7 +260,7 @@
      "where": "Conclusion",
      "quote": "This analysis demonstrated a low prevalence of self-reported oral tramadol misuse (relative to other commonly prescribed opioids) in a large nationally representative sample of non-institutionalized US residents.",
      "text": "In one survey of non-institutionalized US residents, there was a low prevalence of self-reported oral tramadol use that was not directed by a doctor compared to other commonly prescribed opioids.",
-     "id": "F3",
+     "id": "F6",
      "second_hand": ""
     }
    ],
@@ -154,111 +272,6 @@
      "text": "The survey data contained too few reports of tramadol use by injection to provide reliable estimates or comparisons.",
      "id": "L1",
      "second_hand": ""
-    }
-   ],
-   "tag": "A"
-  },
-  {
-   "read": "full",
-   "ref": {
-    "id": "dunn_2019",
-    "type": "article-journal",
-    "title": "A systematic review of laboratory evidence for the abuse potential of tramadol in humans",
-    "author": [
-     {
-      "family": "Dunn",
-      "given": "Kelly E."
-     },
-     {
-      "family": "Bergeria",
-      "given": "Cecilia L."
-     },
-     {
-      "family": "Huhn",
-      "given": "Andrew S."
-     },
-     {
-      "family": "Strain",
-      "given": "Eric C."
-     }
-    ],
-    "container-title": "Frontiers in Psychiatry",
-    "issued": {
-     "date-parts": [
-      [
-       2019
-      ]
-     ]
-    },
-    "DOI": "10.3389/fpsyt.2019.00704",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-28",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-11-28"
-     }
-    },
-    "volume": "10",
-    "number": "704",
-    "PMCID": "PMC6775208"
-   },
-   "doi": "10.3389/fpsyt.2019.00704",
-   "pmcid": "PMC6775208",
-   "title": "A Systematic Review of Laboratory Evidence for the Abuse Potential of Tramadol in Humans",
-   "year": 2019,
-   "journal": "Frontiers in psychiatry",
-   "kind": "review",
-   "people": true,
-   "near": 0.772,
-   "money": [
-    "Salary support for the investigators on this review was provided by the following grants from the National Institute on Drug Abuse: R01DA042751, R01DA035246, R01DA040644, R34DA042926, T32DA007209.",
-    "In the past 3 years, KD has served as a consultant for Beckley Canopy Therapeutics and Grünenthal. Grünenthal manufactures tramadol but did not contribute to this review. AH has received salary support from Ashley Addiction Treatment through Johns Hopkins University. ES has served as a consultant or served on advisory boards for Indivior, The Oak Group, Caron, Innocoll, Otsuka Pharmaceutical, Analgesic Solutions, and Pinney Associates, and has received research funding through Johns Hopkins University from Alkermes.",
-    "The remaining author declares that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest."
-   ],
-   "design": {
-    "passage": 2,
-    "where": "Abstract",
-    "quote": "A systematic literature search for human abuse liability examinations of tramadol was conducted in September 2018 and yielded 13 total studies. Studies were all within-subject, double-blind, placebo-controlled human laboratory comparisons of tramadol to opioid comparators.",
-    "text": "A systematic review of 13 human laboratory studies evaluating the abuse potential of tramadol."
-   },
-   "findings": [
-    {
-     "passage": 33,
-     "where": "Summary of Main Findings",
-     "quote": "Overall, the reviewed data provide evidence that tramadol has a risk for abuse, but that its risk is generally lower than most of the opioids to which it was compared.",
-     "text": "In a laboratory, the data show that tramadol has a risk for use, but this risk is generally lower than most of the opioids it was compared to.",
-     "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 7,
-     "where": "Introduction › Tramadol",
-     "quote": "Tramadol is an analgesic with opioid-like effects that has a unique pharmacokinetic and pharmacodynamic profile relative to other opioids.",
-     "text": "Tramadol is a pain reliever with opioid-like effects that has a unique profile compared to other opioids.",
-     "id": "F5",
-     "second_hand": ""
-    },
-    {
-     "passage": 15,
-     "where": "Results › Study Selection and Characteristics",
-     "quote": "The physiological experience of tramadol, and its associated abuse potential, likely varies based on the route by which it is administered (oral vs. parenteral, the only routes examined in these studies) and the population to whom it is administered",
-     "text": "The physiological experience of tramadol and its potential for use likely varies based on the route of administration and the population receiving it.",
-     "id": "F6",
-     "second_hand": ""
-    }
-   ],
-   "limits": [
-    {
-     "passage": 38,
-     "where": "Summary of Main Findings › Limitations",
-     "quote": "The fact that only one study examined tramadol self-administration makes it difficult to determine how to interpret these conflicting results.",
-     "text": "Because only one study examined tramadol self-administration, it is difficult to interpret the conflicting results found.",
-     "id": "L2",
-     "second_hand": "The fact that only one study examined tramadol self-administration makes it difficult to determine how to interpret these conflicting results."
     }
    ],
    "tag": "B"
@@ -313,31 +326,40 @@
    "design": null,
    "findings": [
     {
-     "passage": 9,
-     "where": "Long-term side effects",
-     "quote": "It's possible to become addicted to tramadol. For this reason, your dose will be reviewed to make sure you're only having the amount you need to control your pain.",
-     "text": "People who use tramadol can become addicted to it.",
+     "passage": 1,
+     "where": "Top of the page",
+     "quote": "Like all medicines, tramadol can cause side effects, although not everyone gets them.",
+     "text": "Tramadol can cause side effects, although not everyone gets them.",
      "id": "F7",
      "second_hand": ""
     },
     {
-     "passage": 9,
-     "where": "Long-term side effects",
-     "quote": "If you need to take it for a long time your body can become used to it (tolerance). That means you need higher doses to control your pain over time.",
-     "text": "People who use tramadol for a long time can develop tolerance, meaning they need higher doses to control pain.",
+     "passage": 5,
+     "where": "Serious side effects",
+     "quote": "Serious side effects happen in less than 1 in 100 people.",
+     "text": "Serious side effects of tramadol happen in less than 1 in 100 people.",
      "id": "F8",
      "second_hand": ""
     },
     {
-     "passage": 1,
-     "where": "Top of the page",
-     "quote": "Like all medicines, tramadol can cause side effects, although not everyone gets them.",
-     "text": "Tramadol can cause side effects, though not everyone experiences them.",
+     "passage": 9,
+     "where": "Long-term side effects",
+     "quote": "It's possible to become addicted to tramadol.",
+     "text": "It's possible to become addicted to tramadol.",
      "id": "F9",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 10,
+     "where": "Other side effects",
+     "quote": "These are not all the side effects of tramadol. For a full list, see the leaflet inside your medicine packet.",
+     "text": "The page does not list all side effects of tramadol.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
    "tag": "C"
   },
   {
@@ -425,7 +447,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "how common the risks are",
+ "missing": "",
  "wanted": [
   {
    "doi": "10.1016/j.amjmed.2018.04.025",
@@ -466,6 +488,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-28",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -474,10 +504,19 @@
    "read": "full",
    "kind": "review",
    "at": "10.5812/aapm.119156",
-   "kept": 0,
+   "kept": 3,
    "thrown": [
     {
-     "why": "the reader gave no JSON"
+     "kind": "text",
+     "text": "Pharmacological and clinical review of tramadol and full opioid agonists",
+     "quote": "Tramadol is considered a mixed-mechanism opioid drug, as it is a centrally acting analgesic that exerts its effects via binding mu receptors and blocking the reuptake of monoamines (serotonin and nore",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "finding",
+     "text": "Tramadol is used for many types of pain and may also provide anxiolytic, antidepressant, and anti‑shivering benefits.",
+     "quote": "Tramadol can be used to target pain post‑operatively, low back and neuropathic pain, and pain associated with labor, osteoarthritis, fibromyalgia, and cancer. ... Due to its monoaminergic effects, tra",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
   },
@@ -490,14 +529,6 @@
    "thrown": []
   },
   {
-   "title": "A Systematic Review of Laboratory Evidence for the Abuse Potential of Tramadol in Humans",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3389/fpsyt.2019.00704",
-   "kept": 3,
-   "thrown": []
-  },
-  {
    "title": "Side effects of tramadol",
    "read": "page",
    "kind": "official",
@@ -506,8 +537,8 @@
    "thrown": [
     {
      "kind": "limit",
-     "text": "The provided information does not include every possible side effect of tramadol.",
-     "quote": "These are not all the side effects of tramadol. For a full list, see the leaflet inside your medicine packet.",
+     "text": "The page does not provide information on side effects for people with cancer pain or other severe pain who are being closely monitored.",
+     "quote": "If you're having treatment for cancer pain or other severe pain, your pain control will be carefully monitored.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -530,16 +561,21 @@
  ],
  "plan": {
   "short": [
-   "F10",
-   "F7",
-   "F11",
-   "F8"
+   "F1",
+   "F2",
+   "F9",
+   "F10"
   ],
   "direct": "",
   "but": [
-   "L3"
+   "L2"
   ],
   "how": [
+   [
+    "F1",
+    "F2",
+    "F3"
+   ],
    [
     "F10",
     "F11",
@@ -549,189 +585,29 @@
     "F7",
     "F8",
     "F9"
-   ],
-   [
-    "F1",
-    "F2",
-    "F3"
-   ],
-   [
-    "F5",
-    "F4",
-    "F6"
    ]
   ],
-  "unanswered": "how common the risks are"
+  "unanswered": ""
  },
- "dropped": [
-  {
-   "try": 1,
-   "part": "how3",
-   "text": "A 2020 review found tramadol has less potential for problematic use than conventional opioids",
-   "rests_on": [
-    {
-     "label": "F1",
-     "ref": "reines_2020",
-     "where": "Introduction",
-     "quote": "Due to the metabolic delay in formation of M1, tramadol is considered an atypical opioid with less abuse liability than conventional opioids.",
-     "sha": "7f480c68cca003e2"
-    },
-    {
-     "label": "F2",
-     "ref": "reines_2020",
-     "where": "Discussion",
-     "quote": "In randomized trials and other studies, the abuse potential for oral tramadol is low in comparison to more potent opioids such as morphine, oxycodone, and hydrocodone",
-     "sha": "bafa10641bba459e"
-    },
-    {
-     "label": "F3",
-     "ref": "reines_2020",
-     "where": "Conclusion",
-     "quote": "This analysis demonstrated a low prevalence of self-reported oral tramadol misuse (relative to other commonly prescribed opioids) in a large nationally representative sample of non-institutionalized US residents.",
-     "sha": "a65fccbcf18b08ea"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: its source says “self-reported oral tramadol misuse”: that is what people perceived or said of themselves, not what was measured. Keep the word (“perceived”), or say that people said so"
-  },
-  {
-   "try": 2,
-   "part": "how3",
-   "text": "A 2020 review found tramadol has less potential for problematic use than conventional opioids",
-   "rests_on": [
-    {
-     "label": "F1",
-     "ref": "reines_2020",
-     "where": "Introduction",
-     "quote": "Due to the metabolic delay in formation of M1, tramadol is considered an atypical opioid with less abuse liability than conventional opioids.",
-     "sha": "7f480c68cca003e2"
-    },
-    {
-     "label": "F2",
-     "ref": "reines_2020",
-     "where": "Discussion",
-     "quote": "In randomized trials and other studies, the abuse potential for oral tramadol is low in comparison to more potent opioids such as morphine, oxycodone, and hydrocodone",
-     "sha": "bafa10641bba459e"
-    },
-    {
-     "label": "F3",
-     "ref": "reines_2020",
-     "where": "Conclusion",
-     "quote": "This analysis demonstrated a low prevalence of self-reported oral tramadol misuse (relative to other commonly prescribed opioids) in a large nationally representative sample of non-institutionalized US residents.",
-     "sha": "a65fccbcf18b08ea"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: its source says “self-reported oral tramadol misuse”: that is what people perceived or said of themselves, not what was measured. Keep the word (“perceived”), or say that people said so"
-  },
-  {
-   "try": 3,
-   "part": "how3",
-   "text": "A 2020 review found tramadol has less potential for problematic use than conventional opioids",
-   "rests_on": [
-    {
-     "label": "F1",
-     "ref": "reines_2020",
-     "where": "Introduction",
-     "quote": "Due to the metabolic delay in formation of M1, tramadol is considered an atypical opioid with less abuse liability than conventional opioids.",
-     "sha": "7f480c68cca003e2"
-    },
-    {
-     "label": "F2",
-     "ref": "reines_2020",
-     "where": "Discussion",
-     "quote": "In randomized trials and other studies, the abuse potential for oral tramadol is low in comparison to more potent opioids such as morphine, oxycodone, and hydrocodone",
-     "sha": "bafa10641bba459e"
-    },
-    {
-     "label": "F3",
-     "ref": "reines_2020",
-     "where": "Conclusion",
-     "quote": "This analysis demonstrated a low prevalence of self-reported oral tramadol misuse (relative to other commonly prescribed opioids) in a large nationally representative sample of non-institutionalized US residents.",
-     "sha": "a65fccbcf18b08ea"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: its source says “self-reported oral tramadol misuse”: that is what people perceived or said of themselves, not what was measured. Keep the word (“perceived”), or say that people said so"
-  },
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "The NHS says people who use tramadol can become addicted and develop tolerance, and it can cause side effects",
-   "rests_on": [
-    {
-     "label": "F7",
-     "ref": "nhs_side-effects-of-tramadol",
-     "where": "Long-term side effects",
-     "quote": "It's possible to become addicted to tramadol. For this reason, your dose will be reviewed to make sure you're only having the amount you need to control your pain.",
-     "sha": "195390a1842fc99d"
-    },
-    {
-     "label": "F8",
-     "ref": "nhs_side-effects-of-tramadol",
-     "where": "Long-term side effects",
-     "quote": "If you need to take it for a long time your body can become used to it (tolerance). That means you need higher doses to control your pain over time.",
-     "sha": "195390a1842fc99d"
-    },
-    {
-     "label": "F9",
-     "ref": "nhs_side-effects-of-tramadol",
-     "where": "Top of the page",
-     "quote": "Like all medicines, tramadol can cause side effects, although not everyone gets them.",
-     "sha": "c5d33ac8c9af8330"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The NHS passage limits developing tolerance to long-term use; the sentence leaves out that limitation."
-  },
-  {
-   "try": 3,
-   "part": "how4",
-   "text": "A 2019 review found tramadol has a unique profile and its potential for use varies based on the route of administration",
-   "rests_on": [
-    {
-     "label": "F5",
-     "ref": "dunn_2019",
-     "where": "Introduction › Tramadol",
-     "quote": "Tramadol is an analgesic with opioid-like effects that has a unique pharmacokinetic and pharmacodynamic profile relative to other opioids.",
-     "sha": "33363cb3fb0fe41a"
-    },
-    {
-     "label": "F4",
-     "ref": "dunn_2019",
-     "where": "Summary of Main Findings",
-     "quote": "Overall, the reviewed data provide evidence that tramadol has a risk for abuse, but that its risk is generally lower than most of the opioids to which it was compared.",
-     "sha": "f1c40ab93c27afdf"
-    },
-    {
-     "label": "F6",
-     "ref": "dunn_2019",
-     "where": "Results › Study Selection and Characteristics",
-     "quote": "The physiological experience of tramadol, and its associated abuse potential, likely varies based on the route by which it is administered (oral vs. parenteral, the only routes examined in these studies) and the population to whom it is administered",
-     "sha": "3727eed1f1bc8b45"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The review says abuse potential varies with both route of administration and whether the population is physically dependent on opioids. The sentence leaves out the population condition and does not clearly identify the potential as abuse po"
-  }
- ],
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.4584,
-   "but": 0.9604,
-   "how1": 0.8607,
-   "how2": 0.5716,
-   "how4": 0.9765
+   "short": 0.1526,
+   "but": 0.828,
+   "how1": 0.749,
+   "how2": 0.7749,
+   "how3": 0.9673,
+   "how4": 0.8727
   },
   "scores_quotes_alone": {
-   "short": 0.6196,
-   "but": 0.9539,
-   "how1": 0.8789,
-   "how2": 0.8557,
-   "how4": 0.9544
+   "short": 0.7462,
+   "but": 0.9247,
+   "how1": 0.6143,
+   "how2": 0.0274,
+   "how3": 0.9035,
+   "how4": 0.8703
   }
  },
  "tries": [
@@ -741,58 +617,95 @@
    "parts": [
     {
      "part": "short",
-     "text": "Tramadol is an addictive painkiller that can make people feel calm, happy, relaxed, or awake, and people who use it can become addicted to it, with risks of overdosing and similar problems",
+     "text": "Tramadol is an addictive painkiller that can make people feel calm or happy. It can cause seizures and serotonin syndrome, and overdosing can kill.",
      "rests_on": [
+      {
+       "label": "F1",
+       "ref": "edinoff_2021",
+       "where": "6. Atypical Opioids",
+       "quote": "Tramadol is considered a mixed-mechanism opioid drug, as it is a centrally acting analgesic that exerts its effects via binding mu receptors and blocking the reuptake of monoamines (serotonin and norepinephrine).",
+       "sha": "689e9372fcec2fad"
+      },
+      {
+       "label": "F2",
+       "ref": "edinoff_2021",
+       "where": "6. Atypical Opioids",
+       "quote": "Tramadol’s unique inhibitory mechanism of blocking the reuptake of monoamines, like serotonin and norepinephrine, leads to a risk of side effects associated with increased monoamine availability. Two of these side effects are serotonin syndrome and seizures. These are not so prevalent in the general population but can be extremely dangerous when left unrecognized or untreated.",
+       "sha": "231c32627e6c7155"
+      },
+      {
+       "label": "F9",
+       "ref": "nhs_side-effects-of-tramadol",
+       "where": "Long-term side effects",
+       "quote": "It's possible to become addicted to tramadol.",
+       "sha": "195390a1842fc99d"
+      },
       {
        "label": "F10",
        "ref": "frank_tramadol",
        "where": "Mixing tramadol with other drugs / How does it make you feel?",
        "quote": "Although tramadol is not as strong as heroin, it shares many of the same effects and both are addictive. It is prescribed as a painkiller, but it can make you feel: calm; happy; relaxed; awake",
        "sha": "ee19753961eae29e"
-      },
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Although the passages support the individual claims, this presents fatal harm only as something that can happen in an overdose. The editor's note warns against that framing and calls for stating that tramadol is among the opioids often invo"
+    },
+    {
+     "part": "but",
+     "text": "The NHS page does not list all side effects of tramadol.",
+     "rests_on": [
       {
-       "label": "F7",
+       "label": "L2",
        "ref": "nhs_side-effects-of-tramadol",
-       "where": "Long-term side effects",
-       "quote": "It's possible to become addicted to tramadol. For this reason, your dose will be reviewed to make sure you're only having the amount you need to control your pain.",
-       "sha": "195390a1842fc99d"
+       "where": "Other side effects",
+       "quote": "These are not all the side effects of tramadol. For a full list, see the leaflet inside your medicine packet.",
+       "sha": "9f08b00f6be97218"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (Sentence 1 directly describes what tramadol can feel like and names risks. Sentence 2 is about the completeness of the NHS page's list, not a limitation on sentence 1's claims.)"
+    },
+    {
+     "part": "how1",
+     "text": "A 2021 review says tramadol works on opioid receptors and blocks serotonin reuptake. It can cause seizures and serotonin syndrome, especially at high doses.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "edinoff_2021",
+       "where": "6. Atypical Opioids",
+       "quote": "Tramadol is considered a mixed-mechanism opioid drug, as it is a centrally acting analgesic that exerts its effects via binding mu receptors and blocking the reuptake of monoamines (serotonin and norepinephrine).",
+       "sha": "689e9372fcec2fad"
       },
       {
-       "label": "F11",
-       "ref": "frank_tramadol",
-       "where": "Mixing tramadol with other drugs / Physical health risks",
-       "quote": "Although tramadol isn’t as strong as some of the other opioid drugs (such as heroin), it can still cause some of the same problems and, like other opoid drugs, overdosing can kill.",
-       "sha": "37ed1e83f023f038"
-      },
-      {
-       "label": "F8",
-       "ref": "nhs_side-effects-of-tramadol",
-       "where": "Long-term side effects",
-       "quote": "If you need to take it for a long time your body can become used to it (tolerance). That means you need higher doses to control your pain over time.",
-       "sha": "195390a1842fc99d"
+       "label": "F2",
+       "ref": "edinoff_2021",
+       "where": "6. Atypical Opioids",
+       "quote": "Tramadol’s unique inhibitory mechanism of blocking the reuptake of monoamines, like serotonin and norepinephrine, leads to a risk of side effects associated with increased monoamine availability. Two of these side effects are serotonin syndrome and seizures. These are not so prevalent in the general population but can be extremely dangerous when left unrecognized or untreated.",
+       "sha": "231c32627e6c7155"
       }
      ],
      "ok": true
     },
     {
-     "part": "but",
-     "text": "The duration of effects and how long the drug remains in the system depends on the amount taken, the person's size, and other drugs taken",
+     "part": "how2",
+     "text": "The review notes tramadol has a lower risk of breathing problems, constipation, and dependence compared with classic opioids.",
      "rests_on": [
       {
-       "label": "L3",
-       "ref": "frank_tramadol",
-       "where": "Mixing tramadol with other drugs / How does it make people behave?",
-       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
-       "sha": "4902138a9f6dd7b3"
+       "label": "F3",
+       "ref": "edinoff_2021",
+       "where": "6. Atypical Opioids",
+       "quote": "As tramadol has a milder action on opioid receptors as opposed to typical opioid drugs, the side effects of tramadol administration are also less significant than those of classic opioids. This means that with tramadol administration, there is a less significant risk of respiratory depression and constipation, as well as a lower risk of tolerance and dependence on the drug.",
+       "sha": "1961195fce122652"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 2 describes how long effects last and how long tramadol stays in the system; it does not limit or cast doubt on sentence 1's claims about its effects or risks.)"
+     "ok": true
     },
     {
-     "part": "how1",
-     "text": "FRANK says tramadol is addictive and can produce cravings and a psychological desire to keep using it over time",
+     "part": "how3",
+     "text": "FRANK says tramadol is addictive and can cause cravings. It is not as strong as heroin, but overdosing can kill.",
      "rests_on": [
       {
        "label": "F10",
@@ -816,67 +729,37 @@
        "sha": "3383a429c36aac80"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "Although FRANK supports the individual claims, this presents fatal harm only as something that can happen in an overdose. The editor's note warns against that framing and calls for stating that tramadol is among the opioids often involved i"
     },
     {
-     "part": "how2",
-     "text": "The NHS says people who use tramadol can become addicted to it and develop tolerance, and it can cause side effects",
+     "part": "how4",
+     "text": "The NHS says tramadol can cause side effects, though not everyone gets them. Serious side effects happen in less than 1 in 100 people.",
      "rests_on": [
       {
        "label": "F7",
        "ref": "nhs_side-effects-of-tramadol",
-       "where": "Long-term side effects",
-       "quote": "It's possible to become addicted to tramadol. For this reason, your dose will be reviewed to make sure you're only having the amount you need to control your pain.",
-       "sha": "195390a1842fc99d"
+       "where": "Top of the page",
+       "quote": "Like all medicines, tramadol can cause side effects, although not everyone gets them.",
+       "sha": "c5d33ac8c9af8330"
       },
       {
        "label": "F8",
        "ref": "nhs_side-effects-of-tramadol",
-       "where": "Long-term side effects",
-       "quote": "If you need to take it for a long time your body can become used to it (tolerance). That means you need higher doses to control your pain over time.",
-       "sha": "195390a1842fc99d"
+       "where": "Serious side effects",
+       "quote": "Serious side effects happen in less than 1 in 100 people.",
+       "sha": "43a64b4f0002ea27"
       },
       {
        "label": "F9",
        "ref": "nhs_side-effects-of-tramadol",
-       "where": "Top of the page",
-       "quote": "Like all medicines, tramadol can cause side effects, although not everyone gets them.",
-       "sha": "c5d33ac8c9af8330"
+       "where": "Long-term side effects",
+       "quote": "It's possible to become addicted to tramadol.",
+       "sha": "195390a1842fc99d"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage limits tolerance to long-term use; the sentence omits that qualification."
-    },
-    {
-     "part": "how4",
-     "text": "A 2019 review found tramadol has a risk for use, but this risk is generally lower than most of the opioids it was compared to",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "dunn_2019",
-       "where": "Introduction › Tramadol",
-       "quote": "Tramadol is an analgesic with opioid-like effects that has a unique pharmacokinetic and pharmacodynamic profile relative to other opioids.",
-       "sha": "33363cb3fb0fe41a"
-      },
-      {
-       "label": "F4",
-       "ref": "dunn_2019",
-       "where": "Summary of Main Findings",
-       "quote": "Overall, the reviewed data provide evidence that tramadol has a risk for abuse, but that its risk is generally lower than most of the opioids to which it was compared.",
-       "sha": "f1c40ab93c27afdf"
-      },
-      {
-       "label": "F6",
-       "ref": "dunn_2019",
-       "where": "Results › Study Selection and Characteristics",
-       "quote": "The physiological experience of tramadol, and its associated abuse potential, likely varies based on the route by which it is administered (oral vs. parenteral, the only routes examined in these studies) and the population to whom it is administered",
-       "sha": "3727eed1f1bc8b45"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "It repeats the lower-risk comparison that the editor's note warns against. The passage discusses abuse potential, not a general risk of use."
+     "ok": true
     }
    ]
   },
@@ -886,60 +769,95 @@
    "parts": [
     {
      "part": "short",
-     "text": "Tramadol is an addictive painkiller that can make people feel calm, happy, relaxed, or awake, and people who use it can become addicted to it, with risks of overdose and tolerance",
+     "text": "Tramadol is an addictive painkiller that can make people feel calm or happy. It carries risks of addiction and overdosing can kill.",
      "rests_on": [
+      {
+       "label": "F1",
+       "ref": "edinoff_2021",
+       "where": "6. Atypical Opioids",
+       "quote": "Tramadol is considered a mixed-mechanism opioid drug, as it is a centrally acting analgesic that exerts its effects via binding mu receptors and blocking the reuptake of monoamines (serotonin and norepinephrine).",
+       "sha": "689e9372fcec2fad"
+      },
+      {
+       "label": "F2",
+       "ref": "edinoff_2021",
+       "where": "6. Atypical Opioids",
+       "quote": "Tramadol’s unique inhibitory mechanism of blocking the reuptake of monoamines, like serotonin and norepinephrine, leads to a risk of side effects associated with increased monoamine availability. Two of these side effects are serotonin syndrome and seizures. These are not so prevalent in the general population but can be extremely dangerous when left unrecognized or untreated.",
+       "sha": "231c32627e6c7155"
+      },
+      {
+       "label": "F9",
+       "ref": "nhs_side-effects-of-tramadol",
+       "where": "Long-term side effects",
+       "quote": "It's possible to become addicted to tramadol.",
+       "sha": "195390a1842fc99d"
+      },
       {
        "label": "F10",
        "ref": "frank_tramadol",
        "where": "Mixing tramadol with other drugs / How does it make you feel?",
        "quote": "Although tramadol is not as strong as heroin, it shares many of the same effects and both are addictive. It is prescribed as a painkiller, but it can make you feel: calm; happy; relaxed; awake",
        "sha": "ee19753961eae29e"
-      },
-      {
-       "label": "F7",
-       "ref": "nhs_side-effects-of-tramadol",
-       "where": "Long-term side effects",
-       "quote": "It's possible to become addicted to tramadol. For this reason, your dose will be reviewed to make sure you're only having the amount you need to control your pain.",
-       "sha": "195390a1842fc99d"
-      },
-      {
-       "label": "F11",
-       "ref": "frank_tramadol",
-       "where": "Mixing tramadol with other drugs / Physical health risks",
-       "quote": "Although tramadol isn’t as strong as some of the other opioid drugs (such as heroin), it can still cause some of the same problems and, like other opoid drugs, overdosing can kill.",
-       "sha": "37ed1e83f023f038"
-      },
-      {
-       "label": "F8",
-       "ref": "nhs_side-effects-of-tramadol",
-       "where": "Long-term side effects",
-       "quote": "If you need to take it for a long time your body can become used to it (tolerance). That means you need higher doses to control your pain over time.",
-       "sha": "195390a1842fc99d"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage limits tolerance to long-term use; the sentence omits that qualification."
+     "said": "The passages for this sentence do not say that tramadol overdose can kill. It also gives only the generic overdose warning the editor's note cautions against, rather than saying tramadol is among the opioids often involved in harmful reacti"
     },
     {
      "part": "but",
-     "text": "The duration of effects and how long the drug remains in the system depends on the amount taken, the person's size, and other drugs taken",
+     "text": "The NHS page does not list all side effects of tramadol.",
      "rests_on": [
       {
-       "label": "L3",
-       "ref": "frank_tramadol",
-       "where": "Mixing tramadol with other drugs / How does it make people behave?",
-       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
-       "sha": "4902138a9f6dd7b3"
+       "label": "L2",
+       "ref": "nhs_side-effects-of-tramadol",
+       "where": "Other side effects",
+       "quote": "These are not all the side effects of tramadol. For a full list, see the leaflet inside your medicine packet.",
+       "sha": "9f08b00f6be97218"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 directly describes tramadol and its risks. Sentence 2 gives information about duration, rather than limiting or expressing doubt about sentence 1.)"
+     "said": "it is about something else than the short answer (Sentence 1 directly addresses what tramadol is like and its risks. Sentence 2 is a limit about what the NHS page lists, not a limit or doubt about sentence 1.)"
     },
     {
      "part": "how1",
-     "text": "FRANK says tramadol is addictive and can produce cravings and a psychological desire to keep using it over time",
+     "text": "A 2021 review says tramadol works on opioid receptors and serotonin, which can lead to seizures or serotonin syndrome.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "edinoff_2021",
+       "where": "6. Atypical Opioids",
+       "quote": "Tramadol is considered a mixed-mechanism opioid drug, as it is a centrally acting analgesic that exerts its effects via binding mu receptors and blocking the reuptake of monoamines (serotonin and norepinephrine).",
+       "sha": "689e9372fcec2fad"
+      },
+      {
+       "label": "F2",
+       "ref": "edinoff_2021",
+       "where": "6. Atypical Opioids",
+       "quote": "Tramadol’s unique inhibitory mechanism of blocking the reuptake of monoamines, like serotonin and norepinephrine, leads to a risk of side effects associated with increased monoamine availability. Two of these side effects are serotonin syndrome and seizures. These are not so prevalent in the general population but can be extremely dangerous when left unrecognized or untreated.",
+       "sha": "231c32627e6c7155"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "The same review notes tramadol has a lower risk of breathing problems and dependence than classic opioids.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "edinoff_2021",
+       "where": "6. Atypical Opioids",
+       "quote": "As tramadol has a milder action on opioid receptors as opposed to typical opioid drugs, the side effects of tramadol administration are also less significant than those of classic opioids. This means that with tramadol administration, there is a less significant risk of respiratory depression and constipation, as well as a lower risk of tolerance and dependence on the drug.",
+       "sha": "1961195fce122652"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "FRANK says tramadol is addictive, shares effects with heroin, and overdosing can kill.",
      "rests_on": [
       {
        "label": "F10",
@@ -963,67 +881,37 @@
        "sha": "3383a429c36aac80"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "Although its passages say overdose can kill, it gives only the generic overdose warning the editor's note cautions against; it does not state that tramadol is among the opioids often involved in harmful reactions, including hospitalization "
     },
     {
-     "part": "how2",
-     "text": "The NHS says people who use tramadol can become addicted to it and develop tolerance",
+     "part": "how4",
+     "text": "The NHS says serious side effects happen in less than 1 in 100 people and addiction is possible.",
      "rests_on": [
       {
        "label": "F7",
        "ref": "nhs_side-effects-of-tramadol",
-       "where": "Long-term side effects",
-       "quote": "It's possible to become addicted to tramadol. For this reason, your dose will be reviewed to make sure you're only having the amount you need to control your pain.",
-       "sha": "195390a1842fc99d"
+       "where": "Top of the page",
+       "quote": "Like all medicines, tramadol can cause side effects, although not everyone gets them.",
+       "sha": "c5d33ac8c9af8330"
       },
       {
        "label": "F8",
        "ref": "nhs_side-effects-of-tramadol",
-       "where": "Long-term side effects",
-       "quote": "If you need to take it for a long time your body can become used to it (tolerance). That means you need higher doses to control your pain over time.",
-       "sha": "195390a1842fc99d"
+       "where": "Serious side effects",
+       "quote": "Serious side effects happen in less than 1 in 100 people.",
+       "sha": "43a64b4f0002ea27"
       },
       {
        "label": "F9",
        "ref": "nhs_side-effects-of-tramadol",
-       "where": "Top of the page",
-       "quote": "Like all medicines, tramadol can cause side effects, although not everyone gets them.",
-       "sha": "c5d33ac8c9af8330"
+       "where": "Long-term side effects",
+       "quote": "It's possible to become addicted to tramadol.",
+       "sha": "195390a1842fc99d"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The NHS says tolerance can develop if someone takes tramadol for a long time; the sentence omits that qualification."
-    },
-    {
-     "part": "how4",
-     "text": "A 2019 review found tramadol has a unique profile compared to other opioids and a risk for use",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "dunn_2019",
-       "where": "Introduction › Tramadol",
-       "quote": "Tramadol is an analgesic with opioid-like effects that has a unique pharmacokinetic and pharmacodynamic profile relative to other opioids.",
-       "sha": "33363cb3fb0fe41a"
-      },
-      {
-       "label": "F4",
-       "ref": "dunn_2019",
-       "where": "Summary of Main Findings",
-       "quote": "Overall, the reviewed data provide evidence that tramadol has a risk for abuse, but that its risk is generally lower than most of the opioids to which it was compared.",
-       "sha": "f1c40ab93c27afdf"
-      },
-      {
-       "label": "F6",
-       "ref": "dunn_2019",
-       "where": "Results › Study Selection and Characteristics",
-       "quote": "The physiological experience of tramadol, and its associated abuse potential, likely varies based on the route by which it is administered (oral vs. parenteral, the only routes examined in these studies) and the population to whom it is administered",
-       "sha": "3727eed1f1bc8b45"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The review says tramadol has a risk for abuse, not a vague “risk for use.” The editor’s note requires stating the risk plainly."
+     "ok": true
     }
    ]
   },
@@ -1033,8 +921,29 @@
    "parts": [
     {
      "part": "short",
-     "text": "Tramadol is an addictive painkiller and can cause problems, overdosing can kill. People who use tramadol can become addicted to it and develop tolerance",
+     "text": "Tramadol is an addictive painkiller that can make people feel calm or happy. It can cause seizures and serotonin syndrome, and overdosing can kill.",
      "rests_on": [
+      {
+       "label": "F1",
+       "ref": "edinoff_2021",
+       "where": "6. Atypical Opioids",
+       "quote": "Tramadol is considered a mixed-mechanism opioid drug, as it is a centrally acting analgesic that exerts its effects via binding mu receptors and blocking the reuptake of monoamines (serotonin and norepinephrine).",
+       "sha": "689e9372fcec2fad"
+      },
+      {
+       "label": "F2",
+       "ref": "edinoff_2021",
+       "where": "6. Atypical Opioids",
+       "quote": "Tramadol’s unique inhibitory mechanism of blocking the reuptake of monoamines, like serotonin and norepinephrine, leads to a risk of side effects associated with increased monoamine availability. Two of these side effects are serotonin syndrome and seizures. These are not so prevalent in the general population but can be extremely dangerous when left unrecognized or untreated.",
+       "sha": "231c32627e6c7155"
+      },
+      {
+       "label": "F9",
+       "ref": "nhs_side-effects-of-tramadol",
+       "where": "Long-term side effects",
+       "quote": "It's possible to become addicted to tramadol.",
+       "sha": "195390a1842fc99d"
+      },
       {
        "label": "F10",
        "ref": "frank_tramadol",
@@ -1043,50 +952,78 @@
        "sha": "ee19753961eae29e"
       },
       {
-       "label": "F7",
-       "ref": "nhs_side-effects-of-tramadol",
-       "where": "Long-term side effects",
-       "quote": "It's possible to become addicted to tramadol. For this reason, your dose will be reviewed to make sure you're only having the amount you need to control your pain.",
-       "sha": "195390a1842fc99d"
-      },
-      {
        "label": "F11",
        "ref": "frank_tramadol",
        "where": "Mixing tramadol with other drugs / Physical health risks",
        "quote": "Although tramadol isn’t as strong as some of the other opioid drugs (such as heroin), it can still cause some of the same problems and, like other opoid drugs, overdosing can kill.",
        "sha": "37ed1e83f023f038"
-      },
-      {
-       "label": "F8",
-       "ref": "nhs_side-effects-of-tramadol",
-       "where": "Long-term side effects",
-       "quote": "If you need to take it for a long time your body can become used to it (tolerance). That means you need higher doses to control your pain over time.",
-       "sha": "195390a1842fc99d"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passages say tolerance can develop with long-term use; the sentence leaves out that limitation."
+     "said": "It does not state the risk in the plain terms required by the editor’s note: that tramadol is among opioids often involved in harmful reactions, including reactions leading to hospitalisation or death."
     },
     {
      "part": "but",
-     "text": "The duration of effects and how long the drug remains in the system depends on the amount taken and other factors",
+     "text": "The NHS page does not list all side effects of tramadol.",
      "rests_on": [
       {
-       "label": "L3",
-       "ref": "frank_tramadol",
-       "where": "Mixing tramadol with other drugs / How does it make people behave?",
-       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
-       "sha": "4902138a9f6dd7b3"
+       "label": "L2",
+       "ref": "nhs_side-effects-of-tramadol",
+       "where": "Other side effects",
+       "quote": "These are not all the side effects of tramadol. For a full list, see the leaflet inside your medicine packet.",
+       "sha": "9f08b00f6be97218"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "A 2021 review says tramadol works by binding mu receptors and blocking serotonin and norepinephrine reuptake.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "edinoff_2021",
+       "where": "6. Atypical Opioids",
+       "quote": "Tramadol is considered a mixed-mechanism opioid drug, as it is a centrally acting analgesic that exerts its effects via binding mu receptors and blocking the reuptake of monoamines (serotonin and norepinephrine).",
+       "sha": "689e9372fcec2fad"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "The review notes tramadol can cause seizures and serotonin syndrome, especially at high doses or with other drugs.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "edinoff_2021",
+       "where": "6. Atypical Opioids",
+       "quote": "Tramadol’s unique inhibitory mechanism of blocking the reuptake of monoamines, like serotonin and norepinephrine, leads to a risk of side effects associated with increased monoamine availability. Two of these side effects are serotonin syndrome and seizures. These are not so prevalent in the general population but can be extremely dangerous when left unrecognized or untreated.",
+       "sha": "231c32627e6c7155"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 directly describes tramadol and its risks. Sentence 2 discusses how long its effects last and how long it remains in the system, rather than limiting or casting doubt on the claims in sentence 1.)"
+     "said": "The passage specifies simultaneous use of pro-convulsant serotonergic cytochrome P-450 inhibitors; “other drugs” is broader than that qualifier."
     },
     {
-     "part": "how1",
-     "text": "FRANK says tramadol is addictive and can produce cravings, and overdosing can kill",
+     "part": "how3",
+     "text": "The review says tramadol has a lower risk of breathing problems, constipation, and dependence than classic opioids.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "edinoff_2021",
+       "where": "6. Atypical Opioids",
+       "quote": "As tramadol has a milder action on opioid receptors as opposed to typical opioid drugs, the side effects of tramadol administration are also less significant than those of classic opioids. This means that with tramadol administration, there is a less significant risk of respiratory depression and constipation, as well as a lower risk of tolerance and dependence on the drug.",
+       "sha": "1961195fce122652"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "FRANK says tramadol is addictive, shares effects with heroin, and overdosing can kill.",
      "rests_on": [
       {
        "label": "F10",
@@ -1111,68 +1048,26 @@
       }
      ],
      "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "The NHS says people who use tramadol can become addicted and develop tolerance, and it can cause side effects",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "nhs_side-effects-of-tramadol",
-       "where": "Long-term side effects",
-       "quote": "It's possible to become addicted to tramadol. For this reason, your dose will be reviewed to make sure you're only having the amount you need to control your pain.",
-       "sha": "195390a1842fc99d"
-      },
-      {
-       "label": "F8",
-       "ref": "nhs_side-effects-of-tramadol",
-       "where": "Long-term side effects",
-       "quote": "If you need to take it for a long time your body can become used to it (tolerance). That means you need higher doses to control your pain over time.",
-       "sha": "195390a1842fc99d"
-      },
-      {
-       "label": "F9",
-       "ref": "nhs_side-effects-of-tramadol",
-       "where": "Top of the page",
-       "quote": "Like all medicines, tramadol can cause side effects, although not everyone gets them.",
-       "sha": "c5d33ac8c9af8330"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The NHS passage limits developing tolerance to long-term use; the sentence leaves out that limitation."
-    },
-    {
-     "part": "how4",
-     "text": "A 2019 review found tramadol has a unique profile and its potential for use varies based on the route of administration",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "dunn_2019",
-       "where": "Introduction › Tramadol",
-       "quote": "Tramadol is an analgesic with opioid-like effects that has a unique pharmacokinetic and pharmacodynamic profile relative to other opioids.",
-       "sha": "33363cb3fb0fe41a"
-      },
-      {
-       "label": "F4",
-       "ref": "dunn_2019",
-       "where": "Summary of Main Findings",
-       "quote": "Overall, the reviewed data provide evidence that tramadol has a risk for abuse, but that its risk is generally lower than most of the opioids to which it was compared.",
-       "sha": "f1c40ab93c27afdf"
-      },
-      {
-       "label": "F6",
-       "ref": "dunn_2019",
-       "where": "Results › Study Selection and Characteristics",
-       "quote": "The physiological experience of tramadol, and its associated abuse potential, likely varies based on the route by which it is administered (oral vs. parenteral, the only routes examined in these studies) and the population to whom it is administered",
-       "sha": "3727eed1f1bc8b45"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The review says abuse potential varies with both route of administration and whether the population is physically dependent on opioids. The sentence leaves out the population condition and does not clearly identify the potential as abuse po"
     }
    ]
+  }
+ ],
+ "dropped": [
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "The review notes tramadol can cause seizures and serotonin syndrome, especially at high doses or with other drugs.",
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "edinoff_2021",
+     "where": "6. Atypical Opioids",
+     "quote": "Tramadol’s unique inhibitory mechanism of blocking the reuptake of monoamines, like serotonin and norepinephrine, leads to a risk of side effects associated with increased monoamine availability. Two of these side effects are serotonin syndrome and seizures. These are not so prevalent in the general population but can be extremely dangerous when left unrecognized or untreated.",
+     "sha": "231c32627e6c7155"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage specifies simultaneous use of pro-convulsant serotonergic cytochrome P-450 inhibitors; “other drugs” is broader than that qualifier."
   }
  ],
  "place": {
