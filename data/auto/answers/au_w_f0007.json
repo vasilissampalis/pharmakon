@@ -15,37 +15,37 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-20",
+  "on": "2026-11-28",
   "models": {
-   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "checker": "@cf/openai/gpt-oss-120b",
-   "planner": "@cf/openai/gpt-oss-120b",
-   "team": "team B",
-   "reader_2": "groq:openai/gpt-oss-20b",
-   "writer_2": "groq:qwen/qwen3.8-27b"
+   "reader": "openrouter:openai/gpt-oss-120b",
+   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "checker": "openrouter:openai/gpt-6-luna",
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "openrouter:openai/gpt-oss-120b",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "44652884068",
+  "run": "46169871118",
   "read_by": {
-   "gemini-3.5-flash-lite": 4,
-   "gemini-3.1-flash-lite": 1
+   "gpt-oss-120b": 3,
+   "gemini-3.1-flash-lite": 2
   },
-  "read_seconds": 100,
+  "read_seconds": 80,
   "from": {
    "papers": 2,
-   "summaries": 0,
+   "summaries": 1,
    "official": 0
   },
-  "neurons": 351.9,
-  "seconds": 122
+  "neurons": 0.0,
+  "seconds": 115
  },
  "status": "none",
- "why": "no draft passed: broken at try 3: short: words that are not person-first (“misused”); how1: words that are not person-first (“abuse”)",
+ "why": "no draft passed: broken at try 3: short: words that are not person-first (“misused”)",
  "gates": {
-  "time": "2 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 2 single studies in people, 0 case report(s) (which do not count), 0 official page(s), 0 paper(s) read in summary only",
-  "rules": "broken at try 3: short: words that are not person-first (“misused”); how1: words that are not person-first (“abuse”)"
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-120b read from there",
+  "read": "7 findings kept from 3 sources (2 papers read in full, 0 official pages, 1 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 2 other paper(s), 0 official page(s), 1 paper(s) read in summary only",
+  "rules": "broken at try 3: short: words that are not person-first (“misused”)"
  },
  "sources": [
   {
@@ -90,10 +90,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-20",
+     "verified_on": "2026-11-28",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-20"
+      "checked_on": "2026-11-28"
      }
     },
     "volume": "12",
@@ -115,15 +115,15 @@
    "design": {
     "passage": 2,
     "where": "Abstract",
-    "quote": "A retrospective pharmacovigilance study was conducted using FAERS data from Q1 2004 to Q3 2024.",
-    "text": "A retrospective pharmacovigilance study using the FDA Adverse Event Reporting System (FAERS) database."
+    "quote": "A retrospective pharmacovigilance study was conducted using FAERS data from Q1 2004 to Q3 2024. Reports involving cyclobenzaprine as the primary suspect drug were analyzed.",
+    "text": "A retrospective pharmacovigilance study analyzing cyclobenzaprine-related adverse events using the FAERS database."
    },
    "findings": [
     {
      "passage": 22,
      "where": "Discussion",
      "quote": "Also, we find some AEs not cited on the label, such as toxicity to various agents, completed suicide, drug abuse, overdose, drug interaction, and confusional state.",
-     "text": "The study found some adverse events not cited on the label, such as drug abuse and overdose.",
+     "text": "The study identified adverse events not listed on the drug label, including drug abuse, overdose, and toxicity to various agents.",
      "id": "F1",
      "second_hand": ""
     },
@@ -131,118 +131,219 @@
      "passage": 31,
      "where": "Conclusion",
      "quote": "Our analysis not only corroborated the previously acknowledged AEs but also revealed additional potential reactions that were not explicitly delineated on the product label, such as toxicity to various agents, completed suicide, drug abuse, overdose, drug interaction, and confusional state.",
-     "text": "The analysis revealed additional potential reactions that were not explicitly delineated on the product label, such as drug abuse and overdose.",
+     "text": "The analysis revealed potential reactions not on the product label, including drug abuse and overdose.",
      "id": "F2",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "A"
-  },
-  {
-   "read": "full",
-   "ref": {
-    "id": "anand_2021",
-    "type": "article-journal",
-    "title": "Prevalence of potentially harmful multidrug interactions on medication lists of elderly ambulatory patients",
-    "author": [
-     {
-      "family": "Anand",
-      "given": "Tara V."
-     },
-     {
-      "family": "Wallace",
-      "given": "Brendan K."
-     },
-     {
-      "family": "Chase",
-      "given": "Herbert S."
-     }
-    ],
-    "container-title": "BMC Geriatrics",
-    "issued": {
-     "date-parts": [
-      [
-       2021
-      ]
-     ]
-    },
-    "DOI": "10.1186/s12877-021-02594-z",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-20",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-11-20"
-     }
-    },
-    "volume": "21",
-    "issue": "1",
-    "number": "648",
-    "PMCID": "PMC8603594"
-   },
-   "doi": "10.1186/s12877-021-02594-z",
-   "pmcid": "PMC8603594",
-   "title": "Prevalence of potentially harmful multidrug interactions on medication lists of elderly ambulatory patients",
-   "year": 2021,
-   "journal": "BMC geriatrics",
-   "kind": "other",
-   "people": true,
-   "near": 0.409,
-   "money": [
-    "Tara V. Anand was chosen as a Clare Booth Luce Scholar and supported by a grant from Barnard College, Columbia University, 2019-2020 when she was in her last year of undergraduate education. She received a stipend for her research with Herbert Chase."
-   ],
-   "design": {
-    "passage": 2,
-    "where": "Abstract",
-    "quote": "Medication lists stored in the electronic health record (EHR) of 6,545 outpatients ≥60 years old were extracted from the enterprise data warehouse.",
-    "text": "study of electronic health record medication lists of elderly ambulatory patients"
-   },
-   "findings": [
-    {
-     "passage": 30,
-     "where": "Discussion › Strategies to reduce risk",
-     "quote": "Cyclobenzaprine, despite the characterization by the AGS Beers Criteria® for Potentially Inappropriate Medication Use in Older Adults as “questionable,” is contraindicated in patients already taking drugs that prolong the QT, cause serotonin syndrome, or cause seizures.",
-     "text": "Cyclobenzaprine is contraindicated in patients already taking drugs that prolong the QT, cause serotonin syndrome, or cause seizures.",
-     "id": "F3",
-     "second_hand": ""
-    },
-    {
-     "passage": 30,
-     "where": "Discussion › Strategies to reduce risk",
-     "quote": "Nevertheless, 1.8 million Medicare beneficiaries were prescribed cyclobenzaprine in 2017, potentially exposing recipients to increased risk of life-threatening ADEs.",
-     "text": "1.8 million Medicare beneficiaries were prescribed cyclobenzaprine in 2017, potentially exposing recipients to increased risk of life-threatening adverse drug events.",
-     "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 17,
-     "where": "Results › Medications involved in multidrug interactions",
-     "quote": "The highest prevalence of MDIs was on medication lists containing amiodarone (27.3 %), followed by methotrexate (23.1 %), bupropion (18.7 %), tramadol (16.3 %), trazadone (14.6 %), and cyclobenzaprine (14.3 %).",
-     "text": "The prevalence of multidrug interactions on medication lists containing cyclobenzaprine was 14.3%.",
-     "id": "F5",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 32,
-     "where": "Discussion › Limitations",
-     "quote": "Second, we cannot say if the medications on the list were intended for daily use or only intermittent use, as needed.",
-     "text": "The study cannot say if the medications on the list were intended for daily use or only intermittent use, as needed.",
+     "passage": 30,
+     "where": "Discussion",
+     "quote": "First, the statistical methods utilized, such as ROR, PRR, EBGM, and BCPNN, indicate potential associations but do not confirm direct causal relationships between the drug and AEs.",
+     "text": "The statistical methods used indicate potential associations but do not confirm direct causal relationships between the drug and adverse events.",
      "id": "L1",
      "second_hand": ""
     }
    ],
+   "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "abid_2026",
+    "type": "article-journal",
+    "title": "Sublingual cyclobenzaprine approval: Expanding options for fibromyalgia management",
+    "author": [
+     {
+      "family": "Abid",
+      "given": "Muhammad Ali"
+     },
+     {
+      "family": "Abid",
+      "given": "Muhammad Hafi"
+     },
+     {
+      "family": "Hasan",
+      "given": "Abdul Haseeb"
+     },
+     {
+      "family": "Afzal",
+      "given": "Muhammad Daniyal"
+     }
+    ],
+    "container-title": "Health Science Reports",
+    "issued": {
+     "date-parts": [
+      [
+       2026
+      ]
+     ]
+    },
+    "DOI": "10.1002/hsr2.72850",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-11-28",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-11-28"
+     }
+    },
+    "volume": "9",
+    "issue": "7",
+    "number": "e72850",
+    "PMCID": "PMC13382367"
+   },
+   "doi": "10.1002/hsr2.72850",
+   "pmcid": "PMC13382367",
+   "title": "Sublingual Cyclobenzaprine Approval: Expanding Options for Fibromyalgia Management",
+   "year": 2026,
+   "journal": "Health science reports",
+   "kind": "other",
+   "people": true,
+   "near": 0.667,
+   "money": [
+    "The authors have nothing to report.",
+    "The authors declare no conflicts of interest.",
+    "AcknowledgmentsAll authors have read and approved the final version of the manuscript. Muhammad Ali Abid had full access to all of the data in this study and takes complete responsibility for the integrity of the data. No data analysis was conducted."
+   ],
+   "design": null,
+   "findings": [
+    {
+     "passage": 14,
+     "where": "Results From Trials › Safety Considerations",
+     "quote": "The most common side effects reported with CBP use are dry mucous membranes (xerostomia), dizziness, confusion, and somnolence.",
+     "text": "Cyclobenzaprine commonly causes dry mouth, dizziness, confusion, and sleepiness.",
+     "id": "F3",
+     "second_hand": ""
+    },
+    {
+     "passage": 14,
+     "where": "Results From Trials › Safety Considerations",
+     "quote": "The more serious side effect that physicians prescribing sCBP need to be on the lookout for is serotonin syndrome.",
+     "text": "Serotonin syndrome is a serious risk when cyclobenzaprine is taken with other serotonergic medications.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 14,
+     "where": "Results From Trials › Safety Considerations",
+     "quote": "Due to similarities in structure to tricyclic antidepressants, sCBP may cause tachycardia or arrhythmia.",
+     "text": "Cyclobenzaprine may cause tachycardia or arrhythmia.",
+     "id": "F5",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
    "tag": "B"
+  },
+  {
+   "read": "summary",
+   "ref": {
+    "id": "spiller_1995",
+    "type": "article-journal",
+    "title": "Five-year multicenter retrospective review of cyclobenzaprine toxicity",
+    "author": [
+     {
+      "family": "Spiller",
+      "given": "Henry A."
+     },
+     {
+      "family": "Winter",
+      "given": "Mark L."
+     },
+     {
+      "family": "Mann",
+      "given": "Katherine V."
+     },
+     {
+      "family": "Borys",
+      "given": "Douglas J."
+     },
+     {
+      "family": "Muir",
+      "given": "Scott"
+     },
+     {
+      "family": "Krenzelok",
+      "given": "Edward P."
+     }
+    ],
+    "container-title": "The Journal of Emergency Medicine",
+    "issued": {
+     "date-parts": [
+      [
+       1995
+      ]
+     ]
+    },
+    "DOI": "10.1016/0736-4679(95)02019-5",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-11-28",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-11-28"
+     }
+    },
+    "volume": "13",
+    "issue": "6",
+    "page": "781-785"
+   },
+   "doi": "10.1016/0736-4679(95)02019-5",
+   "title": "Five-year multicenter retrospective review of cyclobenzaprine toxicity",
+   "year": 1995,
+   "journal": "The Journal of emergency medicine",
+   "kind": "review",
+   "people": true,
+   "near": 0.79,
+   "money": [],
+   "design": {
+    "passage": 1,
+    "where": "Summary",
+    "quote": "a retrospective chart review of all cases of CBP exposure reported to five regional poison centers was performed",
+    "text": "Retrospective chart review of cyclobenzaprine exposures reported to poison centers"
+   },
+   "findings": [
+    {
+     "passage": 2,
+     "where": "Summary",
+     "quote": "Lethargy and anticholinergic effects are prominent, though serious toxicity is infrequent.",
+     "text": "Serious toxicity from cyclobenzaprine is infrequent.",
+     "id": "F6",
+     "second_hand": ""
+    },
+    {
+     "passage": 2,
+     "where": "Summary",
+     "quote": "All symptomatic cases with a known time of ingestion were symptomatic within 4 h of ingestion.",
+     "text": "Symptoms of cyclobenzaprine appear within 4 hours of ingestion.",
+     "id": "F7",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 1,
+     "where": "Summary",
+     "quote": "There were 121 polydrug ingestions leaving 402 pure CBP ingestions.",
+     "text": "The analysis separates 402 pure cyclobenzaprine ingestions from 121 polydrug ingestions.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
+   "tag": "C"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "how common misuse is",
+ "missing": "description of the high's subjective effects",
  "wanted": [
   {
    "doi": "10.1016/0736-4679(95)02019-5",
@@ -260,7 +361,16 @@
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-20",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: broken at try 3: short: words that are not person-first (“misused”); how1: words that are not person-first (“abuse”)",
+   "short": "",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "Cyclobenzaprine-related adverse events: a comprehensive pharmacovigilance analysis using the FDA Adverse Event Reporting System",
@@ -268,20 +378,7 @@
    "kind": "other",
    "at": "10.3389/fmed.2025.1574395",
    "kept": 2,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "First, the statistical methods utilized, such as ROR, PRR, EBGM, and BCPNN, indicate potential associations but do not confirm direct causal relationships between the drug and AEs.",
-     "why": "no sentence"
-    },
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "Second, the FAERS database, which depends on voluntary submissions, is susceptible to reporting biases, including under-reporting and over-reporting.",
-     "why": "no sentence"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "A predictive in vitro model of the impact of drugs with anticholinergic properties on human neuronal and astrocytic systems",
@@ -296,55 +393,62 @@
    "read": "full",
    "kind": "other",
    "at": "10.1002/hsr2.72850",
-   "kept": 0,
+   "kept": 3,
    "thrown": [
     {
-     "kind": "finding",
-     "text": "Sublingual cyclobenzaprine monotherapy may cause central nervous system depression, and using it with alcohol or other central nervous system depressants may cause further effects.",
-     "quote": "sCBP monotherapy may cause CNS depression, and concurrent use with other alcohol and CNS depressants may fur",
+     "kind": "text",
+     "text": "Review article on sublingual cyclobenzaprine for fibromyalgia patients",
+     "quote": "This article aims to explore the current understanding of FM and the pharmacological properties, clinical trials, and potential benefits of sCBP in FM management, as well as the risks associated with ",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "Head‑to‑head comparisons of cyclobenzaprine with other fibromyalgia drugs are limited.",
+     "quote": "Direct head‑to‑head comparisons between sCBP and the previously approved pharmacotherapies remain limited, and additional comparative studies are needed to better define their relative efficacy and cl",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "Long‑term efficacy and safety of cyclobenzaprine are not yet known.",
+     "quote": "Studies which explore whether the benefits observed in the short term persist and whether it helps mitigate disease progression or flare‑ups over time will be crucial.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
   },
   {
-   "title": "Rhabdomyolysis as a manifestation of clomipramine poisoning",
-   "read": "full",
-   "kind": "case",
-   "at": "10.1590/1516-3180.2013.1316541",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "title": "Five-year multicenter retrospective review of cyclobenzaprine toxicity",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.1016/0736-4679(95)02019-5",
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Cyclobenzaprine does not produce life‑threatening cardiovascular or neurologic effects in doses less than 1 g.",
+     "quote": "cyclobenzaprine does not appear to produce the life‑threatening cardiovascular or neurologic effects of the cyclic antidepressants in doses less than 1 g.",
+     "why": "it holds an amount or a time between uses"
+    },
+    {
+     "kind": "finding",
+     "text": "Ingestions of less than 100 mg of cyclobenzaprine did not require treatment beyond GI decontamination.",
+     "quote": "Symptoms requiring treatment beyond GI decontamination did not occur with ingestions less than 100 mg.",
+     "why": "it holds an amount or a time between uses"
+    }
+   ]
   },
   {
-   "title": "Use of multiple anticholinergic medications can predispose patients to severe non-exertional hyperthermia",
-   "read": "full",
-   "kind": "case",
-   "at": "10.1136/bcr-2020-239873",
+   "title": "2016 Update on Medical Overuse: A Systematic Review",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.1001/jamainternmed.2016.5381",
    "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "\"Feeling the Blues\": A Case of Calcium Channel Blocker Overdose Managed With Methylene Blue",
-   "read": "full",
-   "kind": "case",
-   "at": "10.7759/cureus.19114",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
-  },
-  {
-   "title": "Prevalence of potentially harmful multidrug interactions on medication lists of elderly ambulatory patients",
-   "read": "full",
-   "kind": "other",
-   "at": "10.1186/s12877-021-02594-z",
-   "kept": 3,
    "thrown": []
   }
  ],
  "plan": {
   "short": [
    "F1",
-   "F4"
+   "F5"
   ],
   "direct": "Yes",
   "but": [
@@ -352,15 +456,19 @@
   ],
   "how": [
    [
-    "DA",
-    "F1"
+    "F6"
    ],
    [
-    "DB",
+    "DA",
+    "F1",
+    "F2"
+   ],
+   [
+    "F5",
     "F4"
    ]
   ],
-  "unanswered": "how common misuse is"
+  "unanswered": "description of the high's subjective effects"
  },
  "tries": [
   {
@@ -369,7 +477,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, cyclobenzaprine can be misused for a high and is risky.",
+     "text": "Yes, cyclobenzaprine can be misused for a high and may cause serious risks.",
      "rests_on": [
       {
        "label": "F1",
@@ -379,11 +487,11 @@
        "sha": "7af78e2a638379ed"
       },
       {
-       "label": "F4",
-       "ref": "anand_2021",
-       "where": "Discussion › Strategies to reduce risk",
-       "quote": "Nevertheless, 1.8 million Medicare beneficiaries were prescribed cyclobenzaprine in 2017, potentially exposing recipients to increased risk of life-threatening ADEs.",
-       "sha": "57a10444e034c9cd"
+       "label": "F5",
+       "ref": "abid_2026",
+       "where": "Results From Trials › Safety Considerations",
+       "quote": "Due to similarities in structure to tricyclic antidepressants, sCBP may cause tachycardia or arrhythmia.",
+       "sha": "7d962071a90f7610"
       }
      ],
      "ok": false,
@@ -392,27 +500,41 @@
     },
     {
      "part": "but",
-     "text": "The study cannot say if medications were for daily or intermittent use.",
+     "text": "The methods used indicate potential associations, not direct causal relationships.",
      "rests_on": [
       {
        "label": "L1",
-       "ref": "anand_2021",
-       "where": "Discussion › Limitations",
-       "quote": "Second, we cannot say if the medications on the list were intended for daily use or only intermittent use, as needed.",
-       "sha": "a64d4a30814d735e"
+       "ref": "tu_2025",
+       "where": "Discussion",
+       "quote": "First, the statistical methods utilized, such as ROR, PRR, EBGM, and BCPNN, indicate potential associations but do not confirm direct causal relationships between the drug and AEs.",
+       "sha": "c26a04ccf081702f"
       }
      ],
      "ok": true
     },
     {
      "part": "how1",
-     "text": "A pharmacovigilance study found adverse events like drug abuse.",
+     "text": "A review found serious toxicity is infrequent.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "spiller_1995",
+       "where": "Summary",
+       "quote": "Lethargy and anticholinergic effects are prominent, though serious toxicity is infrequent.",
+       "sha": "e981aa598ba73519"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "A pharmacovigilance study analyzed cyclobenzaprine-related adverse events.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "tu_2025",
        "where": "Abstract",
-       "quote": "A retrospective pharmacovigilance study was conducted using FAERS data from Q1 2004 to Q3 2024.",
+       "quote": "A retrospective pharmacovigilance study was conducted using FAERS data from Q1 2004 to Q3 2024. Reports involving cyclobenzaprine as the primary suspect drug were analyzed.",
        "sha": "72eea922d4f14c76"
       },
       {
@@ -421,29 +543,34 @@
        "where": "Discussion",
        "quote": "Also, we find some AEs not cited on the label, such as toxicity to various agents, completed suicide, drug abuse, overdose, drug interaction, and confusional state.",
        "sha": "7af78e2a638379ed"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“abuse”)"
-    },
-    {
-     "part": "how2",
-     "text": "A study of elderly patients' medication lists found potential for adverse events.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "anand_2021",
-       "where": "Abstract",
-       "quote": "Medication lists stored in the electronic health record (EHR) of 6,545 outpatients ≥60 years old were extracted from the enterprise data warehouse.",
-       "sha": "3a71fe41118138a1"
       },
       {
+       "label": "F2",
+       "ref": "tu_2025",
+       "where": "Conclusion",
+       "quote": "Our analysis not only corroborated the previously acknowledged AEs but also revealed additional potential reactions that were not explicitly delineated on the product label, such as toxicity to various agents, completed suicide, drug abuse, overdose, drug interaction, and confusional state.",
+       "sha": "1f0d6ba11b94a125"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Another study found risks of serotonin syndrome and arrhythmia.",
+     "rests_on": [
+      {
        "label": "F4",
-       "ref": "anand_2021",
-       "where": "Discussion › Strategies to reduce risk",
-       "quote": "Nevertheless, 1.8 million Medicare beneficiaries were prescribed cyclobenzaprine in 2017, potentially exposing recipients to increased risk of life-threatening ADEs.",
-       "sha": "57a10444e034c9cd"
+       "ref": "abid_2026",
+       "where": "Results From Trials › Safety Considerations",
+       "quote": "The more serious side effect that physicians prescribing sCBP need to be on the lookout for is serotonin syndrome.",
+       "sha": "7d962071a90f7610"
+      },
+      {
+       "label": "F5",
+       "ref": "abid_2026",
+       "where": "Results From Trials › Safety Considerations",
+       "quote": "Due to similarities in structure to tricyclic antidepressants, sCBP may cause tachycardia or arrhythmia.",
+       "sha": "7d962071a90f7610"
       }
      ],
      "ok": true
@@ -456,7 +583,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, people who use cyclobenzaprine can be at risk of drug abuse and overdose.",
+     "text": "Yes, people who use cyclobenzaprine can experience drug abuse and overdose, and it may cause tachycardia or arrhythmia.",
      "rests_on": [
       {
        "label": "F1",
@@ -466,11 +593,11 @@
        "sha": "7af78e2a638379ed"
       },
       {
-       "label": "F4",
-       "ref": "anand_2021",
-       "where": "Discussion › Strategies to reduce risk",
-       "quote": "Nevertheless, 1.8 million Medicare beneficiaries were prescribed cyclobenzaprine in 2017, potentially exposing recipients to increased risk of life-threatening ADEs.",
-       "sha": "57a10444e034c9cd"
+       "label": "F5",
+       "ref": "abid_2026",
+       "where": "Results From Trials › Safety Considerations",
+       "quote": "Due to similarities in structure to tricyclic antidepressants, sCBP may cause tachycardia or arrhythmia.",
+       "sha": "7d962071a90f7610"
       }
      ],
      "ok": false,
@@ -479,27 +606,41 @@
     },
     {
      "part": "but",
-     "text": "The study cannot say if the medications were for daily or intermittent use.",
+     "text": "The statistical methods used indicate potential associations but do not confirm direct causal relationships.",
      "rests_on": [
       {
        "label": "L1",
-       "ref": "anand_2021",
-       "where": "Discussion › Limitations",
-       "quote": "Second, we cannot say if the medications on the list were intended for daily use or only intermittent use, as needed.",
-       "sha": "a64d4a30814d735e"
+       "ref": "tu_2025",
+       "where": "Discussion",
+       "quote": "First, the statistical methods utilized, such as ROR, PRR, EBGM, and BCPNN, indicate potential associations but do not confirm direct causal relationships between the drug and AEs.",
+       "sha": "c26a04ccf081702f"
       }
      ],
      "ok": true
     },
     {
      "part": "how1",
-     "text": "A retrospective pharmacovigilance study using FAERS data found adverse events.",
+     "text": "A review found serious toxicity from cyclobenzaprine is infrequent.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "spiller_1995",
+       "where": "Summary",
+       "quote": "Lethargy and anticholinergic effects are prominent, though serious toxicity is infrequent.",
+       "sha": "e981aa598ba73519"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "A pharmacovigilance study analyzed cyclobenzaprine-related adverse events using the FAERS database.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "tu_2025",
        "where": "Abstract",
-       "quote": "A retrospective pharmacovigilance study was conducted using FAERS data from Q1 2004 to Q3 2024.",
+       "quote": "A retrospective pharmacovigilance study was conducted using FAERS data from Q1 2004 to Q3 2024. Reports involving cyclobenzaprine as the primary suspect drug were analyzed.",
        "sha": "72eea922d4f14c76"
       },
       {
@@ -508,27 +649,34 @@
        "where": "Discussion",
        "quote": "Also, we find some AEs not cited on the label, such as toxicity to various agents, completed suicide, drug abuse, overdose, drug interaction, and confusional state.",
        "sha": "7af78e2a638379ed"
+      },
+      {
+       "label": "F2",
+       "ref": "tu_2025",
+       "where": "Conclusion",
+       "quote": "Our analysis not only corroborated the previously acknowledged AEs but also revealed additional potential reactions that were not explicitly delineated on the product label, such as toxicity to various agents, completed suicide, drug abuse, overdose, drug interaction, and confusional state.",
+       "sha": "1f0d6ba11b94a125"
       }
      ],
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "A study of 6,545 elderly outpatients found potential risk of life-threatening events.",
+     "part": "how3",
+     "text": "A study noted cyclobenzaprine may cause tachycardia or arrhythmia, and serotonin syndrome is a risk with other serotonergic medications.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "anand_2021",
-       "where": "Abstract",
-       "quote": "Medication lists stored in the electronic health record (EHR) of 6,545 outpatients ≥60 years old were extracted from the enterprise data warehouse.",
-       "sha": "3a71fe41118138a1"
+       "label": "F4",
+       "ref": "abid_2026",
+       "where": "Results From Trials › Safety Considerations",
+       "quote": "The more serious side effect that physicians prescribing sCBP need to be on the lookout for is serotonin syndrome.",
+       "sha": "7d962071a90f7610"
       },
       {
-       "label": "F4",
-       "ref": "anand_2021",
-       "where": "Discussion › Strategies to reduce risk",
-       "quote": "Nevertheless, 1.8 million Medicare beneficiaries were prescribed cyclobenzaprine in 2017, potentially exposing recipients to increased risk of life-threatening ADEs.",
-       "sha": "57a10444e034c9cd"
+       "label": "F5",
+       "ref": "abid_2026",
+       "where": "Results From Trials › Safety Considerations",
+       "quote": "Due to similarities in structure to tricyclic antidepressants, sCBP may cause tachycardia or arrhythmia.",
+       "sha": "7d962071a90f7610"
       }
      ],
      "ok": true
@@ -541,7 +689,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, cyclobenzaprine can be misused for a high and is risky.",
+     "text": "Yes, cyclobenzaprine can be misused for a high and may cause serious risks, including tachycardia or arrhythmia.",
      "rests_on": [
       {
        "label": "F1",
@@ -551,11 +699,11 @@
        "sha": "7af78e2a638379ed"
       },
       {
-       "label": "F4",
-       "ref": "anand_2021",
-       "where": "Discussion › Strategies to reduce risk",
-       "quote": "Nevertheless, 1.8 million Medicare beneficiaries were prescribed cyclobenzaprine in 2017, potentially exposing recipients to increased risk of life-threatening ADEs.",
-       "sha": "57a10444e034c9cd"
+       "label": "F5",
+       "ref": "abid_2026",
+       "where": "Results From Trials › Safety Considerations",
+       "quote": "Due to similarities in structure to tricyclic antidepressants, sCBP may cause tachycardia or arrhythmia.",
+       "sha": "7d962071a90f7610"
       }
      ],
      "ok": false,
@@ -564,27 +712,41 @@
     },
     {
      "part": "but",
-     "text": "The study cannot say if the medications were for daily or intermittent use.",
+     "text": "The answer holds for potential associations, not confirmed direct causal relationships.",
      "rests_on": [
       {
        "label": "L1",
-       "ref": "anand_2021",
-       "where": "Discussion › Limitations",
-       "quote": "Second, we cannot say if the medications on the list were intended for daily use or only intermittent use, as needed.",
-       "sha": "a64d4a30814d735e"
+       "ref": "tu_2025",
+       "where": "Discussion",
+       "quote": "First, the statistical methods utilized, such as ROR, PRR, EBGM, and BCPNN, indicate potential associations but do not confirm direct causal relationships between the drug and AEs.",
+       "sha": "c26a04ccf081702f"
       }
      ],
      "ok": true
     },
     {
      "part": "how1",
-     "text": "A pharmacovigilance study of FDA reports found adverse events like drug abuse.",
+     "text": "A review found serious toxicity from cyclobenzaprine is infrequent.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "spiller_1995",
+       "where": "Summary",
+       "quote": "Lethargy and anticholinergic effects are prominent, though serious toxicity is infrequent.",
+       "sha": "e981aa598ba73519"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "A pharmacovigilance study analyzed cyclobenzaprine-related adverse events.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "tu_2025",
        "where": "Abstract",
-       "quote": "A retrospective pharmacovigilance study was conducted using FAERS data from Q1 2004 to Q3 2024.",
+       "quote": "A retrospective pharmacovigilance study was conducted using FAERS data from Q1 2004 to Q3 2024. Reports involving cyclobenzaprine as the primary suspect drug were analyzed.",
        "sha": "72eea922d4f14c76"
       },
       {
@@ -593,29 +755,34 @@
        "where": "Discussion",
        "quote": "Also, we find some AEs not cited on the label, such as toxicity to various agents, completed suicide, drug abuse, overdose, drug interaction, and confusional state.",
        "sha": "7af78e2a638379ed"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“abuse”)"
-    },
-    {
-     "part": "how2",
-     "text": "A study of elderly patients' medication lists found potential for life-threatening events.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "anand_2021",
-       "where": "Abstract",
-       "quote": "Medication lists stored in the electronic health record (EHR) of 6,545 outpatients ≥60 years old were extracted from the enterprise data warehouse.",
-       "sha": "3a71fe41118138a1"
       },
       {
+       "label": "F2",
+       "ref": "tu_2025",
+       "where": "Conclusion",
+       "quote": "Our analysis not only corroborated the previously acknowledged AEs but also revealed additional potential reactions that were not explicitly delineated on the product label, such as toxicity to various agents, completed suicide, drug abuse, overdose, drug interaction, and confusional state.",
+       "sha": "1f0d6ba11b94a125"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "A study noted cyclobenzaprine may cause tachycardia or arrhythmia, and serotonin syndrome with other medications.",
+     "rests_on": [
+      {
        "label": "F4",
-       "ref": "anand_2021",
-       "where": "Discussion › Strategies to reduce risk",
-       "quote": "Nevertheless, 1.8 million Medicare beneficiaries were prescribed cyclobenzaprine in 2017, potentially exposing recipients to increased risk of life-threatening ADEs.",
-       "sha": "57a10444e034c9cd"
+       "ref": "abid_2026",
+       "where": "Results From Trials › Safety Considerations",
+       "quote": "The more serious side effect that physicians prescribing sCBP need to be on the lookout for is serotonin syndrome.",
+       "sha": "7d962071a90f7610"
+      },
+      {
+       "label": "F5",
+       "ref": "abid_2026",
+       "where": "Results From Trials › Safety Considerations",
+       "quote": "Due to similarities in structure to tricyclic antidepressants, sCBP may cause tachycardia or arrhythmia.",
+       "sha": "7d962071a90f7610"
       }
      ],
      "ok": true
