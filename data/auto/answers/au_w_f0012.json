@@ -15,46 +15,39 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-20",
+  "on": "2026-11-28",
   "models": {
-   "reader": "gemini:gemini-3.1-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "groq:openai/gpt-oss-120b",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
-   "writer_2": "groq:qwen/qwen3.8-27b",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "gemini:gemma-4-31b-it",
-   "writer_first": "gemini:gemma-4-26b-a4b-it"
+   "reader": "openrouter:openai/gpt-oss-120b",
+   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "checker": "openrouter:openai/gpt-6-luna",
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "openrouter:openai/gpt-oss-120b",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "44753623133",
+  "run": "46174862477",
   "read_by": {
-   "gemini-3.1-flash-lite": 4,
-   "gpt-oss-20b": 3,
-   "gemini-3.5-flash-lite": 1
+   "gpt-oss-120b": 5,
+   "gemini-3.1-flash-lite": 4
   },
-  "read_seconds": 63,
+  "read_seconds": 67,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 1
   },
   "neurons": 0.0,
-  "seconds": 218
+  "seconds": 156
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 2: a second reader did not accept short (the word it opens with (“Yes”) is not the answer the passages bear out: The passages describe toxicity and risks of amitriptyline but do not mention its use to get high; therefore answering 'Yes' to the question about misuse for a high is n); but (it is about something else than the short answer (The passages describe toxicity and risks of amitriptyline but do not mention its use to get high; therefore answering 'Yes' to the question about misuse for a high is not directly supported.)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (it does not answer the question itself (Sentence 1 addresses risk but not whether amitriptyline can be misused for a high. Sentence 2 elaborates on completed suicide attempts, a topic already mentioned in sentence 1, rather than limiting or casting doubt on it.)); but (The passage does not say this is mostly in people who use amitriptyline for completed suicide attempts; it says amitriptyline, along with other TCAs, is a leading vehicle for such attempts and accounts for 82% of deaths by antidepressant po). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
-  "read": "4 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 official page(s), 0 paper(s) read in summary only",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8967) gemma-4-26b-a4b-it gave no answer in the form asked for: qwen3.8-27b wrote from there.",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.42, but 0.98, how1 0.79, how2 0.77, how3 0.02",
-  "check": "not accepted at try 2: a second reader did not accept short (the word it opens with (“Yes”) is not the answer the passages bear out: The passages describe toxicity and risks of amitriptyline but do not mention its use to get high; therefore answering 'Yes' to the question about misuse for a high is n); but (it is about something else than the short answer (The passages describe toxicity and risks of amitriptyline but do not mention its use to get high; therefore answering 'Yes' to the question about misuse for a high is not directly supported.)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
-  "rules": "broken at try 3: short: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words"
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-120b read from there",
+  "read": "5 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 7 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.96, but 0.77, how1 0.91, how2 0.58, how3 0.95, how4 0.98",
+  "check": "not accepted at try 2: a second reader did not accept short (it does not answer the question itself (Sentence 1 addresses risk but not whether amitriptyline can be misused for a high. Sentence 2 elaborates on completed suicide attempts, a topic already mentioned in sentence 1, rather than limiting or casting doubt on it.)); but (The passage does not say this is mostly in people who use amitriptyline for completed suicide attempts; it says amitriptyline, along with other TCAs, is a leading vehicle for such attempts and accounts for 82% of deaths by antidepressant po). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+  "rules": "broken at try 3: short: words that are not person-first (“misused”)"
  },
  "sources": [
   {
@@ -119,10 +112,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-20",
+     "verified_on": "2026-11-28",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-20"
+      "checked_on": "2026-11-28"
      }
     },
     "volume": "18",
@@ -144,31 +137,30 @@
     "We would like to thank Justin Clark from Bond University for developing the search strategy and carry out all searches in the various databases. We are also grateful to Phillip Elliott from Johann Wolfgang Goethe University for conducting a language review. Thanks also go to Kiran Chapidi from University of Bielefeld for his support in data management."
    ],
    "design": {
-    "passage": 7,
-    "where": "Introduction",
-    "quote": "The objective of this multiple-indication systematic review and meta-analysis is thus to explore and quantify the frequency of ADRs associated with amitriptyline vs. placebo in randomized controlled trials (RCTs) of adults.",
-    "text": "A systematic review and meta-analysis of randomized controlled trials comparing amitriptyline to placebo in adults."
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Our objective was to explore and quantify (anticholinergic) adverse drug reactions (ADRs) in patients taking amitriptyline vs. placebo in randomized controlled trials (RCTs) involving adults and healthy individuals.",
+    "text": "systematic multiple-indication review and meta-analysis of randomized controlled trials"
    },
    "findings": [
     {
-     "passage": 5,
-     "where": "Introduction",
-     "quote": "Commonly observed adverse drug reactions (ADRs) associated with anticholinergic medicines such as amitriptyline are constipation, dry mouth, dry eyes, tachycardia, urinary retention, agitation, confusion, delirium, falls, hallucinations, and cognitive dysfunction.",
-     "text": "Commonly observed adverse drug reactions associated with amitriptyline include constipation, dry mouth, dry eyes, tachycardia, urinary retention, agitation, confusion, delirium, falls, hallucinations, and cognitive dysfunction.",
+     "passage": 30,
+     "where": "Discussion",
+     "quote": "the odds of experiencing anticholinergic ADRs was about seven times higher overall.",
+     "text": "People taking amitriptyline have about seven times higher odds of experiencing anticholinergic adverse drug reactions compared with placebo.",
      "id": "F1",
      "second_hand": ""
-    }
-   ],
-   "limits": [
+    },
     {
      "passage": 34,
      "where": "Conclusion",
-     "quote": "Our results may even understate the situation in older individuals, who are generally more sensitive to anticholinergic effects.",
-     "text": "The results might underestimate the situation for older individuals who are more sensitive to anticholinergic effects.",
-     "id": "L1",
+     "quote": "About one in three patients of about 40 years of age that are treated with amitriptyline will experience ADRs related to anticholinergic activity (RD = 0.35, NNH = 2.89).",
+     "text": "About one in three patients around 40 years old treated with amitriptyline will experience anticholinergic adverse drug reactions.",
+     "id": "F2",
      "second_hand": ""
     }
    ],
+   "limits": [],
    "tag": "A"
   },
   {
@@ -213,10 +205,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-20",
+     "verified_on": "2026-11-28",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-20"
+      "checked_on": "2026-11-28"
      }
     },
     "volume": "5",
@@ -240,7 +232,7 @@
      "where": "Future perspective",
      "quote": "TCAs have a narrow therapeutic window. To be effective, plasma concentrations of 50–300 ng/ml are required, but toxicity effects start at approximately 450 ng/ml, with major toxicity occurring above 1000 ng/ml and death at about 2000–3000 ng/ml",
      "text": "Amitriptyline has a narrow therapeutic window where toxicity effects begin at approximately 450 ng/ml, major toxicity occurs above 1000 ng/ml, and death occurs at about 2000–3000 ng/ml.",
-     "id": "F2",
+     "id": "F3",
      "second_hand": ""
     },
     {
@@ -248,7 +240,7 @@
      "where": "Future perspective",
      "quote": "amitriptyline, along with other TCAs, is the leading vehicle for completed suicide attempts, accounting for 82% of deaths by antidepressant poisoning.",
      "text": "Amitriptyline is the leading vehicle for completed suicide attempts, accounting for 82% of deaths by antidepressant poisoning.",
-     "id": "F3",
+     "id": "F4",
      "second_hand": ""
     }
    ],
@@ -258,7 +250,7 @@
      "where": "Future perspective",
      "quote": "preliminary studies suggest that treatment of these conditions with amitriptyline may require lower doses of the drug than necessary for the treatment of depression and that amitriptyline is also well tolerated at these lower dosages",
      "text": "It is suggested by preliminary studies that lower doses of amitriptyline may be used for new indications compared to the doses required for treating depression.",
-     "id": "L2",
+     "id": "L1",
      "second_hand": "Also, preliminary studies suggest that treatment of these conditions with amitriptyline may require lower doses of the drug than necessary for the treatment of depression and that "
     }
    ],
@@ -267,9 +259,9 @@
   {
    "read": "page",
    "ref": {
-    "id": "nhs_how-and-when-to-take-amitriptyline-for-p",
+    "id": "nhs_how-and-when-to-take-amitriptyline-for-d",
     "type": "webpage",
-    "title": "How and when to take amitriptyline for pain and migraine",
+    "title": "How and when to take amitriptyline for depression",
     "author": [
      {
       "literal": "NHS"
@@ -278,37 +270,37 @@
     "issued": {
      "date-parts": [
       [
-       2024,
-       9,
-       11
+       2025,
+       3,
+       5
       ]
      ]
     },
-    "URL": "https://www.nhs.uk/medicines/amitriptyline-for-pain/how-and-when-to-take-amitriptyline-for-pain-and-migraine/",
+    "URL": "https://www.nhs.uk/medicines/amitriptyline-for-depression/how-and-when-to-take-amitriptyline-for-depression/",
     "accessed": {
      "date-parts": [
       [
        2026,
        11,
-       20
+       28
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-20"
+     "verified_on": "2026-11-28"
     }
    },
-   "title": "How and when to take amitriptyline for pain and migraine",
-   "year": 2024,
+   "title": "How and when to take amitriptyline for depression",
+   "year": 2025,
    "kind": "official",
    "people": true,
-   "near": 0.626,
+   "near": 0.654,
    "name": "NHS",
    "short": "the NHS",
    "tier": 1,
-   "address": "https://www.nhs.uk/medicines/amitriptyline-for-pain/how-and-when-to-take-amitriptyline-for-pain-and-migraine/",
+   "address": "https://www.nhs.uk/medicines/amitriptyline-for-depression/how-and-when-to-take-amitriptyline-for-depression/",
    "money": [],
    "label": false,
    "design": null,
@@ -316,9 +308,9 @@
     {
      "passage": 6,
      "where": "If you take too much",
-     "quote": "Taking too much amitriptyline can cause serious side effects such as a change in your heartbeat, seizures or fits.",
-     "text": "Taking too much amitriptyline can cause serious side effects such as a change in your heartbeat, seizures or fits.",
-     "id": "F4",
+     "quote": "It's important to get medical advice if you take more than your prescribed dose of amitriptyline.",
+     "text": "It is important to seek medical advice if you take more than the prescribed dose of amitriptyline.",
+     "id": "F5",
      "second_hand": ""
     }
    ],
@@ -328,7 +320,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "whether it is used specifically to achieve a high",
+ "missing": "whether it produces a euphoric high",
  "wanted": [
   {
    "doi": "10.2165/00139709-200524030-00013",
@@ -377,6 +369,14 @@
    "why": "passed every reader that could be asked, but a further reader of its team could not be (gemini-3.6-flash): it is worked on again by itself when that reader can be asked",
    "short": "Yes. Amitriptyline is the leading cause of deaths from antidepressant poisoning. It has a narrow window where high levels can cause major toxicity or death.",
    "complete": false
+  },
+  {
+   "on": "2026-11-20",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (the word it opens with (“Yes”) is not the answer the passages bear out: The passages describe toxicity and risks of amitriptyline but do not mention its use to get high; therefore answering 'Yes' to the question about misuse for a high is n); but (it is about something else than the short answer (The passages describe toxicity and risks of amitriptyline but do not mention its use to get high; therefore answering 'Yes' to the question about misuse for a high is not directly supported.)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -385,12 +385,30 @@
    "read": "full",
    "kind": "review",
    "at": "10.1371/journal.pone.0284168",
-   "kept": 1,
+   "kept": 2,
    "thrown": [
     {
+     "kind": "finding",
+     "text": "People taking amitriptyline do not show a dose‑dependent increase in anticholinergic adverse drug reactions according to the study.",
+     "quote": "our results did not show any dose dependence of anticholinergic ADRs–neither in meta-regression nor in the subgroup analyses.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "finding",
+     "text": "Seven specific adverse drug reactions occurred more often in people who used amitriptyline than in those who used placebo.",
+     "quote": "Seven individual ADRs appeared more frequently in the amitriptyline group, one was inconclusive and two occurred more often in the placebo group",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
      "kind": "limit",
-     "text": "The lack of studies on severe adverse drug reactions like cognitive decline and falls may make decision-making difficult.",
-     "quote": "The paucity of studies examining more severe ADRs, such as cognitive decline and falls, may hinder the decision-making process and should be investigated in future studies.",
+     "text": "The lack of reported mean daily dose at the time of adverse drug reactions limits confidence in the finding about dose dependence.",
+     "quote": "Most of the included studies used their own individual titration methods (stopped titration or referred back to the last administered dose before ADRs occurred) and did not report the mean daily dose ",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The study may underestimate anticholinergic adverse drug reactions in older people.",
+     "quote": "Our results may even understate the situation in older individuals, who are generally more sensitive to anticholinergic effects.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -423,8 +441,21 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.nhs.uk/medicines/amitriptyline-for-depression/how-and-when-to-take-amitriptyline-for-depression/",
-   "kept": 0,
-   "thrown": []
+   "kept": 1,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Taking more than the prescribed dose of amitriptyline can cause symptoms such as a fast or irregular heartbeat, seizures, drowsiness, passing out, difficulty breathing, or sudden confusion.",
+     "quote": "Take more than your prescribed dose of amitriptyline and you: have a fast or irregular heartbeat; have a seizure or fit; feel drowsy or pass out; have difficulty breathing; suddenly become very confus",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "finding",
+     "text": "You should contact 111 for advice if you take more than the prescribed dose of amitriptyline, even if you have no symptoms.",
+     "quote": "Contact 111 for advice now if: you take more than your prescribed dose of amitriptyline, even if you do not have any symptoms",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "About amitriptyline for depression",
@@ -435,26 +466,34 @@
    "thrown": []
   },
   {
-   "title": "How and when to take amitriptyline for pain and migraine",
+   "title": "Amitriptyline for pain and migraine",
    "read": "page",
    "kind": "official",
-   "at": "https://www.nhs.uk/medicines/amitriptyline-for-pain/how-and-when-to-take-amitriptyline-for-pain-and-migraine/",
-   "kept": 1,
-   "thrown": []
-  },
-  {
-   "title": "About amitriptyline for pain and migraine",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.nhs.uk/medicines/amitriptyline-for-pain/about-amitriptyline-for-pain-and-migraine/",
+   "at": "https://www.nhs.uk/medicines/amitriptyline-for-pain/",
    "kept": 0,
    "thrown": []
   },
   {
-   "title": "Who can and cannot take amitriptyline for pain and migraine",
+   "title": "Amitriptyline for pain and migraine",
    "read": "page",
    "kind": "official",
-   "at": "https://www.nhs.uk/medicines/amitriptyline-for-pain/who-can-and-cannot-take-amitriptyline-for-pain-and-migraine/",
+   "at": "https://www.nhs.uk/medicines/amitriptyline-for-pain/",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Amitriptyline for pain and migraine",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.nhs.uk/medicines/amitriptyline-for-pain/",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Amitriptyline for pain and migraine",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.nhs.uk/medicines/amitriptyline-for-pain/",
    "kept": 0,
    "thrown": []
   }
@@ -462,66 +501,59 @@
  "plan": {
   "short": [
    "F3",
-   "F2",
    "F4",
-   "F1"
+   "F5"
   ],
-  "direct": "Yes",
+  "direct": "It can",
   "but": [
-   "L1"
+   "F4"
   ],
   "how": [
    [
+    "F3",
     "F4"
    ],
    [
-    "F2",
-    "F3"
+    "F5"
    ],
    [
-    "DA",
     "F1"
    ]
   ],
-  "unanswered": "whether it is used specifically to achieve a high"
+  "unanswered": "whether it produces a euphoric high"
  },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.4156,
-   "but": 0.9827,
-   "how1": 0.7893,
-   "how2": 0.7714,
-   "how3": 0.0248
+   "short": 0.9571,
+   "but": 0.7739,
+   "how1": 0.9108,
+   "how2": 0.5777,
+   "how3": 0.9471,
+   "how4": 0.9752
   },
   "scores_quotes_alone": {
-   "short": 0.4389,
-   "but": 0.9264,
-   "how1": 0.7674,
-   "how2": 0.5498,
-   "how3": 0.0107
+   "short": 0.4927,
+   "but": 0.7224,
+   "how1": 0.0818,
+   "how2": 0.3598,
+   "how3": 0.9749,
+   "how4": 0.715
   }
  },
  "tries": [
   {
-   "try": 2,
+   "try": 1,
    "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Yes. Amitriptyline is the leading cause of deaths from antidepressant poisoning. Taking too much can change the heartbeat or cause seizures.",
+     "text": "It can be risky and cause toxicity at high levels. It can be used for completed suicide attempts.",
      "rests_on": [
       {
        "label": "F3",
-       "ref": "beckmann_2014",
-       "where": "Future perspective",
-       "quote": "amitriptyline, along with other TCAs, is the leading vehicle for completed suicide attempts, accounting for 82% of deaths by antidepressant poisoning.",
-       "sha": "ef4687e2193b1721"
-      },
-      {
-       "label": "F2",
        "ref": "beckmann_2014",
        "where": "Future perspective",
        "quote": "TCAs have a narrow therapeutic window. To be effective, plasma concentrations of 50–300 ng/ml are required, but toxicity effects start at approximately 450 ng/ml, with major toxicity occurring above 1000 ng/ml and death at about 2000–3000 ng/ml",
@@ -529,96 +561,199 @@
       },
       {
        "label": "F4",
-       "ref": "nhs_how-and-when-to-take-amitriptyline-for-p",
-       "where": "If you take too much",
-       "quote": "Taking too much amitriptyline can cause serious side effects such as a change in your heartbeat, seizures or fits.",
-       "sha": "bf2d0a62166d8388"
+       "ref": "beckmann_2014",
+       "where": "Future perspective",
+       "quote": "amitriptyline, along with other TCAs, is the leading vehicle for completed suicide attempts, accounting for 82% of deaths by antidepressant poisoning.",
+       "sha": "ef4687e2193b1721"
       },
       {
-       "label": "F1",
-       "ref": "brueckle_2023",
-       "where": "Introduction",
-       "quote": "Commonly observed adverse drug reactions (ADRs) associated with anticholinergic medicines such as amitriptyline are constipation, dry mouth, dry eyes, tachycardia, urinary retention, agitation, confusion, delirium, falls, hallucinations, and cognitive dysfunction.",
-       "sha": "4792ef46427e79a6"
+       "label": "F5",
+       "ref": "nhs_how-and-when-to-take-amitriptyline-for-d",
+       "where": "If you take too much",
+       "quote": "It's important to get medical advice if you take more than your prescribed dose of amitriptyline.",
+       "sha": "bccc3aac7d2734b2"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The passages describe toxicity and risks of amitriptyline but do not mention its use to get high; therefore answering 'Yes' to the question about misuse for a high is n"
+     "said": "it does not answer the question itself (Sentence 1 discusses toxicity and completed suicide attempts, but it does not answer whether amitriptyline can be misused for a high. Sentence 2 does not qualify that missing point; the passages do not link risk to people who used it for co)"
     },
     {
      "part": "but",
-     "text": "The review results may understate the situation for older individuals, who are generally more sensitive to anticholinergic effects.",
+     "text": "Mostly in people who also used it for completed suicide attempts.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "brueckle_2023",
-       "where": "Conclusion",
-       "quote": "Our results may even understate the situation in older individuals, who are generally more sensitive to anticholinergic effects.",
-       "sha": "8ffeedfe39c416a0"
+       "label": "F4",
+       "ref": "beckmann_2014",
+       "where": "Future perspective",
+       "quote": "amitriptyline, along with other TCAs, is the leading vehicle for completed suicide attempts, accounting for 82% of deaths by antidepressant poisoning.",
+       "sha": "ef4687e2193b1721"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it is about something else than the short answer (The passages describe toxicity and risks of amitriptyline but do not mention its use to get high; therefore answering 'Yes' to the question about misuse for a high is not directly supported.)"
+     "said": "The passages do not say that the risk is mostly in people who used amitriptyline for completed suicide attempts."
     },
     {
      "part": "how1",
-     "text": "The NHS says taking too much amitriptyline can cause serious side effects such as a change in your heartbeat, seizures or fits.",
+     "text": "A review found amitriptyline has a narrow therapeutic window and is the leading vehicle for completed suicide attempts.",
      "rests_on": [
       {
+       "label": "F3",
+       "ref": "beckmann_2014",
+       "where": "Future perspective",
+       "quote": "TCAs have a narrow therapeutic window. To be effective, plasma concentrations of 50–300 ng/ml are required, but toxicity effects start at approximately 450 ng/ml, with major toxicity occurring above 1000 ng/ml and death at about 2000–3000 ng/ml",
+       "sha": "ef4687e2193b1721"
+      },
+      {
        "label": "F4",
-       "ref": "nhs_how-and-when-to-take-amitriptyline-for-p",
-       "where": "If you take too much",
-       "quote": "Taking too much amitriptyline can cause serious side effects such as a change in your heartbeat, seizures or fits.",
-       "sha": "bf2d0a62166d8388"
+       "ref": "beckmann_2014",
+       "where": "Future perspective",
+       "quote": "amitriptyline, along with other TCAs, is the leading vehicle for completed suicide attempts, accounting for 82% of deaths by antidepressant poisoning.",
+       "sha": "ef4687e2193b1721"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "A 2014 review says toxicity starts at about 450 ng/ml and death occurs at about 2000–3000 ng/ml. It is the leading vehicle for completed suicide attempts.",
+     "text": "The NHS says to seek medical advice if you take more than the prescribed dose.",
      "rests_on": [
       {
-       "label": "F2",
-       "ref": "beckmann_2014",
-       "where": "Future perspective",
-       "quote": "TCAs have a narrow therapeutic window. To be effective, plasma concentrations of 50–300 ng/ml are required, but toxicity effects start at approximately 450 ng/ml, with major toxicity occurring above 1000 ng/ml and death at about 2000–3000 ng/ml",
-       "sha": "ef4687e2193b1721"
-      },
-      {
-       "label": "F3",
-       "ref": "beckmann_2014",
-       "where": "Future perspective",
-       "quote": "amitriptyline, along with other TCAs, is the leading vehicle for completed suicide attempts, accounting for 82% of deaths by antidepressant poisoning.",
-       "sha": "ef4687e2193b1721"
+       "label": "F5",
+       "ref": "nhs_how-and-when-to-take-amitriptyline-for-d",
+       "where": "If you take too much",
+       "quote": "It's important to get medical advice if you take more than your prescribed dose of amitriptyline.",
+       "sha": "bccc3aac7d2734b2"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "A 2023 review of trials in adults found common reactions include dry mouth, confusion, and hallucinations. It may understate risks for older people.",
+     "text": "A review found people taking amitriptyline have higher odds of anticholinergic adverse drug reactions.",
      "rests_on": [
-      {
-       "label": "DA",
-       "ref": "brueckle_2023",
-       "where": "Introduction",
-       "quote": "The objective of this multiple-indication systematic review and meta-analysis is thus to explore and quantify the frequency of ADRs associated with amitriptyline vs. placebo in randomized controlled trials (RCTs) of adults.",
-       "sha": "e4938d6be9cf8070"
-      },
       {
        "label": "F1",
        "ref": "brueckle_2023",
-       "where": "Introduction",
-       "quote": "Commonly observed adverse drug reactions (ADRs) associated with anticholinergic medicines such as amitriptyline are constipation, dry mouth, dry eyes, tachycardia, urinary retention, agitation, confusion, delirium, falls, hallucinations, and cognitive dysfunction.",
-       "sha": "4792ef46427e79a6"
+       "where": "Discussion",
+       "quote": "the odds of experiencing anticholinergic ADRs was about seven times higher overall.",
+       "sha": "c858826fcaf72cc8"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "It can be risky, with a narrow therapeutic window and high toxicity at certain levels. It is also linked to completed suicide attempts.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "beckmann_2014",
+       "where": "Future perspective",
+       "quote": "TCAs have a narrow therapeutic window. To be effective, plasma concentrations of 50–300 ng/ml are required, but toxicity effects start at approximately 450 ng/ml, with major toxicity occurring above 1000 ng/ml and death at about 2000–3000 ng/ml",
+       "sha": "ef4687e2193b1721"
+      },
+      {
+       "label": "F4",
+       "ref": "beckmann_2014",
+       "where": "Future perspective",
+       "quote": "amitriptyline, along with other TCAs, is the leading vehicle for completed suicide attempts, accounting for 82% of deaths by antidepressant poisoning.",
+       "sha": "ef4687e2193b1721"
+      },
+      {
+       "label": "F5",
+       "ref": "nhs_how-and-when-to-take-amitriptyline-for-d",
+       "where": "If you take too much",
+       "quote": "It's important to get medical advice if you take more than your prescribed dose of amitriptyline.",
+       "sha": "bccc3aac7d2734b2"
       }
      ],
      "ok": false,
-     "by": "our own checker",
-     "said": "our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure"
+     "by": "the second reader",
+     "said": "it does not answer the question itself (Sentence 1 addresses risk but not whether amitriptyline can be misused for a high. Sentence 2 elaborates on completed suicide attempts, a topic already mentioned in sentence 1, rather than limiting or casting doubt on it.)"
+    },
+    {
+     "part": "but",
+     "text": "Mostly in people who use it for completed suicide attempts, accounting for 82% of deaths by antidepressant poisoning.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "beckmann_2014",
+       "where": "Future perspective",
+       "quote": "amitriptyline, along with other TCAs, is the leading vehicle for completed suicide attempts, accounting for 82% of deaths by antidepressant poisoning.",
+       "sha": "ef4687e2193b1721"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not say this is mostly in people who use amitriptyline for completed suicide attempts; it says amitriptyline, along with other TCAs, is a leading vehicle for such attempts and accounts for 82% of deaths by antidepressant po"
+    },
+    {
+     "part": "how1",
+     "text": "A review found amitriptyline has a narrow therapeutic window, with toxicity effects starting at 450 ng/ml.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "beckmann_2014",
+       "where": "Future perspective",
+       "quote": "TCAs have a narrow therapeutic window. To be effective, plasma concentrations of 50–300 ng/ml are required, but toxicity effects start at approximately 450 ng/ml, with major toxicity occurring above 1000 ng/ml and death at about 2000–3000 ng/ml",
+       "sha": "ef4687e2193b1721"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says toxicity effects start at approximately 450 ng/ml, not exactly 450 ng/ml; it also describes the therapeutic window for TCAs like amitriptyline, rather than explicitly saying a review found this specifically for amitriptylin"
+    },
+    {
+     "part": "how2",
+     "text": "Amitriptyline is the leading vehicle for completed suicide attempts, according to a review.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "beckmann_2014",
+       "where": "Future perspective",
+       "quote": "amitriptyline, along with other TCAs, is the leading vehicle for completed suicide attempts, accounting for 82% of deaths by antidepressant poisoning.",
+       "sha": "ef4687e2193b1721"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage qualifies the claim by saying amitriptyline, along with other TCAs, is the leading vehicle; it does not identify amitriptyline alone as the leading vehicle."
+    },
+    {
+     "part": "how3",
+     "text": "The NHS says to seek medical advice if taking more than the prescribed dose of amitriptyline.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "nhs_how-and-when-to-take-amitriptyline-for-d",
+       "where": "If you take too much",
+       "quote": "It's important to get medical advice if you take more than your prescribed dose of amitriptyline.",
+       "sha": "bccc3aac7d2734b2"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "A review found people taking amitriptyline have about seven times higher odds of experiencing anticholinergic adverse drug reactions.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "brueckle_2023",
+       "where": "Discussion",
+       "quote": "the odds of experiencing anticholinergic ADRs was about seven times higher overall.",
+       "sha": "c858826fcaf72cc8"
+      }
+     ],
+     "ok": true
     }
    ]
   },
@@ -628,100 +763,79 @@
    "parts": [
     {
      "part": "short",
-     "text": "It is risky. Amitriptyline is the leading cause of death from antidepressant poisoning, and taking too much can change your heartbeat or cause seizures.",
+     "text": "It can be risky and may be misused for a high, with a narrow therapeutic window where toxicity effects begin at approximately 450 ng/ml.",
      "rests_on": [
       {
        "label": "F3",
-       "ref": "beckmann_2014",
-       "where": "Future perspective",
-       "quote": "amitriptyline, along with other TCAs, is the leading vehicle for completed suicide attempts, accounting for 82% of deaths by antidepressant poisoning.",
-       "sha": "ef4687e2193b1721"
-      },
-      {
-       "label": "F2",
        "ref": "beckmann_2014",
        "where": "Future perspective",
        "quote": "TCAs have a narrow therapeutic window. To be effective, plasma concentrations of 50–300 ng/ml are required, but toxicity effects start at approximately 450 ng/ml, with major toxicity occurring above 1000 ng/ml and death at about 2000–3000 ng/ml",
        "sha": "ef4687e2193b1721"
       },
       {
-       "label": "F4",
-       "ref": "nhs_how-and-when-to-take-amitriptyline-for-p",
+       "label": "F5",
+       "ref": "nhs_how-and-when-to-take-amitriptyline-for-d",
        "where": "If you take too much",
-       "quote": "Taking too much amitriptyline can cause serious side effects such as a change in your heartbeat, seizures or fits.",
-       "sha": "bf2d0a62166d8388"
+       "quote": "It's important to get medical advice if you take more than your prescribed dose of amitriptyline.",
+       "sha": "bccc3aac7d2734b2"
       }
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words"
+     "said": "a rule: words that are not person-first (“misused”)"
     },
     {
      "part": "but",
-     "text": "The review results might underestimate the situation for older individuals, who are generally more sensitive to anticholinergic effects.",
+     "text": "This mostly applies to people who attempt completed suicide, accounting for 82% of deaths by antidepressant poisoning.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "brueckle_2023",
-       "where": "Conclusion",
-       "quote": "Our results may even understate the situation in older individuals, who are generally more sensitive to anticholinergic effects.",
-       "sha": "8ffeedfe39c416a0"
+       "label": "F4",
+       "ref": "beckmann_2014",
+       "where": "Future perspective",
+       "quote": "amitriptyline, along with other TCAs, is the leading vehicle for completed suicide attempts, accounting for 82% of deaths by antidepressant poisoning.",
+       "sha": "ef4687e2193b1721"
       }
      ],
      "ok": true
     },
     {
      "part": "how1",
-     "text": "The NHS says taking too much amitriptyline can cause serious side effects such as a change in your heartbeat, seizures or fits.",
+     "text": "A review found amitriptyline has a narrow therapeutic window, with toxicity effects starting at 450 ng/ml.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "nhs_how-and-when-to-take-amitriptyline-for-p",
-       "where": "If you take too much",
-       "quote": "Taking too much amitriptyline can cause serious side effects such as a change in your heartbeat, seizures or fits.",
-       "sha": "bf2d0a62166d8388"
+       "label": "F3",
+       "ref": "beckmann_2014",
+       "where": "Future perspective",
+       "quote": "TCAs have a narrow therapeutic window. To be effective, plasma concentrations of 50–300 ng/ml are required, but toxicity effects start at approximately 450 ng/ml, with major toxicity occurring above 1000 ng/ml and death at about 2000–3000 ng/ml",
+       "sha": "ef4687e2193b1721"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "A 2014 review says toxicity starts at about 450 ng/ml and death occurs at about 2000–3000 ng/ml. It is the leading vehicle for completed suicide attempts.",
+     "text": "The NHS says to seek medical advice if taking more than the prescribed dose.",
      "rests_on": [
       {
-       "label": "F2",
-       "ref": "beckmann_2014",
-       "where": "Future perspective",
-       "quote": "TCAs have a narrow therapeutic window. To be effective, plasma concentrations of 50–300 ng/ml are required, but toxicity effects start at approximately 450 ng/ml, with major toxicity occurring above 1000 ng/ml and death at about 2000–3000 ng/ml",
-       "sha": "ef4687e2193b1721"
-      },
-      {
-       "label": "F3",
-       "ref": "beckmann_2014",
-       "where": "Future perspective",
-       "quote": "amitriptyline, along with other TCAs, is the leading vehicle for completed suicide attempts, accounting for 82% of deaths by antidepressant poisoning.",
-       "sha": "ef4687e2193b1721"
+       "label": "F5",
+       "ref": "nhs_how-and-when-to-take-amitriptyline-for-d",
+       "where": "If you take too much",
+       "quote": "It's important to get medical advice if you take more than your prescribed dose of amitriptyline.",
+       "sha": "bccc3aac7d2734b2"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "A 2023 review of trials in adults found common reactions include dry mouth, confusion, and hallucinations. It may understate risks for older people.",
+     "text": "A review found people taking amitriptyline have about seven times higher odds of experiencing anticholinergic adverse drug reactions.",
      "rests_on": [
-      {
-       "label": "DA",
-       "ref": "brueckle_2023",
-       "where": "Introduction",
-       "quote": "The objective of this multiple-indication systematic review and meta-analysis is thus to explore and quantify the frequency of ADRs associated with amitriptyline vs. placebo in randomized controlled trials (RCTs) of adults.",
-       "sha": "e4938d6be9cf8070"
-      },
       {
        "label": "F1",
        "ref": "brueckle_2023",
-       "where": "Introduction",
-       "quote": "Commonly observed adverse drug reactions (ADRs) associated with anticholinergic medicines such as amitriptyline are constipation, dry mouth, dry eyes, tachycardia, urinary retention, agitation, confusion, delirium, falls, hallucinations, and cognitive dysfunction.",
-       "sha": "4792ef46427e79a6"
+       "where": "Discussion",
+       "quote": "the odds of experiencing anticholinergic ADRs was about seven times higher overall.",
+       "sha": "c858826fcaf72cc8"
       }
      ],
      "ok": true
