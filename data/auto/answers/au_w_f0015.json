@@ -15,37 +15,131 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-22",
+  "on": "2026-11-28",
   "models": {
-   "reader": "groq:openai/gpt-oss-20b",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "groq:openai/gpt-oss-120b",
-   "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.6-flash",
-   "team": "team H2",
-   "reader_2": "groq:openai/gpt-oss-20b",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
+   "reader": "openrouter:openai/gpt-oss-120b",
+   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "checker": "openrouter:openai/gpt-6-luna",
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "openrouter:openai/gpt-oss-120b",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "44994483954",
-  "read_seconds": 100,
+  "run": "46176602938",
+  "read_by": {
+   "gpt-oss-120b": 11,
+   "gemini-3.1-flash-lite": 5
+  },
+  "read_seconds": 90,
   "from": {
-   "papers": 0,
+   "papers": 1,
    "summaries": 0,
    "official": 0
   },
-  "neurons": 34.8,
-  "seconds": 100
+  "neurons": 0.0,
+  "seconds": 165
  },
  "status": "none",
- "why": "no source that can be read gave a finding for this question (2 source(s) could not be fetched just now, 2 of them for want of time: tried again in the next run)",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The passage reports this finding in a meta-analysis of study participants; the sentence states it as a general fact about LSD.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gpt-oss-20b read from there",
-  "time": "2 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-120b read from there",
+  "read": "1 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.97, but 0.99, how1 0.86",
+  "check": "not accepted at try 2: a second reader did not accept short (The passage reports this finding in a meta-analysis of study participants; the sentence states it as a general fact about LSD.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+  "rules": "broken at try 3: short: how to prepare or take a drug (“dissolve”)"
  },
- "sources": [],
+ "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "hirschfeld_2023",
+    "type": "article-journal",
+    "title": "Dose-response relationships of LSD-induced subjective experiences in humans",
+    "author": [
+     {
+      "family": "Hirschfeld",
+      "given": "Tim"
+     },
+     {
+      "family": "Prugger",
+      "given": "Johanna"
+     },
+     {
+      "family": "Majić",
+      "given": "Tomislav"
+     },
+     {
+      "family": "Schmidt",
+      "given": "Timo T."
+     }
+    ],
+    "container-title": "Neuropsychopharmacology",
+    "issued": {
+     "date-parts": [
+      [
+       2023
+      ]
+     ]
+    },
+    "DOI": "10.1038/s41386-023-01588-2",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-11-28",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-11-28"
+     }
+    },
+    "volume": "48",
+    "issue": "11",
+    "page": "1602-1611",
+    "PMCID": "PMC10516880"
+   },
+   "doi": "10.1038/s41386-023-01588-2",
+   "pmcid": "PMC10516880",
+   "title": "Dose-response relationships of LSD-induced subjective experiences in humans",
+   "year": 2023,
+   "journal": "Neuropsychopharmacology : official publication of the American College of Neuropsychopharmacology",
+   "kind": "review",
+   "people": false,
+   "near": 0.774,
+   "money": [
+    "Open Access funding enabled and organized by Projekt DEAL.",
+    "The authors declare no competing interests."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Here we present the first meta-analysis establishing dose-response relationship estimates of the altered states of consciousness induced by LSD.",
+    "text": "a meta-analysis of dose-response relationships of LSD-induced subjective experiences in humans"
+   },
+   "findings": [
+    {
+     "passage": 19,
+     "where": "Discussion",
+     "quote": "The strongest dose-modulation was found for perceptual and imaginative changes followed by positively experienced dissolution of boundaries between self and surroundings",
+     "text": "The strongest dose-dependent changes induced by LSD are in perception and imagination, followed by the dissolution of boundaries between the self and surroundings.",
+     "id": "F1",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 18,
+     "where": "Discussion",
+     "quote": "the results reflect estimates on the variability of average effects in study samples based on doses of up to 200 µg, so the experiences of individual subjects may differ considerably.",
+     "text": "Individual experiences may differ significantly from the average effects estimated in the study samples.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
+   "tag": "A"
+  }
+ ],
  "parts": [],
  "complete": false,
  "missing": "",
@@ -97,6 +191,14 @@
    "why": "no source that can be read gave a finding for this question (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-22",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question (2 source(s) could not be fetched just now, 2 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -105,13 +207,25 @@
    "read": "full",
    "kind": "review",
    "at": "10.1038/s41386-023-01588-2",
-   "kept": 0,
+   "kept": 1,
    "thrown": [
     {
-     "kind": "text",
-     "text": "",
-     "quote": "",
-     "why": "no sentence"
+     "kind": "finding",
+     "text": "LSD effects increase in a sigmoid-like pattern and plateau at approximately 100 μg.",
+     "quote": "Most scales revealed a sigmoid-like increase of effects, with a plateauing at around 100 μg.",
+     "why": "it holds an amount or a time between uses"
+    },
+    {
+     "kind": "finding",
+     "text": "Visual phenomena from LSD begin to appear below 20 μg and reach about 10% of their maximum score at 20 μg.",
+     "quote": "visual phenomena (11-ASC: Audio-Visual Synesthesia, Complex and Elementary Imagery) show an x-axis intercept at around 10 μg, and at 20 μg reach around 10% of the maximum score.",
+     "why": "it holds an amount or a time between uses"
+    },
+    {
+     "kind": "limit",
+     "text": "The results may not apply to the general population or to recreational use because study participants are highly selected and the quality of recreational products is often unclear.",
+     "quote": "it should be noted that study samples are usually comprised of highly selected and well-prepared participants. For these reasons and because the quality and quantity of recreationally used products is",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
   },
@@ -124,8 +238,8 @@
    "thrown": [
     {
      "kind": "text",
-     "text": "Review paper on LSD and cardiovascular effects",
-     "quote": "LSD is a psychedelic agent that has been recognized as a Schedule 1 controlled substance by the United Nations since 1971. Most of the literature on the drug's effects has been based on research befor",
+     "text": "Review of LSD cardiovascular effects",
+     "quote": "LSD is absorbed from the gastrointestinal tract, and its actions start in 30 minutes, lasting for 6-12 hours.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -136,8 +250,7 @@
    "kind": "review",
    "at": "10.1002/advs.202413786",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
   },
   {
    "title": "Clinical Research on Lysergic Acid Diethylamide (LSD) in Psychiatry and Neuroscience",
@@ -145,11 +258,308 @@
    "kind": "review",
    "at": "10.3390/ph18040499",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
+  },
+  {
+   "title": "Therapeutic Potential of Psychedelic Compounds for Substance Use Disorders",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3390/ph17111484",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "A systematic review of the pharmacokinetics of classical serotonergic psychedelic compounds in healthy adult subjects",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1177/02698811261453938",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Psycholytic Therapy Using LSD: a Realist Review",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1002/brb3.71187",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Psychedelic Modulation of Excitation/Inhibition Balance: A Dual-Phase Neurodevelopmental Model",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1021/acschemneuro.5c00892",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Psychedelic Therapies for Comorbid Major Depressive Disorder and Chronic Pain: A Review of Putative Mechanisms of Action",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1002/prp2.70238",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Towards an understanding of psychedelic-induced neuroplasticity",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1038/s41386-022-01389-z",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "The Therapeutic Potential of Psychedelics in Treating Substance Use Disorders: A Review of Clinical Trials",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3390/medicina61020278",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Psychedelic use in Poland: prevalence, correlates and social attitudes",
+   "read": "full",
+   "kind": "other",
+   "at": "10.5114/ppn.2025.153566",
+   "kept": 0,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "Access to psychedelics in controlled therapeutic settings is limited, and the study did not record therapeutic or ceremonial use.",
+     "quote": "Psychedelics are criminalized in Poland, so access to them in controlled therapeutic settings is still limited. Consequently, the study did not record therapeutic or ceremonial use.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
+  },
+  {
+   "title": "LSD",
+   "read": "page",
+   "kind": "official",
+   "at": "https://adf.org.au/drug-facts/lsd/",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "LSD",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/lsd.html",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "LSD",
+   "read": "page",
+   "kind": "official",
+   "at": "https://thelevel.org.nz/drug-information/lsd",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "LSD",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.talktofrank.com/drug/lsd",
+   "kept": 0,
+   "thrown": []
   }
  ],
- "soft": "a source could not be fetched",
+ "plan": "the planner gave no plan that could be used: the writer chose the items itself",
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.9678,
+   "but": 0.9858,
+   "how1": 0.862
+  },
+  "scores_quotes_alone": {
+   "short": 0.8311,
+   "but": 0.9812,
+   "how1": 0.9616
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "LSD changes perception and imagination",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "hirschfeld_2023",
+       "where": "Discussion",
+       "quote": "The strongest dose-modulation was found for perceptual and imaginative changes followed by positively experienced dissolution of boundaries between self and surroundings",
+       "sha": "76672004f7030615"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage reports dose-dependent perceptual and imaginative changes in study participants within the studied dosage range; the sentence states this without those limits."
+    },
+    {
+     "part": "but",
+     "text": "Individual experiences may differ",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "hirschfeld_2023",
+       "where": "Discussion",
+       "quote": "the results reflect estimates on the variability of average effects in study samples based on doses of up to 200 µg, so the experiences of individual subjects may differ considerably.",
+       "sha": "b6540cc08dc7d56b"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "A 2023 meta-analysis of LSD in humans",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "hirschfeld_2023",
+       "where": "Abstract",
+       "quote": "Here we present the first meta-analysis establishing dose-response relationship estimates of the altered states of consciousness induced by LSD.",
+       "sha": "b212c8fb2d5fe048"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Found dose-dependent changes in perception",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "hirschfeld_2023",
+       "where": "Discussion",
+       "quote": "The strongest dose-modulation was found for perceptual and imaginative changes followed by positively experienced dissolution of boundaries between self and surroundings",
+       "sha": "76672004f7030615"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "LSD induces dose-dependent changes in perception and imagination.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "hirschfeld_2023",
+       "where": "Discussion",
+       "quote": "The strongest dose-modulation was found for perceptual and imaginative changes followed by positively experienced dissolution of boundaries between self and surroundings",
+       "sha": "76672004f7030615"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage reports this finding in a meta-analysis of study participants; the sentence states it as a general fact about LSD."
+    },
+    {
+     "part": "but",
+     "text": "Individual experiences may differ significantly from average effects.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "hirschfeld_2023",
+       "where": "Discussion",
+       "quote": "the results reflect estimates on the variability of average effects in study samples based on doses of up to 200 µg, so the experiences of individual subjects may differ considerably.",
+       "sha": "b6540cc08dc7d56b"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "A 2023 meta-analysis of LSD-induced subjective experiences in humans found these changes.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "hirschfeld_2023",
+       "where": "Abstract",
+       "quote": "Here we present the first meta-analysis establishing dose-response relationship estimates of the altered states of consciousness induced by LSD.",
+       "sha": "b212c8fb2d5fe048"
+      },
+      {
+       "label": "F1",
+       "ref": "hirschfeld_2023",
+       "where": "Discussion",
+       "quote": "The strongest dose-modulation was found for perceptual and imaginative changes followed by positively experienced dissolution of boundaries between self and surroundings",
+       "sha": "76672004f7030615"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "LSD changes perception and imagination, and can dissolve boundaries between self and surroundings.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "hirschfeld_2023",
+       "where": "Discussion",
+       "quote": "The strongest dose-modulation was found for perceptual and imaginative changes followed by positively experienced dissolution of boundaries between self and surroundings",
+       "sha": "76672004f7030615"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: how to prepare or take a drug (“dissolve”)"
+    },
+    {
+     "part": "but",
+     "text": "Individual experiences may differ significantly from the average effects.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "hirschfeld_2023",
+       "where": "Discussion",
+       "quote": "the results reflect estimates on the variability of average effects in study samples based on doses of up to 200 µg, so the experiences of individual subjects may differ considerably.",
+       "sha": "b6540cc08dc7d56b"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "A 2023 meta-analysis of dose-response relationships of LSD-induced subjective experiences in humans found these effects.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "hirschfeld_2023",
+       "where": "Abstract",
+       "quote": "Here we present the first meta-analysis establishing dose-response relationship estimates of the altered states of consciousness induced by LSD.",
+       "sha": "b212c8fb2d5fe048"
+      },
+      {
+       "label": "F1",
+       "ref": "hirschfeld_2023",
+       "where": "Discussion",
+       "quote": "The strongest dose-modulation was found for perceptual and imaginative changes followed by positively experienced dissolution of boundaries between self and surroundings",
+       "sha": "76672004f7030615"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
  "place": {
   "home": "new:LSD analogues (1P-LSD, AL-LAD)",
   "also": [
