@@ -20,32 +20,40 @@
   "on": "2026-11-28",
   "models": {
    "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer": "groq:qwen/qwen3.8-27b",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "openrouter:openai/gpt-oss-120b",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "46161812262",
-  "read_seconds": 75,
+  "run": "46163551465",
+  "read_by": {
+   "gemini-3.5-flash-lite": 2,
+   "gemini-3.1-flash-lite": 2,
+   "gpt-oss-20b": 1
+  },
+  "read_seconds": 22,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
   "neurons": 0.0,
-  "seconds": 143
+  "seconds": 114
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "the answer was not accepted: a further reader (gemini-3.6-flash) did not accept it: The sentence states as a general fact that there is little to no evidence, whereas the passage states that this was the conclusion of the authors of a 2022 systematic review.",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
-  "read": "11 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "6 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Reviews found no clear benefit for combination nicotine replacement therapy or reduction plans. The data allowed for no effect or a benefit, but results were uncertain.”: a further reader (gemini-3.5-flash-lite) did not accept it: The passages do not support the broad claim of 'no ",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.92, but 0.98, how1 0.70, how2 0.98",
-  "check": "short: NOT accepted: The vaping review reports an inconclusive result: the pooled estimate favored no or minimal support, and the confidence interval included both no effect and a possible benefit of combination NRT. It does not establish that NRT can help peop; but: accepted; how1: accepted; how2: accepted"
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes, nicotine replacement therapy can help people quit vaping nicotine.”: The vaping review reports an inconclusive result: the pooled estimate favored no or minimal support, and the confidence interval included both no effect and a possible benefit of combination NRT. It does not ",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 5 of 6; gemini-3.6-flash accepted 2 of 6",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.76, but 0.96, how1 0.59, how2 0.14, how3 0.35, how4 0.90",
+  "check": "short: NOT accepted: a further reader (gemini-3.6-flash) did not accept it: The sentence states as a general fact that there is little to no evidence, whereas the passage states that this was the conclusion of the authors of a 2022 systematic review.; but: accepted; how1: NOT accepted: a further reader (gemini-3.5-flash-lite) did not accept it: the passage does not state the review was a 2025 review (Klemperer 2025 is a study, not the review); how2: NOT accepted: a further reader (gemini-3.6-flash) did not accept it: The passage states that one very small study found greater quit rates (rather than stating as a general fact that the reduction intervention had higher quit rates), and it notes the 95% CI also incorporated higher quit rates in the minimal ; how3: NOT accepted: The passage says the use reduces withdrawal symptoms, including nicotine craving, but it does not identify the product as gum.; how4: NOT accepted: a further reader (gemini-3.6-flash) did not accept it: The passage specifies using at least 9 pieces per day 'for the first 6 weeks', but the sentence leaves out the word 'first'."
  },
  "sources": [
   {
@@ -149,44 +157,23 @@
     "Caponnetto 2023 was a trial of varenicline versus placebo, funded by GRAND (Global Research Award for Nicotine Dependence), an independently reviewed competitive grants programme funded by Pfizer Inc (USA). Pfizer is the manufacturer of Chantix/Champix (brand names for varenicline). This study was also funded by ECLAT Srl., which provides consultancy and develops, produces, and markets services and products in the field of combustion‐free devices as an alternative to traditional cigarettes. Rigotti 2024 studied cytisine versus placebo and was funded by Achieve Life Sciences, who are co‐developing a cytisine product called cytisinicline. Both Graham 2021 and investigated a text message programme ('This is Quitting') provided by the Truth Initiative, who also funded the studies.",
     "ARB's work on this review has been supported by Cancer Research UK Project Award funding. This is not deemed a conflict of interest."
    ],
-   "design": {
-    "passage": 2,
-    "where": "Abstract",
-    "quote": "To conduct a living systematic review assessing the benefits and harms of interventions to help people stop vaping compared to each other or to placebo or no intervention.",
-    "text": "a living systematic review assessing benefits and harms of interventions to help people stop vaping"
-   },
+   "design": null,
    "findings": [
     {
-     "passage": 91,
-     "where": "Results › Synthesis of results › Pharmacotherapy interventions versus controls › Combination NRT › Important outcomes",
-     "quote": "When pooled, the effect estimate indicated higher rates of quitting in the no/minimal support groups; however, the 95% CI also encompassed the potential for no effect and a benefit of combination NRT",
-     "text": "When pooled, the effect estimate indicated higher rates of quitting in the no/minimal support groups, but the 95% CI also encompassed the potential for no effect and a benefit of combination NRT.",
+     "passage": 138,
+     "where": "Discussion › Agreements and disagreements with other studies or reviews",
+     "quote": "The authors concluded that due to a paucity of evidence (only one study, also included in this review, was adequately powered) there was little to no evidence for effective vaping cessation strategies.",
+     "text": "There is little to no evidence that any intervention effectively helps people quit vaping.",
      "id": "F1",
-     "second_hand": ""
-    },
-    {
-     "passage": 91,
-     "where": "Results › Synthesis of results › Pharmacotherapy interventions versus controls › Combination NRT › Important outcomes",
-     "quote": "When the one study at high risk of bias was removed, the remaining study showed evidence of greater quit rates in the combination NRT arm, but with the 95% CI also incorporating no difference",
-     "text": "When the one study at high risk of bias was removed, the remaining study showed evidence of greater quit rates in the combination NRT arm, but with the 95% CI also incorporating no difference.",
-     "id": "F2",
-     "second_hand": "When the one study at high risk of bias was removed, the remaining study showed evidence of greater quit rates in the combination NRT arm, but with the 95% CI also incorporating no"
-    },
-    {
-     "passage": 106,
-     "where": "Results › Synthesis of results › Behavioural interventions versus minimal behavioural support › Nicotine/vaping reduction › Critical outcomes",
-     "quote": "This study reported vaping cessation at six months and found greater quit rates in those using the reduction intervention; however, the 95% CI was wide and also incorporated the possibility of no intervention effect and higher quit rates in the minimal support study arm",
-     "text": "This study reported vaping cessation at six months and found greater quit rates in those using the reduction intervention, but the 95% CI was wide and also incorporated the possibility of no intervention effect and higher quit rates in the minimal support study arm.",
-     "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "There is limited guidance on the best ways to stop using nicotine‐containing vapes (otherwise known as e‐cigarettes) and ensure long‐term abstinence, whilst minimising the risk of tobacco smoking and other unintended consequences.",
-     "text": "There is limited guidance on the best ways to stop using nicotine-containing vapes and ensure long-term abstinence while minimising the risk of tobacco smoking and other unintended consequences.",
+     "passage": 106,
+     "where": "Results › Synthesis of results › Behavioural interventions versus minimal behavioural support › Nicotine/vaping reduction › Critical outcomes",
+     "quote": "One very small study, judged to be at high risk of bias, compared a behavioural intervention reducing the nicotine concentration in vapes and reducing vaping behaviour to minimal support (referral to a tobacco quitline) (Sahr 2021).",
+     "text": "The behavioural nicotine‑reduction study is limited by a very small sample size and high risk of bias.",
      "id": "L1",
      "second_hand": ""
     }
@@ -301,25 +288,25 @@
      "passage": 103,
      "where": "Results › Synthesis of results › Pharmacotherapy interventions versus controls › Combination NRT › Important outcomes",
      "quote": "When pooled, the effect estimate indicated similar rates of quitting in the intervention and control groups; however, the 95% CI also encompassed the potential for both benefit and harm of combination NRT",
-     "text": "When pooled, the effect estimate indicated similar rates of quitting in the intervention and control groups; however, the 95% CI also encompassed the potential for both benefit and harm of combination NRT.",
-     "id": "F4",
+     "text": "Combination NRT showed similar rates of quitting in the intervention and control groups, but the confidence interval also included potential for both benefit and harm.",
+     "id": "F2",
      "second_hand": ""
     },
     {
      "passage": 121,
      "where": "Results › Synthesis of results › Behavioural interventions versus no/minimal behavioural support › Nicotine/vaping reduction › Critical outcomes",
      "quote": "This study reported vaping cessation at six months and found greater quit rates in those using the reduction intervention; however, the 95% CI was wide and also incorporated the possibility of no intervention effect and higher quit rates in the minimal support study arm",
-     "text": "This study reported vaping cessation at six months and found greater quit rates in those using the reduction intervention; however, the 95% CI was wide and also incorporated the possibility of no intervention effect and higher quit rates in the minimal support study arm.",
-     "id": "F5",
+     "text": "A reduction intervention compared to minimal support found greater quit rates at six months, but the confidence interval was wide and also incorporated the possibility of no intervention effect and higher quit rates in the minimal support study arm.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "There is limited guidance on how to stop using nicotine‐containing vapes (otherwise known as e‐cigarettes) and ensure long‐term abstinence, whilst minimising the risk of tobacco smoking and other unintended consequences.",
-     "text": "There is limited guidance on how to stop using nicotine-containing vapes and ensure long-term abstinence, whilst minimising the risk of tobacco smoking and other unintended consequences.",
+     "passage": 158,
+     "where": "Discussion › Limitations of the evidence included in the review",
+     "quote": "Overall, the evidence on interventions for quitting vaping demonstrates considerable uncertainty and more studies are needed to draw and strengthen conclusions.",
+     "text": "The overall evidence on interventions for quitting vaping demonstrates considerable uncertainty and more studies are needed to draw and strengthen conclusions.",
      "id": "L2",
      "second_hand": ""
     }
@@ -329,20 +316,24 @@
   {
    "read": "page",
    "ref": {
-    "id": "hse_advice-if-youve-tried-before",
+    "id": "nhs_about-varenicline",
     "type": "webpage",
-    "title": "Advice if you’ve tried to stop smoking before",
+    "title": "About varenicline",
     "author": [
      {
-      "literal": "Health Service Executive"
+      "literal": "NHS"
      }
     ],
     "issued": {
      "date-parts": [
-      []
+      [
+       2025,
+       1,
+       30
+      ]
      ]
     },
-    "URL": "https://www2.hse.ie/living-well/quit-smoking/get-help-to-quit/advice-if-youve-tried-before/",
+    "URL": "https://www.nhs.uk/medicines/varenicline/about-varenicline/",
     "accessed": {
      "date-parts": [
       [
@@ -358,41 +349,25 @@
      "verified_on": "2026-11-28"
     }
    },
-   "title": "Advice if you’ve tried to stop smoking before",
-   "year": null,
+   "title": "About varenicline",
+   "year": 2025,
    "kind": "official",
    "people": true,
-   "near": 0.61,
-   "name": "Health Service Executive",
-   "short": "Ireland's health service (HSE)",
+   "near": 0.68,
+   "name": "NHS",
+   "short": "the NHS",
    "tier": 1,
-   "address": "https://www2.hse.ie/living-well/quit-smoking/get-help-to-quit/advice-if-youve-tried-before/",
+   "address": "https://www.nhs.uk/medicines/varenicline/about-varenicline/",
    "money": [],
    "label": false,
    "design": null,
    "findings": [
     {
      "passage": 2,
-     "where": "Tips to quit smoking again",
-     "quote": "think about using nicotine replacement therapy (NRT); ask your GP about prescription treatments; try a different type of NRT or medicine if a type did not work before; use a fast-acting form of NRT at the same time as the nicotine patch or prescription medicine",
-     "text": "To stop smoking again, people can think about using nicotine replacement therapy, ask their GP about prescription treatments, try a different type of NRT or medicine if a type did not work before, or use a fast-acting form of NRT with a nicotine patch or prescription medicine.",
-     "id": "F6",
-     "second_hand": ""
-    },
-    {
-     "passage": 2,
-     "where": "Tips to quit smoking again",
-     "quote": "keep a smoking diary to learn patterns of when you smoke; think about your strengths and how you used them in a difficult situation before; plan different ways to avoid smoking; change your routine if you found certain times of the day hard; find healthy ways to deal with stress instead of smoking",
-     "text": "Other ways to try to stop smoking include keeping a smoking diary, thinking about personal strengths, planning different ways to avoid smoking, changing routines, and finding healthy ways to deal with stress.",
-     "id": "F7",
-     "second_hand": ""
-    },
-    {
-     "passage": 1,
-     "where": "Top of the page",
-     "quote": "Anyone can quit smoking with support.",
-     "text": "Anyone can quit smoking with support.",
-     "id": "F8",
+     "where": "Key facts",
+     "quote": "Varenicline, along with support such as counselling, should increase your chances of stopping.",
+     "text": "Varenicline combined with support like counselling should increase the chances of stopping smoking.",
+     "id": "F4",
      "second_hand": ""
     }
    ],
@@ -402,20 +377,24 @@
   {
    "read": "page",
    "ref": {
-    "id": "hse_contact",
+    "id": "label_nicotine-polacrilex",
     "type": "webpage",
-    "title": "Contact the Quit team to stop smoking",
+    "title": "Nicotine",
     "author": [
      {
-      "literal": "Health Service Executive"
+      "literal": "Amazon.com Services LLC"
      }
     ],
     "issued": {
      "date-parts": [
-      []
+      [
+       2026,
+       11,
+       16
+      ]
      ]
     },
-    "URL": "https://www2.hse.ie/living-well/quit-smoking/contact/",
+    "URL": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=634fbc8f-a0ab-4de6-9b01-623b4a4e2375",
     "accessed": {
      "date-parts": [
       [
@@ -429,52 +408,46 @@
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
      "verified_on": "2026-11-28"
-    }
+    },
+    "publisher": "DailyMed",
+    "genre": "Drug label"
    },
-   "title": "Contact the Quit team to stop smoking",
-   "year": null,
+   "title": "Nicotine",
+   "year": 2026,
    "kind": "official",
    "people": true,
-   "near": 0.596,
-   "name": "Health Service Executive",
-   "short": "Ireland's health service (HSE)",
+   "near": 0.616,
+   "name": "U.S. Food and Drug Administration",
+   "short": "the US label for nicotine",
    "tier": 1,
-   "address": "https://www2.hse.ie/living-well/quit-smoking/contact/",
+   "address": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=634fbc8f-a0ab-4de6-9b01-623b4a4e2375",
    "money": [],
-   "label": false,
+   "label": true,
    "design": null,
    "findings": [
     {
      "passage": 1,
-     "where": "Top of the page",
-     "quote": "You can contact a trained stop smoking advisor to support you. Freephone: 1800 201 203",
-     "text": "You can contact a trained stop smoking advisor to support you by calling Freephone 1800 201 203.",
-     "id": "F9",
+     "where": "Indications and usage",
+     "quote": "Use • reduces withdrawal symptoms, including nicotine craving, associated with quitting smoking",
+     "text": "Using nicotine gum reduces withdrawal symptoms and nicotine cravings associated with quitting smoking.",
+     "id": "F5",
      "second_hand": ""
     },
     {
      "passage": 3,
-     "where": "Other ways to contact us",
-     "quote": "find a local stop smoking clinic",
-     "text": "You can find a local stop smoking clinic.",
-     "id": "F10",
-     "second_hand": ""
-    },
-    {
-     "passage": 3,
-     "where": "Other ways to contact us",
-     "quote": "create a quit plan in the app and request a call",
-     "text": "You can create a quit plan in the app and request a call.",
-     "id": "F11",
+     "where": "Dosage and administration",
+     "quote": "to improve your chances of quitting, use at least 9 pieces per day for the first 6 weeks",
+     "text": "Using at least 9 pieces of nicotine gum per day for the first 6 weeks improves the chances of quitting.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 1,
-     "where": "Top of the page",
-     "quote": "The quit plan on our website is not available at the moment.",
-     "text": "The quit plan on the website is not available at the moment.",
+     "passage": 4,
+     "where": "Warnings",
+     "quote": "Try to stop smoking without using any nicotine replacement medicine. This medicine is believed to be safer than smoking. However, the risks to your child from this medicine are not fully known.",
+     "text": "The risks of using nicotine replacement medicine during pregnancy or while breast-feeding are not fully known.",
      "id": "L3",
      "second_hand": ""
     }
@@ -484,7 +457,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "specific proven interventions",
  "wanted": [
   {
    "doi": "10.1016/j.josat.2026.209966",
@@ -517,6 +490,14 @@
    "why": "the answer was not accepted: a further reader (gemini-3.5-flash-lite) did not accept it: The passages do not support the broad claim of 'no clear benefit for combination nicotine replacement therapy or reduction plans' as a summary conclusion, nor do they discuss reduction plans in those terms.",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-28",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -525,8 +506,33 @@
    "read": "full",
    "kind": "review",
    "at": "10.1002/14651858.cd016058.pub2",
-   "kept": 3,
-   "thrown": []
+   "kept": 1,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "living systematic review of interventions to stop vaping",
+     "quote": "There is limited guidance on the best ways to stop using nicotine‐containing vapes (otherwise known as e‐cigarettes) and ensure long‐term abstinence, whilst minimising the risk of tobacco smoking and ",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "finding",
+     "text": "Combination nicotine replacement therapy may increase vaping cessation rates, but the confidence interval also allows for no effect.",
+     "quote": "When pooled, the effect estimate indicated higher rates of quitting in the no/minimal support groups; however, the 95% CI also encompassed the potential for no effect and a benefit of combination NRT ",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "finding",
+     "text": "After excluding a high‑risk study, combination NRT still shows a possible benefit for quitting vaping, though the confidence interval includes no difference.",
+     "quote": "When the one study at high risk of bias was removed, the remaining study showed evidence of greater quit rates in the combination NRT arm, but with the 95% CI also incorporating no difference (RR 1.21",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "finding",
+     "text": "Reducing nicotine concentration in vapes may increase vaping cessation rates, but the evidence is very uncertain.",
+     "quote": "One very small study, judged to be at high risk of bias, compared a behavioural intervention reducing the nicotine concentration in vapes and reducing vaping behaviour to minimal support (referral to ",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "Interventions for quitting vaping",
@@ -541,7 +547,7 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.nhs.uk/medicines/varenicline/about-varenicline/",
-   "kept": 0,
+   "kept": 1,
    "thrown": []
   },
   {
@@ -557,71 +563,105 @@
    "read": "page",
    "kind": "official",
    "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=634fbc8f-a0ab-4de6-9b01-623b4a4e2375",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Advice if you’ve tried to stop smoking before",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www2.hse.ie/living-well/quit-smoking/get-help-to-quit/advice-if-youve-tried-before/",
-   "kept": 3,
-   "thrown": []
-  },
-  {
-   "title": "How and when to take varenicline",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.nhs.uk/medicines/varenicline/how-and-when-to-take-varenicline/",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Contact the Quit team to stop smoking",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www2.hse.ie/living-well/quit-smoking/contact/",
-   "kept": 3,
+   "kept": 2,
    "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "F6",
+   "F2",
+   "F3",
    "F1"
   ],
-  "direct": "Yes",
+  "direct": "",
   "but": [
-   "L1"
+   "L2"
   ],
   "how": [
    [
-    "F6",
-    "F7",
-    "F8"
+    "F2",
+    "F3"
    ],
    [
-    "DA",
-    "F1"
+    "F5",
+    "F6"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "specific proven interventions"
+ },
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    true,
+    ""
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    false,
+    "the passage does not state the review was a 2025 review (Klemperer 2025 is a study, not the review)"
+   ],
+   "how2": [
+    true,
+    ""
+   ],
+   "how3": [
+    true,
+    ""
+   ],
+   "how4": [
+    true,
+    ""
+   ]
+  },
+  "gemini:gemini-3.6-flash": {
+   "short": [
+    false,
+    "The sentence states as a general fact that there is little to no evidence, whereas the passage states that this was the conclusion of the authors of a 2022 systematic review."
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    true,
+    ""
+   ],
+   "how2": [
+    false,
+    "The passage states that one very small study found greater quit rates (rather than stating as a general fact that the reduction intervention had higher quit rates), and it notes the 95% CI also incorporated higher quit rates in the minimal "
+   ],
+   "how3": [
+    false,
+    "The passage refers to nicotine in general, not specifically nicotine gum."
+   ],
+   "how4": [
+    false,
+    "The passage specifies using at least 9 pieces per day 'for the first 6 weeks', but the sentence leaves out the word 'first'."
+   ]
+  }
  },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.9215,
-   "but": 0.9794,
-   "how1": 0.698,
-   "how2": 0.9786
+   "short": 0.7567,
+   "but": 0.9574,
+   "how1": 0.5857,
+   "how2": 0.1357,
+   "how3": 0.3451,
+   "how4": 0.9006
   },
   "scores_quotes_alone": {
-   "short": 0.7405,
-   "but": 0.9125,
-   "how1": 0.6576,
-   "how2": 0.977
+   "short": 0.2543,
+   "but": 0.8786,
+   "how1": 0.6308,
+   "how2": 0.4214,
+   "how3": 0.4975,
+   "how4": 0.508
   }
  },
  "tries": [
@@ -631,77 +671,86 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, nicotine replacement therapy can help people quit vaping.",
+     "text": "There is little to no evidence that any intervention effectively helps people quit vaping. Combination nicotine replacement therapy showed similar quit rates to control groups, with results that could include benefit or harm.",
      "rests_on": [
-      {
-       "label": "F6",
-       "ref": "hse_advice-if-youve-tried-before",
-       "where": "Tips to quit smoking again",
-       "quote": "think about using nicotine replacement therapy (NRT); ask your GP about prescription treatments; try a different type of NRT or medicine if a type did not work before; use a fast-acting form of NRT at the same time as the nicotine patch or prescription medicine",
-       "sha": "3e91193c7168ddd4"
-      },
       {
        "label": "F1",
        "ref": "butler_2025",
+       "where": "Discussion › Agreements and disagreements with other studies or reviews",
+       "quote": "The authors concluded that due to a paucity of evidence (only one study, also included in this review, was adequately powered) there was little to no evidence for effective vaping cessation strategies.",
+       "sha": "092e5443b8ec794c"
+      },
+      {
+       "label": "F2",
+       "ref": "butler_2025b",
        "where": "Results › Synthesis of results › Pharmacotherapy interventions versus controls › Combination NRT › Important outcomes",
-       "quote": "When pooled, the effect estimate indicated higher rates of quitting in the no/minimal support groups; however, the 95% CI also encompassed the potential for no effect and a benefit of combination NRT",
-       "sha": "97c371f6487f3a6f"
+       "quote": "When pooled, the effect estimate indicated similar rates of quitting in the intervention and control groups; however, the 95% CI also encompassed the potential for both benefit and harm of combination NRT",
+       "sha": "869594e999cdd06b"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The vaping evidence concerns combination NRT and is uncertain: it allows for a possible benefit but does not establish that NRT can help people quit vaping generally. The other passage is about stopping smoking."
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage presents the statement about little to no evidence as the conclusion of a 2022 review, rather than as an established fact."
     },
     {
      "part": "but",
-     "text": "There is limited guidance on the best ways to stop using nicotine-containing vapes.",
+     "text": "The evidence shows considerable uncertainty, and more studies are needed to draw and strengthen conclusions about what works.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "butler_2025",
-       "where": "Abstract",
-       "quote": "There is limited guidance on the best ways to stop using nicotine‐containing vapes (otherwise known as e‐cigarettes) and ensure long‐term abstinence, whilst minimising the risk of tobacco smoking and other unintended consequences.",
-       "sha": "fd8c79b1b5a28810"
+       "label": "L2",
+       "ref": "butler_2025b",
+       "where": "Discussion › Limitations of the evidence included in the review",
+       "quote": "Overall, the evidence on interventions for quitting vaping demonstrates considerable uncertainty and more studies are needed to draw and strengthen conclusions.",
+       "sha": "02633011d065d4b0"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage states that more studies are needed to draw and strengthen conclusions, but it does not include the phrase 'about what works'."
+    },
+    {
+     "part": "how1",
+     "text": "A 2025 review found combination nicotine replacement therapy had similar quit rates to controls, but the range of results included both benefit and harm.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "butler_2025b",
+       "where": "Results › Synthesis of results › Pharmacotherapy interventions versus controls › Combination NRT › Important outcomes",
+       "quote": "When pooled, the effect estimate indicated similar rates of quitting in the intervention and control groups; however, the 95% CI also encompassed the potential for both benefit and harm of combination NRT",
+       "sha": "869594e999cdd06b"
       }
      ],
      "ok": true
     },
     {
-     "part": "how1",
-     "text": "Ireland's health service says people can try nicotine replacement therapy or prescription treatments.",
+     "part": "how2",
+     "text": "The same review noted a reduction intervention had higher quit rates at six months, but the wide range of results also included no effect.",
      "rests_on": [
       {
-       "label": "F6",
-       "ref": "hse_advice-if-youve-tried-before",
-       "where": "Tips to quit smoking again",
-       "quote": "think about using nicotine replacement therapy (NRT); ask your GP about prescription treatments; try a different type of NRT or medicine if a type did not work before; use a fast-acting form of NRT at the same time as the nicotine patch or prescription medicine",
-       "sha": "3e91193c7168ddd4"
+       "label": "F3",
+       "ref": "butler_2025b",
+       "where": "Results › Synthesis of results › Behavioural interventions versus no/minimal behavioural support › Nicotine/vaping reduction › Critical outcomes",
+       "quote": "This study reported vaping cessation at six months and found greater quit rates in those using the reduction intervention; however, the 95% CI was wide and also incorporated the possibility of no intervention effect and higher quit rates in the minimal support study arm",
+       "sha": "8a606b7d03f59e41"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "The US label for nicotine says using gum reduces withdrawal symptoms and cravings associated with quitting smoking, not vaping.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "label_nicotine-polacrilex",
+       "where": "Indications and usage",
+       "quote": "Use • reduces withdrawal symptoms, including nicotine craving, associated with quitting smoking",
+       "sha": "36b23e9e7359d0df"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The advice is specifically for people trying to stop smoking again, not people generally."
-    },
-    {
-     "part": "how2",
-     "text": "A living systematic review assessed benefits and harms of interventions to help people stop vaping.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "butler_2025",
-       "where": "Abstract",
-       "quote": "To conduct a living systematic review assessing the benefits and harms of interventions to help people stop vaping compared to each other or to placebo or no intervention.",
-       "sha": "423c2ca9a1f4bf43"
-      },
-      {
-       "label": "F1",
-       "ref": "butler_2025",
-       "where": "Results › Synthesis of results › Pharmacotherapy interventions versus controls › Combination NRT › Important outcomes",
-       "quote": "When pooled, the effect estimate indicated higher rates of quitting in the no/minimal support groups; however, the 95% CI also encompassed the potential for no effect and a benefit of combination NRT",
-       "sha": "97c371f6487f3a6f"
-      }
-     ],
-     "ok": true
+     "said": "The passage does not specify gum; it says nicotine use reduces withdrawal symptoms, including craving, associated with quitting smoking."
     }
    ]
   },
@@ -711,86 +760,72 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, nicotine replacement therapy can help people quit vaping.",
+     "text": "A 2025 review found little to no evidence that any intervention helps people quit vaping. One study reported higher quit rates with a reduction plan, but the result was uncertain.",
      "rests_on": [
-      {
-       "label": "F6",
-       "ref": "hse_advice-if-youve-tried-before",
-       "where": "Tips to quit smoking again",
-       "quote": "think about using nicotine replacement therapy (NRT); ask your GP about prescription treatments; try a different type of NRT or medicine if a type did not work before; use a fast-acting form of NRT at the same time as the nicotine patch or prescription medicine",
-       "sha": "3e91193c7168ddd4"
-      },
       {
        "label": "F1",
        "ref": "butler_2025",
-       "where": "Results › Synthesis of results › Pharmacotherapy interventions versus controls › Combination NRT › Important outcomes",
-       "quote": "When pooled, the effect estimate indicated higher rates of quitting in the no/minimal support groups; however, the 95% CI also encompassed the potential for no effect and a benefit of combination NRT",
-       "sha": "97c371f6487f3a6f"
+       "where": "Discussion › Agreements and disagreements with other studies or reviews",
+       "quote": "The authors concluded that due to a paucity of evidence (only one study, also included in this review, was adequately powered) there was little to no evidence for effective vaping cessation strategies.",
+       "sha": "092e5443b8ec794c"
+      },
+      {
+       "label": "F3",
+       "ref": "butler_2025b",
+       "where": "Results › Synthesis of results › Behavioural interventions versus no/minimal behavioural support › Nicotine/vaping reduction › Critical outcomes",
+       "quote": "This study reported vaping cessation at six months and found greater quit rates in those using the reduction intervention; however, the 95% CI was wide and also incorporated the possibility of no intervention effect and higher quit rates in the minimal support study arm",
+       "sha": "8a606b7d03f59e41"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The evidence concerns combination NRT and is uncertain: the pooled estimate also allows no effect, and the possible benefit is not established for NRT generally."
+     "said": "The passage attributes the little-to-no-evidence conclusion to a 2022 review, not the 2025 review. The reduction-study result is supported."
     },
     {
      "part": "but",
-     "text": "There is limited guidance on the best ways to stop using nicotine-containing vapes.",
+     "text": "The evidence shows considerable uncertainty, and more studies are needed to draw and strengthen conclusions.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "butler_2025",
-       "where": "Abstract",
-       "quote": "There is limited guidance on the best ways to stop using nicotine‐containing vapes (otherwise known as e‐cigarettes) and ensure long‐term abstinence, whilst minimising the risk of tobacco smoking and other unintended consequences.",
-       "sha": "fd8c79b1b5a28810"
+       "label": "L2",
+       "ref": "butler_2025b",
+       "where": "Discussion › Limitations of the evidence included in the review",
+       "quote": "Overall, the evidence on interventions for quitting vaping demonstrates considerable uncertainty and more studies are needed to draw and strengthen conclusions.",
+       "sha": "02633011d065d4b0"
       }
      ],
      "ok": true
     },
     {
      "part": "how1",
-     "text": "Ireland's health service says people can try nicotine replacement therapy to stop smoking.",
+     "text": "A 2025 review found similar quit rates for combination nicotine replacement therapy and control groups, with results allowing for both benefit and harm.",
      "rests_on": [
       {
-       "label": "F6",
-       "ref": "hse_advice-if-youve-tried-before",
-       "where": "Tips to quit smoking again",
-       "quote": "think about using nicotine replacement therapy (NRT); ask your GP about prescription treatments; try a different type of NRT or medicine if a type did not work before; use a fast-acting form of NRT at the same time as the nicotine patch or prescription medicine",
-       "sha": "3e91193c7168ddd4"
-      },
-      {
-       "label": "F7",
-       "ref": "hse_advice-if-youve-tried-before",
-       "where": "Tips to quit smoking again",
-       "quote": "keep a smoking diary to learn patterns of when you smoke; think about your strengths and how you used them in a difficult situation before; plan different ways to avoid smoking; change your routine if you found certain times of the day hard; find healthy ways to deal with stress instead of smoking",
-       "sha": "3e91193c7168ddd4"
-      },
-      {
-       "label": "F8",
-       "ref": "hse_advice-if-youve-tried-before",
-       "where": "Top of the page",
-       "quote": "Anyone can quit smoking with support.",
-       "sha": "d6812857b7b9e498"
+       "label": "F2",
+       "ref": "butler_2025b",
+       "where": "Results › Synthesis of results › Pharmacotherapy interventions versus controls › Combination NRT › Important outcomes",
+       "quote": "When pooled, the effect estimate indicated similar rates of quitting in the intervention and control groups; however, the 95% CI also encompassed the potential for both benefit and harm of combination NRT",
+       "sha": "869594e999cdd06b"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "A living systematic review assessed benefits and harms of interventions to help people stop vaping.",
+     "text": "The US label for nicotine says using at least 9 pieces of gum daily for 6 weeks improves chances of quitting smoking.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "butler_2025",
-       "where": "Abstract",
-       "quote": "To conduct a living systematic review assessing the benefits and harms of interventions to help people stop vaping compared to each other or to placebo or no intervention.",
-       "sha": "423c2ca9a1f4bf43"
+       "label": "F5",
+       "ref": "label_nicotine-polacrilex",
+       "where": "Indications and usage",
+       "quote": "Use • reduces withdrawal symptoms, including nicotine craving, associated with quitting smoking",
+       "sha": "36b23e9e7359d0df"
       },
       {
-       "label": "F1",
-       "ref": "butler_2025",
-       "where": "Results › Synthesis of results › Pharmacotherapy interventions versus controls › Combination NRT › Important outcomes",
-       "quote": "When pooled, the effect estimate indicated higher rates of quitting in the no/minimal support groups; however, the 95% CI also encompassed the potential for no effect and a benefit of combination NRT",
-       "sha": "97c371f6487f3a6f"
+       "label": "F6",
+       "ref": "label_nicotine-polacrilex",
+       "where": "Dosage and administration",
+       "quote": "to improve your chances of quitting, use at least 9 pieces per day for the first 6 weeks",
+       "sha": "afd9e12db2b4cd4f"
       }
      ],
      "ok": true
@@ -803,91 +838,172 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, nicotine replacement therapy can help people quit vaping nicotine.",
+     "text": "There is little to no evidence that any intervention effectively helps people quit vaping. Combination nicotine replacement therapy showed similar quit rates to control groups, with possible benefit or harm.",
      "rests_on": [
-      {
-       "label": "F6",
-       "ref": "hse_advice-if-youve-tried-before",
-       "where": "Tips to quit smoking again",
-       "quote": "think about using nicotine replacement therapy (NRT); ask your GP about prescription treatments; try a different type of NRT or medicine if a type did not work before; use a fast-acting form of NRT at the same time as the nicotine patch or prescription medicine",
-       "sha": "3e91193c7168ddd4"
-      },
       {
        "label": "F1",
        "ref": "butler_2025",
+       "where": "Discussion › Agreements and disagreements with other studies or reviews",
+       "quote": "The authors concluded that due to a paucity of evidence (only one study, also included in this review, was adequately powered) there was little to no evidence for effective vaping cessation strategies.",
+       "sha": "092e5443b8ec794c"
+      },
+      {
+       "label": "F2",
+       "ref": "butler_2025b",
        "where": "Results › Synthesis of results › Pharmacotherapy interventions versus controls › Combination NRT › Important outcomes",
-       "quote": "When pooled, the effect estimate indicated higher rates of quitting in the no/minimal support groups; however, the 95% CI also encompassed the potential for no effect and a benefit of combination NRT",
-       "sha": "97c371f6487f3a6f"
+       "quote": "When pooled, the effect estimate indicated similar rates of quitting in the intervention and control groups; however, the 95% CI also encompassed the potential for both benefit and harm of combination NRT",
+       "sha": "869594e999cdd06b"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The vaping review reports an inconclusive result: the pooled estimate favored no or minimal support, and the confidence interval included both no effect and a possible benefit of combination NRT. It does not establish that NRT can help peop"
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The sentence states as a general fact that there is little to no evidence, whereas the passage states that this was the conclusion of the authors of a 2022 systematic review."
     },
     {
      "part": "but",
-     "text": "There is limited guidance on the best ways to stop using nicotine-containing vapes.",
+     "text": "The evidence shows considerable uncertainty, and more studies are needed to draw and strengthen conclusions.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "butler_2025",
-       "where": "Abstract",
-       "quote": "There is limited guidance on the best ways to stop using nicotine‐containing vapes (otherwise known as e‐cigarettes) and ensure long‐term abstinence, whilst minimising the risk of tobacco smoking and other unintended consequences.",
-       "sha": "fd8c79b1b5a28810"
+       "label": "L2",
+       "ref": "butler_2025b",
+       "where": "Discussion › Limitations of the evidence included in the review",
+       "quote": "Overall, the evidence on interventions for quitting vaping demonstrates considerable uncertainty and more studies are needed to draw and strengthen conclusions.",
+       "sha": "02633011d065d4b0"
       }
      ],
      "ok": true
     },
     {
      "part": "how1",
-     "text": "Ireland's health service says people can try nicotine replacement therapy or prescription treatments to quit smoking.",
+     "text": "A 2025 review found combination nicotine replacement therapy had similar quit rates to controls, but the range included both benefit and harm.",
      "rests_on": [
       {
-       "label": "F6",
-       "ref": "hse_advice-if-youve-tried-before",
-       "where": "Tips to quit smoking again",
-       "quote": "think about using nicotine replacement therapy (NRT); ask your GP about prescription treatments; try a different type of NRT or medicine if a type did not work before; use a fast-acting form of NRT at the same time as the nicotine patch or prescription medicine",
-       "sha": "3e91193c7168ddd4"
-      },
-      {
-       "label": "F7",
-       "ref": "hse_advice-if-youve-tried-before",
-       "where": "Tips to quit smoking again",
-       "quote": "keep a smoking diary to learn patterns of when you smoke; think about your strengths and how you used them in a difficult situation before; plan different ways to avoid smoking; change your routine if you found certain times of the day hard; find healthy ways to deal with stress instead of smoking",
-       "sha": "3e91193c7168ddd4"
-      },
-      {
-       "label": "F8",
-       "ref": "hse_advice-if-youve-tried-before",
-       "where": "Top of the page",
-       "quote": "Anyone can quit smoking with support.",
-       "sha": "d6812857b7b9e498"
+       "label": "F2",
+       "ref": "butler_2025b",
+       "where": "Results › Synthesis of results › Pharmacotherapy interventions versus controls › Combination NRT › Important outcomes",
+       "quote": "When pooled, the effect estimate indicated similar rates of quitting in the intervention and control groups; however, the 95% CI also encompassed the potential for both benefit and harm of combination NRT",
+       "sha": "869594e999cdd06b"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: the passage does not state the review was a 2025 review (Klemperer 2025 is a study, not the review)"
     },
     {
      "part": "how2",
-     "text": "A living systematic review assessed benefits and harms of interventions to help people stop vaping.",
+     "text": "The same review noted a reduction intervention had higher quit rates at six months, but the wide range allowed for no effect.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "butler_2025",
-       "where": "Abstract",
-       "quote": "To conduct a living systematic review assessing the benefits and harms of interventions to help people stop vaping compared to each other or to placebo or no intervention.",
-       "sha": "423c2ca9a1f4bf43"
-      },
-      {
-       "label": "F1",
-       "ref": "butler_2025",
-       "where": "Results › Synthesis of results › Pharmacotherapy interventions versus controls › Combination NRT › Important outcomes",
-       "quote": "When pooled, the effect estimate indicated higher rates of quitting in the no/minimal support groups; however, the 95% CI also encompassed the potential for no effect and a benefit of combination NRT",
-       "sha": "97c371f6487f3a6f"
+       "label": "F3",
+       "ref": "butler_2025b",
+       "where": "Results › Synthesis of results › Behavioural interventions versus no/minimal behavioural support › Nicotine/vaping reduction › Critical outcomes",
+       "quote": "This study reported vaping cessation at six months and found greater quit rates in those using the reduction intervention; however, the 95% CI was wide and also incorporated the possibility of no intervention effect and higher quit rates in the minimal support study arm",
+       "sha": "8a606b7d03f59e41"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage states that one very small study found greater quit rates (rather than stating as a general fact that the reduction intervention had higher quit rates), and it notes the 95% CI also incorporated higher quit rates in the minimal "
+    },
+    {
+     "part": "how3",
+     "text": "The US label for nicotine says gum reduces withdrawal symptoms and cravings for people quitting smoking.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "label_nicotine-polacrilex",
+       "where": "Indications and usage",
+       "quote": "Use • reduces withdrawal symptoms, including nicotine craving, associated with quitting smoking",
+       "sha": "36b23e9e7359d0df"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says the use reduces withdrawal symptoms, including nicotine craving, but it does not identify the product as gum."
+    },
+    {
+     "part": "how4",
+     "text": "The US label for nicotine says using at least 9 pieces of gum daily for 6 weeks improves quitting chances.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "label_nicotine-polacrilex",
+       "where": "Dosage and administration",
+       "quote": "to improve your chances of quitting, use at least 9 pieces per day for the first 6 weeks",
+       "sha": "afd9e12db2b4cd4f"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage specifies using at least 9 pieces per day 'for the first 6 weeks', but the sentence leaves out the word 'first'."
     }
    ]
+  }
+ ],
+ "dropped": [
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "A 2025 review found combination nicotine replacement therapy had similar quit rates to controls, but the range included both benefit and harm.",
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "butler_2025b",
+     "where": "Results › Synthesis of results › Pharmacotherapy interventions versus controls › Combination NRT › Important outcomes",
+     "quote": "When pooled, the effect estimate indicated similar rates of quitting in the intervention and control groups; however, the 95% CI also encompassed the potential for both benefit and harm of combination NRT",
+     "sha": "869594e999cdd06b"
+    }
+   ],
+   "by": "a further reader",
+   "said": "a further reader (gemini-3.5-flash-lite) did not accept it: the passage does not state the review was a 2025 review (Klemperer 2025 is a study, not the review)"
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "The same review noted a reduction intervention had higher quit rates at six months, but the wide range allowed for no effect.",
+   "rests_on": [
+    {
+     "label": "F3",
+     "ref": "butler_2025b",
+     "where": "Results › Synthesis of results › Behavioural interventions versus no/minimal behavioural support › Nicotine/vaping reduction › Critical outcomes",
+     "quote": "This study reported vaping cessation at six months and found greater quit rates in those using the reduction intervention; however, the 95% CI was wide and also incorporated the possibility of no intervention effect and higher quit rates in the minimal support study arm",
+     "sha": "8a606b7d03f59e41"
+    }
+   ],
+   "by": "a further reader",
+   "said": "a further reader (gemini-3.6-flash) did not accept it: The passage states that one very small study found greater quit rates (rather than stating as a general fact that the reduction intervention had higher quit rates), and it notes the 95% CI also incorporated higher quit rates in the minimal "
+  },
+  {
+   "try": 3,
+   "part": "how3",
+   "text": "The US label for nicotine says gum reduces withdrawal symptoms and cravings for people quitting smoking.",
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "label_nicotine-polacrilex",
+     "where": "Indications and usage",
+     "quote": "Use • reduces withdrawal symptoms, including nicotine craving, associated with quitting smoking",
+     "sha": "36b23e9e7359d0df"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage says the use reduces withdrawal symptoms, including nicotine craving, but it does not identify the product as gum."
+  },
+  {
+   "try": 3,
+   "part": "how4",
+   "text": "The US label for nicotine says using at least 9 pieces of gum daily for 6 weeks improves quitting chances.",
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "label_nicotine-polacrilex",
+     "where": "Dosage and administration",
+     "quote": "to improve your chances of quitting, use at least 9 pieces per day for the first 6 weeks",
+     "sha": "afd9e12db2b4cd4f"
+    }
+   ],
+   "by": "a further reader",
+   "said": "a further reader (gemini-3.6-flash) did not accept it: The passage specifies using at least 9 pieces per day 'for the first 6 weeks', but the sentence leaves out the word 'first'."
   }
  ],
  "place": {
