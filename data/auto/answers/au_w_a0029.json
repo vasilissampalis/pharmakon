@@ -21,113 +21,42 @@
   "on": "2026-11-29",
   "models": {
    "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "groq:openai/gpt-oss-120b",
-   "team": "team B",
-   "reader_2": "groq:openai/gpt-oss-20b",
-   "reader_3": "openrouter:openai/gpt-oss-120b"
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "openrouter:openai/gpt-oss-120b",
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
   "run": "46208042125",
   "read_by": {
    "llama-4-scout-17b-16e-instruct": 4,
    "gpt-oss-120b": 2
   },
-  "read_seconds": 58,
+  "read_seconds": 123,
   "from": {
-   "papers": 2,
+   "papers": 1,
    "summaries": 0,
-   "official": 2
+   "official": 1
   },
-  "neurons": 519.7,
-  "seconds": 71
+  "neurons": 220.0,
+  "seconds": 168
  },
  "status": "none",
- "why": "no draft passed: broken at try 3: short: making an effect stronger (“intensify the effects”); but: a clinical word where an everyday one exists (“contraindicated”): say it plainly",
+ "why": "about mixing drugs: written, but it does not meet the stricter bar for such an answer (no further reader read it): no answer yet",
  "gates": {
-  "read": "6 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "rules": "broken at try 3: short: making an effect stronger (“intensify the effects”); but: a clinical word where an everyday one exists (“contraindicated”): say it plainly"
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): llama-4-scout-17b-16e-instruct read from there",
+  "read": "6 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "rules": "broken at try 2: short: making an effect stronger (“intensify the effects”); how1: making an effect stronger (“intensify effects”); written again, then nothing against it",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.20, but 0.03, how1 0.33, how2 0.92",
+  "but": "the writer's But was not accepted (The passage says future studies may consider the advantages of standardizing symptom rating scales and therapy styles; it does not say the answer is not standar): the code wrote the But itself, from what this answer rests on",
+  "check": "every sentence kept was accepted by the second reader (openrouter:openai/gpt-6-luna); 1 How-do-we-know line(s) dropped",
+  "checked": "set beside the checked claims of the same page: nothing against them",
+  "stakes": "about mixing drugs: the stricter bar for such an answer: NOT met: no further reader read it"
  },
  "sources": [
-  {
-   "read": "full",
-   "ref": {
-    "id": "fonseka_2023",
-    "type": "article-journal",
-    "title": "Therapeutic role of psilocybin and 3,4-methylenedioxymethamphetamine in trauma: A literature review",
-    "author": [
-     {
-      "family": "Fonseka",
-      "given": "Lakshan N"
-     },
-     {
-      "family": "Woo",
-      "given": "Benjamin KP"
-     }
-    ],
-    "container-title": "World Journal of Psychiatry",
-    "issued": {
-     "date-parts": [
-      [
-       2023
-      ]
-     ]
-    },
-    "DOI": "10.5498/wjp.v13.i5.182",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-29",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-11-29"
-     }
-    },
-    "volume": "13",
-    "issue": "5",
-    "page": "182-190",
-    "PMCID": "PMC10251361"
-   },
-   "doi": "10.5498/wjp.v13.i5.182",
-   "pmcid": "PMC10251361",
-   "title": "Therapeutic role of psilocybin and 3,4-methylenedioxymethamphetamine in trauma: A literature review",
-   "year": 2023,
-   "journal": "World journal of psychiatry",
-   "kind": "review",
-   "people": false,
-   "near": 0.727,
-   "money": [],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "The present review focuses on psilocybin and MDMA in psychedelic-assisted therapy (PAT), as these studies compose most of the literature pool.",
-    "text": "literature review"
-   },
-   "findings": [
-    {
-     "passage": 22,
-     "where": "FUTURE DIRECTIONS › Dual therapy",
-     "quote": "In this scenario, MDMA would likely be used first as it has a larger influence on building therapeutic alliance.",
-     "text": "MDMA may be used first to build therapeutic alliance before using psilocybin.",
-     "id": "F1",
-     "second_hand": ""
-    }
-   ],
-   "limits": [
-    {
-     "passage": 25,
-     "where": "CONCLUSION",
-     "quote": "Future studies may consider the advantages of a standardized approach to symptom rating scales, therapy styles, and assessment of adverse drug reactions.",
-     "text": "The paper notes the need for standardization in symptom rating scales, therapy styles, and assessment of adverse drug reactions.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
-   "tag": "A"
-  },
   {
    "read": "full",
    "ref": {
@@ -195,15 +124,15 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "The aim of this review is to examine the emerging evidence‑based data with regards to the therapeutic treatment of SUDs with the psychedelic compounds psilocybin, ketamine, lysergic acid diethylamide (LSD), 3,4‑methylenedioxymethamphetamine (MDMA), ayahuasca, ibogaine and peyote.",
-    "text": "review of emerging evidence on psychedelic compounds for substance use disorders"
+    "quote": "The aim of this review is to examine the emerging evidence-based data with regards to the therapeutic treatment of SUDs with the psychedelic compounds psilocybin, ketamine, lysergic acid diethylamide (LSD), 3,4-methylenedioxymethamphetamine (MDMA), ayahuasca, ibogaine and peyote.",
+    "text": "Review of psychedelic compounds for substance use disorders"
    },
    "findings": [
     {
      "passage": 24,
      "where": "6. Safety Considerations of Psychedelic Therapy",
-     "quote": "psilocybin, DMT and LSD have all demonstrated a transient increase in blood pressure and heart rate during the active portion of the experience which may exclude those with certain cardiovascular diagnoses.",
-     "text": "Psilocybin causes a transient increase in blood pressure and heart rate during its active phase, which may exclude people with certain cardiovascular diagnoses.",
+     "quote": "Specifically, psilocybin, DMT and LSD have all demonstrated a transient increase in blood pressure and heart rate during the active portion of the experience which may exclude those with certain cardiovascular diagnoses.",
+     "text": "Psilocybin causes a transient increase in blood pressure and heart rate, which may exclude people with certain cardiovascular diagnoses.",
      "id": "F2",
      "second_hand": ""
     },
@@ -213,14 +142,6 @@
      "quote": "MDMA, while sharing the same cardiovascular and mental health contraindications as",
      "text": "MDMA shares the same cardiovascular and mental health contraindications as psilocybin.",
      "id": "F3",
-     "second_hand": ""
-    },
-    {
-     "passage": 24,
-     "where": "6. Safety Considerations of Psychedelic Therapy",
-     "quote": "these compounds are strongly contraindicated for individuals with a personal or family history of psychosis, schizophrenia and bipolar disorders as they have the potential to make these conditions manifest or worsen.",
-     "text": "Both psilocybin and MDMA are strongly contraindicated for people with a personal or family history of psychosis, schizophrenia, or bipolar disorder.",
-     "id": "F4",
      "second_hand": ""
     }
    ],
@@ -281,85 +202,83 @@
      "where": "Mixing with other drugs",
      "quote": "MDMA and cannabis/nitrous oxide/LSD/psilocybin (magic mushrooms): can intensify the effects of these drugs, leading to heightened psychedelic experiences, anxiety, confusion, paranoia, or nausea.",
      "text": "MDMA and psilocybin can intensify the effects of these drugs, leading to heightened psychedelic experiences, anxiety, confusion, paranoia, or nausea.",
-     "id": "F5",
+     "id": "F4",
      "second_hand": ""
     }
    ],
    "limits": [],
    "tag": "C"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "adf_mda",
-    "type": "webpage",
-    "title": "MDA",
-    "author": [
-     {
-      "literal": "Alcohol and Drug Foundation"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      [
-       2021
-      ]
-     ]
-    },
-    "URL": "https://adf.org.au/drug-facts/mda/",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       11,
-       29
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-29"
-    }
-   },
-   "title": "MDA",
-   "year": 2021,
-   "kind": "official",
-   "people": true,
-   "near": 0.637,
-   "name": "Alcohol and Drug Foundation",
-   "short": "Australia's Alcohol and Drug Foundation",
-   "tier": 2,
-   "address": "https://adf.org.au/drug-facts/mda/",
-   "money": [],
-   "label": false,
-   "design": null,
-   "findings": [
-    {
-     "passage": 12,
-     "where": "Overdose / Mixing with other drugs",
-     "quote": "Mixing MDA with other drugs can have unpredictable effects and increase the risk of harm.",
-     "text": "Mixing MDA with other drugs can have unpredictable effects and increase the risk of harm.",
-     "id": "F6",
-     "second_hand": ""
-    }
-   ],
-   "limits": [
-    {
-     "passage": 21,
-     "where": "Long term effects",
-     "quote": "The long-term effects of MDA are not as well understood as MDMA.",
-     "text": "The long-term effects of MDA are not as well understood as MDMA.",
-     "id": "L2",
-     "second_hand": ""
-    }
-   ],
-   "tag": "D"
   }
  ],
- "parts": [],
+ "parts": [
+  {
+   "part": "short",
+   "text": "No, combining psilocybin and MDMA can lead to heightened psychedelic experiences, anxiety, confusion, paranoia, or nausea.",
+   "uses": [
+    "F4",
+    "F3"
+   ],
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "adf_mdma",
+     "where": "Mixing with other drugs",
+     "quote": "MDMA and cannabis/nitrous oxide/LSD/psilocybin (magic mushrooms): can intensify the effects of these drugs, leading to heightened psychedelic experiences, anxiety, confusion, paranoia, or nausea.",
+     "sha": "a1dc366050d44900"
+    },
+    {
+     "label": "F3",
+     "ref": "valdez_2024",
+     "where": "6. Safety Considerations of Psychedelic Therapy",
+     "quote": "MDMA, while sharing the same cardiovascular and mental health contraindications as",
+     "sha": "aeeb61dc7413b6db"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "This rests on 1 review and 1 official page.",
+   "uses": [
+    "DB",
+    "F4"
+   ],
+   "fixed": true,
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "valdez_2024",
+     "where": "Abstract",
+     "quote": "The aim of this review is to examine the emerging evidence-based data with regards to the therapeutic treatment of SUDs with the psychedelic compounds psilocybin, ketamine, lysergic acid diethylamide (LSD), 3,4-methylenedioxymethamphetamine (MDMA), ayahuasca, ibogaine and peyote.",
+     "sha": "a68a2191c9da62e5"
+    },
+    {
+     "label": "F4",
+     "ref": "adf_mdma",
+     "where": "Mixing with other drugs",
+     "quote": "MDMA and cannabis/nitrous oxide/LSD/psilocybin (magic mushrooms): can intensify the effects of these drugs, leading to heightened psychedelic experiences, anxiety, confusion, paranoia, or nausea.",
+     "sha": "a1dc366050d44900"
+    }
+   ]
+  },
+  {
+   "part": "how1",
+   "text": "Australia's Alcohol and Drug Foundation says combining these drugs can cause adverse effects.",
+   "uses": [
+    "F4"
+   ],
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "adf_mdma",
+     "where": "Mixing with other drugs",
+     "quote": "MDMA and cannabis/nitrous oxide/LSD/psilocybin (magic mushrooms): can intensify the effects of these drugs, leading to heightened psychedelic experiences, anxiety, confusion, paranoia, or nausea.",
+     "sha": "a1dc366050d44900"
+    }
+   ]
+  }
+ ],
  "complete": false,
- "missing": "long‑term safety of repeated combined use",
+ "missing": "long-term effects and specific conditions",
  "wanted": [
   {
    "doi": "10.1007/s00213-022-06083-y",
@@ -385,6 +304,14 @@
    "why": "no draft passed: broken at try 3: short: making an effect stronger (“intensify effects”); how1: making an effect stronger (“intensifies effects”)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-29",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: broken at try 3: short: making an effect stronger (“intensify the effects”); but: a clinical word where an everyday one exists (“contraindicated”): say it plainly",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -394,7 +321,14 @@
    "kind": "review",
    "at": "10.3390/ph18010130",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "review article summarizing mechanisms and clinical trials of psychedelics",
+     "quote": "This review explores the mechanisms underlying psychedelics’ effects, focusing on their ability to modulate brain connectivity and neural circuit activity... The most relevant clinical trials of 3,4-m",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "Therapeutic role of psilocybin and 3,4-methylenedioxymethamphetamine in trauma: A literature review",
@@ -416,8 +350,21 @@
    "read": "full",
    "kind": "review",
    "at": "10.3390/ph17111484",
-   "kept": 3,
-   "thrown": []
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "Evidence on MDMA for substance use disorders is limited.",
+     "quote": "While much of the attention is focused on MDMA-assisted therapy for PTSD, research into its potential for SUDs continues in the background.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "Safety data exclude people with personal or family history of psychosis, schizophrenia, or bipolar disorders.",
+     "quote": "Current clinical trials actively exclude such patients.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Psilocybin for Mental Health and Addiction: What You Need To Know",
@@ -440,7 +387,7 @@
    "read": "page",
    "kind": "official",
    "at": "https://adf.org.au/drug-facts/mda/",
-   "kept": 1,
+   "kept": 2,
    "thrown": [
     {
      "kind": "finding",
@@ -453,28 +400,23 @@
  ],
  "plan": {
   "short": [
-   "F5",
-   "F1"
+   "F4",
+   "F3"
   ],
-  "direct": "It depends",
+  "direct": "No",
   "but": [
-   "F4"
+   "L1"
   ],
   "how": [
    [
-    "F5"
-   ],
-   [
-    "DA",
-    "F1"
-   ],
-   [
-    "DB",
-    "F3",
     "F4"
+   ],
+   [
+    "F3",
+    "F2"
    ]
   ],
-  "unanswered": "long‑term safety of repeated combined use"
+  "unanswered": "long‑term safety data"
  },
  "tries": [
   {
@@ -483,49 +425,47 @@
    "parts": [
     {
      "part": "short",
-     "text": "It depends. Australia's Alcohol and Drug Foundation says MDMA and psilocybin can intensify effects, leading to anxiety or nausea.",
+     "text": "No, combining psilocybin and MDMA can intensify effects, leading to anxiety or nausea. They share cardiovascular contraindications.",
      "rests_on": [
       {
-       "label": "F5",
+       "label": "F4",
        "ref": "adf_mdma",
        "where": "Mixing with other drugs",
        "quote": "MDMA and cannabis/nitrous oxide/LSD/psilocybin (magic mushrooms): can intensify the effects of these drugs, leading to heightened psychedelic experiences, anxiety, confusion, paranoia, or nausea.",
        "sha": "a1dc366050d44900"
       },
       {
-       "label": "F1",
-       "ref": "fonseka_2023",
-       "where": "FUTURE DIRECTIONS › Dual therapy",
-       "quote": "In this scenario, MDMA would likely be used first as it has a larger influence on building therapeutic alliance.",
-       "sha": "952244dfd601c040"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: making an effect stronger (“intensify effects”)"
-    },
-    {
-     "part": "but",
-     "text": "Both are contraindicated for people with a history of psychosis, schizophrenia, or bipolar disorder.",
-     "rests_on": [
-      {
-       "label": "F4",
+       "label": "F3",
        "ref": "valdez_2024",
        "where": "6. Safety Considerations of Psychedelic Therapy",
-       "quote": "these compounds are strongly contraindicated for individuals with a personal or family history of psychosis, schizophrenia and bipolar disorders as they have the potential to make these conditions manifest or worsen.",
+       "quote": "MDMA, while sharing the same cardiovascular and mental health contraindications as",
        "sha": "aeeb61dc7413b6db"
       }
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: a clinical word where an everyday one exists (“contraindicated”): say it plainly"
+     "said": "a rule: making an effect stronger (“intensify effects”); a clinical word where an everyday one exists (“cardiovascular”): say it plainly"
+    },
+    {
+     "part": "but",
+     "text": "The answer may lack standardization in symptom rating scales and assessment of adverse reactions.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "fonseka_2023",
+       "where": "CONCLUSION",
+       "quote": "Future studies may consider the advantages of a standardized approach to symptom rating scales, therapy styles, and assessment of adverse drug reactions.",
+       "sha": "d0faac24b2c60a7c"
+      }
+     ],
+     "ok": true
     },
     {
      "part": "how1",
      "text": "Australia's Alcohol and Drug Foundation says combining MDMA and psilocybin intensifies effects.",
      "rests_on": [
       {
-       "label": "F5",
+       "label": "F4",
        "ref": "adf_mdma",
        "where": "Mixing with other drugs",
        "quote": "MDMA and cannabis/nitrous oxide/LSD/psilocybin (magic mushrooms): can intensify the effects of these drugs, leading to heightened psychedelic experiences, anxiety, confusion, paranoia, or nausea.",
@@ -538,36 +478,8 @@
     },
     {
      "part": "how2",
-     "text": "A 2023 literature review found MDMA may be used before psilocybin in therapy.",
+     "text": "A 2024 review found psilocybin and MDMA share cardiovascular contraindications.",
      "rests_on": [
-      {
-       "label": "DA",
-       "ref": "fonseka_2023",
-       "where": "Abstract",
-       "quote": "The present review focuses on psilocybin and MDMA in psychedelic-assisted therapy (PAT), as these studies compose most of the literature pool.",
-       "sha": "8e11b660ab11d561"
-      },
-      {
-       "label": "F1",
-       "ref": "fonseka_2023",
-       "where": "FUTURE DIRECTIONS › Dual therapy",
-       "quote": "In this scenario, MDMA would likely be used first as it has a larger influence on building therapeutic alliance.",
-       "sha": "952244dfd601c040"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "A 2024 review of psychedelic compounds for substance use disorders found shared contraindications.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "valdez_2024",
-       "where": "Abstract",
-       "quote": "The aim of this review is to examine the emerging evidence‑based data with regards to the therapeutic treatment of SUDs with the psychedelic compounds psilocybin, ketamine, lysergic acid diethylamide (LSD), 3,4‑methylenedioxymethamphetamine (MDMA), ayahuasca, ibogaine and peyote.",
-       "sha": "a68a2191c9da62e5"
-      },
       {
        "label": "F3",
        "ref": "valdez_2024",
@@ -576,10 +488,10 @@
        "sha": "aeeb61dc7413b6db"
       },
       {
-       "label": "F4",
+       "label": "F2",
        "ref": "valdez_2024",
        "where": "6. Safety Considerations of Psychedelic Therapy",
-       "quote": "these compounds are strongly contraindicated for individuals with a personal or family history of psychosis, schizophrenia and bipolar disorders as they have the potential to make these conditions manifest or worsen.",
+       "quote": "Specifically, psilocybin, DMT and LSD have all demonstrated a transient increase in blood pressure and heart rate during the active portion of the experience which may exclude those with certain cardiovascular diagnoses.",
        "sha": "aeeb61dc7413b6db"
       }
      ],
@@ -593,88 +505,14 @@
    "parts": [
     {
      "part": "short",
-     "text": "It depends. Combining psilocybin and MDMA can intensify effects, leading to anxiety or nausea.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "adf_mdma",
-       "where": "Mixing with other drugs",
-       "quote": "MDMA and cannabis/nitrous oxide/LSD/psilocybin (magic mushrooms): can intensify the effects of these drugs, leading to heightened psychedelic experiences, anxiety, confusion, paranoia, or nausea.",
-       "sha": "a1dc366050d44900"
-      },
-      {
-       "label": "F1",
-       "ref": "fonseka_2023",
-       "where": "FUTURE DIRECTIONS › Dual therapy",
-       "quote": "In this scenario, MDMA would likely be used first as it has a larger influence on building therapeutic alliance.",
-       "sha": "952244dfd601c040"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: making an effect stronger (“intensify effects”)"
-    },
-    {
-     "part": "but",
-     "text": "This holds for people with a history of psychosis, schizophrenia, or bipolar disorder.",
+     "text": "No, combining psilocybin and MDMA can lead to heightened psychedelic experiences, anxiety, confusion, paranoia, or nausea. They can intensify the effects of these drugs.",
      "rests_on": [
       {
        "label": "F4",
-       "ref": "valdez_2024",
-       "where": "6. Safety Considerations of Psychedelic Therapy",
-       "quote": "these compounds are strongly contraindicated for individuals with a personal or family history of psychosis, schizophrenia and bipolar disorders as they have the potential to make these conditions manifest or worsen.",
-       "sha": "aeeb61dc7413b6db"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Australia's Alcohol and Drug Foundation says combining these drugs can intensify effects.",
-     "rests_on": [
-      {
-       "label": "F5",
        "ref": "adf_mdma",
        "where": "Mixing with other drugs",
        "quote": "MDMA and cannabis/nitrous oxide/LSD/psilocybin (magic mushrooms): can intensify the effects of these drugs, leading to heightened psychedelic experiences, anxiety, confusion, paranoia, or nausea.",
        "sha": "a1dc366050d44900"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: making an effect stronger (“intensify effects”)"
-    },
-    {
-     "part": "how2",
-     "text": "A 2023 review of psilocybin and MDMA in therapy found MDMA may be used first.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "fonseka_2023",
-       "where": "Abstract",
-       "quote": "The present review focuses on psilocybin and MDMA in psychedelic-assisted therapy (PAT), as these studies compose most of the literature pool.",
-       "sha": "8e11b660ab11d561"
-      },
-      {
-       "label": "F1",
-       "ref": "fonseka_2023",
-       "where": "FUTURE DIRECTIONS › Dual therapy",
-       "quote": "In this scenario, MDMA would likely be used first as it has a larger influence on building therapeutic alliance.",
-       "sha": "952244dfd601c040"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "A 2024 review of psychedelic compounds for substance use disorders found they share cardiovascular contraindications.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "valdez_2024",
-       "where": "Abstract",
-       "quote": "The aim of this review is to examine the emerging evidence‑based data with regards to the therapeutic treatment of SUDs with the psychedelic compounds psilocybin, ketamine, lysergic acid diethylamide (LSD), 3,4‑methylenedioxymethamphetamine (MDMA), ayahuasca, ibogaine and peyote.",
-       "sha": "a68a2191c9da62e5"
       },
       {
        "label": "F3",
@@ -682,40 +520,6 @@
        "where": "6. Safety Considerations of Psychedelic Therapy",
        "quote": "MDMA, while sharing the same cardiovascular and mental health contraindications as",
        "sha": "aeeb61dc7413b6db"
-      },
-      {
-       "label": "F4",
-       "ref": "valdez_2024",
-       "where": "6. Safety Considerations of Psychedelic Therapy",
-       "quote": "these compounds are strongly contraindicated for individuals with a personal or family history of psychosis, schizophrenia and bipolar disorders as they have the potential to make these conditions manifest or worsen.",
-       "sha": "aeeb61dc7413b6db"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "It depends. Australia's Alcohol and Drug Foundation says MDMA and psilocybin can intensify the effects of these drugs.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "adf_mdma",
-       "where": "Mixing with other drugs",
-       "quote": "MDMA and cannabis/nitrous oxide/LSD/psilocybin (magic mushrooms): can intensify the effects of these drugs, leading to heightened psychedelic experiences, anxiety, confusion, paranoia, or nausea.",
-       "sha": "a1dc366050d44900"
-      },
-      {
-       "label": "F1",
-       "ref": "fonseka_2023",
-       "where": "FUTURE DIRECTIONS › Dual therapy",
-       "quote": "In this scenario, MDMA would likely be used first as it has a larger influence on building therapeutic alliance.",
-       "sha": "952244dfd601c040"
       }
      ],
      "ok": false,
@@ -724,66 +528,38 @@
     },
     {
      "part": "but",
-     "text": "Both are contraindicated for people with a personal or family history of psychosis, schizophrenia, or bipolar disorder.",
+     "text": "The answer may not be standardized due to differences in symptom rating scales and therapy styles.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "valdez_2024",
-       "where": "6. Safety Considerations of Psychedelic Therapy",
-       "quote": "these compounds are strongly contraindicated for individuals with a personal or family history of psychosis, schizophrenia and bipolar disorders as they have the potential to make these conditions manifest or worsen.",
-       "sha": "aeeb61dc7413b6db"
+       "label": "L1",
+       "ref": "fonseka_2023",
+       "where": "CONCLUSION",
+       "quote": "Future studies may consider the advantages of a standardized approach to symptom rating scales, therapy styles, and assessment of adverse drug reactions.",
+       "sha": "d0faac24b2c60a7c"
       }
      ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: a clinical word where an everyday one exists (“contraindicated”): say it plainly"
+     "ok": true
     },
     {
      "part": "how1",
-     "text": "Australia's Alcohol and Drug Foundation says combining MDMA and psilocybin leads to heightened psychedelic experiences.",
+     "text": "Australia's Alcohol and Drug Foundation says combining MDMA and psilocybin can intensify effects.",
      "rests_on": [
       {
-       "label": "F5",
+       "label": "F4",
        "ref": "adf_mdma",
        "where": "Mixing with other drugs",
        "quote": "MDMA and cannabis/nitrous oxide/LSD/psilocybin (magic mushrooms): can intensify the effects of these drugs, leading to heightened psychedelic experiences, anxiety, confusion, paranoia, or nausea.",
        "sha": "a1dc366050d44900"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: making an effect stronger (“intensify effects”)"
     },
     {
      "part": "how2",
-     "text": "A 2023 review of psilocybin and MDMA in psychedelic-assisted therapy found MDMA may be used first.",
+     "text": "A review found psilocybin and MDMA share cardiovascular contraindications.",
      "rests_on": [
-      {
-       "label": "DA",
-       "ref": "fonseka_2023",
-       "where": "Abstract",
-       "quote": "The present review focuses on psilocybin and MDMA in psychedelic-assisted therapy (PAT), as these studies compose most of the literature pool.",
-       "sha": "8e11b660ab11d561"
-      },
-      {
-       "label": "F1",
-       "ref": "fonseka_2023",
-       "where": "FUTURE DIRECTIONS › Dual therapy",
-       "quote": "In this scenario, MDMA would likely be used first as it has a larger influence on building therapeutic alliance.",
-       "sha": "952244dfd601c040"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "A 2024 review of psychedelic compounds for substance use disorders found they share cardiovascular contraindications.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "valdez_2024",
-       "where": "Abstract",
-       "quote": "The aim of this review is to examine the emerging evidence‑based data with regards to the therapeutic treatment of SUDs with the psychedelic compounds psilocybin, ketamine, lysergic acid diethylamide (LSD), 3,4‑methylenedioxymethamphetamine (MDMA), ayahuasca, ibogaine and peyote.",
-       "sha": "a68a2191c9da62e5"
-      },
       {
        "label": "F3",
        "ref": "valdez_2024",
@@ -792,10 +568,10 @@
        "sha": "aeeb61dc7413b6db"
       },
       {
-       "label": "F4",
+       "label": "F2",
        "ref": "valdez_2024",
        "where": "6. Safety Considerations of Psychedelic Therapy",
-       "quote": "these compounds are strongly contraindicated for individuals with a personal or family history of psychosis, schizophrenia and bipolar disorders as they have the potential to make these conditions manifest or worsen.",
+       "quote": "Specifically, psilocybin, DMT and LSD have all demonstrated a transient increase in blood pressure and heart rate during the active portion of the experience which may exclude those with certain cardiovascular diagnoses.",
        "sha": "aeeb61dc7413b6db"
       }
      ],
@@ -804,6 +580,69 @@
    ]
   }
  ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.2044,
+   "but": 0.0333,
+   "how1": 0.328,
+   "how2": 0.9214
+  },
+  "scores_quotes_alone": {
+   "short": 0.4587,
+   "but": 0.0923,
+   "how1": 0.3776,
+   "how2": 0.558
+  }
+ },
+ "dropped": [
+  {
+   "try": 3,
+   "part": "but",
+   "text": "The answer may not be standardized due to differences in symptom rating scales and therapy styles.",
+   "rests_on": [
+    {
+     "label": "L1",
+     "ref": "fonseka_2023",
+     "where": "CONCLUSION",
+     "quote": "Future studies may consider the advantages of a standardized approach to symptom rating scales, therapy styles, and assessment of adverse drug reactions.",
+     "sha": "d0faac24b2c60a7c"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage says future studies may consider the advantages of standardizing symptom rating scales and therapy styles; it does not say the answer is not standardized because of differences in them."
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "A review found psilocybin and MDMA share cardiovascular contraindications.",
+   "rests_on": [
+    {
+     "label": "F3",
+     "ref": "valdez_2024",
+     "where": "6. Safety Considerations of Psychedelic Therapy",
+     "quote": "MDMA, while sharing the same cardiovascular and mental health contraindications as",
+     "sha": "aeeb61dc7413b6db"
+    },
+    {
+     "label": "F2",
+     "ref": "valdez_2024",
+     "where": "6. Safety Considerations of Psychedelic Therapy",
+     "quote": "Specifically, psilocybin, DMT and LSD have all demonstrated a transient increase in blood pressure and heart rate during the active portion of the experience which may exclude those with certain cardiovascular diagnoses.",
+     "sha": "aeeb61dc7413b6db"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage ends before stating what MDMA shares contraindications with, so it does not establish that MDMA and psilocybin share cardiovascular contraindications."
+  }
+ ],
+ "stakes": "mixing drugs",
+ "with_checked": {
+  "differs": [],
+  "same": []
+ },
  "place": {
   "home": "interactions",
   "also": [
