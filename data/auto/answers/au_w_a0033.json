@@ -19,15 +19,13 @@
  "made": {
   "on": "2026-11-29",
   "models": {
-   "reader": "groq:openai/gpt-oss-20b",
-   "writer": "groq:qwen/qwen3.8-27b",
+   "reader": "openrouter:openai/gpt-oss-120b",
+   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.6-flash",
-   "team": "team G",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "openrouter:openai/gpt-oss-120b",
+   "writer_2": "groq:qwen/qwen3.8-27b",
    "reader_first": "gemini:gemma-4-31b-it"
   },
   "run": "46222546363",
@@ -43,9 +41,9 @@
  "status": "none",
  "why": "no source that can be read gave a finding for this question (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-20b read from there",
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-120b read from there",
   "time": "1 source(s) were not read: the time this run has for reading one question (150 seconds) was over",
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 8 thrown away (the quote was not in the passage, or a number was not in the quote)"
  },
  "sources": [],
  "parts": [],
@@ -75,7 +73,16 @@
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-29",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "Alcohol use and burden for 195 countries and territories, 1990-2016: a systematic analysis for the Global Burden of Disease Study 2016",
@@ -93,9 +100,15 @@
    "kept": 0,
    "thrown": [
     {
-     "kind": "text",
-     "text": "Review article on alcohol metabolism and its health effects",
-     "quote": "Sex is a robust modifier of alcohol pharmacokinetics. After equivalent doses, women generally reach higher peak blood alcohol concentrations (BACs) than men, primarily because of (i) lower gastric ADH",
+     "kind": "finding",
+     "text": "Women reach higher peak blood alcohol concentrations than men after the same amount of alcohol.",
+     "quote": "After equivalent doses, women generally reach higher peak blood alcohol concentrations (BACs) than men, primarily because of lower gastric ADH activity and reduced first-pass metabolism.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "finding",
+     "text": "Older adults have higher peak blood alcohol concentrations than younger adults for the same amount of alcohol.",
+     "quote": "The combined effect is higher peak BACs and prolonged exposure at any given intake, with greater central-nervous-system sensitivity, slower recovery from acute intoxication, and increased risk of hepa",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -106,8 +119,7 @@
    "kind": "review",
    "at": "10.1016/j.breast.2026.104719",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
   },
   {
    "title": "Assessing alcohol consumption in an era of direct alcohol markers",
@@ -115,14 +127,135 @@
    "kind": "review",
    "at": "10.1016/j.jhepr.2026.101906",
    "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Alcohol and Hypertension-A Fresh Look on the Mechanistic Aspects of a Fatal Epidemiologic Relationship",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3390/biom16091269",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Alcohol consumption, alcohol-metabolizing enzyme genotypes, and glycemic control in type 2 diabetes: Sex-specific findings from the Fukuoka Diabetes Registry",
+   "read": "full",
+   "kind": "study",
+   "at": "10.1111/jdi.70122",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "An assessment of the suitability of online blood alcohol concentration calculators",
+   "read": "full",
+   "kind": "other",
+   "at": "10.13075/ijomeh.1896.02802",
+   "kept": 0,
    "thrown": [
     {
      "kind": "text",
-     "text": "Review paper on direct alcohol biomarkers in hepatology",
-     "quote": "Alcohol-related liver disease (ALD) and metabolic dysfunction–associated steatotic liver disease (MASLD) are the leading causes of advanced liver disease worldwide.",
-     "why": "the sentence is not carried by its quote and passage"
+     "text": "assessment of online BAC calculators using data from 16 subjects",
+     "quote": "The aim of this study is to assess the accuracy and usability of 36 online BAC calculators in Polish and English.",
+     "why": "a number of the sentence is not in its quote"
+    },
+    {
+     "kind": "limit",
+     "text": "The reference BAC values showed a large spread, indicating high variability in the data from the 16 subjects.",
+     "quote": "The reference Cmax, 60 min and 120 min values are characterized by a large spread (0.2–0.9 g/l), and a CV ranging 25.3–33.0%.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
+  },
+  {
+   "title": "Effects of an amino acid mixture on alcohol metabolism and alcohol-related symptoms in healthy adults",
+   "read": "full",
+   "kind": "study",
+   "at": "10.1038/s41598-026-35178-1",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Alcohol consumption and risk of atrial fibrillation: a pairwise and network meta-analysis",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1093/europace/euag111",
+   "kept": 0,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The effect of different drinking patterns on incident AF has not been determined and requires future prospective research.",
+     "quote": "Future prospective studies and clinical trials should characterize the drinking patterns, such as binge drinking vs. regular alcohol consumption, and their effect on incident AF.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
+  },
+  {
+   "title": "Impact of Alcohol Intake on Parkinson's Disease Risk and Progression: A Systematic Review and Dose-Response Meta-Analysis of Prospective Studies",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1002/mds.70200",
+   "kept": 0,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "Systematic review and meta‑analysis of prospective cohort studies on alcohol intake and Parkinson’s disease risk",
+     "quote": "This study systematically reviewed and meta‑analyzed 16 studies (2014–2024) ... to assess the relationship between alcohol intake and PD risk",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "The analysis was limited to prospective cohort studies because methodological heterogeneity prevented pooling other study types.",
+     "quote": "Due to methodological heterogeneity, only prospective cohort studies reporting incidence rates were pooled, while the rest were narratively synthesized.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The choice of reference group (non‑drinkers vs low‑level drinkers) affects the observed protective effect.",
+     "quote": "Comparisons with non‑drinkers can exaggerate protective effects, whereas comparisons with low‑level drinkers show no difference.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
+  },
+  {
+   "title": "Alcohol Consumption During the COVID-19 Pandemic: A Critical Review",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1002/hup.70004",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Alcohol-positive polytrauma patients: injury patterns, ICU resource use and mortality at a German Level I trauma center",
+   "read": "full",
+   "kind": "other",
+   "at": "10.1186/s12245-026-01411-x",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Understanding Alcohol Drinking Patterns",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.niaaa.nih.gov/alcohols-effects-health/alcohol-drinking-patterns",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Alcohol's Effects on the Body",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.niaaa.nih.gov/alcohols-effects-health/alcohols-effects-body",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Alcohol related brain impairment",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/alcohol-related-brain-impairment",
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   }
  ],
  "soft": "a source could not be fetched",
