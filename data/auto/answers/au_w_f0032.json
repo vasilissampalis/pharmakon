@@ -21,32 +21,35 @@
   "on": "2026-11-29",
   "models": {
    "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer": "groq:qwen/qwen3.8-27b",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "openrouter:openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.6-flash",
+   "team": "team G",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
    "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "46229633138",
-  "read_seconds": 100,
+  "run": "46231229569",
+  "read_seconds": 40,
   "from": {
    "papers": 2,
-   "summaries": 0,
+   "summaries": 2,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 185
+  "seconds": 116
  },
  "status": "none",
  "why": "the second reader did not accept the answer",
  "gates": {
   "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-120b read from there",
-  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how2: its source says “findings indicate”: keep the source's own hedge (that research suggests it), not as a thing known)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.53, but 0.98, how1 0.55, how3 0.95",
-  "check": "short: NOT accepted: The passage reports a dose-response relationship between MDMA use and APS alongside cannabis use, but it does not say increasing MDMA use leads to higher APS; that would make the association causal.; but: NOT accepted: it is about something else than the short answer (Sentence 1 directly addresses what may happen with combined MDMA and cannabis use. Sentence 2 concerns the inability to study MDMA use independently of cannabis, rather than limiting the claim about combined use.); how1: NOT accepted: The passage says the study examined associations; it does not state that it found the link.; how3: NOT accepted: The passage says MDMA and cannabis use were associated with increased serotonin receptor sensitivity, not that their use may cause that increase."
+  "read": "10 findings kept from 4 sources (2 papers read in full, 0 official pages, 2 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 0 official page(s), 2 paper(s) read in summary only",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Combined MDMA and cannabis use may raise the risk of psychosis, and increasing MDMA use leads to higher attenuated psychotic symptoms.”: The passage reports a dose-response relationship between MDMA use and APS alongside cannabis use, but it does not say increasing MDMA use leads t",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.37, but 0.90, how1 0.24, how2 0.88, how3 0.69",
+  "check": "short: NOT accepted: The passages report an additive negative effect on memory in studies of long-term drug abusers and modulating effects on body temperature, not that the combination harms body temperature. The psychosis passage says the association could inc; but: accepted; how1: NOT accepted: The memory finding is limited to retrospective studies of long-term drug abusers; the sentence presents it more broadly as an effect of co-use.; how2: NOT accepted: The review suggests an interaction between the cannabinoid system and serotonergic and dopaminergic systems in those brain areas, not that the drugs themselves interact there.; how3: accepted"
  },
  "sources": [
   {
@@ -101,22 +104,22 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "This study was to evaluate dopamine receptor D2 availability in the striatum (caudate/putamen) in recently abstinent cannabis dependent users after recovery from psychosis in comparison with abstinent MDMA “ecstasy” abusers and healthy control participants.",
-    "text": "Cross‑sectional brain imaging comparison of abstinent cannabis‑induced psychosis patients, abstinent MDMA users, and healthy controls"
+    "text": "Brain imaging study comparing dopamine D2 receptor availability in abstinent cannabis users, abstinent MDMA users, and healthy controls."
    },
    "findings": [
     {
      "passage": 1,
      "where": "Abstract",
-     "quote": "Cannabis abstinent users who were treated for cannabis‑induced psychotic episodes showed no difference in dopamine D2 receptor availability in the caudate compared with abstinent MDMA “ecstasy” abusers and healthy control participants.",
-     "text": "People who use cannabis after recovering from cannabis‑induced psychosis have the same dopamine D2 receptor availability as people who use MDMA and as healthy people.",
+     "quote": "Cannabis abstinent users who were treated for cannabis-induced psychotic episodes showed no difference in dopamine D2 receptor availability in the caudate compared with abstinent MDMA “ecstasy” abusers and healthy control participants.",
+     "text": "People who use cannabis and have recovered from cannabis‑induced psychosis have the same dopamine D2 receptor availability in the caudate as people who use MDMA and as healthy people.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 40,
-     "where": "Conclusion",
-     "quote": "This study showed no difference in dopamine D2 receptor availability in the caudate between the abstinent cannabis users after recovery from cannabis‑induced psychosis, abstinent MDMA “ecstasy” abusers and healthy control participants indicating minimal effects of cannabis‑induced psychosis and chronic MDMA “ecstasy” abuse on dopamine reward mechanisms.",
-     "text": "People who use cannabis after recovering from cannabis‑induced psychosis and people who use MDMA both show minimal effects on dopamine reward mechanisms.",
+     "passage": 32,
+     "where": "Discussion",
+     "quote": "Their measures of D2 receptor availability in the caudate were not different between abstinent MDMA “ecstasy” abusers and healthy control participants.",
+     "text": "People who use MDMA have dopamine D2 receptor availability in the caudate that is similar to healthy people.",
      "id": "F2",
      "second_hand": ""
     },
@@ -124,7 +127,7 @@
      "passage": 12,
      "where": "Procedure › Abstinent cannabis users who recovered from cannabis-induced psychosis",
      "quote": "Five of them have also occasionally used psycho‑stimulants such as MDMA, LSD and psilocybin but according to self‑reports, they have not used psycho‑stimulants during the month before their psychosis.",
-     "text": "People who use cannabis sometimes also use MDMA occasionally, but they did not use MDMA in the month before their psychosis.",
+     "text": "People who use cannabis also occasionally use MDMA, but they did not use MDMA in the month before their psychosis.",
      "id": "F3",
      "second_hand": ""
     }
@@ -134,7 +137,7 @@
      "passage": 39,
      "where": "Discussion › Limitations",
      "quote": "First, this study is a cross‑sectional study hence it is not possible to ascertain directly recovery from cannabis induced psychosis and the effects of medication on the brain’s dopamine D2 receptor availability.",
-     "text": "The study cannot directly determine the effects of medication on dopamine D2 receptor availability because it is cross‑sectional.",
+     "text": "The study’s cross‑sectional design means it cannot directly determine the effects of combined cannabis and MDMA use on dopamine D2 receptor availability.",
      "id": "L1",
      "second_hand": ""
     }
@@ -213,10 +216,10 @@
    },
    "findings": [
     {
-     "passage": 28,
-     "where": "Discussion",
-     "quote": "Our findings indicate a dose-response relationship between APS and MDMA use additional to cannabis use.",
-     "text": "Increasing MDMA use in addition to cannabis leads to higher attenuated psychotic symptoms in a dose‑response manner.",
+     "passage": 23,
+     "where": "Results › Associations Between APS and Model Predictors",
+     "quote": "Average amount of past year MDMA use additional to cannabis use showed the strongest relationship with APS (r = 0.68, p < 0.001; see).",
+     "text": "Higher amounts of MDMA use in addition to cannabis are strongly associated with attenuated psychotic symptoms in adolescents.",
      "id": "F4",
      "second_hand": ""
     },
@@ -224,8 +227,16 @@
      "passage": 34,
      "where": "Discussion",
      "quote": "MDMA and cannabis use have been associated with increased serotonin receptor sensitivity and this could increase the risk of psychosis.",
-     "text": "Combined MDMA and cannabis use may raise the risk of psychosis by increasing serotonin receptor sensitivity.",
+     "text": "Combined MDMA and cannabis use may raise serotonin receptor sensitivity, which could raise the risk of psychosis.",
      "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 36,
+     "where": "Discussion",
+     "quote": "According to our results, the association between MDMA use additional to cannabis and APS, leads us to conclude that adolescents with such a pattern of substance use might be especially at risk for PDs.",
+     "text": "Adolescents who use both MDMA and cannabis may be especially at risk for psychotic disorders.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
@@ -233,18 +244,182 @@
     {
      "passage": 39,
      "where": "Limitations",
-     "quote": "Third, we were not able to include participants that used MDMA exclusively. Therefore, we could not investigate the effect of MDMA use on APS independently from additional cannabis consume.",
-     "text": "The study did not include people who used only MDMA, so the independent effect of MDMA on APS could not be examined.",
+     "quote": "Further, it remains unclear if the association between additional MDMA use and APS in our study can be traced back to polysubstance use in general, which is up to future studies to examine.",
+     "text": "It is unclear whether the link between MDMA use and APS is due to polysubstance use in general.",
      "id": "L2",
      "second_hand": ""
     }
    ],
    "tag": "B"
+  },
+  {
+   "read": "summary",
+   "ref": {
+    "id": "schulz_2011",
+    "type": "article-journal",
+    "title": "MDMA & cannabis: A mini-review of cognitive, behavioral, and neurobiological effects of co-consumption",
+    "author": [
+     {
+      "family": "Schulz",
+      "given": "Sybille"
+     }
+    ],
+    "container-title": "Current Drug Abuse Reviewse",
+    "issued": {
+     "date-parts": [
+      [
+       2011
+      ]
+     ]
+    },
+    "DOI": "10.2174/1874473711104020081",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-11-29",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-11-29"
+     }
+    },
+    "volume": "4",
+    "issue": "2",
+    "page": "81-86"
+   },
+   "doi": "10.2174/1874473711104020081",
+   "title": "MDMA & cannabis: a mini-review of cognitive, behavioral, and neurobiological effects of co-consumption",
+   "year": 2011,
+   "journal": "Current drug abuse reviews",
+   "kind": "review",
+   "people": false,
+   "near": 0.739,
+   "money": [],
+   "design": {
+    "passage": 1,
+    "where": "Summary",
+    "quote": "This review examines 23 articles published between 2002 and 2010 with an explicit focus on the combination, or administration, of MDMA and cannabis or cannabinoid agents.",
+    "text": "mini‑review of 23 articles on MDMA and cannabis co‑consumption"
+   },
+   "findings": [
+    {
+     "passage": 2,
+     "where": "Summary",
+     "quote": "point to an additive negative effect on different types of memory, as well as a cannabis‑independent decrease in learning and decision‑making in MDMA users.",
+     "text": "Co‑use of MDMA and cannabis is associated with an additive negative effect on various memory types in people who use these drugs.",
+     "id": "F7",
+     "second_hand": ""
+    },
+    {
+     "passage": 2,
+     "where": "Summary",
+     "quote": "demonstrate modulator effects of acute co‑administration on measures like body temperature, conditioned reinforcement, and presumed neurotoxicity.",
+     "text": "When MDMA and cannabis are taken together acutely, they can alter body temperature, conditioned reinforcement, and may affect neurotoxicity in laboratory studies.",
+     "id": "F8",
+     "second_hand": ""
+    },
+    {
+     "passage": 2,
+     "where": "Summary",
+     "quote": "an interaction between the cannabinoid system, especially cannabinoid receptor 1, and the serotonergic and dopaminergic system in the prefrontal cortex, nucleus accumbens, and hippocampus is suggested.",
+     "text": "The combined effects may involve cannabinoid receptor 1 interacting with serotonin and dopamine systems in brain regions such as the prefrontal cortex, nucleus accumbens, and hippocampus.",
+     "id": "F9",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 1,
+     "where": "Summary",
+     "quote": "few studies have tested the consequences on behavior, cognition or neurobiology.",
+     "text": "There have been few studies testing the behavioral, cognitive, or neurobiological consequences of co‑use.",
+     "id": "L3",
+     "second_hand": ""
+    }
+   ],
+   "tag": "C"
+  },
+  {
+   "read": "summary",
+   "ref": {
+    "id": "valverde_2013",
+    "type": "article-journal",
+    "title": "Modulation of 3,4-methylenedioxymethamphetamine effects by endocannabinoid system",
+    "author": [
+     {
+      "family": "Valverde",
+      "given": "Olga"
+     },
+     {
+      "family": "Rodríguez-Árias",
+      "given": "Marta"
+     }
+    ],
+    "container-title": "Current Pharmaceutical Design",
+    "issued": {
+     "date-parts": [
+      [
+       2013
+      ]
+     ]
+    },
+    "DOI": "10.2174/138161281940131209144331",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-11-29",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-11-29"
+     }
+    },
+    "volume": "19",
+    "issue": "40",
+    "page": "7081-7091"
+   },
+   "doi": "10.2174/138161281940131209144331",
+   "title": "Modulation of 3,4-methylenedioxymethamphetamine effects by endocannabinoid system",
+   "year": 2013,
+   "journal": "Current pharmaceutical design",
+   "kind": "review",
+   "people": false,
+   "near": 0.723,
+   "money": [],
+   "design": {
+    "passage": 3,
+    "where": "Summary",
+    "quote": "We have evaluated recent findings in the literature of the most representative pharmacological effects displayed by both types of drugs.",
+    "text": "Literature review of pharmacological effects of MDMA and cannabis"
+   },
+   "findings": [
+    {
+     "passage": 2,
+     "where": "Summary",
+     "quote": "cannabis use is a recognized risk factor in the presentation and development of neuropsychiatric disorders, and also contributes to the development of psychological problems and cognitive failures observed in MDMA users.",
+     "text": "Cannabis contributes to psychological problems and cognitive failures in people who use MDMA.",
+     "id": "F10",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 3,
+     "where": "Summary",
+     "quote": "we have found a gap regarding the negative consequences of long-term human consumption of MDMA alone or in combination with cannabis.",
+     "text": "Long‑term negative consequences of MDMA alone or with cannabis in humans are not well known.",
+     "id": "L4",
+     "second_hand": ""
+    }
+   ],
+   "tag": "D"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "non‑psychotic physiological and subjective effects",
+ "missing": "long‑term effects of combined use",
  "wanted": [
   {
    "doi": "10.2174/1874473711104020081",
@@ -285,6 +460,14 @@
    "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (2 source(s) could not be fetched just now, 2 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-29",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -294,31 +477,119 @@
    "kind": "other",
    "at": "10.3389/fpsyt.2023.1230760",
    "kept": 3,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The small sample size limits confidence in the findings about combined cannabis and MDMA use.",
+     "quote": "Finally, this was a relatively small sample of participants due to major difficulties recruiting and scanning patients who were treated for cannabis‑induced psychosis and “ecstasy” abusers.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Attenuated Psychotic Symptoms in Adolescents With Chronic Cannabis and MDMA Use",
    "read": "full",
    "kind": "other",
    "at": "10.3389/fpsyt.2021.696133",
-   "kept": 2,
+   "kept": 3,
    "thrown": [
     {
      "kind": "finding",
-     "text": "Higher MDMA use together with cannabis is strongly associated with more attenuated psychotic symptoms in adolescents.",
-     "quote": "Average amount of past year MDMA use additional to cannabis use showed the strongest relationship with APS (r = 0.68, p < 0.001; see).",
+     "text": "Increasing MDMA use alongside cannabis is linked to higher attenuated psychotic symptoms, and periods without MDMA are linked to lower symptoms.",
+     "quote": "Our findings indicate a dose‑response relationship between APS and MDMA use additional to cannabis use.",
      "why": "the sentence is not carried by its quote and passage"
-    },
+    }
+   ]
+  },
+  {
+   "title": "Cannabis (Marijuana) and Cannabinoids: What You Need To Know",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.nccih.nih.gov/health/cannabis-marijuana-and-cannabinoids-what-you-need-to-know",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Cannabis (marijuana)",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.betterhealth.vic.gov.au/health/healthyliving/cannabis-marijuana",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Cannabis",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.ccsa.ca/en/guidance-tools-resources/substances/cannabis",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Medical cannabis (and cannabis oils)",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.nhs.uk/medicines/medical-cannabis/",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "About Cannabis",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.cdc.gov/cannabis/about/index.html",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Cannabis",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.canada.ca/en/health-canada/services/drugs-medication/cannabis.html",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Dronabinol",
+   "read": "page",
+   "kind": "official",
+   "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fd8c5d57-0173-4f62-8ff0-d8147986a976",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "About cannabis",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.canada.ca/en/health-canada/services/drugs-medication/cannabis/about.html",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "MDMA & cannabis: a mini-review of cognitive, behavioral, and neurobiological effects of co-consumption",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.2174/1874473711104020081",
+   "kept": 3,
+   "thrown": []
+  },
+  {
+   "title": "Modulation of 3,4-methylenedioxymethamphetamine effects by endocannabinoid system",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.2174/138161281940131209144331",
+   "kept": 1,
+   "thrown": [
     {
      "kind": "finding",
-     "text": "MDMA may increase attenuated psychotic symptoms even when cannabis is not used.",
-     "quote": "MDMA use on the other hand, might be a risk factor for APS independent of cannabis use and trauma history.",
-     "why": "the sentence is not carried by its quote and passage"
+     "text": "Cannabinoids may block MDMA‑induced neurotoxicity in laboratory animals.",
+     "quote": "Cannabinoids acting through CB1 cannabinoid receptors display opposite effects to those induced by MDMA, and they have been reported to develop neuroprotective actions, including the blockage of MDMA ",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     },
     {
      "kind": "limit",
-     "text": "It is unclear whether the link between MDMA use and APS is due to polysubstance use overall.",
-     "quote": "Further, it remains unclear if the association between additional MDMA use and APS in our study can be traced back to polysubstance use in general, which is up to future studies to examine.",
+     "text": "The combined effects of MDMA and cannabis are complex and not fully clarified.",
+     "quote": "The interaction between MDMA and cannabis effects is complex.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -326,37 +597,68 @@
  ],
  "plan": {
   "short": [
-   "F4",
-   "F5"
+   "F7",
+   "F8",
+   "F5",
+   "F10"
   ],
   "direct": "",
   "but": [
-   "L2"
+   "L3"
   ],
   "how": [
    [
-    "DB",
-    "F4",
-    "F5"
+    "F7",
+    "F8",
+    "F9"
+   ],
+   [
+    "F10"
    ]
   ],
-  "unanswered": "non‑psychotic physiological and subjective effects"
+  "unanswered": "long‑term effects of combined use"
+ },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.3655,
+   "but": 0.9024,
+   "how1": 0.2412,
+   "how2": 0.8823,
+   "how3": 0.6904
+  },
+  "scores_quotes_alone": {
+   "short": 0.4811,
+   "but": 0.5983,
+   "how1": 0.1467,
+   "how2": 0.9503,
+   "how3": 0.3729
+  }
  },
  "tries": [
   {
    "try": 1,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Combined MDMA and cannabis use may raise psychosis risk and lead to higher attenuated psychotic symptoms. Increasing MDMA use with cannabis leads to higher symptoms.",
+     "text": "Using MDMA and cannabis together can harm memory and body temperature. It may also raise the risk of psychosis and add to psychological problems.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "wiedmann_2022",
-       "where": "Discussion",
-       "quote": "Our findings indicate a dose-response relationship between APS and MDMA use additional to cannabis use.",
-       "sha": "ee79dc2917a01c47"
+       "label": "F7",
+       "ref": "schulz_2011",
+       "where": "Summary",
+       "quote": "point to an additive negative effect on different types of memory, as well as a cannabis‑independent decrease in learning and decision‑making in MDMA users.",
+       "sha": "4ff1e6e99bdb95a8"
+      },
+      {
+       "label": "F8",
+       "ref": "schulz_2011",
+       "where": "Summary",
+       "quote": "demonstrate modulator effects of acute co‑administration on measures like body temperature, conditioned reinforcement, and presumed neurotoxicity.",
+       "sha": "4ff1e6e99bdb95a8"
       },
       {
        "label": "F5",
@@ -364,64 +666,80 @@
        "where": "Discussion",
        "quote": "MDMA and cannabis use have been associated with increased serotonin receptor sensitivity and this could increase the risk of psychosis.",
        "sha": "3af13014a977e7fd"
+      },
+      {
+       "label": "F10",
+       "ref": "valverde_2013",
+       "where": "Summary",
+       "quote": "cannabis use is a recognized risk factor in the presentation and development of neuropsychiatric disorders, and also contributes to the development of psychological problems and cognitive failures observed in MDMA users.",
+       "sha": "4b419bd57f53ed7a"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: its source says “findings indicate”: keep the source's own hedge (that research suggests it), not as a thing known"
+     "by": "the second reader",
+     "said": "The passages report modulating effects on body temperature, not that body temperature is harmed. The memory finding is limited to long-term drug abusers, and the psychosis and psychological-problem claims do not establish all the stated eff"
     },
     {
      "part": "but",
-     "text": "The study did not include people who used only MDMA.",
+     "text": "Few studies have tested the behavioral, cognitive, or neurobiological consequences of using these drugs together.",
      "rests_on": [
       {
-       "label": "L2",
-       "ref": "wiedmann_2022",
-       "where": "Limitations",
-       "quote": "Third, we were not able to include participants that used MDMA exclusively. Therefore, we could not investigate the effect of MDMA use on APS independently from additional cannabis consume.",
-       "sha": "18c765516db65e01"
+       "label": "L3",
+       "ref": "schulz_2011",
+       "where": "Summary",
+       "quote": "few studies have tested the consequences on behavior, cognition or neurobiology.",
+       "sha": "55592d7171f4b848"
       }
      ],
      "ok": true
     },
     {
      "part": "how1",
-     "text": "A retrospective self-report study of 46 adolescent psychiatry outpatients with substance-use disorder.",
+     "text": "A 2011 review summary says co-use has an additive negative effect on memory and can alter body temperature in lab studies.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "wiedmann_2022",
-       "where": "Abstract",
-       "quote": "We analyzed retrospective self-reports on APS (Prodromal Questionnaire, PQ-16) and amount of cannabis and MDMA use in n = 46 adolescent psychiatry outpatients with SUD.",
-       "sha": "79b8c316be1c2b8f"
+       "label": "F7",
+       "ref": "schulz_2011",
+       "where": "Summary",
+       "quote": "point to an additive negative effect on different types of memory, as well as a cannabis‑independent decrease in learning and decision‑making in MDMA users.",
+       "sha": "4ff1e6e99bdb95a8"
+      },
+      {
+       "label": "F8",
+       "ref": "schulz_2011",
+       "where": "Summary",
+       "quote": "demonstrate modulator effects of acute co‑administration on measures like body temperature, conditioned reinforcement, and presumed neurotoxicity.",
+       "sha": "4ff1e6e99bdb95a8"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The memory finding is reported in recent retrospective studies of long-term drug abusers; the sentence omits that population and states the effect more generally."
     },
     {
      "part": "how2",
-     "text": "Findings indicate a dose-response relationship between symptoms and MDMA use with cannabis.",
+     "text": "The same review suggests the drugs interact in brain areas like the prefrontal cortex and hippocampus.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "wiedmann_2022",
-       "where": "Discussion",
-       "quote": "Our findings indicate a dose-response relationship between APS and MDMA use additional to cannabis use.",
-       "sha": "ee79dc2917a01c47"
+       "label": "F9",
+       "ref": "schulz_2011",
+       "where": "Summary",
+       "quote": "an interaction between the cannabinoid system, especially cannabinoid receptor 1, and the serotonergic and dopaminergic system in the prefrontal cortex, nucleus accumbens, and hippocampus is suggested.",
+       "sha": "4ff1e6e99bdb95a8"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "MDMA and cannabis use may increase serotonin receptor sensitivity.",
+     "text": "A 2013 review summary says cannabis contributes to psychological problems and cognitive failures in people who use MDMA.",
      "rests_on": [
       {
-       "label": "F5",
-       "ref": "wiedmann_2022",
-       "where": "Discussion",
-       "quote": "MDMA and cannabis use have been associated with increased serotonin receptor sensitivity and this could increase the risk of psychosis.",
-       "sha": "3af13014a977e7fd"
+       "label": "F10",
+       "ref": "valverde_2013",
+       "where": "Summary",
+       "quote": "cannabis use is a recognized risk factor in the presentation and development of neuropsychiatric disorders, and also contributes to the development of psychological problems and cognitive failures observed in MDMA users.",
+       "sha": "4b419bd57f53ed7a"
       }
      ],
      "ok": true
@@ -430,18 +748,25 @@
   },
   {
    "try": 2,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Combined MDMA and cannabis use can raise the risk of psychosis. Increasing MDMA use with cannabis leads to higher psychotic symptoms.",
+     "text": "Using MDMA and cannabis together can harm memory and change body temperature. It may also raise the risk of psychosis and add to psychological problems.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "wiedmann_2022",
-       "where": "Discussion",
-       "quote": "Our findings indicate a dose-response relationship between APS and MDMA use additional to cannabis use.",
-       "sha": "ee79dc2917a01c47"
+       "label": "F7",
+       "ref": "schulz_2011",
+       "where": "Summary",
+       "quote": "point to an additive negative effect on different types of memory, as well as a cannabis‑independent decrease in learning and decision‑making in MDMA users.",
+       "sha": "4ff1e6e99bdb95a8"
+      },
+      {
+       "label": "F8",
+       "ref": "schulz_2011",
+       "where": "Summary",
+       "quote": "demonstrate modulator effects of acute co‑administration on measures like body temperature, conditioned reinforcement, and presumed neurotoxicity.",
+       "sha": "4ff1e6e99bdb95a8"
       },
       {
        "label": "F5",
@@ -449,66 +774,80 @@
        "where": "Discussion",
        "quote": "MDMA and cannabis use have been associated with increased serotonin receptor sensitivity and this could increase the risk of psychosis.",
        "sha": "3af13014a977e7fd"
+      },
+      {
+       "label": "F10",
+       "ref": "valverde_2013",
+       "where": "Summary",
+       "quote": "cannabis use is a recognized risk factor in the presentation and development of neuropsychiatric disorders, and also contributes to the development of psychological problems and cognitive failures observed in MDMA users.",
+       "sha": "4b419bd57f53ed7a"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: its source says “findings indicate”: keep the source's own hedge (that research suggests it), not as a thing known"
+     "by": "the second reader",
+     "said": "The memory finding is limited to retrospective studies of long-term drug abusers, and the body-temperature finding is from rodent and in-vitro studies. The sentence presents these effects without those limits."
     },
     {
      "part": "but",
-     "text": "The study did not include people who used only MDMA.",
+     "text": "Few studies have tested the behavioral, cognitive, or neurobiological consequences of using these drugs together.",
      "rests_on": [
       {
-       "label": "L2",
-       "ref": "wiedmann_2022",
-       "where": "Limitations",
-       "quote": "Third, we were not able to include participants that used MDMA exclusively. Therefore, we could not investigate the effect of MDMA use on APS independently from additional cannabis consume.",
-       "sha": "18c765516db65e01"
+       "label": "L3",
+       "ref": "schulz_2011",
+       "where": "Summary",
+       "quote": "few studies have tested the consequences on behavior, cognition or neurobiology.",
+       "sha": "55592d7171f4b848"
       }
      ],
      "ok": true
     },
     {
      "part": "how1",
-     "text": "A retrospective self-report study of 46 adolescent psychiatry outpatients with substance-use disorder found this link.",
+     "text": "A 2011 review summary says co-use has an additive negative effect on memory and can alter body temperature in lab studies.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "wiedmann_2022",
-       "where": "Abstract",
-       "quote": "We analyzed retrospective self-reports on APS (Prodromal Questionnaire, PQ-16) and amount of cannabis and MDMA use in n = 46 adolescent psychiatry outpatients with SUD.",
-       "sha": "79b8c316be1c2b8f"
+       "label": "F7",
+       "ref": "schulz_2011",
+       "where": "Summary",
+       "quote": "point to an additive negative effect on different types of memory, as well as a cannabis‑independent decrease in learning and decision‑making in MDMA users.",
+       "sha": "4ff1e6e99bdb95a8"
+      },
+      {
+       "label": "F8",
+       "ref": "schulz_2011",
+       "where": "Summary",
+       "quote": "demonstrate modulator effects of acute co‑administration on measures like body temperature, conditioned reinforcement, and presumed neurotoxicity.",
+       "sha": "4ff1e6e99bdb95a8"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The additive memory finding is reported for retrospective studies of long-term drug abusers, not stated generally as an effect of co-use."
+    },
+    {
+     "part": "how2",
+     "text": "The same review suggests the drugs interact in brain areas like the prefrontal cortex and hippocampus.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "schulz_2011",
+       "where": "Summary",
+       "quote": "an interaction between the cannabinoid system, especially cannabinoid receptor 1, and the serotonergic and dopaminergic system in the prefrontal cortex, nucleus accumbens, and hippocampus is suggested.",
+       "sha": "4ff1e6e99bdb95a8"
       }
      ],
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "The study found a dose-response relationship between psychotic symptoms and MDMA use with cannabis.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "wiedmann_2022",
-       "where": "Discussion",
-       "quote": "Our findings indicate a dose-response relationship between APS and MDMA use additional to cannabis use.",
-       "sha": "ee79dc2917a01c47"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: its source says “findings indicate”: keep the source's own hedge (that research suggests it), not as a thing known"
-    },
-    {
      "part": "how3",
-     "text": "MDMA and cannabis use may increase serotonin receptor sensitivity, raising psychosis risk.",
+     "text": "A 2013 review summary says cannabis contributes to psychological problems and cognitive failures in people who use MDMA.",
      "rests_on": [
       {
-       "label": "F5",
-       "ref": "wiedmann_2022",
-       "where": "Discussion",
-       "quote": "MDMA and cannabis use have been associated with increased serotonin receptor sensitivity and this could increase the risk of psychosis.",
-       "sha": "3af13014a977e7fd"
+       "label": "F10",
+       "ref": "valverde_2013",
+       "where": "Summary",
+       "quote": "cannabis use is a recognized risk factor in the presentation and development of neuropsychiatric disorders, and also contributes to the development of psychological problems and cognitive failures observed in MDMA users.",
+       "sha": "4b419bd57f53ed7a"
       }
      ],
      "ok": true
@@ -521,14 +860,21 @@
    "parts": [
     {
      "part": "short",
-     "text": "Combined MDMA and cannabis use may raise the risk of psychosis, and increasing MDMA use leads to higher attenuated psychotic symptoms.",
+     "text": "Using MDMA and cannabis together can harm memory and body temperature. It may also raise the risk of psychosis and add to psychological problems.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "wiedmann_2022",
-       "where": "Discussion",
-       "quote": "Our findings indicate a dose-response relationship between APS and MDMA use additional to cannabis use.",
-       "sha": "ee79dc2917a01c47"
+       "label": "F7",
+       "ref": "schulz_2011",
+       "where": "Summary",
+       "quote": "point to an additive negative effect on different types of memory, as well as a cannabis‑independent decrease in learning and decision‑making in MDMA users.",
+       "sha": "4ff1e6e99bdb95a8"
+      },
+      {
+       "label": "F8",
+       "ref": "schulz_2011",
+       "where": "Summary",
+       "quote": "demonstrate modulator effects of acute co‑administration on measures like body temperature, conditioned reinforcement, and presumed neurotoxicity.",
+       "sha": "4ff1e6e99bdb95a8"
       },
       {
        "label": "F5",
@@ -536,59 +882,85 @@
        "where": "Discussion",
        "quote": "MDMA and cannabis use have been associated with increased serotonin receptor sensitivity and this could increase the risk of psychosis.",
        "sha": "3af13014a977e7fd"
+      },
+      {
+       "label": "F10",
+       "ref": "valverde_2013",
+       "where": "Summary",
+       "quote": "cannabis use is a recognized risk factor in the presentation and development of neuropsychiatric disorders, and also contributes to the development of psychological problems and cognitive failures observed in MDMA users.",
+       "sha": "4b419bd57f53ed7a"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage reports a dose-response relationship between MDMA use and APS alongside cannabis use, but it does not say increasing MDMA use leads to higher APS; that would make the association causal."
+     "said": "The passages report an additive negative effect on memory in studies of long-term drug abusers and modulating effects on body temperature, not that the combination harms body temperature. The psychosis passage says the association could inc"
     },
     {
      "part": "but",
-     "text": "The study did not include people who used only MDMA.",
+     "text": "Few studies have tested the behavioral, cognitive, or neurobiological consequences of using these drugs together.",
      "rests_on": [
       {
-       "label": "L2",
-       "ref": "wiedmann_2022",
-       "where": "Limitations",
-       "quote": "Third, we were not able to include participants that used MDMA exclusively. Therefore, we could not investigate the effect of MDMA use on APS independently from additional cannabis consume.",
-       "sha": "18c765516db65e01"
+       "label": "L3",
+       "ref": "schulz_2011",
+       "where": "Summary",
+       "quote": "few studies have tested the consequences on behavior, cognition or neurobiology.",
+       "sha": "55592d7171f4b848"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 directly addresses what may happen with combined MDMA and cannabis use. Sentence 2 concerns the inability to study MDMA use independently of cannabis, rather than limiting the claim about combined use.)"
+     "ok": true
     },
     {
      "part": "how1",
-     "text": "A retrospective self-report study of 46 adolescent psychiatry outpatients with substance-use disorder found this link.",
+     "text": "A 2011 review summary says co-use has an additive negative effect on memory and can alter body temperature in lab studies.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "wiedmann_2022",
-       "where": "Abstract",
-       "quote": "We analyzed retrospective self-reports on APS (Prodromal Questionnaire, PQ-16) and amount of cannabis and MDMA use in n = 46 adolescent psychiatry outpatients with SUD.",
-       "sha": "79b8c316be1c2b8f"
+       "label": "F7",
+       "ref": "schulz_2011",
+       "where": "Summary",
+       "quote": "point to an additive negative effect on different types of memory, as well as a cannabis‑independent decrease in learning and decision‑making in MDMA users.",
+       "sha": "4ff1e6e99bdb95a8"
+      },
+      {
+       "label": "F8",
+       "ref": "schulz_2011",
+       "where": "Summary",
+       "quote": "demonstrate modulator effects of acute co‑administration on measures like body temperature, conditioned reinforcement, and presumed neurotoxicity.",
+       "sha": "4ff1e6e99bdb95a8"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage says the study examined associations; it does not state that it found the link."
+     "said": "The memory finding is limited to retrospective studies of long-term drug abusers; the sentence presents it more broadly as an effect of co-use."
+    },
+    {
+     "part": "how2",
+     "text": "The same review suggests the drugs interact in brain areas like the prefrontal cortex and hippocampus.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "schulz_2011",
+       "where": "Summary",
+       "quote": "an interaction between the cannabinoid system, especially cannabinoid receptor 1, and the serotonergic and dopaminergic system in the prefrontal cortex, nucleus accumbens, and hippocampus is suggested.",
+       "sha": "4ff1e6e99bdb95a8"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The review suggests an interaction between the cannabinoid system and serotonergic and dopaminergic systems in those brain areas, not that the drugs themselves interact there."
     },
     {
      "part": "how3",
-     "text": "MDMA and cannabis use may increase serotonin receptor sensitivity, raising the risk of psychosis.",
+     "text": "A 2013 review summary says cannabis contributes to psychological problems and cognitive failures in people who use MDMA.",
      "rests_on": [
       {
-       "label": "F5",
-       "ref": "wiedmann_2022",
-       "where": "Discussion",
-       "quote": "MDMA and cannabis use have been associated with increased serotonin receptor sensitivity and this could increase the risk of psychosis.",
-       "sha": "3af13014a977e7fd"
+       "label": "F10",
+       "ref": "valverde_2013",
+       "where": "Summary",
+       "quote": "cannabis use is a recognized risk factor in the presentation and development of neuropsychiatric disorders, and also contributes to the development of psychological problems and cognitive failures observed in MDMA users.",
+       "sha": "4b419bd57f53ed7a"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says MDMA and cannabis use were associated with increased serotonin receptor sensitivity, not that their use may cause that increase."
+     "ok": true
     }
    ]
   }
@@ -596,70 +968,44 @@
  "dropped": [
   {
    "try": 3,
-   "part": "how2",
-   "text": "MDMA use additional to cannabis use was associated with higher attenuated psychotic symptoms.",
-   "rests_on": [
-    {
-     "label": "F4",
-     "ref": "wiedmann_2022",
-     "where": "Discussion",
-     "quote": "Our findings indicate a dose-response relationship between APS and MDMA use additional to cannabis use.",
-     "sha": "ee79dc2917a01c47"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: its source says “findings indicate”: keep the source's own hedge (that research suggests it), not as a thing known"
-  },
-  {
-   "try": 3,
    "part": "how1",
-   "text": "A retrospective self-report study of 46 adolescent psychiatry outpatients with substance-use disorder found this link.",
+   "text": "A 2011 review summary says co-use has an additive negative effect on memory and can alter body temperature in lab studies.",
    "rests_on": [
     {
-     "label": "DB",
-     "ref": "wiedmann_2022",
-     "where": "Abstract",
-     "quote": "We analyzed retrospective self-reports on APS (Prodromal Questionnaire, PQ-16) and amount of cannabis and MDMA use in n = 46 adolescent psychiatry outpatients with SUD.",
-     "sha": "79b8c316be1c2b8f"
+     "label": "F7",
+     "ref": "schulz_2011",
+     "where": "Summary",
+     "quote": "point to an additive negative effect on different types of memory, as well as a cannabis‑independent decrease in learning and decision‑making in MDMA users.",
+     "sha": "4ff1e6e99bdb95a8"
+    },
+    {
+     "label": "F8",
+     "ref": "schulz_2011",
+     "where": "Summary",
+     "quote": "demonstrate modulator effects of acute co‑administration on measures like body temperature, conditioned reinforcement, and presumed neurotoxicity.",
+     "sha": "4ff1e6e99bdb95a8"
     }
    ],
    "by": "the second reader",
-   "said": "The passage says the study examined associations; it does not state that it found the link."
+   "said": "The memory finding is limited to retrospective studies of long-term drug abusers; the sentence presents it more broadly as an effect of co-use."
   },
   {
    "try": 3,
-   "part": "how3",
-   "text": "MDMA and cannabis use may increase serotonin receptor sensitivity, raising the risk of psychosis.",
+   "part": "how2",
+   "text": "The same review suggests the drugs interact in brain areas like the prefrontal cortex and hippocampus.",
    "rests_on": [
     {
-     "label": "F5",
-     "ref": "wiedmann_2022",
-     "where": "Discussion",
-     "quote": "MDMA and cannabis use have been associated with increased serotonin receptor sensitivity and this could increase the risk of psychosis.",
-     "sha": "3af13014a977e7fd"
+     "label": "F9",
+     "ref": "schulz_2011",
+     "where": "Summary",
+     "quote": "an interaction between the cannabinoid system, especially cannabinoid receptor 1, and the serotonergic and dopaminergic system in the prefrontal cortex, nucleus accumbens, and hippocampus is suggested.",
+     "sha": "4ff1e6e99bdb95a8"
     }
    ],
    "by": "the second reader",
-   "said": "The passage says MDMA and cannabis use were associated with increased serotonin receptor sensitivity, not that their use may cause that increase."
+   "said": "The review suggests an interaction between the cannabinoid system and serotonergic and dopaminergic systems in those brain areas, not that the drugs themselves interact there."
   }
  ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.5347,
-   "but": 0.9847,
-   "how1": 0.5512,
-   "how3": 0.9502
-  },
-  "scores_quotes_alone": {
-   "short": 0.0713,
-   "but": 0.98,
-   "how1": 0.2867,
-   "how3": 0.7566
-  }
- },
  "place": {
   "home": "interactions",
   "also": [
