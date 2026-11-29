@@ -21,39 +21,35 @@
   "on": "2026-11-29",
   "models": {
    "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "groq:qwen/qwen3.8-27b",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
    "checker": "openrouter:openai/gpt-6-luna",
    "planner": "groq:openai/gpt-oss-120b",
-   "team": "team C",
+   "team": "team B",
    "reader_2": "groq:openai/gpt-oss-20b",
    "reader_3": "openrouter:openai/gpt-oss-120b",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "writer_2": "groq:qwen/qwen3.8-27b",
    "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
   },
   "run": "46205492076",
-  "read_by": {
-   "gpt-oss-120b": 4,
-   "llama-4-scout-17b-16e-instruct": 3,
-   "gpt-oss-20b": 1
-  },
-  "read_seconds": 128,
+  "read_seconds": 150,
   "from": {
-   "papers": 2,
+   "papers": 1,
    "summaries": 0,
    "official": 0
   },
-  "neurons": 115.1,
-  "seconds": 215
+  "neurons": 369.0,
+  "seconds": 209
  },
  "status": "none",
  "why": "the second reader did not accept the answer",
  "gates": {
   "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gpt-oss-120b read from there",
-  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Cocaethylene is linked to an 18- to 25-fold higher risk of sudden death than cocaine alone. It also leads to higher mortality than cocaine alone.”: The sudden-death comparison is supported, but the passage attributes higher mortality to combined cocaine-and-alcohol use, not to coca",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.74, but 0.97, how1 0.53, how2 0.96, how3 0.65",
-  "check": "short: NOT accepted: The 25-fold figure is attributed to a separate study of cocaethylene and is not specified for people with coronary artery disease. The passage instead reports a 21.5-fold risk for people with coronary artery disease who used cocaine and alc; but: NOT accepted: The passage specifies chronic smoking; the sentence drops that narrowing qualifier.; how1: accepted; how2: accepted; how3: accepted"
+  "time": "1 source(s) were not read: the time this run has for reading one question (150 seconds) was over",
+  "read": "3 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Cocaethylene may be more cardiotoxic than cocaine. In people with coronary artery disease, it was linked to a 25-fold higher risk of sudden death than cocaine alone.”: The 25-fold figure is attributed to a separate study of cocaethylene and is not specified for people with coronary",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.86, but 0.94, how1 0.55",
+  "check": "short: NOT accepted: it does not answer the question itself (Sentence 1 directly compares cardiotoxicity and clearance with cocaine, but it does not address alcohol. The passages do not provide a comparison with alcohol alone, so the sentence does not fully answer the question as phrased. Sentence 2 ); but: accepted; how1: accepted"
  },
  "sources": [
   {
@@ -133,134 +129,33 @@
      "second_hand": ""
     },
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "Cocaethylene has a longer half-life than cocaine, so that people who combine cocaine and ethanol may experience a longer-lasting, as well as more intense, psychoactive effect.",
-     "text": "Cocaethylene has a longer half-life than cocaine, leading to longer‑lasting and more intense psychoactive effects.",
+     "passage": 7,
+     "where": "Review",
+     "quote": "Compared to cocaine, cocaethylene had slower clearance, larger volume of distribution, and longer elimination half-life.",
+     "text": "Cocaethylene clears more slowly, distributes more widely, and lasts longer than cocaine.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 13,
+     "passage": 7,
      "where": "Review",
-     "quote": "cocaine and cocaethylene appear to be equipotent, but cocaethylene’s longer half-life makes its effects more persistent.",
-     "text": "Cocaethylene is equipotent to cocaine but its effects persist longer.",
+     "quote": "subjects could not differentiate between equimolar doses of these two agents, both of which produced euphoric effects.",
+     "text": "Cocaethylene produces euphoric effects that are indistinguishable from cocaine at equal doses.",
      "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 17,
-     "where": "Review",
-     "quote": "The study did not analyze the specific outcomes for the cocaethylene patients.",
-     "text": "Specific outcomes for cocaethylene‑positive patients were not analyzed in the trauma study.",
+     "passage": 26,
+     "where": "Conclusions",
+     "quote": "its role in cocaine intoxication, cocaine‑induced heart disease, and polysubstance use disorder has not been well studied.",
+     "text": "The effects of cocaethylene on cocaine intoxication, heart disease, and polysubstance use disorder have not been well studied.",
      "id": "L1",
      "second_hand": ""
     }
    ],
    "tag": "A"
-  },
-  {
-   "read": "full",
-   "ref": {
-    "id": "vanamsterdam_2024",
-    "type": "article-journal",
-    "title": "Cardiovascular risks of simultaneous use of alcohol and cocaine—a systematic review",
-    "author": [
-     {
-      "family": "van Amsterdam",
-      "given": "Jan"
-     },
-     {
-      "family": "Gresnigt",
-      "given": "Femke"
-     },
-     {
-      "family": "van den Brink",
-      "given": "Wim"
-     }
-    ],
-    "container-title": "Journal of Clinical Medicine",
-    "issued": {
-     "date-parts": [
-      [
-       2024
-      ]
-     ]
-    },
-    "DOI": "10.3390/jcm13051475",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-29",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-11-29"
-     }
-    },
-    "volume": "13",
-    "issue": "5",
-    "number": "1475",
-    "PMCID": "PMC10935323"
-   },
-   "doi": "10.3390/jcm13051475",
-   "pmcid": "PMC10935323",
-   "title": "Cardiovascular Risks of Simultaneous Use of Alcohol and Cocaine-A Systematic Review",
-   "year": 2024,
-   "journal": "Journal of clinical medicine",
-   "kind": "review",
-   "people": true,
-   "near": 0.748,
-   "money": [
-    "The authors declare that they have no affiliations with or involvement in any organization or entity with any financial or non-financial interest in the subject matter or materials discussed in this manuscript that could inappropriately influence (bias) their work.",
-    "This research received no external funding."
-   ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "The simultaneous use of cocaine and alcohol is highly prevalent and is associated with high numbers of emergency department admissions, primarily due to cardiovascular complications. Aims: To answer the question of whether the co-use of cocaine and alcohol increases the cardiovascular risk compared to the use of cocaine alone.",
-    "text": "Systematic review of human studies comparing cardiovascular risk of co‑used cocaine and alcohol with cocaine alone"
-   },
-   "findings": [
-    {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "the co-use of cocaine and alcohol clearly leads to higher mortality. Interestingly, the presence of cocaethylene, a unique metabolite generated only via a pharmacokinetic interaction between alcohol and cocaine, carries an 18- to 25-fold increase over the absence of cocaethylene (cocaine-alone users) in the risk of sudden death and is associated with myocardial injury and cardiac arrest, probably due to the inhibition of cardiac ion channels by cocaethylene.",
-     "text": "The co-use of cocaine and alcohol leads to higher mortality, and the presence of cocaethylene increases the risk of sudden death 18‑ to 25‑fold compared with cocaine alone.",
-     "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 27,
-     "where": "3. Results › 3.7. Cocaine-Related Mortality and the Role of Alcohol Co-Use",
-     "quote": "People with coronary artery disease, who had used cocaine–alcohol, had a 21.5 times greater risk for sudden death than those who had used cocaine alone, while in another study, CE was associated with a 25-fold increased risk of sudden cardiac death compared to cocaine alone.",
-     "text": "People with coronary artery disease who used cocaine–alcohol had a 21.5‑fold greater risk of sudden death, and cocaethylene was associated with a 25‑fold increased risk of sudden cardiac death compared with cocaine alone.",
-     "id": "F5",
-     "second_hand": ""
-    },
-    {
-     "passage": 27,
-     "where": "3. Results › 3.7. Cocaine-Related Mortality and the Role of Alcohol Co-Use",
-     "quote": "The results showed a higher rate of in-hospital mortality for cocaine–alcohol compared with cocaine alone (1.36% and 1.07%, respectively; p < 0.001), but this difference was no longer statistically significant (p = 0.87) after adjustment for a number of covariates, like age, sex, race, and comorbid conditions.",
-     "text": "In a national inpatient sample, the in‑hospital mortality rate was 1.36% for cocaine–alcohol users versus 1.07% for cocaine alone, but the difference was not significant after adjusting for covariates.",
-     "id": "F6",
-     "second_hand": ""
-    }
-   ],
-   "limits": [
-    {
-     "passage": 32,
-     "where": "4. Discussion",
-     "quote": "The inconsistency in the findings with regard to the cardiac risk of cocaine–alcohol may also be driven by heterogeneity in the patient characteristics (e.g., age), risk behavior (e.g., chronic smoking, chronic alcohol, or polydrug use), and traditional cardiovascular risk factors (e.g., morbidities).",
-     "text": "The findings may be affected by heterogeneity in patient characteristics, risk behaviors, and traditional cardiovascular risk factors.",
-     "id": "L2",
-     "second_hand": ""
-    }
-   ],
-   "tag": "B"
   }
  ],
  "parts": [],
@@ -291,14 +186,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-18",
-   "lane": 19,
-   "status": "none",
-   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (the word it opens with (“Yes”) is not the answer the passages bear out). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
-   "short": "",
-   "complete": false
-  },
   {
    "on": "2026-11-18",
    "lane": 19,
@@ -338,6 +225,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-29",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -354,77 +249,37 @@
    "read": "full",
    "kind": "review",
    "at": "10.3390/jcm13051475",
-   "kept": 3,
-   "thrown": []
+   "kept": 0,
+   "thrown": [
+    {
+     "why": "the reader gave no JSON"
+    }
+   ]
   },
   {
-   "title": "Numbrino (cocaine hydrochloride)",
-   "read": "page",
-   "kind": "official",
-   "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d724b5b4-6654-4bf5-9eed-e2c7943084ed",
+   "title": "Cocaine: An Updated Overview on Chemistry, Detection, Biokinetics, and Pharmacotoxicological Aspects including Abuse Pattern",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3390/toxins14040278",
    "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Health risks of alcohol",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.canada.ca/en/health-canada/services/substance-use/alcohol/health-risks.html",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Alcohol Use in Canada: Data and Trends",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.ccsa.ca/en/alcohol-use-canada-data-and-trends",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Understanding Alcohol Drinking Patterns",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.niaaa.nih.gov/alcohols-effects-health/alcohol-drinking-patterns",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Alcohol",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.ccsa.ca/en/guidance-tools-resources/substances/alcohol",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Alcohol poisoning",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.nhs.uk/conditions/alcohol-poisoning/",
-   "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   }
  ],
  "plan": {
   "short": [
-   "F5",
-   "F4",
-   "F1"
+   "F1",
+   "F2"
   ],
   "direct": "",
   "but": [
-   "L2"
+   "L1"
   ],
   "how": [
    [
-    "DB",
-    "F5",
-    "F4"
-   ],
-   [
     "DA",
-    "F1"
+    "F1",
+    "F2"
    ]
   ],
   "unanswered": "danger compared to alcohol alone"
@@ -434,18 +289,14 @@
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.7447,
-   "but": 0.968,
-   "how1": 0.5314,
-   "how2": 0.96,
-   "how3": 0.6497
+   "short": 0.8603,
+   "but": 0.935,
+   "how1": 0.5517
   },
   "scores_quotes_alone": {
-   "short": 0.4869,
-   "but": 0.9827,
-   "how1": 0.6474,
-   "how2": 0.8372,
-   "how3": 0.7009
+   "short": 0.8092,
+   "but": 0.8591,
+   "how1": 0.6977
   }
  },
  "tries": [
@@ -455,7 +306,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Cocaethylene may be more cardiotoxic than cocaine. In people with coronary artery disease, it was linked to a 25-fold higher risk of sudden death than cocaine alone.",
+     "text": "Cocaethylene may be more cardiotoxic than cocaine and lasts longer.",
      "rests_on": [
       {
        "label": "F1",
@@ -465,71 +316,36 @@
        "sha": "dc115d00694bd597"
       },
       {
-       "label": "F5",
-       "ref": "vanamsterdam_2024",
-       "where": "3. Results › 3.7. Cocaine-Related Mortality and the Role of Alcohol Co-Use",
-       "quote": "People with coronary artery disease, who had used cocaine–alcohol, had a 21.5 times greater risk for sudden death than those who had used cocaine alone, while in another study, CE was associated with a 25-fold increased risk of sudden cardiac death compared to cocaine alone.",
-       "sha": "12486eb5c2b0435d"
+       "label": "F2",
+       "ref": "pergolizzi_2022",
+       "where": "Review",
+       "quote": "Compared to cocaine, cocaethylene had slower clearance, larger volume of distribution, and longer elimination half-life.",
+       "sha": "a537a4e352ab0051"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage reports a 21.5-fold sudden-death risk for people with coronary artery disease who used cocaine and alcohol. The 25-fold estimate comes from another study and is not specified as applying to people with coronary artery disease."
+     "said": "The comparisons are underspecified: it does not say the cardiotoxicity comparison is with cocaine alone or that the effects last longer than cocaine’s, as the editor’s note requires."
     },
     {
      "part": "but",
-     "text": "Results may vary because studies included people with different ages, smoking habits, and other health problems.",
+     "text": "Its effects on heart disease and polysubstance use are not well studied.",
      "rests_on": [
       {
-       "label": "L2",
-       "ref": "vanamsterdam_2024",
-       "where": "4. Discussion",
-       "quote": "The inconsistency in the findings with regard to the cardiac risk of cocaine–alcohol may also be driven by heterogeneity in the patient characteristics (e.g., age), risk behavior (e.g., chronic smoking, chronic alcohol, or polydrug use), and traditional cardiovascular risk factors (e.g., morbidities).",
-       "sha": "eaeddc44b999a505"
+       "label": "L1",
+       "ref": "pergolizzi_2022",
+       "where": "Conclusions",
+       "quote": "its role in cocaine intoxication, cocaine‑induced heart disease, and polysubstance use disorder has not been well studied.",
+       "sha": "e97f30328379a825"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 directly addresses cocaethylene’s danger relative to cocaine; the passages do not provide a comparison with alcohol alone. Sentence 2 concerns heterogeneity in findings about the cardiac risk of cocaine–alcohol use generally, not)"
+     "said": "The passage says the role in cocaine-induced heart disease and polysubstance use disorder has not been well studied; the sentence broadens this to effects on heart disease and polysubstance use generally."
     },
     {
      "part": "how1",
-     "text": "A 2024 review of human studies found that using cocaine and alcohol together leads to higher mortality than cocaine alone.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "vanamsterdam_2024",
-       "where": "Abstract",
-       "quote": "The simultaneous use of cocaine and alcohol is highly prevalent and is associated with high numbers of emergency department admissions, primarily due to cardiovascular complications. Aims: To answer the question of whether the co-use of cocaine and alcohol increases the cardiovascular risk compared to the use of cocaine alone.",
-       "sha": "3f0039e3ef657d6a"
-      },
-      {
-       "label": "F4",
-       "ref": "vanamsterdam_2024",
-       "where": "Abstract",
-       "quote": "the co-use of cocaine and alcohol clearly leads to higher mortality. Interestingly, the presence of cocaethylene, a unique metabolite generated only via a pharmacokinetic interaction between alcohol and cocaine, carries an 18- to 25-fold increase over the absence of cocaethylene (cocaine-alone users) in the risk of sudden death and is associated with myocardial injury and cardiac arrest, probably due to the inhibition of cardiac ion channels by cocaethylene.",
-       "sha": "3f0039e3ef657d6a"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "The same review found cocaethylene increased the risk of sudden death 18 to 25 times compared with cocaine alone.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "vanamsterdam_2024",
-       "where": "Abstract",
-       "quote": "the co-use of cocaine and alcohol clearly leads to higher mortality. Interestingly, the presence of cocaethylene, a unique metabolite generated only via a pharmacokinetic interaction between alcohol and cocaine, carries an 18- to 25-fold increase over the absence of cocaethylene (cocaine-alone users) in the risk of sudden death and is associated with myocardial injury and cardiac arrest, probably due to the inhibition of cardiac ion channels by cocaethylene.",
-       "sha": "3f0039e3ef657d6a"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "A 2022 narrative review says cocaethylene has similar properties to cocaine and may be more cardiotoxic.",
+     "text": "A narrative review of cocaethylene literature found this.",
      "rests_on": [
       {
        "label": "DA",
@@ -544,6 +360,13 @@
        "where": "Abstract",
        "quote": "Cocaine is taken frequently together with ethanol and this combination produces a psychoactive metabolite called cocaethylene which has similar properties to the parent drug and may be more cardiotoxic.",
        "sha": "dc115d00694bd597"
+      },
+      {
+       "label": "F2",
+       "ref": "pergolizzi_2022",
+       "where": "Review",
+       "quote": "Compared to cocaine, cocaethylene had slower clearance, larger volume of distribution, and longer elimination half-life.",
+       "sha": "a537a4e352ab0051"
       }
      ],
      "ok": true
@@ -556,7 +379,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Cocaethylene may be more cardiotoxic than cocaine. In people with coronary artery disease, it was linked to a 25-fold higher risk of sudden death than cocaine alone.",
+     "text": "Cocaethylene may be more cardiotoxic than cocaine. It clears more slowly and lasts longer than cocaine.",
      "rests_on": [
       {
        "label": "F1",
@@ -566,71 +389,36 @@
        "sha": "dc115d00694bd597"
       },
       {
-       "label": "F5",
-       "ref": "vanamsterdam_2024",
-       "where": "3. Results › 3.7. Cocaine-Related Mortality and the Role of Alcohol Co-Use",
-       "quote": "People with coronary artery disease, who had used cocaine–alcohol, had a 21.5 times greater risk for sudden death than those who had used cocaine alone, while in another study, CE was associated with a 25-fold increased risk of sudden cardiac death compared to cocaine alone.",
-       "sha": "12486eb5c2b0435d"
+       "label": "F2",
+       "ref": "pergolizzi_2022",
+       "where": "Review",
+       "quote": "Compared to cocaine, cocaethylene had slower clearance, larger volume of distribution, and longer elimination half-life.",
+       "sha": "a537a4e352ab0051"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage links the 25-fold risk to a different study and does not say that result was for people with coronary artery disease; that group’s reported risk was 21.5 times higher. The sentence also does not compare danger with alcohol."
+     "said": "The passages support slower clearance and a longer half-life than cocaine, and say cocaethylene may be more cardiotoxic. But they do not specify the comparison as a higher risk of sudden death than cocaine alone, as the editor's note requir"
     },
     {
      "part": "but",
-     "text": "Results may vary because studies included people with different ages, smoking habits, and other health problems.",
+     "text": "The effects of cocaethylene on heart disease and polysubstance use disorder have not been well studied.",
      "rests_on": [
       {
-       "label": "L2",
-       "ref": "vanamsterdam_2024",
-       "where": "4. Discussion",
-       "quote": "The inconsistency in the findings with regard to the cardiac risk of cocaine–alcohol may also be driven by heterogeneity in the patient characteristics (e.g., age), risk behavior (e.g., chronic smoking, chronic alcohol, or polydrug use), and traditional cardiovascular risk factors (e.g., morbidities).",
-       "sha": "eaeddc44b999a505"
+       "label": "L1",
+       "ref": "pergolizzi_2022",
+       "where": "Conclusions",
+       "quote": "its role in cocaine intoxication, cocaine‑induced heart disease, and polysubstance use disorder has not been well studied.",
+       "sha": "e97f30328379a825"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 compares cocaethylene with cocaine but does not address alcohol. Sentence 2 concerns heterogeneity in findings about cocaine–alcohol cardiac risk, not a limit on the specific cocaethylene comparison in sentence 1.)"
+     "said": "The passage says cocaethylene's role in cocaine-induced heart disease has not been well studied; the sentence broadens this to heart disease generally."
     },
     {
      "part": "how1",
-     "text": "A 2024 review of human studies found that using cocaine and alcohol together leads to higher mortality than cocaine alone.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "vanamsterdam_2024",
-       "where": "Abstract",
-       "quote": "The simultaneous use of cocaine and alcohol is highly prevalent and is associated with high numbers of emergency department admissions, primarily due to cardiovascular complications. Aims: To answer the question of whether the co-use of cocaine and alcohol increases the cardiovascular risk compared to the use of cocaine alone.",
-       "sha": "3f0039e3ef657d6a"
-      },
-      {
-       "label": "F4",
-       "ref": "vanamsterdam_2024",
-       "where": "Abstract",
-       "quote": "the co-use of cocaine and alcohol clearly leads to higher mortality. Interestingly, the presence of cocaethylene, a unique metabolite generated only via a pharmacokinetic interaction between alcohol and cocaine, carries an 18- to 25-fold increase over the absence of cocaethylene (cocaine-alone users) in the risk of sudden death and is associated with myocardial injury and cardiac arrest, probably due to the inhibition of cardiac ion channels by cocaethylene.",
-       "sha": "3f0039e3ef657d6a"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "The same review reported that cocaethylene is associated with an 18- to 25-fold increased risk of sudden death compared with cocaine alone.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "vanamsterdam_2024",
-       "where": "Abstract",
-       "quote": "the co-use of cocaine and alcohol clearly leads to higher mortality. Interestingly, the presence of cocaethylene, a unique metabolite generated only via a pharmacokinetic interaction between alcohol and cocaine, carries an 18- to 25-fold increase over the absence of cocaethylene (cocaine-alone users) in the risk of sudden death and is associated with myocardial injury and cardiac arrest, probably due to the inhibition of cardiac ion channels by cocaethylene.",
-       "sha": "3f0039e3ef657d6a"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "A 2022 narrative review of the literature says cocaethylene may be more cardiotoxic than cocaine.",
+     "text": "A narrative review of cocaethylene literature found these properties.",
      "rests_on": [
       {
        "label": "DA",
@@ -645,6 +433,13 @@
        "where": "Abstract",
        "quote": "Cocaine is taken frequently together with ethanol and this combination produces a psychoactive metabolite called cocaethylene which has similar properties to the parent drug and may be more cardiotoxic.",
        "sha": "dc115d00694bd597"
+      },
+      {
+       "label": "F2",
+       "ref": "pergolizzi_2022",
+       "where": "Review",
+       "quote": "Compared to cocaine, cocaethylene had slower clearance, larger volume of distribution, and longer elimination half-life.",
+       "sha": "a537a4e352ab0051"
       }
      ],
      "ok": true
@@ -657,7 +452,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Cocaethylene may be more cardiotoxic than cocaine. In people with coronary artery disease, it was linked to a 25-fold higher risk of sudden death than cocaine alone.",
+     "text": "Cocaethylene may be more cardiotoxic than cocaine and clears more slowly than cocaine.",
      "rests_on": [
       {
        "label": "F1",
@@ -667,71 +462,34 @@
        "sha": "dc115d00694bd597"
       },
       {
-       "label": "F5",
-       "ref": "vanamsterdam_2024",
-       "where": "3. Results › 3.7. Cocaine-Related Mortality and the Role of Alcohol Co-Use",
-       "quote": "People with coronary artery disease, who had used cocaine–alcohol, had a 21.5 times greater risk for sudden death than those who had used cocaine alone, while in another study, CE was associated with a 25-fold increased risk of sudden cardiac death compared to cocaine alone.",
-       "sha": "12486eb5c2b0435d"
+       "label": "F2",
+       "ref": "pergolizzi_2022",
+       "where": "Review",
+       "quote": "Compared to cocaine, cocaethylene had slower clearance, larger volume of distribution, and longer elimination half-life.",
+       "sha": "a537a4e352ab0051"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The 25-fold figure is attributed to a separate study of cocaethylene and is not specified for people with coronary artery disease. The passage instead reports a 21.5-fold risk for people with coronary artery disease who used cocaine and alc"
+     "said": "it does not answer the question itself (Sentence 1 directly compares cardiotoxicity and clearance with cocaine, but it does not address alcohol. The passages do not provide a comparison with alcohol alone, so the sentence does not fully answer the question as phrased. Sentence 2 )"
     },
     {
      "part": "but",
-     "text": "The review notes that differences in age, smoking, and other health issues may affect these findings.",
+     "text": "The effects of cocaethylene have not been well studied.",
      "rests_on": [
       {
-       "label": "L2",
-       "ref": "vanamsterdam_2024",
-       "where": "4. Discussion",
-       "quote": "The inconsistency in the findings with regard to the cardiac risk of cocaine–alcohol may also be driven by heterogeneity in the patient characteristics (e.g., age), risk behavior (e.g., chronic smoking, chronic alcohol, or polydrug use), and traditional cardiovascular risk factors (e.g., morbidities).",
-       "sha": "eaeddc44b999a505"
+       "label": "L1",
+       "ref": "pergolizzi_2022",
+       "where": "Conclusions",
+       "quote": "its role in cocaine intoxication, cocaine‑induced heart disease, and polysubstance use disorder has not been well studied.",
+       "sha": "e97f30328379a825"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage specifies chronic smoking; the sentence drops that narrowing qualifier."
+     "ok": true
     },
     {
      "part": "how1",
-     "text": "A 2024 systematic review of human studies found that using cocaine and alcohol together leads to higher mortality than cocaine alone.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "vanamsterdam_2024",
-       "where": "Abstract",
-       "quote": "The simultaneous use of cocaine and alcohol is highly prevalent and is associated with high numbers of emergency department admissions, primarily due to cardiovascular complications. Aims: To answer the question of whether the co-use of cocaine and alcohol increases the cardiovascular risk compared to the use of cocaine alone.",
-       "sha": "3f0039e3ef657d6a"
-      },
-      {
-       "label": "F4",
-       "ref": "vanamsterdam_2024",
-       "where": "Abstract",
-       "quote": "the co-use of cocaine and alcohol clearly leads to higher mortality. Interestingly, the presence of cocaethylene, a unique metabolite generated only via a pharmacokinetic interaction between alcohol and cocaine, carries an 18- to 25-fold increase over the absence of cocaethylene (cocaine-alone users) in the risk of sudden death and is associated with myocardial injury and cardiac arrest, probably due to the inhibition of cardiac ion channels by cocaethylene.",
-       "sha": "3f0039e3ef657d6a"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "The same review found that cocaethylene was associated with an 18- to 25-fold higher risk of sudden death compared with cocaine alone.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "vanamsterdam_2024",
-       "where": "Abstract",
-       "quote": "the co-use of cocaine and alcohol clearly leads to higher mortality. Interestingly, the presence of cocaethylene, a unique metabolite generated only via a pharmacokinetic interaction between alcohol and cocaine, carries an 18- to 25-fold increase over the absence of cocaethylene (cocaine-alone users) in the risk of sudden death and is associated with myocardial injury and cardiac arrest, probably due to the inhibition of cardiac ion channels by cocaethylene.",
-       "sha": "3f0039e3ef657d6a"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "A 2022 narrative review says cocaethylene may be more cardiotoxic than cocaine.",
+     "text": "A narrative review of cocaethylene literature found it may be more cardiotoxic and clears more slowly than cocaine.",
      "rests_on": [
       {
        "label": "DA",
@@ -746,6 +504,13 @@
        "where": "Abstract",
        "quote": "Cocaine is taken frequently together with ethanol and this combination produces a psychoactive metabolite called cocaethylene which has similar properties to the parent drug and may be more cardiotoxic.",
        "sha": "dc115d00694bd597"
+      },
+      {
+       "label": "F2",
+       "ref": "pergolizzi_2022",
+       "where": "Review",
+       "quote": "Compared to cocaine, cocaethylene had slower clearance, larger volume of distribution, and longer elimination half-life.",
+       "sha": "a537a4e352ab0051"
       }
      ],
      "ok": true
