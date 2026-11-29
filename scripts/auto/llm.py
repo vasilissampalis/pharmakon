@@ -174,6 +174,18 @@ def left(): return max(0.0, OUR_LIMIT - ledger()["neurons"])
 def rough_tokens(text): return int(len(text) / 3.6) + 8   # for the estimate before a call; the service's own count is used after it
 
 
+# (29 November 2026, scripts/auto/see.py) A message may hold a picture: its content is then a list of parts, in the form OpenAI made common
+# ([{"type": "text", "text": ...}, {"type": "image_url", "image_url": {"url": "data:image/webp;base64,..."}}]). Its words are its text parts; a
+# picture is counted as PICTURE_TOKENS before the call (the service's own count is used after it).
+PICTURE_TOKENS = 1300
+def text_of(m):
+    c = m.get("content")
+    return c if isinstance(c, str) else " ".join(str(x.get("text") or "") for x in c or [] if isinstance(x, dict) and x.get("type") == "text")
+def tokens_of(m):
+    c = m.get("content")
+    return rough_tokens(c) if isinstance(c, str) else rough_tokens(text_of(m)) + PICTURE_TOKENS * sum(1 for x in c or [] if isinstance(x, dict) and x.get("type") == "image_url")
+
+
 def clean(text):
     """A model's words without the thinking some models print first."""
     text = re.sub(r"<(think|thought|thinking)>.*?</\1>", "", text or "", flags=re.S)          # (Google's Gemma writes <thought>…</thought>: seen on 16 November 2026)
@@ -341,7 +353,7 @@ def chat_service(model, messages, max_tokens, opener=None, tries=3):
     lim = limits_of(model)
     if lim["calls"] <= 0: raise Unavailable(f"{name}: what {svc}'s free plan allows this model is not written in data/auto/lane/free-limits.json: not asked")
     if calls_left(model) <= 0: raise Budget(f"{svc}: today's calls for {name} are used ({lim['calls']} is where we stop)")
-    est_in = sum(rough_tokens(m["content"]) for m in messages)
+    est_in = sum(tokens_of(m) for m in messages)
     or_paid = svc == "openrouter" and not name.endswith(":free")
     if or_paid:                                                              # (26 November 2026) OpenRouter's paid backup: within the month's pot and today's share, at the ceiling price
         pr = price_of("openrouter", name)
@@ -364,9 +376,9 @@ def chat_service(model, messages, max_tokens, opener=None, tries=3):
             q = _quirks.get(model, set()); ms = messages
             if "no_system" in q:                                             # the system text goes in front of the first thing the user says
                 system = "\n\n".join(m["content"] for m in messages if m["role"] == "system"); ms = [dict(m) for m in messages if m["role"] != "system"]
-                if system and ms and ms[0]["role"] == "user": ms[0]["content"] = system + "\n\n" + ms[0]["content"]
+                if system and ms and ms[0]["role"] == "user": ms[0]["content"] = system + "\n\n" + ms[0]["content"] if isinstance(ms[0]["content"], str) else [{"type": "text", "text": system}] + list(ms[0]["content"])
             b = {"model": name, "messages": ms, "max_tokens": max_tokens, "temperature": 0}
-            if S.get("json") and "no_json" not in q and any("json" in m["content"].lower() for m in messages): b["response_format"] = {"type": "json_object"}
+            if S.get("json") and "no_json" not in q and any("json" in text_of(m).lower() for m in messages): b["response_format"] = {"type": "json_object"}
             if EFFORT.get(name) in ("low", "medium", "high") and svc == "gemini": b["reasoning_effort"] = EFFORT[name]
             return b
         body = common()
@@ -651,7 +663,7 @@ def chat(model, messages, max_tokens=700, opener=None, tries=3, extra=None):
     token, account = (os.environ.get("CLOUDFLARE_API_TOKEN") or "").strip(), (os.environ.get("CLOUDFLARE_ACCOUNT_ID") or "").strip()   # a secret pasted with a line break after it is the same secret
     if not token or not account: raise Unavailable("no key (the repository's two secrets are not set)")
     if not re.fullmatch(r"[0-9a-fA-F]{32}", account) and account != "ACC": raise Unavailable("the account number in the secret CLOUDFLARE_ACCOUNT_ID is not a Cloudflare account ID (32 letters a-f and digits)")
-    pi, po = PRICE.get(model, DEAR); est_in = sum(rough_tokens(m["content"]) for m in messages)
+    pi, po = PRICE.get(model, DEAR); est_in = sum(tokens_of(m) for m in messages)
     if est_in * pi / 1e6 + max_tokens * po / 1e6 > left(): raise Budget(f"today's free allowance cannot hold this call ({ledger()['neurons']:.0f} of {OUR_LIMIT} neurons used)")
     body = json.dumps(dict({"model": model, "messages": messages, "max_tokens": max_tokens, "temperature": 0}, **(extra or {}))).encode("utf-8")
     opener = opener or urllib.request.urlopen; real = opener is urllib.request.urlopen

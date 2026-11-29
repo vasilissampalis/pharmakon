@@ -27,6 +27,7 @@ on:
       - "data/auto/requests/grow-*.json"   # (16 November 2026) the system lists its own questions (scripts/auto/grow.py) and the finders search for them
       - "data/auto/requests/blind-*.json"  # (17 November 2026) the plain lines of a checked answer read again by free models that wrote none of them (scripts/auto/blind_lines.py)
       - "data/auto/requests/instant-*.json"  # (18 November 2026) the papers' own words on a question, tried with the real index of papers on the editor's own questions (scripts/auto/instant_trial.mjs; since site 2.20 no model takes part)
+      - "data/auto/requests/see-*.json"      # (29 November 2026) a model's look at the pictures the editor has judged: the exam before a model may look in the editor's place (scripts/auto/see.py; decision 51)
 
 permissions:
   contents: write
@@ -97,6 +98,11 @@ jobs:
             step "the papers' own words on a question, tried with the real index of papers on the editor's own questions" node scripts/auto/instant_trial.mjs data/auto/requests data/auto/instant "$RUNNER_TEMP/instant-usage.json"
             step "what it used, into the ledger" python3 -I scripts/auto/llm.py --spend "$RUNNER_TEMP/instant-usage.json"
             git rm -q data/auto/requests/instant-*.json >> "$L" 2>&1
+          fi
+          if ls data/auto/requests/see-*.json >/dev/null 2>&1; then
+            step "a model's look at pictures: its own check" python3 -I scripts/auto/see.py --selftest
+            step "a model's look at the pictures the editor has judged (the exam)" python3 -I -u scripts/auto/see.py requests
+            git rm -q data/auto/requests/see-*.json >> "$L" 2>&1
           fi
           step "write" python3 -I -u scripts/auto/lane.py requests
           echo "What this run did is in data/auto/lane/_last-run.txt (cleaned of anything secret before it is kept)." >> "$GITHUB_STEP_SUMMARY"   # (16 November 2026) never the raw end of the notes
