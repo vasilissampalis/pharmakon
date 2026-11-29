@@ -15,38 +15,42 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-27",
+  "on": "2026-11-29",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
+   "reader": "openrouter:openai/gpt-oss-120b",
+   "writer": "openrouter:anthropic/claude-haiku-5.5",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3-flash-preview",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also2_else": "gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "gemini:gemma-4-31b-it",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "groq:qwen/qwen3.8-27b"
   },
-  "run": "45914912479",
+  "run": "46267805956",
   "read_by": {
-   "gemini-3.5-flash-lite": 9,
-   "gpt-oss-20b": 2
+   "gemini-3.5-flash-lite": 6,
+   "gpt-oss-20b": 2,
+   "gpt-oss-120b": 2,
+   "gemini-3.1-flash-lite": 1
   },
-  "read_seconds": 45,
+  "read_seconds": 97,
   "from": {
    "papers": 1,
-   "summaries": 0,
+   "summaries": 1,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 45
+  "seconds": 142
  },
  "status": "none",
- "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (1 source(s) could not be fetched just now: tried again in the next run)",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "read": "3 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 0 official page(s), 0 paper(s) read in summary only"
+  "read": "4 findings kept from 2 sources (1 papers read in full, 0 official pages, 1 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 0 official page(s), 1 paper(s) read in summary only",
+  "mended": "the item that holds a number of a sentence was added to what the sentence rests on: short + DA (357)",
+  "rules": "broken at try 1: short: too long (57 words); how1: it copies 17 words of its source in a row (“treatment in the midwest usa including a natural …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.05, but 0.81, how1 0.89, how2 0.98, how3 0.97",
+  "check": "short: accepted; but: accepted; how1: NOT accepted: The passage says the sample included a natural oversampling of Black and American Indian or Alaska Native persons, not that many participants were from those groups; it also lists opioid agonist medication use among the outcomes assessed. T; how2: NOT accepted: The 92% refers to alcohol, cocaine/crack cocaine, and opioids together, not opioids alone. The sentence also does not identify the justice-impacted treatment population, as the editor's note requires.; how3: NOT accepted: The figures are for participants in this study, not people in general; the sentence does not identify the study population as the editor's note requires."
  },
  "sources": [
   {
@@ -91,10 +95,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-27",
+     "verified_on": "2026-11-29",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-27"
+      "checked_on": "2026-11-29"
      }
     },
     "volume": "13",
@@ -109,29 +113,21 @@
    "journal": "Health & justice",
    "kind": "other",
    "people": true,
-   "near": 0.539,
+   "near": 0.54,
    "money": [],
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "we examined opioid use outcomes among 357 low-income justice-impacted adults in SUD treatment in the Midwest, USA",
-    "text": "examining opioid use outcomes among 357 low-income justice-impacted adults in SUD treatment in the Midwest, USA"
+    "quote": "we examined opioid use outcomes among 357 low-income justice-impacted adults in SUD treatment in the Midwest, USA, including a natural oversampling of Black and American Indian or Alaska Native (AIAN) persons.",
+    "text": "we examined opioid use outcomes among 357 low-income justice-impacted adults in SUD treatment in the Midwest"
    },
    "findings": [
-    {
-     "passage": 39,
-     "where": "Discussion",
-     "quote": "While the most commonly reported primary drug of choice was alcohol among younger and older cohorts, younger patients were more likely to report primary preference towards opioids compared to those 40 and older who were more likely to report cocaine/crack cocaine as their preferred substance of choice.",
-     "text": "While the most commonly reported primary drug of choice was alcohol among younger and older cohorts, younger patients were more likely to report primary preference towards opioids compared to those 40 and older who were more likely to report cocaine/crack cocaine as their preferred substance of choice.",
-     "id": "F1",
-     "second_hand": ""
-    },
     {
      "passage": 30,
      "where": "Results",
      "quote": "Among those 40 and above, the most frequently reported primary substance used was alcohol, then cocaine/crack cocaine, then opioids, which accounted for 92% of the reported primary substances among this age bracket.",
      "text": "Among those 40 and above, the most frequently reported primary substance used was alcohol, then cocaine/crack cocaine, then opioids, which accounted for 92% of the reported primary substances among this age bracket.",
-     "id": "F2",
+     "id": "F1",
      "second_hand": ""
     },
     {
@@ -139,6 +135,14 @@
      "where": "Results",
      "quote": "Age related variation in primary substance preference was notable with 55% of those 40 and above indicating primary preference for alcohol relative to 42% of those under 40 years of age reporting primary preference for alcohol.",
      "text": "Age related variation in primary substance preference was notable with 55% of those 40 and above indicating primary preference for alcohol relative to 42% of those under 40 years of age reporting primary preference for alcohol.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 39,
+     "where": "Discussion",
+     "quote": "While the most commonly reported primary drug of choice was alcohol among younger and older cohorts, younger patients were more likely to report primary preference towards opioids compared to those 40 and older who were more likely to report cocaine/crack cocaine as their preferred substance of choice.",
+     "text": "While the most commonly reported primary drug of choice was alcohol among younger and older cohorts, younger patients were more likely to report primary preference towards opioids compared to those 40 and older who were more likely to report cocaine/crack cocaine as their preferred substance of choice.",
      "id": "F3",
      "second_hand": ""
     }
@@ -154,11 +158,90 @@
     }
    ],
    "tag": "A"
+  },
+  {
+   "read": "summary",
+   "ref": {
+    "id": "gonalves_2019",
+    "type": "article-journal",
+    "title": "Synthetic cathinones: An evolving class of new psychoactive substances",
+    "author": [
+     {
+      "family": "Gonçalves",
+      "given": "João L."
+     },
+     {
+      "family": "Alves",
+      "given": "Vera L."
+     },
+     {
+      "family": "Aguiar",
+      "given": "Joselin"
+     },
+     {
+      "family": "Teixeira",
+      "given": "Helena M."
+     },
+     {
+      "family": "Câmara",
+      "given": "José S."
+     }
+    ],
+    "container-title": "Critical Reviews in Toxicology",
+    "issued": {
+     "date-parts": [
+      [
+       2019
+      ]
+     ]
+    },
+    "DOI": "10.1080/10408444.2019.1679087",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-11-29",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-11-29"
+     }
+    },
+    "volume": "49",
+    "issue": "7",
+    "page": "549-566"
+   },
+   "doi": "10.1080/10408444.2019.1679087",
+   "title": "Synthetic cathinones: an evolving class of new psychoactive substances",
+   "year": 2019,
+   "journal": "Critical reviews in toxicology",
+   "kind": "review",
+   "people": true,
+   "near": 0.469,
+   "money": [],
+   "design": {
+    "passage": 2,
+    "where": "Summary",
+    "quote": "The present work provides a review on the development of SCat as substances of abuse, current patterns of abuse and their legal status, chemical classification, known mechanisms of action, and their toxicological effects.",
+    "text": "A review on synthetic cathinones as substances of abuse, their patterns, legal status, classification, mechanisms, and toxicological effects."
+   },
+   "findings": [
+    {
+     "passage": 1,
+     "where": "Summary",
+     "quote": "Synthetic cathinones (SCat) are amphetamine-like psychostimulants that emerged onto drug markets as \"legal\" alternatives to illicit drugs such as ecstasy, cocaine, and amphetamines.",
+     "text": "Synthetic cathinones are amphetamine-like psychostimulants that emerged onto drug markets as legal alternatives to illicit drugs like ecstasy, cocaine, and amphetamines.",
+     "id": "F4",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "B"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "favoured drug in the general population",
  "wanted": [
   {
    "doi": "10.1016/s0376-8716(03)00101-7",
@@ -177,14 +260,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-19",
-   "lane": 19,
-   "status": "none",
-   "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (2 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
-   "short": "",
-   "complete": false
-  },
   {
    "on": "2026-11-20",
    "lane": 19,
@@ -224,6 +299,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-27",
+   "lane": 19,
+   "status": "none",
+   "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (1 source(s) could not be fetched just now: tried again in the next run)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -261,7 +344,7 @@
    "thrown": [
     {
      "kind": "text",
-     "text": "a protocol for a discrete choice experiment studying ecological momentary assessments and digital wearables uptake",
+     "text": "a study protocol using a discrete choice experiment to quantify users' preferences of ecological momentary assessments and digital wearables",
      "quote": "Decision Trade-Offs in Ecological Momentary Assessments and Digital Wearables Uptake: Protocol for a Discrete Choice Experiment",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
@@ -328,11 +411,304 @@
    "read": "summary",
    "kind": "review",
    "at": "10.1080/10408444.2019.1679087",
-   "kept": 0,
-   "thrown": []
+   "kept": 1,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "Generally, the effects of SCat greatly differ from drug to drug and relatively little information is available about their pharmacology.",
+     "why": "no sentence"
+    }
+   ]
   }
  ],
- "soft": "a source could not be fetched",
+ "plan": {
+  "short": [
+   "F3",
+   "F2"
+  ],
+  "direct": "",
+  "but": [
+   "L1"
+  ],
+  "how": [
+   [
+    "DA",
+    "F3",
+    "F2",
+    "F1"
+   ]
+  ],
+  "unanswered": "favoured drug in the general population"
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Not known from these items. In one study of 357 low-income justice-impacted adults in substance use disorder treatment in the Midwest, alcohol was the most common drug of choice in both younger and older groups. Younger people were more likely to name opioids, and people 40 and older were more likely to name cocaine or crack cocaine.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "oneil_2025",
+       "where": "Discussion",
+       "quote": "While the most commonly reported primary drug of choice was alcohol among younger and older cohorts, younger patients were more likely to report primary preference towards opioids compared to those 40 and older who were more likely to report cocaine/crack cocaine as their preferred substance of choice.",
+       "sha": "76b75ecd247eaf81"
+      },
+      {
+       "label": "DA",
+       "ref": "oneil_2025",
+       "where": "Abstract",
+       "quote": "we examined opioid use outcomes among 357 low-income justice-impacted adults in SUD treatment in the Midwest, USA, including a natural oversampling of Black and American Indian or Alaska Native (AIAN) persons.",
+       "sha": "7455691de60ef5c4"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: too long (57 words)"
+    },
+    {
+     "part": "but",
+     "text": "More research is needed to understand substance use trends among older people, especially as overdose rises among marginalized people of color.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "oneil_2025",
+       "where": "Discussion",
+       "quote": "More research is warranted to better understand substance use trends among older persons especially in the context of rising trends in overdose among marginalized people of color and shifting opioid use patterns which contribute to premature mortality.",
+       "sha": "49faa6b3ac93c1a3"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "In 357 low-income justice-impacted adults in substance use disorder treatment in the Midwest, USA, including a natural oversampling of Black and American Indian or Alaska Native persons, opioid use outcomes were examined.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "oneil_2025",
+       "where": "Abstract",
+       "quote": "we examined opioid use outcomes among 357 low-income justice-impacted adults in SUD treatment in the Midwest, USA, including a natural oversampling of Black and American Indian or Alaska Native (AIAN) persons.",
+       "sha": "7455691de60ef5c4"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it copies 17 words of its source in a row (“treatment in the midwest usa including a natural …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+    },
+    {
+     "part": "how2",
+     "text": "Among those 40 and above, alcohol was the most frequently reported primary substance, then cocaine or crack cocaine, then opioids, which made up 92% of the reported primary substances in this age bracket.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "oneil_2025",
+       "where": "Results",
+       "quote": "Among those 40 and above, the most frequently reported primary substance used was alcohol, then cocaine/crack cocaine, then opioids, which accounted for 92% of the reported primary substances among this age bracket.",
+       "sha": "94718403229d5736"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "55% of those 40 and above named alcohol as their primary preference, compared with 42% of those under 40.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "oneil_2025",
+       "where": "Results",
+       "quote": "Age related variation in primary substance preference was notable with 55% of those 40 and above indicating primary preference for alcohol relative to 42% of those under 40 years of age reporting primary preference for alcohol.",
+       "sha": "94718403229d5736"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "Alcohol was the most commonly reported primary drug of choice in both younger and older groups, while younger patients were more likely to name opioids and older patients were more likely to name cocaine or crack cocaine.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "oneil_2025",
+       "where": "Discussion",
+       "quote": "While the most commonly reported primary drug of choice was alcohol among younger and older cohorts, younger patients were more likely to report primary preference towards opioids compared to those 40 and older who were more likely to report cocaine/crack cocaine as their preferred substance of choice.",
+       "sha": "76b75ecd247eaf81"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Not known from these items. In one study of 357 people in treatment, alcohol was the most common main drug among people 40 and older and among younger people, with opioids named more often by younger people and cocaine by older people.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "oneil_2025",
+       "where": "Discussion",
+       "quote": "While the most commonly reported primary drug of choice was alcohol among younger and older cohorts, younger patients were more likely to report primary preference towards opioids compared to those 40 and older who were more likely to report cocaine/crack cocaine as their preferred substance of choice.",
+       "sha": "76b75ecd247eaf81"
+      },
+      {
+       "label": "F2",
+       "ref": "oneil_2025",
+       "where": "Results",
+       "quote": "Age related variation in primary substance preference was notable with 55% of those 40 and above indicating primary preference for alcohol relative to 42% of those under 40 years of age reporting primary preference for alcohol.",
+       "sha": "94718403229d5736"
+      },
+      {
+       "label": "DA",
+       "ref": "oneil_2025",
+       "where": "Abstract",
+       "quote": "we examined opioid use outcomes among 357 low-income justice-impacted adults in SUD treatment in the Midwest, USA, including a natural oversampling of Black and American Indian or Alaska Native (AIAN) persons.",
+       "sha": "7455691de60ef5c4"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "More research is needed to better understand substance use trends among older people, so the older-group picture is still unclear.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "oneil_2025",
+       "where": "Discussion",
+       "quote": "More research is warranted to better understand substance use trends among older persons especially in the context of rising trends in overdose among marginalized people of color and shifting opioid use patterns which contribute to premature mortality.",
+       "sha": "49faa6b3ac93c1a3"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "In 357 low-income adults in substance use treatment in the Midwest, USA, many of them Black or American Indian or Alaska Native, the outcomes studied were opioid use and overdose.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "oneil_2025",
+       "where": "Abstract",
+       "quote": "we examined opioid use outcomes among 357 low-income justice-impacted adults in SUD treatment in the Midwest, USA, including a natural oversampling of Black and American Indian or Alaska Native (AIAN) persons.",
+       "sha": "7455691de60ef5c4"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says the sample included a natural oversampling of Black and American Indian or Alaska Native persons, not that many participants were from those groups; it also lists opioid agonist medication use among the outcomes assessed. T"
+    },
+    {
+     "part": "how2",
+     "text": "Among those 40 and older, alcohol was the most often reported main substance, followed by cocaine or crack cocaine, then opioids, which made up 92% of reported main substances in that age group.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "oneil_2025",
+       "where": "Results",
+       "quote": "Among those 40 and above, the most frequently reported primary substance used was alcohol, then cocaine/crack cocaine, then opioids, which accounted for 92% of the reported primary substances among this age bracket.",
+       "sha": "94718403229d5736"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The 92% refers to alcohol, cocaine/crack cocaine, and opioids together, not opioids alone. The sentence also does not identify the justice-impacted treatment population, as the editor's note requires."
+    },
+    {
+     "part": "how3",
+     "text": "Alcohol was the main choice for 55% of those 40 and older, compared with 42% of those under 40.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "oneil_2025",
+       "where": "Results",
+       "quote": "Age related variation in primary substance preference was notable with 55% of those 40 and above indicating primary preference for alcohol relative to 42% of those under 40 years of age reporting primary preference for alcohol.",
+       "sha": "94718403229d5736"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The figures are for participants in this study, not people in general; the sentence does not identify the study population as the editor's note requires."
+    }
+   ]
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.0536,
+   "but": 0.8099,
+   "how1": 0.8866,
+   "how2": 0.9778,
+   "how3": 0.9729
+  },
+  "scores_quotes_alone": {
+   "short": 0.288,
+   "but": 0.3809,
+   "how1": 0.5428,
+   "how2": 0.7306,
+   "how3": 0.9484
+  }
+ },
+ "dropped": [
+  {
+   "try": 2,
+   "part": "how1",
+   "text": "In 357 low-income adults in substance use treatment in the Midwest, USA, many of them Black or American Indian or Alaska Native, the outcomes studied were opioid use and overdose.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "oneil_2025",
+     "where": "Abstract",
+     "quote": "we examined opioid use outcomes among 357 low-income justice-impacted adults in SUD treatment in the Midwest, USA, including a natural oversampling of Black and American Indian or Alaska Native (AIAN) persons.",
+     "sha": "7455691de60ef5c4"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage says the sample included a natural oversampling of Black and American Indian or Alaska Native persons, not that many participants were from those groups; it also lists opioid agonist medication use among the outcomes assessed. T"
+  },
+  {
+   "try": 2,
+   "part": "how2",
+   "text": "Among those 40 and older, alcohol was the most often reported main substance, followed by cocaine or crack cocaine, then opioids, which made up 92% of reported main substances in that age group.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "oneil_2025",
+     "where": "Results",
+     "quote": "Among those 40 and above, the most frequently reported primary substance used was alcohol, then cocaine/crack cocaine, then opioids, which accounted for 92% of the reported primary substances among this age bracket.",
+     "sha": "94718403229d5736"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The 92% refers to alcohol, cocaine/crack cocaine, and opioids together, not opioids alone. The sentence also does not identify the justice-impacted treatment population, as the editor's note requires."
+  },
+  {
+   "try": 2,
+   "part": "how3",
+   "text": "Alcohol was the main choice for 55% of those 40 and older, compared with 42% of those under 40.",
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "oneil_2025",
+     "where": "Results",
+     "quote": "Age related variation in primary substance preference was notable with 55% of those 40 and above indicating primary preference for alcohol relative to 42% of those under 40 years of age reporting primary preference for alcohol.",
+     "sha": "94718403229d5736"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The figures are for participants in this study, not people in general; the sentence does not identify the study population as the editor's note requires."
+  }
+ ],
  "place": {
   "home": "facts",
   "also": [],
