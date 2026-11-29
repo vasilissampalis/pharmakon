@@ -15,34 +15,40 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-27",
+  "on": "2026-11-29",
   "models": {
    "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer": "openrouter:anthropic/claude-haiku-5.5",
    "checker": "openrouter:openai/gpt-6-luna",
    "planner": "openrouter:openai/gpt-oss-120b",
    "team": "team R",
-   "reader_2": "openrouter:openai/gpt-oss-120b",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "reader_2": "gemini:gemma-4-31b-it",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "groq:qwen/qwen3.8-27b"
   },
-  "run": "45928586464",
-  "read_seconds": 89,
+  "run": "46265743151",
+  "read_by": {
+   "gpt-oss-20b": 1,
+   "gemini-3.5-flash-lite": 1
+  },
+  "read_seconds": 2,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 157
+  "seconds": 77
  },
  "status": "none",
  "why": "the second reader did not accept the answer",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-120b read from there",
-  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 6 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "1 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.27, but 0.99, how1 0.54, how2 0.92",
-  "check": "short: NOT accepted: The study in healthy participants found reduced anxiety-related amygdala reactivity and coupling, not that kanna helped those participants with anxiety. This repeats the editor’s warning: a brain-scan finding is not evidence of anxiety trea; but: accepted; how1: NOT accepted: The passage says Sharma and co-workers identified S. tortuosum as one of the most potent plants; it does not say the 2021 review itself identified it. The passage describes a reported ranking, not a treatment finding by the review.; how2: accepted"
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes, kanna can help with anxiety in healthy participants and is identified as a potent plant for treating anxiety.”: The study in healthy participants found reduced anxiety-related amygdala reactivity and coupling, not that kanna helped those participants with anxiety. This repeats",
+  "rules": "broken at try 1: short: too long (56 words)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.33, but 0.06, how1 0.73, how2 0.17",
+  "check": "short: NOT accepted: The passages report 16 participants but do not characterize the study as small.; but: accepted; how1: NOT accepted: The passages say 16 healthy participants, but do not state that they were adults.; how2: NOT accepted: The human study is described as testing acute effects in tasks and on threat circuitry, not as showing acute effects on stress and anxiety. The sentence also presents the review’s plant ranking without the qualification that it is a reporte"
  },
  "sources": [
   {
@@ -83,10 +89,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-27",
+     "verified_on": "2026-11-29",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-27"
+      "checked_on": "2026-11-29"
      }
     },
     "volume": "26",
@@ -105,35 +111,39 @@
    "money": [
     "AcknowledgmentsThe authors acknowledge their respective universities or research niche, Department of Biological and Environmental Sciences, Walter Sisulu University (M.C.M.), the Unit for Environmental Sciences and Management, Faculty of Natural and Agricultural Sciences, North-West University (C.C.B.), the Department of Biotechnology and Food Technology, Tshwane University of Technology, (T.R.), and the Food Security and Safety Niche Area, Faculty of Natural and Agricultural Sciences, North-West University (C.N.A.)."
    ],
-   "design": null,
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Sceletium tortuosum (L.) N.E.Br. (Mesembryanthemaceae), commonly known as kanna or kougoed, is an effective indigenous medicinal plant in South Africa, specifically to the native San and Khoikhoi tribes.",
+    "text": "Review paper summarizing biological and pharmaceutical properties of Sceletium tortuosum"
+   },
    "findings": [
+    {
+     "passage": 19,
+     "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.2. Anti-Stress Properties of Sceletium Plants",
+     "quote": "Sceletium plant extract (Zembrin) was used to establish acute effects in a placebo double-blind, cross-over study. The study involved 16 healthy patients in a perceptual-load and an emotion-matching task.",
+     "text": "In a placebo double-blind, cross-over study, 16 healthy patients showed acute effects of Sceletium plant extract (Zembrin) on stress and anxiety.",
+     "id": "F1",
+     "second_hand": ""
+    },
     {
      "passage": 24,
      "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.4. Anxiolytic Properties of Sceletium Plants",
-     "quote": "Sharma and co-workers identified S. tortuosum as one of the most potent medicinal plants used globally for the treatment of anxiety-associated conditions and anxiety. Pharmacological and clinical investigations revealed that medicinal plants including S. tortuosum exhibit anxiolytic properties.",
-     "text": "S. tortuosum is identified as a potent plant used globally for treating anxiety and shows anxiolytic properties in pharmacological and clinical investigations.",
-     "id": "F1",
+     "quote": "Sharma and co-workers identified S. tortuosum as one of the most potent medicinal plants used globally for the treatment of anxiety-associated conditions and anxiety.",
+     "text": "Sharma and co-workers identified S. tortuosum as a potent medicinal plant for treating anxiety-associated conditions.",
+     "id": "F2",
      "second_hand": ""
     },
     {
      "passage": 25,
      "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.4. Anxiolytic Properties of Sceletium Plants",
-     "quote": "A total of 28 plant extracts were subjected to the maximum tolerated Concentration (MTC) assay. The results showed an improvement in anxiolytic activity in the zebrafish model. Moreover, S. tortuosum displayed an anti-anxiety effect in zebrafish larvae.",
-     "text": "In zebrafish models, S. tortuosum extracts improved anxiolytic activity and showed anti‑anxiety effects.",
-     "id": "F2",
+     "quote": "A total of 28 plant extracts were subjected to the maximum tolerated Concentration (MTC) assay. The results showed an improvement in anxiolytic activity in the zebrafish model.",
+     "text": "In a zebrafish model, 28 plant extracts, including S. tortuosum, showed improved anxiolytic activity.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 25,
-     "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.4. Anxiolytic Properties of Sceletium Plants",
-     "quote": "The study was placebo-controlled, double-blind whereby 20 young healthy volunteers were administrated a single dose of S. tortuosum (25 mg, Zembrin®).",
-     "text": "The clinical trial included only 20 young healthy volunteers and tested a single dose.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "A"
   },
   {
@@ -190,10 +200,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-27",
+     "verified_on": "2026-11-29",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-27"
+      "checked_on": "2026-11-29"
      }
     },
     "volume": "38",
@@ -215,32 +225,32 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "In a double-blind, placebo-controlled, cross-over design, 16 healthy participants were scanned",
-    "text": "double-blind, placebo-controlled, cross-over fMRI study in healthy participants"
+    "quote": "In a double-blind, placebo-controlled, cross-over design, 16 healthy participants were scanned during performance in a perceptual-load and an emotion-matching task.",
+    "text": "A pharmaco-fMRI study testing 16 healthy participants"
    },
    "findings": [
     {
-     "passage": 27,
-     "where": "DISCUSSION",
-     "quote": "Zembrin compared with placebo administration reduces anxiety-related amygdala reactivity and attenuates amygdala–hypothalamus coupling.",
-     "text": "Zembrin reduces anxiety‑related amygdala reactivity and attenuates amygdala–hypothalamus coupling.",
-     "id": "F3",
-     "second_hand": ""
-    },
-    {
-     "passage": 32,
-     "where": "DISCUSSION",
-     "quote": "Zembrin reduces amygdala reactivity to unattended facial fear and also decouples amygdala–hypothalamus connectivity.",
-     "text": "Zembrin reduces amygdala reactivity to unattended facial fear and decouples amygdala–hypothalamus connectivity, supporting its potential anxiolytic action.",
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Follow-up connectivity analysis on the emotion-matching task showed that amygdala–hypothalamus coupling was also reduced.",
+     "text": "Follow-up connectivity analysis on the emotion-matching task showed that amygdala–hypothalamus coupling was also reduced.",
      "id": "F4",
      "second_hand": ""
     },
     {
-     "passage": 21,
-     "where": "RESULTS › PLT",
-     "quote": "significant attenuation of amygdala activity after Zembrin administration on the contrast fear>neutral in the low-load condition",
-     "text": "Zembrin significantly attenuated amygdala activity to fearful versus neutral faces under low perceptual load.",
+     "passage": 27,
+     "where": "DISCUSSION",
+     "quote": "Using two independent fMRI designs, we show that Zembrin compared with placebo administration reduces anxiety-related amygdala reactivity and attenuates amygdala–hypothalamus coupling.",
+     "text": "Using two independent fMRI designs, Zembrin compared with placebo administration reduces anxiety-related amygdala reactivity and attenuates amygdala–hypothalamus coupling.",
      "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 28,
+     "where": "DISCUSSION",
+     "quote": "In the present study, this amygdala reactivity to facial fear under low-load conditions was significantly attenuated after Zembrin administration.",
+     "text": "Amygdala reactivity to facial fear under low-load conditions was significantly attenuated after Zembrin administration.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
@@ -249,8 +259,8 @@
      "passage": 28,
      "where": "DISCUSSION",
      "quote": "Although we did not observe general subjective mood effects, the effects noted here arguably reflect a reduction of responsivity of the threat system related to the anxiolytic properties of S. tortuosum",
-     "text": "The study did not observe general subjective mood effects.",
-     "id": "L2",
+     "text": "No general subjective mood effects were observed.",
+     "id": "L1",
      "second_hand": ""
     }
    ],
@@ -259,7 +269,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "long‑term efficacy and optimal dosing",
+ "missing": "long‑term effects and safety",
  "wanted": [
   {
    "doi": "10.1016/j.jep.2015.10.031",
@@ -310,6 +320,14 @@
    "why": "passed every gate",
    "short": "It can help. Kanna is identified as a potent plant for anxiety. It showed anti-anxiety effects in zebrafish and reduced stress in rats.",
    "complete": true
+  },
+  {
+   "on": "2026-11-27",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -318,30 +336,24 @@
    "read": "full",
    "kind": "review",
    "at": "10.3390/molecules26092557",
-   "kept": 2,
+   "kept": 3,
    "thrown": [
     {
-     "kind": "text",
-     "text": "Review of the biological and pharmaceutical properties of Sceletium tortuosum (kanna)",
-     "quote": "Sceletium tortuosum ... is an effective indigenous medicinal plant ... treatment in clinical anxiety and depression, psychological and psychiatric disorders, improving mood, promoting relaxation and h",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
      "kind": "finding",
-     "text": "A single 25 mg dose of Zembrin reduced anxiety compared with placebo in a double‑blind study of healthy volunteers.",
+     "text": "In a placebo-controlled, double-blind study, 20 young healthy volunteers receiving 25 mg Zembrin® had lower anxiety levels than the placebo group.",
      "quote": "The results showed levels of anxiety were inferior in the Zembrin® group compared to the placebo group. Behavioral evidence demonstrated the efficacy of S. tortuosum (25 mg Zembrin®) as an anti-anxiol",
      "why": "a number of the sentence is not in its quote"
     },
     {
-     "kind": "finding",
-     "text": "In a human double‑blind crossover study, Zembrin showed anxiolytic activity by attenuating threat circuitry in the brain.",
-     "quote": "In human studies, Sceletium plant extract (Zembrin) was used to establish acute effects ... The first report showed the effectiveness of S. tortuosum on the threat circuitry of the human brain. This s",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+     "kind": "limit",
+     "text": "The clinical study involved only 20 young healthy volunteers, limiting generalizability.",
+     "quote": "The study was placebo-controlled, double-blind whereby 20 young healthy volunteers were administrated a single dose of S. tortuosum (25 mg, Zembrin®).",
+     "why": "the sentence is not carried by its quote and passage"
     },
     {
      "kind": "limit",
-     "text": "The human study was limited to 16 healthy participants.",
-     "quote": "The study involved 16 healthy patients in a perceptual-load and an emotion-matching task.",
+     "text": "The anxiolytic effect was demonstrated only in a zebrafish model, not in humans.",
+     "quote": "The results showed an improvement in anxiolytic activity in the zebrafish model.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -355,83 +367,70 @@
    "thrown": [
     {
      "kind": "finding",
-     "text": "A single 25 mg dose of Zembrin attenuated amygdala reactivity to fearful faces, indicating reduced anxiety‑related brain response.",
+     "text": "Amygdala reactivity to fearful faces under low perceptual load conditions was attenuated after a single 25 mg dose of Zembrin.",
      "quote": "Amygdala reactivity to fearful faces under low perceptual load conditions was attenuated after a single 25 mg dose of Zembrin.",
      "why": "it holds an amount or a time between uses"
-    },
-    {
-     "kind": "limit",
-     "text": "Behavioral data did not show the expected interaction, likely because of a ceiling effect in low‑load performance.",
-     "quote": "Most likely this is due to a ceiling effect in performance in the low-load condition, as the error rate in the current study (∼3%) was only half of the error rate in the earlier study (∼6%).",
-     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   }
  ],
  "plan": {
   "short": [
-   "F1",
-   "F3"
+   "F5",
+   "F1"
   ],
   "direct": "Yes",
   "but": [
-   "L2"
+   "L1"
   ],
   "how": [
    [
-    "F1"
+    "DB",
+    "F5",
+    "F6"
    ],
    [
-    "DB",
-    "F3"
+    "DA",
+    "F1",
+    "F2"
    ]
   ],
-  "unanswered": "long‑term efficacy and optimal dosing"
- },
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.2719,
-   "but": 0.9852,
-   "how1": 0.5368,
-   "how2": 0.9239
-  },
-  "scores_quotes_alone": {
-   "short": 0.111,
-   "but": 0.9814,
-   "how1": 0.8224,
-   "how2": 0.591
-  }
+  "unanswered": "long‑term effects and safety"
  },
  "tries": [
   {
    "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Yes, kanna can help with anxiety in healthy people, reducing anxiety-related brain activity.",
+     "text": "Yes, in a way, but only in a narrow sense: in 16 healthy adults given a kanna extract against a placebo, the part of the brain that reacts to threat was less active. That is a brain-scan finding in healthy people, not a test in people with anxiety, so it does not show kanna helps anxiety.",
      "rests_on": [
       {
-       "label": "F3",
+       "label": "F5",
        "ref": "terburg_2013",
        "where": "DISCUSSION",
-       "quote": "Zembrin compared with placebo administration reduces anxiety-related amygdala reactivity and attenuates amygdala–hypothalamus coupling.",
+       "quote": "Using two independent fMRI designs, we show that Zembrin compared with placebo administration reduces anxiety-related amygdala reactivity and attenuates amygdala–hypothalamus coupling.",
        "sha": "55ed486188e17ebe"
+      },
+      {
+       "label": "F1",
+       "ref": "manganyi_2021",
+       "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.2. Anti-Stress Properties of Sceletium Plants",
+       "quote": "Sceletium plant extract (Zembrin) was used to establish acute effects in a placebo double-blind, cross-over study. The study involved 16 healthy patients in a perceptual-load and an emotion-matching task.",
+       "sha": "f4eebcc792659366"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The study found changes in brain activity, not that kanna helped with anxiety in healthy people. It was not a test of anxiety treatment; the editor’s note specifically warns against treating this brain-scan finding as evidence of help with "
+     "by": "a rule",
+     "said": "a rule: too long (56 words)"
     },
     {
      "part": "but",
-     "text": "The study did not observe general subjective mood effects.",
+     "text": "No general mood effects were seen, and the authors say the effect may reflect less threat response rather than a change in how people feel.",
      "rests_on": [
       {
-       "label": "L2",
+       "label": "L1",
        "ref": "terburg_2013",
        "where": "DISCUSSION",
        "quote": "Although we did not observe general subjective mood effects, the effects noted here arguably reflect a reduction of responsivity of the threat system related to the anxiolytic properties of S. tortuosum",
@@ -442,37 +441,63 @@
     },
     {
      "part": "how1",
-     "text": "A 2021 review identified S. tortuosum as a potent plant for treating anxiety.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "manganyi_2021",
-       "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.4. Anxiolytic Properties of Sceletium Plants",
-       "quote": "Sharma and co-workers identified S. tortuosum as one of the most potent medicinal plants used globally for the treatment of anxiety-associated conditions and anxiety. Pharmacological and clinical investigations revealed that medicinal plants including S. tortuosum exhibit anxiolytic properties.",
-       "sha": "df732afa78c2969f"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The review reports that Sharma and co-workers identified S. tortuosum as one of the most potent medicinal plants used for anxiety-associated conditions; it does not establish that the plant is potent for treating anxiety. The editor’s note "
-    },
-    {
-     "part": "how2",
-     "text": "A 2013 brain-scan study in 16 healthy participants found reduced anxiety-related brain activity.",
+     "text": "In 16 healthy adults, a kanna extract (Zembrin) compared with placebo reduced anxiety-related amygdala reactivity and attenuated amygdala–hypothalamus coupling in two brain-scan designs.",
      "rests_on": [
       {
        "label": "DB",
        "ref": "terburg_2013",
        "where": "Abstract",
-       "quote": "In a double-blind, placebo-controlled, cross-over design, 16 healthy participants were scanned",
+       "quote": "In a double-blind, placebo-controlled, cross-over design, 16 healthy participants were scanned during performance in a perceptual-load and an emotion-matching task.",
        "sha": "89076b899c033ad3"
       },
       {
-       "label": "F3",
+       "label": "F5",
        "ref": "terburg_2013",
        "where": "DISCUSSION",
-       "quote": "Zembrin compared with placebo administration reduces anxiety-related amygdala reactivity and attenuates amygdala–hypothalamus coupling.",
+       "quote": "Using two independent fMRI designs, we show that Zembrin compared with placebo administration reduces anxiety-related amygdala reactivity and attenuates amygdala–hypothalamus coupling.",
        "sha": "55ed486188e17ebe"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "In 16 healthy adults, reduced amygdala reactivity to facial fear under low-load conditions was seen after Zembrin, compared with placebo.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "terburg_2013",
+       "where": "Abstract",
+       "quote": "In a double-blind, placebo-controlled, cross-over design, 16 healthy participants were scanned during performance in a perceptual-load and an emotion-matching task.",
+       "sha": "89076b899c033ad3"
+      },
+      {
+       "label": "F6",
+       "ref": "terburg_2013",
+       "where": "DISCUSSION",
+       "quote": "In the present study, this amygdala reactivity to facial fear under low-load conditions was significantly attenuated after Zembrin administration.",
+       "sha": "354d675da7f1d2e8"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "A 2021 review of Sceletium tortuosum (kanna) describes it as one of the most potent medicinal plants used globally for anxiety-associated conditions, a reputation rather than a test result.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "manganyi_2021",
+       "where": "Abstract",
+       "quote": "Sceletium tortuosum (L.) N.E.Br. (Mesembryanthemaceae), commonly known as kanna or kougoed, is an effective indigenous medicinal plant in South Africa, specifically to the native San and Khoikhoi tribes.",
+       "sha": "926eab80cf3dad03"
+      },
+      {
+       "label": "F2",
+       "ref": "manganyi_2021",
+       "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.4. Anxiolytic Properties of Sceletium Plants",
+       "quote": "Sharma and co-workers identified S. tortuosum as one of the most potent medicinal plants used globally for the treatment of anxiety-associated conditions and anxiety.",
+       "sha": "df732afa78c2969f"
       }
      ],
      "ok": true
@@ -485,33 +510,33 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, kanna can help with anxiety, reducing anxiety-related brain activity.",
+     "text": "Yes, kanna may ease anxiety in healthy people, but only in a lab test. In 16 healthy adults, a plant extract (Zembrin) reduced stress and anxiety in a placebo-controlled test.",
      "rests_on": [
+      {
+       "label": "F5",
+       "ref": "terburg_2013",
+       "where": "DISCUSSION",
+       "quote": "Using two independent fMRI designs, we show that Zembrin compared with placebo administration reduces anxiety-related amygdala reactivity and attenuates amygdala–hypothalamus coupling.",
+       "sha": "55ed486188e17ebe"
+      },
       {
        "label": "F1",
        "ref": "manganyi_2021",
-       "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.4. Anxiolytic Properties of Sceletium Plants",
-       "quote": "Sharma and co-workers identified S. tortuosum as one of the most potent medicinal plants used globally for the treatment of anxiety-associated conditions and anxiety. Pharmacological and clinical investigations revealed that medicinal plants including S. tortuosum exhibit anxiolytic properties.",
-       "sha": "df732afa78c2969f"
-      },
-      {
-       "label": "F3",
-       "ref": "terburg_2013",
-       "where": "DISCUSSION",
-       "quote": "Zembrin compared with placebo administration reduces anxiety-related amygdala reactivity and attenuates amygdala–hypothalamus coupling.",
-       "sha": "55ed486188e17ebe"
+       "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.2. Anti-Stress Properties of Sceletium Plants",
+       "quote": "Sceletium plant extract (Zembrin) was used to establish acute effects in a placebo double-blind, cross-over study. The study involved 16 healthy patients in a perceptual-load and an emotion-matching task.",
+       "sha": "f4eebcc792659366"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passages report reduced threat-related brain activity in healthy participants, not that Kanna relieves anxiety in people with anxiety. The 2021 review reports a ranking attributed to Sharma and co-workers, not clinical proof. This repea"
+     "said": "The human study reports reduced anxiety-related amygdala reactivity and altered brain connectivity, not that participants’ stress or anxiety was reduced. The review describes a brain-task study, not a direct test of anxiety relief. This als"
     },
     {
      "part": "but",
-     "text": "The study did not observe general subjective mood effects.",
+     "text": "The study found no general mood changes, and it was not a test in people with anxiety.",
      "rests_on": [
       {
-       "label": "L2",
+       "label": "L1",
        "ref": "terburg_2013",
        "where": "DISCUSSION",
        "quote": "Although we did not observe general subjective mood effects, the effects noted here arguably reflect a reduction of responsivity of the threat system related to the anxiolytic properties of S. tortuosum",
@@ -522,40 +547,68 @@
     },
     {
      "part": "how1",
-     "text": "A 2021 review identified S. tortuosum as a potent plant for treating anxiety.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "manganyi_2021",
-       "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.4. Anxiolytic Properties of Sceletium Plants",
-       "quote": "Sharma and co-workers identified S. tortuosum as one of the most potent medicinal plants used globally for the treatment of anxiety-associated conditions and anxiety. Pharmacological and clinical investigations revealed that medicinal plants including S. tortuosum exhibit anxiolytic properties.",
-       "sha": "df732afa78c2969f"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says Sharma and co-workers identified S. tortuosum as one of the most potent plants used for anxiety treatment; it does not say the 2021 review itself identified or ranked it that way. The editor also cautions that this ranking "
-    },
-    {
-     "part": "how2",
-     "text": "A 2013 brain-scan study in 16 healthy participants found reduced anxiety-related brain activity.",
+     "text": "In 16 healthy adults given Zembrin or a placebo in a brain-scan study, the brain part that reacts to threat showed less activity after Zembrin.",
      "rests_on": [
       {
        "label": "DB",
        "ref": "terburg_2013",
        "where": "Abstract",
-       "quote": "In a double-blind, placebo-controlled, cross-over design, 16 healthy participants were scanned",
+       "quote": "In a double-blind, placebo-controlled, cross-over design, 16 healthy participants were scanned during performance in a perceptual-load and an emotion-matching task.",
        "sha": "89076b899c033ad3"
       },
       {
-       "label": "F3",
+       "label": "F5",
        "ref": "terburg_2013",
        "where": "DISCUSSION",
-       "quote": "Zembrin compared with placebo administration reduces anxiety-related amygdala reactivity and attenuates amygdala–hypothalamus coupling.",
+       "quote": "Using two independent fMRI designs, we show that Zembrin compared with placebo administration reduces anxiety-related amygdala reactivity and attenuates amygdala–hypothalamus coupling.",
        "sha": "55ed486188e17ebe"
       }
      ],
      "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "In 16 healthy adults in a placebo-controlled test, Zembrin reduced amygdala reactivity to fearful faces under low-load conditions.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "terburg_2013",
+       "where": "Abstract",
+       "quote": "In a double-blind, placebo-controlled, cross-over design, 16 healthy participants were scanned during performance in a perceptual-load and an emotion-matching task.",
+       "sha": "89076b899c033ad3"
+      },
+      {
+       "label": "F6",
+       "ref": "terburg_2013",
+       "where": "DISCUSSION",
+       "quote": "In the present study, this amygdala reactivity to facial fear under low-load conditions was significantly attenuated after Zembrin administration.",
+       "sha": "354d675da7f1d2e8"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "A 2021 review describes kanna as a plant used by the San and Khoikhoi peoples of South Africa, and reports one ranking that places it among the most potent plants used for anxiety.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "manganyi_2021",
+       "where": "Abstract",
+       "quote": "Sceletium tortuosum (L.) N.E.Br. (Mesembryanthemaceae), commonly known as kanna or kougoed, is an effective indigenous medicinal plant in South Africa, specifically to the native San and Khoikhoi tribes.",
+       "sha": "926eab80cf3dad03"
+      },
+      {
+       "label": "F2",
+       "ref": "manganyi_2021",
+       "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.4. Anxiolytic Properties of Sceletium Plants",
+       "quote": "Sharma and co-workers identified S. tortuosum as one of the most potent medicinal plants used globally for the treatment of anxiety-associated conditions and anxiety.",
+       "sha": "df732afa78c2969f"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The review says Sharma and co-workers identified S. tortuosum as one of the most potent plants used for anxiety; it does not report a ranking. The editor’s note says to present this as a reputation, not as a ranking."
     }
    ]
   },
@@ -565,33 +618,33 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, kanna can help with anxiety in healthy participants and is identified as a potent plant for treating anxiety.",
+     "text": "Yes, in one small study, kanna reduced activity in a brain area that reacts to threat, compared with a placebo. The 16 people were healthy, not people with anxiety.",
      "rests_on": [
+      {
+       "label": "F5",
+       "ref": "terburg_2013",
+       "where": "DISCUSSION",
+       "quote": "Using two independent fMRI designs, we show that Zembrin compared with placebo administration reduces anxiety-related amygdala reactivity and attenuates amygdala–hypothalamus coupling.",
+       "sha": "55ed486188e17ebe"
+      },
       {
        "label": "F1",
        "ref": "manganyi_2021",
-       "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.4. Anxiolytic Properties of Sceletium Plants",
-       "quote": "Sharma and co-workers identified S. tortuosum as one of the most potent medicinal plants used globally for the treatment of anxiety-associated conditions and anxiety. Pharmacological and clinical investigations revealed that medicinal plants including S. tortuosum exhibit anxiolytic properties.",
-       "sha": "df732afa78c2969f"
-      },
-      {
-       "label": "F3",
-       "ref": "terburg_2013",
-       "where": "DISCUSSION",
-       "quote": "Zembrin compared with placebo administration reduces anxiety-related amygdala reactivity and attenuates amygdala–hypothalamus coupling.",
-       "sha": "55ed486188e17ebe"
+       "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.2. Anti-Stress Properties of Sceletium Plants",
+       "quote": "Sceletium plant extract (Zembrin) was used to establish acute effects in a placebo double-blind, cross-over study. The study involved 16 healthy patients in a perceptual-load and an emotion-matching task.",
+       "sha": "f4eebcc792659366"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The study in healthy participants found reduced anxiety-related amygdala reactivity and coupling, not that kanna helped those participants with anxiety. This repeats the editor’s warning: a brain-scan finding is not evidence of anxiety trea"
+     "said": "The passages report 16 participants but do not characterize the study as small."
     },
     {
      "part": "but",
-     "text": "The study did not observe general subjective mood effects.",
+     "text": "The paper notes that no general mood effects were observed, so the brain change was not shown to change how the healthy people felt.",
      "rests_on": [
       {
-       "label": "L2",
+       "label": "L1",
        "ref": "terburg_2013",
        "where": "DISCUSSION",
        "quote": "Although we did not observe general subjective mood effects, the effects noted here arguably reflect a reduction of responsivity of the threat system related to the anxiolytic properties of S. tortuosum",
@@ -602,60 +655,144 @@
     },
     {
      "part": "how1",
-     "text": "A 2021 review identified S. tortuosum as a potent plant for treating anxiety.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "manganyi_2021",
-       "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.4. Anxiolytic Properties of Sceletium Plants",
-       "quote": "Sharma and co-workers identified S. tortuosum as one of the most potent medicinal plants used globally for the treatment of anxiety-associated conditions and anxiety. Pharmacological and clinical investigations revealed that medicinal plants including S. tortuosum exhibit anxiolytic properties.",
-       "sha": "df732afa78c2969f"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says Sharma and co-workers identified S. tortuosum as one of the most potent plants; it does not say the 2021 review itself identified it. The passage describes a reported ranking, not a treatment finding by the review."
-    },
-    {
-     "part": "how2",
-     "text": "A 2013 study in 16 healthy participants found reduced anxiety-related brain activity.",
+     "text": "In 16 healthy adults, in a double-blind study against a placebo, Zembrin reduced activity in a brain area tied to anxiety and weakened its link to the hypothalamus.",
      "rests_on": [
       {
        "label": "DB",
        "ref": "terburg_2013",
        "where": "Abstract",
-       "quote": "In a double-blind, placebo-controlled, cross-over design, 16 healthy participants were scanned",
+       "quote": "In a double-blind, placebo-controlled, cross-over design, 16 healthy participants were scanned during performance in a perceptual-load and an emotion-matching task.",
        "sha": "89076b899c033ad3"
       },
       {
-       "label": "F3",
+       "label": "F5",
        "ref": "terburg_2013",
        "where": "DISCUSSION",
-       "quote": "Zembrin compared with placebo administration reduces anxiety-related amygdala reactivity and attenuates amygdala–hypothalamus coupling.",
+       "quote": "Using two independent fMRI designs, we show that Zembrin compared with placebo administration reduces anxiety-related amygdala reactivity and attenuates amygdala–hypothalamus coupling.",
        "sha": "55ed486188e17ebe"
+      },
+      {
+       "label": "F6",
+       "ref": "terburg_2013",
+       "where": "DISCUSSION",
+       "quote": "In the present study, this amygdala reactivity to facial fear under low-load conditions was significantly attenuated after Zembrin administration.",
+       "sha": "354d675da7f1d2e8"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages say 16 healthy participants, but do not state that they were adults."
+    },
+    {
+     "part": "how2",
+     "text": "A 2021 review reports acute effects on stress and anxiety in 16 healthy patients, and says kanna was identified as one of the most potent plants used globally for anxiety-associated conditions.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "manganyi_2021",
+       "where": "Abstract",
+       "quote": "Sceletium tortuosum (L.) N.E.Br. (Mesembryanthemaceae), commonly known as kanna or kougoed, is an effective indigenous medicinal plant in South Africa, specifically to the native San and Khoikhoi tribes.",
+       "sha": "926eab80cf3dad03"
+      },
+      {
+       "label": "F1",
+       "ref": "manganyi_2021",
+       "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.2. Anti-Stress Properties of Sceletium Plants",
+       "quote": "Sceletium plant extract (Zembrin) was used to establish acute effects in a placebo double-blind, cross-over study. The study involved 16 healthy patients in a perceptual-load and an emotion-matching task.",
+       "sha": "f4eebcc792659366"
+      },
+      {
+       "label": "F2",
+       "ref": "manganyi_2021",
+       "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.4. Anxiolytic Properties of Sceletium Plants",
+       "quote": "Sharma and co-workers identified S. tortuosum as one of the most potent medicinal plants used globally for the treatment of anxiety-associated conditions and anxiety.",
+       "sha": "df732afa78c2969f"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The human study is described as testing acute effects in tasks and on threat circuitry, not as showing acute effects on stress and anxiety. The sentence also presents the review’s plant ranking without the qualification that it is a reporte"
     }
    ]
   }
  ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.326,
+   "but": 0.0586,
+   "how1": 0.7313,
+   "how2": 0.1749
+  },
+  "scores_quotes_alone": {
+   "short": 0.229,
+   "but": 0.0095,
+   "how1": 0.9334,
+   "how2": 0.0746
+  }
+ },
  "dropped": [
   {
    "try": 3,
    "part": "how1",
-   "text": "A 2021 review identified S. tortuosum as a potent plant for treating anxiety.",
+   "text": "In 16 healthy adults, in a double-blind study against a placebo, Zembrin reduced activity in a brain area tied to anxiety and weakened its link to the hypothalamus.",
    "rests_on": [
+    {
+     "label": "DB",
+     "ref": "terburg_2013",
+     "where": "Abstract",
+     "quote": "In a double-blind, placebo-controlled, cross-over design, 16 healthy participants were scanned during performance in a perceptual-load and an emotion-matching task.",
+     "sha": "89076b899c033ad3"
+    },
+    {
+     "label": "F5",
+     "ref": "terburg_2013",
+     "where": "DISCUSSION",
+     "quote": "Using two independent fMRI designs, we show that Zembrin compared with placebo administration reduces anxiety-related amygdala reactivity and attenuates amygdala–hypothalamus coupling.",
+     "sha": "55ed486188e17ebe"
+    },
+    {
+     "label": "F6",
+     "ref": "terburg_2013",
+     "where": "DISCUSSION",
+     "quote": "In the present study, this amygdala reactivity to facial fear under low-load conditions was significantly attenuated after Zembrin administration.",
+     "sha": "354d675da7f1d2e8"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passages say 16 healthy participants, but do not state that they were adults."
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "A 2021 review reports acute effects on stress and anxiety in 16 healthy patients, and says kanna was identified as one of the most potent plants used globally for anxiety-associated conditions.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "manganyi_2021",
+     "where": "Abstract",
+     "quote": "Sceletium tortuosum (L.) N.E.Br. (Mesembryanthemaceae), commonly known as kanna or kougoed, is an effective indigenous medicinal plant in South Africa, specifically to the native San and Khoikhoi tribes.",
+     "sha": "926eab80cf3dad03"
+    },
     {
      "label": "F1",
      "ref": "manganyi_2021",
+     "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.2. Anti-Stress Properties of Sceletium Plants",
+     "quote": "Sceletium plant extract (Zembrin) was used to establish acute effects in a placebo double-blind, cross-over study. The study involved 16 healthy patients in a perceptual-load and an emotion-matching task.",
+     "sha": "f4eebcc792659366"
+    },
+    {
+     "label": "F2",
+     "ref": "manganyi_2021",
      "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.4. Anxiolytic Properties of Sceletium Plants",
-     "quote": "Sharma and co-workers identified S. tortuosum as one of the most potent medicinal plants used globally for the treatment of anxiety-associated conditions and anxiety. Pharmacological and clinical investigations revealed that medicinal plants including S. tortuosum exhibit anxiolytic properties.",
+     "quote": "Sharma and co-workers identified S. tortuosum as one of the most potent medicinal plants used globally for the treatment of anxiety-associated conditions and anxiety.",
      "sha": "df732afa78c2969f"
     }
    ],
    "by": "the second reader",
-   "said": "The passage says Sharma and co-workers identified S. tortuosum as one of the most potent plants; it does not say the 2021 review itself identified it. The passage describes a reported ranking, not a treatment finding by the review."
+   "said": "The human study is described as testing acute effects in tasks and on threat circuitry, not as showing acute effects on stress and anxiety. The sentence also presents the review’s plant ranking without the qualification that it is a reporte"
   }
  ],
  "place": {
