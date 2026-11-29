@@ -574,8 +574,16 @@ def pay_share(est=0.0, visitor=False, L=None, svc="groq"):
     if cl is not None and est > cl: return False, f"the credit at {who} is used up (${cl:.2f} left)"
     if cl is not None: month = min(month, spent + cl)   # (26 November 2026) never plan on money the account does not hold: what is left is spread over the days left
     if spent + est > month: return False, f"this month's ${month:.2f} at {who} is spent (${spent:.2f} so far)"
-    if visitor: return True, ""
     d = datetime.date.fromisoformat(today()); days = g.get("days") or {}; td = days.get(today()) or {}
+    # (29 November 2026; the senior author: "is there a daily limit the key uses so as to not run out of monthly tokens?") EVERY call, a person's question and an
+    # exam too, is held to today's share of what is left: what is left of the month's money (never more than the account holds) divided by the days left, today
+    # included. A quiet day leaves more for the days after it; no day, however busy, can spend what the rest of the month needs. Until now a person's question was
+    # paid for while the month's pot held it, so a busy week could have spent the month in days.
+    left_days = calendar.monthrange(d.year, d.month)[1] - d.day + 1; today_spent = sum(float(td.get(k) or 0) for k in ("visitors", "list", "exam"))
+    # and never more than twice an even day of the month ("busiest_day"): the credit does not renew by itself, so what a month leaves is not spent in its last days
+    allow = min(max(0.0, month - (spent - today_spent)) / left_days, float(P.get("busiest_day") or 2.0) * month / calendar.monthrange(d.year, d.month)[1])
+    if today_spent + est > allow: return False, f"today's share of the money at {who} is spent (${allow:.2f} today: what is left of this month's ${month:.2f} spread over the {left_days} days left, and never more than twice an even day)"
+    if visitor: return True, ""
     before = spent - float(td.get("visitors", 0)) - float(td.get("list", 0))
     rate = max([float((days.get((d - datetime.timedelta(i)).isoformat()) or {}).get("visitors", 0)) for i in range(7)] + [float(P.get("visitors_least_a_day") or 0)])
     left = calendar.monthrange(d.year, d.month)[1] - d.day + 1
@@ -725,7 +733,7 @@ def pay_selftest():
         assert pay_share(0.03, False)[0], "0.033 a day is the list's share"
         assert pay_share(0.04, True)[0], "a person's question is not kept to the list's share"
         pay_count("m", 30000, 0, False); assert not pay_share(0.01, False)[0], "the day's share spent: the list waits"
-        assert pay_share(0.5, True)[0], "a person still may"
+        assert pay_share(0.3, True)[0] and not pay_share(0.5, True)[0], "a person still may, within today's share of what is left ($10 over 30 days: $0.33 a day, $0.03 of it spent)"
         today = lambda: "2026-11-02"; assert pay_share(0.01, False)[0], "a new day: a new share"
         L = ledger(); L["openrouter_pay"] = {"month": "2026-11", "usd": 0.41, "days": {"2026-11-01": {"visitors": 0.0, "list": 0.41}}}; L["openrouter_credit"] = {"t": 1, "left": 9.5}; L["day"] = "2026-11-01"; json.dump(L, open(LEDGER, "w"))
         L2 = ledger(); assert L2["day"] == "2026-11-02" and abs(L2["openrouter_pay"]["usd"] - 0.41) < 1e-9 and L2["openrouter_credit"]["left"] == 9.5, "a new day keeps every paid service's month and its credit (27 November 2026)"
@@ -737,6 +745,11 @@ def pay_selftest():
         L = ledger(); g = _pay_ledger(L); g["usd"] = 9.99; L["groq_pay"] = g; json.dump(L, open(LEDGER, "w"))
         assert not pay_share(0.02, True)[0] and pay_share(0.005, True)[0], "the month's pot is never passed, not even for a person"
         today = lambda: "2026-12-01"; assert pay_share(0.02, True)[0] and _pay_ledger(ledger())["usd"] == 0.0, "a new month: a new pot"
+        L = ledger(); g = _pay_ledger(L); g["days"] = {"2026-12-01": {"visitors": 0.3, "list": 0.0, "exam": 0.02}}; g["usd"] = 0.32; L["groq_pay"] = g; json.dump(L, open(LEDGER, "w"))
+        assert not pay_share(0.01, True)[0], "a busy day for people's questions stops at today's share ($10 over 31 days: $0.32), an exam's spending counted with it"
+        today = lambda: "2026-12-02"; assert pay_share(0.3, True)[0], "the next day: what was not spent is spread over the days left ($9.68 over 30 days)"
+        today = lambda: "2026-12-30"; L = ledger(); g = _pay_ledger(L); g["days"] = {}; g["usd"] = 1.0; L["groq_pay"] = g; json.dump(L, open(LEDGER, "w"))
+        assert pay_share(0.6, True)[0] and not pay_share(0.7, True)[0], "a quiet month's last days: $9 left over 2 days, but never more than twice an even day ($0.65)"
         json.dump({"groq": {"paid": False}}, open(PAY, "w")); assert not groq_paid()
     finally:
         PAY, LEDGER, today = keep_pay, keep_led, keep_today
@@ -791,7 +804,7 @@ def or_selftest():
         L["openrouter_credit"] = {"t": time.time(), "left": 3.0, "read": True}; json.dump(L, open(LEDGER, "w"))
         setp(paid=True, lane=True, even=True); assert pay_share(0.3, svc="openrouter")[0], "without following the credit: the even share ($0.31) holds"
         setp(paid=True, lane=True, even=True, follow_credit=True); assert not pay_share(0.3, svc="openrouter")[0] and pay_share(0.05, svc="openrouter")[0], "the $3 left, less what is kept for visitors, is spread over the 12 days left"
-        assert not pay_share(3.5, True, svc="openrouter")[0] and pay_share(2.5, True, svc="openrouter")[0], "a person's question: never more than the account holds"
+        assert not pay_share(3.5, True, svc="openrouter")[0] and not pay_share(0.3, True, svc="openrouter")[0] and pay_share(0.2, True, svc="openrouter")[0], "a person's question: never more than today's share of what the account holds ($3 over the 12 days left: $0.25 a day)"
         L = ledger(); L.pop("openrouter_credit", None); json.dump(L, open(LEDGER, "w"))
         today = lambda: "2026-12-01"; L = ledger(); g = _pay_ledger(L, "openrouter"); g["usd"] = 0.0; g["days"] = {}; L["openrouter_pay"] = g; json.dump(L, open(LEDGER, "w"))
         FOR = "exam"; chat(M, [{"role": "user", "content": "x"}], 200, op); assert "exam" in _pay_ledger(ledger(), "openrouter")["days"]["2026-12-01"], "an exam's spending is its own"

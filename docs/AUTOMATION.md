@@ -2192,6 +2192,14 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
     shown, a line of How that repeats its short answer or rests only on a D item is no longer shown (5 lines; never an
     answer's last line); two answers whose But repeats the short answer are held for the lane to write again, with what to
     mind (`data/auto/held.json`: kanna, and microdosing and creativity).
+54. **A daily limit on the paid models (29 November 2026, 20:55 Athens).** His question: "is there a daily limit the key uses
+    so as to not run out of monthly tokens?" Until now only the lane's own list of questions had one (an even share of the
+    month a day); a question a person sent was paid for while the month's pot held it, so a busy week could have spent the
+    month in days. Now every paid call (`scripts/auto/llm.py`, `pay_share`) is held to today's share: what is left of the
+    month's money, never more than the account holds, divided by the days left, today included, and never more than twice an
+    even day ($0.60 at $9 a month). A quiet day leaves more for the days after it; the money cannot run out before the month
+    ends. What a day cannot pay for waits for the free models or the next day (the UTC day: 02:00 in Athens). The website's
+    own key (decision 50) had its straight line already. The credit itself does not renew: OpenRouter is paid in advance.
 
 ## The machine lane: what must be true before a machine-written claim is shown
 
