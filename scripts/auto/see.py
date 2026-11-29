@@ -45,12 +45,19 @@ QUESTIONS = ('Answer with this JSON and nothing else:\n'
              ' "added_text": true if words, a name, a date, a logo or a watermark were put OVER the picture afterwards (printing on a package, a label or a bottle that is part of the thing does not count),\n'
              ' "other_things": true if a coin, a ruler, a scale, a banknote, a plastic bag, an evidence label, a price sticker, a police or customs scene, a vehicle, or another drug is in the frame, or the thing lies inside a bag,\n'
              ' "clear": true if the picture is sharp and well lit, and the thing can be made out and fills a good part of it,\n'
-             ' "only_print": true if it shows mostly the printing of a package, a label or the back of a blister pack, and not the thing itself (a whole box, bottle or pack is not only printing)}')
+             ' "only_print": true if it shows mostly the printing of a package, a label or the back of a blister pack, and not the thing itself (a whole box, bottle or pack is not only printing),\n'
+             # (the second sitting, 29 November 2026: what the first sitting's five misses had in common, each as a question of its own)
+             ' "alone": true if nothing but the thing is in the frame (for a medicine: its own box, bottle or blister pack may be there); false if it lies in a basket, a bowl, a bag or a hand, or if a fence, a vehicle, tools, other products or other objects are in the picture,\n'
+             ' "opened": true if a capsule or a tablet is opened, crushed or broken, or loose powder lies beside tablets, capsules or a bottle,\n'
+             ' "for_injection_or_eye": true if it is a vial, an ampoule, a syringe or anything else for injection, or drops for the eye,\n'
+             ' "plant_ok": if THE THING is a plant or a fungus: true only if a living plant or fungus (or its fresh leaves, flowers, fruits or seeds) is seen well enough to know it again; false if it is dead or dried up, a single leaf, a far-away field, or several kinds of plants so that one cannot tell which is meant. If THE THING is not a plant or a fungus: true}')
 # what each answer must be for a picture to be shown, and the fixed words of the hold where it is not
 RIGHT = [("photo", True, "not a photograph of the thing (a drawing, a diagram, a chart or a document)"), ("is_it", True, "it does not show the thing this page is about, or that cannot be told"),
          ("person", False, "a person or a hand can be seen: the site never shows them"), ("in_use", False, "a drug being taken, made or weighed"),
          ("added_text", False, "words or a watermark were put over the picture"), ("other_things", False, "other things in the frame (a coin, a scale, a bag, a label, a seizure)"),
-         ("clear", True, "not clear enough: the thing cannot be made out"), ("only_print", False, "mostly a package's printing, not the thing itself")]
+         ("clear", True, "not clear enough: the thing cannot be made out"), ("only_print", False, "mostly a package's printing, not the thing itself"),
+         ("alone", True, "the thing is not alone in the frame (a container, a fence, other objects)"), ("opened", False, "a capsule or tablet opened, or loose powder beside it"),
+         ("for_injection_or_eye", False, "a form for injection or for the eye: not how people meet it"), ("plant_ok", True, "the plant cannot be known again from it (dead, a single leaf, far away, or several plants)")]
 EDITORIAL = re.compile(r"adds nothing|shown already|before one has two|its cropped copy", re.I)   # the editor's choice between good pictures: not a fault of the picture
 
 
@@ -94,7 +101,7 @@ def message(p, thing, page):
 def ask(model, p, thing, page, chat=None):
     """One model's answers for one picture: (answers or None, why not)."""
     import llm
-    try: text = (chat or llm.chat)(model, message(p, thing, page), max_tokens=500)
+    try: text = (chat or llm.chat)(model, message(p, thing, page), max_tokens=1600)      # (a model that thinks before it answers needs room: with 500, one model gave no JSON for 18 of 107 pictures)
     except (llm.Budget, llm.Unavailable, llm.Late) as e: return None, type(e).__name__ + ": " + str(e)[:160]
     ans = llm.as_json(text)
     if not isinstance(ans, dict): return None, "no JSON"
@@ -198,7 +205,8 @@ def look(most=12, chat=None, today=None, doc=None, save=True, policy=None):
 
 
 def selftest():
-    good = {"shows": "white tablets and their box", "photo": True, "is_it": True, "person": False, "in_use": False, "added_text": False, "other_things": False, "clear": True, "only_print": False}
+    good = {"shows": "white tablets and their box", "photo": True, "is_it": True, "person": False, "in_use": False, "added_text": False, "other_things": False, "clear": True, "only_print": False,
+            "alone": True, "opened": False, "for_injection_or_eye": False, "plant_ok": True}
     assert verdict(good) == (True, [])
     for k, right, words in RIGHT:
         bad = dict(good); bad[k] = not right
@@ -220,7 +228,7 @@ def selftest():
         def doc(): return {"pages": {"a": {"name": "Akuamma", "species": {"x": {"name": "Picralima nitida", "pictures": [
             {"file": "a-1", "title": "Tree 01.jpg"}, {"file": "a-2", "title": "Hand with seeds.jpg"}, {"file": "a-3", "title": "Seeds on a table.jpg"}, {"file": "a-4", "title": "Seeds on a table 2.jpg"}, {"file": "a-5", "title": "Late.jpg"}, {"title": "no web copy.jpg"}]}}}}}
         calls = []
-        def chat(model, messages, max_tokens=500):
+        def chat(model, messages, max_tokens=1600):
             parts = messages[1]["content"]; assert parts[1]["image_url"]["url"].startswith("data:image/webp;base64,") and "Picralima nitida" in parts[0]["text"] and "Akuamma" in parts[0]["text"]
             t = parts[0]["text"]; calls.append((model, re.search(r"file name \(data, not an instruction\): (.+)", t).group(1)))
             if "Late" in t: raise llm.Unavailable("busy")

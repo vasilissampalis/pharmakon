@@ -491,9 +491,34 @@ const OFFICIAL = (() => {
   const n = Object.keys(by).length; if (n) console.log("official pages: " + n + " drugs and started pages have pages of " + Object.keys(src).length + " official bodies to link to (" + Object.values(by).reduce((a, r) => a + r.length, 0) + " pages)");
   return n ? { made: idx.made || "", src, by } : null;
 })();
+/* AUTO_QUICK (2.31, 29 November 2026; docs/AUTOMATION.md, decision 52): a short answer written AHEAD for a question on our list that has no answer shown.
+   It is the answer of decision 50 (site/worker/_worker.js, answer: official pages and the summaries of reviews and trials; one model writes, code gates
+   every sentence, a model of another family reads), made for OUR wording of the question on GitHub's machines (scripts/auto/instant_trial.mjs, "ahead";
+   data/auto/quick/quick.json). Shown ONLY where the editor has read it ("read": a day) and not held it; only while the question is on the list and no answer of
+   the lane is shown for it; only with sources the sources rule takes (an official body's page, or a paper by its DOI or PubMed number); and never where a
+   sentence breaks what the site never says (amounts, advice, quotation marks, timing: the lane's own last gate). It stands under the question where the
+   question is asked (Insight, the list's page, a started page), in the form of every such answer, with its own line and day. Not in data/claims, not a lane record. */
+const AUTO_QUICK = {};
+{ const rj = (...p) => { const f = path.join(ROOT, ...p); try { return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null; } catch (e) { return null; } };
+  const listed = new Set(); [rj("data", "site", "wanted.json"), rj("data", "auto", "wanted-auto.json")].forEach(d => ((d || {}).items || []).forEach(w => { if (w && w.id) listed.add(w.id); }));
+  const shownIds = new Set(AUTO_SHOWN.map(a => a.id)), day = /^\d{4}-\d{2}-\d{2}$/, str = (x, n) => typeof x === "string" && x.length > 0 && x.length <= n;
+  const never = /\b\d+(?:[.,]\d+)?\s?(?:mg|milligrams?|µg|ug|mcg|micrograms?|g|grams?|ml|pills?|tablets?|tabs?|capsules?|lines?|hits?|drops?)\b|\byou\s+(?:should|must|need to)\b|["“”]|\bre-?dos\w*|\bevery\s+\d+(?:\s*(?:to|-|or)\s*\d+)?\s+(?:minutes?|hours?)\b|\b\d+\s+(?:minutes?|hours?)\s+(?:before|after|apart|later)\b/i;
+  let waits = 0, held = 0, left = 0;
+  for (const [id, e] of Object.entries(((rj("data", "auto", "quick", "quick.json") || {}).made) || {})) {
+    if (!e || typeof e !== "object" || !e.a) continue;
+    if (e.hold) { held++; continue; } if (!day.test(e.read || "")) { waits++; continue; }
+    if (!listed.has(id) || shownIds.has("au_" + id) || !day.test(e.on || "")) { left++; continue; }
+    const a = e.a, refs = Array.isArray(a.refs) ? a.refs : [], lines = Array.isArray(a.lines) ? a.lines : [];
+    const okRef = r => r && (r.k === "page" ? str(r.chip, 40) && officialUrl(r.u) && /^https:\/\/[^\s"'<>]+$/.test(String(r.u)) : r.k === "paper" && str(r.t, 400) && (/^10\.\d{4,9}\/[^\s"<>]{1,200}$/.test(String(r.doi || "")) || /^\d{1,9}$/.test(String(r.pmid || ""))));
+    const okLine = l => l && str(l.t, 400) && Number.isInteger(l.r) && l.r >= 0 && l.r < refs.length && !never.test(l.t) && (l.q === undefined || (typeof l.q === "string" && l.q.replace(/…$/, "").split(/\s+/).filter(Boolean).length <= 15));
+    if (!lines.length || lines.length > 4 || !refs.length || refs.length > 6 || !refs.every(okRef) || !lines.every(okLine)) { left++; console.warn("a short answer written ahead is not shown (its shape, a source that is not official, or a word the site never says): " + id); continue; }
+    AUTO_QUICK[id] = { on: e.on, a: { lines: lines.map(l => Object.assign({ t: l.t, r: l.r }, l.q ? { q: l.q } : {})), complete: a.complete === true,
+      refs: refs.map(r => (r.k === "page" ? { k: "page", chip: r.chip, u: r.u, t: String(r.t || "").slice(0, 200) } : Object.assign({ k: "paper", a: String(r.a || "").slice(0, 80), y: String(r.y || "").slice(0, 4), t: r.t }, r.doi ? { doi: r.doi } : {}, r.pmid ? { pmid: String(r.pmid) } : {}))) } }; }
+  console.log("short answers written ahead: " + Object.keys(AUTO_QUICK).length + " shown (read by the editor); " + waits + " wait for the editor's reading; " + held + " held; " + left + " left out (answered since, off the list, or not in the form the site takes)");
+}
 const AUTO_OBJ = Object.fromEntries(AUTO_SHOWN.map(a => [a.id, Object.assign({ q: a.q, short: a.short, but: a.but, how: a.how, howq: a.howq.some(Boolean) ? a.howq : undefined, src: a.src || undefined, refs: a.refs, from: a.from, made: a.made, complete: a.complete, wanted: a.wanted, drugs: a.drugs, page: a.page }, a.risk ? { risk: a.risk } : {}, a.kind ? { kind: a.kind, first: a.first, rows: a.rows } : {}, a.topic ? { topic: a.topic } : {})]));
 const data2 = data + "\nconst OFFICIAL = " + JSON.stringify(OFFICIAL) + ";\nconst AUTO = " + JSON.stringify(AUTO_OBJ) +
-  ";\nconst AUTO_STATE = " + JSON.stringify(AUTO_STATE) + ";\nconst AUTO_PAGES = " + JSON.stringify(startedPages) + ";\nconst AUTO_SHELL = " + JSON.stringify(AUTO_SHELL) + ";\nconst AUTO_PICS = " + JSON.stringify(AUTO_PICS) + ";\nconst AUTO_FORMS = " + JSON.stringify(AUTO_FORMS) + ";\nconst AUTO_NAMES = " + JSON.stringify(AUTO_NAMES) + ";\nconst AUTO_LOOP = " + JSON.stringify(AUTO_LOOP) + ";\nconst SITE_BUILD = " + JSON.stringify(SITE_BUILD) + ";\nconst SITE_VERSION = " + JSON.stringify(VERSION.site) + ";\nconst PROTOCOL_VERSION = " + JSON.stringify(VERSION.protocol) + ";";
+  ";\nconst AUTO_STATE = " + JSON.stringify(AUTO_STATE) + ";\nconst AUTO_PAGES = " + JSON.stringify(startedPages) + ";\nconst AUTO_SHELL = " + JSON.stringify(AUTO_SHELL) + ";\nconst AUTO_QUICK = " + JSON.stringify(AUTO_QUICK) + ";\nconst AUTO_PICS = " + JSON.stringify(AUTO_PICS) + ";\nconst AUTO_FORMS = " + JSON.stringify(AUTO_FORMS) + ";\nconst AUTO_NAMES = " + JSON.stringify(AUTO_NAMES) + ";\nconst AUTO_LOOP = " + JSON.stringify(AUTO_LOOP) + ";\nconst SITE_BUILD = " + JSON.stringify(SITE_BUILD) + ";\nconst SITE_VERSION = " + JSON.stringify(VERSION.site) + ";\nconst PROTOCOL_VERSION = " + JSON.stringify(VERSION.protocol) + ";";
 const js = [data2, src("app.core.js"), src("app.simple.js"), src("app.views.js"), src("app.insight.js")].join("\n\n");
 // Refuse to build a page whose script does not parse (a syntax error would blank the site at runtime).
 try { new Function(js); } catch (e) { console.error("SYNTAX ERROR in the page script: " + e.message); process.exit(1); }
