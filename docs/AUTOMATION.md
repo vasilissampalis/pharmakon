@@ -2102,7 +2102,7 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
     |---|---|---|---|
     | 1, 14:03 | 5 of 41 asked (a basket with a car behind, a fence, an injection vial, an opened capsule with its powder, eye drops); Luna alone 13 of 55; Haiku gave no JSON 18 times | 31 of 41 | Four questions added (alone; opened; for injection or the eye; a plant one can know again); 1,600 tokens of room |
     | 2, 14:19 | 0 of 56 (Luna alone 1, Haiku alone 0) | 18 | "Alone" held 18 good pictures of plants among other plants: the question now says what does not count for a plant growing in nature |
-    | 3 | see below | | |
+    | 3, 14:31 | 1 of 56 (a pale fly agaric: the right species, not the look people know; Luna alone 5, Haiku alone 1) | 16 | The reworded question passed no more good pictures and let one held picture through: not kept. The second sitting's wording stands |
 
     Every picture with a person or a hand, a diagram, a chart, a model of a molecule or words put over it was held by
     both models in every sitting. The questions were written after reading the first sitting's misses, and the later
@@ -2113,6 +2113,14 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
     (a scheme of reactions, a chart of a study, a drawing of how a drug works, a laboratory plate, a prescription, a
     customs seizure) are refused before a page is read: 13 of the 51 held Commons pictures, none of the 28 shown ones;
     24 web copies a day in place of 12 (`official.yml`: a held picture is replaced only by the next day's fetch).
+    **What it is set to** (29 November, 16:45 Athens): ON, with the questions of the second sitting. The reasons, and
+    the limits: the pair is stricter than the editor (it holds about six in ten pictures the editor would show, most
+    often a plant "not alone" among other plants), so it fills pages slowly, and the editor's own look still adds
+    pictures and releases ones the models held; between sittings the same models answered a little differently (0 and
+    then 1 of 56), so "none" is what was measured once, not a promise; a picture wrongly shown would be the right kind
+    of thing in a poor picture, never a person, a hand, a diagram or words over a picture, which both models held
+    every time. Recorded as counted from the sittings' own records: if "alone" were not asked of plants, the pair
+    would show 27 (second sitting) or 22 (third) of the 45, and one held picture each time; not done.
     **Where it runs.** `see.py look --max 12` in every Auto run (`auto.yml`), which holds the keys; the job that reads
     outside pages (`official.yml`) still holds none. It does nothing while `data/auto/lane/policy.json`, "pictures",
     says `"on": false`. `site/build.js` (`okPic`) shows a picture the editor looked at or, where it is on, one the
