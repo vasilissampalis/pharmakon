@@ -13,12 +13,16 @@ const pending = Object.keys(state).filter(k => state[k].status === "none" && W[k
 (async () => {
   const b = await chromium.launch({ args: ["--no-proxy-server"] }), p = await b.newPage();
   await p.goto(base, { waitUntil: "load" }); await p.evaluate(() => pkInsight.load()); await p.waitForFunction(() => pkInsight.state() === "ready", null, { timeout: 120000 });
-  const ask = async id => p.evaluate(async q => { const res = await insRank(q, {}), terms = insFindTerms(res); return { terms, off: terms ? insQuickOff(res) : [], note: res.note, open: insOpen(res), groups: res.groups || [] }; }, W[id].q);
+  const askQ = async q => p.evaluate(async q => { const res = await insRank(q, {}), terms = insFindTerms(res); return { terms, off: terms ? insQuickOff(res) : [], note: res.note, open: insOpen(res), groups: res.groups || [] }; }, q);
   const qs = [], left = []; let held = 0;
-  for (const id of pending.concat(shown.slice(0, 8))) { if (qs.length >= (+many || 44)) break; const r = await ask(id);
-    if (!r.terms) { left.push(id + ": nothing is looked up for it"); continue; }
-    if (r.terms.t) { if (held < 4) { held++; qs.push({ id, q: W[id].q, names: r.terms.names, words: r.terms.words, also: r.terms.also || [], off: r.off, t: 1 }); } continue; }   // (by title only: the server must give nothing; four of them, to see that it does)
-    qs.push({ id, q: W[id].q, names: r.terms.names, words: r.terms.words, also: r.terms.also || [], off: r.off }); }
+  const take = async (id, q) => { const r = await askQ(q);
+    if (!r.terms) { left.push(id + ": nothing is looked up for it"); return; }
+    if (r.terms.t) { if (held < 4) { held++; qs.push({ id, q, names: r.terms.names, words: r.terms.words, also: r.terms.also || [], off: r.off, t: 1 }); } return; }   // (by title only: the server must give nothing; four of them, to see that it does)
+    qs.push({ id, q, names: r.terms.names, words: r.terms.words, also: r.terms.also || [], off: r.off }); };
+  // the questions as the list words them; then, for every third one, the first of the ways people ask it (short, as people type)
+  const n = +many || 44, ids = pending.concat(shown.slice(0, 8));
+  for (const id of ids) { if (qs.length >= Math.ceil(n * 0.75)) break; await take(id, W[id].q); }
+  for (let i = 0; i < ids.length && qs.length < n; i += 3) { const w = (W[ids[i]].ways || [])[0]; if (w && String(w).length >= 8) await take(ids[i] + "~way", String(w)); }
   await b.close();
   fs.writeFileSync(out, JSON.stringify({ mode: "answer", _note: "The exam of the answer written at once (docs/AUTOMATION.md, decision 50): our own wording of questions that still have no answer, with what a reader's page would send for each. Two arms: each model writes while the other reads.",
     arms: [{ writer: "anthropic/claude-haiku-5.5", checker: "openai/gpt-6-luna" }, { writer: "openai/gpt-6-luna", checker: "anthropic/claude-haiku-5.5" }], judge: "openai/gpt-oss-120b", max_usd: 0.5, questions: qs }, null, 1));

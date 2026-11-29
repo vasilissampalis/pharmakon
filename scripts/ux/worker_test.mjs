@@ -396,6 +396,10 @@ ok("readQuestion keeps Greek", readQuestion({ q: "είναι ασφαλές το
   robots = "User-agent: *\nAllow: /";
   x = await post(env(), Object.assign({}, Q, { q: "how much lsd is too much", words: ["much"] })); ok("answer: a question about amounts gets nothing written", x.j.none === "held" && !x.j.a);
   x = await post(env(), Object.assign({}, Q, { q: "can lsd kill you", words: ["kill"] })); ok("answer: a question about dying gets nothing written at once", x.j.none === "held" && !x.j.a);
+  x = await post(env(), Object.assign({}, Q, { q: "is lsd legal in greece", words: ["legal", "greece"] })); ok("answer: a question about the law gets nothing written at once", x.j.none === "held" && !x.j.a);
+  writerOut = { sentences: [{ text: "LSD will typically show up in a urine sample for 1 to 3 days.", p: 1, quote: "LSD will typically show up in a urine sample for 1 to 3 days" }], complete: true }; checkerOut = { v: [{ i: 1, ok: true }], answers: true };
+  x = await post(env(), Object.assign({}, Q, { q: "how long does lsd stay in your system", words: ["excretion|detectable|clearance"] })); ok("answer: a question about a drug test may be answered from an official page", !!x.j.a && /urine sample for 1 to 3 days/.test(x.j.a.lines[0].t), JSON.stringify(x.j).slice(0, 400));
+  writerOut = { sentences: [{ text: "No. There is no evidence that LSD is addictive.", p: 1, quote: "There is no evidence to suggest that LSD is addictive" }], complete: true };
   keyData = { limit: 3, usage_monthly: 2.99, limit_remaining: 0.005 }; x = await post(env(), Q); ok("answer: the key's own limit is the end", x.j.none === "money" && !x.j.a);
   keyData = { limit: null, usage_monthly: 0 }; x = await post(env(), Q); ok("answer: a key with no monthly limit of its own is not used", x.j.none === "money" && /no monthly limit/.test(x.j.why));
   { const now = new Date(), days = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 0)).getUTCDate(), share = 3 * Math.min(1, (now.getUTCDate() + now.getUTCHours() / 24 + 1) / days);
