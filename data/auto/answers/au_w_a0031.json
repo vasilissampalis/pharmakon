@@ -15,35 +15,38 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-28",
+  "on": "2026-11-29",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "writer": "groq:qwen/qwen3.8-27b",
    "checker": "openrouter:openai/gpt-6-luna",
    "planner": "groq:openai/gpt-oss-120b",
-   "team": "team B",
+   "also1": "gemini:gemini-3.6-flash",
+   "team": "team H2",
    "reader_2": "groq:openai/gpt-oss-20b",
    "reader_3": "openrouter:openai/gpt-oss-120b",
-   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "46086806142",
+  "run": "46204190784",
   "read_by": {
-   "gemini-3.5-flash-lite": 12,
-   "llama-4-scout-17b-16e-instruct": 2
+   "llama-4-scout-17b-16e-instruct": 6,
+   "gemma-4-31b-it": 1,
+   "gpt-oss-120b": 1
   },
-  "read_seconds": 85,
+  "read_seconds": 150,
   "from": {
    "papers": 0,
    "summaries": 0,
    "official": 0
   },
-  "neurons": 100.2,
-  "seconds": 85
+  "neurons": 302.8,
+  "seconds": 150
  },
  "status": "none",
- "why": "no source that can be read gave a finding for this question",
+ "why": "no source that can be read gave a finding for this question (3 source(s) could not be fetched just now, 3 of them for want of time: tried again in the next run)",
  "gates": {
-  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gemini-3.5-flash-lite read from there",
+  "time": "3 source(s) were not read: the time this run has for reading one question (150 seconds) was over",
   "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)"
  },
  "sources": [],
@@ -98,6 +101,14 @@
    "why": "no source that can be read gave a finding for this question",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-28",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -107,14 +118,7 @@
    "kind": "review",
    "at": "10.2174/1570159x22666240827165327",
    "kept": 0,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "A research paper discussing major depressive disorder in comorbidity with substance use disorders",
-     "quote": "Major Depression in Comorbidity with Substance use Disorders: Patients' Features and Clinical-Neurobiological Rationale of Antidepressant Treatments",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Genetic and Regulatory Mechanisms of Comorbidity of Anxiety, Depression and ADHD: A GWAS Meta-Meta-Analysis Through the Lens of a System Biological and Pharmacogenomic Perspective in 18.5 M Subjects",
@@ -136,6 +140,12 @@
      "text": "A review of drug interactions between direct-acting antivirals and psychoactive medications",
      "quote": "The aim of this review is to provide an overview of the interaction mechanisms between DAAs and psychoactive agents.",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "Not all possible combinations of psychoactive agents and DAAs have been studied in humans.",
+     "quote": "Safe options for concomitant administration should be combinations that have actually been studied in humans, or combinations that are not based on theoretical pharmacokinetic interactions.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
   },
@@ -153,7 +163,14 @@
    "kind": "other",
    "at": "10.1097/ms9.0000000000000631",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "comprehensive review",
+     "quote": "Attention deficit hyperactivity disorder (ADHD) is a common childhood disorder, with only 2–3% prevalence into adulthood.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Beyond Addiction: Burden of Polypharmacy and Risk in Frail Patients with Substance Use Disorder",
@@ -185,7 +202,8 @@
    "kind": "other",
    "at": "10.3390/ijerph8103999",
    "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   },
   {
    "title": "The prevalence of selected licit and illicit drugs in drug facilitated sexual assaults",
@@ -193,7 +211,8 @@
    "kind": "review",
    "at": "10.1016/j.fsisyn.2024.100545",
    "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   },
   {
    "title": "Chemsex as a challenge for emergency medical teams: a narrative review",
@@ -201,40 +220,11 @@
    "kind": "review",
    "at": "10.3389/fpubh.2026.1921570",
    "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Cardiovascular effects and safety of classic psychedelics",
-   "read": "summary",
-   "kind": "review",
-   "at": "10.1038/s44161-025-00608-2",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Clinically significant pharmacokinetic drug interactions with psychoactive drugs: antidepressants and antipsychotics and the cytochrome P450 system",
-   "read": "summary",
-   "kind": "review",
-   "at": "10.1046/j.1365-2710.1999.00200.x",
-   "kept": 0,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "not specified in the passages",
-     "quote": "Psychotherapeutic drugs (antipsychotics and antidepressants) are widely used for treating anxiety.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
-  },
-  {
-   "title": "Metabolism and pharmacokinetics of selective serotonin reuptake inhibitors",
-   "read": "summary",
-   "kind": "review",
-   "at": "10.1023/a:1006934807375",
-   "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   }
  ],
+ "soft": "a source could not be fetched",
  "place": {
   "home": "interactions",
   "also": [
