@@ -68,7 +68,7 @@ jobs:
             # started, Commons for the forms of the checked pages that have no photo, then the web copies. The senior author: "the site should always
             # automatically find pictures for new substances it is adding". Nothing is shown before the editor has looked at it (site/build.js, AUTO_PICS, AUTO_FORMS).
             if python3 -I scripts/auto/pictures.py --selftest >> "$L" 2>&1; then
-              python3 -I scripts/auto/pictures.py daily --max 80 >> "$L" 2>&1 || echo "!! the daily pictures failed ($?)" >> "$L"
+              python3 -I scripts/auto/pictures.py daily --max 80 --fetch 24 >> "$L" 2>&1   # (29 November 2026: 24 web copies a day, not 12: most pictures found are held, and a held one is replaced only by the next day's fetch) || echo "!! the daily pictures failed ($?)" >> "$L"
             else echo "!! the pictures selftest failed: no pictures were looked for today" >> "$L"; fi
           fi
           # (decision 28) the school: every day by the clock, or when asked. It needs no key; what it fetches is read as data, counted and forgotten.

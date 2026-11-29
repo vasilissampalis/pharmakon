@@ -238,7 +238,7 @@ def editor(files, patch, doc=None, save=True):
 COMMONS = "https://commons.wikimedia.org"
 UPLOAD = "https://upload.wikimedia.org/wikipedia/commons/"
 HOUSE = re.compile(r"^(?:cc[- ]|gfdl|pd[- ]|pdm|public domain|self-published|media |files |images |uploaded|pages |photographs |taken |licen|quality|valued|featured|supported|created |wikidata|user:|hidden|categories|assessed|items with|flickr|panoramio|scans|translat|cropped|retouched|commons|category redirects|\d{4} in |personality rights)", re.I)
-NOT_THE_THING = re.compile(r"\b(?:structures?|molecul\w*|formulas?|diagrams?|charts?|graphs?|maps?|logos?|icons?|posters?|drawings?|illustrat\w*|paintings?|engravings?|herbari\w*|specimens?|stamps?|banknotes?|coins?|quarter|cartoons?|3d|ball-and-stick|space-?filling|skeletal|labels?|protests?|graffiti|murals?|advert\w*|ad|ads|billboards?|campaigns?|signs?|signing|screenshots?|portraits?|president|secretary|minister|senator|forum|conference|man|men|woman|women|girls?|boys?|child|children|people|persons?|hands?|fingers?|smok\w*|inject\w*|zebrafish|mice|mouse|rats?|tattoos?|shirts?|cakes?|candy|toys?|statues?|books?|covers?|albums?|doses?|lethal|milligrams?|mg|grams?|\d+\s*(?:mg|mcg|ug|ml)|garage|neighbou?rhood|landmarks?|pandemic|videos?|police|raids?|arrest\w*|evidence)\b", re.I)
+NOT_THE_THING = re.compile(r"\b(?:structures?|molecul\w*|formulas?|diagrams?|charts?|graphs?|maps?|logos?|icons?|posters?|drawings?|illustrat\w*|paintings?|engravings?|herbari\w*|specimens?|stamps?|banknotes?|coins?|quarter|cartoons?|3d|ball-and-stick|space-?filling|skeletal|labels?|protests?|graffiti|murals?|advert\w*|ad|ads|billboards?|campaigns?|signs?|signing|screenshots?|portraits?|president|secretary|minister|senator|forum|conference|man|men|woman|women|girls?|boys?|child|children|people|persons?|hands?|fingers?|smok\w*|inject\w*|zebrafish|mice|mouse|rats?|tattoos?|shirts?|cakes?|candy|toys?|statues?|books?|covers?|albums?|doses?|lethal|milligrams?|mg|grams?|\d+\s*(?:mg|mcg|ug|ml)|garage|neighbou?rhood|landmarks?|pandemic|videos?|police|raids?|arrest\w*|evidence|derivatives?|reactions?|isomers?|mechanism\w*|mecanismo|pathways?|synthesis|metaboli\w*|pharmacokinetic\w*|effects? of|improves?|tlc|chromatogra\w*|receta|prescriptions?|customs|border|canine|seiz\w*|detected|beutel|abwiegen|sleepiness|vigilance)\b", re.I)
 PHOTO = re.compile(r"\.jpe?g$", re.I)
 SHORT_SIDE, PER_FORM, AGAIN_DAYS, LOOK_AT = 600, 3, 30, 24      # LOOK_AT: file pages read in one category, at most
 # The licence rule (docs/WRITING-RULES.md, "Licences": "Public domain, CC0 or CC BY only (CC BY-SA only if nothing else exists, marked)").
@@ -686,7 +686,7 @@ if __name__ == "__main__":
     elif "--requests" in a: requests(a[a.index("--requests") + 1])
     elif a[:1] == ["find"]: find(most=int(a[a.index("--max") + 1]) if "--max" in a else 12)
     elif a[:1] == ["fetch"]: fetch(most=int(a[a.index("--max") + 1]) if "--max" in a else 12)
-    elif a[:1] == ["daily"]: daily(most=int(a[a.index("--max") + 1]) if "--max" in a else 80)
+    elif a[:1] == ["daily"]: daily(most=int(a[a.index("--max") + 1]) if "--max" in a else 80, fetch_most=int(a[a.index("--fetch") + 1]) if "--fetch" in a else 12)
     elif a[:1] == ["looked"] and len(a) >= 3 and re.fullmatch(r"\d{4}-\d{2}-\d{2}", a[1]): editor(a[2:], {"looked_by_editor": a[1]})
     elif a[:1] == ["hold"] and len(a) == 3 and a[2].strip(): editor([a[1]], {"hold": a[2].strip()[:200]})
     else: sys.exit(__doc__)
