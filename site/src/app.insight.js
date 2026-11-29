@@ -1216,8 +1216,9 @@ function insNoneHtml(res, sheet) {
       : '<button type="button" class="' + (sheet ? "qz2-nb ins-askus" : "linklike") + '" data-want-keep="' + esc(w.id) + '">Tell me when it is answered</button>';
     const other = '<button type="button" class="linklike want-other" data-ask="' + esc(res.q) + '">Not the same? Send yours to us</button>';
     const list = w.started ? "#auto/p-" + w.started : "#wanted";   // (2.12) a question listed on a page our system started: that page is where it stands
-    return sheet ? '<div class="ins-none ins-want"' + at + '><p class="ins-none-t">Not answered yet. A question like yours is on our list.</p><p class="want-q">' + esc(w.q) + "</p>" + keep + other + note + '<a class="want-all" href="' + esc(list) + '">' + (w.started ? "See its page " : "See the whole list ") + icon("arrow") + "</a></div>"
-      : '<div class="sr-fit-none sr-want"' + at + '><p class="want-t"><b>Not answered yet.</b> A question like yours is <a href="' + esc(list) + '">on our list</a>:</p><p class="want-q">' + esc(w.q) + '</p><p class="want-a">' + keep + other + "</p>" + note + "</div>";
+    const so = !!autoQuick(w.id);   // (2.31) a short answer written ahead stands under this card (insAhead)
+    return sheet ? '<div class="ins-none ins-want"' + at + '><p class="ins-none-t">' + (so ? "A short answer so far. A question like yours is on our list." : "Not answered yet. A question like yours is on our list.") + '</p><p class="want-q">' + esc(w.q) + "</p>" + keep + other + note + '<a class="want-all" href="' + esc(list) + '">' + (w.started ? "See its page " : "See the whole list ") + icon("arrow") + "</a></div>"
+      : '<div class="sr-fit-none sr-want"' + at + '><p class="want-t"><b>' + (so ? "A short answer so far." : "Not answered yet.") + '</b> A question like yours is <a href="' + esc(list) + '">on our list</a>:</p><p class="want-q">' + esc(w.q) + '</p><p class="want-a">' + keep + other + "</p>" + note + "</div>";
   }
   // (2.25.2) a feeling or something one did: what the page read, nothing sent, and what can be asked (with the emergency numbers beside something one did)
   if (res.note === "said") { const t = insSaidText(res.said), ways = insSaidWays(res);
@@ -1355,7 +1356,7 @@ function insFitHtml(res) {
 function insSay(res) {
   const parts = (res.read && res.read.length ? ["We read " + res.read.map(([a, b]) => a + " as " + b).join(" and ")] : []).concat(res.routes.map(r => r.t));
   if (res.best.length) parts.push("Best match: " + res.best.map(x => insQ(x.id, x.page)).join("; "));
-  else if (res.note === "want") parts.push("Not answered yet. A question like yours is on our list: " + res.want.q);
+  else if (res.note === "want") parts.push((autoQuick(res.want.id) ? "A short answer so far. " : "Not answered yet. ") + "A question like yours is on our list: " + res.want.q);
   else if (res.note === "unfinished") parts.push(insUnfinText(res).join(" ").replace(/\.$/, ""));
   else if (res.note === "language") parts.push("Pharmakon reads questions in English for now. Please ask in English");
   else if (res.note === "hello" || res.note === "about") parts.push(insHelloText(res.note).join(" "));
@@ -2626,8 +2627,9 @@ function insAuto(root, res, now) {
   // (2.22) under a best match the judge is not sure of there is no line to stand under: what is found stands in its own place, and nothing is sent (the reader says so with "Search wider")
   const after = root.querySelector(".sr-fit-none, .ins-none"), slot = root.querySelector('.ins-slot[data-slot="found"]'), at = after || (res.unsure ? slot : null); if (!at) return;
   if (after) liveMount(after, res);   // (2.23) a question this reader sent: what our system is doing for it, as it happens
+  const ahead = after ? insAhead(after, res) : false;   // (2.31) a short answer written ahead for this listed question stands at once: nothing is written at once then
   insOfficial(root, res);   // (2.22) the pages of official bodies about the drug: they are on the page already, so they stand there at once
-  askProbe().then(() => { if (!at.isConnected) return; if (after) insQuick(after, res); const found = insAutoFind(at, res, now, slot); if (after) insAutoSend(after, res, now, found); });
+  askProbe().then(() => { if (!at.isConnected) return; if (after && !ahead) insQuick(after, res); const found = insAutoFind(at, res, now, slot); if (after) insAutoSend(after, res, now, found); });
 }
 /* (2.30, 29 November 2026; the senior author, 13:06: "our website still gives answers very slowly if it already does not have the answers and we have to make it
    instant ... in the instant answers we just want to give the answers with their sources easy to click on, like how the rest of the website's format works ...
@@ -2664,13 +2666,23 @@ function quickChip(r) {
   const who = String(r.a || "").split(/[ ,]/)[0] || "Paper", lab = who + (r.y ? " " + r.y : "");
   return '<a class="evcite" href="' + esc(r.doi ? "https://doi.org/" + r.doi : "https://europepmc.org/abstract/MED/" + r.pmid) + '" target="_blank" rel="noopener" title="' + esc(r.t) + '" aria-label="Source: ' + esc(lab) + ', summary only">' + esc(lab) + '<span class="src-m"> \u00b7 summary only</span></a>';
 }
-function insQuickHtml(a) {
+// (2.31, decision 52) a short answer written AHEAD for a question on our list, and read by our editor before it was shown (AUTO_QUICK, from the build): the same
+// answer as the one written at once, made for the list's own wording of the question. It stands wherever that question is asked; nobody is asked for it.
+function autoQuick(id) { const e = typeof AUTO_QUICK === "object" && AUTO_QUICK && id ? AUTO_QUICK[id] : null; return e && quickOk(e.a) ? e : null; }
+function quickDay(d) { try { return new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); } catch (e) { return ""; } }
+function insQuickHtml(a, on) {
   const chip = l => '<span class="howsrc">' + quickChip(a.refs[l.r]) + "</span>", pages = a.refs.filter(r => r.k === "page").length, papers = a.refs.length - pages, bits = [];
   if (pages) bits.push(pages + (pages === 1 ? " official page" : " official pages")); if (papers) bits.push(papers === 1 ? "the summary of 1 paper" : "the summaries of " + papers + " papers");
   const own = a.lines.filter(l => l.q).map(l => "<li><q>" + esc(l.q) + '</q> <span class="how-src">' + esc(a.refs[l.r].k === "page" ? a.refs[l.r].chip : (String(a.refs[l.r].a || "").split(/[ ,]/)[0] || "Paper") + (a.refs[l.r].y ? ", " + a.refs[l.r].y : "")) + "</span></li>").join("");
   return '<p class="ask-short">' + esc(a.lines[0].t) + chip(a.lines[0]) + "</p>" + (a.lines.length > 1 ? '<ul class="ask-howl">' + a.lines.slice(1).map(l => "<li>" + esc(l.t) + chip(l) + "</li>").join("") + "</ul>" : "") +
     (own ? '<details class="how-own"><summary>The sources\u2019 own words</summary><ul class="how-ownl">' + own + "</ul></details>" : "") +
-    '<p class="auto-l">Drafted automatically just now from ' + bits.join(" and ") + "." + (a.complete === false ? ' <span class="auto-inc">It answers a part of the question.</span>' : "") + " A fuller answer follows when it is written.</p>";
+    '<p class="auto-l">Drafted automatically ' + (on && quickDay(on) ? "on " + esc(quickDay(on)) : "just now") + " from " + bits.join(" and ") + "." + (a.complete === false ? ' <span class="auto-inc">It answers a part of the question.</span>' : "") + " A fuller answer follows when it is written.</p>";
+}
+function insAhead(after, res) {
+  const e = res && res.note === "want" && res.want && !res.emergency ? autoQuick(res.want.id) : null; if (!e || !after) return false;
+  const next = after.nextElementSibling; if (next && next.classList.contains("ins-quick")) return true;
+  const box = document.createElement("div"); box.className = "ins-quick ins-ahead"; box.innerHTML = insQuickHtml(e.a, e.on);
+  box.addEventListener("click", ev => ev.stopPropagation()); after.insertAdjacentElement("afterend", box); return true;
 }
 function insQuick(after, res) {
   if (!QUICK_ON || !autoOn() || !insOpen(res) || res.unsure || res.emergency || res.note === "other") return;
@@ -3004,12 +3016,14 @@ function autoLooksHtml(k) {
 }
 // the listed questions a reader keeps on this device (the list under "Your questions": the key is ASK_KEY's, read here because this may be drawn before that constant exists)
 function autoKept() { try { const x = JSON.parse(localStorage.getItem("pk-asked") || "[]"); return new Set((Array.isArray(x) ? x : []).filter(it => it && it.w).map(it => it.w)); } catch (e) { return new Set(); } }
+// (2.31) under a listed question that has a short answer written ahead: the answer, folded, in the form of every such answer
+function wlQuick(id) { const e = autoQuick(id); return e ? '<details class="wl-quick"><summary>A short answer so far</summary><div class="ins-quick ins-ahead">' + insQuickHtml(e.a, e.on) + "</div></details>" : ""; }
 function autoAskedHtml(k) {
   const sh = autoShell(k), asked = sh ? sh.asked : []; if (!asked.length) return "";
   const kept = autoKept();
   return '<ul class="wl auto-asked">' + asked.map(a => '<li class="wl-i"><span class="wl-q">' + esc(a.q) + "</span>" +
     (a.answer && isAuto(a.answer) ? '<a class="wl-b" href="#auto/q-' + esc(a.answer) + '" data-sheet="' + esc(a.answer) + '">Read the answer</a>'
-      : '<span class="wl-n">Not answered yet</span>' + (kept.has(a.id) ? '<span class="wl-s">' + icon("check") + "We will tell you on this device</span>" : '<button type="button" class="wl-b" data-want-keep="' + esc(a.id) + '">Tell me when it is answered</button>')) + "</li>").join("") + "</ul>" +
+      : '<span class="wl-n">' + (autoQuick(a.id) ? "A short answer so far" : "Not answered yet") + "</span>" + (kept.has(a.id) ? '<span class="wl-s">' + icon("check") + "We will tell you on this device</span>" : '<button type="button" class="wl-b" data-want-keep="' + esc(a.id) + '">Tell me when it is answered</button>') + wlQuick(a.id)) + "</li>").join("") + "</ul>" +
     '<p class="auto-sec">' + (asked.length === 1 ? "This question is on our list: research on it is being looked for." : "These questions are on our list: research on them is being looked for.") + "</p>";
 }
 function autoPageHtml(k) {
@@ -3097,7 +3111,7 @@ function wantedPage() {
   const box = document.getElementById("wanted-list"); if (!box) return;
   const items = wantItems(), kept = new Set(askedList().filter(it => it.w).map(it => it.w));
   box.innerHTML = items.length ? '<ul class="wl">' + items.map(([id, q]) => '<li class="wl-i"><span class="wl-q">' + esc(q) + "</span>" +
-    (kept.has(id) ? '<span class="wl-s">' + icon("check") + "We will tell you on this device</span>" : '<button type="button" class="wl-b" data-want-keep="' + esc(id) + '">Tell me when it is answered</button>') + "</li>").join("") + "</ul>"
+    (kept.has(id) ? '<span class="wl-s">' + icon("check") + "We will tell you on this device</span>" : '<button type="button" class="wl-b" data-want-keep="' + esc(id) + '">Tell me when it is answered</button>') + wlQuick(id) + "</li>").join("") + "</ul>"
     : '<p class="muted">Nothing is on the list right now.</p>';
 }
 if (typeof document !== "undefined") {
