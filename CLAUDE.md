@@ -88,7 +88,7 @@ co-editor decides and he reviews. Site version and protocol version: `data/site/
   never as an answer of ours: nothing of it enters `data/` or a page. NO LANGUAGE MODEL takes part: two trials showed that a
   model's sentences said more than their papers (one in three; four in ten under the strictest rule), and its choice of words was
   worse than a rule's. Do not bring a model back into what a reader is shown at once without his word and an exam written into
-  `docs/AUTOMATION.md`. The rules are code and are not loosened to let more through: most papers get no words, and that is the
+  `docs/AUTOMATION.md` (given once, for the short answer of the next point only; never for this list of papers). The rules are code and are not loosened to let more through: most papers get no words, and that is the
   price; amounts, suicide and self-harm, an amount that kills and a way of dying asked for on purpose get no papers this way (the
   page says so, with the way to the emergency numbers); a question about pregnancy or children, one that names no single drug, and
   a question of FACT about dying or overdose get papers BY TITLE ONLY, with no words of theirs (his words of 18 November 2026,
@@ -101,6 +101,17 @@ co-editor decides and he reviews. Site version and protocol version: `data/site/
   back empty; while they are out it says it is still looking, and where the index did not answer it says that and offers to
   look again (site 2.21.1). The same in the lane: a source that could not be fetched is a fault of the moment, never "nothing
   is published".
+- A short answer written at once (site 2.30, his words of 29 November 2026, 13:06: "our website still gives answers very slowly if it
+  already does not have the answers and we have to make it instant"; `docs/AUTOMATION.md`, decision 50, with its five exams; METHODS §12.2
+  point 21). `site/worker/_worker.js`, `/api/answer`: official pages (only `AN_HOSTS`, robots.txt first) and the summaries of reviews and
+  trials; one model writes (GPT-6 Luna), CODE gates every sentence (`anGate`), a model of another family reads (Claude Haiku 5.5); where
+  the first sentence fails, nothing written is shown. Never at once: amounts, dying, overdose, pregnancy, children, suicide and self-harm,
+  drugs together, the law, prices. It is ON only where the server holds its own `OPENROUTER_API_KEY` (his to make and to paste into
+  Cloudflare, never to the editor) and only with that key's own monthly limit, spent along a straight line (`anMoney`). The gates are code
+  and are not loosened to answer more; before changing one, sit an exam (`data/auto/requests/instant-*.json` with `"mode": "answer"`,
+  `scripts/editor/answer_exam_request.js`) and read every sentence given. Nothing of it enters `data/claims` or the lane's records; the
+  question is never kept: an answer is kept six hours under a fingerprint, and what was shown 60 days WITHOUT the question
+  (`data/auto/instant/shown.json`, read by the editor with `scripts/editor/read_shown.py`; a wrong sentence becomes a rule and a test).
 - What Insight takes for THE answer (site 2.22, his words of 18 November 2026, 22:15: "it think it knows but it does not ... we have
   to make this function as accurate as it gets"; `docs/AUTOMATION.md`, decision 33). A program on the reader's device judges it and is
   often wrong (measured: 24 of 40 best matches answer in full): so a part of the Big questions page is never the answer, only a place

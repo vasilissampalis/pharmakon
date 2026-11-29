@@ -857,6 +857,12 @@ async function anAsk(env, model, system, user, maxTokens, ms) {
 // may money be spent now? The key's own monthly limit is the end; before it, a straight line through the month, so that the last day still has its share.
 // What OpenRouter says of the key is read at most every ten minutes (kept in Cloudflare's cache; never in the store: no write is spent on it).
 const AN_KEY_NOTE = "https://pharmakon.world/__answer-key";
+// (2.30) an answer once written is kept at the edge for some hours, by a fingerprint of the question (never its words): the same question is then answered
+// in a moment and costs nothing. "Nothing could be written" is kept for a shorter time, and never where the sources were merely late.
+const AN_KEPT = "https://pharmakon.world/__answer-kept/", AN_KEEP_S = { a: 6 * 3600, none: 3600 };
+// What was shown is kept for the editor's reading: OUR sentences, their sources and the day, 60 days, in the site's own store under "an:". Never the
+// question, its words or anything of the reader (scripts/auto/fetch_questions.py --shown reads them; docs/AUTOMATION.md, decision 50).
+const AN_SHOWN_S = 60 * 86400;
 async function anMoney(env, cache) {
   if (env.AN_MONEY) return env.AN_MONEY;   // (the trials: a stand-in)
   try {
@@ -912,6 +918,11 @@ async function answer(request, url, env, ctx) {
   if (r.tests) r.find = Object.assign({}, r.find, { noq: false });   // (the papers' summaries are read for it here, as for any question)
   const began = Date.now(), trial = !!env.TRIAL, notes = [], say = s => { if (trial) notes.push(s); };
   let cache = env.CACHE || null; if (!cache) { try { cache = (typeof caches !== "undefined" && caches.default) || null; } catch (e) { cache = null; } }
+  // the same question, asked again within some hours: what was written (or that nothing could be) is given again, and no model is asked
+  const later = p => { try { if (ctx && typeof ctx.waitUntil === "function") { ctx.waitUntil(p); return null; } } catch (e) { /* no context: waited for below */ } return p; };
+  const hk = cache && !trial ? AN_KEPT + await keyOf("an|" + r.q.toLowerCase() + "|" + r.find.names.join(",") + "|" + r.off.join(",")) : "";
+  if (hk) { try { const had = await cache.match(hk); if (had) { const o = await had.json(); if (o && o.ok === true) return json(Object.assign(o, { kept: 1 })); } } catch (e) { /* no kept copy: written anew */ } }
+  const keep = async (o, seconds) => { if (hk && seconds) { try { const w = later(cache.put(hk, new Response(JSON.stringify(o), { headers: { "content-type": "application/json", "cache-control": "max-age=" + seconds } }))); if (w) await w; } catch (e) { /* not kept: written anew next time */ } } return json(o); };
   const money = await anMoney(env, cache); if (!money.ok) return json(Object.assign({ ok: true, none: "money" }, trial ? { why: money.why } : {}));
   // 1. the sources, side by side: official pages about the drug and the summaries of the papers on the question
   // a medicine: the NHS's own pages about it, by its name ("about", "side effects", "common questions"). Asked for where the list gave fewer than two
@@ -947,16 +958,20 @@ async function answer(request, url, env, ctx) {
   // a sentence about the passages themselves ("the passages do not say whether ...") is no answer: it is left out before anything else, and the next sentence leads
   const kept = [], dropped = [], drafts = all.filter(s => { if (!AN_META.test(s.text)) return true; dropped.push({ text: s.text, why: "it speaks of the passages, not of the drug", by: "code" }); return false; }).slice(0, 4);
   for (const s of drafts) { const why = anGate(s.text, s.quote, use[s.p].text, refs[use[s.p].ri].k); if (why) dropped.push({ text: s.text, why, by: "code" }); else kept.push(s); }
-  if (!kept.length || (drafts.length && kept[0] !== drafts[0])) return json(Object.assign({ ok: true, none: drafts.length ? "gates" : "nothing written" }, drafts.length ? {} : more, trial ? { notes, dropped, usd, ms: Date.now() - began, write_ms: w.ms } : {}));
+  if (!kept.length || (drafts.length && kept[0] !== drafts[0])) { const o = Object.assign({ ok: true, none: drafts.length ? "gates" : "nothing written" }, drafts.length ? {} : more, trial ? { notes, dropped, usd, ms: Date.now() - began, write_ms: w.ms } : {}); return found ? keep(o, AN_KEEP_S.none) : json(o); }   // (kept only where the papers were back: a late source may change what can be written)
   // 3. the second reader, of another family
   const c = await anAsk(env, env.AN_CHECKER || AN.checker, AN_CHECKER, "QUESTION: " + r.q + "\n\n" + kept.map((s, i) => "SENTENCE " + (i + 1) + ": " + s.text + "\nPASSAGE " + (i + 1) + " (" + (refs[use[s.p].ri].k === "page" ? "an official page" : use[s.p].head) + "): " + use[s.p].text).join("\n\n"), 1600, AN.CHECK_MS);
   usd += c.usd || 0; if (c.error) return json(Object.assign({ ok: true, none: "reader" }, trial ? { notes: notes.concat(c.error), usd } : {}));
   const verdict = new Map((Array.isArray(c.out.v) ? c.out.v : []).map(v => [parseInt(v && v.i, 10), v])), good = [];
   kept.forEach((s, i) => { const v = verdict.get(i + 1); if (v && v.ok === true) good.push(s); else dropped.push({ text: s.text, why: clean(v && v.why).slice(0, 160) || "the second reader gave no verdict", by: "reader" }); });
-  if (!good.length || good[0] !== kept[0] || c.out.answers !== true) return json(Object.assign({ ok: true, none: c.out.answers !== true && good[0] === kept[0] ? "not the question" : "reader" }, trial ? { notes, dropped, usd, ms: Date.now() - began, write_ms: w.ms, check_ms: c.ms } : {}));
+  if (!good.length || good[0] !== kept[0] || c.out.answers !== true) return keep(Object.assign({ ok: true, none: c.out.answers !== true && good[0] === kept[0] ? "not the question" : "reader" }, trial ? { notes, dropped, usd, ms: Date.now() - began, write_ms: w.ms, check_ms: c.ms } : {}), found ? AN_KEEP_S.none : 0);
   // 4. what the page gets: each sentence with its source and, at most 15 of them, the source's own words
   const usedRefs = [...new Set(good.map(s => use[s.p].ri))], lines = good.map(s => ({ t: s.text, r: usedRefs.indexOf(use[s.p].ri), q: anWords(s.quote).length <= 15 ? s.quote : s.quote.split(/\s+/).slice(0, 15).join(" ") + "…" }));
-  return json(Object.assign({ ok: true, a: { lines, refs: usedRefs.map(i => refs[i]), complete: w.out.complete === true && good.length === drafts.length } }, trial ? { notes, dropped, usd, ms: Date.now() - began, write_ms: w.ms, check_ms: c.ms, quotes: good.map(s => s.quote), pass: good.map(s => use[s.p].text) } : {}));   // (quotes, pass: for a trial's own memory, never written anywhere)
+  const a = { lines, refs: usedRefs.map(i => refs[i]), complete: w.out.complete === true && good.length === drafts.length };
+  // what was shown, for the editor's reading: our sentences and their sources, never the question (a fingerprint of the sentences is the key: the same answer is kept once)
+  if (!trial && env.QUESTIONS) { try { const day = new Date().toISOString().slice(0, 10), put = later(env.QUESTIONS.put("an:" + day + ":" + await keyOf(JSON.stringify(lines)), JSON.stringify({ day, lines, refs: a.refs, complete: a.complete, by: [env.AN_WRITER || AN.writer, env.AN_CHECKER || AN.checker] }), { expirationTtl: AN_SHOWN_S })); if (put) await put; } catch (e) { /* the answer is given all the same */ } }
+  if (!trial) return keep({ ok: true, a }, AN_KEEP_S.a);
+  return json(Object.assign({ ok: true, a }, trial ? { notes, dropped, usd, ms: Date.now() - began, write_ms: w.ms, check_ms: c.ms, quotes: good.map(s => s.quote), pass: good.map(s => use[s.p].text) } : {}));   // (quotes, pass: for a trial's own memory, never written anywhere)
 }
 export { anAsk, AN_CHECKER };   // (for the trials: scripts/auto/instant_trial.mjs asks a third model about what was given)
 export default {

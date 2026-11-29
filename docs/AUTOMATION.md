@@ -1997,6 +1997,82 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
     found ..., and noted some were fatal" still has its source speaking; "In children's opioid use, ..." was no "who").
     `scripts/editor/plain_survey.js` prints all of it again. What it costs: nothing a month (no model call). What stays to
     do: read the first answers the lane writes under the new instructions, as every change to the writer is read.
+50. **A short answer written at once, with its sources beside it (29 November 2026, 14:20 to 15:55 Athens; site 2.30.0,
+    protocol 0.6.5). Built, examined five times, and OFF until he gives the site's server a key of its own.** His words,
+    13:06: "our website still gives answers very slowly if it already does not have the answers and we have to make it
+    instant ... in the instant answers we just want to give the answers with their sources easy to click on". Decision 31
+    had ended with: "Do not bring a model back into what a reader is shown at once without his word and an exam written
+    into `docs/AUTOMATION.md`". This is his word, and this entry is that exam. Decision 31's list of papers with their own
+    words stays as it is, with no model in it; this stands above it where an answer could be written.
+    **What it does** (`site/worker/_worker.js`, `answer`, `POST /api/answer`; the page: `site/src/app.insight.js`,
+    `insQuick`). For a question the site cannot answer, the server (1) reads, side by side and within 3.2 seconds, up to
+    five pages of official bodies about the drug (only the hosts of `data/auto/official/sources.json` that did not refuse
+    our reader, `AN_HOSTS`; each site's robots.txt is read first and a refusal is never gone around; for a medicine with
+    fewer than two such pages, the NHS's own three pages about it, by its name) and the summaries of up to three reviews or
+    trials from Europe PMC; code picks at most 12 passages near the question. (2) One model (GPT-6 Luna) writes at most four
+    short sentences, each from one passage, and must give that passage's own words for each. (3) Code reads each sentence
+    (`anGate`, below). (4) A second model of another family (Claude Haiku 5.5) reads each sentence against its passage and
+    says whether the first sentence answers the question that was asked. (5) What passed both is shown in the form of
+    decision 49: the fact, its source beside it as a link, the source's own words (15 at most) folded under it, and the line
+    "Drafted automatically just now from N official page(s) and the summary of M paper(s)", with "It answers a part of the
+    question" where that is so and "A fuller answer follows when it is written": the question is still sent to the lane,
+    and nothing of this enters `data/claims` or an answer record. Where the first sentence fails the code or the reader,
+    nothing written is shown, however good the rest.
+    **Never at once** (`readAnswer`): amounts, dying, overdose, pregnancy, children, suicide and self-harm, taking drugs
+    together, the law, prices, and a question that names no drug. A question about a drug test may be answered from an
+    official page.
+    **The gates, all code** (`anGate`; none is a model's opinion): 4 to 34 words; the quoted words stand word for word in
+    the passage (5 to 80 of them); no quotation marks; no amount, no advice (the word "safe" among it), no way of taking, no
+    dying, overdose, pregnancy or children, no drugs together; no more than 15 of the source's words in a row; every number
+    is in the source's words; a doubt the source states ("may", "can", "is thought to") stays ("no evidence to suggest" is
+    no doubt); a "not" is neither gained nor lost; a word of more or less needs one in the source's words; "rare" and
+    "mild" stay where the source has them; a word that says more ("often", "strongly", "causes") only where the source has
+    it; a finding from a paper's summary only with who was studied, a doubt or "associated with"; at least a third of the
+    longer words are the source's; a source named in a sentence is taken off (`anPlain`); a sentence about the passages
+    themselves is left out before the lead is judged.
+    **Money** (`anMoney`). The server uses only a key of its own, with its own monthly limit at OpenRouter: it asks
+    OpenRouter what that key's limit is and how much of it is used, and holds the month's spending to a straight line (on
+    day d of a month of D days, at most (d+1)/D of the limit). A key with no limit of its own is not used at all. Only
+    hosts that keep nothing of what is sent (`data_collection: "deny"`), under a price ceiling for each model. Measured:
+    $0.0236 for 124 questions, about $0.0002 a question, so a limit of $3 a month is some 15,000 questions. With the
+    lane's share lowered from $9.50 to $6.50 a month, both stay inside his $10.
+    **Kept, and not kept.** An answer once written is kept at the edge for six hours under a fingerprint of the question
+    (not its words), so the same question is answered in a moment and costs nothing; "nothing could be written" for one
+    hour, and not at all where a source was merely late. What was shown is kept for 60 days in the site's store (`an:` and
+    the day), as our sentences, their sources and the two models' names: never the question or anything of the reader.
+    Every Auto run brings these into `data/auto/instant/shown.json` (`fetch_questions.py --shown`, in a fixed shape), and
+    the editor reads them (`scripts/editor/read_shown.py`): a sentence found wrong becomes a rule and a line of the tests.
+    **The exam** (five sittings on GitHub's machines with the real sources and models; `scripts/auto/instant_trial.mjs`,
+    `"mode": "answer"`; our own wording of the open questions, never a visitor's; results in
+    `data/auto/instant/answers-20261129T*.json`, which hold each sentence given, 15 of its source's words and the shape of
+    the rest, never a passage). The editor read every sentence given against its source's words.
+
+    | Sitting (UTC) | Questions | Writer, reader | Answers | Sentences | The editor's reading | What it changed |
+    |---|---|---|---|---|---|---|
+    | 1, 12:47 | 44, both pairs | Haiku, Luna; Luna, Haiku | 1; 1 | 2; 2 | sound | Models that think first ran out of room and gave no JSON (7 and 4 times): more room, low effort; quotes up to 80 words; a question about a drug test may pass |
+    | 2, 13:01 | 80, both pairs | Haiku, Luna; Luna, Haiku | 4; 11 | 8; 13 | 17 sound, 4 doubtful, none harmful | Never a flat fact from a paper's summary; never more than 15 of a source's words in a row; nothing about drugs together; Luna writes and Haiku reads (more answers, faster); papers not waited for where official pages hold enough |
+    | 3, 13:15 | 124 | Luna, Haiku | 11 | 14 | 13 sound; one had dropped "rare but serious" | "Rare" and "mild" stay; a plainer word of more or less may stand for the source's; a part of a question may be answered; the NHS's pages for a medicine; the page asks once more where the papers were late |
+    | 4, 13:28 | 124 | Luna, Haiku | 16 | 22 | 21 sound; one spoke of "the passage", not the drug | A sentence about the passages is left out, and the next one leads |
+    | 5, 13:40 | 124 | Luna, Haiku | 14 | 19 | 18 sound; one began with words that are not its source's ("Street heroin may contain heroin, but its purity varies ...") | Nothing; kept as a known kind of fault to watch for |
+
+    (The commit note of sitting 2 said 24 sentences; the result file holds 21, and the table follows the file.) In sittings
+    4 and 5, with the rules as they stand, 39 of 41 sentences were sound and none said something that could mislead or
+    harm. Of the 117 questions that may be answered at once, 14 to 16 got an answer (about one in eight), the middle one in
+    5.6 to 6.9 seconds on GitHub's machines. The others, in sitting 5: 46 had no passage near the question in time (no
+    official page about the drug, or none that speaks of what was asked), 30 times the writer found no answer in the
+    passages, 14 fell to the gates, 4 to the reader, 9 did not answer the question that was asked, 7 were of a kind that
+    is never answered at once. A third model as a judge was tried in every sitting: gpt-oss-120b gave no JSON most times,
+    and Haiku as judge (sitting 4) is the reader itself, so the editor's reading is the measure.
+    **What this is not.** Not instant for most questions: seven in eight still get the papers and the official pages at
+    once, and a written answer only when the lane has made one. More official bodies on the list is what raises the share,
+    not a looser gate. And the lane's stricter kinds (dying, overdose, mixing, pregnancy, children) are untouched.
+    **Switching it on** is his alone, two steps (the key is never pasted to the editor): a second key at OpenRouter with a
+    limit of $3 that renews every month; then, in Cloudflare (Workers & Pages, pharmakon, Settings, Variables and Secrets),
+    a secret named `OPENROUTER_API_KEY` with it. `GET /api/ask` then says `"quick": true` (never the key) and the page
+    starts asking; until then `/api/answer` says `{"off": true}` and asks nobody. **Switching it off**: take the secret
+    away; nothing else changes. **Tested**: `scripts/ux/worker_test.mjs` (212 checks, 38 of them for this: the hosts
+    against the list, robots.txt, a page's own text, each gate, the whole way with stand-ins, the money line, the held
+    kinds, the kept copy, the editor's record with no question in it); `fetch_questions.py --selftest`.
 
 ## The machine lane: what must be true before a machine-written claim is shown
 

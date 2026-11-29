@@ -420,6 +420,22 @@ ok("readQuestion keeps Greek", readQuestion({ q: "είναι ασφαλές το
   asked.length = 0; x = await post(env(), { q: "can gabapentin get you high", names: ["gabapentin"], words: ["psychoactive|high"], off: [] });
   ok("answer: a medicine with no official page on the list: the NHS's own pages about it are asked for, by its name, and nothing else is guessed", asked.filter(a => /^https:\/\/www\.nhs\.uk\/medicines\/gabapentin\/(?:about-gabapentin|side-effects-of-gabapentin|common-questions-about-gabapentin)\/$/.test(a[0])).length === 3 && asked.filter(a => !/openrouter|europepmc|nhs\.uk/.test(a[0])).length === 0, JSON.stringify(asked.map(a => a[0].slice(0, 90))));
   x = await post(env(), Object.assign({}, Q, { q: "see http://x.example about lsd" })); ok("answer: a question with a link is refused, as everywhere", x.status === 422);
+  // an answer once written is kept by a fingerprint of the question, and what was shown is kept for the editor: our sentences, never the question
+  { const m = new Map(), C = { m, match: async u => (m.has(String(u)) ? new Response(m.get(String(u))) : undefined), put: async (u, r) => { m.set(String(u), await r.text()); }, delete: async u => m.delete(String(u)) };
+    const store = kv(), live = { ASSETS: assets, FETCH, CACHE: C, OPENROUTER_API_KEY: "sk-test", QUESTIONS: store };
+    const models = () => asked.filter(a => /chat\/completions/.test(a[0])).length;
+    writerOut = { sentences: [{ text: "No. There is no evidence that LSD is addictive.", p: 1, quote: "There is no evidence to suggest that LSD is addictive" }], complete: true }; checkerOut = { v: [{ i: 1, ok: true }], answers: true };
+    asked.length = 0; const x1 = await post(live, Q), n1 = models(), x2 = await post(live, Q), n2 = models();
+    ok("answer: the same question asked again within hours is given what was written, and no model is asked again", !!x1.j.a && !x1.j.kept && n1 === 2 && !!x2.j.a && x2.j.kept === 1 && n2 === 2 && x2.j.a.lines[0].t === x1.j.a.lines[0].t, JSON.stringify([n1, n2, x2.j]).slice(0, 300));
+    const keys = [...m.keys()].filter(k => /__answer-kept/.test(k)), shown = [...store.m.entries()].filter(e => e[0].startsWith("an:"));
+    ok("answer: it is kept under a fingerprint, never under the question's words", keys.length === 1 && /__answer-kept\/[0-9a-f]{20}$/.test(keys[0]) && !/lsd|addictive/.test(keys[0]), JSON.stringify(keys));
+    const rec = shown.length === 1 ? JSON.parse(shown[0][1]) : {};
+    ok("answer: what was shown is kept for the editor's reading: our sentences, their sources, the day and the two models; never the question or anything of the reader",
+      shown.length === 1 && /^an:\d{4}-\d{2}-\d{2}:[0-9a-f]{20}$/.test(shown[0][0]) && rec.lines.length === 1 && rec.lines[0].t === "No. There is no evidence that LSD is addictive." && rec.refs[0].u === "https://www.talktofrank.com/drug/lsd" && rec.by.length === 2
+      && Object.keys(rec).sort().join() === "by,complete,day,lines,refs" && !shown[0][1].includes("is lsd addictive"), JSON.stringify(shown).slice(0, 400));
+    m.clear(); checkerOut = { v: [{ i: 1, ok: false, why: "no" }], answers: true }; asked.length = 0; const y1 = await post(live, Q), y2 = await post(live, Q);
+    ok("answer: that nothing could be written is kept too, for an hour, so the same question does not cost twice; nothing is kept for the editor then", y1.j.none === "reader" && y2.j.none === "reader" && y2.j.kept === 1 && models() === 2 && [...store.m.keys()].filter(k => k.startsWith("an:")).length === 1);
+    checkerOut = { v: [{ i: 1, ok: true }], answers: true }; }
   const g = await call({ ASSETS: assets, QUESTIONS: kv(), OPENROUTER_API_KEY: "sk-test" }, "GET"), g0 = await call({ ASSETS: assets, QUESTIONS: kv() }, "GET");
   ok("the server says whether it can write an answer at once (never the key itself)", g.j.quick === true && g0.j.quick === false && !JSON.stringify(g.j).includes("sk-test"));
 }
