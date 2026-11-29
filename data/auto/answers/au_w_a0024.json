@@ -19,37 +19,40 @@
  "made": {
   "on": "2026-11-29",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "openrouter:anthropic/claude-haiku-5.5",
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "gemini:gemma-4-26b-a4b-it",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "gemini:gemma-4-31b-it",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
+   "planner": "gemini:gemma-4-31b-it",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team K",
+   "reader_2": "gemini:gemini-3.5-flash-lite",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
   "run": "46282846517",
   "read_by": {
-   "gemini-3.5-flash-lite": 2,
-   "gpt-oss-120b": 2,
+   "gemini-3.5-flash-lite": 4,
    "gemini-3.1-flash-lite": 1
   },
-  "read_seconds": 11,
+  "read_seconds": 103,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
   "neurons": 0.0,
-  "seconds": 146
+  "seconds": 288
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "no draft passed: the form was wrong: no JSON",
  "gates": {
-  "read": "7 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
+  "read": "8 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "1 review(s) or meta-analyses, 0 single studies in people, 1 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes. Taking high doses of PCP can cause people who use it to feel aggressive and become violent.”: The passage says high doses may make someone feel aggressive, and separately says someone can become violent. It does not specifically say that high doses can cause violence. | the Bu",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.70, but 0.90, how1 0.89, how2 0.86, how3 0.83, how4 0.95",
-  "check": "short: NOT accepted: The passage limits this to high doses that may cause toxic psychosis; only sometimes does that lead to unpredictable behavior that endangers the user or others. The sentence omits those limits.; but: NOT accepted: The passage supports the claim that 3-MeO-PCP’s short- and long-term psychoactive consequences are only partly understood, possibly because of limitations in the evidence. It does not state that 3-MeO-PCP is a PCP derivative.; how1: accepted; how2: NOT accepted: Although the FRANK passages support the claims, the editor’s instruction requires a peer-reviewed paper or an official body’s page; FRANK does not meet that source requirement.; how3: NOT accepted: The passage’s symptom list is not specifically attributed to 3-MeO-PCP: it discusses other PCP derivatives and novel dissociative compounds, then refers to reports about PCP use. The sentence assigns those symptoms to a review of 3-MeO-PCP,; how4: accepted"
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes. PCP can cause unpredictable behaviour that makes people who use it a danger to themselves or others.”: The passage limits this to high doses that may cause toxic psychosis; only sometimes does that lead to unpredictable behavior that endangers the user or others. The sentence ",
+  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9592) try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9293)"
  },
  "sources": [
   {
@@ -130,9 +133,17 @@
     {
      "passage": 17,
      "where": "1. Introduction › 1.2. About 3-Methoxy-Phencyclidine › 1.2.3. The Effects of Other PCP-Derivatives and Novel Dissociative Compounds",
-     "quote": "the acute psychopathological symptoms included memory impairments, altered perception of time, slowness, anxiety, apathy, irritability, psychotic symptoms, violent behaviors, and states of stupor until coma.",
-     "text": "Acute psychopathological symptoms of PCP-derivatives include violent behaviors.",
+     "quote": "acute psychopathological symptoms included memory impairments, altered perception of time, slowness, anxiety, apathy, irritability, psychotic symptoms, violent behaviors, and states of stupor until coma.",
+     "text": "Acute psychopathological symptoms of the consumption of other PCP derivatives and novel dissociative compounds include violent behaviors.",
      "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 14,
+     "where": "1. Introduction › 1.2. About 3-Methoxy-Phencyclidine › 1.2.2. Intoxication and Clinical Manifestations",
+     "quote": "behavioral alterations with psychomotor agitation, confusion, cognitive impairment, and severe psychotic symptoms can occur.",
+     "text": "Behavioral alterations with psychomotor agitation can occur as psychoactive consequences of prolonged use of 3-MeO-PCP.",
+     "id": "F2",
      "second_hand": ""
     }
    ],
@@ -140,10 +151,10 @@
     {
      "passage": 21,
      "where": "1. Introduction › 1.3. Limitations and ‘Unmet Needs’",
-     "quote": "The psychoactive consequences of 3-MeO-PCP, both in the short and long term, have only been partially understood, possibly because of some limitations of the available evidence.",
-     "text": "The short and long-term psychoactive consequences of 3-MeO-PCP are only partially understood.",
+     "quote": "most reports from the literature have described fatal intoxications with post-mortem detection of 3-MeO-PCP.",
+     "text": "Most reports from the literature have described fatal intoxications with post-mortem detection of 3-MeO-PCP.",
      "id": "L1",
-     "second_hand": ""
+     "second_hand": "First, most reports from the literature have described fatal intoxications with post-mortem detection of 3-MeO-PCP."
     }
    ],
    "tag": "A"
@@ -226,23 +237,23 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "Herein, we report a rare case of ocular flutter/opsoclonus due to phencyclidine (PCP) toxicity. Our patient is a 21-year-old male who presented with a 3-day history of headache, generalized ill health, and aggressive behavior.",
-    "text": "case report of a 21-year-old male with phencyclidine toxicity"
+    "text": "case report of a 21-year-old male"
    },
    "findings": [
-    {
-     "passage": 5,
-     "where": "CASE REPORT",
-     "quote": "A 21-year-old male presented with a 3-day history of intermittent headache, generalized ill health, and altered behavior (aggressiveness and agitation).",
-     "text": "A male patient presented with a history of altered behavior including aggressiveness and agitation associated with phencyclidine toxicity.",
-     "id": "F2",
-     "second_hand": ""
-    },
     {
      "passage": 1,
      "where": "Abstract",
      "quote": "Our patient is a 21-year-old male who presented with a 3-day history of headache, generalized ill health, and aggressive behavior.",
-     "text": "The patient presented with a 3-day history of aggressive behavior.",
+     "text": "A patient presented with a 3-day history of aggressive behavior and urine toxicology positive for PCP.",
      "id": "F3",
+     "second_hand": ""
+    },
+    {
+     "passage": 5,
+     "where": "CASE REPORT",
+     "quote": "A 21-year-old male presented with a 3-day history of intermittent headache, generalized ill health, and altered behavior (aggressiveness and agitation).",
+     "text": "A 21-year-old male presented with a 3-day history of altered behavior including aggressiveness and agitation.",
+     "id": "F4",
      "second_hand": ""
     }
    ],
@@ -302,17 +313,17 @@
     {
      "passage": 6,
      "where": "Short-term effects of PCP / Mental effects",
-     "quote": "You can become violent and a danger to yourself and others. Those who are most at risk for violent outbursts under the influence of PCP often have a history of: psychosis; antisocial behaviour",
-     "text": "PCP can make people who use it become violent and a danger to themselves and others, especially those with a history of psychosis or antisocial behaviour.",
-     "id": "F4",
+     "quote": "If you take high doses of PCP you may also feel: aggressive; depressed; disoriented You can become violent and a danger to yourself and others.",
+     "text": "If people take high doses of PCP they may feel aggressive, depressed, and disoriented, and can become violent and a danger to themselves and others.",
+     "id": "F5",
      "second_hand": ""
     },
     {
-     "passage": 10,
-     "where": "Risks related to PCP use",
-     "quote": "Sometimes, this leads to unpredictable behaviour, causing you to become a danger to yourself or others.",
-     "text": "PCP can cause unpredictable behaviour that makes people who use it a danger to themselves or others.",
-     "id": "F5",
+     "passage": 6,
+     "where": "Short-term effects of PCP / Mental effects",
+     "quote": "Those who are most at risk for violent outbursts under the influence of PCP often have a history of: psychosis; antisocial behaviour",
+     "text": "Those who are most at risk for violent outbursts under the influence of PCP often have a history of psychosis and antisocial behaviour.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
@@ -367,17 +378,17 @@
     {
      "passage": 4,
      "where": "Mixing PCP with other drugs / How does it make you feel?",
-     "quote": "You may believe things that aren’t true. Some people become more aggressive and violent.",
-     "text": "PCP can make some people become more aggressive and violent.",
-     "id": "F6",
+     "quote": "Some people become more aggressive and violent.",
+     "text": "Some people who use PCP become more aggressive and violent.",
+     "id": "F7",
      "second_hand": ""
     },
     {
      "passage": 6,
      "where": "Mixing PCP with other drugs / Physical health risks",
      "quote": "Some, who are violent towards others, may do more harm because they feel less pain.",
-     "text": "PCP users who are violent may cause more harm because they feel less pain.",
-     "id": "F7",
+     "text": "Some people who use PCP who are violent towards others may do more harm because they feel less pain.",
+     "id": "F8",
      "second_hand": ""
     }
    ],
@@ -413,14 +424,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-20",
-   "lane": 19,
-   "status": "none",
-   "why": "no draft passed: not accepted at try 2: a second reader did not accept but (it is about something else than the short answer (Sentence 2 limits the understanding of 3‑MeO‑PCP’s psychoactive consequences, not the claim in sentence 1 that PCP is associated with violent behavior; therefore it does not serve as a doubt or limitation on sentence 1.)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
-   "short": "",
-   "complete": false
-  },
   {
    "on": "2026-11-20",
    "lane": 19,
@@ -460,6 +463,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-29",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -476,17 +487,17 @@
    "read": "full",
    "kind": "review",
    "at": "10.3390/ph17040452",
-   "kept": 1,
+   "kept": 2,
    "thrown": [
     {
      "kind": "text",
-     "text": "A literature review and a case report of a 29-year-old man with 3-MeO-PCP induced psychotic disorder.",
+     "text": "A literature review and a case report on 3-Methoxy-Phencyclidine induced psychotic disorder.",
      "quote": "This literature review aimed to summarize available evidence about 3-MeO-PCP mechanisms of action and physical and psychotropic effects and to spread preliminary findings about persistent psychotic sy",
      "why": "a number of the sentence is not in its quote"
     },
     {
      "kind": "finding",
-     "text": "Aggressiveness seems to be a prominent clinical consequence of substances acting on glutamatergic pathways like 3-MeO-PCP.",
+     "text": "Sometimes, aggressiveness seems to be prominent among the clinical consequences of substances primarily acting on glutamatergic pathways like 3-MeO-PCP and other PCP-like compounds.",
      "quote": "dissociation, bodily and kinesthetic hallucinations, near-death experiences, and detachment from the environment, along with somatic delusions, negative affective symptoms, irritability and, sometimes",
      "why": "the sentence is not carried by its quote and passage"
     }
@@ -501,7 +512,7 @@
    "thrown": [
     {
      "kind": "finding",
-     "text": "Ingestions of 1–5 mg of phencyclidine tend to cause aggressive behavior in an averagely built person.",
+     "text": "Ingestions of 1-5 mg tend to cause aggressive behavior along with sedation, loss of inhibition, dysarthria, staring episodes, nystagmus, ataxia, hyperthermia, rhabdomyolysis, and seizures in an averag",
      "quote": "In an averagely built person, sedation and loss of inhibition along with various other manifestations such as dysarthria, aggressive behavior, staring episodes, nystagmus, ataxia, hyperthermia rhabdom",
      "why": "it holds an amount or a time between uses"
     }
@@ -527,457 +538,29 @@
  "plan": {
   "short": [
    "F5",
+   "F7",
    "F1"
   ],
   "direct": "Yes",
   "but": [
-   "L1"
+   "F6"
   ],
   "how": [
    [
-    "F4",
-    "F5"
+    "F5",
+    "F6"
    ],
    [
-    "F6",
-    "F7"
+    "F7",
+    "F8"
    ],
    [
     "F1"
-   ],
-   [
-    "F2",
-    "F3"
    ]
   ],
   "unanswered": ""
  },
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.7038,
-   "but": 0.902,
-   "how1": 0.8912,
-   "how2": 0.8569,
-   "how3": 0.8339,
-   "how4": 0.9544
-  },
-  "scores_quotes_alone": {
-   "short": 0.637,
-   "but": 0.9048,
-   "how1": 0.4983,
-   "how2": 0.6115,
-   "how3": 0.0719,
-   "how4": 0.621
-  }
- },
- "tries": [
-  {
-   "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes. PCP can make some people become more aggressive and violent. Health Canada's page says PCP can make people who use it violent and unpredictable, and a danger to themselves and others.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "healthcanada_pcp",
-       "where": "Risks related to PCP use",
-       "quote": "Sometimes, this leads to unpredictable behaviour, causing you to become a danger to yourself or others.",
-       "sha": "841eb7c158f1d8e0"
-      },
-      {
-       "label": "F6",
-       "ref": "frank_pcp",
-       "where": "Mixing PCP with other drugs / How does it make you feel?",
-       "quote": "You may believe things that aren’t true. Some people become more aggressive and violent.",
-       "sha": "542c851ad38ccf15"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The Health Canada passage only says that high doses may cause toxic psychosis, which sometimes leads to unpredictable behaviour and danger; it does not say PCP makes users violent. FRANK is not a peer-reviewed paper or an official body's pa"
-    },
-    {
-     "part": "but",
-     "text": "The 3-MeO-PCP review is left out because it is about a different drug, and the sources here are a few case reports and official pages, so how often this happens is not known.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "pepe_2024",
-       "where": "1. Introduction › 1.3. Limitations and ‘Unmet Needs’",
-       "quote": "The psychoactive consequences of 3-MeO-PCP, both in the short and long term, have only been partially understood, possibly because of some limitations of the available evidence.",
-       "sha": "81264752f3deeedc"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The review passage describes limitations in evidence about 3-MeO-PCP, not PCP-related violence. It also does not say that the sources here are a few case reports and official pages or establish how often PCP is associated with violence."
-    },
-    {
-     "part": "how1",
-     "text": "Health Canada's page says PCP can cause unpredictable behaviour that makes people who use it a danger to themselves or others.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "healthcanada_pcp",
-       "where": "Risks related to PCP use",
-       "quote": "Sometimes, this leads to unpredictable behaviour, causing you to become a danger to yourself or others.",
-       "sha": "841eb7c158f1d8e0"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage narrows the claim: high doses may cause toxic psychosis, and that condition sometimes leads to unpredictable behaviour and danger. The sentence leaves out those qualifications."
-    },
-    {
-     "part": "how2",
-     "text": "FRANK's page says some people become more aggressive and violent on PCP, and that some who are violent may do more harm because they feel less pain.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "frank_pcp",
-       "where": "Mixing PCP with other drugs / How does it make you feel?",
-       "quote": "You may believe things that aren’t true. Some people become more aggressive and violent.",
-       "sha": "542c851ad38ccf15"
-      },
-      {
-       "label": "F7",
-       "ref": "frank_pcp",
-       "where": "Mixing PCP with other drugs / Physical health risks",
-       "quote": "Some, who are violent towards others, may do more harm because they feel less pain.",
-       "sha": "08f79b76ce64438c"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The claims are in the FRANK passage, which does not meet the editor's requirement to use peer-reviewed papers or official bodies' pages."
-    },
-    {
-     "part": "how3",
-     "text": "A review says acute psychological symptoms of PCP-derivatives include violent behaviors.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "pepe_2024",
-       "where": "1. Introduction › 1.2. About 3-Methoxy-Phencyclidine › 1.2.3. The Effects of Other PCP-Derivatives and Novel Dissociative Compounds",
-       "quote": "the acute psychopathological symptoms included memory impairments, altered perception of time, slowness, anxiety, apathy, irritability, psychotic symptoms, violent behaviors, and states of stupor until coma.",
-       "sha": "358f263fc64c88de"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage concerns other PCP derivatives and novel dissociative compounds, not PCP itself; it cannot establish the claim about PCP in this answer. It is also an introduction summarizing reported symptoms, not a finding of the review."
-    },
-    {
-     "part": "how4",
-     "text": "In one reported case, a 21-year-old man with phencyclidine toxicity showed aggressiveness and agitation for 3 days.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "shameernijam_2019",
-       "where": "CASE REPORT",
-       "quote": "A 21-year-old male presented with a 3-day history of intermittent headache, generalized ill health, and altered behavior (aggressiveness and agitation).",
-       "sha": "cffd6be31c4eaec7"
-      },
-      {
-       "label": "F3",
-       "ref": "shameernijam_2019",
-       "where": "Abstract",
-       "quote": "Our patient is a 21-year-old male who presented with a 3-day history of headache, generalized ill health, and aggressive behavior.",
-       "sha": "1b85ce474a600b72"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes. PCP can make people who use it unpredictable, which can make them a danger to themselves or others. Violent behaviour is also listed among the acute symptoms of PCP-derived drugs.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "healthcanada_pcp",
-       "where": "Risks related to PCP use",
-       "quote": "Sometimes, this leads to unpredictable behaviour, causing you to become a danger to yourself or others.",
-       "sha": "841eb7c158f1d8e0"
-      },
-      {
-       "label": "F1",
-       "ref": "pepe_2024",
-       "where": "1. Introduction › 1.2. About 3-Methoxy-Phencyclidine › 1.2.3. The Effects of Other PCP-Derivatives and Novel Dissociative Compounds",
-       "quote": "the acute psychopathological symptoms included memory impairments, altered perception of time, slowness, anxiety, apathy, irritability, psychotic symptoms, violent behaviors, and states of stupor until coma.",
-       "sha": "358f263fc64c88de"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The Health Canada passage links unpredictable, dangerous behaviour to high-dose toxic psychosis; the sentence leaves out that qualifier. The violence claim relies on a passage about PCP derivatives and novel compounds, not PCP. The editor’s"
-    },
-    {
-     "part": "but",
-     "text": "The short and long-term effects of 3-MeO-PCP, a PCP-derived drug, are only partly understood, possibly because of limits in the evidence.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "pepe_2024",
-       "where": "1. Introduction › 1.3. Limitations and ‘Unmet Needs’",
-       "quote": "The psychoactive consequences of 3-MeO-PCP, both in the short and long term, have only been partially understood, possibly because of some limitations of the available evidence.",
-       "sha": "81264752f3deeedc"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (“Unclear” would be fair: the PCP passage describes danger and unpredictable behaviour, but does not state that PCP causes violent behaviour. The violence passage concerns PCP derivatives and novel compounds, while sentence 2’s uncertainty i)"
-    },
-    {
-     "part": "how1",
-     "text": "PCP can make people who use it become violent and a danger to themselves and others. Those most at risk for violent outbursts often have a history of psychosis or antisocial behaviour.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "healthcanada_pcp",
-       "where": "Short-term effects of PCP / Mental effects",
-       "quote": "You can become violent and a danger to yourself and others. Those who are most at risk for violent outbursts under the influence of PCP often have a history of: psychosis; antisocial behaviour",
-       "sha": "6bbffa652fe8f250"
-      },
-      {
-       "label": "F5",
-       "ref": "healthcanada_pcp",
-       "where": "Risks related to PCP use",
-       "quote": "Sometimes, this leads to unpredictable behaviour, causing you to become a danger to yourself or others.",
-       "sha": "841eb7c158f1d8e0"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "PCP can make some people become more aggressive and violent. Some who are violent may do more harm because they feel less pain.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "frank_pcp",
-       "where": "Mixing PCP with other drugs / How does it make you feel?",
-       "quote": "You may believe things that aren’t true. Some people become more aggressive and violent.",
-       "sha": "542c851ad38ccf15"
-      },
-      {
-       "label": "F7",
-       "ref": "frank_pcp",
-       "where": "Mixing PCP with other drugs / Physical health risks",
-       "quote": "Some, who are violent towards others, may do more harm because they feel less pain.",
-       "sha": "08f79b76ce64438c"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "Violent behaviour is listed among the acute symptoms of PCP-derived drugs, such as 3-MeO-PCP.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "pepe_2024",
-       "where": "1. Introduction › 1.2. About 3-Methoxy-Phencyclidine › 1.2.3. The Effects of Other PCP-Derivatives and Novel Dissociative Compounds",
-       "quote": "the acute psychopathological symptoms included memory impairments, altered perception of time, slowness, anxiety, apathy, irritability, psychotic symptoms, violent behaviors, and states of stupor until coma.",
-       "sha": "358f263fc64c88de"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how4",
-     "text": "In one reported case, a 21-year-old man with phencyclidine toxicity had 3 days of aggressive behaviour and agitation.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "shameernijam_2019",
-       "where": "CASE REPORT",
-       "quote": "A 21-year-old male presented with a 3-day history of intermittent headache, generalized ill health, and altered behavior (aggressiveness and agitation).",
-       "sha": "cffd6be31c4eaec7"
-      },
-      {
-       "label": "F3",
-       "ref": "shameernijam_2019",
-       "where": "Abstract",
-       "quote": "Our patient is a 21-year-old male who presented with a 3-day history of headache, generalized ill health, and aggressive behavior.",
-       "sha": "1b85ce474a600b72"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes. PCP can cause unpredictable behaviour that makes people who use it a danger to themselves or others.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "healthcanada_pcp",
-       "where": "Risks related to PCP use",
-       "quote": "Sometimes, this leads to unpredictable behaviour, causing you to become a danger to yourself or others.",
-       "sha": "841eb7c158f1d8e0"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage limits this to high doses that may cause toxic psychosis; only sometimes does that lead to unpredictable behavior that endangers the user or others. The sentence omits those limits."
-    },
-    {
-     "part": "but",
-     "text": "For 3-MeO-PCP, a PCP-derivative, the short and long-term effects are only partly understood, possibly because of limits in the evidence.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "pepe_2024",
-       "where": "1. Introduction › 1.3. Limitations and ‘Unmet Needs’",
-       "quote": "The psychoactive consequences of 3-MeO-PCP, both in the short and long term, have only been partially understood, possibly because of some limitations of the available evidence.",
-       "sha": "81264752f3deeedc"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage supports the claim that 3-MeO-PCP’s short- and long-term psychoactive consequences are only partly understood, possibly because of limitations in the evidence. It does not state that 3-MeO-PCP is a PCP derivative."
-    },
-    {
-     "part": "how1",
-     "text": "PCP can make people who use it become violent and a danger to themselves and others. People most at risk for violent outbursts under PCP often have a history of psychosis or antisocial behaviour.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "healthcanada_pcp",
-       "where": "Short-term effects of PCP / Mental effects",
-       "quote": "You can become violent and a danger to yourself and others. Those who are most at risk for violent outbursts under the influence of PCP often have a history of: psychosis; antisocial behaviour",
-       "sha": "6bbffa652fe8f250"
-      },
-      {
-       "label": "F5",
-       "ref": "healthcanada_pcp",
-       "where": "Risks related to PCP use",
-       "quote": "Sometimes, this leads to unpredictable behaviour, causing you to become a danger to yourself or others.",
-       "sha": "841eb7c158f1d8e0"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "PCP can make some people become more aggressive and violent. Some who are violent may do more harm because they feel less pain.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "frank_pcp",
-       "where": "Mixing PCP with other drugs / How does it make you feel?",
-       "quote": "You may believe things that aren’t true. Some people become more aggressive and violent.",
-       "sha": "542c851ad38ccf15"
-      },
-      {
-       "label": "F7",
-       "ref": "frank_pcp",
-       "where": "Mixing PCP with other drugs / Physical health risks",
-       "quote": "Some, who are violent towards others, may do more harm because they feel less pain.",
-       "sha": "08f79b76ce64438c"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "Although the FRANK passages support the claims, the editor’s instruction requires a peer-reviewed paper or an official body’s page; FRANK does not meet that source requirement."
-    },
-    {
-     "part": "how3",
-     "text": "In a review of 3-MeO-PCP, a PCP-derivative, acute symptoms included violent behaviors, along with psychosis, anxiety and states of stupor.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "pepe_2024",
-       "where": "1. Introduction › 1.2. About 3-Methoxy-Phencyclidine › 1.2.3. The Effects of Other PCP-Derivatives and Novel Dissociative Compounds",
-       "quote": "the acute psychopathological symptoms included memory impairments, altered perception of time, slowness, anxiety, apathy, irritability, psychotic symptoms, violent behaviors, and states of stupor until coma.",
-       "sha": "358f263fc64c88de"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage’s symptom list is not specifically attributed to 3-MeO-PCP: it discusses other PCP derivatives and novel dissociative compounds, then refers to reports about PCP use. The sentence assigns those symptoms to a review of 3-MeO-PCP,"
-    },
-    {
-     "part": "how4",
-     "text": "In one reported case, a 21-year-old man had a 3-day history of aggressiveness and agitation linked to phencyclidine toxicity.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "shameernijam_2019",
-       "where": "CASE REPORT",
-       "quote": "A 21-year-old male presented with a 3-day history of intermittent headache, generalized ill health, and altered behavior (aggressiveness and agitation).",
-       "sha": "cffd6be31c4eaec7"
-      },
-      {
-       "label": "F3",
-       "ref": "shameernijam_2019",
-       "where": "Abstract",
-       "quote": "Our patient is a 21-year-old male who presented with a 3-day history of headache, generalized ill health, and aggressive behavior.",
-       "sha": "1b85ce474a600b72"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  }
- ],
- "dropped": [
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "PCP can make some people become more aggressive and violent. Some who are violent may do more harm because they feel less pain.",
-   "rests_on": [
-    {
-     "label": "F6",
-     "ref": "frank_pcp",
-     "where": "Mixing PCP with other drugs / How does it make you feel?",
-     "quote": "You may believe things that aren’t true. Some people become more aggressive and violent.",
-     "sha": "542c851ad38ccf15"
-    },
-    {
-     "label": "F7",
-     "ref": "frank_pcp",
-     "where": "Mixing PCP with other drugs / Physical health risks",
-     "quote": "Some, who are violent towards others, may do more harm because they feel less pain.",
-     "sha": "08f79b76ce64438c"
-    }
-   ],
-   "by": "the second reader",
-   "said": "Although the FRANK passages support the claims, the editor’s instruction requires a peer-reviewed paper or an official body’s page; FRANK does not meet that source requirement."
-  },
-  {
-   "try": 3,
-   "part": "how3",
-   "text": "In a review of 3-MeO-PCP, a PCP-derivative, acute symptoms included violent behaviors, along with psychosis, anxiety and states of stupor.",
-   "rests_on": [
-    {
-     "label": "F1",
-     "ref": "pepe_2024",
-     "where": "1. Introduction › 1.2. About 3-Methoxy-Phencyclidine › 1.2.3. The Effects of Other PCP-Derivatives and Novel Dissociative Compounds",
-     "quote": "the acute psychopathological symptoms included memory impairments, altered perception of time, slowness, anxiety, apathy, irritability, psychotic symptoms, violent behaviors, and states of stupor until coma.",
-     "sha": "358f263fc64c88de"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The passage’s symptom list is not specifically attributed to 3-MeO-PCP: it discusses other PCP derivatives and novel dissociative compounds, then refers to reports about PCP use. The sentence assigns those symptoms to a review of 3-MeO-PCP,"
-  }
- ],
+ "soft": "the writer's reply was not in the form asked for",
  "place": {
   "home": "pcp",
   "also": [],
