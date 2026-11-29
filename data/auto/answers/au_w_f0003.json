@@ -15,9 +15,9 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-28",
+  "on": "2026-11-29",
   "models": {
-   "reader": "groq:openai/gpt-oss-20b",
+   "reader": "openrouter:openai/gpt-oss-120b",
    "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
    "checker": "openrouter:openai/gpt-6-luna",
    "planner": "openrouter:openai/gpt-oss-120b",
@@ -25,30 +25,24 @@
    "reader_2": "openrouter:openai/gpt-oss-120b",
    "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "46167132379",
-  "read_by": {
-   "gpt-oss-20b": 2,
-   "gemini-3.1-flash-lite": 2,
-   "gpt-oss-120b": 2
-  },
-  "read_seconds": 65,
+  "run": "46215577551",
+  "read_seconds": 100,
   "from": {
    "papers": 2,
    "summaries": 0,
-   "official": 1
+   "official": 0
   },
   "neurons": 0.0,
-  "seconds": 116
+  "seconds": 158
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "no draft passed: broken at try 3: short: words that are not person-first (“misuse”); how1: words that are not person-first (“misuse”); how2: words that are not person-first (“abuse”)",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-20b read from there",
-  "read": "9 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
-  "rules": "broken at try 1: short: words that are not person-first (“misused”); but: words that are not person-first (“misuse”); how2: words that are not person-first (“misuse”); how3: words that are not person-first (“abuse”)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.68, but 0.96, how1 0.90, how2 0.78, how3 0.96",
-  "check": "short: NOT accepted: The passages do not say that combining gabapentin with any other drug or with alcohol increases overdose and death risk. They name particular drug types and say combinations of those with or without alcohol carry that risk.; but: NOT accepted: The passage says a few studies compared the substances’ abuse potential, not their general “potential for use.”; how1: NOT accepted: The overdose-risk passage limits its claim to combinations involving the named drug types; it does not say that using gabapentin with other drugs generally increases overdose risk.; how2: accepted; how3: accepted"
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-120b read from there",
+  "read": "4 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes, gabapentin can cause feelings of relaxation, calmness, and euphoria, and using it with other drugs or alcohol increases the risk of overdose and death.”: The passages do not say that combining gabapentin with any other drug or with alcohol increases overdose and death risk. Th",
+  "rules": "broken at try 3: short: words that are not person-first (“misuse”); how1: words that are not person-first (“misuse”); how2: words that are not person-first (“abuse”)"
  },
  "sources": [
   {
@@ -77,10 +71,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-28",
+     "verified_on": "2026-11-29",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-28"
+      "checked_on": "2026-11-29"
      }
     },
     "volume": "Volume 9",
@@ -100,35 +94,28 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "The current work is targeted to review the risks of gabapentin misuse, its potential interactions with other drugs, side effects and use contraindications.",
-    "text": "Review paper summarizing gabapentin misuse, interactions, side effects and contraindications"
+    "text": "Review of gabapentin misuse, side effects, interactions and contraindications"
    },
    "findings": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "The main reasons for gabapentin misuse are as follows: getting high, alleviating opioid withdrawal symptoms and potentiating methadone effects.",
-     "text": "People who use gabapentin can get a high from it.",
-     "id": "F1",
-     "second_hand": ""
-    },
-    {
      "passage": 52,
      "where": "General conclusions › Summary of conclusions",
-     "quote": "The prevalence of problems related to gabapentin use ranges from 1.1% to 19%. Gabapentin inadequate use can lead to toxicity and mortality.",
-     "text": "In one survey, gabapentin misuse ranged from 1.1% to 19% and can lead to toxicity and mortality.",
-     "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 47,
-     "where": "General conclusions › Conclusions about the side effects caused by gabapentin",
-     "quote": "Some of the side effects related to gabapentin are teratogenicity, hypoventilation, respiratory failure, deficits in visual field, myopathy, self-harm behavior, suicidal behavior, mitochondrial toxicity, somnolence, dizziness and asthenia.",
-     "text": "In one survey, gabapentin misuse can cause side effects such as hypoventilation and respiratory failure.",
-     "id": "F3",
+     "quote": "The main reasons for gabapentin misuse are getting “high”, alleviating opioid withdrawal and potentiating methadone.",
+     "text": "People who misuse gabapentin do so to get high.",
+     "id": "F1",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 53,
+     "where": "General conclusions › Summary of conclusions",
+     "quote": "it seems necessary to conduct more studies with larger sample sizes for confirming these effects.",
+     "text": "More studies with larger sample sizes are needed to confirm the reported effects.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "A"
   },
   {
@@ -165,10 +152,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-28",
+     "verified_on": "2026-11-29",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-28"
+      "checked_on": "2026-11-29"
      }
     },
     "volume": "43",
@@ -190,124 +177,42 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "This review summarizes current evidence on the abuse and misuse of the gabapentinoids pregabalin and gabapentin. Pharmacovigilance studies, register-based studies, surveys, clinical toxicology studies, and forensic toxicology studies were identified and scrutinized",
-    "text": "a review of current evidence on the abuse and misuse of gabapentinoids"
+    "quote": "This review summarizes current evidence on the abuse and misuse of the gabapentinoids pregabalin and gabapentin.",
+    "text": "review of abuse and misuse of gabapentinoids, analyzing pharmacovigilance, register, survey, clinical and forensic studies"
    },
    "findings": [
     {
-     "passage": 15,
-     "where": "Results › Indications of Abuse/Non-Medical Use in Surveys/Questionnaires",
-     "quote": "Participants took gabapentin with other drugs including buprenorphine, opioids, cocaine, and caffeine to produce desired effects such as muscle relaxation, pain reduction, sleep, sensation of drunkenness, and euphoria.",
-     "text": "In one survey, people who use gabapentin reported that they take it with other drugs to produce effects such as euphoria and a sensation of drunkenness.",
-     "id": "F4",
+     "passage": 10,
+     "where": "Results › Clinical and Epidemiological Studies",
+     "quote": "the proportion of reports with a fatal outcome was more frequent in gabapentin reports compared with pregabalin reports (0.095% vs 0.023%).",
+     "text": "Gabapentin misuse carries a higher fatal outcome proportion (0.095%) than pregabalin misuse.",
+     "id": "F2",
      "second_hand": ""
     },
     {
      "passage": 1,
      "where": "Abstract",
-     "quote": "Health professionals and prescribers should be aware of the risk for misuse of pregabalin and gabapentin, which eventually could lead to abuse, substance dependence, and intoxications.",
-     "text": "The use of gabapentin and pregabalin carries a risk that can lead to substance dependence and intoxications.",
-     "id": "F5",
-     "second_hand": ""
+     "quote": "individuals with a history of psychiatric disorders or substance use disorder seem to be at high risk.",
+     "text": "People with psychiatric disorders or substance use disorder are at high risk of gabapentin misuse.",
+     "id": "F3",
+     "second_hand": "Studies found that gabapentinoids are abused and misused and that individuals with a history of psychiatric disorders or substance use disorder seem to be at high risk."
     },
     {
-     "passage": 10,
-     "where": "Results › Clinical and Epidemiological Studies",
-     "quote": "A study based on the data from the Eudravigilance database (spontaneously reported adverse drug reactions in the European Union) found a somewhat higher proportion of abuse-related reports for pregabalin (6.6%, of 115,616 reports) compared with gabapentin (4.8% of 90,166 reports), but the proportion of reports with a fatal outcome was more frequent in gabapentin reports compared with pregabalin reports (0.095% vs 0.023%).",
-     "text": "In one study of reported adverse drug reactions, the proportion of reports with a fatal outcome was 0.095% for gabapentin and 0.023% for pregabalin.",
-     "id": "F6",
-     "second_hand": "A study based on the data from the Eudravigilance database (spontaneously reported adverse drug reactions in the European Union) found a somewhat higher proportion of abuse-related"
-    }
-   ],
-   "limits": [
-    {
-     "passage": 30,
-     "where": "Discussion › Abuse Potential for Pregabalin and Gabapentin",
-     "quote": "There are a few studies where the abuse potential has been compared between the two substances.",
-     "text": "There are only a few studies that have compared the potential for the use of gabapentin and pregabalin.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
-   "tag": "B"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "frank_gabapentin",
-    "type": "webpage",
-    "title": "Gabapentin",
-    "author": [
-     {
-      "literal": "FRANK"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      []
-     ]
-    },
-    "URL": "https://www.talktofrank.com/drug/gabapentin",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       11,
-       28
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-28"
-    }
-   },
-   "title": "Gabapentin",
-   "year": null,
-   "kind": "official",
-   "people": true,
-   "near": 0.732,
-   "name": "FRANK",
-   "short": "FRANK",
-   "tier": 1,
-   "address": "https://www.talktofrank.com/drug/gabapentin",
-   "money": [],
-   "label": false,
-   "design": null,
-   "findings": [
-    {
-     "passage": 4,
-     "where": "Mixing gabapentin with other drugs / How does it make you feel?",
-     "quote": "Gabapentin can produce feelings of relaxation, calmness and euphoria. Some users have reported that the high from snorted gabapentin can be similar to taking a stimulant.",
-     "text": "Gabapentin can cause feelings of relaxation, calmness, and euphoria, and some people who use it report that snorting it produces a high similar to a stimulant.",
-     "id": "F7",
-     "second_hand": ""
-    },
-    {
-     "passage": 6,
-     "where": "Mixing gabapentin with other drugs / Physical health risks",
-     "quote": "This means that using any combination of these types of drugs with or without alcohol increases the risk of overdose and death. Gabapentin also lowers opioid tolerance meaning that the risk of overdose and death increases when they are used together with opioids.",
-     "text": "Using gabapentin with other drugs or alcohol increases the risk of overdose and death, and using it with opioids specifically increases these risks by lowering opioid tolerance.",
-     "id": "F8",
-     "second_hand": ""
-    },
-    {
-     "passage": 5,
-     "where": "Mixing gabapentin with other drugs / Physical health risks",
-     "quote": "It can cause dizziness, forgetfulness, drowsiness and confusion, all of which can put you at risk of hurting yourself, especially in certain environments.",
-     "text": "Gabapentin can cause dizziness, forgetfulness, drowsiness, and confusion, which increases the risk of people who use it hurting themselves.",
-     "id": "F9",
+     "passage": 25,
+     "where": "Discussion",
+     "quote": "A lifetime prevalence of misuse of 1.1% for gabapentin and 0.5% for pregabalin was also observed in a UK online survey performed by a global market research company.",
+     "text": "In one survey, 1.1% of people reported lifetime gabapentin misuse.",
+     "id": "F4",
      "second_hand": ""
     }
    ],
    "limits": [],
-   "tag": "C"
+   "tag": "B"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "how common the high is among misusers",
+ "missing": "",
  "wanted": [
   {
    "doi": "10.1111/add.13324",
@@ -348,6 +253,14 @@
    "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The passages report a high from snorted gabapentin and a risk of dependence and intoxications through misuse; they do not say gabapentin use generally carries that risk.); but (it is about something else than the short answer (Yes is fair: the passages report a high from snorted gabapentin and identify possible dependence and intoxications arising from misuse. Sentence 1 overstates the risk as applying to use generally, but the question specifically asks about mi)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-28",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -356,18 +269,24 @@
    "read": "full",
    "kind": "review",
    "at": "10.2147/jep.s124391",
-   "kept": 3,
+   "kept": 1,
    "thrown": [
     {
-     "kind": "limit",
-     "text": "The reported misuse prevalence is based on a database of cases mainly involving women, so it may not represent all users.",
-     "quote": "On the other hand, a descriptive analysis of a database cases (EudraVigilance) about gabapentin misuse, dependence or abuse (years 2004–2015) was performed by Chiappini and Schifano, which reported 4.",
+     "kind": "finding",
+     "text": "Inadequate use of gabapentin can cause toxic effects and death.",
+     "quote": "Gabapentin inadequate use can lead to toxicity and mortality.",
      "why": "the sentence is not carried by its quote and passage"
     },
     {
-     "kind": "limit",
-     "text": "The prevalence estimates vary widely (1.1% to 19%), indicating uncertainty about the true rate of misuse.",
-     "quote": "The prevalence of problems related to gabapentin use ranges from 1.1% to 19%. Gabapentin inadequate use can lead to toxicity and mortality.",
+     "kind": "finding",
+     "text": "Eighty‑six gabapentin‑related deaths were reported, most involving gabapentin together with opioids.",
+     "quote": "A total of 86 gabapentin fatalities were found, and the majority consisted of a combination of gabapentin and opioids.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "finding",
+     "text": "Problems linked to gabapentin use occur in 1.1% to 19% of people.",
+     "quote": "The prevalence of problems related to gabapentin use ranges from 1.1% to 19%.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -381,63 +300,17 @@
    "thrown": [
     {
      "kind": "finding",
-     "text": "People who use drugs may initiate the use of gabapentinoids to continue to get highs when other drugs are unavailable or to minimize cravings.",
-     "quote": "To minimize cravings or continue to get ‘highs’ in the setting of mandatory urine controls or in a lack of other drugs of abuse, gabapentinoid abuse might be initiated to replace for example, cocaine ",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
-  },
-  {
-   "title": "Side effects of gabapentin",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.nhs.uk/medicines/gabapentin/side-effects-of-gabapentin/",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Gabapentin",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.talktofrank.com/drug/gabapentin",
-   "kept": 3,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "The duration of the effects and how long the drug remains in the system depends on individual factors such as dosage, body size, food intake, and the use of other drugs.",
-     "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size, whether you’ve eaten and what other drugs you may have also taken.",
+     "text": "People who use gabapentin can experience a sensation of drunkenness and euphoria, indicating a high when misused.",
+     "quote": "Participants took gabapentin with other drugs including buprenorphine, opioids, cocaine, and caffeine to produce desired effects such as muscle relaxation, pain reduction, sleep, sensation of drunkenn",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
-  },
-  {
-   "title": "About gabapentin",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.nhs.uk/medicines/gabapentin/about-gabapentin/",
-   "kept": 0,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "Some people can become addicted to gabapentin.",
-     "quote": "Most people who take gabapentin do not get any side effects, but some people can become addicted to gabapentin.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
-  },
-  {
-   "title": "Who can and cannot take gabapentin",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.nhs.uk/medicines/gabapentin/who-can-and-cannot-take-gabapentin/",
-   "kept": 0,
-   "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "F7",
-   "F8"
+   "F1",
+   "F2"
   ],
   "direct": "Yes",
   "but": [
@@ -445,21 +318,15 @@
   ],
   "how": [
    [
-    "F7",
-    "F8"
-   ],
-   [
     "DA",
-    "F1",
-    "F3"
+    "F1"
    ],
    [
     "DB",
-    "F5",
-    "F4"
+    "F2"
    ]
   ],
-  "unanswered": "how common the high is among misusers"
+  "unanswered": ""
  },
  "tries": [
   {
@@ -468,37 +335,21 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, gabapentin can cause a high and is risky when misused with other drugs. It can lead to overdose and death.",
+     "text": "Yes, people who misuse gabapentin do so to get high, and gabapentin misuse carries a higher fatal outcome proportion than pregabalin misuse.",
      "rests_on": [
       {
-       "label": "F7",
-       "ref": "frank_gabapentin",
-       "where": "Mixing gabapentin with other drugs / How does it make you feel?",
-       "quote": "Gabapentin can produce feelings of relaxation, calmness and euphoria. Some users have reported that the high from snorted gabapentin can be similar to taking a stimulant.",
-       "sha": "78fd527b2c7d2e01"
+       "label": "F1",
+       "ref": "quintero_2017",
+       "where": "General conclusions › Summary of conclusions",
+       "quote": "The main reasons for gabapentin misuse are getting “high”, alleviating opioid withdrawal and potentiating methadone.",
+       "sha": "08c316e96e7b1ef9"
       },
       {
-       "label": "F8",
-       "ref": "frank_gabapentin",
-       "where": "Mixing gabapentin with other drugs / Physical health risks",
-       "quote": "This means that using any combination of these types of drugs with or without alcohol increases the risk of overdose and death. Gabapentin also lowers opioid tolerance meaning that the risk of overdose and death increases when they are used together with opioids.",
-       "sha": "bb7d3526663b03b3"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“misused”)"
-    },
-    {
-     "part": "but",
-     "text": "There are only a few studies comparing gabapentin and pregabalin misuse potential.",
-     "rests_on": [
-      {
-       "label": "L1",
+       "label": "F2",
        "ref": "hgg_2020",
-       "where": "Discussion › Abuse Potential for Pregabalin and Gabapentin",
-       "quote": "There are a few studies where the abuse potential has been compared between the two substances.",
-       "sha": "67cd50922129d6bc"
+       "where": "Results › Clinical and Epidemiological Studies",
+       "quote": "the proportion of reports with a fatal outcome was more frequent in gabapentin reports compared with pregabalin reports (0.095% vs 0.023%).",
+       "sha": "6cb7a0d23c5924d4"
       }
      ],
      "ok": false,
@@ -506,29 +357,22 @@
      "said": "a rule: words that are not person-first (“misuse”)"
     },
     {
-     "part": "how1",
-     "text": "FRANK says gabapentin can produce feelings of relaxation and euphoria, and increases overdose risk with other drugs.",
+     "part": "but",
+     "text": "More studies with larger sample sizes are needed to confirm the reported effects.",
      "rests_on": [
       {
-       "label": "F7",
-       "ref": "frank_gabapentin",
-       "where": "Mixing gabapentin with other drugs / How does it make you feel?",
-       "quote": "Gabapentin can produce feelings of relaxation, calmness and euphoria. Some users have reported that the high from snorted gabapentin can be similar to taking a stimulant.",
-       "sha": "78fd527b2c7d2e01"
-      },
-      {
-       "label": "F8",
-       "ref": "frank_gabapentin",
-       "where": "Mixing gabapentin with other drugs / Physical health risks",
-       "quote": "This means that using any combination of these types of drugs with or without alcohol increases the risk of overdose and death. Gabapentin also lowers opioid tolerance meaning that the risk of overdose and death increases when they are used together with opioids.",
-       "sha": "bb7d3526663b03b3"
+       "label": "L1",
+       "ref": "quintero_2017",
+       "where": "General conclusions › Summary of conclusions",
+       "quote": "it seems necessary to conduct more studies with larger sample sizes for confirming these effects.",
+       "sha": "66f8d660cd592b9e"
       }
      ],
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "A 2017 review found gabapentin misuse can cause side effects like hypoventilation and respiratory failure.",
+     "part": "how1",
+     "text": "A review of gabapentin misuse found people misuse it to get high.",
      "rests_on": [
       {
        "label": "DA",
@@ -540,16 +384,9 @@
       {
        "label": "F1",
        "ref": "quintero_2017",
-       "where": "Abstract",
-       "quote": "The main reasons for gabapentin misuse are as follows: getting high, alleviating opioid withdrawal symptoms and potentiating methadone effects.",
-       "sha": "5f90898bcfad3883"
-      },
-      {
-       "label": "F3",
-       "ref": "quintero_2017",
-       "where": "General conclusions › Conclusions about the side effects caused by gabapentin",
-       "quote": "Some of the side effects related to gabapentin are teratogenicity, hypoventilation, respiratory failure, deficits in visual field, myopathy, self-harm behavior, suicidal behavior, mitochondrial toxicity, somnolence, dizziness and asthenia.",
-       "sha": "acabb154c34fe0aa"
+       "where": "General conclusions › Summary of conclusions",
+       "quote": "The main reasons for gabapentin misuse are getting “high”, alleviating opioid withdrawal and potentiating methadone.",
+       "sha": "08c316e96e7b1ef9"
       }
      ],
      "ok": false,
@@ -557,29 +394,22 @@
      "said": "a rule: words that are not person-first (“misuse”)"
     },
     {
-     "part": "how3",
-     "text": "A 2020 review of gabapentinoid abuse evidence found a risk of substance dependence and intoxications.",
+     "part": "how2",
+     "text": "A review of gabapentinoids abuse and misuse analyzed pharmacovigilance and clinical studies.",
      "rests_on": [
       {
        "label": "DB",
        "ref": "hgg_2020",
        "where": "Abstract",
-       "quote": "This review summarizes current evidence on the abuse and misuse of the gabapentinoids pregabalin and gabapentin. Pharmacovigilance studies, register-based studies, surveys, clinical toxicology studies, and forensic toxicology studies were identified and scrutinized",
+       "quote": "This review summarizes current evidence on the abuse and misuse of the gabapentinoids pregabalin and gabapentin.",
        "sha": "451e1172dd59318e"
       },
       {
-       "label": "F4",
+       "label": "F2",
        "ref": "hgg_2020",
-       "where": "Results › Indications of Abuse/Non-Medical Use in Surveys/Questionnaires",
-       "quote": "Participants took gabapentin with other drugs including buprenorphine, opioids, cocaine, and caffeine to produce desired effects such as muscle relaxation, pain reduction, sleep, sensation of drunkenness, and euphoria.",
-       "sha": "46e2df92c92ef1c3"
-      },
-      {
-       "label": "F5",
-       "ref": "hgg_2020",
-       "where": "Abstract",
-       "quote": "Health professionals and prescribers should be aware of the risk for misuse of pregabalin and gabapentin, which eventually could lead to abuse, substance dependence, and intoxications.",
-       "sha": "451e1172dd59318e"
+       "where": "Results › Clinical and Epidemiological Studies",
+       "quote": "the proportion of reports with a fatal outcome was more frequent in gabapentin reports compared with pregabalin reports (0.095% vs 0.023%).",
+       "sha": "6cb7a0d23c5924d4"
       }
      ],
      "ok": false,
@@ -590,71 +420,48 @@
   },
   {
    "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Yes, gabapentin can cause feelings of relaxation, calmness, and euphoria, and using it with other drugs or alcohol increases the risk of overdose and death.",
+     "text": "Yes, people who misuse gabapentin can get high, and gabapentin misuse carries a higher fatal outcome proportion than pregabalin misuse.",
      "rests_on": [
       {
-       "label": "F7",
-       "ref": "frank_gabapentin",
-       "where": "Mixing gabapentin with other drugs / How does it make you feel?",
-       "quote": "Gabapentin can produce feelings of relaxation, calmness and euphoria. Some users have reported that the high from snorted gabapentin can be similar to taking a stimulant.",
-       "sha": "78fd527b2c7d2e01"
+       "label": "F1",
+       "ref": "quintero_2017",
+       "where": "General conclusions › Summary of conclusions",
+       "quote": "The main reasons for gabapentin misuse are getting “high”, alleviating opioid withdrawal and potentiating methadone.",
+       "sha": "08c316e96e7b1ef9"
       },
       {
-       "label": "F8",
-       "ref": "frank_gabapentin",
-       "where": "Mixing gabapentin with other drugs / Physical health risks",
-       "quote": "This means that using any combination of these types of drugs with or without alcohol increases the risk of overdose and death. Gabapentin also lowers opioid tolerance meaning that the risk of overdose and death increases when they are used together with opioids.",
-       "sha": "bb7d3526663b03b3"
+       "label": "F2",
+       "ref": "hgg_2020",
+       "where": "Results › Clinical and Epidemiological Studies",
+       "quote": "the proportion of reports with a fatal outcome was more frequent in gabapentin reports compared with pregabalin reports (0.095% vs 0.023%).",
+       "sha": "6cb7a0d23c5924d4"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passage links increased overdose and death risk to combinations involving the listed drugs (including benzodiazepines and heroin or other opioids), with or without alcohol. It does not say that using gabapentin with any other drug or wi"
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“misuse”)"
     },
     {
      "part": "but",
-     "text": "There are only a few studies that have compared the potential for the use of gabapentin and pregabalin.",
+     "text": "More studies with larger sample sizes are needed to confirm the reported effects.",
      "rests_on": [
       {
        "label": "L1",
-       "ref": "hgg_2020",
-       "where": "Discussion › Abuse Potential for Pregabalin and Gabapentin",
-       "quote": "There are a few studies where the abuse potential has been compared between the two substances.",
-       "sha": "67cd50922129d6bc"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says a few studies compared the substances’ abuse potential, not their general “potential for use.”"
-    },
-    {
-     "part": "how1",
-     "text": "FRANK says gabapentin can produce feelings of relaxation, calmness and euphoria.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "frank_gabapentin",
-       "where": "Mixing gabapentin with other drugs / How does it make you feel?",
-       "quote": "Gabapentin can produce feelings of relaxation, calmness and euphoria. Some users have reported that the high from snorted gabapentin can be similar to taking a stimulant.",
-       "sha": "78fd527b2c7d2e01"
-      },
-      {
-       "label": "F8",
-       "ref": "frank_gabapentin",
-       "where": "Mixing gabapentin with other drugs / Physical health risks",
-       "quote": "This means that using any combination of these types of drugs with or without alcohol increases the risk of overdose and death. Gabapentin also lowers opioid tolerance meaning that the risk of overdose and death increases when they are used together with opioids.",
-       "sha": "bb7d3526663b03b3"
+       "ref": "quintero_2017",
+       "where": "General conclusions › Summary of conclusions",
+       "quote": "it seems necessary to conduct more studies with larger sample sizes for confirming these effects.",
+       "sha": "66f8d660cd592b9e"
       }
      ],
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "A review paper found people who use gabapentin can get a high from it and experience side effects.",
+     "part": "how1",
+     "text": "A review of gabapentin misuse found people who misuse it do so to get high.",
      "rests_on": [
       {
        "label": "DA",
@@ -666,119 +473,84 @@
       {
        "label": "F1",
        "ref": "quintero_2017",
-       "where": "Abstract",
-       "quote": "The main reasons for gabapentin misuse are as follows: getting high, alleviating opioid withdrawal symptoms and potentiating methadone effects.",
-       "sha": "5f90898bcfad3883"
-      },
-      {
-       "label": "F3",
-       "ref": "quintero_2017",
-       "where": "General conclusions › Conclusions about the side effects caused by gabapentin",
-       "quote": "Some of the side effects related to gabapentin are teratogenicity, hypoventilation, respiratory failure, deficits in visual field, myopathy, self-harm behavior, suicidal behavior, mitochondrial toxicity, somnolence, dizziness and asthenia.",
-       "sha": "acabb154c34fe0aa"
+       "where": "General conclusions › Summary of conclusions",
+       "quote": "The main reasons for gabapentin misuse are getting “high”, alleviating opioid withdrawal and potentiating methadone.",
+       "sha": "08c316e96e7b1ef9"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“misuse”)"
     },
     {
-     "part": "how3",
-     "text": "A review of current evidence on gabapentinoids found people who use gabapentin reported taking it with other drugs to produce desired effects.",
+     "part": "how2",
+     "text": "A review of abuse and misuse of gabapentinoids analyzed reports and found a higher fatal outcome proportion for gabapentin misuse.",
      "rests_on": [
       {
        "label": "DB",
        "ref": "hgg_2020",
        "where": "Abstract",
-       "quote": "This review summarizes current evidence on the abuse and misuse of the gabapentinoids pregabalin and gabapentin. Pharmacovigilance studies, register-based studies, surveys, clinical toxicology studies, and forensic toxicology studies were identified and scrutinized",
+       "quote": "This review summarizes current evidence on the abuse and misuse of the gabapentinoids pregabalin and gabapentin.",
        "sha": "451e1172dd59318e"
       },
       {
-       "label": "F4",
+       "label": "F2",
        "ref": "hgg_2020",
-       "where": "Results › Indications of Abuse/Non-Medical Use in Surveys/Questionnaires",
-       "quote": "Participants took gabapentin with other drugs including buprenorphine, opioids, cocaine, and caffeine to produce desired effects such as muscle relaxation, pain reduction, sleep, sensation of drunkenness, and euphoria.",
-       "sha": "46e2df92c92ef1c3"
-      },
-      {
-       "label": "F5",
-       "ref": "hgg_2020",
-       "where": "Abstract",
-       "quote": "Health professionals and prescribers should be aware of the risk for misuse of pregabalin and gabapentin, which eventually could lead to abuse, substance dependence, and intoxications.",
-       "sha": "451e1172dd59318e"
+       "where": "Results › Clinical and Epidemiological Studies",
+       "quote": "the proportion of reports with a fatal outcome was more frequent in gabapentin reports compared with pregabalin reports (0.095% vs 0.023%).",
+       "sha": "6cb7a0d23c5924d4"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“abuse”)"
     }
    ]
   },
   {
    "try": 3,
-   "why": "the last draft: no answer",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Yes, gabapentin can cause feelings of relaxation, calmness, and euphoria, and using it with other drugs or alcohol increases the risk of overdose and death.",
+     "text": "Yes, people who misuse gabapentin can get high, and gabapentin misuse carries a higher fatal outcome proportion than pregabalin misuse.",
      "rests_on": [
       {
-       "label": "F7",
-       "ref": "frank_gabapentin",
-       "where": "Mixing gabapentin with other drugs / How does it make you feel?",
-       "quote": "Gabapentin can produce feelings of relaxation, calmness and euphoria. Some users have reported that the high from snorted gabapentin can be similar to taking a stimulant.",
-       "sha": "78fd527b2c7d2e01"
+       "label": "F1",
+       "ref": "quintero_2017",
+       "where": "General conclusions › Summary of conclusions",
+       "quote": "The main reasons for gabapentin misuse are getting “high”, alleviating opioid withdrawal and potentiating methadone.",
+       "sha": "08c316e96e7b1ef9"
       },
       {
-       "label": "F8",
-       "ref": "frank_gabapentin",
-       "where": "Mixing gabapentin with other drugs / Physical health risks",
-       "quote": "This means that using any combination of these types of drugs with or without alcohol increases the risk of overdose and death. Gabapentin also lowers opioid tolerance meaning that the risk of overdose and death increases when they are used together with opioids.",
-       "sha": "bb7d3526663b03b3"
+       "label": "F2",
+       "ref": "hgg_2020",
+       "where": "Results › Clinical and Epidemiological Studies",
+       "quote": "the proportion of reports with a fatal outcome was more frequent in gabapentin reports compared with pregabalin reports (0.095% vs 0.023%).",
+       "sha": "6cb7a0d23c5924d4"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not say that combining gabapentin with any other drug or with alcohol increases overdose and death risk. They name particular drug types and say combinations of those with or without alcohol carry that risk."
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“misuse”)"
     },
     {
      "part": "but",
-     "text": "There are only a few studies that have compared the potential for the use of gabapentin and pregabalin.",
+     "text": "More studies with larger sample sizes are needed to confirm the reported effects.",
      "rests_on": [
       {
        "label": "L1",
-       "ref": "hgg_2020",
-       "where": "Discussion › Abuse Potential for Pregabalin and Gabapentin",
-       "quote": "There are a few studies where the abuse potential has been compared between the two substances.",
-       "sha": "67cd50922129d6bc"
+       "ref": "quintero_2017",
+       "where": "General conclusions › Summary of conclusions",
+       "quote": "it seems necessary to conduct more studies with larger sample sizes for confirming these effects.",
+       "sha": "66f8d660cd592b9e"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says a few studies compared the substances’ abuse potential, not their general “potential for use.”"
+     "ok": true
     },
     {
      "part": "how1",
-     "text": "FRANK says gabapentin can produce feelings of relaxation and euphoria, and using it with other drugs increases overdose risk.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "frank_gabapentin",
-       "where": "Mixing gabapentin with other drugs / How does it make you feel?",
-       "quote": "Gabapentin can produce feelings of relaxation, calmness and euphoria. Some users have reported that the high from snorted gabapentin can be similar to taking a stimulant.",
-       "sha": "78fd527b2c7d2e01"
-      },
-      {
-       "label": "F8",
-       "ref": "frank_gabapentin",
-       "where": "Mixing gabapentin with other drugs / Physical health risks",
-       "quote": "This means that using any combination of these types of drugs with or without alcohol increases the risk of overdose and death. Gabapentin also lowers opioid tolerance meaning that the risk of overdose and death increases when they are used together with opioids.",
-       "sha": "bb7d3526663b03b3"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The overdose-risk passage limits its claim to combinations involving the named drug types; it does not say that using gabapentin with other drugs generally increases overdose risk."
-    },
-    {
-     "part": "how2",
-     "text": "A 2017 review found people who use gabapentin can get a high from it and experience side effects like hypoventilation.",
+     "text": "A review of gabapentin misuse found people who misuse it do so to get high.",
      "rests_on": [
       {
        "label": "DA",
@@ -790,93 +562,39 @@
       {
        "label": "F1",
        "ref": "quintero_2017",
-       "where": "Abstract",
-       "quote": "The main reasons for gabapentin misuse are as follows: getting high, alleviating opioid withdrawal symptoms and potentiating methadone effects.",
-       "sha": "5f90898bcfad3883"
-      },
-      {
-       "label": "F3",
-       "ref": "quintero_2017",
-       "where": "General conclusions › Conclusions about the side effects caused by gabapentin",
-       "quote": "Some of the side effects related to gabapentin are teratogenicity, hypoventilation, respiratory failure, deficits in visual field, myopathy, self-harm behavior, suicidal behavior, mitochondrial toxicity, somnolence, dizziness and asthenia.",
-       "sha": "acabb154c34fe0aa"
+       "where": "General conclusions › Summary of conclusions",
+       "quote": "The main reasons for gabapentin misuse are getting “high”, alleviating opioid withdrawal and potentiating methadone.",
+       "sha": "08c316e96e7b1ef9"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“misuse”)"
     },
     {
-     "part": "how3",
-     "text": "A 2020 review found people who use gabapentin report taking it with other drugs to produce effects like euphoria.",
+     "part": "how2",
+     "text": "A review of abuse and misuse of gabapentinoids analyzed reports and found a higher fatal outcome proportion for gabapentin.",
      "rests_on": [
       {
        "label": "DB",
        "ref": "hgg_2020",
        "where": "Abstract",
-       "quote": "This review summarizes current evidence on the abuse and misuse of the gabapentinoids pregabalin and gabapentin. Pharmacovigilance studies, register-based studies, surveys, clinical toxicology studies, and forensic toxicology studies were identified and scrutinized",
+       "quote": "This review summarizes current evidence on the abuse and misuse of the gabapentinoids pregabalin and gabapentin.",
        "sha": "451e1172dd59318e"
       },
       {
-       "label": "F4",
+       "label": "F2",
        "ref": "hgg_2020",
-       "where": "Results › Indications of Abuse/Non-Medical Use in Surveys/Questionnaires",
-       "quote": "Participants took gabapentin with other drugs including buprenorphine, opioids, cocaine, and caffeine to produce desired effects such as muscle relaxation, pain reduction, sleep, sensation of drunkenness, and euphoria.",
-       "sha": "46e2df92c92ef1c3"
-      },
-      {
-       "label": "F5",
-       "ref": "hgg_2020",
-       "where": "Abstract",
-       "quote": "Health professionals and prescribers should be aware of the risk for misuse of pregabalin and gabapentin, which eventually could lead to abuse, substance dependence, and intoxications.",
-       "sha": "451e1172dd59318e"
+       "where": "Results › Clinical and Epidemiological Studies",
+       "quote": "the proportion of reports with a fatal outcome was more frequent in gabapentin reports compared with pregabalin reports (0.095% vs 0.023%).",
+       "sha": "6cb7a0d23c5924d4"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“abuse”)"
     }
    ]
-  }
- ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.6772,
-   "but": 0.9574,
-   "how1": 0.8976,
-   "how2": 0.7804,
-   "how3": 0.9564
-  },
-  "scores_quotes_alone": {
-   "short": 0.5714,
-   "but": 0.013,
-   "how1": 0.7188,
-   "how2": 0.9037,
-   "how3": 0.976
-  }
- },
- "dropped": [
-  {
-   "try": 3,
-   "part": "how1",
-   "text": "FRANK says gabapentin can produce feelings of relaxation and euphoria, and using it with other drugs increases overdose risk.",
-   "rests_on": [
-    {
-     "label": "F7",
-     "ref": "frank_gabapentin",
-     "where": "Mixing gabapentin with other drugs / How does it make you feel?",
-     "quote": "Gabapentin can produce feelings of relaxation, calmness and euphoria. Some users have reported that the high from snorted gabapentin can be similar to taking a stimulant.",
-     "sha": "78fd527b2c7d2e01"
-    },
-    {
-     "label": "F8",
-     "ref": "frank_gabapentin",
-     "where": "Mixing gabapentin with other drugs / Physical health risks",
-     "quote": "This means that using any combination of these types of drugs with or without alcohol increases the risk of overdose and death. Gabapentin also lowers opioid tolerance meaning that the risk of overdose and death increases when they are used together with opioids.",
-     "sha": "bb7d3526663b03b3"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The overdose-risk passage limits its claim to combinations involving the named drug types; it does not say that using gabapentin with other drugs generally increases overdose risk."
   }
  ],
  "place": {
