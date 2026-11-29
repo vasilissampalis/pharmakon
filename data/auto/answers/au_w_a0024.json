@@ -17,43 +17,237 @@
   "pcp"
  ],
  "made": {
-  "on": "2026-11-27",
+  "on": "2026-11-29",
   "models": {
-   "reader": "groq:openai/gpt-oss-20b",
-   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "openrouter:openai/gpt-oss-120b",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "45938683807",
+  "run": "46264163755",
   "read_by": {
-   "gpt-oss-20b": 4,
-   "gpt-oss-120b": 3
+   "gemini-3.5-flash-lite": 2,
+   "gemini-3.1-flash-lite": 2,
+   "gpt-oss-20b": 1
   },
-  "read_seconds": 150,
+  "read_seconds": 10,
   "from": {
-   "papers": 0,
+   "papers": 2,
    "summaries": 0,
    "official": 2
   },
   "neurons": 0.0,
-  "seconds": 227
+  "seconds": 88
  },
- "status": "published",
- "why": "passed every gate",
+ "status": "none",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-20b read from there",
-  "time": "3 source(s) were not read: the time this run has for reading one question (150 seconds) was over",
-  "read": "4 findings kept from 2 sources (0 papers read in full, 2 official pages, 0 papers read in summary); 9 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
-  "rules": "broken at try 1: but: words that are not person-first (“users”); written again, then nothing against it",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.90, but 0.89, how1 0.87, how2 0.09",
-  "check": "every sentence kept was accepted by the second reader (openrouter:openai/gpt-6-luna); 1 How-do-we-know line(s) dropped; it also found that the short answer answers the question and that the But is about that answer",
-  "checked": "set beside the checked claims of the same page: nothing against them"
+  "read": "7 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 1 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.90, but 0.88, how1 0.87, how2 0.88, how3 0.57, how4 0.94",
+  "check": "short: NOT accepted: The passage says high doses may make someone feel aggressive, and separately says someone can become violent. It does not specifically say that high doses can cause violence.; but: NOT accepted: The passage says people most at risk for violent outbursts often have a history of psychosis or antisocial behaviour. It does not establish that people with that history are most at risk; the sentence reverses the direction and omits “often; how1: NOT accepted: The passage says high doses may make someone feel aggressive, and separately says someone can become violent and a danger to themselves and others. It does not specifically say that high doses can cause violence or that danger.; how2: NOT accepted: The passage says people most at risk for violent outbursts often have a history of psychosis or antisocial behaviour. It does not establish that people with that history are most at risk; the sentence reverses the direction and omits “often; how3: accepted; how4: NOT accepted: The claims appear in FRANK passages, but the editor’s instruction requires peer-reviewed papers or an official body’s page. FRANK does not meet that source requirement."
  },
  "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "pepe_2024",
+    "type": "article-journal",
+    "title": "3-methoxy-phencyclidine induced psychotic disorder: A literature review and an 18F-FDG PET/CT case report",
+    "author": [
+     {
+      "family": "Pepe",
+      "given": "Maria"
+     },
+     {
+      "family": "Di Nicola",
+      "given": "Marco"
+     },
+     {
+      "family": "Cocciolillo",
+      "given": "Fabrizio"
+     },
+     {
+      "family": "Chiappini",
+      "given": "Stefania"
+     },
+     {
+      "family": "Martinotti",
+      "given": "Giovanni"
+     },
+     {
+      "family": "Calcagni",
+      "given": "Maria Lucia"
+     },
+     {
+      "family": "Sani",
+      "given": "Gabriele"
+     }
+    ],
+    "container-title": "Pharmaceuticals",
+    "issued": {
+     "date-parts": [
+      [
+       2024
+      ]
+     ]
+    },
+    "DOI": "10.3390/ph17040452",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-11-29",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-11-29"
+     }
+    },
+    "volume": "17",
+    "issue": "4",
+    "number": "452",
+    "PMCID": "PMC11053433"
+   },
+   "doi": "10.3390/ph17040452",
+   "pmcid": "PMC11053433",
+   "title": "3-Methoxy-Phencyclidine Induced Psychotic Disorder: A Literature Review and an <sup>18</sup>F-FDG PET/CT Case Report",
+   "year": 2024,
+   "journal": "Pharmaceuticals (Basel, Switzerland)",
+   "kind": "review",
+   "people": true,
+   "near": 0.536,
+   "money": [
+    "The authors declare no conflicts of interest.",
+    "This research received no external funding."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "This literature review aimed to summarize available evidence about 3‑MeO‑PCP mechanisms of action and physical and psychotropic effects and to spread preliminary findings about persistent psychotic symptoms and impaired cognitive functioning.",
+    "text": "Literature review and case report on 3‑MeO‑PCP"
+   },
+   "findings": [
+    {
+     "passage": 17,
+     "where": "1. Introduction › 1.2. About 3-Methoxy-Phencyclidine › 1.2.3. The Effects of Other PCP-Derivatives and Novel Dissociative Compounds",
+     "quote": "the acute psychopathological symptoms included memory impairments, altered perception of time, slowness, anxiety, apathy, irritability, psychotic symptoms, violent behaviors, and states of stupor until coma.",
+     "text": "The acute psychopathological symptoms of PCP include violent behaviors.",
+     "id": "F1",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "shameernijam_2019",
+    "type": "article-journal",
+    "title": "Phencyclidine: A rare cause of saccadic intrusions",
+    "author": [
+     {
+      "family": "Shameer Nijam",
+      "given": "MN"
+     },
+     {
+      "family": "Thambirajah",
+      "given": "Narmathey"
+     },
+     {
+      "family": "Vithanawasam",
+      "given": "Dhanushka"
+     },
+     {
+      "family": "Vithanage",
+      "given": "Kumarangie"
+     },
+     {
+      "family": "Liyanage",
+      "given": "DamithS"
+     },
+     {
+      "family": "Gooneratne",
+      "given": "IKishara"
+     },
+     {
+      "family": "Senanayake",
+      "given": "Sunethra"
+     }
+    ],
+    "container-title": "Annals of Indian Academy of Neurology",
+    "issued": {
+     "date-parts": [
+      [
+       2019
+      ]
+     ]
+    },
+    "DOI": "10.4103/aian.aian_174_18",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-11-29",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-11-29"
+     }
+    },
+    "volume": "22",
+    "issue": "4",
+    "page": "503",
+    "PMCID": "PMC6839326"
+   },
+   "doi": "10.4103/aian.aian_174_18",
+   "pmcid": "PMC6839326",
+   "title": "Phencyclidine: A Rare Cause of Saccadic Intrusions",
+   "year": 2019,
+   "journal": "Annals of Indian Academy of Neurology",
+   "kind": "case",
+   "people": true,
+   "near": 0.553,
+   "money": [
+    "Nil.",
+    "There are no conflicts of interest.",
+    "AcknowledgmentsWe would like to acknowledge the patient, who was kind enough to give her consent to publish this material."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Herein, we report a rare case of ocular flutter/opsoclonus due to phencyclidine (PCP) toxicity. Our patient is a 21-year-old male who presented with a 3-day history of headache, generalized ill health, and aggressive behavior.",
+    "text": "a case report of a 21-year-old male with PCP toxicity"
+   },
+   "findings": [
+    {
+     "passage": 5,
+     "where": "CASE REPORT",
+     "quote": "A 21-year-old male presented with a 3-day history of intermittent headache, generalized ill health, and altered behavior (aggressiveness and agitation).",
+     "text": "A 21-year-old male presented with a 3-day history of altered behavior including aggressiveness and agitation.",
+     "id": "F2",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Moreover, our report is the first case of PCP intoxication in Sri Lanka and one of the few documented reports in the South Asian region.",
+     "text": "This report is the first case of PCP intoxication in Sri Lanka and one of the few documented reports in the South Asian region.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
+   "tag": "B"
+  },
   {
    "read": "page",
    "ref": {
@@ -80,14 +274,14 @@
       [
        2026,
        11,
-       27
+       29
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-27"
+     "verified_on": "2026-11-29"
     },
     "publisher": "Government of Canada"
    },
@@ -107,32 +301,40 @@
     {
      "passage": 6,
      "where": "Short-term effects of PCP / Mental effects",
-     "quote": "You can become violent and a danger to yourself and others.",
-     "text": "People who use PCP can become violent and pose a danger to themselves and others.",
-     "id": "F1",
+     "quote": "If you take high doses of PCP you may also feel: aggressive; depressed; disoriented You can become violent and a danger to yourself and others.",
+     "text": "Taking high doses of PCP can cause people who use it to feel aggressive and become violent and a danger to themselves and others.",
+     "id": "F3",
      "second_hand": ""
     },
     {
      "passage": 6,
      "where": "Short-term effects of PCP / Mental effects",
-     "quote": "Those who are most at risk for violent outbursts under the influence of PCP often have a history of: psychosis; antisocial behaviour PCP can cause these individuals to: mutilate themselves; kill others (homicide); kill themselves (suicide); die from accidents, such as drowning or vehicle crashes",
-     "text": "People who use PCP and have a history of psychosis or antisocial behaviour are at higher risk of violent outbursts, including mutilation, homicide, suicide, or accidental death.",
-     "id": "F2",
+     "quote": "Those who are most at risk for violent outbursts under the influence of PCP often have a history of: psychosis; antisocial behaviour",
+     "text": "People who use PCP and have a history of psychosis or antisocial behaviour are most at risk for violent outbursts.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 10,
+     "where": "Risks related to PCP use",
+     "quote": "Sometimes, this leads to unpredictable behaviour, causing you to become a danger to yourself or others.",
+     "text": "Toxic psychosis caused by high doses of PCP can lead to unpredictable behaviour that makes people who use it a danger to themselves or others.",
+     "id": "F5",
      "second_hand": ""
     }
    ],
    "limits": [],
-   "tag": "A"
+   "tag": "C"
   },
   {
    "read": "page",
    "ref": {
-    "id": "drugscience_pcp",
+    "id": "frank_pcp",
     "type": "webpage",
     "title": "PCP",
     "author": [
      {
-      "literal": "Drug Science"
+      "literal": "FRANK"
      }
     ],
     "issued": {
@@ -140,134 +342,58 @@
       []
      ]
     },
-    "URL": "https://www.drugscience.org.uk/drugs/pcp",
+    "URL": "https://www.talktofrank.com/drug/pcp",
     "accessed": {
      "date-parts": [
       [
        2026,
        11,
-       27
+       29
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-27"
+     "verified_on": "2026-11-29"
     }
    },
    "title": "PCP",
    "year": null,
    "kind": "official",
    "people": true,
-   "near": 0.739,
-   "name": "Drug Science",
-   "short": "Drug Science, a UK charity of scientists",
-   "tier": 2,
-   "address": "https://www.drugscience.org.uk/drugs/pcp",
+   "near": 0.701,
+   "name": "FRANK",
+   "short": "FRANK",
+   "tier": 1,
+   "address": "https://www.talktofrank.com/drug/pcp",
    "money": [],
    "label": false,
    "design": null,
    "findings": [
     {
      "passage": 4,
-     "where": "What are the risks?",
-     "quote": "Due to the acute state of psychosis it induces, there are many risks to yourself and others whilst you are under the influence such as violent and unpredictable behaviour.",
-     "text": "People who use PCP can exhibit violent and unpredictable behaviour.",
-     "id": "F3",
+     "where": "Mixing PCP with other drugs / How does it make you feel?",
+     "quote": "Some people become more aggressive and violent.",
+     "text": "Some people become more aggressive and violent.",
+     "id": "F6",
      "second_hand": ""
     },
     {
-     "passage": 11,
-     "where": "Myths and Misconceptions",
-     "quote": "Violent behaviour is often associated with PCP use, however the actual prevalence of PCP-induced violence is debated.",
-     "text": "People who use PCP may be violent, but the prevalence of such violence is debated.",
-     "id": "F4",
+     "passage": 6,
+     "where": "Mixing PCP with other drugs / Physical health risks",
+     "quote": "Some, who are violent towards others, may do more harm because they feel less pain.",
+     "text": "Some people who are violent towards others may do more harm because they feel less pain.",
+     "id": "F7",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 11,
-     "where": "Myths and Misconceptions",
-     "quote": "Many who disagree with the idea that PCP makes people violent point out that the majority of research into PCP and violence works with PCP users who have been incarcerated or hospitalized and could only represent the more extreme examples of PCP abuse.",
-     "text": "The evidence for PCP-induced violence mainly comes from studies of incarcerated or hospitalized users, which may not represent typical users.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
-   "tag": "B"
+   "limits": [],
+   "tag": "D"
   }
  ],
- "parts": [
-  {
-   "part": "short",
-   "text": "Yes, people who use PCP can become violent and exhibit violent behavior.",
-   "uses": [
-    "F1",
-    "F3"
-   ],
-   "rests_on": [
-    {
-     "label": "F1",
-     "ref": "healthcanada_pcp",
-     "where": "Short-term effects of PCP / Mental effects",
-     "quote": "You can become violent and a danger to yourself and others.",
-     "sha": "6bbffa652fe8f250"
-    },
-    {
-     "label": "F3",
-     "ref": "drugscience_pcp",
-     "where": "What are the risks?",
-     "quote": "Due to the acute state of psychosis it induces, there are many risks to yourself and others whilst you are under the influence such as violent and unpredictable behaviour.",
-     "sha": "8c03c50f913eb7f7"
-    }
-   ]
-  },
-  {
-   "part": "but",
-   "text": "The evidence mainly comes from studies of people who use PCP and are incarcerated or hospitalized.",
-   "uses": [
-    "L1"
-   ],
-   "rests_on": [
-    {
-     "label": "L1",
-     "ref": "drugscience_pcp",
-     "where": "Myths and Misconceptions",
-     "quote": "Many who disagree with the idea that PCP makes people violent point out that the majority of research into PCP and violence works with PCP users who have been incarcerated or hospitalized and could only represent the more extreme examples of PCP abuse.",
-     "sha": "f4facdf1a5e2af4b"
-    }
-   ]
-  },
-  {
-   "part": "how1",
-   "text": "Health Canada says people who use PCP can become violent and pose a danger to themselves and others.",
-   "uses": [
-    "F1",
-    "F2"
-   ],
-   "rests_on": [
-    {
-     "label": "F1",
-     "ref": "healthcanada_pcp",
-     "where": "Short-term effects of PCP / Mental effects",
-     "quote": "You can become violent and a danger to yourself and others.",
-     "sha": "6bbffa652fe8f250"
-    },
-    {
-     "label": "F2",
-     "ref": "healthcanada_pcp",
-     "where": "Short-term effects of PCP / Mental effects",
-     "quote": "Those who are most at risk for violent outbursts under the influence of PCP often have a history of: psychosis; antisocial behaviour PCP can cause these individuals to: mutilate themselves; kill others (homicide); kill themselves (suicide); die from accidents, such as drowning or vehicle crashes",
-     "sha": "6bbffa652fe8f250"
-    }
-   ],
-   "quote": "You can become violent and a danger to yourself and others",
-   "quote_ref": "healthcanada_pcp"
-  }
- ],
- "complete": true,
+ "parts": [],
+ "complete": false,
  "missing": "",
  "wanted": [
   {
@@ -294,14 +420,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-19",
-   "lane": 19,
-   "status": "none",
-   "why": "the answer was not accepted: a further reader (gemini-3.6-flash) did not accept it: The passage states that those most at risk for violent outbursts under the influence of PCP often have a history of psychosis or antisocial behavior, whereas the sentence flips this logic, drops 'often', and omits 'under the influence of PC",
-   "short": "",
-   "complete": false
-  },
   {
    "on": "2026-11-19",
    "lane": 19,
@@ -341,6 +459,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-27",
+   "lane": 19,
+   "status": "published",
+   "why": "passed every gate",
+   "short": "Yes, people who use PCP can become violent and exhibit violent behavior.",
+   "complete": true
   }
  ],
  "looked": [
@@ -357,29 +483,17 @@
    "read": "full",
    "kind": "review",
    "at": "10.3390/ph17040452",
-   "kept": 0,
+   "kept": 1,
    "thrown": [
     {
-     "kind": "text",
-     "text": "Literature review and case report on 3‑MeO‑PCP induced psychotic disorder",
-     "quote": "3-Methoxy-Phencyclidine (3-MeO-PCP), a non-competitive antagonist of glutamate N-methyl-D-aspartate (NMDA) receptors, belongs to the phencyclidine-like subfamily of arylcyclohexylamines and has gained",
+     "kind": "finding",
+     "text": "PCP use can also lead to aggressiveness.",
+     "quote": "irritability and, sometimes, aggressiveness, seem to be prominent.",
      "why": "the sentence is not carried by its quote and passage"
     },
     {
-     "kind": "finding",
-     "text": "The paper reports that 3‑MeO‑PCP intoxication can lead to violent behaviors in people who use the drug.",
-     "quote": "the acute psychopathological symptoms included memory impairments, altered perception of time, slowness, anxiety, apathy, irritability, psychotic symptoms, violent behaviors, and states of stupor unti",
-     "why": "a number of the sentence is not in its quote"
-    },
-    {
-     "kind": "finding",
-     "text": "Psychomotor agitation, which can be associated with violent behavior, was prominent in people who use 3‑MeO‑PCP.",
-     "quote": "Psychomotor agitation was particularly prominent in subjects with multiple substance abuses.",
-     "why": "a number of the sentence is not in its quote"
-    },
-    {
      "kind": "limit",
-     "text": "The findings about violent behavior may be confounded by concurrent use of other substances.",
+     "text": "The reported violent behaviors may be influenced by concurrent use of other substances, making it unclear whether PCP alone causes them.",
      "quote": "Further, because of the pharmacodynamic/kinetic interactions between compounds, the concurrent intake of several substances (primarily alcohol and stimulants like amphetamines and cocaine, followed by",
      "why": "the sentence is not carried by its quote and passage"
     }
@@ -390,269 +504,440 @@
    "read": "full",
    "kind": "case",
    "at": "10.4103/aian.aian_174_18",
-   "kept": 0,
+   "kept": 1,
    "thrown": [
     {
-     "kind": "text",
-     "text": "case report of a single patient with PCP toxicity",
-     "quote": "A 21-year-old male presented with a 3-day history of intermittent headache, generalized ill health, and altered behavior (aggressiveness and agitation).",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
      "kind": "finding",
-     "text": "PCP intoxication was associated with aggressive behavior in the reported patient.",
-     "quote": "He presented with a 3-day history of headache, generalized ill health, and aggressive behavior.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "finding",
-     "text": "PCP intoxication was associated with aggressiveness and agitation in the reported patient.",
-     "quote": "A 21-year-old male presented with a 3-day history of intermittent headache, generalized ill health, and altered behavior (aggressiveness and agitation).",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "finding",
-     "text": "PCP intoxication can produce aggressive behavior among other neurological manifestations.",
-     "quote": "sedation and loss of inhibition along with various other manifestations such as dysarthria, aggressive behavior, visual and auditory hallucinations, and catatonia.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+     "text": "In an averagely built person, aggressive behavior tends to occur with ingestions of 1–5 mg of PCP.",
+     "quote": "In an averagely built person, sedation and loss of inhibition along with various other manifestations such as dysarthria, aggressive behavior, staring episodes, nystagmus, ataxia, hyperthermia rhabdom",
+     "why": "it holds an amount or a time between uses"
     }
    ]
-  },
-  {
-   "title": "Profiles of VGF Peptides in the Rat Brain and Their Modulations after Phencyclidine Treatment",
-   "read": "full",
-   "kind": "other",
-   "at": "10.3389/fncel.2017.00158",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "To use or not to use: an update on licit and illicit ketamine use",
-   "read": "full",
-   "kind": "review",
-   "at": "10.2147/sar.s15458",
-   "kept": 0,
-   "thrown": []
   },
   {
    "title": "PCP",
    "read": "page",
    "kind": "official",
    "at": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/pcp.html",
-   "kept": 2,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "The increased risk of violent behaviour with PCP use is mainly reported for people who already have a history of psychosis or antisocial behaviour.",
-     "quote": "Those who are most at risk for violent outbursts under the influence of PCP often have a history of: psychosis; antisocial behaviour",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "kept": 3,
+   "thrown": []
   },
   {
    "title": "PCP",
    "read": "page",
    "kind": "official",
-   "at": "https://www.drugscience.org.uk/drugs/pcp",
+   "at": "https://www.talktofrank.com/drug/pcp",
    "kept": 2,
    "thrown": []
-  },
-  {
-   "title": "",
-   "read": "summary",
-   "kind": "review",
-   "at": "10.1016/j.addbeh.2003.08.033",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
-  },
-  {
-   "title": "",
-   "read": "summary",
-   "kind": "review",
-   "at": "10.1016/j.neuint.2007.06.019",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
-  },
-  {
-   "title": "",
-   "read": "summary",
-   "kind": "review",
-   "at": "10.1111/j.1749-6632.1996.tb17429.x",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
   }
  ],
  "plan": {
   "short": [
-   "F1",
-   "F3"
+   "F3",
+   "F1"
   ],
   "direct": "Yes",
   "but": [
-   "L1"
+   "F4"
   ],
   "how": [
    [
-    "F1",
-    "F2"
+    "F3",
+    "F4",
+    "F5"
    ],
    [
-    "F3",
-    "F4"
+    "F6",
+    "F7"
+   ],
+   [
+    "DA",
+    "F1"
    ]
   ],
   "unanswered": ""
  },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.8984,
+   "but": 0.8798,
+   "how1": 0.8745,
+   "how2": 0.8798,
+   "how3": 0.5746,
+   "how4": 0.9425
+  },
+  "scores_quotes_alone": {
+   "short": 0.7555,
+   "but": 0.409,
+   "how1": 0.6908,
+   "how2": 0.409,
+   "how3": 0.0605,
+   "how4": 0.9656
+  }
+ },
  "tries": [
   {
    "try": 1,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Yes, PCP can make people violent. People who use PCP and have a history of psychosis or antisocial behaviour are at higher risk of violent outbursts.",
+     "text": "Yes. Taking high doses of PCP can make people feel aggressive and become violent. In a review, violent behaviors were listed as acute symptoms of PCP.",
      "rests_on": [
       {
-       "label": "F1",
+       "label": "F3",
        "ref": "healthcanada_pcp",
        "where": "Short-term effects of PCP / Mental effects",
-       "quote": "You can become violent and a danger to yourself and others.",
+       "quote": "If you take high doses of PCP you may also feel: aggressive; depressed; disoriented You can become violent and a danger to yourself and others.",
        "sha": "6bbffa652fe8f250"
       },
       {
-       "label": "F3",
-       "ref": "drugscience_pcp",
-       "where": "What are the risks?",
-       "quote": "Due to the acute state of psychosis it induces, there are many risks to yourself and others whilst you are under the influence such as violent and unpredictable behaviour.",
-       "sha": "8c03c50f913eb7f7"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "The evidence mainly comes from studies of incarcerated or hospitalized users, which may not represent typical users.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "drugscience_pcp",
-       "where": "Myths and Misconceptions",
-       "quote": "Many who disagree with the idea that PCP makes people violent point out that the majority of research into PCP and violence works with PCP users who have been incarcerated or hospitalized and could only represent the more extreme examples of PCP abuse.",
-       "sha": "f4facdf1a5e2af4b"
+       "label": "F1",
+       "ref": "pepe_2024",
+       "where": "1. Introduction › 1.2. About 3-Methoxy-Phencyclidine › 1.2.3. The Effects of Other PCP-Derivatives and Novel Dissociative Compounds",
+       "quote": "the acute psychopathological symptoms included memory impairments, altered perception of time, slowness, anxiety, apathy, irritability, psychotic symptoms, violent behaviors, and states of stupor until coma.",
+       "sha": "358f263fc64c88de"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“users”)"
+     "by": "the second reader",
+     "said": "The Health Canada passage supports the high-dose aggression and violence claims, but the review passage concerns other PCP derivatives and novel dissociative compounds, not PCP. It also summarizes symptoms reported in earlier literature rat"
+    },
+    {
+     "part": "but",
+     "text": "People who use PCP and have a history of psychosis or antisocial behaviour are most at risk for violent outbursts.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "healthcanada_pcp",
+       "where": "Short-term effects of PCP / Mental effects",
+       "quote": "Those who are most at risk for violent outbursts under the influence of PCP often have a history of: psychosis; antisocial behaviour",
+       "sha": "6bbffa652fe8f250"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says people most at risk for violent outbursts often have a history of psychosis or antisocial behaviour. It does not say that people with that history are themselves most at risk; the sentence reverses the direction of the clai"
     },
     {
      "part": "how1",
-     "text": "Health Canada says people who use PCP can become violent and pose a danger to themselves and others.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "healthcanada_pcp",
-       "where": "Short-term effects of PCP / Mental effects",
-       "quote": "You can become violent and a danger to yourself and others.",
-       "sha": "6bbffa652fe8f250"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "Drug Science, a UK charity of scientists says people who use PCP can exhibit violent and unpredictable behaviour.",
+     "text": "Taking high doses of PCP can cause people who use it to feel aggressive and become violent and a danger to themselves and others.",
      "rests_on": [
       {
        "label": "F3",
-       "ref": "drugscience_pcp",
-       "where": "What are the risks?",
-       "quote": "Due to the acute state of psychosis it induces, there are many risks to yourself and others whilst you are under the influence such as violent and unpredictable behaviour.",
-       "sha": "8c03c50f913eb7f7"
+       "ref": "healthcanada_pcp",
+       "where": "Short-term effects of PCP / Mental effects",
+       "quote": "If you take high doses of PCP you may also feel: aggressive; depressed; disoriented You can become violent and a danger to yourself and others.",
+       "sha": "6bbffa652fe8f250"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says high doses may make someone feel aggressive, and separately says someone can become violent and a danger to others. It does not specifically state that taking high doses can cause the violence or danger."
+    },
+    {
+     "part": "how2",
+     "text": "People who use PCP and have a history of psychosis or antisocial behaviour are most at risk for violent outbursts.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "healthcanada_pcp",
+       "where": "Short-term effects of PCP / Mental effects",
+       "quote": "Those who are most at risk for violent outbursts under the influence of PCP often have a history of: psychosis; antisocial behaviour",
+       "sha": "6bbffa652fe8f250"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says people most at risk for violent outbursts often have a history of psychosis or antisocial behaviour. It does not say that people with that history are themselves most at risk; the sentence reverses the direction of the clai"
     },
     {
      "part": "how3",
-     "text": "Health Canada also says people who use PCP and have a history of psychosis or antisocial behaviour are at higher risk of violent outbursts.",
+     "text": "Toxic psychosis caused by high doses of PCP can lead to unpredictable behaviour that makes people who use it a danger to themselves or others.",
      "rests_on": [
       {
-       "label": "F2",
+       "label": "F5",
        "ref": "healthcanada_pcp",
-       "where": "Short-term effects of PCP / Mental effects",
-       "quote": "Those who are most at risk for violent outbursts under the influence of PCP often have a history of: psychosis; antisocial behaviour PCP can cause these individuals to: mutilate themselves; kill others (homicide); kill themselves (suicide); die from accidents, such as drowning or vehicle crashes",
-       "sha": "6bbffa652fe8f250"
+       "where": "Risks related to PCP use",
+       "quote": "Sometimes, this leads to unpredictable behaviour, causing you to become a danger to yourself or others.",
+       "sha": "841eb7c158f1d8e0"
       }
      ],
      "ok": true
     },
     {
      "part": "how4",
-     "text": "Drug Science notes that people who use PCP may be violent, but the prevalence of such violence is debated.",
+     "text": "Some people become more aggressive and violent. Some people who are violent towards others may do more harm because they feel less pain.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "drugscience_pcp",
-       "where": "Myths and Misconceptions",
-       "quote": "Violent behaviour is often associated with PCP use, however the actual prevalence of PCP-induced violence is debated.",
-       "sha": "f4facdf1a5e2af4b"
+       "label": "F6",
+       "ref": "frank_pcp",
+       "where": "Mixing PCP with other drugs / How does it make you feel?",
+       "quote": "Some people become more aggressive and violent.",
+       "sha": "542c851ad38ccf15"
+      },
+      {
+       "label": "F7",
+       "ref": "frank_pcp",
+       "where": "Mixing PCP with other drugs / Physical health risks",
+       "quote": "Some, who are violent towards others, may do more harm because they feel less pain.",
+       "sha": "08f79b76ce64438c"
       }
      ],
      "ok": true
     }
    ]
-  }
- ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.904,
-   "but": 0.8872,
-   "how1": 0.8668,
-   "how2": 0.0915
   },
-  "scores_quotes_alone": {
-   "short": 0.7509,
-   "but": 0.727,
-   "how1": 0.8104,
-   "how2": 0.0806
-  }
- },
- "dropped": [
   {
    "try": 2,
-   "part": "how2",
-   "text": "Drug Science, a UK charity of scientists says people who use PCP can exhibit violent and unpredictable behavior.",
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. Taking high doses of PCP can make people feel aggressive and become violent.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "healthcanada_pcp",
+       "where": "Short-term effects of PCP / Mental effects",
+       "quote": "If you take high doses of PCP you may also feel: aggressive; depressed; disoriented You can become violent and a danger to yourself and others.",
+       "sha": "6bbffa652fe8f250"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says high doses may make people feel aggressive, but does not specifically link high doses to becoming violent."
+    },
+    {
+     "part": "but",
+     "text": "People most at risk for violent outbursts often have a history of psychosis or antisocial behaviour.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "healthcanada_pcp",
+       "where": "Short-term effects of PCP / Mental effects",
+       "quote": "Those who are most at risk for violent outbursts under the influence of PCP often have a history of: psychosis; antisocial behaviour",
+       "sha": "6bbffa652fe8f250"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "High doses of PCP can cause aggressive feelings and violence, making people a danger to themselves or others.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "healthcanada_pcp",
+       "where": "Short-term effects of PCP / Mental effects",
+       "quote": "If you take high doses of PCP you may also feel: aggressive; depressed; disoriented You can become violent and a danger to yourself and others.",
+       "sha": "6bbffa652fe8f250"
+      },
+      {
+       "label": "F5",
+       "ref": "healthcanada_pcp",
+       "where": "Risks related to PCP use",
+       "quote": "Sometimes, this leads to unpredictable behaviour, causing you to become a danger to yourself or others.",
+       "sha": "841eb7c158f1d8e0"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says high doses may cause aggressive feelings and separately says a person can become violent and a danger to themselves or others; it does not specifically link high doses to violence or that danger."
+    },
+    {
+     "part": "how2",
+     "text": "Some people become more aggressive and violent. Some who are violent may do more harm because they feel less pain.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "frank_pcp",
+       "where": "Mixing PCP with other drugs / How does it make you feel?",
+       "quote": "Some people become more aggressive and violent.",
+       "sha": "542c851ad38ccf15"
+      },
+      {
+       "label": "F7",
+       "ref": "frank_pcp",
+       "where": "Mixing PCP with other drugs / Physical health risks",
+       "quote": "Some, who are violent towards others, may do more harm because they feel less pain.",
+       "sha": "08f79b76ce64438c"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage limits the second claim to people violent towards others; the sentence omits that qualifier."
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. Taking high doses of PCP can cause people who use it to feel aggressive and become violent.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "healthcanada_pcp",
+       "where": "Short-term effects of PCP / Mental effects",
+       "quote": "If you take high doses of PCP you may also feel: aggressive; depressed; disoriented You can become violent and a danger to yourself and others.",
+       "sha": "6bbffa652fe8f250"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says high doses may make someone feel aggressive, and separately says someone can become violent. It does not specifically say that high doses can cause violence."
+    },
+    {
+     "part": "but",
+     "text": "People who use PCP and have a history of psychosis or antisocial behaviour are most at risk for violent outbursts.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "healthcanada_pcp",
+       "where": "Short-term effects of PCP / Mental effects",
+       "quote": "Those who are most at risk for violent outbursts under the influence of PCP often have a history of: psychosis; antisocial behaviour",
+       "sha": "6bbffa652fe8f250"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says people most at risk for violent outbursts often have a history of psychosis or antisocial behaviour. It does not establish that people with that history are most at risk; the sentence reverses the direction and omits “often"
+    },
+    {
+     "part": "how1",
+     "text": "Taking high doses of PCP can cause people who use it to feel aggressive and become violent and a danger to themselves and others.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "healthcanada_pcp",
+       "where": "Short-term effects of PCP / Mental effects",
+       "quote": "If you take high doses of PCP you may also feel: aggressive; depressed; disoriented You can become violent and a danger to yourself and others.",
+       "sha": "6bbffa652fe8f250"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says high doses may make someone feel aggressive, and separately says someone can become violent and a danger to themselves and others. It does not specifically say that high doses can cause violence or that danger."
+    },
+    {
+     "part": "how2",
+     "text": "People who use PCP and have a history of psychosis or antisocial behaviour are most at risk for violent outbursts.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "healthcanada_pcp",
+       "where": "Short-term effects of PCP / Mental effects",
+       "quote": "Those who are most at risk for violent outbursts under the influence of PCP often have a history of: psychosis; antisocial behaviour",
+       "sha": "6bbffa652fe8f250"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says people most at risk for violent outbursts often have a history of psychosis or antisocial behaviour. It does not establish that people with that history are most at risk; the sentence reverses the direction and omits “often"
+    },
+    {
+     "part": "how3",
+     "text": "Toxic psychosis caused by high doses of PCP can lead to unpredictable behaviour that makes people who use it a danger to themselves or others.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "healthcanada_pcp",
+       "where": "Risks related to PCP use",
+       "quote": "Sometimes, this leads to unpredictable behaviour, causing you to become a danger to yourself or others.",
+       "sha": "841eb7c158f1d8e0"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "Some people become more aggressive and violent. Some people who are violent towards others may do more harm because they feel less pain.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "frank_pcp",
+       "where": "Mixing PCP with other drugs / How does it make you feel?",
+       "quote": "Some people become more aggressive and violent.",
+       "sha": "542c851ad38ccf15"
+      },
+      {
+       "label": "F7",
+       "ref": "frank_pcp",
+       "where": "Mixing PCP with other drugs / Physical health risks",
+       "quote": "Some, who are violent towards others, may do more harm because they feel less pain.",
+       "sha": "08f79b76ce64438c"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The claims appear in FRANK passages, but the editor’s instruction requires peer-reviewed papers or an official body’s page. FRANK does not meet that source requirement."
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "Taking high doses of PCP can cause people who use it to feel aggressive and become violent and a danger to themselves and others.",
    "rests_on": [
     {
      "label": "F3",
-     "ref": "drugscience_pcp",
-     "where": "What are the risks?",
-     "quote": "Due to the acute state of psychosis it induces, there are many risks to yourself and others whilst you are under the influence such as violent and unpredictable behaviour.",
-     "sha": "8c03c50f913eb7f7"
-    },
-    {
-     "label": "F4",
-     "ref": "drugscience_pcp",
-     "where": "Myths and Misconceptions",
-     "quote": "Violent behaviour is often associated with PCP use, however the actual prevalence of PCP-induced violence is debated.",
-     "sha": "f4facdf1a5e2af4b"
+     "ref": "healthcanada_pcp",
+     "where": "Short-term effects of PCP / Mental effects",
+     "quote": "If you take high doses of PCP you may also feel: aggressive; depressed; disoriented You can become violent and a danger to yourself and others.",
+     "sha": "6bbffa652fe8f250"
     }
    ],
    "by": "the second reader",
-   "said": "The passages do not say Drug Science is a UK charity of scientists. They also describe the risk as occurring while under the influence, a qualifier the sentence leaves out."
+   "said": "The passage says high doses may make someone feel aggressive, and separately says someone can become violent and a danger to themselves and others. It does not specifically say that high doses can cause violence or that danger."
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "People who use PCP and have a history of psychosis or antisocial behaviour are most at risk for violent outbursts.",
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "healthcanada_pcp",
+     "where": "Short-term effects of PCP / Mental effects",
+     "quote": "Those who are most at risk for violent outbursts under the influence of PCP often have a history of: psychosis; antisocial behaviour",
+     "sha": "6bbffa652fe8f250"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage says people most at risk for violent outbursts often have a history of psychosis or antisocial behaviour. It does not establish that people with that history are most at risk; the sentence reverses the direction and omits “often"
+  },
+  {
+   "try": 3,
+   "part": "how4",
+   "text": "Some people become more aggressive and violent. Some people who are violent towards others may do more harm because they feel less pain.",
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "frank_pcp",
+     "where": "Mixing PCP with other drugs / How does it make you feel?",
+     "quote": "Some people become more aggressive and violent.",
+     "sha": "542c851ad38ccf15"
+    },
+    {
+     "label": "F7",
+     "ref": "frank_pcp",
+     "where": "Mixing PCP with other drugs / Physical health risks",
+     "quote": "Some, who are violent towards others, may do more harm because they feel less pain.",
+     "sha": "08f79b76ce64438c"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The claims appear in FRANK passages, but the editor’s instruction requires peer-reviewed papers or an official body’s page. FRANK does not meet that source requirement."
   }
  ],
- "with_checked": {
-  "differs": [],
-  "same": []
- },
  "place": {
   "home": "pcp",
   "also": [],

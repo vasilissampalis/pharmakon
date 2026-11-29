@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_a0012",
- "lane": 18,
+ "lane": 19,
  "kind": "answer",
  "from": "w_a0012",
  "question": "Does ibogaine produce a high?",
@@ -15,36 +15,41 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-18",
+  "on": "2026-11-29",
   "models": {
    "reader": "gemini:gemini-3.5-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "groq:openai/gpt-oss-120b",
+   "checker": "openrouter:openai/gpt-6-luna",
    "planner": "groq:openai/gpt-oss-120b",
    "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-4-hydrogen",
+   "also2": "gemini:gemini-3.6-flash",
    "team": "team I",
    "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "also2_else": "gemini:gemini-3.8-flash|gemini:gemini-3-flash-preview|gemini:gemini-3.6-flash"
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "44299561486",
+  "run": "46264163755",
+  "read_by": {
+   "gemini-3.5-flash-lite": 2,
+   "gpt-oss-20b": 1,
+   "gemini-3.1-flash-lite": 1
+  },
+  "read_seconds": 6,
   "from": {
    "papers": 2,
    "summaries": 0,
-   "official": 1
+   "official": 0
   },
-  "neurons": 0.0
+  "neurons": 0.0,
+  "seconds": 99
  },
- "status": "published",
- "why": "passed every gate",
+ "status": "none",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "read": "6 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
-  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 4 of 5; gemini-4-hydrogen accepted 3 of 5",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.75, but 0.95, how1 0.06, how2 0.90, how3 0.06",
-  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-4-hydrogen; 2 How-do-we-know line(s) dropped; it also found that the short answer answers the question and that the But is about that answer",
-  "rules": "nothing against it",
-  "checked": "set beside the checked claims of the same page: nothing against them"
+  "read": "2 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.75, but 0.01, how1 0.92, how2 0.98",
+  "check": "short: NOT accepted: The passages do not establish that noribogaine produces hallucinatory effects, and describe introspective effects as ones the transporter interactions are believed to play a role in—not as effects both substances definitively produce.; but: NOT accepted: The passage does not say these facts come from a review or that no single new experiment directly tested the high.; how1: NOT accepted: The passage links hallucinatory states to ibogaine, not both substances, and says transporter interactions are believed to play a role in visual and introspective effects.; how2: accepted"
  },
  "sources": [
   {
@@ -73,10 +78,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-18",
+     "verified_on": "2026-11-29",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-18"
+      "checked_on": "2026-11-29"
      }
     },
     "volume": "121",
@@ -95,35 +100,14 @@
    "money": [
     "None."
    ],
-   "design": {
-    "passage": 3,
-    "where": "INTRODUCTION",
-    "quote": "This short clinical review gives an update on ibogaine, the psychoactive agent in iboga, its therapeutic potential, mechanism of action and its rare (but relevant) side effects on the cardiovascular system.",
-    "text": "a short clinical review of ibogaine, its therapeutic potential, mechanism of action, and side effects"
-   },
+   "design": null,
    "findings": [
-    {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "ibogaine, a psychoactive alkaloid, for its notable anti‐addictive potential.",
-     "text": "Ibogaine is a psychoactive alkaloid that has notable anti-addictive potential.",
-     "id": "F1",
-     "second_hand": ""
-    },
     {
      "passage": 6,
      "where": "IBOGAINE: MECHANISM OF ACTION",
      "quote": "Both ibogaine and its metabolite noribogaine are psychoactive, but their mechanism of action is complex and runs through simultaneous action at various neurotransmitter systems and via inducing neurotrophic factors.",
-     "text": "Both ibogaine and its metabolite noribogaine are psychoactive.",
-     "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 6,
-     "where": "IBOGAINE: MECHANISM OF ACTION",
-     "quote": "First of all, ibogaine and noribogaine act as agonists of the κ opioid receptor, responsible for the hallucinatory states reached by ibogaine.",
-     "text": "Ibogaine and noribogaine act as agonists of the kappa opioid receptor, which is responsible for the hallucinatory states reached by ibogaine.",
-     "id": "F3",
+     "text": "Ibogaine and its metabolite noribogaine are psychoactive substances that produce hallucinatory and introspective effects.",
+     "id": "F1",
      "second_hand": ""
     }
    ],
@@ -196,10 +180,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-18",
+     "verified_on": "2026-11-29",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-18"
+      "checked_on": "2026-11-29"
      }
     },
     "volume": "21",
@@ -219,237 +203,84 @@
     "ACKNOWLEDGEMENTSDeclared none."
    ],
    "design": {
-    "passage": 2,
-    "where": "Abstract",
-    "quote": "This review aims to assess the anti-addictive role of ibogaine and evaluate its side effects.",
-    "text": "A systematic review of the current literature assessing the anti-addictive role and side effects of ibogaine and noribogaine."
+    "passage": 18,
+    "where": "DISCUSSION",
+    "quote": "This study is the first review systematically analyzing the use of ibogaine as a treatment for SUD. Although only two double-blind placebo-controlled studies have emerged, our results seem to confirm preclinical studies on animals",
+    "text": "A systematic review of the literature on the use of ibogaine for substance use disorders."
    },
    "findings": [
     {
      "passage": 6,
      "where": "INTRODUCTION",
-     "quote": "At low doses (5 mg/kg body weight), ibogaine has a mild stimulant effect; when used in higher doses, it produces psychedelic effects, including hallucinations and altered states of consciousness such as an intense dream-like state while awake.",
-     "text": "At low doses ibogaine has a mild stimulant effect, and when used in higher doses it produces psychedelic effects, including hallucinations and altered states of consciousness such as an intense dream-like state while awake.",
-     "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 6,
-     "where": "INTRODUCTION",
      "quote": "In Bwiti rituals, ibogaine is taken both for its stimulating effects and for initiation rites to establish contact with ancestors in the spirit world.",
-     "text": "In Bwiti rituals ibogaine is taken for its stimulating effects.",
-     "id": "F5",
+     "text": "In Bwiti rituals, ibogaine is taken for its stimulating effects and for initiation rites to establish contact with ancestors in the spirit world.",
+     "id": "F2",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 6,
-     "where": "INTRODUCTION",
-     "quote": "Ibogaine’s mechanism of action is very complex and not yet fully understood.",
-     "text": "Ibogaine's mechanism of action is very complex and not yet fully understood.",
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Research has shown their efficacy in treating substance use disorders (SUD), particularly in opiate detoxification, but their efficacy and toxicity are still unclear.",
+     "text": "The efficacy and toxicity of ibogaine remain unclear.",
      "id": "L1",
-     "second_hand": ""
+     "second_hand": "Research has shown their efficacy in treating substance use disorders (SUD), particularly in opiate detoxification, but their efficacy and toxicity are still unclear."
     }
    ],
    "tag": "B"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "drugscience_ibogaine",
-    "type": "webpage",
-    "title": "Ibogaine",
-    "author": [
-     {
-      "literal": "Drug Science"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      []
-     ]
-    },
-    "URL": "https://www.drugscience.org.uk/drugs/ibogaine",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       11,
-       18
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-18"
-    }
-   },
-   "title": "Ibogaine",
-   "year": null,
-   "kind": "official",
-   "people": true,
-   "near": 0.773,
-   "name": "Drug Science",
-   "short": "Drug Science, a UK charity of scientists",
-   "tier": 2,
-   "address": "https://www.drugscience.org.uk/drugs/ibogaine",
-   "money": [],
-   "label": false,
-   "design": null,
-   "findings": [
-    {
-     "passage": 6,
-     "where": "How might the drug make you feel?",
-     "quote": "Low doses of ibogaine can have stimulating effects. At higher doses, often referred to as a “flood dose”, it acts as a oneirogen, producing waking dreamlike states.",
-     "text": "Low doses of ibogaine can have stimulating effects, and higher doses act as a oneirogen to produce waking dreamlike states.",
-     "id": "F6",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "C"
   }
  ],
- "parts": [
-  {
-   "part": "short",
-   "text": "Yes. Ibogaine is psychoactive. At low doses it can have a mild stimulant effect. At higher doses it produces psychedelic effects, including hallucinations and waking dreamlike states.",
-   "uses": [
-    "F4",
-    "F6",
-    "F2",
-    "F3"
-   ],
-   "rests_on": [
-    {
-     "label": "F4",
-     "ref": "mosca_2023",
-     "where": "INTRODUCTION",
-     "quote": "At low doses (5 mg/kg body weight), ibogaine has a mild stimulant effect; when used in higher doses, it produces psychedelic effects, including hallucinations and altered states of consciousness such as an intense dream-like state while awake.",
-     "sha": "e9de0a2b989ed08e"
-    },
-    {
-     "label": "F6",
-     "ref": "drugscience_ibogaine",
-     "where": "How might the drug make you feel?",
-     "quote": "Low doses of ibogaine can have stimulating effects. At higher doses, often referred to as a “flood dose”, it acts as a oneirogen, producing waking dreamlike states.",
-     "sha": "c24c28bf6442dc1d"
-    },
-    {
-     "label": "F2",
-     "ref": "brunt_2026",
-     "where": "IBOGAINE: MECHANISM OF ACTION",
-     "quote": "Both ibogaine and its metabolite noribogaine are psychoactive, but their mechanism of action is complex and runs through simultaneous action at various neurotransmitter systems and via inducing neurotrophic factors.",
-     "sha": "4df293a4da7ca72b"
-    },
-    {
-     "label": "F3",
-     "ref": "brunt_2026",
-     "where": "IBOGAINE: MECHANISM OF ACTION",
-     "quote": "First of all, ibogaine and noribogaine act as agonists of the κ opioid receptor, responsible for the hallucinatory states reached by ibogaine.",
-     "sha": "4df293a4da7ca72b"
-    }
-   ]
-  },
-  {
-   "part": "but",
-   "text": "The effects depend on the dose: low doses have a mild stimulant effect, while higher doses produce psychedelic effects.",
-   "uses": [
-    "F4"
-   ],
-   "rests_on": [
-    {
-     "label": "F4",
-     "ref": "mosca_2023",
-     "where": "INTRODUCTION",
-     "quote": "At low doses (5 mg/kg body weight), ibogaine has a mild stimulant effect; when used in higher doses, it produces psychedelic effects, including hallucinations and altered states of consciousness such as an intense dream-like state while awake.",
-     "sha": "e9de0a2b989ed08e"
-    }
-   ]
-  },
-  {
-   "part": "how3",
-   "text": "A 2026 clinical review says ibogaine and noribogaine are psychoactive and act on kappa opioid receptors, which is responsible for the hallucinatory states.",
-   "uses": [
-    "DA",
-    "F2",
-    "F3"
-   ],
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "brunt_2026",
-     "where": "INTRODUCTION",
-     "quote": "This short clinical review gives an update on ibogaine, the psychoactive agent in iboga, its therapeutic potential, mechanism of action and its rare (but relevant) side effects on the cardiovascular system.",
-     "sha": "f90d590b047ba88e"
-    },
-    {
-     "label": "F2",
-     "ref": "brunt_2026",
-     "where": "IBOGAINE: MECHANISM OF ACTION",
-     "quote": "Both ibogaine and its metabolite noribogaine are psychoactive, but their mechanism of action is complex and runs through simultaneous action at various neurotransmitter systems and via inducing neurotrophic factors.",
-     "sha": "4df293a4da7ca72b"
-    },
-    {
-     "label": "F3",
-     "ref": "brunt_2026",
-     "where": "IBOGAINE: MECHANISM OF ACTION",
-     "quote": "First of all, ibogaine and noribogaine act as agonists of the κ opioid receptor, responsible for the hallucinatory states reached by ibogaine.",
-     "sha": "4df293a4da7ca72b"
-    }
-   ],
-   "quote": "Both ibogaine and its metabolite noribogaine are psychoactive",
-   "quote_ref": "brunt_2026"
-  }
- ],
+ "parts": [],
  "complete": false,
- "missing": "a paper that stands nearer the question could not be read",
+ "missing": "",
  "wanted": [
   {
-   "doi": "10.1016/j.phrs.2022.106620",
-   "apa": "Mash, D. C. (2023). IUPHAR – invited review - ibogaine – a legacy within the current renaissance of psychedelic therapy. Pharmacological Research, 190, Article 106620. https://doi.org/10.1016/j.phrs.2022.106620",
-   "near": 0.821,
-   "why": "a review or meta-analysis in people; nearness to the question 0.82; cited 27 times; its full text is not open",
-   "file": "mash_2023_j_phrs_2022_106620.pdf"
+   "doi": "10.1177/0960327107087802",
+   "apa": "Mačiulaitis, R., Kontrimavičiūtė, V., Bressolle, F. M. M., & Briedis, V. (2008). Ibogaine, an anti-addictive drug: Pharmacology and time to go further in development. a narrative review. Human & Experimental Toxicology, 27(3), 181–194. https://doi.org/10.1177/0960327107087802",
+   "near": 0.84,
+   "why": "a review or meta-analysis; nearness to the question 0.84; cited 62 times; its full text is not open",
+   "file": "maiulaitis_2008_0960327107087802.pdf"
   },
   {
-   "doi": "10.1016/s0099-9598(01)56005-8",
-   "apa": "Elsevier. (2001). Chapter 1 ibogaine: A review. The Alkaloids: Chemistry and Biology, 1–38. https://doi.org/10.1016/s0099-9598(01)56005-8",
-   "near": 0.835,
-   "why": "a review or meta-analysis; nearness to the question 0.83; cited 109 times; its full text is not open",
-   "file": "anon_2001_s0099_9598_01_56005_8.pdf"
+   "doi": "10.3109/15563650.2016.1138226",
+   "apa": "Litjens, R. P. W., & Brunt, T. M. (2016). How toxic is ibogaine? Clinical Toxicology, 54(4), 297–302. https://doi.org/10.3109/15563650.2016.1138226",
+   "near": 0.771,
+   "why": "a review or meta-analysis in people; nearness to the question 0.77; cited 52 times; its full text is not open",
+   "file": "litjens_2016_15563650_2016_1138226.pdf"
   },
   {
-   "doi": "10.1007/s00406-023-01590-1",
-   "apa": "Rocha, J. M., Reis, J. A. S., Bouso, J. C., Hallak, J. E. C., & dos Santos, R. G. (2023). Identifying setting factors associated with improved ibogaine safety: A systematic review of clinical studies. European Archives of Psychiatry and Clinical Neuroscience, 273(7), 1527–1542. https://doi.org/10.1007/s00406-023-01590-1",
-   "near": 0.784,
-   "why": "a review or meta-analysis in people; nearness to the question 0.78; cited 16 times; its full text is not open",
-   "file": "rocha_2023_s00406_023_01590_1.pdf"
+   "doi": "10.1007/s12325-026-03814-x",
+   "apa": "Anwar, A. I., Hegazi, A.-r. A., Sawaya, M. F., Nelson, J. R., Lashley, A. E., Gatti, J. M., Pham, K. M., Hachem, I. A., McNulty, M. E., Lewis, D. S., Murnane, K. S., & Kaye, A. D. (2026). Ibogaine for substance use disorders. Advances in Therapy. Advance online publication. https://doi.org/10.1007/s12325-026-03814-x",
+   "near": 0.806,
+   "why": "a review or meta-analysis; nearness to the question 0.81; cited 0 times; its full text is not open",
+   "file": "anwar_2026_s12325_026_03814_x.pdf"
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-18",
+   "lane": 18,
+   "status": "published",
+   "why": "passed every gate",
+   "short": "Yes. Ibogaine is psychoactive. At low doses it can have a mild stimulant effect. At higher doses it produces psychedelic effects, including hallucinations and waking dreamlike states.",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "Rare but relevant: Ibogaine and cardiovascular complications-prolonged QT interval and ventricular arrhythmias",
    "read": "full",
    "kind": "review",
    "at": "10.1111/add.70319",
-   "kept": 3,
+   "kept": 1,
    "thrown": [
     {
-     "kind": "finding",
-     "text": "Ibogaine is a competitive antagonist of N-methyl-D-aspartate receptors at micromolar concentrations, which is mainly responsible for its dissociative and dreamlike effects.",
-     "quote": "Ibogaine is a competitive antagonist of N‐methyl‐D‐aspartate (NMDA) receptor at micromolar concentrations, which is mainly responsible for its dissociative and dreamlike effects.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "However, prevalence of use in the general population is not known.",
-     "why": "no sentence"
+     "kind": "text",
+     "text": "Review article on ibogaine’s therapeutic potential and cardiovascular risks",
+     "quote": "In the wake of a revival of interest in therapeutic use of classic psychedelics, the pharmacological mechanisms of these substances are also revisited, uncovering new knowledge and novel avenues for t",
+     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   },
@@ -474,174 +305,300 @@
    "read": "full",
    "kind": "review",
    "at": "10.2174/1570159x21666221017085612",
-   "kept": 2,
-   "thrown": []
-  },
-  {
-   "title": "Ibogaine",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.drugscience.org.uk/drugs/ibogaine",
    "kept": 1,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "At low doses of 5 mg/kg body weight, ibogaine has a mild stimulant effect, while higher doses produce psychedelic effects, including hallucinations and altered states of consciousness like an intense ",
+     "quote": "At low doses (5 mg/kg body weight), ibogaine has a mild stimulant effect; when used in higher doses, it produces psychedelic effects, including hallucinations and altered states of consciousness such ",
+     "why": "it holds an amount or a time between uses"
+    }
+   ]
   }
  ],
  "plan": {
   "short": [
-   "F4",
-   "F6",
-   "F2",
-   "F3"
+   "F1",
+   "F2"
   ],
   "direct": "Yes",
-  "but": [
-   "F4"
-  ],
+  "but": [],
   "how": [
    [
-    "F6"
+    "F1"
    ],
    [
-    "DB",
-    "F4",
-    "F5"
-   ],
-   [
-    "DA",
-    "F2",
-    "F3"
+    "F2"
    ]
   ],
   "unanswered": ""
- },
- "panel": {
-  "gemini:gemini-3.5-flash-lite": {
-   "short": [
-    true,
-    ""
-   ],
-   "but": [
-    true,
-    ""
-   ],
-   "how1": [
-    false,
-    "The passages do not mention that Drug Science is a UK charity of scientists."
-   ],
-   "how2": [
-    true,
-    ""
-   ],
-   "how3": [
-    true,
-    ""
-   ]
-  },
-  "gemini:gemini-4-hydrogen": {
-   "short": [
-    true,
-    ""
-   ],
-   "but": [
-    true,
-    ""
-   ],
-   "how1": [
-    false,
-    "The passage does not say that Drug Science is a UK charity of scientists."
-   ],
-   "how2": [
-    false,
-    "The passage presents the statements about low doses and Bwiti rituals as background in the Introduction rather than as findings of the 2023 systematic review, whose stated aim is to assess ibogaine's anti-addictive role and side effects."
-   ],
-   "how3": [
-    true,
-    ""
-   ]
-  }
  },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.7476,
-   "but": 0.9502,
-   "how1": 0.0582,
-   "how2": 0.9036,
-   "how3": 0.0573
+   "short": 0.7452,
+   "but": 0.0114,
+   "how1": 0.9178,
+   "how2": 0.9849
   },
   "scores_quotes_alone": {
-   "short": 0.907,
-   "but": 0.8285,
-   "how1": 0.0588,
-   "how2": 0.7228,
-   "how3": 0.1333
+   "short": 0.0771,
+   "but": 0.0072,
+   "how1": 0.0097,
+   "how2": 0.859
   }
  },
- "dropped": [
+ "tries": [
   {
    "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. Ibogaine is a psychoactive substance that produces hallucinatory and introspective effects. In Bwiti rituals, it is taken for its stimulating effects.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "brunt_2026",
+       "where": "IBOGAINE: MECHANISM OF ACTION",
+       "quote": "Both ibogaine and its metabolite noribogaine are psychoactive, but their mechanism of action is complex and runs through simultaneous action at various neurotransmitter systems and via inducing neurotrophic factors.",
+       "sha": "4df293a4da7ca72b"
+      },
+      {
+       "label": "F2",
+       "ref": "mosca_2023",
+       "where": "INTRODUCTION",
+       "quote": "In Bwiti rituals, ibogaine is taken both for its stimulating effects and for initiation rites to establish contact with ancestors in the spirit world.",
+       "sha": "e9de0a2b989ed08e"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says the transporters are believed to play a role in visual and introspective effects; the sentence states these effects as definite."
+    },
+    {
+     "part": "but",
+     "text": "The information comes from a review of existing literature, not from new experiments testing the drug directly.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "mosca_2023",
+       "where": "DISCUSSION",
+       "quote": "This study is the first review systematically analyzing the use of ibogaine as a treatment for SUD. Although only two double-blind placebo-controlled studies have emerged, our results seem to confirm preclinical studies on animals",
+       "sha": "388c689aa45b4d83"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (Yes is fair: the passages describe ibogaine as psychoactive and say higher doses produce psychedelic effects. Sentence 2 characterizes the information as coming from a review, rather than qualifying whether ibogaine produces a high.)"
+    },
+    {
+     "part": "how1",
+     "text": "Ibogaine and its metabolite noribogaine are psychoactive substances that produce hallucinatory and introspective effects.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "brunt_2026",
+       "where": "IBOGAINE: MECHANISM OF ACTION",
+       "quote": "Both ibogaine and its metabolite noribogaine are psychoactive, but their mechanism of action is complex and runs through simultaneous action at various neurotransmitter systems and via inducing neurotrophic factors.",
+       "sha": "4df293a4da7ca72b"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage attributes hallucinatory states to ibogaine, not both substances, and says the transporters are only believed to play a role in visual and introspective effects."
+    },
+    {
+     "part": "how2",
+     "text": "In Bwiti rituals, ibogaine is taken for its stimulating effects and for initiation rites to establish contact with ancestors.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "mosca_2023",
+       "where": "INTRODUCTION",
+       "quote": "In Bwiti rituals, ibogaine is taken both for its stimulating effects and for initiation rites to establish contact with ancestors in the spirit world.",
+       "sha": "e9de0a2b989ed08e"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. Ibogaine is a psychoactive substance that produces hallucinatory and introspective effects. In Bwiti rituals, it is taken for its stimulating effects.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "brunt_2026",
+       "where": "IBOGAINE: MECHANISM OF ACTION",
+       "quote": "Both ibogaine and its metabolite noribogaine are psychoactive, but their mechanism of action is complex and runs through simultaneous action at various neurotransmitter systems and via inducing neurotrophic factors.",
+       "sha": "4df293a4da7ca72b"
+      },
+      {
+       "label": "F2",
+       "ref": "mosca_2023",
+       "where": "INTRODUCTION",
+       "quote": "In Bwiti rituals, ibogaine is taken both for its stimulating effects and for initiation rites to establish contact with ancestors in the spirit world.",
+       "sha": "e9de0a2b989ed08e"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says the role of ibogaine and noribogaine in visual and introspective effects is believed, not that ibogaine definitively produces introspective effects."
+    },
+    {
+     "part": "but",
+     "text": "The information comes from a review of existing literature, not from a single new experiment testing the high directly.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "brunt_2026",
+       "where": "IBOGAINE: MECHANISM OF ACTION",
+       "quote": "Both ibogaine and its metabolite noribogaine are psychoactive, but their mechanism of action is complex and runs through simultaneous action at various neurotransmitter systems and via inducing neurotrophic factors.",
+       "sha": "4df293a4da7ca72b"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not say the information comes from a review or that no single new experiment tested the high directly."
+    },
+    {
+     "part": "how1",
+     "text": "Ibogaine and its metabolite noribogaine are psychoactive substances that produce hallucinatory and introspective effects.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "brunt_2026",
+       "where": "IBOGAINE: MECHANISM OF ACTION",
+       "quote": "Both ibogaine and its metabolite noribogaine are psychoactive, but their mechanism of action is complex and runs through simultaneous action at various neurotransmitter systems and via inducing neurotrophic factors.",
+       "sha": "4df293a4da7ca72b"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage attributes hallucinatory states to ibogaine and describes introspective effects as a believed role of transporter interactions; it does not establish that both substances produce both effects."
+    },
+    {
+     "part": "how2",
+     "text": "In Bwiti rituals, ibogaine is taken for its stimulating effects and for initiation rites to establish contact with ancestors.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "mosca_2023",
+       "where": "INTRODUCTION",
+       "quote": "In Bwiti rituals, ibogaine is taken both for its stimulating effects and for initiation rites to establish contact with ancestors in the spirit world.",
+       "sha": "e9de0a2b989ed08e"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. Ibogaine and noribogaine are psychoactive substances that produce hallucinatory and introspective effects. In Bwiti rituals, it is taken for stimulating effects.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "brunt_2026",
+       "where": "IBOGAINE: MECHANISM OF ACTION",
+       "quote": "Both ibogaine and its metabolite noribogaine are psychoactive, but their mechanism of action is complex and runs through simultaneous action at various neurotransmitter systems and via inducing neurotrophic factors.",
+       "sha": "4df293a4da7ca72b"
+      },
+      {
+       "label": "F2",
+       "ref": "mosca_2023",
+       "where": "INTRODUCTION",
+       "quote": "In Bwiti rituals, ibogaine is taken both for its stimulating effects and for initiation rites to establish contact with ancestors in the spirit world.",
+       "sha": "e9de0a2b989ed08e"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages do not establish that noribogaine produces hallucinatory effects, and describe introspective effects as ones the transporter interactions are believed to play a role in—not as effects both substances definitively produce."
+    },
+    {
+     "part": "but",
+     "text": "These facts come from a review of existing literature, not from a single new experiment testing the high directly.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "brunt_2026",
+       "where": "IBOGAINE: MECHANISM OF ACTION",
+       "quote": "Both ibogaine and its metabolite noribogaine are psychoactive, but their mechanism of action is complex and runs through simultaneous action at various neurotransmitter systems and via inducing neurotrophic factors.",
+       "sha": "4df293a4da7ca72b"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not say these facts come from a review or that no single new experiment directly tested the high."
+    },
+    {
+     "part": "how1",
+     "text": "Ibogaine and noribogaine are psychoactive substances that produce hallucinatory and introspective effects.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "brunt_2026",
+       "where": "IBOGAINE: MECHANISM OF ACTION",
+       "quote": "Both ibogaine and its metabolite noribogaine are psychoactive, but their mechanism of action is complex and runs through simultaneous action at various neurotransmitter systems and via inducing neurotrophic factors.",
+       "sha": "4df293a4da7ca72b"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage links hallucinatory states to ibogaine, not both substances, and says transporter interactions are believed to play a role in visual and introspective effects."
+    },
+    {
+     "part": "how2",
+     "text": "In Bwiti rituals, ibogaine is taken for its stimulating effects and for initiation rites.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "mosca_2023",
+       "where": "INTRODUCTION",
+       "quote": "In Bwiti rituals, ibogaine is taken both for its stimulating effects and for initiation rites to establish contact with ancestors in the spirit world.",
+       "sha": "e9de0a2b989ed08e"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "try": 3,
    "part": "how1",
-   "text": "Drug Science, a UK charity of scientists says low doses can have stimulating effects, and higher doses act as a oneirogen to produce waking dreamlike states.",
+   "text": "Ibogaine and noribogaine are psychoactive substances that produce hallucinatory and introspective effects.",
    "rests_on": [
     {
-     "label": "F6",
-     "ref": "drugscience_ibogaine",
-     "where": "How might the drug make you feel?",
-     "quote": "Low doses of ibogaine can have stimulating effects. At higher doses, often referred to as a “flood dose”, it acts as a oneirogen, producing waking dreamlike states.",
-     "sha": "c24c28bf6442dc1d"
+     "label": "F1",
+     "ref": "brunt_2026",
+     "where": "IBOGAINE: MECHANISM OF ACTION",
+     "quote": "Both ibogaine and its metabolite noribogaine are psychoactive, but their mechanism of action is complex and runs through simultaneous action at various neurotransmitter systems and via inducing neurotrophic factors.",
+     "sha": "4df293a4da7ca72b"
     }
    ],
    "by": "the second reader",
-   "said": "adds attribution \"Drug Science, a UK charity of scientists\" which is not stated in the passage"
-  },
-  {
-   "try": 1,
-   "part": "how2",
-   "text": "A 2023 systematic review found that at low doses ibogaine has a mild stimulant effect, and in Bwiti rituals it is taken for its stimulating effects.",
-   "rests_on": [
-    {
-     "label": "DB",
-     "ref": "mosca_2023",
-     "where": "Abstract",
-     "quote": "This review aims to assess the anti-addictive role of ibogaine and evaluate its side effects.",
-     "sha": "1b98077b40c9634a"
-    },
-    {
-     "label": "F4",
-     "ref": "mosca_2023",
-     "where": "INTRODUCTION",
-     "quote": "At low doses (5 mg/kg body weight), ibogaine has a mild stimulant effect; when used in higher doses, it produces psychedelic effects, including hallucinations and altered states of consciousness such as an intense dream-like state while awake.",
-     "sha": "e9de0a2b989ed08e"
-    },
-    {
-     "label": "F5",
-     "ref": "mosca_2023",
-     "where": "INTRODUCTION",
-     "quote": "In Bwiti rituals, ibogaine is taken both for its stimulating effects and for initiation rites to establish contact with ancestors in the spirit world.",
-     "sha": "e9de0a2b989ed08e"
-    }
-   ],
-   "by": "a further reader",
-   "said": "a further reader (gemini-4-hydrogen) did not accept it: The passage presents the statements about low doses and Bwiti rituals as background in the Introduction rather than as findings of the 2023 systematic review, whose stated aim is to assess ibogaine's anti-addictive role and side effects."
+   "said": "The passage links hallucinatory states to ibogaine, not both substances, and says transporter interactions are believed to play a role in visual and introspective effects."
   }
  ],
- "with_checked": {
-  "differs": [],
-  "same": []
- },
  "place": {
   "home": "new:Ibogaine",
   "also": [],
   "cls": "Atypical psychedelics",
   "why": "it names a drug that has no page yet"
- },
- "second_look": {
-  "on": "2026-11-19",
-  "lane": 19,
-  "status": "none",
-  "why": "the second reader did not accept the answer",
-  "short": ""
  }
 }
