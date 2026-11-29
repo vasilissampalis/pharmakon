@@ -82,7 +82,8 @@ def lines(opener=urllib.request.urlopen, base=BASE):
     out, yes = [], lambda d, k: "yes" if d.get(k) is True else "no"
     try:
         d = ask(opener, base, "/api/ask?run=1")
-        out.append(f"server: takes questions {yes(d, 'ok')}; looks research up {yes(d, 'find')}; takes questions the page sends by itself {yes(d, 'auto')}" + ("; AND SAYS IT ASKS A MODEL (it should not, since site 2.20)" if d.get("quick") is True else ""))
+        out.append(f"server: takes questions {yes(d, 'ok')}; looks research up {yes(d, 'find')}; takes questions the page sends by itself {yes(d, 'auto')}; writes a short answer at once {yes(d, 'quick')}"
+                   + ("" if d.get("quick") is True else " (no key of its own on the server: docs/AUTOMATION.md, decision 50)"))
     except Exception as e:
         out.append("server: /api/ask did not answer (" + type(e).__name__ + ")"); return out
     starts = start_line(d)
@@ -129,7 +130,7 @@ def selftest():
         if body.get("names") == ["mdma"]: return R({"ok": True, "more": 1, "ms": [None, 210, 480], "again": 2, "won": [None, 0, 1], "own": [None, 210, 130], "kept": 0, "papers": [{"t": "A trial", "kind": "Trial", "y": "2021", "q": "\u2026MDMA-assisted therapy is highly efficacious\u2026"}]})
         return R({"ok": True, "ms": [300, 200, 250], "again": 0, "won": [0, 0, 0], "own": [300, 200, 250], "kept": 0, "papers": [{"t": "A Chewable Cure", "kind": "Review", "y": "2021", "q": "\u2026the plant reduced anxiety", "an": 1}, {"t": "Another", "kind": "Study", "y": "2019"}]})
     L = lines(opener, "https://x.test")
-    assert L[0] == "server: takes questions yes; looks research up yes; takes questions the page sends by itself yes", L[0]
+    assert L[0] == "server: takes questions yes; looks research up yes; takes questions the page sends by itself yes; writes a short answer at once no (no key of its own on the server: docs/AUTOMATION.md, decision 50)", L[0]
     assert L[1].startswith("server: research on kanna and anxiety: 2 papers in 0.0 s; searches 0.3 s, 0.2 s, 0.2 s; 1 with words of their own"), L[1]
     assert L[2] == "server: paper 1: A Chewable Cure (Review, 2021) | its own words: \u2026the plant reduced anxiety (in animals or cells)" and L[3] == "server: paper 2: Another (Study, 2019) | no words", L
     assert L[5] == "server: MDMA and PTSD: 1 papers in 0.0 s; searches not back, 0.2 s, 0.5 s by its second asking in 0.1 s; 2 asked again; given without the most cited, more to come; 1 with words: \u201C\u2026MDMA-assisted therapy is highly efficacious\u2026\u201D", L[5]
@@ -141,7 +142,7 @@ def selftest():
     assert live_line(opener, "https://x.test", {}, "w_a0001").endswith("no (this server does not have that yet)") and "COULD NOT READ THE STATE FILE" in live_line(lambda req, timeout=0: R({"ok": True, "off": True}), "https://x.test", {"live": True}, "w_a0001")
     assert live_line(lambda req, timeout=0: R({"ok": True, "at": "x", "w": {}}), "https://x.test", {"live": True}, "w_a0001").endswith("w_a0001: not in it)")
     old = lines(lambda req, timeout=0: R({"ok": True, "find": True, "auto": True, "quick": True, "papers": []}), "https://x.test")
-    assert "AND SAYS IT ASKS A MODEL" in old[0] and "0 papers" in old[1], old
+    assert old[0].endswith("; writes a short answer at once yes") and "0 papers" in old[1], old      # (since site 2.30, decision 50: the server's own key switches it on)
     def down(req, timeout=0): raise urllib.error.URLError("no route")
     assert lines(down, "https://x.test") == ["server: /api/ask did not answer (URLError)"]
     print("live_check selftest: ok (what the server can do; the research found with each paper's own words; the time of twelve questions with each search's time, askings repeated and searches still out; a server that says it asks a model is named; a server that does not answer is one line)")

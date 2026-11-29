@@ -2034,8 +2034,11 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
     OpenRouter what that key's limit is and how much of it is used, and holds the month's spending to a straight line (on
     day d of a month of D days, at most (d+1)/D of the limit). A key with no limit of its own is not used at all. Only
     hosts that keep nothing of what is sent (`data_collection: "deny"`), under a price ceiling for each model. Measured:
-    $0.0236 for 124 questions, about $0.0002 a question, so a limit of $3 a month is some 15,000 questions. With the
-    lane's share lowered from $9.50 to $6.50 a month, both stay inside his $10.
+    $0.0236 for 124 questions, about $0.0002 a question. (29 November, 20:35: the key's limit is $1 a month, some 5,000
+    questions, in place of the $3 first planned, because every dollar the lane gives up costs it about 110 tries; the
+    lane's share goes from $9.50 to $9.00, so both stay inside his $10. He can raise the key's limit at OpenRouter at any
+    time with no code change; the lane's share then comes down by as much. A key whose limit does not renew stops when
+    it is spent.) Every publishing's notes say whether the server writes a short answer at once (`live_check.py`).
     **Kept, and not kept.** An answer once written is kept at the edge for six hours under a fingerprint of the question
     (not its words), so the same question is answered in a moment and costs nothing; "nothing could be written" for one
     hour, and not at all where a source was merely late. What was shown is kept for 60 days in the site's store (`an:` and
@@ -2067,7 +2070,7 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
     once, and a written answer only when the lane has made one. More official bodies on the list is what raises the share,
     not a looser gate. And the lane's stricter kinds (dying, overdose, mixing, pregnancy, children) are untouched.
     **Switching it on** is his alone, two steps (the key is never pasted to the editor): a second key at OpenRouter with a
-    limit of $3 that renews every month; then, in Cloudflare (Workers & Pages, pharmakon, Settings, Variables and Secrets),
+    limit of $1 that renews every month; then, in Cloudflare (Workers & Pages, pharmakon, Settings, Variables and Secrets),
     a secret named `OPENROUTER_API_KEY` with it. `GET /api/ask` then says `"quick": true` (never the key) and the page
     starts asking; until then `/api/answer` says `{"off": true}` and asks nobody. **Switching it off**: take the secret
     away; nothing else changes. **Tested**: `scripts/ux/worker_test.mjs` (212 checks, 38 of them for this: the hosts
