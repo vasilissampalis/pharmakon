@@ -15,41 +15,118 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-20",
+  "on": "2026-11-29",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "groq:openai/gpt-oss-120b",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
-   "writer_2": "groq:qwen/qwen3.8-27b",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader": "openrouter:openai/gpt-oss-120b",
+   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "checker": "openrouter:openai/gpt-6-luna",
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "openrouter:openai/gpt-oss-120b",
    "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "44823363474",
-  "read_by": {
-   "gemini-3.5-flash-lite": 6,
-   "gemma-4-31b-it": 1
-  },
-  "read_seconds": 71,
+  "run": "46233870885",
+  "read_seconds": 29,
   "from": {
    "papers": 0,
-   "summaries": 0,
+   "summaries": 1,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 71
+  "seconds": 29
  },
  "status": "none",
- "why": "no source that can be read gave a finding for this question",
+ "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-120b read from there",
+  "read": "3 findings kept from 1 sources (0 papers read in full, 0 official pages, 1 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 1 paper(s) read in summary only"
  },
- "sources": [],
+ "sources": [
+  {
+   "read": "summary",
+   "ref": {
+    "id": "garro_2015",
+    "type": "article-journal",
+    "title": "Coumarins as potential inhibitors of DNA polymerases and reverse transcriptases. searching New antiretroviral and antitumoral drugs",
+    "author": [
+     {
+      "family": "Garro",
+      "given": "Hugo"
+     },
+     {
+      "family": "Pungitore",
+      "given": "Carlos"
+     }
+    ],
+    "container-title": "Current Drug Discovery Technologies",
+    "issued": {
+     "date-parts": [
+      [
+       2015
+      ]
+     ]
+    },
+    "DOI": "10.2174/1570163812666150716111719",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-11-29",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-11-29"
+     }
+    },
+    "volume": "12",
+    "issue": "2",
+    "page": "66-79"
+   },
+   "doi": "10.2174/1570163812666150716111719",
+   "title": "Coumarins as Potential Inhibitors of DNA Polymerases and Reverse Transcriptases. Searching New Antiretroviral and Antitumoral Drugs",
+   "year": 2015,
+   "journal": "Current drug discovery technologies",
+   "kind": "review",
+   "people": false,
+   "near": 0.283,
+   "money": [],
+   "design": {
+    "passage": 3,
+    "where": "Summary",
+    "quote": "This work tries to summarize the investigation about natural and synthetic coumarins with the ability to inhibit key enzymes that play a crucial role in DNA metabolism and their possible application as antiretroviral and antitumoral agents.",
+    "text": "Review summarizing natural and synthetic coumarins as enzyme inhibitors"
+   },
+   "findings": [
+    {
+     "passage": 2,
+     "where": "Summary",
+     "quote": "Coumarins and derivates exhibit potent inhibitory effects on HIV-1 replication in lymphocytes and compounds isolated from Calophyllum inophyllum or DCK derivates showed inhibitory activity against human RT.",
+     "text": "DCK derivatives inhibit human reverse transcriptase.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 2,
+     "where": "Summary",
+     "quote": "Non-Nucleoside Reverse Transcriptase Inhibitors (NNRTIs), a class of antiretroviral chemotherapeutic agents, act by binding to an allosteric pocket showing, generally, low toxicity.",
+     "text": "NNRTIs generally have low toxicity.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "Summary",
+     "quote": "Natural coumarins have attraction due to their bioactive properties such as tumor promotion inhibitory effects, and anti-HIV activity.",
+     "text": "Natural coumarins have anti‑HIV activity and tumor‑promotion inhibitory effects.",
+     "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "A"
+  }
+ ],
  "parts": [],
  "complete": false,
  "missing": "",
@@ -85,6 +162,14 @@
    "why": "no source that can be read gave a finding for this question (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-20",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -110,7 +195,14 @@
    "kind": "other",
    "at": "10.1038/s41419-019-1626-x",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "preclinical laboratory study of Cytarabine‑resistant AML cell lines",
+     "quote": "Herein we aimed at exploring potential pre‑clinical treatment strategies to surmount Cytarabine resistance in human AML cells. We established Cytarabine‑resistant sublines derived from human leukemia ",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Emerging pro-drug and nano-drug strategies for gemcitabine-based cancer therapy",
@@ -141,7 +233,7 @@
    "read": "summary",
    "kind": "review",
    "at": "10.2174/1570163812666150716111719",
-   "kept": 0,
+   "kept": 3,
    "thrown": []
   }
  ],
