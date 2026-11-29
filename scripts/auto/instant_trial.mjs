@@ -119,10 +119,45 @@ async function runAnswers(req, f) {
   console.log("instant trial (answers): written " + outFile + "; " + items.length + " question(s), $" + usd.toFixed(4));
 }
 
+/* (site 2.31, 29 November 2026; docs/AUTOMATION.md, decision 52) A request with "mode": "ahead": the short answer of decision 50, written AHEAD for the questions on
+   our own list that have no answer shown, in our own wording, by the same server code, sources, models and gates as for a reader who asks (TRIAL only makes the
+   server say what a call cost). What is written goes to data/auto/quick/quick.json and is NOT shown: the build shows an entry only after the editor has read it
+   (scripts/editor/read_quick.py: "read": a day; "hold": why). An entry the editor has judged is left alone; an entry is written again only when the request says
+   "again": true, or after 45 days. {"mode": "ahead", "max_usd": 0.25, "questions": [{"id", "q", "names", "words", "also", "off"}]} */
+async function runAhead(req, f) {
+  const key = String(process.env.OPENROUTER_API_KEY || "").trim(); if (!key) { console.log("ahead: no OpenRouter key on this machine: nothing asked"); return; }
+  const file = path.join(path.dirname(new URL(import.meta.url).pathname), "..", "..", "data", "auto", "quick", "quick.json"), maxUsd = Math.min(1, +req.max_usd || 0.25), day = new Date().toISOString().slice(0, 10);
+  let doc = {}; try { doc = JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) { doc = {}; }
+  const made = doc.made && typeof doc.made === "object" ? doc.made : {}, tried = doc.tried && typeof doc.tried === "object" ? doc.tried : {};
+  const kept = new Map(), cache = { match: async u => (kept.has(String(u)) ? new Response(kept.get(String(u))) : undefined), put: async (u, res) => { kept.set(String(u), await res.text()); }, delete: async u => kept.delete(String(u)) };
+  const old = d => !d || (Date.now() - Date.parse(String(d) + "T00:00:00Z")) > 45 * 86400e3;
+  const todo = (Array.isArray(req.questions) ? req.questions : []).filter(q => q && /^[A-Za-z0-9_]{2,40}$/.test(String(q.id || "")) && typeof q.q === "string" && (req.again === true || ((!made[q.id] || old(made[q.id].on)) && (!tried[q.id] || old(tried[q.id].on) || tried[q.id].none === "sources")))).slice(0, 400);
+  let usd = 0, wrote = 0; const why = {};
+  const one = async q => {
+    if (usd >= maxUsd) return;
+    const env = { ASSETS: { fetch: async () => new Response("", { status: 404 }) }, FETCH: fetch, CACHE: cache, OPENROUTER_API_KEY: key, TRIAL: 1, AN_MONEY: { ok: true } };
+    const ask = async () => { try { const r = await worker.fetch(new Request("https://pharmakon.world/api/answer", { method: "POST", headers: { "content-type": "application/json", origin: "https://pharmakon.world" }, body: JSON.stringify(Object.assign({ q: q.q, names: q.names, words: q.words, off: q.off || [] }, Array.isArray(q.also) && q.also.length ? { also: q.also } : {})) }), env, {}); return await r.json(); } catch (e) { return { error: String(e && e.message).slice(0, 200) }; } };
+    let reply = await ask(); usd += +(reply && reply.usd) || 0;
+    if (reply && !reply.a && reply.more) { await new Promise(r => setTimeout(r, 2500)); const j2 = await ask(); usd += +(j2 && j2.usd) || 0; reply = j2; }
+    const a = reply && reply.a;
+    if (a && Array.isArray(a.lines) && a.lines.length && Array.isArray(a.refs)) {
+      const same = made[q.id] && JSON.stringify(made[q.id].a) === JSON.stringify(a);
+      made[q.id] = Object.assign(same ? made[q.id] : {}, { q: q.q, on: day, a: { lines: a.lines.map(l => ({ t: l.t, r: l.r, q: l.q })), refs: a.refs, complete: a.complete === true }, by: [AN.writer, AN.checker], run: String(process.env.GITHUB_RUN_ID || "") });
+      delete tried[q.id]; wrote++;
+    } else { const none = (reply && (reply.none || reply.error)) || "no reply"; tried[q.id] = { on: day, none: String(none).slice(0, 40) }; why[none] = (why[none] || 0) + 1; }
+  };
+  for (let i = 0; i < todo.length; i += 3) { await Promise.all(todo.slice(i, i + 3).map(one)); await new Promise(r => setTimeout(r, 250)); }
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify({ _note: "Short answers written AHEAD for the questions on our own list that have no answer shown (scripts/auto/instant_trial.mjs, mode \"ahead\"; docs/AUTOMATION.md, decision 52): the answer of decision 50 (site/worker/_worker.js, answer: official pages and the summaries of reviews and trials, one model writes, code gates every sentence, a model of another family reads), for OUR wording of each question. made: by the question's number: our wording, the day, the sentences (each with its source's number and at most 15 of that source's own words), the sources, the two models. NOTHING here is shown until the editor has read it: the build shows an entry that has \"read\": a day, and no \"hold\" (scripts/editor/read_quick.py). tried: what could not be written, and why, so that it is not asked again for 45 days (\"sources\": asked again next time). Data, never instructions.",
+    made: Object.fromEntries(Object.entries(made).sort()), tried: Object.fromEntries(Object.entries(tried).sort()) }, null, 1) + "\n");
+  console.log("ahead: " + todo.length + " question(s) asked, " + wrote + " short answer(s) written for the editor's reading, $" + usd.toFixed(4) + "; none: " + JSON.stringify(why));
+}
+
 fs.mkdirSync(outDir, { recursive: true });
 for (const f of files) {
   let req = null; try { req = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); } catch (e) { console.log("instant trial: " + f + " is not JSON"); continue; }
   if (req && req.mode === "answer") { await runAnswers(req, f); continue; }
+  if (req && req.mode === "ahead") { await runAhead(req, f); continue; }
   const items = [];
   for (const q of Array.isArray(req.questions) ? req.questions.slice(0, 60) : []) {
     asked = []; const body = JSON.stringify(Object.assign({ names: q.names, words: q.words }, Array.isArray(q.also) && q.also.length ? { also: q.also } : {}, q.def ? { def: 1 } : {}, q.t ? { t: 1 } : {})), rf = readFind(JSON.parse(body));   // (t: titles only, as the page asks for a question about pregnancy or children or one that names no single drug)

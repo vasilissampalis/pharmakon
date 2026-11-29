@@ -19,6 +19,15 @@ const pending = Object.keys(state).filter(k => state[k].status === "none" && W[k
     if (!r.terms) { left.push(id + ": nothing is looked up for it"); return; }
     if (r.terms.t) { if (held < 4) { held++; qs.push({ id, q, names: r.terms.names, words: r.terms.words, also: r.terms.also || [], off: r.off, t: 1 }); } return; }   // (by title only: the server must give nothing; four of them, to see that it does)
     qs.push({ id, q, names: r.terms.names, words: r.terms.words, also: r.terms.also || [], off: r.off }); };
+  // (decision 52) "ahead": every question on our list that the built page shows no answer for, in the list's own wording: for the short answers written ahead
+  if (many === "ahead") {
+    const have = new Set(await p.evaluate(() => (typeof AUTO === "object" && AUTO ? Object.keys(AUTO) : [])));
+    for (const id of Object.keys(W)) { if (have.has("au_" + id) || have.has(id)) continue; const r = await askQ(W[id].q); if (!r.terms || r.terms.t || !r.open) { left.push(id); continue; } qs.push({ id, q: W[id].q, names: r.terms.names, words: r.terms.words, also: r.terms.also || [], off: r.off }); }
+    await b.close();
+    fs.writeFileSync(out, JSON.stringify({ mode: "ahead", _note: "Short answers written ahead for the questions on our own list that have no answer shown (docs/AUTOMATION.md, decision 52): our own wording, with what a reader's page would send for each. What is written is read by the editor before any of it is shown.", max_usd: 0.25, questions: qs }, null, 1));
+    console.log(qs.length + " listed questions with no answer shown written to " + out + " (" + qs.filter(q => q.off.length).length + " with official pages); left out (nothing is looked up for them, by title only, or not open): " + left.length);
+    return;
+  }
   // the questions as the list words them; then, for every third one, the first of the ways people ask it (short, as people type)
   const n = +many || 44, ids = pending.concat(shown.slice(0, 8));
   for (const id of ids) { if (qs.length >= Math.ceil(n * 0.75)) break; await take(id, W[id].q); }
