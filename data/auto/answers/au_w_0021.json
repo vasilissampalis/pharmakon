@@ -19,19 +19,16 @@
  "made": {
   "on": "2026-11-29",
   "models": {
-   "reader": "groq:openai/gpt-oss-20b",
-   "writer": "groq:qwen/qwen3.8-27b",
+   "reader": "openrouter:openai/gpt-oss-120b",
+   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.6-flash",
-   "team": "team H2",
-   "reader_2": "groq:openai/gpt-oss-20b",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "openrouter:openai/gpt-oss-120b",
    "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "46213860427",
+  "run": "46214741901",
   "read_seconds": 100,
   "from": {
    "papers": 1,
@@ -39,60 +36,60 @@
    "official": 0
   },
   "neurons": 44.0,
-  "seconds": 164
+  "seconds": 186
  },
  "status": "none",
- "why": "no draft passed: broken at try 3: short: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gpt-oss-20b read from there",
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-120b read from there",
   "time": "2 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "3 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "3 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes, street heroin is often mixed with sugars, starch, and quinine, and is increasingly found laced with fentanyl.”: the word it opens with (“Yes”) is not the answer the passages bear out: The opening word \"Yes\" is a flat affirmation that does not reflect the nuanced information in",
-  "rules": "broken at try 3: short: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.54, but 0.98, how1 0.98, how2 0.67, how3 0.98",
+  "check": "short: NOT accepted: The passages say fentanyl and its analogs are adulterated into illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills; they do not say those substances adulterate street heroin.; but: NOT accepted: it is about something else than the short answer (A qualified “possibly” would be fair, not a flat “Yes”: the passages do not establish what a particular street-heroin supply contains or whether it remains heroin.); how1: accepted; how2: NOT accepted: The passages do not say illicit heroin is often adulterated with the listed substances. They describe fentanyl and its analogs being adulterated into illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills.; how3: accepted"
  },
  "sources": [
   {
    "read": "full",
    "ref": {
-    "id": "milella_2023",
+    "id": "han_2019",
     "type": "article-journal",
-    "title": "Heroin and its metabolites: Relevance to heroin use disorder",
+    "title": "The rising crisis of illicit fentanyl use, overdose, and potential therapeutic strategies",
     "author": [
      {
-      "family": "Milella",
-      "given": "Michele Stanislaw"
+      "family": "Han",
+      "given": "Ying"
      },
      {
-      "family": "D’Ottavio",
-      "given": "Ginevra"
+      "family": "Yan",
+      "given": "Wei"
      },
      {
-      "family": "De Pirro",
-      "given": "Silvana"
+      "family": "Zheng",
+      "given": "Yongbo"
      },
      {
-      "family": "Barra",
-      "given": "Massimo"
+      "family": "Khan",
+      "given": "Muhammad Zahid"
      },
      {
-      "family": "Caprioli",
-      "given": "Daniele"
+      "family": "Yuan",
+      "given": "Kai"
      },
      {
-      "family": "Badiani",
-      "given": "Aldo"
+      "family": "Lu",
+      "given": "Lin"
      }
     ],
     "container-title": "Translational Psychiatry",
     "issued": {
      "date-parts": [
       [
-       2023
+       2019
       ]
      ]
     },
-    "DOI": "10.1038/s41398-023-02406-5",
+    "DOI": "10.1038/s41398-019-0625-0",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
@@ -104,59 +101,70 @@
       "checked_on": "2026-11-29"
      }
     },
-    "volume": "13",
+    "volume": "9",
     "issue": "1",
-    "number": "120",
-    "PMCID": "PMC10082801"
+    "number": "282",
+    "PMCID": "PMC6848196"
    },
-   "doi": "10.1038/s41398-023-02406-5",
-   "pmcid": "PMC10082801",
-   "title": "Heroin and its metabolites: relevance to heroin use disorder",
-   "year": 2023,
+   "doi": "10.1038/s41398-019-0625-0",
+   "pmcid": "PMC6848196",
+   "title": "The rising crisis of illicit fentanyl use, overdose, and potential therapeutic strategies",
+   "year": 2019,
    "journal": "Translational psychiatry",
    "kind": "review",
    "people": false,
-   "near": 0.754,
-   "money": [],
+   "near": 0.664,
+   "money": [
+    "The authors declare that they have no conflict of interest."
+   ],
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "Heroin is an opioid agonist commonly abused for its rewarding effects.",
-    "text": "Review article on the pharmacology of heroin and its metabolites"
+    "quote": "This review summarizes the recent epidemic and evolution of illicit fentanyl use, its pharmacological mechanisms and side effects, and the potential clinical management and prevention of fentanyl-related overdoses.",
+    "text": "Review article summarizing illicit fentanyl use and its impact on public health"
    },
    "findings": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "After entering the body, heroin is rapidly deacetylated to 6-monoacetylmorphine (6-MAM), which is then deacetylated to morphine.",
-     "text": "After entering the body, heroin is rapidly converted to 6-MAM and then to morphine.",
+     "passage": 3,
+     "where": "Introduction",
+     "quote": "Synthetic opioids are also increasingly detected in illicit supplies of heroin, methamphetamine, and counterfeit pills.",
+     "text": "Synthetic opioids, such as fentanyl, are increasingly found in illicit heroin supplies.",
      "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 1,
      "where": "Abstract",
-     "quote": "In contrast to these former views, we will argue for a more complex interplay among heroin and its active metabolites: 6-MAM, morphine, and morphine-6-glucuronide (M6G).",
-     "text": "Heroin’s effects result from a complex interplay among heroin, 6-MAM, morphine, and morphine-6-glucuronide.",
+     "quote": "fentanyl and its analogs are widely synthesized in laboratories and adulterated with illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills",
+     "text": "Illicit heroin is often adulterated with fentanyl, cocaine, methamphetamine, and counterfeit pills.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 68,
-     "where": "Conclusions",
-     "quote": "This novel viewpoint has important clinical and theoretical implications.",
-     "text": "Recognizing heroin’s own activity has important clinical and theoretical implications.",
+     "passage": 6,
+     "where": "Epidemic and evolution of illicit fentanyl use",
+     "quote": "Fentanyl is ~30–50 times more potent than heroin, and smaller volumes of heroin and other drugs that are adulterated with fentanyl can produce powerful effects with lower production costs.",
+     "text": "Fentanyl is about 30–50 times more potent than heroin, so small amounts mixed into heroin produce strong effects.",
      "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 13,
+     "where": "Interventions for the management and prevention of fentanyl overdose",
+     "quote": "Sparse data are available on the effectiveness of interventions to prevent overdoses that are caused by illicitly manufactured fentanyl (Table).",
+     "text": "There is limited data on how effective interventions are at preventing overdoses caused by illicitly manufactured fentanyl.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "A"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "adulterants or other substances present in street heroin",
+ "missing": "",
  "wanted": [
   {
    "doi": "10.1016/j.drugalcdep.2016.11.033",
@@ -205,6 +213,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-29",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: broken at try 3: short: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -222,130 +238,138 @@
    "read": "full",
    "kind": "review",
    "at": "10.1038/s41398-023-02406-5",
-   "kept": 3,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "Morphine was long thought to be the sole reward agent of heroin, with heroin seen only as a pro-drug.",
-     "quote": "For a long time, morphine has been considered the substance responsible for the rewarding effects of heroin, the latter being demoted to the status of pro-drug.",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "The precise time course of heroin’s subjective effects is not well documented in controlled studies.",
-     "quote": "Although there is a dearth of data concerning the time course of the subjective effects of heroin, it is in fact commonly acknowledged by users (personal observations in people with heroin use disorde",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   },
   {
    "title": "The rising crisis of illicit fentanyl use, overdose, and potential therapeutic strategies",
    "read": "full",
    "kind": "review",
    "at": "10.1038/s41398-019-0625-0",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 3,
+   "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "DA",
+   "F2",
    "F1"
   ],
   "direct": "Yes",
-  "but": [
-   "F2"
-  ],
+  "but": [],
   "how": [
    [
     "DA",
-    "F1",
-    "F2"
+    "F2",
+    "F1"
    ]
   ],
-  "unanswered": "adulterants or other substances present in street heroin"
+  "unanswered": ""
+ },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.5389,
+   "but": 0.9797,
+   "how1": 0.9802,
+   "how2": 0.6685,
+   "how3": 0.9823
+  },
+  "scores_quotes_alone": {
+   "short": 0.2992,
+   "but": 0.5073,
+   "how1": 0.8839,
+   "how2": 0.3746,
+   "how3": 0.8261
+  }
  },
  "tries": [
   {
    "try": 1,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Yes, heroin is an opioid that turns into morphine in the body. The sources do not say what else is in street heroin.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "milella_2023",
-       "where": "Abstract",
-       "quote": "Heroin is an opioid agonist commonly abused for its rewarding effects.",
-       "sha": "9640272a2694c383"
-      },
-      {
-       "label": "F1",
-       "ref": "milella_2023",
-       "where": "Abstract",
-       "quote": "After entering the body, heroin is rapidly deacetylated to 6-monoacetylmorphine (6-MAM), which is then deacetylated to morphine.",
-       "sha": "9640272a2694c383"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
-    },
-    {
-     "part": "but",
-     "text": "The effects come from a mix of heroin, 6-MAM, morphine, and morphine-6-glucuronide, not just one part.",
+     "text": "Yes, street heroin can contain other substances like fentanyl, cocaine, and methamphetamine.",
      "rests_on": [
       {
        "label": "F2",
-       "ref": "milella_2023",
+       "ref": "han_2019",
        "where": "Abstract",
-       "quote": "In contrast to these former views, we will argue for a more complex interplay among heroin and its active metabolites: 6-MAM, morphine, and morphine-6-glucuronide (M6G).",
-       "sha": "9640272a2694c383"
+       "quote": "fentanyl and its analogs are widely synthesized in laboratories and adulterated with illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills",
+       "sha": "21bbd28c2bad091a"
+      },
+      {
+       "label": "F1",
+       "ref": "han_2019",
+       "where": "Introduction",
+       "quote": "Synthetic opioids are also increasingly detected in illicit supplies of heroin, methamphetamine, and counterfeit pills.",
+       "sha": "010a38d21c516cac"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages support synthetic opioids such as fentanyl in illicit heroin supplies, but do not say heroin contains cocaine or methamphetamine. The sentence also does not preserve the editor’s caution about claiming what a particular supply "
     },
     {
-     "part": "how1",
-     "text": "A 2023 review describes heroin as an opioid that gives rewarding effects.",
+     "part": "but",
+     "text": "But this is a review article, not a primary study.",
      "rests_on": [
       {
        "label": "DA",
-       "ref": "milella_2023",
+       "ref": "han_2019",
        "where": "Abstract",
-       "quote": "Heroin is an opioid agonist commonly abused for its rewarding effects.",
-       "sha": "9640272a2694c383"
+       "quote": "This review summarizes the recent epidemic and evolution of illicit fentanyl use, its pharmacological mechanisms and side effects, and the potential clinical management and prevention of fentanyl-related overdoses.",
+       "sha": "21bbd28c2bad091a"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (“Unclear” would be fair: the passages do not establish that street heroin is still heroin, and the editor explicitly warns against a flat “Yes.” Sentence 2 is about the source being a review, not a limit on what street heroin contains.)"
+    },
+    {
+     "part": "how1",
+     "text": "A 2019 review article summarized illicit fentanyl use and its impact on public health.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "han_2019",
+       "where": "Abstract",
+       "quote": "This review summarizes the recent epidemic and evolution of illicit fentanyl use, its pharmacological mechanisms and side effects, and the potential clinical management and prevention of fentanyl-related overdoses.",
+       "sha": "21bbd28c2bad091a"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "The review says heroin changes into 6-MAM and then morphine after entering the body.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "milella_2023",
-       "where": "Abstract",
-       "quote": "After entering the body, heroin is rapidly deacetylated to 6-monoacetylmorphine (6-MAM), which is then deacetylated to morphine.",
-       "sha": "9640272a2694c383"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "The review argues the effects come from a complex mix of heroin and its active metabolites.",
+     "text": "Illicit heroin is often adulterated with fentanyl, cocaine, methamphetamine, and counterfeit pills.",
      "rests_on": [
       {
        "label": "F2",
-       "ref": "milella_2023",
+       "ref": "han_2019",
        "where": "Abstract",
-       "quote": "In contrast to these former views, we will argue for a more complex interplay among heroin and its active metabolites: 6-MAM, morphine, and morphine-6-glucuronide (M6G).",
-       "sha": "9640272a2694c383"
+       "quote": "fentanyl and its analogs are widely synthesized in laboratories and adulterated with illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills",
+       "sha": "21bbd28c2bad091a"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says fentanyl and its analogs are adulterated with supplies of heroin, cocaine, methamphetamine, and counterfeit pills; it does not say those substances adulterate heroin. It also does not support “often.”"
+    },
+    {
+     "part": "how3",
+     "text": "Synthetic opioids, such as fentanyl, are increasingly found in illicit heroin supplies.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "han_2019",
+       "where": "Introduction",
+       "quote": "Synthetic opioids are also increasingly detected in illicit supplies of heroin, methamphetamine, and counterfeit pills.",
+       "sha": "010a38d21c516cac"
       }
      ],
      "ok": true
@@ -354,83 +378,87 @@
   },
   {
    "try": 2,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Yes, heroin is an opioid that turns into morphine in the body. The sources do not say what else is in street heroin.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "milella_2023",
-       "where": "Abstract",
-       "quote": "Heroin is an opioid agonist commonly abused for its rewarding effects.",
-       "sha": "9640272a2694c383"
-      },
-      {
-       "label": "F1",
-       "ref": "milella_2023",
-       "where": "Abstract",
-       "quote": "After entering the body, heroin is rapidly deacetylated to 6-monoacetylmorphine (6-MAM), which is then deacetylated to morphine.",
-       "sha": "9640272a2694c383"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
-    },
-    {
-     "part": "but",
-     "text": "The effects come from a mix of heroin, 6-MAM, morphine, and morphine-6-glucuronide working together.",
+     "text": "Yes, street heroin can contain other substances like fentanyl, cocaine, and methamphetamine.",
      "rests_on": [
       {
        "label": "F2",
-       "ref": "milella_2023",
+       "ref": "han_2019",
        "where": "Abstract",
-       "quote": "In contrast to these former views, we will argue for a more complex interplay among heroin and its active metabolites: 6-MAM, morphine, and morphine-6-glucuronide (M6G).",
-       "sha": "9640272a2694c383"
+       "quote": "fentanyl and its analogs are widely synthesized in laboratories and adulterated with illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills",
+       "sha": "21bbd28c2bad091a"
+      },
+      {
+       "label": "F1",
+       "ref": "han_2019",
+       "where": "Introduction",
+       "quote": "Synthetic opioids are also increasingly detected in illicit supplies of heroin, methamphetamine, and counterfeit pills.",
+       "sha": "010a38d21c516cac"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages support fentanyl and its analogs being detected in or adulterating illicit heroin supplies, but do not say heroin contains cocaine or methamphetamine. The sentence also goes beyond the passages' specific claims about adulterati"
     },
     {
-     "part": "how1",
-     "text": "A 2023 review describes heroin as an opioid that gives rewarding effects.",
+     "part": "but",
+     "text": "But this is based on a review of illicit fentanyl use and its impact on public health.",
      "rests_on": [
       {
        "label": "DA",
-       "ref": "milella_2023",
+       "ref": "han_2019",
        "where": "Abstract",
-       "quote": "Heroin is an opioid agonist commonly abused for its rewarding effects.",
-       "sha": "9640272a2694c383"
+       "quote": "This review summarizes the recent epidemic and evolution of illicit fentanyl use, its pharmacological mechanisms and side effects, and the potential clinical management and prevention of fentanyl-related overdoses.",
+       "sha": "21bbd28c2bad091a"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (A qualified answer such as “It depends” is fairer than a flat “Yes”: the passages report increasing detection in illicit supplies, but do not establish what any particular supply contains. Sentence 2 describes the review; it does not limit )"
+    },
+    {
+     "part": "how1",
+     "text": "A 2019 review article summarized illicit fentanyl use and its impact on public health.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "han_2019",
+       "where": "Abstract",
+       "quote": "This review summarizes the recent epidemic and evolution of illicit fentanyl use, its pharmacological mechanisms and side effects, and the potential clinical management and prevention of fentanyl-related overdoses.",
+       "sha": "21bbd28c2bad091a"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "The review says heroin quickly changes into 6-MAM and then morphine after entering the body.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "milella_2023",
-       "where": "Abstract",
-       "quote": "After entering the body, heroin is rapidly deacetylated to 6-monoacetylmorphine (6-MAM), which is then deacetylated to morphine.",
-       "sha": "9640272a2694c383"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "The review argues the effects are a complex mix of heroin and its active metabolites.",
+     "text": "Illicit heroin is often adulterated with fentanyl, cocaine, methamphetamine, and counterfeit pills.",
      "rests_on": [
       {
        "label": "F2",
-       "ref": "milella_2023",
+       "ref": "han_2019",
        "where": "Abstract",
-       "quote": "In contrast to these former views, we will argue for a more complex interplay among heroin and its active metabolites: 6-MAM, morphine, and morphine-6-glucuronide (M6G).",
-       "sha": "9640272a2694c383"
+       "quote": "fentanyl and its analogs are widely synthesized in laboratories and adulterated with illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills",
+       "sha": "21bbd28c2bad091a"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says fentanyl and its analogs adulterate illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills. It does not say heroin is adulterated with cocaine, methamphetamine, or counterfeit pills."
+    },
+    {
+     "part": "how3",
+     "text": "Synthetic opioids, such as fentanyl, are increasingly found in illicit heroin supplies.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "han_2019",
+       "where": "Introduction",
+       "quote": "Synthetic opioids are also increasingly detected in illicit supplies of heroin, methamphetamine, and counterfeit pills.",
+       "sha": "010a38d21c516cac"
       }
      ],
      "ok": true
@@ -439,88 +467,110 @@
   },
   {
    "try": 3,
-   "why": "a rule was broken: written again",
+   "why": "the last draft: no answer",
    "parts": [
     {
      "part": "short",
-     "text": "Yes, heroin is an opioid that turns into morphine in the body. The sources do not say what else is in street heroin.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "milella_2023",
-       "where": "Abstract",
-       "quote": "Heroin is an opioid agonist commonly abused for its rewarding effects.",
-       "sha": "9640272a2694c383"
-      },
-      {
-       "label": "F1",
-       "ref": "milella_2023",
-       "where": "Abstract",
-       "quote": "After entering the body, heroin is rapidly deacetylated to 6-monoacetylmorphine (6-MAM), which is then deacetylated to morphine.",
-       "sha": "9640272a2694c383"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
-    },
-    {
-     "part": "but",
-     "text": "The effects come from a mix of heroin, 6-MAM, morphine, and morphine-6-glucuronide working together.",
+     "text": "Yes, street heroin can be adulterated with fentanyl, cocaine, methamphetamine, and counterfeit pills.",
      "rests_on": [
       {
        "label": "F2",
-       "ref": "milella_2023",
+       "ref": "han_2019",
        "where": "Abstract",
-       "quote": "In contrast to these former views, we will argue for a more complex interplay among heroin and its active metabolites: 6-MAM, morphine, and morphine-6-glucuronide (M6G).",
-       "sha": "9640272a2694c383"
+       "quote": "fentanyl and its analogs are widely synthesized in laboratories and adulterated with illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills",
+       "sha": "21bbd28c2bad091a"
+      },
+      {
+       "label": "F1",
+       "ref": "han_2019",
+       "where": "Introduction",
+       "quote": "Synthetic opioids are also increasingly detected in illicit supplies of heroin, methamphetamine, and counterfeit pills.",
+       "sha": "010a38d21c516cac"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages say fentanyl and its analogs are adulterated into illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills; they do not say those substances adulterate street heroin."
     },
     {
-     "part": "how1",
-     "text": "A 2023 review describes heroin as an opioid that gives rewarding effects.",
+     "part": "but",
+     "text": "But this is a review article summarizing illicit fentanyl use and its impact on public health.",
      "rests_on": [
       {
        "label": "DA",
-       "ref": "milella_2023",
+       "ref": "han_2019",
        "where": "Abstract",
-       "quote": "Heroin is an opioid agonist commonly abused for its rewarding effects.",
-       "sha": "9640272a2694c383"
+       "quote": "This review summarizes the recent epidemic and evolution of illicit fentanyl use, its pharmacological mechanisms and side effects, and the potential clinical management and prevention of fentanyl-related overdoses.",
+       "sha": "21bbd28c2bad091a"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (A qualified “possibly” would be fair, not a flat “Yes”: the passages do not establish what a particular street-heroin supply contains or whether it remains heroin.)"
+    },
+    {
+     "part": "how1",
+     "text": "A review article summarized illicit fentanyl use and its impact on public health.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "han_2019",
+       "where": "Abstract",
+       "quote": "This review summarizes the recent epidemic and evolution of illicit fentanyl use, its pharmacological mechanisms and side effects, and the potential clinical management and prevention of fentanyl-related overdoses.",
+       "sha": "21bbd28c2bad091a"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "The review says heroin changes into 6-MAM and then morphine after entering the body.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "milella_2023",
-       "where": "Abstract",
-       "quote": "After entering the body, heroin is rapidly deacetylated to 6-monoacetylmorphine (6-MAM), which is then deacetylated to morphine.",
-       "sha": "9640272a2694c383"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "The review argues the effects are a complex mix of heroin and its active metabolites.",
+     "text": "Illicit heroin is often adulterated with fentanyl, cocaine, methamphetamine, and counterfeit pills.",
      "rests_on": [
       {
        "label": "F2",
-       "ref": "milella_2023",
+       "ref": "han_2019",
        "where": "Abstract",
-       "quote": "In contrast to these former views, we will argue for a more complex interplay among heroin and its active metabolites: 6-MAM, morphine, and morphine-6-glucuronide (M6G).",
-       "sha": "9640272a2694c383"
+       "quote": "fentanyl and its analogs are widely synthesized in laboratories and adulterated with illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills",
+       "sha": "21bbd28c2bad091a"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages do not say illicit heroin is often adulterated with the listed substances. They describe fentanyl and its analogs being adulterated into illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills."
+    },
+    {
+     "part": "how3",
+     "text": "Synthetic opioids, such as fentanyl, are increasingly found in illicit heroin supplies.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "han_2019",
+       "where": "Introduction",
+       "quote": "Synthetic opioids are also increasingly detected in illicit supplies of heroin, methamphetamine, and counterfeit pills.",
+       "sha": "010a38d21c516cac"
       }
      ],
      "ok": true
     }
    ]
+  }
+ ],
+ "dropped": [
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "Illicit heroin is often adulterated with fentanyl, cocaine, methamphetamine, and counterfeit pills.",
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "han_2019",
+     "where": "Abstract",
+     "quote": "fentanyl and its analogs are widely synthesized in laboratories and adulterated with illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills",
+     "sha": "21bbd28c2bad091a"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passages do not say illicit heroin is often adulterated with the listed substances. They describe fentanyl and its analogs being adulterated into illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills."
   }
  ],
  "place": {
