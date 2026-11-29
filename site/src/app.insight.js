@@ -3002,11 +3002,16 @@ function autoPicFrom(pics) {
   const s = new Set(pics.map(p => p.src || "gbif"));
   return s.size > 1 ? "From GBIF and Wikimedia Commons." : s.has("commons") ? "From Wikimedia Commons." : "From GBIF, an open record of what people saw and named.";
 }
+// (29 November 2026; the senior author, of three pictures of kanna that each said "The plant. Sceletium tortuosum. Seen in South Africa.": "this should never
+// happen") The same words are never written twice in one gallery: pictures that would carry the same caption stand together under it, said once. Each picture
+// keeps its own alternative text, with its number where the words are shared.
+function autoPicCap(p) { return p.kind === "thing" ? "<b>An example</b> <span>" + esc(p.species) + "</span>" : "<b>The " + autoKindWord(p.kind) + "</b> <span><i>" + esc(p.species) + "</i>" + (p.country ? ". Seen in " + esc(inCtry(p.country)) + "." : "") + "</span>"; }
 function autoLooksHtml(k) {
   const pics = autoPics(k); if (!pics.length) return "";
-  const kinds = [...new Set(pics.map(p => p.kind))];
-  return '<ul class="looks auto-looks">' + pics.map(p => '<li class="look hasph"><span class="look-ph">' + autoPicImg(p, "t", autoPicAlt(p), true) + '</span><span class="look-t">' +
-      (p.kind === "thing" ? "<b>An example</b><span>" + esc(p.species) + "</span>" : "<b>The " + autoKindWord(p.kind) + "</b><span><i>" + esc(p.species) + "</i>" + (p.country ? ". Seen in " + esc(inCtry(p.country)) + "." : "") + "</span>") + "</span></li>").join("") + "</ul>" +
+  const kinds = [...new Set(pics.map(p => p.kind))], groups = [];
+  pics.forEach((p, i) => { const cap = autoPicCap(p), g = groups.find(x => x.cap === cap); if (g) g.pics.push([p, i]); else groups.push({ cap, pics: [[p, i]] }); });
+  return groups.map(g => '<p class="look-gcap">' + g.cap + "</p>" + '<ul class="looks auto-looks">' + g.pics.map(([p, i], j) => '<li class="look hasph nocap"><span class="look-ph">' +
+      autoPicImg(p, "t", autoPicAlt(p) + (g.pics.length > 1 ? " (picture " + (j + 1) + " of " + g.pics.length + ")" : ""), true) + "</span></li>").join("") + "</ul>").join("") +
     '<details class="look-credits"><summary>Photo credits</summary><p>' + pics.map((p, i) => "Photo " + (i + 1) + ": " + autoPicCredit(p)).join("; ") + ".</p></details>" +
     // (the site's rule for every gallery, docs/WRITING-RULES.md: it shows examples; the same thing can look different and different things the same)
     '<p class="look-note auto-picnote">' + autoPicFrom(pics) + " They are examples: " +
