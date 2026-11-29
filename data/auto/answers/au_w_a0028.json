@@ -17,42 +17,42 @@
  "made": {
   "on": "2026-11-29",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "gemini:gemma-4-31b-it",
+   "reader": "gemini:gemini-3.1-flash-lite",
+   "writer": "gemini:gemma-4-26b-a4b-it",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "gemini:gemma-4-31b-it",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team K",
+   "reader_2": "gemini:gemini-3.5-flash-lite",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "writer_2": "groq:qwen/qwen3.8-27b",
-   "writer_first": "openrouter:anthropic/claude-haiku-5.5"
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "46269797645",
+  "run": "46298458594",
   "read_by": {
-   "gemini-3.5-flash-lite": 3,
-   "gemini-3.1-flash-lite": 1,
-   "gpt-oss-120b": 1
+   "gemini-3.1-flash-lite": 3,
+   "gemini-3.5-flash-lite": 2
   },
-  "read_seconds": 36,
+  "read_seconds": 40,
   "from": {
-   "papers": 1,
+   "papers": 2,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 154
+  "seconds": 355
  },
- "status": "published",
- "why": "passed every gate",
+ "status": "none",
+ "why": "no draft passed: not accepted at try 1: a second reader did not accept but (Sentence discusses the nature of the source (that the information comes from a review) rather than the study findings, which the editor note says is not allowed.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "read": "7 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.10, but 0.94, how1 0.87, how2 0.98",
-  "check": "every sentence kept was accepted by the second reader (openrouter:openai/gpt-6-luna); 1 How-do-we-know line(s) dropped",
-  "writer": "try 2: no JSON (how the reply ended: length; reasoned 2142 characters, wrote 875) claude-haiku-5.5 gave no answer in the form asked for: qwen3.8-27b wrote from there.",
-  "but": "the writer's But was not accepted (The passage says that, to the review authors’ knowledge, none had progressed so far. The sentence leaves out that qualification and states the conclusion more c): the code wrote the But itself, from what this answer rests on",
-  "rules": "nothing against it",
-  "checked": "set beside the checked claims of the same page: nothing against them"
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
+  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how2: too long (41 words))",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.61, but 0.02, how1 0.71",
+  "check": "not accepted at try 1: a second reader did not accept but (Sentence discusses the nature of the source (that the information comes from a review) rather than the study findings, which the editor note says is not allowed.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+  "writer": "try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9561) try 3: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8842)"
  },
  "sources": [
   {
@@ -114,117 +114,136 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "In this targeted narrative review, we aim to disabuse pain physicians and other clinicians, pharmacists, and policymakers of both the positive and negative myths concerning gabapentinoid medications.",
-    "text": "targeted narrative review aiming to disabuse of myths concerning gabapentinoid medications"
+    "text": "a targeted narrative review of gabapentinoid medications"
    },
    "findings": [
     {
      "passage": 10,
      "where": "The Therapeutic Benefits of Gabapentinoids",
      "quote": "the literature supports a well-established efficacy of gabapentinoids for traditional neuropathic pain indications, with numerous systematic reviews and meta-analyses demonstrating significant and superior benefit in these states.",
-     "text": "The literature supports a well-established efficacy of gabapentinoids for traditional neuropathic pain indications, with numerous systematic reviews and meta-analyses demonstrating significant and superior benefit in these states.",
+     "text": "The literature supports that gabapentinoids have well-established efficacy for traditional neuropathic pain conditions.",
      "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 6,
+     "where": "Introduction",
+     "quote": "there is a fundamental unanimity among major international clinical practice guidelines in assigning first-line status to the gabapentinoids for the treatment of many of these disorders.",
+     "text": "Major international clinical practice guidelines assign first-line status to gabapentinoids for the treatment of many neuropathic pain disorders.",
+     "id": "F2",
      "second_hand": ""
     },
     {
      "passage": 2,
      "where": "Abstract",
      "quote": "These activities reduce the likelihood of central sensitization, which explains in part the efficacy of the gabapentinoids in the management of neuropathic pain.",
-     "text": "These activities reduce the likelihood of central sensitization, which explains in part the efficacy of the gabapentinoids in the management of neuropathic pain.",
-     "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 6,
-     "where": "Introduction",
-     "quote": "The calcium channel α-2-δ (CCα2δ) subunit ligands gabapentin and pregabalin play an increasingly important role in the post-opioid-centric and multimodal-focused era of pain management, with a primary role in the treatment of neuropathic pain.",
-     "text": "The calcium channel alpha-2-delta subunit ligands gabapentin and pregabalin play an increasingly important role in the post-opioid-centric and multimodal-focused era of pain management, with a primary role in the treatment of neuropathic pain.",
+     "text": "Gabapentinoids reduce the likelihood of central sensitization, which helps explain their efficacy in managing neuropathic pain.",
      "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Reports of a 1% population-level abuse prevalence stem from a single internet survey in the UK, and the vanishingly small adverse event outcomes data do not support such frequency.",
+     "text": "Data regarding the frequency of adverse outcomes are limited and do not support the findings of a single internet survey in the UK.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "A"
-  }
- ],
- "parts": [
-  {
-   "part": "short",
-   "text": "Yes. Gabapentin and pregabalin help with nerve pain. The sources do not speak of other nerve problems.",
-   "uses": [
-    "F1",
-    "F3"
-   ],
-   "rests_on": [
-    {
-     "label": "F1",
-     "ref": "mcanally_2020",
-     "where": "The Therapeutic Benefits of Gabapentinoids",
-     "quote": "the literature supports a well-established efficacy of gabapentinoids for traditional neuropathic pain indications, with numerous systematic reviews and meta-analyses demonstrating significant and superior benefit in these states.",
-     "sha": "19fcd613f42c8068"
-    },
-    {
-     "label": "F3",
-     "ref": "mcanally_2020",
-     "where": "Introduction",
-     "quote": "The calcium channel α-2-δ (CCα2δ) subunit ligands gabapentin and pregabalin play an increasingly important role in the post-opioid-centric and multimodal-focused era of pain management, with a primary role in the treatment of neuropathic pain.",
-     "sha": "9d5a5db535c5b751"
-    }
-   ]
   },
   {
-   "part": "but",
-   "text": "This rests on 1 review.",
-   "uses": [
-    "DA"
+   "read": "full",
+   "ref": {
+    "id": "aly_2021",
+    "type": "article-journal",
+    "title": "Targeting the endocannabinoid system for management of HIV-associated neuropathic pain: A systematic review",
+    "author": [
+     {
+      "family": "Aly",
+      "given": "Esraa"
+     },
+     {
+      "family": "Masocha",
+      "given": "Willias"
+     }
+    ],
+    "container-title": "IBRO Neuroscience Reports",
+    "issued": {
+     "date-parts": [
+      [
+       2021
+      ]
+     ]
+    },
+    "DOI": "10.1016/j.ibneur.2021.01.004",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-11-29",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-11-29"
+     }
+    },
+    "volume": "10",
+    "page": "109-118",
+    "PMCID": "PMC8211923"
+   },
+   "doi": "10.1016/j.ibneur.2021.01.004",
+   "pmcid": "PMC8211923",
+   "title": "Targeting the endocannabinoid system for management of HIV-associated neuropathic pain: A systematic review",
+   "year": 2021,
+   "journal": "IBRO neuroscience reports",
+   "kind": "other",
+   "people": true,
+   "near": 0.565,
+   "money": [
+    "The authors have no conflicts of interest."
    ],
-   "fixed": true,
-   "rests_on": [
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "All original research articles that evaluated the efficacy of molecules that modulate the endocannabinoid system (ECS) for the prevention and/or treatment of pain in HIV-NP animal models and patients with HIV-NP were included.",
+    "text": "a systematic review of molecules that modulate the endocannabinoid system for pain in HIV-associated neuropathic pain animal models and patients"
+   },
+   "findings": [
     {
-     "label": "DA",
-     "ref": "mcanally_2020",
+     "passage": 1,
      "where": "Abstract",
-     "quote": "In this targeted narrative review, we aim to disabuse pain physicians and other clinicians, pharmacists, and policymakers of both the positive and negative myths concerning gabapentinoid medications.",
-     "sha": "516fd95f7e7bedf5"
-    }
-   ]
-  },
-  {
-   "part": "how1",
-   "text": "Gabapentin and pregabalin have a primary role in treating nerve pain.",
-   "uses": [
-    "DA",
-    "F1",
-    "F3"
-   ],
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "mcanally_2020",
-     "where": "Abstract",
-     "quote": "In this targeted narrative review, we aim to disabuse pain physicians and other clinicians, pharmacists, and policymakers of both the positive and negative myths concerning gabapentinoid medications.",
-     "sha": "516fd95f7e7bedf5"
+     "quote": "Smoked cannabis has been reported to improve pain measures in patients with neuropathic pain.",
+     "text": "Smoked cannabis has been reported to improve pain measures in patients with neuropathic pain.",
+     "id": "F4",
+     "second_hand": ""
     },
     {
-     "label": "F1",
-     "ref": "mcanally_2020",
-     "where": "The Therapeutic Benefits of Gabapentinoids",
-     "quote": "the literature supports a well-established efficacy of gabapentinoids for traditional neuropathic pain indications, with numerous systematic reviews and meta-analyses demonstrating significant and superior benefit in these states.",
-     "sha": "19fcd613f42c8068"
+     "passage": 15,
+     "where": "Results › Preclinical studies › FAAH inhibitors",
+     "quote": "A FAAH inhibitor palmitoylallylamide (L-29) alleviated mechanical sensitivity induced by ddC and its effects were comparable to gabapentin, which is used in the management of NP.",
+     "text": "A FAAH inhibitor called palmitoylallylamide (L-29) alleviated mechanical sensitivity induced by ddC, and its effects were comparable to gabapentin in preclinical studies.",
+     "id": "F5",
+     "second_hand": ""
     },
     {
-     "label": "F3",
-     "ref": "mcanally_2020",
-     "where": "Introduction",
-     "quote": "The calcium channel α-2-δ (CCα2δ) subunit ligands gabapentin and pregabalin play an increasingly important role in the post-opioid-centric and multimodal-focused era of pain management, with a primary role in the treatment of neuropathic pain.",
-     "sha": "9d5a5db535c5b751"
+     "passage": 15,
+     "where": "Results › Preclinical studies › FAAH inhibitors",
+     "quote": "Two other FAAH inhibitors, URB597 and PF-3845, alleviated HIV-gp120-induced cold and tactile/mechanical allodynia with limited effects on mechanical hyperalgesia.",
+     "text": "Two other FAAH inhibitors, URB597 and PF-3845, alleviated HIV-gp120-induced cold and tactile/mechanical allodynia with limited effects on mechanical hyperalgesia in preclinical studies.",
+     "id": "F6",
+     "second_hand": ""
     }
    ],
-   "quote": "multimodal-focused era of pain management, with a primary role in the treatment of neuropathic pain",
-   "quote_ref": "mcanally_2020"
+   "limits": [],
+   "tag": "B"
   }
  ],
- "complete": true,
- "missing": "",
+ "parts": [],
+ "complete": false,
+ "missing": "nerve issues other than neuropathic pain",
  "wanted": [
   {
    "doi": "10.1016/j.neubiorev.2025.106209",
@@ -281,6 +300,14 @@
    "why": "no source that can be read gave a finding for this question (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-29",
+   "lane": 19,
+   "status": "published",
+   "why": "passed every gate",
+   "short": "Yes. Gabapentin and pregabalin help with nerve pain. The sources do not speak of other nerve problems.",
+   "complete": true
   }
  ],
  "looked": [
@@ -298,7 +325,20 @@
    "kind": "other",
    "at": "10.1016/j.ibneur.2021.01.004",
    "kept": 3,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "However, no studies that evaluated the effects of MAGL inhibitors on models of HIV-NP were found.",
+     "why": "no sentence"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "Various FAAH inhibitors have been tried in clinical trials for various types of pain but to our knowledge, none have progressed so far.",
+     "why": "no sentence"
+    }
+   ]
   },
   {
    "title": "Medications - non-steroidal anti-inflammatory drugs",
@@ -317,9 +357,21 @@
    "thrown": [
     {
      "kind": "finding",
-     "text": "A case report found that a combination of 2 g/day L-carnitine and 9 mg/day riboflavin for 7 months improved clinical symptoms and normalized complex I activity in a 6-year-old with myopathy and a pure",
-     "quote": "A case report found that a combination of 2 g/day L-carnitine and 9 mg/day riboflavin for 7 months improved clinical symptoms and normalized complex I activity in a 6-year-old with myopathy (associate",
+     "text": "Oral supplementation with 600 mg/day ALA for 6 months to 4 years was well tolerated in clinical trials of 233–509 people with diabetic polyneuropathy.",
+     "quote": "Oral supplementation with 600 mg/day ALA for 6 months to 4 years was well tolerated in clinical trials of 233–509 people with diabetic polyneuropathy",
      "why": "it holds an amount or a time between uses"
+    },
+    {
+     "kind": "finding",
+     "text": "A combination of 2 g/day L-carnitine and 9 mg/day riboflavin for 7 months improved clinical symptoms and normalized complex I activity in a 6-year-old with myopathy and a pure motor neuropathy.",
+     "quote": "a combination of 2 g/day L-carnitine and 9 mg/day riboflavin for 7 months improved clinical symptoms and normalized complex I activity in a 6-year-old with myopathy and a pure motor neuropathy",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "More studies are required to determine the safety of oral ALA supplementation for patients with primary mitochondrial disorders.",
+     "quote": "More studies are needed to address the safety of oral ALA supplementation in patients with PMDs.",
+     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   },
@@ -328,23 +380,23 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.nccih.nih.gov/health/sleep-disorders-and-complementary-health-approaches",
-   "kept": 1,
+   "kept": 0,
    "thrown": []
   }
  ],
  "plan": {
   "short": [
    "F1",
-   "F3"
+   "F2",
+   "F4"
   ],
   "direct": "Yes",
-  "but": [
-   "L1"
-  ],
+  "but": [],
   "how": [
    [
     "DA",
     "F1",
+    "F2",
     "F3"
    ],
    [
@@ -354,23 +406,53 @@
     "F6"
    ]
   ],
-  "unanswered": "human clinical evidence for non‑gabapentinoid medications"
+  "unanswered": "nerve issues other than neuropathic pain"
  },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how2",
+   "text": "In people with nerve pain, smoked cannabis has been reported to improve pain measures. In preclinical studies [tests in labs or animals], a FAAH inhibitor called palmitoylallylamide (L-29) and two others, URB597 and PF-3845, helped with certain types of pain sensitivity.",
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "aly_2021",
+     "where": "Abstract",
+     "quote": "Smoked cannabis has been reported to improve pain measures in patients with neuropathic pain.",
+     "sha": "61ec1bcbf9210728"
+    },
+    {
+     "label": "F5",
+     "ref": "aly_2021",
+     "where": "Results › Preclinical studies › FAAH inhibitors",
+     "quote": "A FAAH inhibitor palmitoylallylamide (L-29) alleviated mechanical sensitivity induced by ddC and its effects were comparable to gabapentin, which is used in the management of NP.",
+     "sha": "6e25ad8c661883b3"
+    },
+    {
+     "label": "F6",
+     "ref": "aly_2021",
+     "where": "Results › Preclinical studies › FAAH inhibitors",
+     "quote": "Two other FAAH inhibitors, URB597 and PF-3845, alleviated HIV-gp120-induced cold and tactile/mechanical allodynia with limited effects on mechanical hyperalgesia.",
+     "sha": "6e25ad8c661883b3"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: too long (41 words)"
+  }
+ ],
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.1037,
-   "but": 0.9403,
-   "how1": 0.8694,
-   "how2": 0.9817
+   "short": 0.6101,
+   "but": 0.0165,
+   "how1": 0.7126
   },
   "scores_quotes_alone": {
-   "short": 0.0322,
-   "but": 0.9783,
-   "how1": 0.5998,
-   "how2": 0.9746
+   "short": 0.3768,
+   "but": 0.0089,
+   "how1": 0.3616
   }
  },
  "tries": [
@@ -380,7 +462,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes. The review says gabapentin and pregabalin help nerve pain, and that good studies back this up. These two medicines are the main ones it covers for nerve pain. The sources do not speak of other nerve problems.",
+     "text": "Yes, certain medications can help with nerve pain. Gabapentinoids [medicines like gabapentin or pregabalin] are used as a first choice for many nerve pain disorders.",
      "rests_on": [
       {
        "label": "F1",
@@ -390,10 +472,10 @@
        "sha": "19fcd613f42c8068"
       },
       {
-       "label": "F3",
+       "label": "F2",
        "ref": "mcanally_2020",
        "where": "Introduction",
-       "quote": "The calcium channel α-2-δ (CCα2δ) subunit ligands gabapentin and pregabalin play an increasingly important role in the post-opioid-centric and multimodal-focused era of pain management, with a primary role in the treatment of neuropathic pain.",
+       "quote": "there is a fundamental unanimity among major international clinical practice guidelines in assigning first-line status to the gabapentinoids for the treatment of many of these disorders.",
        "sha": "9d5a5db535c5b751"
       }
      ],
@@ -401,23 +483,7 @@
     },
     {
      "part": "but",
-     "text": "The sources on HIV-linked nerve pain come from animal experiments, and no FAAH inhibitor has moved through clinical trials for pain, so those results may not carry over to people.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "aly_2021",
-       "where": "Concluding remarks and opinion",
-       "quote": "Various FAAH inhibitors have been tried in clinical trials for various types of pain but to our knowledge, none have progressed so far.",
-       "sha": "ec5895cf55eabab7"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The review abstract says the included research covered both animal models and patients, not only animal experiments. It says FAAH inhibitors were tried in clinical trials for various types of pain but had not progressed further, not that no"
-    },
-    {
-     "part": "how1",
-     "text": "In a targeted review of the medicines gabapentin and pregabalin, the authors aimed to correct myths about them in pain doctors, pharmacists and policymakers.",
+     "text": "The information comes from a review of existing research rather than new clinical trials.",
      "rests_on": [
       {
        "label": "DA",
@@ -427,53 +493,20 @@
        "sha": "516fd95f7e7bedf5"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "Sentence discusses the nature of the source (that the information comes from a review) rather than the study findings, which the editor note says is not allowed."
     },
     {
-     "part": "how2",
-     "text": "The review says gabapentin and pregabalin have well-established benefit for nerve pain, shown in many reviews and meta-analyses, and have a main role in treating nerve pain.",
+     "part": "how1",
+     "text": "Gabapentinoids reduce the chance of central sensitization [where the nervous system stays in a state of high reactivity], which helps manage nerve pain.",
      "rests_on": [
-      {
-       "label": "F1",
-       "ref": "mcanally_2020",
-       "where": "The Therapeutic Benefits of Gabapentinoids",
-       "quote": "the literature supports a well-established efficacy of gabapentinoids for traditional neuropathic pain indications, with numerous systematic reviews and meta-analyses demonstrating significant and superior benefit in these states.",
-       "sha": "19fcd613f42c8068"
-      },
       {
        "label": "F3",
        "ref": "mcanally_2020",
-       "where": "Introduction",
-       "quote": "The calcium channel α-2-δ (CCα2δ) subunit ligands gabapentin and pregabalin play an increasingly important role in the post-opioid-centric and multimodal-focused era of pain management, with a primary role in the treatment of neuropathic pain.",
-       "sha": "9d5a5db535c5b751"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "In a systematic review of research on HIV-linked nerve pain, the authors included animal studies and studies in patients.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "aly_2021",
        "where": "Abstract",
-       "quote": "All original research articles that evaluated the efficacy of molecules that modulate the endocannabinoid system (ECS) for the prevention and/or treatment of pain in HIV-NP animal models and patients with HIV-NP were included.",
-       "sha": "61ec1bcbf9210728"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how4",
-     "text": "In animals, the FAAH inhibitor palmitoylallylamide (L-29) eased sensitivity to touch caused by ddC, with effects comparable to gabapentin.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "aly_2021",
-       "where": "Results › Preclinical studies › FAAH inhibitors",
-       "quote": "A FAAH inhibitor palmitoylallylamide (L-29) alleviated mechanical sensitivity induced by ddC and its effects were comparable to gabapentin, which is used in the management of NP.",
-       "sha": "6e25ad8c661883b3"
+       "quote": "These activities reduce the likelihood of central sensitization, which explains in part the efficacy of the gabapentinoids in the management of neuropathic pain.",
+       "sha": "880d09f2f7c60a1f"
       }
      ],
      "ok": true
@@ -481,65 +514,7 @@
    ]
   }
  ],
- "dropped": [
-  {
-   "try": 3,
-   "part": "but",
-   "text": "No FAAH inhibitors have progressed through clinical trials for pain.",
-   "rests_on": [
-    {
-     "label": "L1",
-     "ref": "aly_2021",
-     "where": "Concluding remarks and opinion",
-     "quote": "Various FAAH inhibitors have been tried in clinical trials for various types of pain but to our knowledge, none have progressed so far.",
-     "sha": "ec5895cf55eabab7"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The passage says that, to the review authors’ knowledge, none had progressed so far. The sentence leaves out that qualification and states the conclusion more certainly."
-  },
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "In animal models, FAAH inhibitors reduced pain sensitivity.",
-   "rests_on": [
-    {
-     "label": "DB",
-     "ref": "aly_2021",
-     "where": "Abstract",
-     "quote": "All original research articles that evaluated the efficacy of molecules that modulate the endocannabinoid system (ECS) for the prevention and/or treatment of pain in HIV-NP animal models and patients with HIV-NP were included.",
-     "sha": "61ec1bcbf9210728"
-    },
-    {
-     "label": "F4",
-     "ref": "aly_2021",
-     "where": "Results › Preclinical studies › FAAH inhibitors",
-     "quote": "A FAAH inhibitor palmitoylallylamide (L-29) alleviated mechanical sensitivity induced by ddC and its effects were comparable to gabapentin, which is used in the management of NP.",
-     "sha": "6e25ad8c661883b3"
-    },
-    {
-     "label": "F5",
-     "ref": "aly_2021",
-     "where": "Results › Preclinical studies › FAAH inhibitors",
-     "quote": "Two other FAAH inhibitors, URB597 and PF-3845, alleviated HIV-gp120-induced cold and tactile/mechanical allodynia with limited effects on mechanical hyperalgesia.",
-     "sha": "6e25ad8c661883b3"
-    },
-    {
-     "label": "F6",
-     "ref": "aly_2021",
-     "where": "Results › Preclinical studies › COX and LOX inhibitors",
-     "quote": "The IPM combination alleviated both mechanical allodynia and thermal hyperalgesia induced by ddC.",
-     "sha": "845b6fbcdb6b7d7b"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The passage reports specific FAAH inhibitors alleviating particular induced sensitivities or forms of allodynia in HIV-NP animal models, with limited effects on mechanical hyperalgesia. The sentence generalizes this to FAAH inhibitors reduc"
-  }
- ],
- "with_checked": {
-  "differs": [],
-  "same": []
- },
+ "soft": "the writer's reply was not in the form asked for",
  "place": {
   "home": "facts",
   "also": [],
