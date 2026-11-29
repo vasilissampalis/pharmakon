@@ -18,138 +18,233 @@
   "cannabis"
  ],
  "made": {
-  "on": "2026-11-21",
+  "on": "2026-11-29",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "groq:openai/gpt-oss-120b",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3-flash-preview",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
-   "writer_2": "groq:qwen/qwen3.8-27b",
-   "also2_else": "gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader": "openrouter:openai/gpt-oss-120b",
+   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "checker": "openrouter:openai/gpt-6-luna",
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "openrouter:openai/gpt-oss-120b",
    "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "44866193269",
+  "run": "46229633138",
   "read_seconds": 100,
   "from": {
-   "papers": 1,
+   "papers": 2,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 100
+  "seconds": 185
  },
  "status": "none",
- "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (2 source(s) could not be fetched just now, 2 of them for want of time: tried again in the next run)",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
-  "time": "2 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "3 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 0 official page(s), 0 paper(s) read in summary only"
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-120b read from there",
+  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how2: its source says “findings indicate”: keep the source's own hedge (that research suggests it), not as a thing known)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.53, but 0.98, how1 0.55, how3 0.95",
+  "check": "short: NOT accepted: The passage reports a dose-response relationship between MDMA use and APS alongside cannabis use, but it does not say increasing MDMA use leads to higher APS; that would make the association causal.; but: NOT accepted: it is about something else than the short answer (Sentence 1 directly addresses what may happen with combined MDMA and cannabis use. Sentence 2 concerns the inability to study MDMA use independently of cannabis, rather than limiting the claim about combined use.); how1: NOT accepted: The passage says the study examined associations; it does not state that it found the link.; how3: NOT accepted: The passage says MDMA and cannabis use were associated with increased serotonin receptor sensitivity, not that their use may cause that increase."
  },
  "sources": [
   {
    "read": "full",
    "ref": {
-    "id": "elliott_2019",
+    "id": "weinstein_2023",
     "type": "article-journal",
-    "title": "Polysubstance use patterns and novel synthetics: A cluster analysis from three U.S. cities",
+    "title": "A brain imaging study of dopamine receptor D2 availability in cannabis dependent users after recovery from cannabis-induced psychosis",
     "author": [
      {
-      "family": "Elliott",
-      "given": "Luther"
-     },
-     {
-      "family": "Haddock",
-      "given": "Christopher Keith"
-     },
-     {
-      "family": "Campos",
-      "given": "Stephanie"
-     },
-     {
-      "family": "Benoit",
-      "given": "Ellen"
+      "family": "Weinstein",
+      "given": "Aviv M."
      }
     ],
-    "container-title": "PLOS ONE",
+    "container-title": "Frontiers in Psychiatry",
     "issued": {
      "date-parts": [
       [
-       2019
+       2023
       ]
      ]
     },
-    "DOI": "10.1371/journal.pone.0225273",
+    "DOI": "10.3389/fpsyt.2023.1230760",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-21",
+     "verified_on": "2026-11-29",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-21"
+      "checked_on": "2026-11-29"
      }
     },
     "volume": "14",
-    "issue": "12",
-    "number": "e0225273",
-    "PMCID": "PMC6890248"
+    "number": "1230760",
+    "PMCID": "PMC10641483"
    },
-   "doi": "10.1371/journal.pone.0225273",
-   "pmcid": "PMC6890248",
-   "title": "Polysubstance use patterns and novel synthetics: A cluster analysis from three U.S. cities",
-   "year": 2019,
-   "journal": "PloS one",
+   "doi": "10.3389/fpsyt.2023.1230760",
+   "pmcid": "PMC10641483",
+   "title": "A brain imaging study of dopamine receptor D2 availability in cannabis dependent users after recovery from cannabis-induced psychosis",
+   "year": 2023,
+   "journal": "Frontiers in psychiatry",
    "kind": "other",
    "people": true,
-   "near": 0.617,
+   "near": 0.67,
    "money": [
-    "This work was funded solely by research grant R01DA035887 from the National Institute on Drug Abuse awarded to principal investigator, EB. The funder had no role in study design, data collection and analysis, decision to publish, or preparation of the manuscript."
+    "The study was funded by a grant from the Israeli Anti-Drug Authority to AW.",
+    "The author declares that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest."
    ],
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "To explore how synthetic substance use relates to other forms of use, this paper presents an analysis of polysubstance use among a sample of 676 people who use illicit substances in the United States.",
-    "text": "an analysis of polysubstance use among a sample of 676 people who use illicit substances in the United States"
+    "quote": "This study was to evaluate dopamine receptor D2 availability in the striatum (caudate/putamen) in recently abstinent cannabis dependent users after recovery from psychosis in comparison with abstinent MDMA “ecstasy” abusers and healthy control participants.",
+    "text": "Cross‑sectional brain imaging comparison of abstinent cannabis‑induced psychosis patients, abstinent MDMA users, and healthy controls"
    },
    "findings": [
     {
-     "passage": 18,
-     "where": "Results › Prevalence rates of poly drug use",
-     "quote": "For those reporting using two drugs in the past 30 days, the most common were cannabis (52.2%) and molly (36.8%)",
-     "text": "For those reporting using two drugs in the past 30 days, the most common were cannabis (52.2%) and molly (36.8%).",
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Cannabis abstinent users who were treated for cannabis‑induced psychotic episodes showed no difference in dopamine D2 receptor availability in the caudate compared with abstinent MDMA “ecstasy” abusers and healthy control participants.",
+     "text": "People who use cannabis after recovering from cannabis‑induced psychosis have the same dopamine D2 receptor availability as people who use MDMA and as healthy people.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 18,
-     "where": "Results › Prevalence rates of poly drug use",
-     "quote": "For those reporting two drugs in the past 12 months, the most common were cannabis (38.1%) and molly (36.4%).",
-     "text": "For those reporting two drugs in the past 12 months, the most common were cannabis (38.1%) and molly (36.4%).",
+     "passage": 40,
+     "where": "Conclusion",
+     "quote": "This study showed no difference in dopamine D2 receptor availability in the caudate between the abstinent cannabis users after recovery from cannabis‑induced psychosis, abstinent MDMA “ecstasy” abusers and healthy control participants indicating minimal effects of cannabis‑induced psychosis and chronic MDMA “ecstasy” abuse on dopamine reward mechanisms.",
+     "text": "People who use cannabis after recovering from cannabis‑induced psychosis and people who use MDMA both show minimal effects on dopamine reward mechanisms.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 21,
-     "where": "Results › Cluster analysis of drug use",
-     "quote": "Molly and cannabis use were related for both time periods as were crack, cocaine, and heroin.",
-     "text": "Molly and cannabis use were related for both time periods as were crack, cocaine, and heroin.",
+     "passage": 12,
+     "where": "Procedure › Abstinent cannabis users who recovered from cannabis-induced psychosis",
+     "quote": "Five of them have also occasionally used psycho‑stimulants such as MDMA, LSD and psilocybin but according to self‑reports, they have not used psycho‑stimulants during the month before their psychosis.",
+     "text": "People who use cannabis sometimes also use MDMA occasionally, but they did not use MDMA in the month before their psychosis.",
      "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 39,
+     "where": "Discussion › Limitations",
+     "quote": "First, this study is a cross‑sectional study hence it is not possible to ascertain directly recovery from cannabis induced psychosis and the effects of medication on the brain’s dopamine D2 receptor availability.",
+     "text": "The study cannot directly determine the effects of medication on dopamine D2 receptor availability because it is cross‑sectional.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "wiedmann_2022",
+    "type": "article-journal",
+    "title": "Attenuated psychotic symptoms in adolescents with chronic cannabis and MDMA use",
+    "author": [
+     {
+      "family": "Wiedmann",
+      "given": "Melina"
+     },
+     {
+      "family": "Kuitunen-Paul",
+      "given": "Sören"
+     },
+     {
+      "family": "Basedow",
+      "given": "Lukas A."
+     },
+     {
+      "family": "Roessner",
+      "given": "Veit"
+     },
+     {
+      "family": "Golub",
+      "given": "Yulia"
+     }
+    ],
+    "container-title": "Frontiers in Psychiatry",
+    "issued": {
+     "date-parts": [
+      [
+       2022
+      ]
+     ]
+    },
+    "DOI": "10.3389/fpsyt.2021.696133",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-11-29",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-11-29"
+     }
+    },
+    "volume": "12",
+    "number": "696133",
+    "PMCID": "PMC8814345"
+   },
+   "doi": "10.3389/fpsyt.2021.696133",
+   "pmcid": "PMC8814345",
+   "title": "Attenuated Psychotic Symptoms in Adolescents With Chronic Cannabis and MDMA Use",
+   "year": 2021,
+   "journal": "Frontiers in psychiatry",
+   "kind": "other",
+   "people": true,
+   "near": 0.66,
+   "money": [
+    "This study was funded by the Sächsische Aufbaubank-Förderbank (Grant 100362999 to YG).",
+    "SK-P reports personal fees during the past 36 months from Mabuse Verlag, and a one-time lecture honoraria from a consortium of conference sponsors (Janssen-Cilag, Lilly Germany, Novartis Pharma, Pfizer Pharma). VR has received payment for consulting and writing activities from Lilly, Novartis, and Shire Pharmaceuticals, lecture honoraria from Lilly, Novartis, Shire Pharmaceuticals/Takeda, and Medice Pharma, and support for research from Shire Pharmaceuticals/Takeda and Novartis. He has carried out or is currently carrying out clinical trials in cooperation with the Novartis, Shire Pharmaceuticals/Takeda, Servier and Otsuka companies. The remaining authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest."
+   ],
+   "design": {
+    "passage": 2,
+    "where": "Abstract",
+    "quote": "We analyzed retrospective self-reports on APS (Prodromal Questionnaire, PQ-16) and amount of cannabis and MDMA use in n = 46 adolescent psychiatry outpatients with SUD.",
+    "text": "Retrospective self‑report study of adolescent psychiatry outpatients with substance‑use disorder"
+   },
+   "findings": [
+    {
+     "passage": 28,
+     "where": "Discussion",
+     "quote": "Our findings indicate a dose-response relationship between APS and MDMA use additional to cannabis use.",
+     "text": "Increasing MDMA use in addition to cannabis leads to higher attenuated psychotic symptoms in a dose‑response manner.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 34,
+     "where": "Discussion",
+     "quote": "MDMA and cannabis use have been associated with increased serotonin receptor sensitivity and this could increase the risk of psychosis.",
+     "text": "Combined MDMA and cannabis use may raise the risk of psychosis by increasing serotonin receptor sensitivity.",
+     "id": "F5",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 39,
+     "where": "Limitations",
+     "quote": "Third, we were not able to include participants that used MDMA exclusively. Therefore, we could not investigate the effect of MDMA use on APS independently from additional cannabis consume.",
+     "text": "The study did not include people who used only MDMA, so the independent effect of MDMA on APS could not be examined.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
+   "tag": "B"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "non‑psychotic physiological and subjective effects",
  "wanted": [
   {
    "doi": "10.2174/1874473711104020081",
@@ -182,6 +277,14 @@
    "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (3 source(s) could not be fetched just now, 3 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-21",
+   "lane": 19,
+   "status": "none",
+   "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (2 source(s) could not be fetched just now, 2 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -190,7 +293,7 @@
    "read": "full",
    "kind": "other",
    "at": "10.3389/fpsyt.2023.1230760",
-   "kept": 0,
+   "kept": 3,
    "thrown": []
   },
   {
@@ -198,29 +301,365 @@
    "read": "full",
    "kind": "other",
    "at": "10.3389/fpsyt.2021.696133",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
-  },
-  {
-   "title": "E-cigarettes may serve as a gateway to conventional cigarettes and other addictive drugs",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3389/adar.2023.11345",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
-  },
-  {
-   "title": "Polysubstance use patterns and novel synthetics: A cluster analysis from three U.S. cities",
-   "read": "full",
-   "kind": "other",
-   "at": "10.1371/journal.pone.0225273",
-   "kept": 3,
-   "thrown": []
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Higher MDMA use together with cannabis is strongly associated with more attenuated psychotic symptoms in adolescents.",
+     "quote": "Average amount of past year MDMA use additional to cannabis use showed the strongest relationship with APS (r = 0.68, p < 0.001; see).",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "finding",
+     "text": "MDMA may increase attenuated psychotic symptoms even when cannabis is not used.",
+     "quote": "MDMA use on the other hand, might be a risk factor for APS independent of cannabis use and trauma history.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "It is unclear whether the link between MDMA use and APS is due to polysubstance use overall.",
+     "quote": "Further, it remains unclear if the association between additional MDMA use and APS in our study can be traced back to polysubstance use in general, which is up to future studies to examine.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   }
  ],
- "soft": "a source could not be fetched",
+ "plan": {
+  "short": [
+   "F4",
+   "F5"
+  ],
+  "direct": "",
+  "but": [
+   "L2"
+  ],
+  "how": [
+   [
+    "DB",
+    "F4",
+    "F5"
+   ]
+  ],
+  "unanswered": "non‑psychotic physiological and subjective effects"
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Combined MDMA and cannabis use may raise psychosis risk and lead to higher attenuated psychotic symptoms. Increasing MDMA use with cannabis leads to higher symptoms.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "wiedmann_2022",
+       "where": "Discussion",
+       "quote": "Our findings indicate a dose-response relationship between APS and MDMA use additional to cannabis use.",
+       "sha": "ee79dc2917a01c47"
+      },
+      {
+       "label": "F5",
+       "ref": "wiedmann_2022",
+       "where": "Discussion",
+       "quote": "MDMA and cannabis use have been associated with increased serotonin receptor sensitivity and this could increase the risk of psychosis.",
+       "sha": "3af13014a977e7fd"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: its source says “findings indicate”: keep the source's own hedge (that research suggests it), not as a thing known"
+    },
+    {
+     "part": "but",
+     "text": "The study did not include people who used only MDMA.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "wiedmann_2022",
+       "where": "Limitations",
+       "quote": "Third, we were not able to include participants that used MDMA exclusively. Therefore, we could not investigate the effect of MDMA use on APS independently from additional cannabis consume.",
+       "sha": "18c765516db65e01"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "A retrospective self-report study of 46 adolescent psychiatry outpatients with substance-use disorder.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "wiedmann_2022",
+       "where": "Abstract",
+       "quote": "We analyzed retrospective self-reports on APS (Prodromal Questionnaire, PQ-16) and amount of cannabis and MDMA use in n = 46 adolescent psychiatry outpatients with SUD.",
+       "sha": "79b8c316be1c2b8f"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Findings indicate a dose-response relationship between symptoms and MDMA use with cannabis.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "wiedmann_2022",
+       "where": "Discussion",
+       "quote": "Our findings indicate a dose-response relationship between APS and MDMA use additional to cannabis use.",
+       "sha": "ee79dc2917a01c47"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "MDMA and cannabis use may increase serotonin receptor sensitivity.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "wiedmann_2022",
+       "where": "Discussion",
+       "quote": "MDMA and cannabis use have been associated with increased serotonin receptor sensitivity and this could increase the risk of psychosis.",
+       "sha": "3af13014a977e7fd"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Combined MDMA and cannabis use can raise the risk of psychosis. Increasing MDMA use with cannabis leads to higher psychotic symptoms.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "wiedmann_2022",
+       "where": "Discussion",
+       "quote": "Our findings indicate a dose-response relationship between APS and MDMA use additional to cannabis use.",
+       "sha": "ee79dc2917a01c47"
+      },
+      {
+       "label": "F5",
+       "ref": "wiedmann_2022",
+       "where": "Discussion",
+       "quote": "MDMA and cannabis use have been associated with increased serotonin receptor sensitivity and this could increase the risk of psychosis.",
+       "sha": "3af13014a977e7fd"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: its source says “findings indicate”: keep the source's own hedge (that research suggests it), not as a thing known"
+    },
+    {
+     "part": "but",
+     "text": "The study did not include people who used only MDMA.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "wiedmann_2022",
+       "where": "Limitations",
+       "quote": "Third, we were not able to include participants that used MDMA exclusively. Therefore, we could not investigate the effect of MDMA use on APS independently from additional cannabis consume.",
+       "sha": "18c765516db65e01"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "A retrospective self-report study of 46 adolescent psychiatry outpatients with substance-use disorder found this link.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "wiedmann_2022",
+       "where": "Abstract",
+       "quote": "We analyzed retrospective self-reports on APS (Prodromal Questionnaire, PQ-16) and amount of cannabis and MDMA use in n = 46 adolescent psychiatry outpatients with SUD.",
+       "sha": "79b8c316be1c2b8f"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "The study found a dose-response relationship between psychotic symptoms and MDMA use with cannabis.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "wiedmann_2022",
+       "where": "Discussion",
+       "quote": "Our findings indicate a dose-response relationship between APS and MDMA use additional to cannabis use.",
+       "sha": "ee79dc2917a01c47"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: its source says “findings indicate”: keep the source's own hedge (that research suggests it), not as a thing known"
+    },
+    {
+     "part": "how3",
+     "text": "MDMA and cannabis use may increase serotonin receptor sensitivity, raising psychosis risk.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "wiedmann_2022",
+       "where": "Discussion",
+       "quote": "MDMA and cannabis use have been associated with increased serotonin receptor sensitivity and this could increase the risk of psychosis.",
+       "sha": "3af13014a977e7fd"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Combined MDMA and cannabis use may raise the risk of psychosis, and increasing MDMA use leads to higher attenuated psychotic symptoms.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "wiedmann_2022",
+       "where": "Discussion",
+       "quote": "Our findings indicate a dose-response relationship between APS and MDMA use additional to cannabis use.",
+       "sha": "ee79dc2917a01c47"
+      },
+      {
+       "label": "F5",
+       "ref": "wiedmann_2022",
+       "where": "Discussion",
+       "quote": "MDMA and cannabis use have been associated with increased serotonin receptor sensitivity and this could increase the risk of psychosis.",
+       "sha": "3af13014a977e7fd"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage reports a dose-response relationship between MDMA use and APS alongside cannabis use, but it does not say increasing MDMA use leads to higher APS; that would make the association causal."
+    },
+    {
+     "part": "but",
+     "text": "The study did not include people who used only MDMA.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "wiedmann_2022",
+       "where": "Limitations",
+       "quote": "Third, we were not able to include participants that used MDMA exclusively. Therefore, we could not investigate the effect of MDMA use on APS independently from additional cannabis consume.",
+       "sha": "18c765516db65e01"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (Sentence 1 directly addresses what may happen with combined MDMA and cannabis use. Sentence 2 concerns the inability to study MDMA use independently of cannabis, rather than limiting the claim about combined use.)"
+    },
+    {
+     "part": "how1",
+     "text": "A retrospective self-report study of 46 adolescent psychiatry outpatients with substance-use disorder found this link.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "wiedmann_2022",
+       "where": "Abstract",
+       "quote": "We analyzed retrospective self-reports on APS (Prodromal Questionnaire, PQ-16) and amount of cannabis and MDMA use in n = 46 adolescent psychiatry outpatients with SUD.",
+       "sha": "79b8c316be1c2b8f"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says the study examined associations; it does not state that it found the link."
+    },
+    {
+     "part": "how3",
+     "text": "MDMA and cannabis use may increase serotonin receptor sensitivity, raising the risk of psychosis.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "wiedmann_2022",
+       "where": "Discussion",
+       "quote": "MDMA and cannabis use have been associated with increased serotonin receptor sensitivity and this could increase the risk of psychosis.",
+       "sha": "3af13014a977e7fd"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says MDMA and cannabis use were associated with increased serotonin receptor sensitivity, not that their use may cause that increase."
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "MDMA use additional to cannabis use was associated with higher attenuated psychotic symptoms.",
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "wiedmann_2022",
+     "where": "Discussion",
+     "quote": "Our findings indicate a dose-response relationship between APS and MDMA use additional to cannabis use.",
+     "sha": "ee79dc2917a01c47"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: its source says “findings indicate”: keep the source's own hedge (that research suggests it), not as a thing known"
+  },
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "A retrospective self-report study of 46 adolescent psychiatry outpatients with substance-use disorder found this link.",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "wiedmann_2022",
+     "where": "Abstract",
+     "quote": "We analyzed retrospective self-reports on APS (Prodromal Questionnaire, PQ-16) and amount of cannabis and MDMA use in n = 46 adolescent psychiatry outpatients with SUD.",
+     "sha": "79b8c316be1c2b8f"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage says the study examined associations; it does not state that it found the link."
+  },
+  {
+   "try": 3,
+   "part": "how3",
+   "text": "MDMA and cannabis use may increase serotonin receptor sensitivity, raising the risk of psychosis.",
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "wiedmann_2022",
+     "where": "Discussion",
+     "quote": "MDMA and cannabis use have been associated with increased serotonin receptor sensitivity and this could increase the risk of psychosis.",
+     "sha": "3af13014a977e7fd"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage says MDMA and cannabis use were associated with increased serotonin receptor sensitivity, not that their use may cause that increase."
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.5347,
+   "but": 0.9847,
+   "how1": 0.5512,
+   "how3": 0.9502
+  },
+  "scores_quotes_alone": {
+   "short": 0.0713,
+   "but": 0.98,
+   "how1": 0.2867,
+   "how3": 0.7566
+  }
+ },
  "place": {
   "home": "interactions",
   "also": [
