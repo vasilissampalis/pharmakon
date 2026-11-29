@@ -17,15 +17,17 @@
  "made": {
   "on": "2026-11-29",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "reader": "groq:openai/gpt-oss-20b",
+   "writer": "gemini:gemma-4-26b-a4b-it",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "openrouter:openai/gpt-oss-120b",
+   "planner": "gemini:gemma-4-31b-it",
+   "also1": "gemini:gemma-4-31b-it",
+   "team": "team Z",
+   "reader_2": "gemini:gemini-3.1-flash-lite",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
    "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "46215577551",
+  "run": "46216419790",
   "read_seconds": 100,
   "from": {
    "papers": 2,
@@ -33,16 +35,15 @@
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 158
+  "seconds": 244
  },
  "status": "none",
- "why": "no draft passed: broken at try 3: short: words that are not person-first (“misuse”); how1: words that are not person-first (“misuse”); how2: words that are not person-first (“abuse”)",
+ "why": "no draft passed: the form was wrong: no JSON",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-120b read from there",
-  "read": "4 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-20b read from there",
+  "read": "4 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes, gabapentin can cause feelings of relaxation, calmness, and euphoria, and using it with other drugs or alcohol increases the risk of overdose and death.”: The passages do not say that combining gabapentin with any other drug or with alcohol increases overdose and death risk. Th",
-  "rules": "broken at try 3: short: words that are not person-first (“misuse”); how1: words that are not person-first (“misuse”); how2: words that are not person-first (“abuse”)"
+  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8055) try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 7595)"
  },
  "sources": [
   {
@@ -94,24 +95,40 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "The current work is targeted to review the risks of gabapentin misuse, its potential interactions with other drugs, side effects and use contraindications.",
-    "text": "Review of gabapentin misuse, side effects, interactions and contraindications"
+    "text": "Review paper summarizing gabapentin misuse, interactions, side effects and contraindications"
    },
    "findings": [
     {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "The main reasons for gabapentin misuse are as follows: getting high, alleviating opioid withdrawal symptoms and potentiating methadone effects.",
+     "text": "People who use gabapentin can get a high from it.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
      "passage": 52,
      "where": "General conclusions › Summary of conclusions",
-     "quote": "The main reasons for gabapentin misuse are getting “high”, alleviating opioid withdrawal and potentiating methadone.",
-     "text": "People who misuse gabapentin do so to get high.",
-     "id": "F1",
+     "quote": "The prevalence of problems related to gabapentin use ranges from 1.1% to 19%. Gabapentin inadequate use can lead to toxicity and mortality.",
+     "text": "In one survey, gabapentin misuse was reported in 1.1% to 19% of users, and inadequate use can lead to toxicity and mortality.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 47,
+     "where": "General conclusions › Conclusions about the side effects caused by gabapentin",
+     "quote": "Some of the side effects related to gabapentin are teratogenicity, hypoventilation, respiratory failure, deficits in visual field, myopathy, self-harm behavior, suicidal behavior, mitochondrial toxicity, somnolence, dizziness and asthenia.",
+     "text": "In one laboratory, gabapentin can cause hypoventilation and respiratory failure, among other side effects.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 53,
-     "where": "General conclusions › Summary of conclusions",
-     "quote": "it seems necessary to conduct more studies with larger sample sizes for confirming these effects.",
-     "text": "More studies with larger sample sizes are needed to confirm the reported effects.",
+     "passage": 19,
+     "where": "Problems related to misuse, abuse or dependence on gabapentin",
+     "quote": "A total of 86 gabapentin fatalities were found, and the majority consisted of a combination of gabapentin and opioids.",
+     "text": "The fatalities reported were mostly in combination with opioids, not with gabapentin alone.",
      "id": "L1",
      "second_hand": ""
     }
@@ -178,30 +195,14 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "This review summarizes current evidence on the abuse and misuse of the gabapentinoids pregabalin and gabapentin.",
-    "text": "review of abuse and misuse of gabapentinoids, analyzing pharmacovigilance, register, survey, clinical and forensic studies"
+    "text": "Review of current evidence on gabapentinoid abuse and misuse"
    },
    "findings": [
     {
-     "passage": 10,
-     "where": "Results › Clinical and Epidemiological Studies",
-     "quote": "the proportion of reports with a fatal outcome was more frequent in gabapentin reports compared with pregabalin reports (0.095% vs 0.023%).",
-     "text": "Gabapentin misuse carries a higher fatal outcome proportion (0.095%) than pregabalin misuse.",
-     "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "individuals with a history of psychiatric disorders or substance use disorder seem to be at high risk.",
-     "text": "People with psychiatric disorders or substance use disorder are at high risk of gabapentin misuse.",
-     "id": "F3",
-     "second_hand": "Studies found that gabapentinoids are abused and misused and that individuals with a history of psychiatric disorders or substance use disorder seem to be at high risk."
-    },
-    {
-     "passage": 25,
-     "where": "Discussion",
-     "quote": "A lifetime prevalence of misuse of 1.1% for gabapentin and 0.5% for pregabalin was also observed in a UK online survey performed by a global market research company.",
-     "text": "In one survey, 1.1% of people reported lifetime gabapentin misuse.",
+     "passage": 15,
+     "where": "Results › Indications of Abuse/Non-Medical Use in Surveys/Questionnaires",
+     "quote": "Participants took gabapentin with other drugs including buprenorphine, opioids, cocaine, and caffeine to produce desired effects such as muscle relaxation, pain reduction, sleep, sensation of drunkenness, and euphoria.",
+     "text": "People who use gabapentin with other drugs can experience a sensation of drunkenness and euphoria.",
      "id": "F4",
      "second_hand": ""
     }
@@ -261,6 +262,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-29",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: broken at try 3: short: words that are not person-first (“misuse”); how1: words that are not person-first (“misuse”); how2: words that are not person-first (“abuse”)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -269,24 +278,12 @@
    "read": "full",
    "kind": "review",
    "at": "10.2147/jep.s124391",
-   "kept": 1,
+   "kept": 3,
    "thrown": [
     {
-     "kind": "finding",
-     "text": "Inadequate use of gabapentin can cause toxic effects and death.",
-     "quote": "Gabapentin inadequate use can lead to toxicity and mortality.",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "finding",
-     "text": "Eighty‑six gabapentin‑related deaths were reported, most involving gabapentin together with opioids.",
-     "quote": "A total of 86 gabapentin fatalities were found, and the majority consisted of a combination of gabapentin and opioids.",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "finding",
-     "text": "Problems linked to gabapentin use occur in 1.1% to 19% of people.",
-     "quote": "The prevalence of problems related to gabapentin use ranges from 1.1% to 19%.",
+     "kind": "limit",
+     "text": "The prevalence estimates vary widely, indicating uncertainty about the exact risk level.",
+     "quote": "The prevalence of problems related to gabapentin use ranges from 1.1% to 19%. Gabapentin inadequate use can lead to toxicity and mortality.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -296,12 +293,30 @@
    "read": "full",
    "kind": "review",
    "at": "10.1007/s40264-020-00985-6",
-   "kept": 3,
+   "kept": 1,
    "thrown": [
     {
      "kind": "finding",
-     "text": "People who use gabapentin can experience a sensation of drunkenness and euphoria, indicating a high when misused.",
-     "quote": "Participants took gabapentin with other drugs including buprenorphine, opioids, cocaine, and caffeine to produce desired effects such as muscle relaxation, pain reduction, sleep, sensation of drunkenn",
+     "text": "Fatal outcomes were more frequent in gabapentin reports than in pregabalin reports.",
+     "quote": "The proportion of reports with a fatal outcome was more frequent in gabapentin reports compared with pregabalin reports (0.095% vs 0.023%).",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "finding",
+     "text": "People who use gabapentin are at increased risk of misuse if they have a history of drug abuse.",
+     "quote": "Individuals with a history of abuse are at an increased risk.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "The findings are based on spontaneous adverse event reports, which may not represent all misuse cases.",
+     "quote": "Both studies, partly covering the same data, found a higher proportion of abuse-related reports for pregabalin (10.2% of 571 reports and 26.1% of 97,813 reports) compared with gabapentin (5.7% of 10,0",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The prevalence estimates are derived from spontaneous reports and may underestimate true misuse rates.",
+     "quote": "In pharmacovigilance studies based on spontaneous reports of adverse events for pregabalin and gabapentin, 1.5–10% of reports were classified as misuse, abuse, and/or dependence (Table).",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -310,7 +325,8 @@
  "plan": {
   "short": [
    "F1",
-   "F2"
+   "F2",
+   "F3"
   ],
   "direct": "Yes",
   "but": [
@@ -319,284 +335,18 @@
   "how": [
    [
     "DA",
-    "F1"
+    "F1",
+    "F2",
+    "F3"
    ],
    [
     "DB",
-    "F2"
+    "F4"
    ]
   ],
   "unanswered": ""
  },
- "tries": [
-  {
-   "try": 1,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes, people who misuse gabapentin do so to get high, and gabapentin misuse carries a higher fatal outcome proportion than pregabalin misuse.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "quintero_2017",
-       "where": "General conclusions › Summary of conclusions",
-       "quote": "The main reasons for gabapentin misuse are getting “high”, alleviating opioid withdrawal and potentiating methadone.",
-       "sha": "08c316e96e7b1ef9"
-      },
-      {
-       "label": "F2",
-       "ref": "hgg_2020",
-       "where": "Results › Clinical and Epidemiological Studies",
-       "quote": "the proportion of reports with a fatal outcome was more frequent in gabapentin reports compared with pregabalin reports (0.095% vs 0.023%).",
-       "sha": "6cb7a0d23c5924d4"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“misuse”)"
-    },
-    {
-     "part": "but",
-     "text": "More studies with larger sample sizes are needed to confirm the reported effects.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "quintero_2017",
-       "where": "General conclusions › Summary of conclusions",
-       "quote": "it seems necessary to conduct more studies with larger sample sizes for confirming these effects.",
-       "sha": "66f8d660cd592b9e"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "A review of gabapentin misuse found people misuse it to get high.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "quintero_2017",
-       "where": "Abstract",
-       "quote": "The current work is targeted to review the risks of gabapentin misuse, its potential interactions with other drugs, side effects and use contraindications.",
-       "sha": "5f90898bcfad3883"
-      },
-      {
-       "label": "F1",
-       "ref": "quintero_2017",
-       "where": "General conclusions › Summary of conclusions",
-       "quote": "The main reasons for gabapentin misuse are getting “high”, alleviating opioid withdrawal and potentiating methadone.",
-       "sha": "08c316e96e7b1ef9"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“misuse”)"
-    },
-    {
-     "part": "how2",
-     "text": "A review of gabapentinoids abuse and misuse analyzed pharmacovigilance and clinical studies.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "hgg_2020",
-       "where": "Abstract",
-       "quote": "This review summarizes current evidence on the abuse and misuse of the gabapentinoids pregabalin and gabapentin.",
-       "sha": "451e1172dd59318e"
-      },
-      {
-       "label": "F2",
-       "ref": "hgg_2020",
-       "where": "Results › Clinical and Epidemiological Studies",
-       "quote": "the proportion of reports with a fatal outcome was more frequent in gabapentin reports compared with pregabalin reports (0.095% vs 0.023%).",
-       "sha": "6cb7a0d23c5924d4"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“abuse”)"
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes, people who misuse gabapentin can get high, and gabapentin misuse carries a higher fatal outcome proportion than pregabalin misuse.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "quintero_2017",
-       "where": "General conclusions › Summary of conclusions",
-       "quote": "The main reasons for gabapentin misuse are getting “high”, alleviating opioid withdrawal and potentiating methadone.",
-       "sha": "08c316e96e7b1ef9"
-      },
-      {
-       "label": "F2",
-       "ref": "hgg_2020",
-       "where": "Results › Clinical and Epidemiological Studies",
-       "quote": "the proportion of reports with a fatal outcome was more frequent in gabapentin reports compared with pregabalin reports (0.095% vs 0.023%).",
-       "sha": "6cb7a0d23c5924d4"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“misuse”)"
-    },
-    {
-     "part": "but",
-     "text": "More studies with larger sample sizes are needed to confirm the reported effects.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "quintero_2017",
-       "where": "General conclusions › Summary of conclusions",
-       "quote": "it seems necessary to conduct more studies with larger sample sizes for confirming these effects.",
-       "sha": "66f8d660cd592b9e"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "A review of gabapentin misuse found people who misuse it do so to get high.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "quintero_2017",
-       "where": "Abstract",
-       "quote": "The current work is targeted to review the risks of gabapentin misuse, its potential interactions with other drugs, side effects and use contraindications.",
-       "sha": "5f90898bcfad3883"
-      },
-      {
-       "label": "F1",
-       "ref": "quintero_2017",
-       "where": "General conclusions › Summary of conclusions",
-       "quote": "The main reasons for gabapentin misuse are getting “high”, alleviating opioid withdrawal and potentiating methadone.",
-       "sha": "08c316e96e7b1ef9"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“misuse”)"
-    },
-    {
-     "part": "how2",
-     "text": "A review of abuse and misuse of gabapentinoids analyzed reports and found a higher fatal outcome proportion for gabapentin misuse.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "hgg_2020",
-       "where": "Abstract",
-       "quote": "This review summarizes current evidence on the abuse and misuse of the gabapentinoids pregabalin and gabapentin.",
-       "sha": "451e1172dd59318e"
-      },
-      {
-       "label": "F2",
-       "ref": "hgg_2020",
-       "where": "Results › Clinical and Epidemiological Studies",
-       "quote": "the proportion of reports with a fatal outcome was more frequent in gabapentin reports compared with pregabalin reports (0.095% vs 0.023%).",
-       "sha": "6cb7a0d23c5924d4"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“abuse”)"
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes, people who misuse gabapentin can get high, and gabapentin misuse carries a higher fatal outcome proportion than pregabalin misuse.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "quintero_2017",
-       "where": "General conclusions › Summary of conclusions",
-       "quote": "The main reasons for gabapentin misuse are getting “high”, alleviating opioid withdrawal and potentiating methadone.",
-       "sha": "08c316e96e7b1ef9"
-      },
-      {
-       "label": "F2",
-       "ref": "hgg_2020",
-       "where": "Results › Clinical and Epidemiological Studies",
-       "quote": "the proportion of reports with a fatal outcome was more frequent in gabapentin reports compared with pregabalin reports (0.095% vs 0.023%).",
-       "sha": "6cb7a0d23c5924d4"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“misuse”)"
-    },
-    {
-     "part": "but",
-     "text": "More studies with larger sample sizes are needed to confirm the reported effects.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "quintero_2017",
-       "where": "General conclusions › Summary of conclusions",
-       "quote": "it seems necessary to conduct more studies with larger sample sizes for confirming these effects.",
-       "sha": "66f8d660cd592b9e"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "A review of gabapentin misuse found people who misuse it do so to get high.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "quintero_2017",
-       "where": "Abstract",
-       "quote": "The current work is targeted to review the risks of gabapentin misuse, its potential interactions with other drugs, side effects and use contraindications.",
-       "sha": "5f90898bcfad3883"
-      },
-      {
-       "label": "F1",
-       "ref": "quintero_2017",
-       "where": "General conclusions › Summary of conclusions",
-       "quote": "The main reasons for gabapentin misuse are getting “high”, alleviating opioid withdrawal and potentiating methadone.",
-       "sha": "08c316e96e7b1ef9"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“misuse”)"
-    },
-    {
-     "part": "how2",
-     "text": "A review of abuse and misuse of gabapentinoids analyzed reports and found a higher fatal outcome proportion for gabapentin.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "hgg_2020",
-       "where": "Abstract",
-       "quote": "This review summarizes current evidence on the abuse and misuse of the gabapentinoids pregabalin and gabapentin.",
-       "sha": "451e1172dd59318e"
-      },
-      {
-       "label": "F2",
-       "ref": "hgg_2020",
-       "where": "Results › Clinical and Epidemiological Studies",
-       "quote": "the proportion of reports with a fatal outcome was more frequent in gabapentin reports compared with pregabalin reports (0.095% vs 0.023%).",
-       "sha": "6cb7a0d23c5924d4"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“abuse”)"
-    }
-   ]
-  }
- ],
+ "soft": "the writer's reply was not in the form asked for",
  "place": {
   "home": "new:Gabapentinoids (gabapentin, pregabalin)",
   "also": [],
