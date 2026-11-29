@@ -189,6 +189,7 @@ def reader_prompt(question, src, picked):
             "TASK. From these passages only:\n"
             + ("" if page else '1. "design": what kind of paper this is and who or what was studied, in one short phrase, with "quote": a part of ONE passage copied exactly, word for word (6 to 40 words), that shows it, and "passage": that passage\'s number.\n')
             + f'2. "findings": up to 4 things this {what} {"says" if page else "found or concluded"} that answer the QUESTION itself or a part of it (not a neighbouring question: when the question asks whether something happens, how it is treated is not an answer). The ones that answer it most directly first. '
+            'A finding is a RESULT or a conclusion, never what the source set out to do or looked at ("In this review, we examined ...", "This study investigated whether ...": leave those out). '
             'For each: "passage" (its number), "quote" (a part of that passage copied exactly, word for word, 8 to 40 words, that states it), '
             '"finding" (the same thing in one plain sentence that stays close to the quote: no new facts, no reason or result the quote does not state, every number exactly as in the quote, and say "in rats", "in a laboratory" or "in one survey" when the quote does. '
             'Write "people who use ketamine", never "users", "abusers" or "addicts"; "use", never "abuse" or "misuse").\n'
@@ -234,6 +235,7 @@ def read_gate(out, picked, amounts_ok=True):
         if not text: no("no sentence"); return None
         if not got: no("its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"); return None
         if not numbers(text) <= numbers(got[1]): no("a number of the sentence is not in its quote"); return None
+        if key == "finding" and aims_only(text, got[1]): no("it says what the source set out to do or looked at, not what it found"); return None          # (29 November 2026) GATE 4
         if not carried(text, got[1], got[0]["text"], *((0.2, 0.4) if key == "text" else (0.5, 0.6) if key == "limit" else ())): no("the sentence is not carried by its quote and passage"); return None          # (what kind of paper it is may be said more freely; a limit must stay close to its quote: a reader that says the limit is about something the quote does not name is not followed)
         if not amounts_ok and key != "text" and any(rx.search(text) for name, rx in RULES[:2]): no("it holds an amount or a time between uses"); return None
         return {"passage": got[0]["n"], "where": got[0]["where"], "quote": got[1], "text": text}
@@ -795,6 +797,11 @@ WRITER_SYS = ("You write one answer for Pharmakon, a free drug encyclopedia that
               "You write ONLY from the findings you are given: nothing from memory. You answer with JSON only.\n"
               "The rules of the site:\n"
               "- Plain words a 14-year-old can read. Short sentences. Lead the short answer with what people want to know.\n"
+              # (29 November 2026; the senior author, of an answer on kanna: "we don't want to give titles to the user about what he's about to learn if he clicks on the sources but get the actual knowledge from them")
+              "- EVERY SENTENCE OF THE SHORT ANSWER AND OF HOW GIVES WHAT WAS FOUND: the result itself, with who was studied and, where the item says it, how it was measured (a brain scan, a questionnaire, a blood test). "
+              "Never a sentence about what a source did or looked at ('A review examined its properties', 'Researchers studied its effects'): it teaches the reader nothing.\n"
+              "- Never copy a paper's technical phrase: say in everyday words what it means. Not 'attenuated amygdala reactivity' but 'the part of the brain that reacts to danger responded less'; not 'subjective effects' but 'what people said they felt'.\n"
+              "- Never say the same thing twice: the But and every line of How add something the short answer does not already say.\n"
               "- Never surer than the item: where it says 'can' or 'may', you say 'can' or 'may', not 'often' or 'usually'; where it says 'usually in people who ...' or 'in some people', keep those words.\n"
               "- If the question can be answered with yes or no, the short answer begins with 'Yes', 'No', 'It can', 'Sometimes', 'It depends' or 'Not known', and then says why.\n"
               "- Everyday words: 'addicted' or 'dependent', 'withdrawal symptoms', 'the heart', 'the gut', 'works', 'stopping'. Not 'abstinence symptoms', 'withdrawal syndrome', 'pharmacological', 'cardiovascular', 'efficacy', 'cessation'.\n"
@@ -832,7 +839,8 @@ def plan_prompt(question, sources):
             '"direct": if the QUESTION can be answered with yes or no, the words the answer should begin with, as those items show: "Yes", "No", "It can", "Sometimes", "It depends" or "Not known". Otherwise "".\n'
             '"but": the ONE item that best limits that answer: a finding or a limit that says for whom, how often or under what conditions it holds (for example: reported after frequent use over a long time), '
             'or what a source says is not known about the very same thing. Never an item about another subject (a review of treatments saying its treatment studies were weak does not limit an answer about whether something happens). [] if no item limits the answer.\n'
-            '"how": for each source worth naming (2 to 4 sources, the strongest first; official bodies and reviews before single studies), the items of THAT source that support the answer, the D item first where it has one.\n'
+            '"how": for each source worth naming (2 to 4 sources, the strongest first; official bodies and reviews before single studies), the items of THAT source that support the answer, the D item first where it has one. '
+            'A source gives a line only where it has a FINDING (an F item) for it: what kind of source it is (a D item) is never a line alone.\n'
             '"unanswered": the part of the QUESTION that no item answers, in a few plain words, or "".\n'
             'JSON only, in this form: {"short": ["F5", "F1"], "direct": "Yes", "but": ["F8"], "how": [["F5", "F6"], ["DA", "F1"]], "unanswered": ""}')
 
@@ -849,6 +857,7 @@ def make_plan(chat, model, question, sources, labels):
         g = known(g)
         if g:
             g = [x for x in g if labels[x]["ref"] == labels[g[0]]["ref"]][:4]
+            if not any(str(x).startswith("F") for x in g): continue          # (29 November 2026) a source with no finding gives no line: what kind of source it is says nothing
             if not any(labels[h[0]]["ref"] == labels[g[0]]["ref"] for h in how): how.append(g)
     if not short or not how: return None
     direct = str(out.get("direct") or "").strip()[:20]
@@ -877,7 +886,7 @@ def writer_prompt(question, sources, examples, fix="", plan=None, note="", last=
             "TASK. Write the answer to the QUESTION from the labelled items only:\n"
             '- "short": the answer itself, 1 or 2 sentences, at most 45 words.\n'
             '- "but": the main limit or doubt, 1 sentence, at most 35 words. It must rest on a limit item or on what kind of study it was.\n'
-            '- "how": 2 to 4 lines, one for each source used, each at most 35 words: the fact that source gives, stated plainly, with who was studied where the items say it ("In 16 healthy adults, ...", "In rats, ...", "In one reported case, ..."). Do not name the source: its link stands beside the line.\n'
+            '- "how": 2 to 4 lines, one for each source used, each at most 35 words: what that source FOUND (a result, resting on at least one F item; never what it examined or set out to do), stated plainly, with who was studied where the items say it ("In 16 healthy adults, ...", "In rats, ...", "In one reported case, ..."). Do not name the source: its link stands beside the line.\n'
             'For "short", for "but" and for every line of "how", give "uses": the labels of the items that sentence rests on (at least one).\n'
             '- "complete": true if the items answer the question, false if they answer only a part or a neighbouring question; "missing": in a few words, what is not answered.\n'
             + (f"\nAN EDITOR READ AN EARLIER ANSWER TO THIS QUESTION AND DID NOT LET IT OUT. Mind what the editor found: {note}\n" if note else "")      # (lane 19) data/auto/held.json, \"say\": what the editor found goes to the writer, so that the answer is written again by itself
@@ -1486,13 +1495,79 @@ def copied_run(text, quote):
 COPY_MAX = 15   # words of a source in a row that a sentence of ours may share with it: more is the source's sentence, not ours
 
 
+# (29 November 2026; the senior author, of a published answer on kanna: "we don't want to give titles to the user about what he's about to learn if he
+# clicks on the sources but get the actual knowledge from them".) A finding is a RESULT. What a source set out to do or looked at ("In this review, we
+# examined the uncharted territories of S. tortuosum research") tells a reader nothing, and a line written from it ("A review of Sceletium tortuosum
+# research examined its properties") neither. So: the reader throws such an item away (read_gate, aims_only); a sentence of the short answer or of How
+# that only says what a source did breaks a rule (says_nothing); a line of How or a short answer that rests on nothing but what kind of source that is
+# (a D item) breaks a rule; and the But and the lines of How may not repeat the short answer (that answer's But repeated its clause "though general
+# subjective mood effects were not observed"). What is NOT known ("As of 2021, no study had looked at whether ...") is a finding, and passes.
+AIM_START = re.compile(r"^\W*(?:in\s+(?:this|the\s+present|our|the\s+current)\s+(?:systematic\s+|narrative\s+|scoping\s+|literature\s+|mini[- ])?(?:review|study|paper|article|work|report|analysis|trial|survey|chapter)"
+                       r"|here,?\s+we\b|this\s+(?:systematic\s+|narrative\s+|scoping\s+|literature\s+|mini[- ])?(?:review|study|paper|article|work|report|analysis|trial|survey|chapter)\b"
+                       r"|the\s+(?:aims?|purposes?|objectives?|goals?)\s+of\s+(?:this|the\s+present|our|the\s+current)\b|we\s+(?:aimed|aim|sought|seek|set\s+out|intended|propose)\b|our\s+(?:aims?|goals?|objectives?)\b)", re.I)
+SOURCE_SUBJ = re.compile(r"^\W*(?:(?:an?|the|this|that|one|another|several|some|many|most|two|three|four|\d+)\s+)?(?:\d{4}\s+)?(?:(?:systematic|narrative|scoping|literature|recent|large|small|new|earlier|older|clinical|controlled|randomi[sz]ed|online|current)\s+)*"
+                         r"(?:review|reviews|study|studies|paper|papers|article|articles|trial|trials|analysis|analyses|meta-analys[ie]s|survey|surveys|report|reports|researchers?|authors?|scientists?|investigators?|research|work|literature)\b", re.I)
+DID_ONLY = re.compile(r"\b(?:examin\w*|review(?:s|ed|ing)?|investigat\w*|explor\w*|assess\w*|evaluat\w*|describ\w*|discuss\w*|summari[sz]\w*|focus\w*|aim\w*|sought|set\s+out|look(?:s|ed|ing)?\s+(?:at|into)|outlin\w*|present\w*|cover\w*|address\w*"
+                      r"|stud(?:y|ies|ied|ying)|test(?:s|ed|ing)?|measur\w*|compar\w*|analy[sz]\w*|consider\w*|characteri[sz]\w*|document\w*|survey\w*|interview\w*|recruit\w*|enrol\w*|includ\w*|collect\w*|gather\w*|overview|properties|territor\w*|report(?:s|ed|ing)?\s+on)\b", re.I)
+ASKED_ONLY = re.compile(r"\b(?:examin\w*|investigat\w*|explor\w*|assess\w*|evaluat\w*|test(?:s|ed|ing)?|look(?:s|ed|ing)?\s+(?:at|into)|stud(?:y|ies|ied|ying)|ask(?:s|ed|ing)?|consider\w*|review(?:s|ed|ing)?|discuss\w*|address\w*|focus\w*\s+on|describ\w*|explain(?:s|ed|ing)?|outlin\w*|summari[sz]\w*|present\w*)\s+"
+                        r"(?:whether|if|how|what|which|why|the\s+(?:question|role|effects?|use|evidence|properties|literature|research|potential|safety|risks?|benefits?|mechanisms?))\b", re.I)
+FOUND = re.compile(r"\b(?:found|finds?|showed|shows?|shown|demonstrat\w*|observ\w*|revealed?|reveals|conclud\w*|confirm\w*|report(?:s|ed)?(?!\s+on\b)|mixed|inconsistent|conflicting"
+                   r"|says|said|notes?|noted|states?|stated|explains?\s+that|explained\s+that|writes|wrote|adds|argues|warns?|estimat\w*)\b", re.I)    # (a source that SAYS something gives it: "A 2019 review says LSD is ..." is a finding with its source named, which the build takes off)
+EFFECT = re.compile(r"\b(?:reduc\w*|increas\w*|decreas\w*|lower\w*|rais\w*|improv\w*|worsen\w*|associat\w*|linked|correlat\w*|predict\w*|caus\w*|led\s+to|leads?\s+to|result\w*\s+in|produc\w*|induc\w*|elicit\w*|alter\w*|enhanc\w*|impair\w*"
+                    r"|block\w*|inhibit\w*|bind\w*|activat\w*|protect\w*|prevent\w*|reliev\w*|harm\w*|toxic\w*|effective\w*|ineffective|benefit\w*|helps?|helped|works?|worked|dangerous|addict\w*|dependen\w*|withdrawal|side\s+effects?)\b", re.I)
+NOT_KNOWN = re.compile(r"\b(?:no|not|never|none|nobody|neither|nor|unknown|unclear|uncertain|lack\w*|little\s+(?:is|evidence|research)|few\s+(?:studies|data)|remains?\s+to\s+be|yet\s+to\s+be|insufficient|limited\s+(?:evidence|data|research))\b", re.I)
+
+
+def says_nothing(text):
+    """True where a sentence of ours says what a source did or looked at and nothing it found ("A review of ... research examined its properties", "Researchers
+    studied the effects of ..."). A result, an effect, or what is not known lets it pass."""
+    t = str(text or "")
+    if FOUND.search(t) or NOT_KNOWN.search(t): return False
+    m = SOURCE_SUBJ.search(t)                                   # (the verb is looked for AFTER the source's name: "A 2019 review" is no verb "review")
+    return bool(ASKED_ONLY.search(t) or (m and DID_ONLY.search(t[m.end():]) and not EFFECT.search(t)))
+
+
+def aims_only(text, quote=""):
+    """True where a reader's finding states only what its source set out to do or looked at: its quote holds no result and no word of what is not known."""
+    q, t = str(quote or ""), str(text or "")
+    if FOUND.search(q) or NOT_KNOWN.search(q): return False
+    if ASKED_ONLY.search(q): return True
+    if AIM_START.search(q) and not EFFECT.search(q): return True
+    return says_nothing(t) and not EFFECT.search(q)
+
+
+def shared_run(a, b):
+    """The longest run of words two sentences share in the same order (words compared bare: no case, no marks)."""
+    A = [x for x in (bare(w) for w in str(a).split()) if x]; B = [x for x in (bare(w) for w in str(b).split()) if x]
+    best, prev = [], [0] * (len(B) + 1)
+    for i in range(1, len(A) + 1):
+        cur = [0] * (len(B) + 1)
+        for j in range(1, len(B) + 1):
+            if A[i - 1] == B[j - 1]:
+                cur[j] = prev[j - 1] + 1
+                if cur[j] > len(best): best = A[i - cur[j]:i]
+        prev = cur
+    return best
+SAME_BUT, SAME_HOW = 6, 8   # words in a row the But (or a line of How) may not share with the short answer
+
+
 def rules(parts, labels, years=(), asked=()):
     """What the site's content rules have against a draft: [(part, what)]. Empty when nothing. years: the years the answer's
     sources were published. A sentence may name the year of a source IT rests on ("a 2022 review"), not another source's
     (lane 11: the first real run of lane 10 wrote "A 2022 review says" over the words of a paper of 2023, because the answer
     also had a source of 2022; the second reader and our own checker let it through). asked: the numbers of the question itself."""
     bad = []; all_years = {str(y) for y in years}
+    short = next((p["text"] for p in parts if p["part"] == "short"), "")
     for p in parts:
+        # (29 November 2026) what a source did is not what it found; what kind of source it is is not a finding; a sentence says something new
+        if (p["part"] == "short" or p["part"].startswith("how")) and says_nothing(p["text"]):
+            bad.append((p["part"], "it says what a source did or looked at, not what it found: state the result itself, with who was studied and how it was measured where the items say it"))
+        if (p["part"] == "short" or p["part"].startswith("how")) and p["uses"] and all(str(u).startswith("D") for u in p["uses"]):
+            bad.append((p["part"], f"it rests only on what kind of source that is ({', '.join(p['uses'])}): a line of How, like the short answer, gives what a source FOUND, so it rests on a finding (an F item) of that source"))
+        if p["part"] != "short" and short:
+            run = shared_run(p["text"], short)
+            if len(run) >= (SAME_BUT if p["part"] == "but" else SAME_HOW):
+                bad.append((p["part"], f"it repeats {len(run)} words of the short answer (“{' '.join(run[:9])}”): " + ("the But adds a limit the short answer does not already say" if p["part"] == "but" else "each line of How adds something the short answer does not already say")))
         for what, rx in RULES:
             m = rx.search(p["text"])
             if m: bad.append((p["part"], f"{what} (“{m.group(0)}”)"))
@@ -3547,7 +3622,26 @@ def selftest():
     assert r["status"] == "published" and [s["doi"] for s in r["sources"]] == ["10.1000/k.1"] and r["looked"][1].get("fault", "").startswith("it was not read"), (r["status"], r["why"], r["looked"])
     b1 = Begun([lambda: 1, lambda: (_ for _ in ()).throw(ValueError("x")), lambda: 3]); o = b1.all(); assert o[0] == 1 and o[1][0] == "error" and isinstance(o[1][1], ValueError) and o[2] == 3
     b2 = Begun([lambda: time.sleep(2) or 1, lambda: 2], threading.Semaphore(2), time.time() + 0.3); assert b2.all() == [("late",), 2]
-    print("lane selftest: ok (published with every sentence tied to the paper's own words; a retracted paper never read; quotes that are not in the paper and numbers that are not in the quote thrown away; "
+    # (29 November 2026) a finding is a result: what a source did says nothing; what kind of source it is is no finding; the But does not repeat the short answer
+    assert says_nothing("A review of Sceletium tortuosum research examined its properties.") and says_nothing("Researchers studied the effects of kanna in 16 healthy adults.") and says_nothing("Research on kanna has focused on its mood effects.")
+    assert not says_nothing("In 16 healthy adults, one dose made the part of the brain that reacts to danger respond less on a brain scan.") and not says_nothing("As of 2021, no study had looked at whether kanna is addictive.")
+    assert not says_nothing("A 2019 review says LSD is rapidly and extensively metabolized into inactive metabolites.") and not says_nothing("A 2015 review reported effects including euphoria and visual hallucinations.")
+    assert says_nothing("A 2017 review of forensic drug testing methods describes how these tests work for harm reduction.") and says_nothing("This study reported on kanna use in South Africa.")
+    assert not says_nothing("Studies show that kanna may lower anxiety.") and not says_nothing("Kratom can produce both opioid-like and stimulant-like effects.") and not says_nothing("Several trials tested kanna in people with anxiety, with mixed results.")
+    assert aims_only("A review examined kanna research.", "In this review, we examined the uncharted territories of S. tortuosum research") and aims_only("x", "This study aimed to investigate the effect of kratom on pain in adults")
+    assert not aims_only("Kanna made the brain react less to threat.", "These results demonstrate, for the first time, the attenuating effects of S. tortuosum on the threat circuitry of the human brain")
+    assert not aims_only("In one study, kanna lowered anxiety scores.", "In this study, kanna reduced anxiety scores compared with placebo") and not aims_only("Not known.", "In this review, no study examined dependence on kanna")
+    _, fs, _, dr = read_gate({"findings": [{"passage": 1, "quote": "In this review, we examined the uncharted territories of S. tortuosum research", "finding": "This review examined S. tortuosum research."},
+                                           {"passage": 1, "quote": "These results demonstrate, for the first time, the attenuating effects of S. tortuosum on the threat circuitry", "finding": "S. tortuosum has attenuating effects on the threat circuitry of the human brain."}]},
+                            [{"n": 1, "where": "Abstract", "text": "In this review, we examined the uncharted territories of S. tortuosum research. These results demonstrate, for the first time, the attenuating effects of S. tortuosum on the threat circuitry of the human brain."}])
+    assert len(fs) == 1 and fs[0]["text"].startswith("S. tortuosum has attenuating") and any(d["why"].startswith("it says what the source set out to do") for d in dr), (fs, dr)
+    lb = {"F1": {"quote": "Although we did not observe general subjective mood effects, the effects noted here reflect a reduction of responsivity of the threat system", "ref": "t"}, "DA": {"quote": "In this review, we examined the uncharted territories of S. tortuosum research", "ref": "m"}}
+    got = rules([{"part": "short", "text": "Yes. Kanna can change how the brain reacts to threat, though general subjective mood effects were not observed.", "uses": ["F1"]},
+                 {"part": "but", "text": "This holds for healthy participants, though general subjective mood effects were not observed.", "uses": ["F1"]},
+                 {"part": "how1", "text": "A review of Sceletium tortuosum research examined its properties.", "uses": ["DA"]}], lb)
+    assert any(q == "but" and w.startswith("it repeats 8 words of the short answer") for q, w in got) and any(q == "how1" and w.startswith("it says what a source did") for q, w in got) and any(q == "how1" and w.startswith("it rests only on what kind of source") for q, w in got), got
+    assert not rules([{"part": "short", "text": "Yes. In healthy adults, one dose made the part of the brain that reacts to danger respond less.", "uses": ["F1"]}, {"part": "but", "text": "People did not say they felt a change in mood.", "uses": ["F1"]}], lb), "a sound answer breaks no new rule"
+    print("lane selftest: ok (a finding that is only a paper's aim thrown away; a line about what a source did, or resting only on what kind of source it is, and a But that repeats the short answer, break a rule; published with every sentence tied to the paper's own words; a retracted paper never read; quotes that are not in the paper and numbers that are not in the quote thrown away; "
           "a broken rule written again; a refused line dropped; a refused short answer means no answer; a question about dying waits for a person; one study alone is not enough; a nearer paper that cannot be read means not complete; "
           "an official body's page is a source and is named; a review behind a paywall is read in summary and the answer says so; an answer about amounts holds only the sources' own words, 15 at most, under the lines the code writes, "
           "with the line about tolerance first for an opioid, and nothing from animals, harm or timing; the answer it replaces is kept in its history; "

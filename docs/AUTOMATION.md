@@ -2174,6 +2174,24 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
     commit; when the run has written, `python3 -I scripts/editor/read_quick.py`, read every one, then `--read DAY ID
     ...` or `--hold ID "why"`. An answer the editor has judged is not written again for 45 days unless the request
     says `"again": true`. **Switching it off**: remove `data/auto/quick/quick.json`, or hold the entries.
+53. **A line must teach something (29 November 2026, 20:40 Athens).** The senior author showed the published answer to
+    "Does kanna have psychoactive effects?" (written 28 November by a free model): "we don't want to give titles to the
+    user about what he's about to learn if he clicks on the sources but get the actual knowledge from them". Its only line
+    of How, "A review of Sceletium tortuosum research examined its properties", was written from nothing but what kind of
+    source the review is (its D item), whose quote was the review's aim ("In this review, we examined the uncharted
+    territories of S. tortuosum research"); its But repeated the short answer's clause "though general subjective mood
+    effects were not observed"; and "attenuating effects on the threat circuitry" is the paper's phrase, not plain words.
+    **Now, in code** (`scripts/auto/lane.py`; none of it loosens a gate): the reader throws away a "finding" that is only
+    what its source set out to do or looked at (GATE 4, `aims_only`); a sentence of the short answer or of How that only
+    says what a source did breaks a rule (`says_nothing`: "A review examined its properties", "Researchers studied its
+    effects"; what is NOT known, "As of 2021, no study had looked at whether ...", passes); a short answer or a line of How
+    that rests on nothing but a D item breaks a rule, and the planner gives no line to a source with no finding; the But
+    may not repeat 6 words in a row of the short answer, nor a line of How 8. The writer is told the same, with plain words
+    for a paper's technical phrase. A source whose only "finding" was its aim no longer counts among the sources an answer
+    rests on, so that answer would now fall short of enough sources. **What is shown** (`site/build.js`): of the 43 answers
+    shown, a line of How that repeats its short answer or rests only on a D item is no longer shown (5 lines; never an
+    answer's last line); two answers whose But repeats the short answer are held for the lane to write again, with what to
+    mind (`data/auto/held.json`: kanna, and microdosing and creativity).
 
 ## The machine lane: what must be true before a machine-written claim is shown
 

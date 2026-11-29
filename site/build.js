@@ -318,7 +318,7 @@ const AUTO_SHOWN = (() => {
   const TOPICS = ((readJson("data", "auto", "topics.json") || {}).topics) || {};
   // a case report, as scripts/auto/lane.py knows one (CASES)
   const CASES_RE = /\bcase (?:reports?|series)\b|\b(?:describes?|reports?|reported|presents?|presented) (?:a|an|one|two|three|four|five|[1-5]) (?:\w+ )?(?:cases?|patients?)\b/i;
-  let plainN = 0, plainAll = 0;
+  let plainN = 0, plainAll = 0, howAgain = 0;
   // the short name of an official body on the small link beside a sentence (data/auto/official/sources.json, chip)
   const CHIPS = Object.fromEntries((((readJson("data", "auto", "official", "sources.json") || {}).sources) || []).map(x => [x.id, x.chip || ""]));
   const chipOf = r => r.type === "webpage" ? (r.genre === "Drug label" ? CHIPS.fda : CHIPS[String(r.id).split("_")[0]]) || "" : "";
@@ -327,6 +327,17 @@ const AUTO_SHOWN = (() => {
     if (a.status !== "published" || held.has(a.id, a.lane, a.made && a.made.run)) continue;
     if ((+a.lane || 1) < minLane) { older++; continue; }
     if (a.kind === "amounts" && !AUTO_AMOUNTS) { held_amounts++; continue; }
+    // (29 November 2026; the senior author, of an answer that said the same clause twice: a line must teach something new) A line of How that repeats eight
+    // words or more of the short answer in a row is not shown: the lane now drops such a line itself (scripts/auto/lane.py, rules: SAME_HOW), and this holds
+    // the answers it wrote before. The But is not touched here: an answer whose But repeats its short answer is held for the lane to write again.
+    { const bareW = t => String(t || "").toLowerCase().split(/\s+/).map(w => w.replace(/^[.,;:()\[\]%"'“”‘’]+|[.,;:()\[\]%"'“”‘’]+$/g, "")).filter(Boolean);
+      const run = (x, y) => { const A = bareW(x), B = bareW(y); let best = 0, prev = new Array(B.length + 1).fill(0);
+        for (let i = 1; i <= A.length; i++) { const cur = new Array(B.length + 1).fill(0); for (let j = 1; j <= B.length; j++) if (A[i - 1] === B[j - 1]) { cur[j] = prev[j - 1] + 1; if (cur[j] > best) best = cur[j]; } prev = cur; } return best; };
+      const sh = ((a.parts || []).find(p => p.part === "short") || {}).text || "";
+      // (and a line that rests on nothing but what kind of source it is, a D item: "A review of ... research examined its properties" taught nothing)
+      const again = (a.parts || []).filter(p => /^how\d+$/.test(p.part) && ((sh && run(p.text, sh) >= 8) || ((p.uses || []).length && p.uses.every(u => /^D[A-Z]$/.test(String(u))))));
+      const lines = (a.parts || []).filter(p => /^how\d+$/.test(p.part) && String(p.text || "").trim()).length;
+      if (again.length && again.length < lines) { a.parts = a.parts.filter(p => !again.includes(p)); howAgain += again.length; } }   // (never the last line: an answer has at least one)
     const part = k => (a.parts || []).filter(p => p.part === k || (k === "how" && /^how\d+$/.test(p.part))).map(p => String(p.text || "").trim()).filter(Boolean);
     // a source's reference: a paper's Crossref record (it has a DOI), or an official page's own (a web page with its body's name and its https address)
     const short = part("short")[0], but = part("but")[0], how = part("how"), first = part("first")[0] || "", amounts = a.kind === "amounts";
@@ -388,7 +399,7 @@ const AUTO_SHOWN = (() => {
   if (older) console.log("machine lane: " + older + " answers written by an older lane are not shown (they will be written again)");
   if (held_amounts) console.log("machine lane: " + held_amounts + " answers about amounts are not shown yet (data/auto/lane/policy.json, amounts: the editor reads the first real ones first)");
   if (out.length) console.log("machine lane: " + out.length + " answers written by the system are shown, each with its label");
-  if (plainAll) console.log("machine lane: " + plainN + " of " + plainAll + " of their sentences are shown without their source named in the text (site/plain.js); every line has its sources as links beside it");
+  if (plainAll) console.log("machine lane: " + plainN + " of " + plainAll + " of their sentences are shown without their source named in the text" + (howAgain ? "; " + howAgain + " line(s) of How not shown because they repeat their short answer or rest only on what kind of source it is" : "") + " (site/plain.js); every line has its sources as links beside it");
   if (Object.keys(startedPages).length) console.log("machine lane: " + Object.keys(startedPages).length + " pages started by the system are shown: " + Object.values(startedPages).join("; "));
   return out;
 })();
