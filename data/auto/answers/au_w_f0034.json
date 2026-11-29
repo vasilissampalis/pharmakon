@@ -15,41 +15,35 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-21",
+  "on": "2026-11-29",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "groq:openai/gpt-oss-120b",
-   "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "reader": "openrouter:openai/gpt-oss-120b",
+   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "checker": "openrouter:openai/gpt-6-luna",
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "openrouter:openai/gpt-oss-120b",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "44884844478",
-  "read_by": {
-   "gemini-3.5-flash-lite": 7,
-   "gpt-oss-20b": 2,
-   "gemini-3.1-flash-lite": 2
-  },
-  "read_seconds": 65,
+  "run": "46231865083",
+  "read_seconds": 99,
   "from": {
    "papers": 1,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 196
+  "seconds": 152
  },
  "status": "none",
- "why": "the answer was not accepted: a further reader (gemini-3.5-flash-lite) did not accept it: The sentence states that LSA seeds 'can cause' these effects, but the passage states that these are 'Reported effects' and that severe outcomes 'have also been documented', altering the certainty/phrasing.",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "read": "3 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 official page(s), 0 paper(s) read in summary only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.96, but 0.28, how1 0.87, how2 0.97, how3 0.97",
-  "check": "short: NOT accepted: a further reader (gemini-3.5-flash-lite) did not accept it: The sentence states that LSA seeds 'can cause' these effects, but the passage states that these are 'Reported effects' and that severe outcomes 'have also been documented', altering the certainty/phrasing.; but: accepted; how1: accepted; how2: accepted; how3: accepted",
-  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 4 of 5"
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-120b read from there",
+  "read": "3 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “LSA seeds can cause euphoria, hallucinations, nausea, and anxiety. They can also cause severe outcomes like psychosis, high blood pressure, and hospitalization.”: a further reader (gemini-3.5-flash-lite) did not accept it: The sentence states that LSA seeds 'can cause' these effect",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.87, but 0.99, how1 0.94, how2 0.95",
+  "check": "short: NOT accepted: The passage reports these effects and documents severe outcomes, but does not explicitly establish that LSA causes them.; but: NOT accepted: it is about something else than the short answer (Sentence 1 directly addresses safety by listing reported effects and severe outcomes. Sentence 2 is about variability in preparations complicating use, not a limit or doubt about the effects listed in sentence 1.); how1: accepted; how2: accepted"
  },
  "sources": [
   {
@@ -106,10 +100,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-21",
+     "verified_on": "2026-11-29",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-21"
+      "checked_on": "2026-11-29"
      }
     },
     "volume": "13",
@@ -132,41 +126,41 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "Objective: To systematically review the scientific literature on lysergic acid amide (LSA), focusing on its physical, neurobiological, and social effects, as well as its potential risks and therapeutic uses.",
-    "text": "systematic review of human studies on LSA"
+    "quote": "Objective: To systematically review the scientific literature on lysergic acid amide (LSA)",
+    "text": "Systematic review of human studies on lysergic acid amide (LSA)"
    },
    "findings": [
     {
      "passage": 1,
      "where": "Abstract",
-     "quote": "Reported effects include euphoria, hallucinations, nausea, and anxiety.",
-     "text": "LSA seeds produce euphoria, hallucinations, nausea, and anxiety.",
+     "quote": "LSA is primarily consumed through preparations made from the seeds of Convolvulaceae plants.",
+     "text": "LSA is primarily consumed through preparations made from the seeds of Convolvulaceae plants.",
      "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 1,
      "where": "Abstract",
-     "quote": "Severe adverse outcomes, such as psychosis, hypertension, and hospitalization, have also been documented.",
-     "text": "LSA seeds can cause severe adverse outcomes such as psychosis, hypertension, and hospitalization.",
+     "quote": "Reported effects include euphoria, hallucinations, nausea, and anxiety. Severe adverse outcomes, such as psychosis, hypertension, and hospitalization, have also been documented.",
+     "text": "LSA can cause euphoria, hallucinations, nausea, anxiety, and severe adverse outcomes such as psychosis, hypertension, and hospitalization.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 14,
-     "where": "3. Results › 3.1. Sources and Concentrations of LSA",
-     "quote": "its concentration varied significantly across batches, rendering the dose unpredictable.",
-     "text": "The dose of LSA seeds is unpredictable because concentrations vary across batches.",
+     "passage": 25,
+     "where": "4. Discussion",
+     "quote": "LSA appears to have a lower potential for abuse due to its more pronounced autonomic effects, such as gastrointestinal disturbances, and its relatively mild psychotomimetic effects.",
+     "text": "LSA appears to have a lower potential for abuse compared to LSD because it causes more pronounced autonomic effects and relatively mild psychotomimetic effects.",
      "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 30,
-     "where": "5. Conclusions",
-     "quote": "current evidence remains insufficient to support widespread medical use.",
-     "text": "Current evidence is insufficient to support widespread medical use of LSA seeds.",
+     "passage": 15,
+     "where": "3. Results › 3.1. Sources and Concentrations of LSA",
+     "quote": "These findings underscore the lack of standardization in LSA preparations, complicating both recreational use and clinical investigation.",
+     "text": "The lack of standardization in LSA preparations complicates both recreational use and clinical investigation.",
      "id": "L1",
      "second_hand": ""
     }
@@ -176,7 +170,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "long‑term safety",
+ "missing": "dose‑response information",
  "wanted": [
   {
    "doi": "10.1067/moe.2002.129185",
@@ -217,6 +211,14 @@
    "why": "no source that can be read gave a finding for this question (4 source(s) could not be fetched just now, 4 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-21",
+   "lane": 19,
+   "status": "none",
+   "why": "the answer was not accepted: a further reader (gemini-3.5-flash-lite) did not accept it: The sentence states that LSA seeds 'can cause' these effects, but the passage states that these are 'Reported effects' and that severe outcomes 'have also been documented', altering the certainty/phrasing.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -250,7 +252,14 @@
    "kind": "case",
    "at": "10.3389/fmed.2024.1422389",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "case report of a single patient with lichen sclerosus et atrophicus",
+     "quote": "Here, we present a case of LSA in a 61-year-old woman with extensive vulvar itching.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Lateral Spinal Artery Aneurysm Causing Subarachnoid Hemorrhage: Literature Review and Case Report",
@@ -325,25 +334,23 @@
     "F2"
    ]
   ],
-  "unanswered": "long‑term safety"
+  "unanswered": "dose‑response information"
  },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.96,
-   "but": 0.2752,
-   "how1": 0.8743,
-   "how2": 0.9681,
-   "how3": 0.9658
+   "short": 0.8684,
+   "but": 0.9895,
+   "how1": 0.9393,
+   "how2": 0.9455
   },
   "scores_quotes_alone": {
-   "short": 0.4456,
-   "but": 0.2012,
-   "how1": 0.5608,
-   "how2": 0.9716,
-   "how3": 0.8966
+   "short": 0.7211,
+   "but": 0.9887,
+   "how1": 0.352,
+   "how2": 0.9506
   }
  },
  "tries": [
@@ -353,78 +360,64 @@
    "parts": [
     {
      "part": "short",
-     "text": "LSA seeds can cause euphoria, hallucinations, nausea, and anxiety. They can also cause severe problems like psychosis, high blood pressure, and hospitalization.",
+     "text": "LSA seeds are consumed for their lysergic acid amide, which can cause euphoria, hallucinations, nausea, anxiety, and severe adverse outcomes like psychosis and hospitalization in some people.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "castro_2025",
        "where": "Abstract",
-       "quote": "Reported effects include euphoria, hallucinations, nausea, and anxiety.",
+       "quote": "LSA is primarily consumed through preparations made from the seeds of Convolvulaceae plants.",
        "sha": "092098331ffb11e1"
       },
       {
        "label": "F2",
        "ref": "castro_2025",
        "where": "Abstract",
-       "quote": "Severe adverse outcomes, such as psychosis, hypertension, and hospitalization, have also been documented.",
+       "quote": "Reported effects include euphoria, hallucinations, nausea, and anxiety. Severe adverse outcomes, such as psychosis, hypertension, and hospitalization, have also been documented.",
        "sha": "092098331ffb11e1"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages say LSA is primarily consumed through preparations made from seeds and report effects and adverse outcomes. They do not say the seeds are consumed specifically for their LSA, or that LSA causes these outcomes."
+    },
+    {
+     "part": "but",
+     "text": "The lack of standardization in LSA preparations complicates use.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "castro_2025",
+       "where": "3. Results › 3.1. Sources and Concentrations of LSA",
+       "quote": "These findings underscore the lack of standardization in LSA preparations, complicating both recreational use and clinical investigation.",
+       "sha": "5624fccbb18cdfa6"
       }
      ],
      "ok": true
     },
     {
-     "part": "but",
-     "text": "Current evidence is not enough to support widespread medical use of LSA seeds.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "castro_2025",
-       "where": "5. Conclusions",
-       "quote": "current evidence remains insufficient to support widespread medical use.",
-       "sha": "0d79d65fc03c74e5"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (All five sentences are directly supported by the provided passages. Sentence 1 accurately lists the reported mild and severe effects. Sentence 2 reflects the conclusion that evidence is insufficient for widespread medical use. Sentence 3 ma)"
-    },
-    {
      "part": "how1",
-     "text": "A 2025 review of human studies looked at LSA’s physical, neurobiological, and social effects, risks, and potential uses.",
+     "text": "A systematic review of human studies on lysergic acid amide found these effects.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "castro_2025",
        "where": "Abstract",
-       "quote": "Objective: To systematically review the scientific literature on lysergic acid amide (LSA), focusing on its physical, neurobiological, and social effects, as well as its potential risks and therapeutic uses.",
+       "quote": "Objective: To systematically review the scientific literature on lysergic acid amide (LSA)",
        "sha": "092098331ffb11e1"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "The review found that LSA seeds produce euphoria, hallucinations, nausea, and anxiety.",
-     "rests_on": [
+      },
       {
        "label": "F1",
        "ref": "castro_2025",
        "where": "Abstract",
-       "quote": "Reported effects include euphoria, hallucinations, nausea, and anxiety.",
+       "quote": "LSA is primarily consumed through preparations made from the seeds of Convolvulaceae plants.",
        "sha": "092098331ffb11e1"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "The review also documented severe adverse outcomes, such as psychosis, hypertension, and hospitalization.",
-     "rests_on": [
+      },
       {
        "label": "F2",
        "ref": "castro_2025",
        "where": "Abstract",
-       "quote": "Severe adverse outcomes, such as psychosis, hypertension, and hospitalization, have also been documented.",
+       "quote": "Reported effects include euphoria, hallucinations, nausea, and anxiety. Severe adverse outcomes, such as psychosis, hypertension, and hospitalization, have also been documented.",
        "sha": "092098331ffb11e1"
       }
      ],
@@ -438,78 +431,64 @@
    "parts": [
     {
      "part": "short",
-     "text": "LSA seeds can cause euphoria, hallucinations, nausea, and anxiety. They can also cause severe outcomes like psychosis, high blood pressure, and hospitalization.",
+     "text": "LSA seeds are consumed for their LSA, and reported effects include euphoria, hallucinations, nausea, and anxiety, with severe adverse outcomes documented.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "castro_2025",
        "where": "Abstract",
-       "quote": "Reported effects include euphoria, hallucinations, nausea, and anxiety.",
+       "quote": "LSA is primarily consumed through preparations made from the seeds of Convolvulaceae plants.",
        "sha": "092098331ffb11e1"
       },
       {
        "label": "F2",
        "ref": "castro_2025",
        "where": "Abstract",
-       "quote": "Severe adverse outcomes, such as psychosis, hypertension, and hospitalization, have also been documented.",
+       "quote": "Reported effects include euphoria, hallucinations, nausea, and anxiety. Severe adverse outcomes, such as psychosis, hypertension, and hospitalization, have also been documented.",
        "sha": "092098331ffb11e1"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says LSA is primarily consumed through preparations made from Convolvulaceae seeds; it does not state that the seeds themselves are consumed for their LSA. The reported effects and severe outcomes are supported."
+    },
+    {
+     "part": "but",
+     "text": "The lack of standardization in LSA preparations complicates use.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "castro_2025",
+       "where": "3. Results › 3.1. Sources and Concentrations of LSA",
+       "quote": "These findings underscore the lack of standardization in LSA preparations, complicating both recreational use and clinical investigation.",
+       "sha": "5624fccbb18cdfa6"
       }
      ],
      "ok": true
     },
     {
-     "part": "but",
-     "text": "Current evidence is insufficient to support widespread medical use of LSA seeds.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "castro_2025",
-       "where": "5. Conclusions",
-       "quote": "current evidence remains insufficient to support widespread medical use.",
-       "sha": "0d79d65fc03c74e5"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (All five sentences are directly reflected in the provided abstract and conclusions; none add information beyond the passages, and sentence 2 addresses a different aspect (medical use) rather than limiting the safety description of sentence )"
-    },
-    {
      "part": "how1",
-     "text": "A 2025 systematic review of human studies looked at LSA's physical, neurobiological, and social effects.",
+     "text": "A systematic review of human studies on lysergic acid amide (LSA) found these effects.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "castro_2025",
        "where": "Abstract",
-       "quote": "Objective: To systematically review the scientific literature on lysergic acid amide (LSA), focusing on its physical, neurobiological, and social effects, as well as its potential risks and therapeutic uses.",
+       "quote": "Objective: To systematically review the scientific literature on lysergic acid amide (LSA)",
        "sha": "092098331ffb11e1"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "The review found reported effects include euphoria, hallucinations, nausea, and anxiety.",
-     "rests_on": [
+      },
       {
        "label": "F1",
        "ref": "castro_2025",
        "where": "Abstract",
-       "quote": "Reported effects include euphoria, hallucinations, nausea, and anxiety.",
+       "quote": "LSA is primarily consumed through preparations made from the seeds of Convolvulaceae plants.",
        "sha": "092098331ffb11e1"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "It also documented severe adverse outcomes such as psychosis, hypertension, and hospitalization.",
-     "rests_on": [
+      },
       {
        "label": "F2",
        "ref": "castro_2025",
        "where": "Abstract",
-       "quote": "Severe adverse outcomes, such as psychosis, hypertension, and hospitalization, have also been documented.",
+       "quote": "Reported effects include euphoria, hallucinations, nausea, and anxiety. Severe adverse outcomes, such as psychosis, hypertension, and hospitalization, have also been documented.",
        "sha": "092098331ffb11e1"
       }
      ],
@@ -523,50 +502,52 @@
    "parts": [
     {
      "part": "short",
-     "text": "LSA seeds can cause euphoria, hallucinations, nausea, and anxiety. They can also cause severe outcomes like psychosis, high blood pressure, and hospitalization.",
+     "text": "LSA can cause euphoria, hallucinations, nausea, anxiety, psychosis, hypertension, and hospitalization.",
      "rests_on": [
       {
-       "label": "F1",
+       "label": "F2",
        "ref": "castro_2025",
        "where": "Abstract",
-       "quote": "Reported effects include euphoria, hallucinations, nausea, and anxiety.",
+       "quote": "Reported effects include euphoria, hallucinations, nausea, and anxiety. Severe adverse outcomes, such as psychosis, hypertension, and hospitalization, have also been documented.",
+       "sha": "092098331ffb11e1"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage reports these effects and documents severe outcomes, but does not explicitly establish that LSA causes them."
+    },
+    {
+     "part": "but",
+     "text": "The lack of standardization in LSA preparations complicates use.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "castro_2025",
+       "where": "3. Results › 3.1. Sources and Concentrations of LSA",
+       "quote": "These findings underscore the lack of standardization in LSA preparations, complicating both recreational use and clinical investigation.",
+       "sha": "5624fccbb18cdfa6"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (Sentence 1 directly addresses safety by listing reported effects and severe outcomes. Sentence 2 is about variability in preparations complicating use, not a limit or doubt about the effects listed in sentence 1.)"
+    },
+    {
+     "part": "how1",
+     "text": "A systematic review of human studies on lysergic acid amide (LSA) found these effects.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "castro_2025",
+       "where": "Abstract",
+       "quote": "Objective: To systematically review the scientific literature on lysergic acid amide (LSA)",
        "sha": "092098331ffb11e1"
       },
       {
        "label": "F2",
        "ref": "castro_2025",
        "where": "Abstract",
-       "quote": "Severe adverse outcomes, such as psychosis, hypertension, and hospitalization, have also been documented.",
-       "sha": "092098331ffb11e1"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The sentence states that LSA seeds 'can cause' these effects, but the passage states that these are 'Reported effects' and that severe outcomes 'have also been documented', altering the certainty/phrasing."
-    },
-    {
-     "part": "but",
-     "text": "Current evidence is insufficient to support widespread medical use of LSA seeds.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "castro_2025",
-       "where": "5. Conclusions",
-       "quote": "current evidence remains insufficient to support widespread medical use.",
-       "sha": "0d79d65fc03c74e5"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "A 2025 systematic review of human studies looked at LSA's physical, neurobiological, and social effects.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "castro_2025",
-       "where": "Abstract",
-       "quote": "Objective: To systematically review the scientific literature on lysergic acid amide (LSA), focusing on its physical, neurobiological, and social effects, as well as its potential risks and therapeutic uses.",
+       "quote": "Reported effects include euphoria, hallucinations, nausea, and anxiety. Severe adverse outcomes, such as psychosis, hypertension, and hospitalization, have also been documented.",
        "sha": "092098331ffb11e1"
       }
      ],
@@ -574,27 +555,13 @@
     },
     {
      "part": "how2",
-     "text": "The review found reported effects include euphoria, hallucinations, nausea, and anxiety.",
+     "text": "LSA is primarily consumed through preparations made from Convolvulaceae seeds.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "castro_2025",
        "where": "Abstract",
-       "quote": "Reported effects include euphoria, hallucinations, nausea, and anxiety.",
-       "sha": "092098331ffb11e1"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "It also documented severe adverse outcomes such as psychosis, hypertension, and hospitalization.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "castro_2025",
-       "where": "Abstract",
-       "quote": "Severe adverse outcomes, such as psychosis, hypertension, and hospitalization, have also been documented.",
+       "quote": "LSA is primarily consumed through preparations made from the seeds of Convolvulaceae plants.",
        "sha": "092098331ffb11e1"
       }
      ],
@@ -603,30 +570,6 @@
    ]
   }
  ],
- "panel": {
-  "gemini:gemini-3.5-flash-lite": {
-   "short": [
-    false,
-    "The sentence states that LSA seeds 'can cause' these effects, but the passage states that these are 'Reported effects' and that severe outcomes 'have also been documented', altering the certainty/phrasing."
-   ],
-   "but": [
-    true,
-    ""
-   ],
-   "how1": [
-    true,
-    ""
-   ],
-   "how2": [
-    true,
-    ""
-   ],
-   "how3": [
-    true,
-    ""
-   ]
-  }
- },
  "place": {
   "home": "new:LSA (morning glory, Hawaiian baby woodrose)",
   "also": [],

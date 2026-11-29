@@ -15,120 +15,130 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-20",
+  "on": "2026-11-29",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "groq:openai/gpt-oss-120b",
-   "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "reader": "openrouter:openai/gpt-oss-120b",
+   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "checker": "openrouter:openai/gpt-6-luna",
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "openrouter:openai/gpt-oss-120b",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "44817796014",
-  "read_seconds": 38,
+  "run": "46231865083",
+  "read_seconds": 21,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 173
+  "seconds": 62
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "no draft passed: broken at try 3: short: words that are not person-first (“misused”); how1: its source gives this “in 6% of patients”: say for how many it was so, not as true of everyone",
  "gates": {
-  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 0 official page(s), 0 paper(s) read in summary only",
-  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 2 of 4; gemini-3.6-flash accepted 0 of 4",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.86, but 0.98, how1 0.60, how2 0.58",
-  "check": "short: NOT accepted: The sentence attributes the statements to “a review,” but the passages do not identify the source as a review.; but: accepted; how1: NOT accepted: The sentence calls the 2022 source “a review,” which the passages never describe as a review.; how2: NOT accepted: The sentence labels the 2012 source as “a literature review,” a description not present in the passages."
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-120b read from there",
+  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 1 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes. A review says antidepressants are common in intended intoxications. It says ventricular arrhythmias are a potential life-threatening complication of supratherapeutic serum concentrations.”: The sentence attributes the statements to “a review,” but the passages do not identify ",
+  "rules": "broken at try 3: short: words that are not person-first (“misused”); how1: its source gives this “in 6% of patients”: say for how many it was so, not as true of everyone"
  },
  "sources": [
   {
    "read": "full",
    "ref": {
-    "id": "waring_2012",
+    "id": "zoofaghari_2020",
     "type": "article-journal",
-    "title": "Clinical use of antidepressant therapy and associated cardiovascular risk",
+    "title": "Massive citalopram overdose associated with recurrent seizures and bilateral shoulder dislocations",
     "author": [
      {
-      "family": "Waring",
-      "given": "W. Stephen"
+      "family": "Zoofaghari",
+      "given": "Shafeajafar"
+     },
+     {
+      "family": "Wong",
+      "given": "Anselm"
+     },
+     {
+      "family": "Kiarasi",
+      "given": "Pegah"
+     },
+     {
+      "family": "Gheshlaghi",
+      "given": "Farzad"
      }
     ],
-    "container-title": "Drug, Healthcare and Patient Safety",
+    "container-title": "Journal of Research in Pharmacy Practice",
     "issued": {
      "date-parts": [
       [
-       2012
+       2020
       ]
      ]
     },
-    "DOI": "10.2147/dhps.s28804",
+    "DOI": "10.4103/jrpp.jrpp_20_24",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-20",
+     "verified_on": "2026-11-29",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-20"
+      "checked_on": "2026-11-29"
      }
     },
-    "page": "93",
-    "PMCID": "PMC3426258"
+    "volume": "9",
+    "issue": "3",
+    "page": "161-164",
+    "PMCID": "PMC7808186"
    },
-   "doi": "10.2147/dhps.s28804",
-   "pmcid": "PMC3426258",
-   "title": "Clinical use of antidepressant therapy and associated cardiovascular risk",
-   "year": 2012,
-   "journal": "Drug, healthcare and patient safety",
-   "kind": "other",
+   "doi": "10.4103/jrpp.jrpp_20_24",
+   "pmcid": "PMC7808186",
+   "title": "Massive Citalopram Overdose Associated with Recurrent Seizures and Bilateral Shoulder Dislocations",
+   "year": 2020,
+   "journal": "Journal of research in pharmacy practice",
+   "kind": "case",
    "people": true,
-   "near": 0.751,
-   "money": [],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "A number of different psychotropic agents have been associated with an increased risk of cardiovascular disease, and these relationships have been difficult to interpret due to the presence of confounding factors.",
-    "text": "literature review of clinical use of antidepressant therapy and associated cardiovascular risk"
-   },
+   "near": 0.806,
+   "money": [
+    "Nil.",
+    "There are no conflicts of interest."
+   ],
+   "design": null,
    "findings": [
     {
-     "passage": 8,
-     "where": "Pharmacological mechanisms responsible for cardiovascular effects › Selective serotonin reuptake inhibitors",
-     "quote": "Citalopram and escitalopram are known to cause dose-dependent QT prolongation, although the mechanism remains uncertain and may be unrelated to serotonin reuptake per se.",
-     "text": "Citalopram and escitalopram are known to cause dose-dependent QT prolongation, although the mechanism remains uncertain and may be unrelated to serotonin reuptake per se.",
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Massive citalopram overdose may be associated with recurrent seizures and QT prolongation.",
+     "text": "Massive citalopram overdose can cause recurrent seizures and QT prolongation.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 13,
-     "where": "Differential risk between antidepressant classes › Selective serotonin reuptake inhibitors",
-     "quote": "Most of the reported cases involve QTcB prolongation or arrhythmia that occurs after toxic doses, such as might only be encountered after deliberate drug overdose.",
-     "text": "Most of the reported cases involve QTcB prolongation or arrhythmia that occurs after toxic doses, such as might only be encountered after deliberate drug overdose.",
+     "passage": 8,
+     "where": "DISCUSSION",
+     "quote": "In previous studies, seizures were reported in 6% of patients following the overdose of citalopram, but recurrent seizures were very rarely reported.",
+     "text": "Seizures occurred in 6% of patients after citalopram overdose.",
      "id": "F2",
-     "second_hand": ""
+     "second_hand": "In previous studies, seizures were reported in 6% of patients following the overdose of citalopram, but recurrent seizures were very rarely reported."
     },
     {
-     "passage": 15,
-     "where": "Differential risk between antidepressant classes › Selective serotonin reuptake inhibitors",
-     "quote": "The greatest body of evidence of QTc prolongation is that concerning citalopram, particularly in the setting of overdose but also in a number of case reports involving therapeutic administration.",
-     "text": "The greatest body of evidence of QTc prolongation is that concerning citalopram, particularly in the setting of overdose but also in a number of case reports involving therapeutic administration.",
+     "passage": 14,
+     "where": "CONCLUSION",
+     "quote": "Early administration of activated charcoal should be considered to decrease the risk of toxicity.",
+     "text": "Early activated charcoal may reduce the risk of toxicity from citalopram overdose.",
      "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 22,
-     "where": "Conclusion",
-     "quote": "Clinical judgment is needed on a patient by patient basis to consider carefully the overall risks and benefits of individual antidepressant agents, and there is a lack of robust evidence to guide clinical practice.",
-     "text": "There is a lack of robust evidence to guide clinical practice regarding the overall risks and benefits of individual antidepressant agents.",
+     "passage": 8,
+     "where": "DISCUSSION",
+     "quote": "The mechanism of seizure following citalopram poisoning is uncertain.",
+     "text": "The mechanism of seizure after citalopram poisoning is uncertain.",
      "id": "L1",
      "second_hand": ""
     }
@@ -138,93 +148,103 @@
   {
    "read": "full",
    "ref": {
-    "id": "dietrichs_2022",
+    "id": "xu_2023",
     "type": "article-journal",
-    "title": "Prediction of ventricular arrhythmias by QRS/QTc - ratio in citalopram or escitalopram intoxication",
+    "title": "Toward therapeutic drug monitoring of citalopram in depression? Insights from a systematic review",
     "author": [
      {
-      "family": "Dietrichs",
-      "given": "Erik Sveberg"
+      "family": "Xu",
+      "given": "Na"
      },
      {
-      "family": "Smith",
-      "given": "Godfrey L."
+      "family": "Song",
+      "given": "Zaiwei"
+     },
+     {
+      "family": "Jiang",
+      "given": "Dan"
+     },
+     {
+      "family": "Zhao",
+      "given": "Rongsheng"
      }
     ],
-    "container-title": "Frontiers in Medicine",
+    "container-title": "Frontiers in Psychiatry",
     "issued": {
      "date-parts": [
       [
-       2022
+       2023
       ]
      ]
     },
-    "DOI": "10.3389/fmed.2022.866454",
+    "DOI": "10.3389/fpsyt.2023.1144573",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-20",
+     "verified_on": "2026-11-29",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-20"
+      "checked_on": "2026-11-29"
      }
     },
-    "volume": "9",
-    "number": "866454",
-    "PMCID": "PMC8966227"
+    "volume": "14",
+    "number": "1144573",
+    "PMCID": "PMC10174233"
    },
-   "doi": "10.3389/fmed.2022.866454",
-   "pmcid": "PMC8966227",
-   "title": "Prediction of Ventricular Arrhythmias by QRS/QTc - Ratio in Citalopram or Escitalopram Intoxication",
-   "year": 2022,
-   "journal": "Frontiers in medicine",
+   "doi": "10.3389/fpsyt.2023.1144573",
+   "pmcid": "PMC10174233",
+   "title": "Toward therapeutic drug monitoring of citalopram in depression? Insights from a systematic review",
+   "year": 2023,
+   "journal": "Frontiers in psychiatry",
    "kind": "review",
    "people": true,
-   "near": 0.687,
+   "near": 0.728,
    "money": [
-    "The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest."
+    "This work was supported by the National Natural Science Foundation of China (NSFC) (72074005).",
+    "The authors thank the peer reviewers for constructive criticism and suggested additions, which have all been addressed and have significantly improved this article."
    ],
    "design": {
-    "passage": 2,
+    "passage": 1,
     "where": "Abstract",
-    "quote": "A total of 16 publications describing patients suffering from complications due to citalopram or escitalopram treatment, or intoxication with the same substances, were included after a systematic search.",
-    "text": "A systematic search and analysis of publications describing patients suffering from complications due to citalopram or escitalopram treatment or intoxication"
+    "quote": "the aim of this systematic review was to evaluate the relationship between plasma CIT concentration and treatment outcomes in depression.",
+    "text": "systematic review of clinical studies on citalopram plasma concentration in depressed patients"
    },
    "findings": [
     {
-     "passage": 21,
-     "where": "Discussion",
-     "quote": "Use of antidepressants is also common in intended intoxications.",
-     "text": "Use of antidepressants is also common in intended intoxications.",
+     "passage": 28,
+     "where": "4. Discussion › 4.2. Potential mechanisms and comparison with previous studies",
+     "quote": "we did not find any data on the upper cut-off value of CIT concentrations in this study, although the recommended therapeutic reference range of CIT is 50–110 ng/mL by AGNP.",
+     "text": "There is no data on an upper cut‑off value for citalopram concentrations, while the recommended therapeutic reference range is 50–110 ng/mL.",
      "id": "F4",
      "second_hand": ""
     },
     {
-     "passage": 24,
-     "where": "Conclusion",
-     "quote": "Ventricular arrhythmias like torsades des pointes and cardiac arrest is a potential and life-threatening complication of such supratherapeutic serum concentrations.",
-     "text": "Ventricular arrhythmias like torsades des pointes and cardiac arrest is a potential and life-threatening complication of such supratherapeutic serum concentrations.",
+     "passage": 33,
+     "where": "4. Discussion › 4.4. Recommendation for clinical practice",
+     "quote": "the association of CIT plasma concentration and treatment outcomes in patients with depression remains inconclusive.",
+     "text": "The association between citalopram plasma concentration and treatment outcomes in depression remains inconclusive.",
      "id": "F5",
-     "second_hand": ""
-    },
-    {
-     "passage": 13,
-     "where": "Results",
-     "quote": "Twelve of the patients had taken additional drugs or ethanol, either as part of their prescribed treatment regime or due to voluntary intoxication.",
-     "text": "Twelve of the patients had taken additional drugs or ethanol, either as part of their prescribed treatment regime or due to voluntary intoxication.",
-     "id": "F6",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 33,
+     "where": "4. Discussion › 4.4. Recommendation for clinical practice",
+     "quote": "the association of CIT plasma concentration and treatment outcomes in patients with depression remains inconclusive.",
+     "text": "The association of citalopram plasma concentration and treatment outcomes remains inconclusive.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
    "tag": "B"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "frequency/prevalence of recreational use",
+ "missing": "recreational misuse",
  "wanted": [
   {
    "doi": "10.1016/j.psym.2017.10.009",
@@ -257,6 +277,14 @@
    "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-20",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -265,8 +293,15 @@
    "read": "full",
    "kind": "case",
    "at": "10.4103/jrpp.jrpp_20_24",
-   "kept": 0,
-   "thrown": []
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "Case report of a single patient with massive citalopram overdose",
+     "quote": "He had a history of taking 40 tablets of citalopram (40 mg) an hour before admission to the hospital with the intention of committed suicide.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Citalopram in the treatment of elderly chronic heart failure combined with depression: A systematic review and meta-analysis",
@@ -274,44 +309,24 @@
    "kind": "review",
    "at": "10.3389/fcvm.2023.1107672",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "why": "the reader gave no JSON"
+    }
+   ]
   },
   {
    "title": "Toward therapeutic drug monitoring of citalopram in depression? Insights from a systematic review",
    "read": "full",
    "kind": "review",
    "at": "10.3389/fpsyt.2023.1144573",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Serious arrhythmia in initiators of citalopram, escitalopram, and other selective serotonin reuptake inhibitors: A population-based cohort study in older adults",
-   "read": "full",
-   "kind": "other",
-   "at": "10.1111/cts.13319",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Clinical use of antidepressant therapy and associated cardiovascular risk",
-   "read": "full",
-   "kind": "other",
-   "at": "10.2147/dhps.s28804",
-   "kept": 3,
-   "thrown": []
-  },
-  {
-   "title": "Prediction of Ventricular Arrhythmias by QRS/QTc - Ratio in Citalopram or Escitalopram Intoxication",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3389/fmed.2022.866454",
-   "kept": 3,
+   "kept": 2,
    "thrown": [
     {
      "kind": "finding",
-     "text": "The U.S. Food and Drug Administration (FDA) issued a Drug Safety Communication stating that citalopram should no longer be used at daily doses above 40 mg, due to risk of QT prolongation and fatal dev",
-     "quote": "The U.S. Food and Drug Administration (FDA) issued a Drug Safety Communication stating that the selective serotonin reuptake inhibitor (SSRI) citalopram should no longer be used at daily doses above 4",
-     "why": "it holds an amount or a time between uses"
+     "text": "Evidence on an upper safety limit for citalopram is lacking, and concentration monitoring may only help identify adverse drug events when they occur.",
+     "quote": "Given the lack of evidence on the upper limit of TDM from a safety perspective, concentration monitoring might offer some information on the ADE etiology only in the presence of ADEs.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
   },
@@ -326,12 +341,12 @@
  ],
  "plan": {
   "short": [
-   "F4",
-   "F5"
-  ],
-  "direct": "Yes",
-  "but": [
+   "F1",
    "F2"
+  ],
+  "direct": "Not known",
+  "but": [
+   "L1"
   ],
   "how": [
    [
@@ -339,149 +354,102 @@
     "F5"
    ],
    [
-    "DA",
-    "F1"
+    "F1",
+    "F2",
+    "F3"
    ]
   ],
-  "unanswered": "frequency/prevalence of recreational use"
- },
- "panel": {
-  "gemini:gemini-3.5-flash-lite": {
-   "short": [
-    true,
-    ""
-   ],
-   "but": [
-    true,
-    ""
-   ],
-   "how1": [
-    false,
-    "The passages do not state that the 2022 source is a 'review'."
-   ],
-   "how2": [
-    false,
-    "The source is not identified in the passages as a 'literature review'."
-   ]
-  },
-  "gemini:gemini-3.6-flash": {
-   "short": [
-    false,
-    "The passage states that ventricular arrhythmias are a potential complication of 'supratherapeutic serum concentrations' (serum concentrations that exceed recommended reference intervals), not of 'taking citalopram or escitalopram in amounts"
-   ],
-   "but": [
-    false,
-    "The passage refers specifically to reported cases of QTcB prolongation or arrhythmia associated with SSRIs in published reports/databases, not to 'most reported cases of heart rhythm problems' generally. It also alters 'such as might only b"
-   ],
-   "how1": [
-    false,
-    "The passage states that supratherapeutic serum concentrations of citalopram and escitalopram (not high levels of antidepressants in general) can lead to ventricular arrhythmias. Additionally, the passage does not state that the source is a "
-   ],
-   "how2": [
-    false,
-    "The passage mentions 'QT prolongation', but does not use or define the phrase 'lengthen the heart's electrical cycle'. It also does not identify the source as a 'literature review'."
-   ]
-  }
- },
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.8594,
-   "but": 0.9795,
-   "how1": 0.5993,
-   "how2": 0.5787
-  },
-  "scores_quotes_alone": {
-   "short": 0.3409,
-   "but": 0.8579,
-   "how1": 0.2595,
-   "how2": 0.3596
-  }
+  "unanswered": "recreational misuse"
  },
  "tries": [
   {
    "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Yes. Antidepressants are common in intended intoxications. High doses can cause life-threatening heart rhythm problems like cardiac arrest.",
+     "text": "Not known if citalopram can be misused for a high, but massive overdose can cause seizures and QT prolongation. Seizures occurred in 6% of patients after overdose.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "dietrichs_2022",
-       "where": "Discussion",
-       "quote": "Use of antidepressants is also common in intended intoxications.",
-       "sha": "c4648519a59d1873"
+       "label": "F1",
+       "ref": "zoofaghari_2020",
+       "where": "Abstract",
+       "quote": "Massive citalopram overdose may be associated with recurrent seizures and QT prolongation.",
+       "sha": "cbb05c443f29a15c"
       },
       {
-       "label": "F5",
-       "ref": "dietrichs_2022",
-       "where": "Conclusion",
-       "quote": "Ventricular arrhythmias like torsades des pointes and cardiac arrest is a potential and life-threatening complication of such supratherapeutic serum concentrations.",
-       "sha": "901bd05ee299e46a"
+       "label": "F2",
+       "ref": "zoofaghari_2020",
+       "where": "DISCUSSION",
+       "quote": "In previous studies, seizures were reported in 6% of patients following the overdose of citalopram, but recurrent seizures were very rarely reported.",
+       "sha": "ac61acab2d386b8f"
       }
      ],
      "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passages do not state that high doses of antidepressants in general can cause life-threatening heart rhythm problems like cardiac arrest; they specifically mention citalopram and escitalopram serum concentrations exceeding recommended i"
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“misused”); its source gives this “in 6% of patients”: say for how many it was so, not as true of everyone"
     },
     {
      "part": "but",
-     "text": "Most reported heart rhythm cases happen after toxic doses, such as those from deliberate overdose.",
+     "text": "The mechanism of seizure after citalopram poisoning is uncertain.",
      "rests_on": [
       {
-       "label": "F2",
-       "ref": "waring_2012",
-       "where": "Differential risk between antidepressant classes › Selective serotonin reuptake inhibitors",
-       "quote": "Most of the reported cases involve QTcB prolongation or arrhythmia that occurs after toxic doses, such as might only be encountered after deliberate drug overdose.",
-       "sha": "4954c89e17260221"
+       "label": "L1",
+       "ref": "zoofaghari_2020",
+       "where": "DISCUSSION",
+       "quote": "The mechanism of seizure following citalopram poisoning is uncertain.",
+       "sha": "ac61acab2d386b8f"
       }
      ],
      "ok": true
     },
     {
      "part": "how1",
-     "text": "A 2022 review says antidepressants are common in intended intoxications. High levels can cause life-threatening heart rhythm problems.",
+     "text": "A 2020 case report studied one person with massive citalopram overdose.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "dietrichs_2022",
-       "where": "Discussion",
-       "quote": "Use of antidepressants is also common in intended intoxications.",
-       "sha": "c4648519a59d1873"
+       "label": "F1",
+       "ref": "zoofaghari_2020",
+       "where": "Abstract",
+       "quote": "Massive citalopram overdose may be associated with recurrent seizures and QT prolongation.",
+       "sha": "cbb05c443f29a15c"
       },
       {
-       "label": "F5",
-       "ref": "dietrichs_2022",
-       "where": "Conclusion",
-       "quote": "Ventricular arrhythmias like torsades des pointes and cardiac arrest is a potential and life-threatening complication of such supratherapeutic serum concentrations.",
-       "sha": "901bd05ee299e46a"
+       "label": "F2",
+       "ref": "zoofaghari_2020",
+       "where": "DISCUSSION",
+       "quote": "In previous studies, seizures were reported in 6% of patients following the overdose of citalopram, but recurrent seizures were very rarely reported.",
+       "sha": "ac61acab2d386b8f"
+      },
+      {
+       "label": "F3",
+       "ref": "zoofaghari_2020",
+       "where": "CONCLUSION",
+       "quote": "Early administration of activated charcoal should be considered to decrease the risk of toxicity.",
+       "sha": "df3006a0ee8a41c3"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The sentence calls the 2022 source a \"review,\" but the source is a research article, not a review."
+     "by": "a rule",
+     "said": "a rule: its source gives this “in 6% of patients”: say for how many it was so, not as true of everyone"
     },
     {
      "part": "how2",
-     "text": "A 2012 literature review notes citalopram can cause dose-dependent QT prolongation. The exact mechanism is uncertain.",
+     "text": "A 2023 review found no data on an upper cut-off value for citalopram concentrations.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "waring_2012",
-       "where": "Abstract",
-       "quote": "A number of different psychotropic agents have been associated with an increased risk of cardiovascular disease, and these relationships have been difficult to interpret due to the presence of confounding factors.",
-       "sha": "80c7f9110756f328"
+       "label": "F4",
+       "ref": "xu_2023",
+       "where": "4. Discussion › 4.2. Potential mechanisms and comparison with previous studies",
+       "quote": "we did not find any data on the upper cut-off value of CIT concentrations in this study, although the recommended therapeutic reference range of CIT is 50–110 ng/mL by AGNP.",
+       "sha": "6f8d13955eba2254"
       },
       {
-       "label": "F1",
-       "ref": "waring_2012",
-       "where": "Pharmacological mechanisms responsible for cardiovascular effects › Selective serotonin reuptake inhibitors",
-       "quote": "Citalopram and escitalopram are known to cause dose-dependent QT prolongation, although the mechanism remains uncertain and may be unrelated to serotonin reuptake per se.",
-       "sha": "fbc95140c4f54fca"
+       "label": "F5",
+       "ref": "xu_2023",
+       "where": "4. Discussion › 4.4. Recommendation for clinical practice",
+       "quote": "the association of CIT plasma concentration and treatment outcomes in patients with depression remains inconclusive.",
+       "sha": "ad5b50402d880ee2"
       }
      ],
      "ok": true
@@ -490,231 +458,191 @@
   },
   {
    "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Yes, taking citalopram or escitalopram in amounts above the recommended level can cause life-threatening heart rhythm problems, including cardiac arrest.",
+     "text": "Not known if citalopram can be misused for a high. Massive overdose can cause seizures in some people, reported in 6% of patients.",
      "rests_on": [
-      {
-       "label": "F4",
-       "ref": "dietrichs_2022",
-       "where": "Discussion",
-       "quote": "Use of antidepressants is also common in intended intoxications.",
-       "sha": "c4648519a59d1873"
-      },
-      {
-       "label": "F5",
-       "ref": "dietrichs_2022",
-       "where": "Conclusion",
-       "quote": "Ventricular arrhythmias like torsades des pointes and cardiac arrest is a potential and life-threatening complication of such supratherapeutic serum concentrations.",
-       "sha": "901bd05ee299e46a"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage states that ventricular arrhythmias are a potential complication of 'supratherapeutic serum concentrations' (serum concentrations that exceed recommended reference intervals), not of 'taking citalopram or escitalopram in amounts"
-    },
-    {
-     "part": "but",
-     "text": "Most reported cases of heart rhythm problems happen after toxic doses, such as those taken in a deliberate overdose.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "waring_2012",
-       "where": "Differential risk between antidepressant classes › Selective serotonin reuptake inhibitors",
-       "quote": "Most of the reported cases involve QTcB prolongation or arrhythmia that occurs after toxic doses, such as might only be encountered after deliberate drug overdose.",
-       "sha": "4954c89e17260221"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage refers specifically to reported cases of QTcB prolongation or arrhythmia associated with SSRIs in published reports/databases, not to 'most reported cases of heart rhythm problems' generally. It also alters 'such as might only b"
-    },
-    {
-     "part": "how1",
-     "text": "A 2022 review says antidepressants are common in intended intoxications and that high levels can cause dangerous heart rhythms.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "dietrichs_2022",
-       "where": "Discussion",
-       "quote": "Use of antidepressants is also common in intended intoxications.",
-       "sha": "c4648519a59d1873"
-      },
-      {
-       "label": "F5",
-       "ref": "dietrichs_2022",
-       "where": "Conclusion",
-       "quote": "Ventricular arrhythmias like torsades des pointes and cardiac arrest is a potential and life-threatening complication of such supratherapeutic serum concentrations.",
-       "sha": "901bd05ee299e46a"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage does not describe the 2022 source as a \"review\"; it is presented as a study, so the claim that it is a review is unsupported."
-    },
-    {
-     "part": "how2",
-     "text": "A 2012 literature review notes citalopram can lengthen the heart's electrical cycle, a risk that rises with higher doses.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "waring_2012",
-       "where": "Abstract",
-       "quote": "A number of different psychotropic agents have been associated with an increased risk of cardiovascular disease, and these relationships have been difficult to interpret due to the presence of confounding factors.",
-       "sha": "80c7f9110756f328"
-      },
       {
        "label": "F1",
-       "ref": "waring_2012",
-       "where": "Pharmacological mechanisms responsible for cardiovascular effects › Selective serotonin reuptake inhibitors",
-       "quote": "Citalopram and escitalopram are known to cause dose-dependent QT prolongation, although the mechanism remains uncertain and may be unrelated to serotonin reuptake per se.",
-       "sha": "fbc95140c4f54fca"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The source is not identified in the passages as a 'literature review'."
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes. A review says antidepressants are common in intended intoxications. It says ventricular arrhythmias are a potential life-threatening complication of supratherapeutic serum concentrations.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "dietrichs_2022",
-       "where": "Discussion",
-       "quote": "Use of antidepressants is also common in intended intoxications.",
-       "sha": "c4648519a59d1873"
+       "ref": "zoofaghari_2020",
+       "where": "Abstract",
+       "quote": "Massive citalopram overdose may be associated with recurrent seizures and QT prolongation.",
+       "sha": "cbb05c443f29a15c"
       },
       {
-       "label": "F5",
-       "ref": "dietrichs_2022",
-       "where": "Conclusion",
-       "quote": "Ventricular arrhythmias like torsades des pointes and cardiac arrest is a potential and life-threatening complication of such supratherapeutic serum concentrations.",
-       "sha": "901bd05ee299e46a"
+       "label": "F2",
+       "ref": "zoofaghari_2020",
+       "where": "DISCUSSION",
+       "quote": "In previous studies, seizures were reported in 6% of patients following the overdose of citalopram, but recurrent seizures were very rarely reported.",
+       "sha": "ac61acab2d386b8f"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The sentence attributes the statements to “a review,” but the passages do not identify the source as a review."
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“misused”)"
     },
     {
      "part": "but",
-     "text": "Most reported cases involve QTcB prolongation or arrhythmia after toxic doses, such as might only be encountered after deliberate drug overdose.",
+     "text": "The mechanism of seizure after citalopram poisoning is uncertain.",
      "rests_on": [
       {
-       "label": "F2",
-       "ref": "waring_2012",
-       "where": "Differential risk between antidepressant classes › Selective serotonin reuptake inhibitors",
-       "quote": "Most of the reported cases involve QTcB prolongation or arrhythmia that occurs after toxic doses, such as might only be encountered after deliberate drug overdose.",
-       "sha": "4954c89e17260221"
+       "label": "L1",
+       "ref": "zoofaghari_2020",
+       "where": "DISCUSSION",
+       "quote": "The mechanism of seizure following citalopram poisoning is uncertain.",
+       "sha": "ac61acab2d386b8f"
       }
      ],
      "ok": true
     },
     {
      "part": "how1",
-     "text": "A 2022 review says antidepressant use is common in intended intoxications. It says ventricular arrhythmias are a potential life-threatening complication of supratherapeutic serum concentrations.",
+     "text": "A 2020 case report studied one person with massive citalopram overdose.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "dietrichs_2022",
-       "where": "Discussion",
-       "quote": "Use of antidepressants is also common in intended intoxications.",
-       "sha": "c4648519a59d1873"
+       "label": "F1",
+       "ref": "zoofaghari_2020",
+       "where": "Abstract",
+       "quote": "Massive citalopram overdose may be associated with recurrent seizures and QT prolongation.",
+       "sha": "cbb05c443f29a15c"
       },
       {
-       "label": "F5",
-       "ref": "dietrichs_2022",
-       "where": "Conclusion",
-       "quote": "Ventricular arrhythmias like torsades des pointes and cardiac arrest is a potential and life-threatening complication of such supratherapeutic serum concentrations.",
-       "sha": "901bd05ee299e46a"
+       "label": "F2",
+       "ref": "zoofaghari_2020",
+       "where": "DISCUSSION",
+       "quote": "In previous studies, seizures were reported in 6% of patients following the overdose of citalopram, but recurrent seizures were very rarely reported.",
+       "sha": "ac61acab2d386b8f"
+      },
+      {
+       "label": "F3",
+       "ref": "zoofaghari_2020",
+       "where": "CONCLUSION",
+       "quote": "Early administration of activated charcoal should be considered to decrease the risk of toxicity.",
+       "sha": "df3006a0ee8a41c3"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The sentence calls the 2022 source “a review,” which the passages never describe as a review."
+     "by": "a rule",
+     "said": "a rule: its source gives this “in 6% of patients”: say for how many it was so, not as true of everyone"
     },
     {
      "part": "how2",
-     "text": "A 2012 literature review says citalopram causes dose-dependent QT prolongation. It says the mechanism is uncertain and may be unrelated to serotonin reuptake.",
+     "text": "A 2023 review found no data on an upper cut-off value for citalopram concentrations.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "waring_2012",
-       "where": "Abstract",
-       "quote": "A number of different psychotropic agents have been associated with an increased risk of cardiovascular disease, and these relationships have been difficult to interpret due to the presence of confounding factors.",
-       "sha": "80c7f9110756f328"
+       "label": "F4",
+       "ref": "xu_2023",
+       "where": "4. Discussion › 4.2. Potential mechanisms and comparison with previous studies",
+       "quote": "we did not find any data on the upper cut-off value of CIT concentrations in this study, although the recommended therapeutic reference range of CIT is 50–110 ng/mL by AGNP.",
+       "sha": "6f8d13955eba2254"
       },
       {
-       "label": "F1",
-       "ref": "waring_2012",
-       "where": "Pharmacological mechanisms responsible for cardiovascular effects › Selective serotonin reuptake inhibitors",
-       "quote": "Citalopram and escitalopram are known to cause dose-dependent QT prolongation, although the mechanism remains uncertain and may be unrelated to serotonin reuptake per se.",
-       "sha": "fbc95140c4f54fca"
+       "label": "F5",
+       "ref": "xu_2023",
+       "where": "4. Discussion › 4.4. Recommendation for clinical practice",
+       "quote": "the association of CIT plasma concentration and treatment outcomes in patients with depression remains inconclusive.",
+       "sha": "ad5b50402d880ee2"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The sentence labels the 2012 source as “a literature review,” a description not present in the passages."
+     "ok": true
     }
    ]
-  }
- ],
- "dropped": [
-  {
-   "try": 3,
-   "part": "how1",
-   "text": "A 2022 review says antidepressant use is common in intended intoxications. It says ventricular arrhythmias are a potential life-threatening complication of supratherapeutic serum concentrations.",
-   "rests_on": [
-    {
-     "label": "F4",
-     "ref": "dietrichs_2022",
-     "where": "Discussion",
-     "quote": "Use of antidepressants is also common in intended intoxications.",
-     "sha": "c4648519a59d1873"
-    },
-    {
-     "label": "F5",
-     "ref": "dietrichs_2022",
-     "where": "Conclusion",
-     "quote": "Ventricular arrhythmias like torsades des pointes and cardiac arrest is a potential and life-threatening complication of such supratherapeutic serum concentrations.",
-     "sha": "901bd05ee299e46a"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The sentence calls the 2022 source “a review,” which the passages never describe as a review."
   },
   {
    "try": 3,
-   "part": "how2",
-   "text": "A 2012 literature review says citalopram causes dose-dependent QT prolongation. It says the mechanism is uncertain and may be unrelated to serotonin reuptake.",
-   "rests_on": [
+   "why": "a rule was broken: written again",
+   "parts": [
     {
-     "label": "DA",
-     "ref": "waring_2012",
-     "where": "Abstract",
-     "quote": "A number of different psychotropic agents have been associated with an increased risk of cardiovascular disease, and these relationships have been difficult to interpret due to the presence of confounding factors.",
-     "sha": "80c7f9110756f328"
+     "part": "short",
+     "text": "Not known if citalopram can be misused for a high, but massive overdose can cause seizures and QT prolongation in some people.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "zoofaghari_2020",
+       "where": "Abstract",
+       "quote": "Massive citalopram overdose may be associated with recurrent seizures and QT prolongation.",
+       "sha": "cbb05c443f29a15c"
+      },
+      {
+       "label": "F2",
+       "ref": "zoofaghari_2020",
+       "where": "DISCUSSION",
+       "quote": "In previous studies, seizures were reported in 6% of patients following the overdose of citalopram, but recurrent seizures were very rarely reported.",
+       "sha": "ac61acab2d386b8f"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“misused”)"
     },
     {
-     "label": "F1",
-     "ref": "waring_2012",
-     "where": "Pharmacological mechanisms responsible for cardiovascular effects › Selective serotonin reuptake inhibitors",
-     "quote": "Citalopram and escitalopram are known to cause dose-dependent QT prolongation, although the mechanism remains uncertain and may be unrelated to serotonin reuptake per se.",
-     "sha": "fbc95140c4f54fca"
+     "part": "but",
+     "text": "The mechanism of seizure after citalopram poisoning is uncertain.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "zoofaghari_2020",
+       "where": "DISCUSSION",
+       "quote": "The mechanism of seizure following citalopram poisoning is uncertain.",
+       "sha": "ac61acab2d386b8f"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "A 2020 case report studied one person with massive citalopram overdose.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "zoofaghari_2020",
+       "where": "Abstract",
+       "quote": "Massive citalopram overdose may be associated with recurrent seizures and QT prolongation.",
+       "sha": "cbb05c443f29a15c"
+      },
+      {
+       "label": "F2",
+       "ref": "zoofaghari_2020",
+       "where": "DISCUSSION",
+       "quote": "In previous studies, seizures were reported in 6% of patients following the overdose of citalopram, but recurrent seizures were very rarely reported.",
+       "sha": "ac61acab2d386b8f"
+      },
+      {
+       "label": "F3",
+       "ref": "zoofaghari_2020",
+       "where": "CONCLUSION",
+       "quote": "Early administration of activated charcoal should be considered to decrease the risk of toxicity.",
+       "sha": "df3006a0ee8a41c3"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: its source gives this “in 6% of patients”: say for how many it was so, not as true of everyone"
+    },
+    {
+     "part": "how2",
+     "text": "A 2023 review found no data on an upper cut-off value for citalopram concentrations.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "xu_2023",
+       "where": "4. Discussion › 4.2. Potential mechanisms and comparison with previous studies",
+       "quote": "we did not find any data on the upper cut-off value of CIT concentrations in this study, although the recommended therapeutic reference range of CIT is 50–110 ng/mL by AGNP.",
+       "sha": "6f8d13955eba2254"
+      },
+      {
+       "label": "F5",
+       "ref": "xu_2023",
+       "where": "4. Discussion › 4.4. Recommendation for clinical practice",
+       "quote": "the association of CIT plasma concentration and treatment outcomes in patients with depression remains inconclusive.",
+       "sha": "ad5b50402d880ee2"
+      }
+     ],
+     "ok": true
     }
-   ],
-   "by": "the second reader",
-   "said": "The sentence labels the 2012 source as “a literature review,” a description not present in the passages."
+   ]
   }
  ],
  "place": {
