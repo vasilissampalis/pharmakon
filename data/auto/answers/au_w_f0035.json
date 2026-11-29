@@ -18,31 +18,32 @@
   "on": "2026-11-29",
   "models": {
    "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer": "gemini:gemma-4-26b-a4b-it",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "openrouter:openai/gpt-oss-120b",
+   "planner": "gemini:gemma-4-31b-it",
+   "also1": "gemini:gemma-4-31b-it",
+   "team": "team Z",
+   "reader_2": "gemini:gemini-3.1-flash-lite",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
    "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "46231865083",
-  "read_seconds": 21,
+  "run": "46233190185",
+  "read_seconds": 100,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 62
+  "seconds": 100
  },
  "status": "none",
- "why": "no draft passed: broken at try 3: short: words that are not person-first (“misused”); how1: its source gives this “in 6% of patients”: say for how many it was so, not as true of everyone",
+ "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
  "gates": {
   "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-120b read from there",
-  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 1 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes. A review says antidepressants are common in intended intoxications. It says ventricular arrhythmias are a potential life-threatening complication of supratherapeutic serum concentrations.”: The sentence attributes the statements to “a review,” but the passages do not identify ",
-  "rules": "broken at try 3: short: words that are not person-first (“misused”); how1: its source gives this “in 6% of patients”: say for how many it was so, not as true of everyone"
+  "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
+  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 6 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 1 case report(s) (which do not count), 1 other paper(s), 0 official page(s), 0 paper(s) read in summary only"
  },
  "sources": [
   {
@@ -112,25 +113,25 @@
      "passage": 1,
      "where": "Abstract",
      "quote": "Massive citalopram overdose may be associated with recurrent seizures and QT prolongation.",
-     "text": "Massive citalopram overdose can cause recurrent seizures and QT prolongation.",
+     "text": "Massive citalopram overdose can cause recurrent seizures.",
      "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Massive citalopram overdose may be associated with recurrent seizures and QT prolongation.",
+     "text": "Massive citalopram overdose can cause QT prolongation.",
+     "id": "F2",
      "second_hand": ""
     },
     {
      "passage": 8,
      "where": "DISCUSSION",
      "quote": "In previous studies, seizures were reported in 6% of patients following the overdose of citalopram, but recurrent seizures were very rarely reported.",
-     "text": "Seizures occurred in 6% of patients after citalopram overdose.",
-     "id": "F2",
-     "second_hand": "In previous studies, seizures were reported in 6% of patients following the overdose of citalopram, but recurrent seizures were very rarely reported."
-    },
-    {
-     "passage": 14,
-     "where": "CONCLUSION",
-     "quote": "Early administration of activated charcoal should be considered to decrease the risk of toxicity.",
-     "text": "Early activated charcoal may reduce the risk of toxicity from citalopram overdose.",
+     "text": "Seizures occurred in 6% of patients after citalopram overdose, while recurrent seizures are very rare.",
      "id": "F3",
-     "second_hand": ""
+     "second_hand": "In previous studies, seizures were reported in 6% of patients following the overdose of citalopram, but recurrent seizures were very rarely reported."
     }
    ],
    "limits": [
@@ -148,36 +149,24 @@
   {
    "read": "full",
    "ref": {
-    "id": "xu_2023",
+    "id": "waring_2012",
     "type": "article-journal",
-    "title": "Toward therapeutic drug monitoring of citalopram in depression? Insights from a systematic review",
+    "title": "Clinical use of antidepressant therapy and associated cardiovascular risk",
     "author": [
      {
-      "family": "Xu",
-      "given": "Na"
-     },
-     {
-      "family": "Song",
-      "given": "Zaiwei"
-     },
-     {
-      "family": "Jiang",
-      "given": "Dan"
-     },
-     {
-      "family": "Zhao",
-      "given": "Rongsheng"
+      "family": "Waring",
+      "given": "W. Stephen"
      }
     ],
-    "container-title": "Frontiers in Psychiatry",
+    "container-title": "Drug, Healthcare and Patient Safety",
     "issued": {
      "date-parts": [
       [
-       2023
+       2012
       ]
      ]
     },
-    "DOI": "10.3389/fpsyt.2023.1144573",
+    "DOI": "10.2147/dhps.s28804",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
@@ -189,52 +178,48 @@
       "checked_on": "2026-11-29"
      }
     },
-    "volume": "14",
-    "number": "1144573",
-    "PMCID": "PMC10174233"
+    "page": "93",
+    "PMCID": "PMC3426258"
    },
-   "doi": "10.3389/fpsyt.2023.1144573",
-   "pmcid": "PMC10174233",
-   "title": "Toward therapeutic drug monitoring of citalopram in depression? Insights from a systematic review",
-   "year": 2023,
-   "journal": "Frontiers in psychiatry",
-   "kind": "review",
+   "doi": "10.2147/dhps.s28804",
+   "pmcid": "PMC3426258",
+   "title": "Clinical use of antidepressant therapy and associated cardiovascular risk",
+   "year": 2012,
+   "journal": "Drug, healthcare and patient safety",
+   "kind": "other",
    "people": true,
-   "near": 0.728,
-   "money": [
-    "This work was supported by the National Natural Science Foundation of China (NSFC) (72074005).",
-    "The authors thank the peer reviewers for constructive criticism and suggested additions, which have all been addressed and have significantly improved this article."
-   ],
+   "near": 0.751,
+   "money": [],
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "the aim of this systematic review was to evaluate the relationship between plasma CIT concentration and treatment outcomes in depression.",
-    "text": "systematic review of clinical studies on citalopram plasma concentration in depressed patients"
+    "quote": "A number of different psychotropic agents have been associated with an increased risk of cardiovascular disease, and these relationships have been difficult to interpret due to the presence of confounding factors.",
+    "text": "Review of cardiovascular risk associated with antidepressant therapy in patients"
    },
    "findings": [
     {
-     "passage": 28,
-     "where": "4. Discussion › 4.2. Potential mechanisms and comparison with previous studies",
-     "quote": "we did not find any data on the upper cut-off value of CIT concentrations in this study, although the recommended therapeutic reference range of CIT is 50–110 ng/mL by AGNP.",
-     "text": "There is no data on an upper cut‑off value for citalopram concentrations, while the recommended therapeutic reference range is 50–110 ng/mL.",
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Emerging data indicate that citalopram exhibits a dose-effect relationship for QT prolongation.",
+     "text": "Citalopram shows a dose‑dependent QT prolongation.",
      "id": "F4",
-     "second_hand": ""
+     "second_hand": "Emerging data indicate that citalopram exhibits a dose-effect relationship for QT prolongation."
     },
     {
-     "passage": 33,
-     "where": "4. Discussion › 4.4. Recommendation for clinical practice",
-     "quote": "the association of CIT plasma concentration and treatment outcomes in patients with depression remains inconclusive.",
-     "text": "The association between citalopram plasma concentration and treatment outcomes in depression remains inconclusive.",
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Whereas cardiotoxicity is readily apparent in the context of intentional antidepressant overdose, the occurrence of cardiac effects as a result of therapeutic administration is less certain.",
+     "text": "Cardiotoxicity is clearly seen in intentional citalopram overdose.",
      "id": "F5",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 33,
-     "where": "4. Discussion › 4.4. Recommendation for clinical practice",
-     "quote": "the association of CIT plasma concentration and treatment outcomes in patients with depression remains inconclusive.",
-     "text": "The association of citalopram plasma concentration and treatment outcomes remains inconclusive.",
+     "passage": 22,
+     "where": "Conclusion",
+     "quote": "there is a lack of robust evidence to guide clinical practice.",
+     "text": "Robust evidence to guide clinical practice on citalopram’s cardiac risk is lacking.",
      "id": "L2",
      "second_hand": ""
     }
@@ -244,7 +229,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "recreational misuse",
+ "missing": "",
  "wanted": [
   {
    "doi": "10.1016/j.psym.2017.10.009",
@@ -285,6 +270,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-29",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: broken at try 3: short: words that are not person-first (“misused”); how1: its source gives this “in 6% of patients”: say for how many it was so, not as true of everyone",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -297,8 +290,14 @@
    "thrown": [
     {
      "kind": "text",
-     "text": "Case report of a single patient with massive citalopram overdose",
-     "quote": "He had a history of taking 40 tablets of citalopram (40 mg) an hour before admission to the hospital with the intention of committed suicide.",
+     "text": "case report of a single patient with massive citalopram overdose",
+     "quote": "A 33-year-old male patient presented with a chief complaint of drowsiness referred to the poisoning department of Khorshid Hospital, Isfahan, Iran. He had a history of taking 40 tablets of citalopram ",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "It is unclear whether seizures occurred before or after full absorption of the massive citalopram dose.",
+     "quote": "However, in our case, a seizure had already occurred, which could reflect the ongoing absorption of the massive citalopram ingestion.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -311,7 +310,10 @@
    "kept": 0,
    "thrown": [
     {
-     "why": "the reader gave no JSON"
+     "kind": "limit",
+     "text": "The study only included elderly patients with chronic heart failure, not younger populations.",
+     "quote": "We have only studied the efficacy of the citalopram in the treatment of depression in the elderly with chronic HF, and will expand the scope to study young people in the future.",
+     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   },
@@ -320,13 +322,41 @@
    "read": "full",
    "kind": "review",
    "at": "10.3389/fpsyt.2023.1144573",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Serious arrhythmia in initiators of citalopram, escitalopram, and other selective serotonin reuptake inhibitors: A population-based cohort study in older adults",
+   "read": "full",
+   "kind": "other",
+   "at": "10.1111/cts.13319",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Clinical use of antidepressant therapy and associated cardiovascular risk",
+   "read": "full",
+   "kind": "other",
+   "at": "10.2147/dhps.s28804",
    "kept": 2,
    "thrown": [
     {
      "kind": "finding",
-     "text": "Evidence on an upper safety limit for citalopram is lacking, and concentration monitoring may only help identify adverse drug events when they occur.",
-     "quote": "Given the lack of evidence on the upper limit of TDM from a safety perspective, concentration monitoring might offer some information on the ADE etiology only in the presence of ADEs.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+     "text": "Citalopram accounts for about 10% of reported torsades de pointes cases.",
+     "quote": "analyses of the Swedish pharmacovigilance database found that citalopram was associated with around 10% of occurrences of TdP.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "finding",
+     "text": "Therapeutic citalopram doses (e.g., 40 mg twice daily) have been reported to cause severe QT prolongation and TdP.",
+     "quote": "treatment with citalopram 40 mg twice daily was associated with prolonged QTcB and development of TdP in a 40-year-old woman, in whom no other metabolic disturbance or causative factor could be identi",
+     "why": "it holds an amount or a time between uses"
+    },
+    {
+     "kind": "limit",
+     "text": "It is uncertain whether therapeutic citalopram use causes cardiac effects.",
+     "quote": "the occurrence of cardiac effects as a result of therapeutic administration is less certain.",
+     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   },
@@ -336,315 +366,11 @@
    "kind": "official",
    "at": "https://www.nhs.uk/medicines/citalopram/",
    "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   }
  ],
- "plan": {
-  "short": [
-   "F1",
-   "F2"
-  ],
-  "direct": "Not known",
-  "but": [
-   "L1"
-  ],
-  "how": [
-   [
-    "F4",
-    "F5"
-   ],
-   [
-    "F1",
-    "F2",
-    "F3"
-   ]
-  ],
-  "unanswered": "recreational misuse"
- },
- "tries": [
-  {
-   "try": 1,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Not known if citalopram can be misused for a high, but massive overdose can cause seizures and QT prolongation. Seizures occurred in 6% of patients after overdose.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "zoofaghari_2020",
-       "where": "Abstract",
-       "quote": "Massive citalopram overdose may be associated with recurrent seizures and QT prolongation.",
-       "sha": "cbb05c443f29a15c"
-      },
-      {
-       "label": "F2",
-       "ref": "zoofaghari_2020",
-       "where": "DISCUSSION",
-       "quote": "In previous studies, seizures were reported in 6% of patients following the overdose of citalopram, but recurrent seizures were very rarely reported.",
-       "sha": "ac61acab2d386b8f"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“misused”); its source gives this “in 6% of patients”: say for how many it was so, not as true of everyone"
-    },
-    {
-     "part": "but",
-     "text": "The mechanism of seizure after citalopram poisoning is uncertain.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "zoofaghari_2020",
-       "where": "DISCUSSION",
-       "quote": "The mechanism of seizure following citalopram poisoning is uncertain.",
-       "sha": "ac61acab2d386b8f"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "A 2020 case report studied one person with massive citalopram overdose.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "zoofaghari_2020",
-       "where": "Abstract",
-       "quote": "Massive citalopram overdose may be associated with recurrent seizures and QT prolongation.",
-       "sha": "cbb05c443f29a15c"
-      },
-      {
-       "label": "F2",
-       "ref": "zoofaghari_2020",
-       "where": "DISCUSSION",
-       "quote": "In previous studies, seizures were reported in 6% of patients following the overdose of citalopram, but recurrent seizures were very rarely reported.",
-       "sha": "ac61acab2d386b8f"
-      },
-      {
-       "label": "F3",
-       "ref": "zoofaghari_2020",
-       "where": "CONCLUSION",
-       "quote": "Early administration of activated charcoal should be considered to decrease the risk of toxicity.",
-       "sha": "df3006a0ee8a41c3"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: its source gives this “in 6% of patients”: say for how many it was so, not as true of everyone"
-    },
-    {
-     "part": "how2",
-     "text": "A 2023 review found no data on an upper cut-off value for citalopram concentrations.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "xu_2023",
-       "where": "4. Discussion › 4.2. Potential mechanisms and comparison with previous studies",
-       "quote": "we did not find any data on the upper cut-off value of CIT concentrations in this study, although the recommended therapeutic reference range of CIT is 50–110 ng/mL by AGNP.",
-       "sha": "6f8d13955eba2254"
-      },
-      {
-       "label": "F5",
-       "ref": "xu_2023",
-       "where": "4. Discussion › 4.4. Recommendation for clinical practice",
-       "quote": "the association of CIT plasma concentration and treatment outcomes in patients with depression remains inconclusive.",
-       "sha": "ad5b50402d880ee2"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Not known if citalopram can be misused for a high. Massive overdose can cause seizures in some people, reported in 6% of patients.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "zoofaghari_2020",
-       "where": "Abstract",
-       "quote": "Massive citalopram overdose may be associated with recurrent seizures and QT prolongation.",
-       "sha": "cbb05c443f29a15c"
-      },
-      {
-       "label": "F2",
-       "ref": "zoofaghari_2020",
-       "where": "DISCUSSION",
-       "quote": "In previous studies, seizures were reported in 6% of patients following the overdose of citalopram, but recurrent seizures were very rarely reported.",
-       "sha": "ac61acab2d386b8f"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“misused”)"
-    },
-    {
-     "part": "but",
-     "text": "The mechanism of seizure after citalopram poisoning is uncertain.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "zoofaghari_2020",
-       "where": "DISCUSSION",
-       "quote": "The mechanism of seizure following citalopram poisoning is uncertain.",
-       "sha": "ac61acab2d386b8f"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "A 2020 case report studied one person with massive citalopram overdose.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "zoofaghari_2020",
-       "where": "Abstract",
-       "quote": "Massive citalopram overdose may be associated with recurrent seizures and QT prolongation.",
-       "sha": "cbb05c443f29a15c"
-      },
-      {
-       "label": "F2",
-       "ref": "zoofaghari_2020",
-       "where": "DISCUSSION",
-       "quote": "In previous studies, seizures were reported in 6% of patients following the overdose of citalopram, but recurrent seizures were very rarely reported.",
-       "sha": "ac61acab2d386b8f"
-      },
-      {
-       "label": "F3",
-       "ref": "zoofaghari_2020",
-       "where": "CONCLUSION",
-       "quote": "Early administration of activated charcoal should be considered to decrease the risk of toxicity.",
-       "sha": "df3006a0ee8a41c3"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: its source gives this “in 6% of patients”: say for how many it was so, not as true of everyone"
-    },
-    {
-     "part": "how2",
-     "text": "A 2023 review found no data on an upper cut-off value for citalopram concentrations.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "xu_2023",
-       "where": "4. Discussion › 4.2. Potential mechanisms and comparison with previous studies",
-       "quote": "we did not find any data on the upper cut-off value of CIT concentrations in this study, although the recommended therapeutic reference range of CIT is 50–110 ng/mL by AGNP.",
-       "sha": "6f8d13955eba2254"
-      },
-      {
-       "label": "F5",
-       "ref": "xu_2023",
-       "where": "4. Discussion › 4.4. Recommendation for clinical practice",
-       "quote": "the association of CIT plasma concentration and treatment outcomes in patients with depression remains inconclusive.",
-       "sha": "ad5b50402d880ee2"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Not known if citalopram can be misused for a high, but massive overdose can cause seizures and QT prolongation in some people.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "zoofaghari_2020",
-       "where": "Abstract",
-       "quote": "Massive citalopram overdose may be associated with recurrent seizures and QT prolongation.",
-       "sha": "cbb05c443f29a15c"
-      },
-      {
-       "label": "F2",
-       "ref": "zoofaghari_2020",
-       "where": "DISCUSSION",
-       "quote": "In previous studies, seizures were reported in 6% of patients following the overdose of citalopram, but recurrent seizures were very rarely reported.",
-       "sha": "ac61acab2d386b8f"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“misused”)"
-    },
-    {
-     "part": "but",
-     "text": "The mechanism of seizure after citalopram poisoning is uncertain.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "zoofaghari_2020",
-       "where": "DISCUSSION",
-       "quote": "The mechanism of seizure following citalopram poisoning is uncertain.",
-       "sha": "ac61acab2d386b8f"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "A 2020 case report studied one person with massive citalopram overdose.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "zoofaghari_2020",
-       "where": "Abstract",
-       "quote": "Massive citalopram overdose may be associated with recurrent seizures and QT prolongation.",
-       "sha": "cbb05c443f29a15c"
-      },
-      {
-       "label": "F2",
-       "ref": "zoofaghari_2020",
-       "where": "DISCUSSION",
-       "quote": "In previous studies, seizures were reported in 6% of patients following the overdose of citalopram, but recurrent seizures were very rarely reported.",
-       "sha": "ac61acab2d386b8f"
-      },
-      {
-       "label": "F3",
-       "ref": "zoofaghari_2020",
-       "where": "CONCLUSION",
-       "quote": "Early administration of activated charcoal should be considered to decrease the risk of toxicity.",
-       "sha": "df3006a0ee8a41c3"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: its source gives this “in 6% of patients”: say for how many it was so, not as true of everyone"
-    },
-    {
-     "part": "how2",
-     "text": "A 2023 review found no data on an upper cut-off value for citalopram concentrations.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "xu_2023",
-       "where": "4. Discussion › 4.2. Potential mechanisms and comparison with previous studies",
-       "quote": "we did not find any data on the upper cut-off value of CIT concentrations in this study, although the recommended therapeutic reference range of CIT is 50–110 ng/mL by AGNP.",
-       "sha": "6f8d13955eba2254"
-      },
-      {
-       "label": "F5",
-       "ref": "xu_2023",
-       "where": "4. Discussion › 4.4. Recommendation for clinical practice",
-       "quote": "the association of CIT plasma concentration and treatment outcomes in patients with depression remains inconclusive.",
-       "sha": "ad5b50402d880ee2"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  }
- ],
+ "soft": "a source could not be fetched",
  "place": {
   "home": "new:Antidepressants",
   "also": [],
