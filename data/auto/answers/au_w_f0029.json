@@ -15,34 +15,244 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-21",
+  "on": "2026-11-29",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "gemini:gemini-3.5-flash-lite",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemma-4-31b-it",
-   "team": "team Z",
-   "reader_2": "gemini:gemini-3.1-flash-lite",
-   "writer_2": "groq:qwen/qwen3.8-27b"
+   "reader": "openrouter:openai/gpt-oss-120b",
+   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "checker": "openrouter:openai/gpt-6-luna",
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "openrouter:openai/gpt-oss-120b",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "44863063278",
+  "run": "46224485266",
   "read_seconds": 100,
   "from": {
-   "papers": 0,
+   "papers": 2,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 100
+  "seconds": 187
  },
  "status": "none",
- "why": "no source that can be read gave a finding for this question (4 source(s) could not be fetched just now, 4 of them for want of time: tried again in the next run)",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "time": "4 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-120b read from there",
+  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 1 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.27, but 0.98, how1 0.96, how2 0.89",
+  "check": "short: NOT accepted: The rat self-administration claim is supported, but the serotonin-syndrome claim is not established for fluoxetine overdose alone: the reported patient had a mixed overdose, and the passage says the delay was likely secondary to co-ingestio; but: NOT accepted: it is about something else than the short answer (“No” is not fair: the passages do not address whether fluoxetine can cause a high, but they do describe serotonin syndrome in an overdose, so they indicate a risk. A qualified answer such as “unclear” would be fair for the full question. Se); how1: accepted; how2: NOT accepted: The 80-hour delay was reported in one patient with a mixed overdose, and the passage says it was likely secondary to co-ingestions; it does not establish that serotonin syndrome after fluoxetine overdose generally may be delayed up to 80 ho",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how3: its source says “studies indicate”: keep the source's own hedge (that research suggests it), not as a thing known)"
  },
- "sources": [],
+ "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "little_2018",
+    "type": "article-journal",
+    "title": "Delayed serotonin syndrome in the setting of a mixed fluoxetine and serotonin antagonist overdose",
+    "author": [
+     {
+      "family": "Little",
+      "given": "Kimberly"
+     },
+     {
+      "family": "Lin",
+      "given": "Christine M."
+     },
+     {
+      "family": "Reynolds",
+      "given": "Paul M."
+     }
+    ],
+    "container-title": "American Journal of Case Reports",
+    "issued": {
+     "date-parts": [
+      [
+       2018
+      ]
+     ]
+    },
+    "DOI": "10.12659/ajcr.909063",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-11-29",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-11-29"
+     }
+    },
+    "volume": "19",
+    "page": "604-607",
+    "PMCID": "PMC5994973"
+   },
+   "doi": "10.12659/ajcr.909063",
+   "pmcid": "PMC5994973",
+   "title": "Delayed Serotonin Syndrome in the Setting of a Mixed Fluoxetine and Serotonin Antagonist Overdose",
+   "year": 2018,
+   "journal": "The American journal of case reports",
+   "kind": "case",
+   "people": true,
+   "near": 0.815,
+   "money": [],
+   "design": null,
+   "findings": [
+    {
+     "passage": 14,
+     "where": "Discussion",
+     "quote": "The delay to serotonergic symptoms in this patient (80 h) is the longest reported delay in an intentional SSRI overdose.",
+     "text": "Serotonin syndrome after fluoxetine overdose may be delayed up to 80 hours.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 11,
+     "where": "Case Report",
+     "quote": "This resulted in a substantial decrease in temperature (39.9°C to 36.2°C), resolution of clonus and hyperreflexia, and improvement in GCS.",
+     "text": "Cyproheptadine can substantially lower temperature and resolve clonus and hyperreflexia in serotonin syndrome.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 12,
+     "where": "Discussion",
+     "quote": "This patient presented with a unique manifestation of delayed serotonin syndrome due to co-ingestion of shorter-half-life serotonin antagonists (olanzapine, cyproheptadine) with longer-acting serotonergic agents (fluoxetine).",
+     "text": "Co-ingestion of serotonin antagonists with fluoxetine can delay the onset of serotonin syndrome.",
+     "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "ampuero_2024",
+    "type": "article-journal",
+    "title": "The multifaceted effects of fluoxetine treatment on cognitive functions",
+    "author": [
+     {
+      "family": "Ampuero",
+      "given": "Estíbaliz"
+     },
+     {
+      "family": "Luarte",
+      "given": "Alejandro"
+     },
+     {
+      "family": "Flores",
+      "given": "Francisca Sofia"
+     },
+     {
+      "family": "Soto",
+      "given": "Antonia Ignacia"
+     },
+     {
+      "family": "Pino",
+      "given": "Catalina"
+     },
+     {
+      "family": "Silva",
+      "given": "Viviana"
+     },
+     {
+      "family": "Erlandsen",
+      "given": "Macarena"
+     },
+     {
+      "family": "Concha",
+      "given": "Teresita"
+     },
+     {
+      "family": "Wyneken",
+      "given": "Ursula"
+     }
+    ],
+    "container-title": "Frontiers in Pharmacology",
+    "issued": {
+     "date-parts": [
+      [
+       2024
+      ]
+     ]
+    },
+    "DOI": "10.3389/fphar.2024.1412420",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-11-29",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-11-29"
+     }
+    },
+    "volume": "15",
+    "number": "1412420",
+    "PMCID": "PMC11286485"
+   },
+   "doi": "10.3389/fphar.2024.1412420",
+   "pmcid": "PMC11286485",
+   "title": "The multifaceted effects of fluoxetine treatment on cognitive functions",
+   "year": 2024,
+   "journal": "Frontiers in pharmacology",
+   "kind": "review",
+   "people": true,
+   "near": 0.688,
+   "money": [
+    "The author(s) declare that financial support was received for the research, authorship, and/or publication of this article. This work was funded by ANID projects (Chile) #11180777 (to EA) and # 1200693 and 1240604 (to UW); by Basal funding for Scientific and Technological Center of Excellence, IMPACT, #FB210024 and by Vicerrectoría de Investigación, Desarrollo e Innovación USACH-DYCIT #022243ALL_Asociativo; #022242ALL_Ayudante."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "In this review, we first examine the well-substantiated biological mechanisms underlying fluoxetine’s antidepressant effects, which include serotonin reuptake inhibition and activation of TrkB receptors—key to brain-derived neurotrophic factor (BDNF) signaling.",
+    "text": "Review of preclinical and clinical fluoxetine studies"
+   },
+   "findings": [
+    {
+     "passage": 17,
+     "where": "Introduction › Other reported side effects of fluoxetine",
+     "quote": "Its influence includes, reducing alcohol preference in rats, inhibiting muricidal behavior, and decreasing the self-administration of substances like D-amphetamine or cocaine.",
+     "text": "Fluoxetine reduces alcohol preference in rats and decreases the self‑administration of substances such as D‑amphetamine or cocaine.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 17,
+     "where": "Introduction › Other reported side effects of fluoxetine",
+     "quote": "fluoxetine has also been noted to enhance the analgesic properties of morphine",
+     "text": "Fluoxetine has been noted to enhance the analgesic properties of morphine.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 11,
+     "where": "Introduction › Cognitive side effects of fluoxetine › Detrimental cognitive side effects of fluoxetine in patients (Clinical)",
+     "quote": "a large number of studies indicate that the use of SSRIs in general and fluoxetine in particular elevate the likelihood of suicide attempts or fatalities",
+     "text": "Use of SSRIs in general and fluoxetine in particular elevate the likelihood of suicide attempts or fatalities.",
+     "id": "F6",
+     "second_hand": "Of note, a large number of studies indicate that the use of SSRIs in general and fluoxetine in particular elevate the likelihood of suicide attempts or fatalities, causing a contin"
+    }
+   ],
+   "limits": [
+    {
+     "passage": 16,
+     "where": "Introduction › Other reported side effects of fluoxetine",
+     "quote": "Behavioral side effects, however, present a more elusive challenge, with detection proving more difficult and fewer studies available for reference.",
+     "text": "Behavioral side effects are difficult to detect and fewer studies are available for reference.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
+   "tag": "B"
+  }
+ ],
  "parts": [],
  "complete": false,
  "missing": "",
@@ -78,6 +288,14 @@
    "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (3 source(s) could not be fetched just now, 3 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-21",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question (4 source(s) could not be fetched just now, 4 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -86,39 +304,397 @@
    "read": "full",
    "kind": "case",
    "at": "10.12659/ajcr.909063",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "case report of a single patient with mixed fluoxetine and serotonin antagonist overdose",
+     "quote": "A 24-year-old man with past medical history significant for depression and treatment-refractory schizoaffective disorder was brought in by ambulance after being found unresponsive.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "finding",
+     "text": "Fluoxetine overdose can cause serotonin syndrome, characterized by spontaneous clonus, agitation, ocular clonus, fever, and hyperreflexia.",
+     "quote": "serotonin syndrome was suspected as the patient clearly had documented exposure to a serotonergic agent ... demonstrated spontaneous clonus (bilateral lower extremities), agitation, ocular clonus, fev",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "The findings are based on a single patient and may not be generalizable.",
+     "quote": "This patient presented with a unique manifestation of delayed serotonin syndrome due to co-ingestion of shorter-half-life serotonin antagonists (olanzapine, cyproheptadine) with longer-acting serotone",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The role of olanzapine and other serotonin antagonists in early treatment is not yet established.",
+     "quote": "Further study is needed to investigate the potential role of olanzapine and other serotonin antagonists in the early treatment of this condition.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "The multifaceted effects of fluoxetine treatment on cognitive functions",
    "read": "full",
    "kind": "review",
    "at": "10.3389/fphar.2024.1412420",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
-  },
-  {
-   "title": "Single-Substance SSRI Intoxication: A Clinical and Outcome Profile Presentation in a Poisoning Referal Center",
-   "read": "full",
-   "kind": "other",
-   "at": "10.1155/emmi/4727543",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
-  },
-  {
-   "title": "Emerging Therapeutic Potential of Fluoxetine on Cognitive Decline in Alzheimer's Disease: Systematic Review",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3390/ijms25126542",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 3,
+   "thrown": []
   }
  ],
- "soft": "a source could not be fetched",
+ "plan": {
+  "short": [
+   "F4",
+   "F1"
+  ],
+  "direct": "No",
+  "but": [
+   "L1"
+  ],
+  "how": [
+   [
+    "DB",
+    "F4",
+    "F6"
+   ],
+   [
+    "F1"
+   ]
+  ],
+  "unanswered": ""
+ },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.269,
+   "but": 0.9788,
+   "how1": 0.9646,
+   "how2": 0.8862
+  },
+  "scores_quotes_alone": {
+   "short": 0.137,
+   "but": 0.9422,
+   "how1": 0.0197,
+   "how2": 0.49
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "No, fluoxetine can reduce substance self-administration. It may cause serotonin syndrome after overdose.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "ampuero_2024",
+       "where": "Introduction › Other reported side effects of fluoxetine",
+       "quote": "Its influence includes, reducing alcohol preference in rats, inhibiting muricidal behavior, and decreasing the self-administration of substances like D-amphetamine or cocaine.",
+       "sha": "a7dfc220b109772d"
+      },
+      {
+       "label": "F1",
+       "ref": "little_2018",
+       "where": "Discussion",
+       "quote": "The delay to serotonergic symptoms in this patient (80 h) is the longest reported delay in an intentional SSRI overdose.",
+       "sha": "bb10444634318a1b"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The self-administration finding is specifically from preclinical settings, but the sentence omits that limitation. The serotonin-syndrome passage describes a mixed overdose and says the delayed symptoms were likely related to co-ingestions;"
+    },
+    {
+     "part": "but",
+     "text": "Behavioral side effects are difficult to detect and fewer studies are available.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "ampuero_2024",
+       "where": "Introduction › Other reported side effects of fluoxetine",
+       "quote": "Behavioral side effects, however, present a more elusive challenge, with detection proving more difficult and fewer studies available for reference.",
+       "sha": "4838f3a5dbd28527"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (“Unclear” would be fair: the passages do not address whether fluoxetine can cause a high, while one describes serotonin syndrome after a mixed overdose. The answer does not directly address the question as a whole; sentence 2 discusses dete)"
+    },
+    {
+     "part": "how1",
+     "text": "A review of preclinical and clinical fluoxetine studies found reduced substance self-administration.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "ampuero_2024",
+       "where": "Abstract",
+       "quote": "In this review, we first examine the well-substantiated biological mechanisms underlying fluoxetine’s antidepressant effects, which include serotonin reuptake inhibition and activation of TrkB receptors—key to brain-derived neurotrophic factor (BDNF) signaling.",
+       "sha": "6673e83ce8fcff3b"
+      },
+      {
+       "label": "F4",
+       "ref": "ampuero_2024",
+       "where": "Introduction › Other reported side effects of fluoxetine",
+       "quote": "Its influence includes, reducing alcohol preference in rats, inhibiting muricidal behavior, and decreasing the self-administration of substances like D-amphetamine or cocaine.",
+       "sha": "a7dfc220b109772d"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage reports reduced self-administration in preclinical settings; it does not say that clinical studies found this."
+    },
+    {
+     "part": "how2",
+     "text": "A case report found delayed serotonin syndrome after fluoxetine overdose.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "little_2018",
+       "where": "Discussion",
+       "quote": "The delay to serotonergic symptoms in this patient (80 h) is the longest reported delay in an intentional SSRI overdose.",
+       "sha": "bb10444634318a1b"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage describes a mixed fluoxetine and serotonin-antagonist overdose and notes likely involvement of co-ingestions. The sentence leaves out that narrowing context."
+    },
+    {
+     "part": "how3",
+     "text": "A review reports that fluoxetine may elevate the likelihood of suicide attempts or fatalities.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "ampuero_2024",
+       "where": "Introduction › Cognitive side effects of fluoxetine › Detrimental cognitive side effects of fluoxetine in patients (Clinical)",
+       "quote": "a large number of studies indicate that the use of SSRIs in general and fluoxetine in particular elevate the likelihood of suicide attempts or fatalities",
+       "sha": "895f789df48db73f"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "No, fluoxetine reduces substance self-administration in rats. It can cause serotonin syndrome after overdose.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "ampuero_2024",
+       "where": "Introduction › Other reported side effects of fluoxetine",
+       "quote": "Its influence includes, reducing alcohol preference in rats, inhibiting muricidal behavior, and decreasing the self-administration of substances like D-amphetamine or cocaine.",
+       "sha": "a7dfc220b109772d"
+      },
+      {
+       "label": "F1",
+       "ref": "little_2018",
+       "where": "Discussion",
+       "quote": "The delay to serotonergic symptoms in this patient (80 h) is the longest reported delay in an intentional SSRI overdose.",
+       "sha": "bb10444634318a1b"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages do not specifically say that the reduction in self-administration occurred in rats. They describe serotonin syndrome in a mixed overdose and say the delay was likely secondary to co-ingestions, so they do not establish that flu"
+    },
+    {
+     "part": "but",
+     "text": "Behavioral side effects are difficult to detect and fewer studies are available.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "ampuero_2024",
+       "where": "Introduction › Other reported side effects of fluoxetine",
+       "quote": "Behavioral side effects, however, present a more elusive challenge, with detection proving more difficult and fewer studies available for reference.",
+       "sha": "4838f3a5dbd28527"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (“No” is not fair: the passages do not address whether fluoxetine can cause a high, but they do describe serotonin syndrome in a mixed overdose, indicating a possible danger. “Unclear” would be fair based on these passages; they do not settl)"
+    },
+    {
+     "part": "how1",
+     "text": "A review of preclinical and clinical fluoxetine studies found it reduces substance self-administration.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "ampuero_2024",
+       "where": "Abstract",
+       "quote": "In this review, we first examine the well-substantiated biological mechanisms underlying fluoxetine’s antidepressant effects, which include serotonin reuptake inhibition and activation of TrkB receptors—key to brain-derived neurotrophic factor (BDNF) signaling.",
+       "sha": "6673e83ce8fcff3b"
+      },
+      {
+       "label": "F4",
+       "ref": "ampuero_2024",
+       "where": "Introduction › Other reported side effects of fluoxetine",
+       "quote": "Its influence includes, reducing alcohol preference in rats, inhibiting muricidal behavior, and decreasing the self-administration of substances like D-amphetamine or cocaine.",
+       "sha": "a7dfc220b109772d"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage describes reduced substance self-administration as a preclinical finding; it does not say that clinical studies found this effect."
+    },
+    {
+     "part": "how2",
+     "text": "A case report found serotonin syndrome after fluoxetine overdose may be delayed.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "little_2018",
+       "where": "Discussion",
+       "quote": "The delay to serotonergic symptoms in this patient (80 h) is the longest reported delay in an intentional SSRI overdose.",
+       "sha": "bb10444634318a1b"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The case involved a mixed overdose, and the passage says the delayed symptoms were likely secondary to co-ingestions. It does not establish delayed serotonin syndrome from fluoxetine overdose alone."
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "No, fluoxetine reduces substance self-administration in rats. It may cause serotonin syndrome after overdose.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "ampuero_2024",
+       "where": "Introduction › Other reported side effects of fluoxetine",
+       "quote": "Its influence includes, reducing alcohol preference in rats, inhibiting muricidal behavior, and decreasing the self-administration of substances like D-amphetamine or cocaine.",
+       "sha": "a7dfc220b109772d"
+      },
+      {
+       "label": "F1",
+       "ref": "little_2018",
+       "where": "Discussion",
+       "quote": "The delay to serotonergic symptoms in this patient (80 h) is the longest reported delay in an intentional SSRI overdose.",
+       "sha": "bb10444634318a1b"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The rat self-administration claim is supported, but the serotonin-syndrome claim is not established for fluoxetine overdose alone: the reported patient had a mixed overdose, and the passage says the delay was likely secondary to co-ingestio"
+    },
+    {
+     "part": "but",
+     "text": "Behavioral side effects are difficult to detect and fewer studies are available for reference.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "ampuero_2024",
+       "where": "Introduction › Other reported side effects of fluoxetine",
+       "quote": "Behavioral side effects, however, present a more elusive challenge, with detection proving more difficult and fewer studies available for reference.",
+       "sha": "4838f3a5dbd28527"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (“No” is not fair: the passages do not address whether fluoxetine can cause a high, but they do describe serotonin syndrome in an overdose, so they indicate a risk. A qualified answer such as “unclear” would be fair for the full question. Se)"
+    },
+    {
+     "part": "how1",
+     "text": "A review of preclinical and clinical fluoxetine studies found it reduces substance self-administration in rats.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "ampuero_2024",
+       "where": "Abstract",
+       "quote": "In this review, we first examine the well-substantiated biological mechanisms underlying fluoxetine’s antidepressant effects, which include serotonin reuptake inhibition and activation of TrkB receptors—key to brain-derived neurotrophic factor (BDNF) signaling.",
+       "sha": "6673e83ce8fcff3b"
+      },
+      {
+       "label": "F4",
+       "ref": "ampuero_2024",
+       "where": "Introduction › Other reported side effects of fluoxetine",
+       "quote": "Its influence includes, reducing alcohol preference in rats, inhibiting muricidal behavior, and decreasing the self-administration of substances like D-amphetamine or cocaine.",
+       "sha": "a7dfc220b109772d"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "A case report found serotonin syndrome after fluoxetine overdose may be delayed up to 80 hours.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "little_2018",
+       "where": "Discussion",
+       "quote": "The delay to serotonergic symptoms in this patient (80 h) is the longest reported delay in an intentional SSRI overdose.",
+       "sha": "bb10444634318a1b"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The 80-hour delay was reported in one patient with a mixed overdose, and the passage says it was likely secondary to co-ingestions; it does not establish that serotonin syndrome after fluoxetine overdose generally may be delayed up to 80 ho"
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "try": 2,
+   "part": "how3",
+   "text": "A review cites earlier work that fluoxetine elevates the likelihood of suicide attempts.",
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "ampuero_2024",
+     "where": "Introduction › Cognitive side effects of fluoxetine › Detrimental cognitive side effects of fluoxetine in patients (Clinical)",
+     "quote": "a large number of studies indicate that the use of SSRIs in general and fluoxetine in particular elevate the likelihood of suicide attempts or fatalities",
+     "sha": "895f789df48db73f"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: its source says “studies indicate”: keep the source's own hedge (that research suggests it), not as a thing known"
+  },
+  {
+   "try": 3,
+   "part": "how3",
+   "text": "A review reports that use of fluoxetine elevates the likelihood of suicide attempts or fatalities.",
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "ampuero_2024",
+     "where": "Introduction › Cognitive side effects of fluoxetine › Detrimental cognitive side effects of fluoxetine in patients (Clinical)",
+     "quote": "a large number of studies indicate that the use of SSRIs in general and fluoxetine in particular elevate the likelihood of suicide attempts or fatalities",
+     "sha": "895f789df48db73f"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: its source says “studies indicate”: keep the source's own hedge (that research suggests it), not as a thing known"
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "A case report found serotonin syndrome after fluoxetine overdose may be delayed up to 80 hours.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "little_2018",
+     "where": "Discussion",
+     "quote": "The delay to serotonergic symptoms in this patient (80 h) is the longest reported delay in an intentional SSRI overdose.",
+     "sha": "bb10444634318a1b"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The 80-hour delay was reported in one patient with a mixed overdose, and the passage says it was likely secondary to co-ingestions; it does not establish that serotonin syndrome after fluoxetine overdose generally may be delayed up to 80 ho"
+  }
+ ],
  "place": {
   "home": "new:Antidepressants",
   "also": [],
