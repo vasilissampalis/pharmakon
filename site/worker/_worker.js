@@ -722,7 +722,7 @@ async function want(request, url, store) {
    the lane and takes its place. */
 // (the second exam: with this pair, the one writes and the other reads, 11 answers were given where the other way round gave 4, in 6 seconds against 9)
 export const AN = { writer: "openai/gpt-6-luna", checker: "anthropic/claude-haiku-5.5", max: { "anthropic/claude-haiku-5.5": [0.1, 0.5], "openai/gpt-6-luna": [0.1, 0.5], "openai/gpt-oss-120b": [0.1, 0.5] },
-  SRC_MS: 3200, SOON_MS: 1600, WRITE_MS: 12000, CHECK_MS: 10000, PAGES: 4, PASSAGES: 10, UA: "Pharmakon/2.5 (https://pharmakon.world; mailto:contact@pharmakon.world) site/worker (an answer at once)" };
+  SRC_MS: 3200, SOON_MS: 1600, WRITE_MS: 12000, CHECK_MS: 10000, PAGES: 5, PASSAGES: 12, UA: "Pharmakon/2.5 (https://pharmakon.world; mailto:contact@pharmakon.world) site/worker (an answer at once)" };
 // the official bodies whose pages may be read at once: host -> [the body's short name on a link, tier]. data/auto/official/sources.json without the bodies
 // that refused our reader (scripts/ux/worker_test.mjs holds the two lists together)
 export const AN_HOSTS = { "www.nhs.uk": ["NHS", 1], "www.talktofrank.com": ["FRANK", 1], "www.gov.uk": ["GOV.UK", 1], "www2.hse.ie": ["HSE (Ireland)", 1], "www.cdc.gov": ["CDC (US)", 1], "www.samhsa.gov": ["SAMHSA (US)", 1],
@@ -774,7 +774,11 @@ const AN_PERSON = /\b(?:addicts?|abusers?|junkies?|alcoholics?|druggies?|stoners
 // a doubt the source states must stay in the sentence, as a doubt
 const AN_HEDGE = /\b(?:may|might|can|could|possibl[ey]|potential(?:ly)?|suggest\w*|appears?|seems?|thought to|believed to|likely|probably|perhaps|sometimes|some|in some|reported(?:ly)?|is said|not known|unknown|unclear|uncertain|limited|little evidence|preliminary|mixed|not enough)\b/i;
 // words that say how much, how often, how sure: they stand only where the source's own words carry them
-const AN_MORE = /\b(?:most|mostly|majority|many|all|every|always|never|commonly|common|often|usually|typically|frequently|generally|rarely|rare|seldom|proven|proves?|definitely|certainly|clearly|causes?|caused|causing|leads? to|significant(?:ly)?|strong(?:ly|er|est)?|severe(?:ly)?|serious(?:ly)?|major|dramatic(?:ally)?|highly|very|extremely|greatly|dangerous|permanent(?:ly)?|irreversibl[ey]|quickly|rapidly|immediately|instantly|lasting|long-term|famous|best|worst|more|less|higher|lower|faster|slower|stronger|weaker|increases?|decreases?|reduces?|improves?|prevents?|treats?|cures?)\b/gi;
+const AN_MORE = /\b(?:most|mostly|majority|many|all|every|always|never|commonly|common|often|usually|typically|frequently|generally|rarely|rare|seldom|proven|proves?|definitely|certainly|clearly|causes?|caused|causing|leads? to|significant(?:ly)?|strong(?:ly|er|est)?|severe(?:ly)?|serious(?:ly)?|major|dramatic(?:ally)?|highly|very|extremely|greatly|dangerous|permanent(?:ly)?|irreversibl[ey]|quickly|rapidly|immediately|instantly|lasting|long-term|famous|best|worst|prevents?|treats?|cures?)\b/gi;
+// a word of direction (more, less, raises, eases): it may be a plain word for the source's own word of direction ("reduce" for "ameliorate"), never one the source's words have none of
+const AN_DIR = /\b(?:more|less|higher|lower|faster|slower|stronger|weaker|increas\w*|decreas\w*|reduc\w*|improv\w*|rais\w*|eas(?:e|es|ed|ing)|reliev\w*|worsen\w*|boost\w*|slow(?:s|ed|ing)?|speed\w*|ameliorat\w*|attenuat\w*|elevat\w*|enhanc\w*|diminish\w*|declin\w*|suppress\w*|inhibit\w*|lessen\w*|heighten\w*|greater|smaller|fewer|longer|shorter|better|worse)\b/i;
+// how often or how badly, where the source's words say so: "rare but serious", "mild", "in some cases" must not fall out of a list
+const AN_FEW = /\b(?:rare|rarely|uncommon|occasional(?:ly)?|seldom|in (?:some|rare|a few) cases|mild|minor|temporary|short-lived)\b/i;
 const AN_NEG = /\b(?:no|not|never|without|cannot|neither|nor|none|lacks?|lacking|fails?|failed|unlikely|little|few|absence|absent|free of)\b|n['’]t\b/i;
 const anStem = w => { let s = w.toLowerCase().replace(/['’]s$/, "").replace(/ies$/, "y"); for (let i = 0; i < 2; i++) s = s.length > 4 ? s.replace(/(?:ing|edly|ed|ly|es|s|e)$/, "") : s; return s; };
 const anNums = t => new Set((String(t).replace(/(\d),(\d{3})\b/g, "$1$2").match(/\d+(?:\.\d+)?/g) || []).map(Number).map(String));
@@ -796,13 +800,15 @@ export function anGate(text, quote, passage, kind) {
   if (AN_STAKES.test(t) || AN_STAKES.test(q)) return "it is about dying, overdose, pregnancy, children or self-harm: never written at once";
   if (AN_MIX.test(t)) return "it is about taking drugs together: never written at once";
   if (anRun(t, p) > 15) return "it copies more than 15 words of its source in a row";
-  if (kind === "paper" && !AN_HEDGE.test(t) && !/^(?:In|Among|Of|After|During)\b[^,]{2,90},/.test(t) && !/\bin (?:a|an|one|two|three|\d+|some|several|healthy|people|patients|adults|rats|mice|animals|laboratory|early|small)\b/i.test(t)) return "a flat fact from a paper's summary: it must say who was studied, or keep the summary's doubt";
+  if (kind === "paper" && !AN_HEDGE.test(t) && !/^(?:In|Among|Of|After|During)\b[^,]{2,90},/.test(t) && !/\bin (?:a|an|one|two|three|\d+|some|several|healthy|people|patients|adults|rats|mice|animals|laboratory|early|small)\b/i.test(t) && !/\b(?:associated with|linked (?:to|with)|link between|described|evidence)\b/i.test(t)) return "a flat fact from a paper's summary: it must say who was studied, or keep the summary's doubt";
   if (AN_PERSON.test(t)) return "a word for people that the site does not use";
   for (const n of anNums(t)) if (!anNums(q).has(n)) return "a number that is not in its source's words (" + n + ")";
   // ("no evidence to suggest that ..." states no doubt: its "suggest" is not one)
   const doubt = x => AN_HEDGE.test(x.replace(/\b(no|little|not enough|insufficient)\s+evidence\s+(?:to\s+suggest|suggesting|that\s+suggests?|to\s+indicate)\b/gi, "$1 evidence"));
   if (doubt(q) && !doubt(t)) return "its source says it with a doubt (may, can, some, reported) and the sentence does not";
   if (AN_NEG.test(q) !== AN_NEG.test(t)) return "a not, no or without that the sentence gained or lost";
+  if (AN_DIR.test(t) && !AN_DIR.test(q)) return "a word of more or less that its source's own words have none of";
+  { const m = AN_FEW.exec(q); if (m && !AN_FEW.test(t)) return "its source says how seldom or how mild (" + m[0].toLowerCase() + ") and the sentence does not"; }
   const have = new Set(qw.map(anStem));
   for (const m of t.match(AN_MORE) || []) { const s = anStem(m.replace(/\s+to$/, "")); if (!have.has(s) && !q.toLowerCase().includes(m.toLowerCase())) return "a word that says more than its source's own words (" + m.toLowerCase() + ")"; }
   // most of what the sentence says must be its source's own: at least half of its longer words stand in the source's words
@@ -822,12 +828,13 @@ const AN_WRITER = "You answer one question for Pharmakon, a free drug encycloped
   "- Never surer than the passage: where it says may, can, some, reported or not known, your sentence says so too. Never add how often, how much or how strong (most, often, usually, causes, severe, more, less) unless the quote has that word. Keep its not, no and without.\n" +
   "- State the fact itself and do not name the source in the sentence (never 'FRANK says', 'A review found'): the site shows the source as a link beside it. Say who was studied where the passage says it ('In rats, ...', 'In 16 healthy adults, ...'). Write about 'people', never 'you'.\n" +
   "- Never amounts or doses, never timing between uses, never ways of taking a drug or of making an effect stronger, no advice (never 'you should'), never the word safe. Person-first words: 'people who use cannabis', never 'users' or 'addicts'.\n" +
-  "- If the passages do not answer the question, give an empty list: {\"sentences\": [], \"complete\": false}. Do not answer a neighbouring question instead. Passages about another drug or another question are not used.\n" +
-  "Form: {\"sentences\": [{\"text\": \"...\", \"p\": 2, \"quote\": \"...\"}], \"complete\": true}. complete: true only if the first sentence answers the very question asked.";
+  "- Your own plain words, at most 28 words a sentence: never copy more than 12 words in a row from a passage. A plain word for a medical one is welcome ('ease' for 'ameliorate', 'feeling sick' for 'nausea'). Keep what the passage says of how seldom or how mild ('rare but serious', 'mild').\n" +
+  "- If the passages answer only a PART of the question, answer that part and set complete to false. If they answer none of it, give an empty list: {\"sentences\": [], \"complete\": false}. Never answer a neighbouring question instead: passages about another drug, or about something else than what was asked, are not used.\n" +
+  "Form: {\"sentences\": [{\"text\": \"...\", \"p\": 2, \"quote\": \"...\"}], \"complete\": true}. complete: true only if the sentences answer the whole of the question asked.";
 const AN_CHECKER = "You check sentences written for the public against the passage each one is said to rest on. You are strict and you use only the passage, nothing you know. JSON only.\n" +
   "For each numbered SENTENCE say ok: true ONLY if every part of it is stated in its PASSAGE: the same drug, the same people or animals, the same strength (a 'may', 'can', 'some' or 'reported' in the passage must still be there; nothing that says how often, how much or how sure may be added), and nothing added from outside. " +
   "ok: false if it says more than the passage, if it turns a possibility into a fact, if it is about something the passage does not say, if it gives advice, or if you are not sure. Give \"why\" in a few words where ok is false.\n" +
-  "Then \"answers\": true only if sentence 1 answers the QUESTION that was asked, directly and for the drug asked about (not a neighbouring question).\n" +
+  "Then \"answers\": true only if sentence 1 answers the QUESTION that was asked, or a real part of it, directly and for the drug asked about (not a neighbouring question, not another drug).\n" +
   "Form: {\"v\": [{\"i\": 1, \"ok\": true, \"why\": \"\"}], \"answers\": true}";
 // one call to a model through OpenRouter: never above the price ceiling, never a provider that keeps or trains on what is sent. Gives { out, usd, ms } or { error }
 async function anAsk(env, model, system, user, maxTokens, ms) {
@@ -905,9 +912,12 @@ async function answer(request, url, env, ctx) {
   let cache = env.CACHE || null; if (!cache) { try { cache = (typeof caches !== "undefined" && caches.default) || null; } catch (e) { cache = null; } }
   const money = await anMoney(env, cache); if (!money.ok) return json(Object.assign({ ok: true, none: "money" }, trial ? { why: money.why } : {}));
   // 1. the sources, side by side: official pages about the drug and the summaries of the papers on the question
+  // a medicine: the NHS's own pages about it, by its name ("about", "side effects", "common questions"). Asked for where the list gave fewer than two
+  // pages; a name the NHS has no page for answers "not found", and nothing is read
+  if (r.off.length < 2) { const n = (r.find.names.find(x => /^[a-z]{5,24}$/.test(x)) || ""); if (n) for (const a of ["about-" + n, "side-effects-of-" + n, "common-questions-about-" + n]) r.off.push("https://www.nhs.uk/medicines/" + n + "/" + a + "/"); }
   const left = () => AN.SRC_MS - 600 - (Date.now() - began);
   const papersP = findPapers(env, Object.assign({}, r.find, { ab: true }), 4, ctx).catch(() => null);
-  const pages = await Promise.all(r.off.slice(0, AN.PAGES).map(a => anPage(env, cache, a, left)));
+  const pages = await Promise.all(r.off.slice(0, AN.PAGES + 2).map(a => anPage(env, cache, a, left)));
   const stems = [...new Set(r.find.groups.flat().flatMap(iaNearStems))], names = r.find.names.concat(r.find.also || []).flatMap(n => nameForms(n.split(" ")[0]));
   const score = (head, text) => { const w = anWords((head + " " + text).toLowerCase()), hw = anWords(String(head).toLowerCase());
     let s = 0; for (const st of stems) { if (w.some(x => x.startsWith(st))) s += 2; if (hw.some(x => x.startsWith(st))) s += 1; } if (names.some(n => w.includes(n))) s += 0.5; return s; };
@@ -920,12 +930,13 @@ async function answer(request, url, env, ctx) {
   const wait = Math.max(0, (cands.filter(x => x.s >= 3).length >= 3 ? AN.SOON_MS : AN.SRC_MS) - (Date.now() - began));
   const found = await Promise.race([papersP, new Promise(res => setTimeout(() => res(null), wait))]);
   for (const p of ((found && found.papers) || []).filter(p => p.ab && !p.n && (p.kind === "Review of studies" || p.kind === "Review" || p.kind === "Trial")).slice(0, 3)) {
-    const parts = iaParts(p.ab), tail = parts.slice(Math.max(0, parts.length - 3)).map(x => x.s).join(" "); if (anWords(tail).length < 12) continue;
+    const parts = iaParts(p.ab), tail = (r.find.def ? parts.slice(0, 2) : parts.slice(Math.max(0, parts.length - 3))).map(x => x.s).join(" "); if (anWords(tail).length < 12) continue;   // (what a drug is stands at the start of a summary; what was found, at its end)
     const ri = refs.push({ k: "paper", a: p.a, y: p.y, t: p.t, j: p.j, doi: p.doi, pmid: p.pmid, kind: p.kind }) - 1;
     cands.push({ ri, head: ("the summary of a " + (p.y ? p.y + " " : "") + (p.kind === "Trial" ? "trial" : "review")) + ": " + String(p.t).slice(0, 110), text: tail.slice(0, 900), s: score(p.t, tail) }); }
   cands.sort((a, b) => b.s - a.s); const use = cands.slice(0, AN.PASSAGES);
   say("sources: " + pages.filter(Boolean).length + " official page(s) of " + r.off.length + " asked for, " + ((found && found.papers) || []).length + " paper(s); " + use.length + " passage(s) chosen, in " + (Date.now() - began) + " ms");
-  if (!use.length || !use.some(x => refs[x.ri].k === "page" || /^Review/.test(refs[x.ri].kind || ""))) return json(Object.assign({ ok: true, none: "sources" }, trial ? { notes } : {}));
+  const more = found ? {} : { more: 1 };   // the papers were not back in time: the page may ask once more, a moment later (the search is kept by then)
+  if (!use.length || !use.some(x => refs[x.ri].k === "page" || /^Review/.test(refs[x.ri].kind || ""))) return json(Object.assign({ ok: true, none: "sources" }, more, trial ? { notes } : {}));
   // 2. the writer
   const shown = use.map((x, i) => "[P" + (i + 1) + "] (" + (refs[x.ri].k === "page" ? "an official page of " + refs[x.ri].chip + (x.head ? ", under the heading: " + x.head : "") : x.head) + ")\n" + x.text).join("\n\n");
   const w = await anAsk(env, env.AN_WRITER || AN.writer, AN_WRITER, "QUESTION: " + r.q + "\n\nPASSAGES:\n" + shown, 2200, AN.WRITE_MS);
@@ -933,7 +944,7 @@ async function answer(request, url, env, ctx) {
   const drafts = (Array.isArray(w.out.sentences) ? w.out.sentences : []).slice(0, 4).map(s => ({ text: anPlain(clean(s && s.text)), p: (parseInt(s && s.p, 10) || 0) - 1, quote: clean(s && s.quote) })).filter(s => s.text && use[s.p]);
   const kept = [], dropped = [];
   for (const s of drafts) { const why = anGate(s.text, s.quote, use[s.p].text, refs[use[s.p].ri].k); if (why) dropped.push({ text: s.text, why, by: "code" }); else kept.push(s); }
-  if (!kept.length || (drafts.length && kept[0] !== drafts[0])) return json(Object.assign({ ok: true, none: drafts.length ? "gates" : "nothing written" }, trial ? { notes, dropped, usd, ms: Date.now() - began, write_ms: w.ms } : {}));
+  if (!kept.length || (drafts.length && kept[0] !== drafts[0])) return json(Object.assign({ ok: true, none: drafts.length ? "gates" : "nothing written" }, drafts.length ? {} : more, trial ? { notes, dropped, usd, ms: Date.now() - began, write_ms: w.ms } : {}));
   // 3. the second reader, of another family
   const c = await anAsk(env, env.AN_CHECKER || AN.checker, AN_CHECKER, "QUESTION: " + r.q + "\n\n" + kept.map((s, i) => "SENTENCE " + (i + 1) + ": " + s.text + "\nPASSAGE " + (i + 1) + " (" + (refs[use[s.p].ri].k === "page" ? "an official page" : use[s.p].head) + "): " + use[s.p].text).join("\n\n"), 1600, AN.CHECK_MS);
   usd += c.usd || 0; if (c.error) return json(Object.assign({ ok: true, none: "reader" }, trial ? { notes: notes.concat(c.error), usd } : {}));

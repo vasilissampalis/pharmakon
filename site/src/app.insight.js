@@ -2670,7 +2670,7 @@ function insQuickHtml(a) {
   const own = a.lines.filter(l => l.q).map(l => "<li><q>" + esc(l.q) + '</q> <span class="how-src">' + esc(a.refs[l.r].k === "page" ? a.refs[l.r].chip : (String(a.refs[l.r].a || "").split(/[ ,]/)[0] || "Paper") + (a.refs[l.r].y ? ", " + a.refs[l.r].y : "")) + "</span></li>").join("");
   return '<p class="ask-short">' + esc(a.lines[0].t) + chip(a.lines[0]) + "</p>" + (a.lines.length > 1 ? '<ul class="ask-howl">' + a.lines.slice(1).map(l => "<li>" + esc(l.t) + chip(l) + "</li>").join("") + "</ul>" : "") +
     (own ? '<details class="how-own"><summary>The sources\u2019 own words</summary><ul class="how-ownl">' + own + "</ul></details>" : "") +
-    '<p class="auto-l">Drafted automatically just now from ' + bits.join(" and ") + ". A fuller answer follows when it is written.</p>";
+    '<p class="auto-l">Drafted automatically just now from ' + bits.join(" and ") + "." + (a.complete === false ? ' <span class="auto-inc">It answers a part of the question.</span>' : "") + " A fuller answer follows when it is written.</p>";
 }
 function insQuick(after, res) {
   if (!QUICK_ON || !autoOn() || !insOpen(res) || res.unsure || res.emergency || res.note === "other") return;
@@ -2681,8 +2681,10 @@ function insQuick(after, res) {
   box.addEventListener("click", e => e.stopPropagation());                               // a source opens in its own tab: the question and its results stay as they are
   if (QUICK_MEM.has(body)) { const a = QUICK_MEM.get(body); if (a) show(a); return; }
   box.innerHTML = '<p class="ins-found-n">Writing a short answer from official pages and published research\u2026</p>'; after.insertAdjacentElement("afterend", box);
-  fetch(QUICK_API, { method: "POST", headers: { "content-type": "application/json" }, body }).then(r => (r.ok ? r.json() : null)).catch(() => null).then(d => { const a = d && d.ok && d.a ? d.a : null;
-    QUICK_MEM.set(body, a); if (QUICK_MEM.size > 40) QUICK_MEM.delete(QUICK_MEM.keys().next().value); if (a) show(a); else box.remove(); });
+  const ask = () => fetch(QUICK_API, { method: "POST", headers: { "content-type": "application/json" }, body }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+  const done = d => { const a = d && d.ok && d.a ? d.a : null; QUICK_MEM.set(body, a); if (QUICK_MEM.size > 40) QUICK_MEM.delete(QUICK_MEM.keys().next().value); if (a) show(a); else box.remove(); };
+  // where the papers were not back in time and nothing could be written, the page asks once more, a moment later (the search is kept by then)
+  ask().then(d => { if (d && d.ok && !d.a && d.more && after.isConnected) setTimeout(() => ask().then(done), 2500); else done(d); });
 }
 /* (2.22, 18 November 2026; the senior author: "the site should include all valid drug websites worldwide for every site ... to give instant answers when it
    does not have the answer ready".) The pages of official bodies about the drug a question names: health services, agencies and information services, from
