@@ -19,38 +19,38 @@
  "made": {
   "on": "2026-11-29",
   "models": {
-   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader": "openrouter:openai/gpt-oss-120b",
    "writer": "groq:qwen/qwen3.8-27b",
    "checker": "openrouter:openai/gpt-6-luna",
    "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.6-flash",
-   "team": "team H2",
+   "team": "team C",
    "reader_2": "groq:openai/gpt-oss-20b",
    "reader_3": "openrouter:openai/gpt-oss-120b",
    "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
   },
-  "run": "46205492076",
+  "run": "46206754992",
   "read_by": {
-   "llama-4-scout-17b-16e-instruct": 3,
-   "gpt-oss-120b": 1,
-   "gemma-4-31b-it": 1
+   "gpt-oss-120b": 2,
+   "llama-4-scout-17b-16e-instruct": 2
   },
-  "read_seconds": 97,
+  "read_seconds": 150,
   "from": {
    "papers": 2,
    "summaries": 0,
-   "official": 2
+   "official": 1
   },
-  "neurons": 214.8,
-  "seconds": 161
+  "neurons": 149.5,
+  "seconds": 214
  },
  "status": "none",
- "why": "no draft passed: broken at try 3: short: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself",
+ "why": "no draft passed: broken at try 3: but: words that are not person-first (“users”); how3: words that are not person-first (“users”)",
  "gates": {
-  "read": "6 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "rules": "broken at try 3: short: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
+  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gpt-oss-120b read from there",
+  "time": "1 source(s) were not read: the time this run has for reading one question (150 seconds) was over",
+  "read": "5 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
+  "rules": "broken at try 3: but: words that are not person-first (“users”); how3: words that are not person-first (“users”)"
  },
  "sources": [
   {
@@ -111,16 +111,32 @@
    "design": {
     "passage": 2,
     "where": "Abstract",
-    "quote": "This is the second report on the first naturalistic field study of DMT use exploring its qualitative analysis.",
-    "text": "naturalistic field study of experienced DMT users"
+    "quote": "Screened, healthy, anonymized, and experienced DMT users were observed during their non-clinical use of the drug at home (40–75-mg inhaled).",
+    "text": "naturalistic qualitative field study of experienced DMT users"
    },
    "findings": [
+    {
+     "passage": 108,
+     "where": "Limitations",
+     "quote": "around half reported such encounters, as compared to the present study's 94% prevalence of encounters.",
+     "text": "94% of participants reported encountering entities during their DMT experience.",
+     "id": "F1",
+     "second_hand": ""
+    },
     {
      "passage": 104,
      "where": "Discussion › Therapeutic potential › “Emotional” experiences—Challenging",
      "quote": "18% of DMT users were found to have undergone “conversion” experiences, constituting a drop of almost two‑thirds of those subscribing as “atheist” before encountering otherworldly entities on DMT to “non‑atheist” afterward",
-     "text": "18% of DMT users experienced conversion after encountering otherworldly entities.",
-     "id": "F1",
+     "text": "18% of DMT users experienced a conversion after encountering otherworldly entities, changing from atheist to non‑atheist.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 74,
+     "where": "Discussion",
+     "quote": "demonstrative of the drug's capacity to take one out of themselves and to engage with another, normally welcome, reconfiguration of all areas of one's own consciousness.",
+     "text": "The DMT experience can involve engagement with another entity.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
@@ -186,112 +202,20 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "Here we present a scoping review of existing fMRI studies of serotonergic psychedelics to date, with a focus on finding unifying themes among them",
-    "text": "A scoping review of fMRI studies of serotonergic psychedelics"
+    "text": "scoping review of fMRI studies of serotonergic psychedelics"
    },
    "findings": [
     {
      "passage": 29,
      "where": "Limitations",
      "quote": "Differences also lie in subjective effects, in the simplest form in perceived intensity of the experience, but also in more nuanced phenomenological aspects—for instance in the form of perceived entity encounters, which is a phenomenon characteristic for DMT.",
-     "text": "Perceived entity encounters are a nuanced phenomenological aspect and a phenomenon characteristic for DMT.",
-     "id": "F2",
-     "second_hand": ""
-    }
-   ],
-   "limits": [
-    {
-     "passage": 29,
-     "where": "Limitations",
-     "quote": "Furthermore, with the decision to mostly treat the serotonergic psychedelics as a whole also necessary to formulate a somewhat digestible picture of the field, it is naturally an oversimplification, with significant differences among the substances in themselves.",
-     "text": "Treating serotonergic psychedelics as a whole is an oversimplification because there are significant differences among the substances.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
-   "tag": "B"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "thelevel_dmt",
-    "type": "webpage",
-    "title": "DMT",
-    "author": [
-     {
-      "literal": "NZ Drug Foundation"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      []
-     ]
-    },
-    "URL": "https://thelevel.org.nz/drug-information/dmt",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       11,
-       29
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-29"
-    },
-    "publisher": "The Level"
-   },
-   "title": "DMT",
-   "year": null,
-   "kind": "official",
-   "people": true,
-   "near": 0.665,
-   "name": "NZ Drug Foundation",
-   "short": "the NZ Drug Foundation",
-   "tier": 2,
-   "address": "https://thelevel.org.nz/drug-information/dmt",
-   "money": [],
-   "label": false,
-   "design": null,
-   "findings": [
-    {
-     "passage": 17,
-     "where": "Comedowns / What do comedowns from DMT feel like, and how can you feel better?",
-     "quote": "many people including myself gain the ability to channel themselves to the essence of the DMT experience... (extreme meditation/instant mental stillness and tripping / drifting out of your body) for months.",
-     "text": "many people including myself gain the ability to channel themselves to the essence of the DMT experience for months.",
-     "id": "F3",
-     "second_hand": ""
-    },
-    {
-     "passage": 15,
-     "where": "Comedowns / What do comedowns from DMT feel like, and how can you feel better?",
-     "quote": "People may find their experience on DMT affects how they view themselves and the world around them.",
-     "text": "people may find their experience on DMT affects how they view themselves and the world around them.",
+     "text": "DMT experiences often include perceived entity encounters.",
      "id": "F4",
      "second_hand": ""
-    },
-    {
-     "passage": 18,
-     "where": "Long-term effects / What are the long-term effects of using DMT?",
-     "quote": "DMT may alter the way you see yourself, or the world around you.",
-     "text": "DMT may alter the way you see yourself, or the world around you.",
-     "id": "F5",
-     "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 19,
-     "where": "Long-term effects / What are the long-term effects of using DMT?",
-     "quote": "The research isn’t clear on how or why these happen or how common it is to experience HPPD, but it is considered relatively rare.",
-     "text": "the research isn’t clear on how or why HPPD happens or how common it is.",
-     "id": "L2",
-     "second_hand": ""
-    }
-   ],
-   "tag": "C"
+   "limits": [],
+   "tag": "B"
   },
   {
    "read": "page",
@@ -343,7 +267,7 @@
      "where": "How might the drug make you feel?",
      "quote": "Profound spiritual experiences; Perceived contact and interaction with other entities",
      "text": "People report perceived contact and interaction with other entities.",
-     "id": "F6",
+     "id": "F5",
      "second_hand": ""
     }
    ],
@@ -353,16 +277,16 @@
      "where": "What is the science of Ayahuasca?",
      "quote": "animal studies suggest",
      "text": "The studies were done in animals.",
-     "id": "L3",
+     "id": "L1",
      "second_hand": "In the hours after dosing, blood levels of BDNF, a protein linked to brain plasticity, rise significantly, and animal studies suggest DMT can stimulate the growth of new neurons an"
     }
    ],
-   "tag": "D"
+   "tag": "C"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "objective external existence of the entities",
+ "missing": "objective verification",
  "wanted": [
   {
    "doi": "10.1016/j.neubiorev.2025.106529",
@@ -381,14 +305,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-21",
-   "lane": 19,
-   "status": "none",
-   "why": "the answer was not accepted: our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure",
-   "short": "",
-   "complete": false
-  },
   {
    "on": "2026-11-21",
    "lane": 19,
@@ -428,6 +344,14 @@
    "why": "no draft passed: broken at try 3: short: its source says “perceived entity encounters”: that is what people perceived or said of themselves, not what was measured. Keep the word (“perceived”), or say that people said so",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-29",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: broken at try 3: short: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -436,23 +360,23 @@
    "read": "full",
    "kind": "other",
    "at": "10.3389/fpsyg.2023.1083356",
-   "kept": 1,
+   "kept": 3,
    "thrown": [
     {
      "kind": "finding",
-     "text": "94% of participants reported encountering entities.",
-     "quote": "as compared to the present study's 94% prevalence of encounters.",
+     "text": "Participants reported familiar beings such as “Michael” during their DMT experiences.",
+     "quote": "As tacit in these accounts (and reverberating with descriptions of the familiar beings, Michael et al.,), this unassailable recognition is one which runs beyond partaking in DMT on prior occasions",
      "why": "the sentence is not carried by its quote and passage"
     },
     {
      "kind": "limit",
-     "text": "The study’s sample was self‑selected experienced people, which may bias the reported entity encounters.",
-     "quote": "this would have certainly introduced a bias in terms of the resultant content of the DMT experiences",
-     "why": "the sentence is not carried by its quote and passage"
+     "text": "The sample was self‑selected and consisted mainly of experienced users, introducing bias and limiting generalizability.",
+     "quote": "To elaborate on the self‑selection of those with a positive attitude to DMT use and recruitment of, often very, experienced users ... this would have certainly introduced a bias",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     },
     {
      "kind": "limit",
-     "text": "The study did not examine how prior DMT experience frequency relates to entity encounter content.",
+     "text": "The study did not examine how prior DMT experience influences entity encounters.",
      "quote": "it is beyond the scope of this one qualitative study to correlate the content of experience with the number of prior DMT experiences",
      "why": "the sentence is not carried by its quote and passage"
     }
@@ -464,7 +388,20 @@
    "kind": "review",
    "at": "10.3389/fnins.2025.1606798",
    "kept": 1,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The review oversimplifies by treating all serotonergic psychedelics as a whole, despite significant differences among substances.",
+     "quote": "treat the serotonergic psychedelics as a whole ... it is naturally an oversimplification, with significant differences among the substances in themselves",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "DMT’s very short half-life contributes to heterogeneity and limits the amount of fMRI data available.",
+     "quote": "Perhaps the most obvious of these would be different pharmacokinetics, for instance half-life (approximately 4 h for LSD, compared to only 5–15 min for DMT), but also speed of onset and offset, adding",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "DMT",
@@ -479,8 +416,9 @@
    "read": "page",
    "kind": "official",
    "at": "https://thelevel.org.nz/drug-information/dmt",
-   "kept": 3,
-   "thrown": []
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   },
   {
    "title": "Ayahuasca",
@@ -493,27 +431,24 @@
  ],
  "plan": {
   "short": [
-   "F2",
-   "F6"
+   "F5",
+   "F4"
   ],
-  "direct": "Yes",
-  "but": [
-   "F1"
-  ],
+  "direct": "It depends",
+  "but": [],
   "how": [
    [
-    "DB",
-    "F2"
+    "F5"
    ],
    [
-    "F6"
+    "F4"
    ],
    [
     "DA",
     "F1"
    ]
   ],
-  "unanswered": "objective external existence of the entities"
+  "unanswered": "objective verification"
  },
  "tries": [
   {
@@ -522,93 +457,86 @@
    "parts": [
     {
      "part": "short",
-     "text": "It depends. People report seeing entities on DMT, and reviews say this is a common feature. But these studies do not say if the entities exist outside the mind.",
+     "text": "It depends. People report seeing entities, but these studies only measure what people perceive, not if the beings exist outside the experience.",
      "rests_on": [
       {
-       "label": "F2",
-       "ref": "bene_2025",
-       "where": "Limitations",
-       "quote": "Differences also lie in subjective effects, in the simplest form in perceived intensity of the experience, but also in more nuanced phenomenological aspects—for instance in the form of perceived entity encounters, which is a phenomenon characteristic for DMT.",
-       "sha": "84a6ecc6c3246acf"
-      },
-      {
-       "label": "F6",
+       "label": "F5",
        "ref": "drugscience_ayahuasca",
        "where": "How might the drug make you feel?",
        "quote": "Profound spiritual experiences; Perceived contact and interaction with other entities",
        "sha": "6ac8741999d8d623"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
-    },
-    {
-     "part": "but",
-     "text": "In one field study, 18% of people who used DMT said their beliefs changed after meeting entities.",
-     "rests_on": [
+      },
       {
-       "label": "F1",
-       "ref": "michael_2023",
-       "where": "Discussion › Therapeutic potential › “Emotional” experiences—Challenging",
-       "quote": "18% of DMT users were found to have undergone “conversion” experiences, constituting a drop of almost two‑thirds of those subscribing as “atheist” before encountering otherworldly entities on DMT to “non‑atheist” afterward",
-       "sha": "367f21a5d31f9787"
+       "label": "F4",
+       "ref": "bene_2025",
+       "where": "Limitations",
+       "quote": "Differences also lie in subjective effects, in the simplest form in perceived intensity of the experience, but also in more nuanced phenomenological aspects—for instance in the form of perceived entity encounters, which is a phenomenon characteristic for DMT.",
+       "sha": "84a6ecc6c3246acf"
       }
      ],
      "ok": true
     },
     {
-     "part": "how1",
-     "text": "A 2025 review of brain scans says perceived entity encounters are a characteristic phenomenon of DMT.",
+     "part": "but",
+     "text": "The main study was a small field study of experienced users at home, so it cannot prove the entities are real.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "bene_2025",
+       "label": "DA",
+       "ref": "michael_2023",
        "where": "Abstract",
-       "quote": "Here we present a scoping review of existing fMRI studies of serotonergic psychedelics to date, with a focus on finding unifying themes among them",
-       "sha": "73385bdf757c0fde"
-      },
+       "quote": "Screened, healthy, anonymized, and experienced DMT users were observed during their non-clinical use of the drug at home (40–75-mg inhaled).",
+       "sha": "c49c659bf100c0db"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“users”)"
+    },
+    {
+     "part": "how1",
+     "text": "Drug Science, a UK charity of scientists says people report perceived contact and interaction with other entities.",
+     "rests_on": [
       {
-       "label": "F2",
-       "ref": "bene_2025",
-       "where": "Limitations",
-       "quote": "Differences also lie in subjective effects, in the simplest form in perceived intensity of the experience, but also in more nuanced phenomenological aspects—for instance in the form of perceived entity encounters, which is a phenomenon characteristic for DMT.",
-       "sha": "84a6ecc6c3246acf"
+       "label": "F5",
+       "ref": "drugscience_ayahuasca",
+       "where": "How might the drug make you feel?",
+       "quote": "Profound spiritual experiences; Perceived contact and interaction with other entities",
+       "sha": "6ac8741999d8d623"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "Drug Science, a UK charity of scientists, says people report perceived contact and interaction with other entities.",
+     "text": "A 2025 review of brain scans says perceived entity encounters are a characteristic phenomenon of DMT experiences.",
      "rests_on": [
       {
-       "label": "F6",
-       "ref": "drugscience_ayahuasca",
-       "where": "How might the drug make you feel?",
-       "quote": "Profound spiritual experiences; Perceived contact and interaction with other entities",
-       "sha": "6ac8741999d8d623"
+       "label": "F4",
+       "ref": "bene_2025",
+       "where": "Limitations",
+       "quote": "Differences also lie in subjective effects, in the simplest form in perceived intensity of the experience, but also in more nuanced phenomenological aspects—for instance in the form of perceived entity encounters, which is a phenomenon characteristic for DMT.",
+       "sha": "84a6ecc6c3246acf"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "A 2023 field study of experienced DMT users found 18% had conversion experiences after encountering entities.",
+     "text": "A 2023 field study of experienced users at home found 94% reported encountering entities during their DMT experience.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "michael_2023",
        "where": "Abstract",
-       "quote": "This is the second report on the first naturalistic field study of DMT use exploring its qualitative analysis.",
+       "quote": "Screened, healthy, anonymized, and experienced DMT users were observed during their non-clinical use of the drug at home (40–75-mg inhaled).",
        "sha": "c49c659bf100c0db"
       },
       {
        "label": "F1",
        "ref": "michael_2023",
-       "where": "Discussion › Therapeutic potential › “Emotional” experiences—Challenging",
-       "quote": "18% of DMT users were found to have undergone “conversion” experiences, constituting a drop of almost two‑thirds of those subscribing as “atheist” before encountering otherworldly entities on DMT to “non‑atheist” afterward",
-       "sha": "367f21a5d31f9787"
+       "where": "Limitations",
+       "quote": "around half reported such encounters, as compared to the present study's 94% prevalence of encounters.",
+       "sha": "da41cbfc4709b268"
       }
      ],
      "ok": false,
@@ -623,98 +551,89 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, people who use DMT report seeing entities. A 2025 review says these perceived encounters are characteristic of DMT. Drug Science says people report contact with other entities.",
+     "text": "It depends. People who use DMT report seeing entities, but these studies do not say if the beings exist outside the experience.",
      "rests_on": [
       {
-       "label": "F2",
-       "ref": "bene_2025",
-       "where": "Limitations",
-       "quote": "Differences also lie in subjective effects, in the simplest form in perceived intensity of the experience, but also in more nuanced phenomenological aspects—for instance in the form of perceived entity encounters, which is a phenomenon characteristic for DMT.",
-       "sha": "84a6ecc6c3246acf"
-      },
-      {
-       "label": "F6",
+       "label": "F5",
        "ref": "drugscience_ayahuasca",
        "where": "How might the drug make you feel?",
        "quote": "Profound spiritual experiences; Perceived contact and interaction with other entities",
        "sha": "6ac8741999d8d623"
+      },
+      {
+       "label": "F4",
+       "ref": "bene_2025",
+       "where": "Limitations",
+       "quote": "Differences also lie in subjective effects, in the simplest form in perceived intensity of the experience, but also in more nuanced phenomenological aspects—for instance in the form of perceived entity encounters, which is a phenomenon characteristic for DMT.",
+       "sha": "84a6ecc6c3246acf"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
+    },
+    {
+     "part": "but",
+     "text": "The main source is a field study of people who use DMT at home, not a test of whether entities are real.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "michael_2023",
+       "where": "Abstract",
+       "quote": "Screened, healthy, anonymized, and experienced DMT users were observed during their non-clinical use of the drug at home (40–75-mg inhaled).",
+       "sha": "c49c659bf100c0db"
       }
      ],
      "ok": true
     },
     {
-     "part": "but",
-     "text": "In a field study of experienced DMT users, 18% had conversion experiences after encountering otherworldly entities.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "michael_2023",
-       "where": "Discussion › Therapeutic potential › “Emotional” experiences—Challenging",
-       "quote": "18% of DMT users were found to have undergone “conversion” experiences, constituting a drop of almost two‑thirds of those subscribing as “atheist” before encountering otherworldly entities on DMT to “non‑atheist” afterward",
-       "sha": "367f21a5d31f9787"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“users”)"
-    },
-    {
      "part": "how1",
-     "text": "A 2025 scoping review of fMRI studies says perceived entity encounters are a phenomenon characteristic for DMT.",
+     "text": "Drug Science, a UK charity of scientists says people report perceived contact and interaction with other entities.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "bene_2025",
-       "where": "Abstract",
-       "quote": "Here we present a scoping review of existing fMRI studies of serotonergic psychedelics to date, with a focus on finding unifying themes among them",
-       "sha": "73385bdf757c0fde"
-      },
-      {
-       "label": "F2",
-       "ref": "bene_2025",
-       "where": "Limitations",
-       "quote": "Differences also lie in subjective effects, in the simplest form in perceived intensity of the experience, but also in more nuanced phenomenological aspects—for instance in the form of perceived entity encounters, which is a phenomenon characteristic for DMT.",
-       "sha": "84a6ecc6c3246acf"
+       "label": "F5",
+       "ref": "drugscience_ayahuasca",
+       "where": "How might the drug make you feel?",
+       "quote": "Profound spiritual experiences; Perceived contact and interaction with other entities",
+       "sha": "6ac8741999d8d623"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "Drug Science, a UK charity of scientists says people report perceived contact and interaction with other entities.",
+     "text": "A 2025 review of brain scans says perceived entity encounters are a characteristic part of the DMT experience.",
      "rests_on": [
       {
-       "label": "F6",
-       "ref": "drugscience_ayahuasca",
-       "where": "How might the drug make you feel?",
-       "quote": "Profound spiritual experiences; Perceived contact and interaction with other entities",
-       "sha": "6ac8741999d8d623"
+       "label": "F4",
+       "ref": "bene_2025",
+       "where": "Limitations",
+       "quote": "Differences also lie in subjective effects, in the simplest form in perceived intensity of the experience, but also in more nuanced phenomenological aspects—for instance in the form of perceived entity encounters, which is a phenomenon characteristic for DMT.",
+       "sha": "84a6ecc6c3246acf"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "A 2023 naturalistic field study of experienced DMT users found 18% had conversion experiences after encountering otherworldly entities.",
+     "text": "In a 2023 field study, 94% of people who use DMT at home reported encountering entities.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "michael_2023",
        "where": "Abstract",
-       "quote": "This is the second report on the first naturalistic field study of DMT use exploring its qualitative analysis.",
+       "quote": "Screened, healthy, anonymized, and experienced DMT users were observed during their non-clinical use of the drug at home (40–75-mg inhaled).",
        "sha": "c49c659bf100c0db"
       },
       {
        "label": "F1",
        "ref": "michael_2023",
-       "where": "Discussion › Therapeutic potential › “Emotional” experiences—Challenging",
-       "quote": "18% of DMT users were found to have undergone “conversion” experiences, constituting a drop of almost two‑thirds of those subscribing as “atheist” before encountering otherworldly entities on DMT to “non‑atheist” afterward",
-       "sha": "367f21a5d31f9787"
+       "where": "Limitations",
+       "quote": "around half reported such encounters, as compared to the present study's 94% prevalence of encounters.",
+       "sha": "da41cbfc4709b268"
       }
      ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“users”)"
+     "ok": true
     }
    ]
   },
@@ -724,96 +643,91 @@
    "parts": [
     {
      "part": "short",
-     "text": "It depends. People who use DMT report seeing entities, and a 2025 review says this is characteristic of DMT. But these studies do not say if the entities exist outside the experience.",
+     "text": "It depends. People report seeing entities, but these studies only measure what people perceive, not if the beings exist outside the mind.",
      "rests_on": [
       {
-       "label": "F2",
-       "ref": "bene_2025",
-       "where": "Limitations",
-       "quote": "Differences also lie in subjective effects, in the simplest form in perceived intensity of the experience, but also in more nuanced phenomenological aspects—for instance in the form of perceived entity encounters, which is a phenomenon characteristic for DMT.",
-       "sha": "84a6ecc6c3246acf"
-      },
-      {
-       "label": "F6",
+       "label": "F5",
        "ref": "drugscience_ayahuasca",
        "where": "How might the drug make you feel?",
        "quote": "Profound spiritual experiences; Perceived contact and interaction with other entities",
        "sha": "6ac8741999d8d623"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
-    },
-    {
-     "part": "but",
-     "text": "In a field study, 18% of people who use DMT reported a change in beliefs after seeing entities.",
-     "rests_on": [
+      },
       {
-       "label": "F1",
-       "ref": "michael_2023",
-       "where": "Discussion › Therapeutic potential › “Emotional” experiences—Challenging",
-       "quote": "18% of DMT users were found to have undergone “conversion” experiences, constituting a drop of almost two‑thirds of those subscribing as “atheist” before encountering otherworldly entities on DMT to “non‑atheist” afterward",
-       "sha": "367f21a5d31f9787"
+       "label": "F4",
+       "ref": "bene_2025",
+       "where": "Limitations",
+       "quote": "Differences also lie in subjective effects, in the simplest form in perceived intensity of the experience, but also in more nuanced phenomenological aspects—for instance in the form of perceived entity encounters, which is a phenomenon characteristic for DMT.",
+       "sha": "84a6ecc6c3246acf"
       }
      ],
      "ok": true
     },
     {
-     "part": "how1",
-     "text": "A 2025 review of brain scans says perceived entity encounters are a key feature of DMT experiences.",
+     "part": "but",
+     "text": "The main study was a small field study of experienced users at home, so it cannot prove what happens in other groups.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "bene_2025",
+       "label": "DA",
+       "ref": "michael_2023",
        "where": "Abstract",
-       "quote": "Here we present a scoping review of existing fMRI studies of serotonergic psychedelics to date, with a focus on finding unifying themes among them",
-       "sha": "73385bdf757c0fde"
-      },
+       "quote": "Screened, healthy, anonymized, and experienced DMT users were observed during their non-clinical use of the drug at home (40–75-mg inhaled).",
+       "sha": "c49c659bf100c0db"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“users”)"
+    },
+    {
+     "part": "how1",
+     "text": "Drug Science, a UK charity of scientists says people report perceived contact and interaction with other entities.",
+     "rests_on": [
       {
-       "label": "F2",
-       "ref": "bene_2025",
-       "where": "Limitations",
-       "quote": "Differences also lie in subjective effects, in the simplest form in perceived intensity of the experience, but also in more nuanced phenomenological aspects—for instance in the form of perceived entity encounters, which is a phenomenon characteristic for DMT.",
-       "sha": "84a6ecc6c3246acf"
+       "label": "F5",
+       "ref": "drugscience_ayahuasca",
+       "where": "How might the drug make you feel?",
+       "quote": "Profound spiritual experiences; Perceived contact and interaction with other entities",
+       "sha": "6ac8741999d8d623"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "Drug Science, a UK charity of scientists says people report perceived contact and interaction with other entities.",
+     "text": "A 2025 review of brain scans says perceived entity encounters are a characteristic phenomenon of DMT experiences.",
      "rests_on": [
       {
-       "label": "F6",
-       "ref": "drugscience_ayahuasca",
-       "where": "How might the drug make you feel?",
-       "quote": "Profound spiritual experiences; Perceived contact and interaction with other entities",
-       "sha": "6ac8741999d8d623"
+       "label": "F4",
+       "ref": "bene_2025",
+       "where": "Limitations",
+       "quote": "Differences also lie in subjective effects, in the simplest form in perceived intensity of the experience, but also in more nuanced phenomenological aspects—for instance in the form of perceived entity encounters, which is a phenomenon characteristic for DMT.",
+       "sha": "84a6ecc6c3246acf"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "A 2023 field study of people who use DMT found 18% had a conversion experience after seeing entities.",
+     "text": "A 2023 field study of experienced users at home found 94% reported encountering entities during their DMT experience.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "michael_2023",
        "where": "Abstract",
-       "quote": "This is the second report on the first naturalistic field study of DMT use exploring its qualitative analysis.",
+       "quote": "Screened, healthy, anonymized, and experienced DMT users were observed during their non-clinical use of the drug at home (40–75-mg inhaled).",
        "sha": "c49c659bf100c0db"
       },
       {
        "label": "F1",
        "ref": "michael_2023",
-       "where": "Discussion › Therapeutic potential › “Emotional” experiences—Challenging",
-       "quote": "18% of DMT users were found to have undergone “conversion” experiences, constituting a drop of almost two‑thirds of those subscribing as “atheist” before encountering otherworldly entities on DMT to “non‑atheist” afterward",
-       "sha": "367f21a5d31f9787"
+       "where": "Limitations",
+       "quote": "around half reported such encounters, as compared to the present study's 94% prevalence of encounters.",
+       "sha": "da41cbfc4709b268"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“users”)"
     }
    ]
   }
