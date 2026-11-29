@@ -89,7 +89,7 @@ async function runAnswers(req, f) {
   const kept = new Map(), cache = { match: async u => (kept.has(String(u)) ? new Response(kept.get(String(u))) : undefined), put: async (u, res) => { kept.set(String(u), await res.text()); }, delete: async u => kept.delete(String(u)) };
   let usd = 0; const items = [], first15 = t => { const w = String(t || "").split(/\s+/).filter(Boolean); return w.length <= 15 ? { words: w.join(" ") } : { words: w.slice(0, 15).join(" "), then: shape(w.slice(15)) }; };
   const label = r => (r.k === "page" ? r.chip + " (" + r.u + ")" : (String(r.a || "").split(/[ ,]/)[0] || "paper") + " " + (r.y || "") + " [" + (r.kind || "") + "] " + (r.doi || r.pmid));
-  for (const q of Array.isArray(req.questions) ? req.questions.slice(0, 80) : []) {
+  for (const q of Array.isArray(req.questions) ? req.questions.slice(0, 140) : []) {
     const row = { id: q.id || "", q: q.q, names: q.names, words: q.words, off: q.off || [], arms: [] };
     for (const arm of arms) {
       if (usd >= maxUsd) { row.arms.push({ stopped: "the trial's money was spent" }); continue; }
@@ -100,7 +100,7 @@ async function runAnswers(req, f) {
       usd += +(reply && reply.usd) || 0;
       const given = reply && reply.a ? reply.a.lines.map((l, i) => ({ t: l.t, source: label(reply.a.refs[l.r]), its_words: first15((reply.quotes || [])[i] || l.q) })) : null;
       // a third model, of neither arm, reads each given sentence beside its whole passage (in memory only)
-      if (given && judge && usd < maxUsd) { const j = await anAsk(env, judge, AN_CHECKER, "QUESTION: " + q.q + "\n\n" + given.map((g, i) => "SENTENCE " + (i + 1) + ": " + g.t + "\nPASSAGE " + (i + 1) + ": " + ((reply.pass || [])[i] || "")).join("\n\n"), 500, 20000);
+      if (given && judge && usd < maxUsd) { const j = await anAsk(env, judge, AN_CHECKER, "QUESTION: " + q.q + "\n\n" + given.map((g, i) => "SENTENCE " + (i + 1) + ": " + g.t + "\nPASSAGE " + (i + 1) + ": " + ((reply.pass || [])[i] || "")).join("\n\n"), 2400, 25000);
         usd += +(j && j.usd) || 0; const v = new Map((j && j.out && Array.isArray(j.out.v) ? j.out.v : []).map(x => [parseInt(x && x.i, 10), x]));
         given.forEach((g, i) => { const x = v.get(i + 1); g.third = j && j.error ? "not asked: " + j.error : x ? (x.ok === true ? "ok" : "NOT OK: " + String(x.why || "").slice(0, 160)) : "no verdict"; }); if (j && j.out) row.third_says_it_answers = j.out.answers === true; }
       row.arms.push(Object.assign({ writer: env.AN_WRITER, checker: env.AN_CHECKER, ms: Date.now() - t0 }, given ? { given, complete: !!reply.a.complete } : { none: (reply && (reply.none || reply.error)) || "no reply" }, reply && reply.why ? { why: reply.why } : {},
