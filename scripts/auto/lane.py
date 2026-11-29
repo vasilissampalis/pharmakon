@@ -2362,12 +2362,17 @@ def team(file=None, only=None, avoid=()):
     try: mf = json.load(open(file or MODELS_FILE, encoding="utf-8"))
     except (OSError, ValueError): mf = {}
     teams = mf.get("teams") or [{k: mf.get(k) or MODELS[k] for k in MODELS}]
+    # (29 November 2026; the senior author: "i have so many pending questions, our ai does not work well yet it is very slow") a question a person SENT is
+    # answered first by the teams models.json names under "sent_first" (the paid team: strong, fast models that do not wait for a free plan's room), while the
+    # visitors' money lasts (llm.pay_share); every other question goes through the teams in their order, the free ones first, as before
+    sent_first = [n for n in (mf.get("sent_first") or []) if isinstance(n, str)] if llm.FOR == "visitor" else []
+    teams = [t for t in teams if t.get("name") in sent_first] + [t for t in teams if t.get("name") not in sent_first]
     teams = [t for t in teams if t.get("name") not in avoid] + [t for t in teams if t.get("name") in avoid]      # (lane 19) a question that got no answer today is tried by another team first: other models, another draft
     first = mf.get("checker_first") if isinstance(mf.get("checker_first"), str) and mf.get("checker_first") else None   # (26 November 2026) the second reader that sat the exams best, first in every team where it can be asked; each team's own after it
     for t in teams:
         if only and t.get("name") != only: continue                        # (a request may name its team: a new reader is tried on a question or two before it stands in the order)
         planners = [p for p in dict.fromkeys([t.get("planner"), t.get("planner_else")]) if isinstance(p, str) and p and base(p) != base(t.get("writer") or "")] or [None]
-        for reader in dict.fromkeys([t.get("reader"), t.get("reader_else")]):
+        for reader in dict.fromkeys(([t.get("reader_sent")] if llm.FOR == "visitor" and t.get("reader_sent") else []) + [t.get("reader"), t.get("reader_else")]):   # ("reader_sent": the reader asked first for a question a person sent)
             for checker in dict.fromkeys(([first] if first else []) + [t.get("checker"), t.get("checker_else")]):
                 for planner in planners:                                   # (lane 10: "planner_else", as for the reader and the second reader: the plan is made where there is room)
                     m = {"reader": reader, "writer": t.get("writer"), "checker": checker}
@@ -2882,6 +2887,13 @@ def selftest():
         keys["groq"] = True; cf[0] = 9000; gq.update({"qwen/qwen3.8-27b": 180000, "openai/gpt-oss-120b": 180000})
         assert {k: v for k, v in T(tf).items() if k != "reader_2"} == {"reader": "@cf/r", "writer": "groq:qwen/qwen3.8-27b", "checker": "groq:openai/gpt-oss-120b", "planner": "groq:openai/gpt-oss-120b", "team": "C"}
         gq["openai/gpt-oss-120b"] = 20000; t = team(tf); assert t["checker"] == "groq:openai/gpt-oss-120b" and t["planner"] == "@cf/openai/gpt-oss-120b", t      # room for the check (16,000) but not for the plan as well (7,000 more)
+        # (29 November 2026) a question a person sent: the teams named under "sent_first" come first, with their "reader_sent"; every other question, the order of the file
+        d1 = json.loads(tf.read_text(encoding="utf-8")); t_names = [x.get("name") for x in d1.get("teams") or []]
+        if len(t_names) >= 2 and all(t_names):
+            keep_for = llm.FOR; tf.write_text(json.dumps(dict(d1, sent_first=[t_names[-1]])), encoding="utf-8")
+            llm.FOR = "list"; a1 = team(tf); llm.FOR = "visitor"; a2 = team(tf); llm.FOR = keep_for; tf.write_text(json.dumps(d1), encoding="utf-8")
+            assert a1 and a2 and a1["team"] == t_names[0].replace("team ", "") or a1["team"] == t_names[0], (a1, t_names)
+            assert a2["team"] in (t_names[-1], t_names[-1].replace("team ", "")) or not llm.has((d1["teams"][-1].get("writer") or "").split("#")[0]), (a2, t_names)
         gq["openai/gpt-oss-120b"] = 5000; t = team(tf); assert t["checker"] == "@cf/openai/gpt-oss-120b" and t["planner"] == "@cf/openai/gpt-oss-120b", t
         # a team with further second readers is that team only with all of them: each needs a key and room, and is another model than the writer and the second reader
         tf.write_text(json.dumps({"teams": [{"name": "D", "reader": "@cf/r", "writer": "groq:qwen/qwen3.8-27b", "checker": "groq:openai/gpt-oss-120b", "also": ["gemini:gemma-4-31b-it", "gemini:gemini-3.5-flash-lite"]},
