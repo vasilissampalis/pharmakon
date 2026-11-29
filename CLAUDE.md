@@ -112,6 +112,17 @@ co-editor decides and he reviews. Site version and protocol version: `data/site/
   `scripts/editor/answer_exam_request.js`) and read every sentence given. Nothing of it enters `data/claims` or the lane's records; the
   question is never kept: an answer is kept six hours under a fingerprint, and what was shown 60 days WITHOUT the question
   (`data/auto/instant/shown.json`, read by the editor with `scripts/editor/read_shown.py`; a wrong sentence becomes a rule and a test).
+- Short answers written AHEAD for the questions on our list (site 2.31, decision 52; METHODS §12.2 point 22): the answer of the point above, made
+  on GitHub's machines for OUR wording of a listed question that has no answer shown (`scripts/editor/answer_exam_request.js … ahead`, then
+  `scripts/auto/instant_trial.mjs`; `data/auto/quick/quick.json`). NOTHING of it is shown before the editor has read it
+  (`scripts/editor/read_quick.py`: `--read DAY ID …` or `--hold ID "why"`): every sentence against its source's own words, at the source where
+  they do not carry it. Hold what says more than its source, compares ways of taking, or would mislead by what a short form cannot say (alcohol
+  withdrawal). Never mark one read unread. A listed question of the system's own joins the list Insight looks in only while it has a read short
+  answer; measure first (`scripts/editor/list_eval.py` on the gold set's real questions) and read every new match.
+- A model's look at the pictures the system finds (decision 51; METHODS §12.2 point 23): `scripts/auto/see.py`, two models that can see, fixed
+  questions, CODE makes the verdict (shown only where every answer of both is right). On or off: `data/auto/lane/policy.json`, "pictures". Before
+  changing a question, sit the exam on the pictures the editor has judged (`data/auto/requests/see-*.json`): of the pictures the editor held, the
+  pair must show none. The editor still reads what the models pass and holds what is wrong (`pictures.py hold`): each goes into the exam.
 - What Insight takes for THE answer (site 2.22, his words of 18 November 2026, 22:15: "it think it knows but it does not ... we have
   to make this function as accurate as it gets"; `docs/AUTOMATION.md`, decision 33). A program on the reader's device judges it and is
   often wrong (measured: 24 of 40 best matches answer in full): so a part of the Big questions page is never the answer, only a place

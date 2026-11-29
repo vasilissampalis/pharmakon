@@ -53,6 +53,11 @@ const server = http.createServer((req, res) => {
     if (btn) { await btn.click(); await p.waitForTimeout(500); }
     const after = await p.evaluate(() => document.querySelector("#view-quiz").innerText.length);
     await hs("quiz"); ok(w + ": the quiz answers a tap", !!btn && after !== before, before + " -> " + after);
+    // (2.31, decision 52) a short answer written ahead stands, folded, under its question on the list's page: its source is a link, and its line says the day
+    if (w === 390) { await p.goto(BASE + "wanted"); await p.waitForTimeout(500);
+      const q = await p.evaluate(() => { const n = typeof AUTO_QUICK === "object" && AUTO_QUICK ? Object.keys(AUTO_QUICK).length : 0, d = document.querySelector("#wanted-list details.wl-quick");
+        if (d) d.open = true; return { n, has: !!d, link: !!(d && d.querySelector("a.evcite[href^='https://']")), line: d ? /Drafted automatically on \d{1,2} \w+ \d{4} from /.test(d.textContent) : false }; });
+      await hs("the list"); ok(w + ": a short answer written ahead stands under its listed question, with its source as a link and its own line (or there is none to show)", q.n === 0 || (q.has && q.link && q.line), JSON.stringify(q)); }
     await ctx.close();
   }
   ok("no horizontal scroll, no console or page errors", !errors.length, errors.slice(0, 5).join(" | "));

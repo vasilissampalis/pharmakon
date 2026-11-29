@@ -2073,6 +2073,96 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
     away; nothing else changes. **Tested**: `scripts/ux/worker_test.mjs` (212 checks, 38 of them for this: the hosts
     against the list, robots.txt, a page's own text, each gate, the whole way with stand-ins, the money line, the held
     kinds, the kept copy, the editor's record with no question in it); `fetch_questions.py --selftest`.
+51. **A model's look at the pictures the system finds (29 November 2026, 15:35 to 16:40 Athens). Built and examined three
+    times; what it is set to is written at the end of this entry.** His words, 13:07: "it's ugly not to have images this
+    should be automated". Decision 35 found and fetched pictures by themselves, but ended: "no program judges what a
+    picture shows: until a free model that can see pictures has been measured on the editor's looks (an exam first), a
+    fetched picture waits for the editor's look". The editor had not looked since 21 November: 73 pictures waited, and
+    of the 16 started pages the site shows, 4 had a picture.
+    **First, the editor looked** (29 November, 15:40): of the 73, 28 may be shown and 45 are held, each with why (13
+    diagrams, charts and models; 8 with a name or a watermark put over them; 5 with a hand or a person; 9 with bags,
+    labels, a coin or a seizure; the wrong thing: a cup of coffee for kava, another mushroom's powder, eye drops; the
+    same picture twice; a plant that cannot be made out). With the earlier looks, 107 pictures carry the editor's
+    verdict: 45 shown, 56 held for what the picture is, 6 held as the editor's choice between good pictures.
+    **The look** (`scripts/auto/see.py`). One picture (its web copy, 800 px at most) is shown to two models that can
+    see, of different families (GPT-6 Luna and Claude Haiku 5.5 through OpenRouter, the paid pair, so that the lane's
+    free allowances are untouched), with what it is meant to show and its file name. Each answers fixed yes-or-no
+    questions: a photograph; the thing itself; a person or a hand; in use; words put over it; other things in the
+    frame; clear; only a package's printing; alone in the frame; a capsule opened or loose powder; a form for
+    injection or for the eye; a plant one can know again. CODE makes the verdict: a picture may be shown only where
+    every answer of both models is the right one; one wrong answer from one model holds it, with the reason in fixed
+    words ("a model's look, DAY: ..."); an answer that is missing or unsure counts against the picture; a model that
+    cannot be asked decides nothing and the picture waits. The same picture again (a file name that differs only by a
+    number from one that is shown) is held by code. The models choose nothing, write no caption and say nothing a
+    reader sees. What the editor has judged is never asked about, and the editor can release a picture a model held.
+    **The exam** (`data/auto/exam/see-20261129T*.json`; the 107 pictures; the number that must be none is how many of
+    the pictures the editor held the pair would have shown):
+
+    | Sitting (UTC) | Pictures the editor held that the pair would show | Of the 45 the editor shows, the pair shows | What it changed |
+    |---|---|---|---|
+    | 1, 14:03 | 5 of 41 asked (a basket with a car behind, a fence, an injection vial, an opened capsule with its powder, eye drops); Luna alone 13 of 55; Haiku gave no JSON 18 times | 31 of 41 | Four questions added (alone; opened; for injection or the eye; a plant one can know again); 1,600 tokens of room |
+    | 2, 14:19 | 0 of 56 (Luna alone 1, Haiku alone 0) | 18 | "Alone" held 18 good pictures of plants among other plants: the question now says what does not count for a plant growing in nature |
+    | 3 | see below | | |
+
+    Every picture with a person or a hand, a diagram, a chart, a model of a molecule or words put over it was held by
+    both models in every sitting. The questions were written after reading the first sitting's misses, and the later
+    sittings are on the same pictures: they show that the questions cover those cases, not how the look does on
+    pictures it has never met. So the editor still reads what the models pass, after it is shown, as with the lane's
+    answers, and each picture found wrong goes into the exam.
+    **Also** (`scripts/auto/pictures.py`): the words of file names the editor held without needing to see the picture
+    (a scheme of reactions, a chart of a study, a drawing of how a drug works, a laboratory plate, a prescription, a
+    customs seizure) are refused before a page is read: 13 of the 51 held Commons pictures, none of the 28 shown ones;
+    24 web copies a day in place of 12 (`official.yml`: a held picture is replaced only by the next day's fetch).
+    **Where it runs.** `see.py look --max 12` in every Auto run (`auto.yml`), which holds the keys; the job that reads
+    outside pages (`official.yml`) still holds none. It does nothing while `data/auto/lane/policy.json`, "pictures",
+    says `"on": false`. `site/build.js` (`okPic`) shows a picture the editor looked at or, where it is on, one the
+    two models passed (`looked_by_model`). **What it costs**: about $0.0005 a picture for both models; at 24 pictures
+    a day, about 35 cents a month from the lane's pot. **Switching it off**: `"on": false`; pictures then wait for the
+    editor as before, and what the models passed stays until the editor holds it.
+52. **Short answers written ahead for the questions on our list, each read by the editor before it is shown (29 November
+    2026, 16:00 to 16:40 Athens; site 2.31.0, protocol 0.6.6).** His words, 13:06: "i have so many pending questions,
+    our ai does not work well yet it is very slow". What was measured that day: 327 listed questions, 52 with an answer
+    (12 of them held that morning); the lane spends its whole paid share by early morning, about $0.009 a try and $0.06
+    an answer that is published; the free allowances were used up by 06:42 UTC. Decision 50's answer costs $0.0002 a
+    question and had just been examined on these very questions (our own wording of the open ones).
+    **What was done.** The answer of decision 50, by the same server code, sources, models and gates, was written
+    AHEAD on GitHub's machines for our own wording of every listed question that has no answer shown and that the page
+    would look research up for (`scripts/editor/answer_exam_request.js ... ahead`: 233 questions, each with the terms
+    and official pages the reader's page would send; `scripts/auto/instant_trial.mjs`, `"mode": "ahead"`;
+    `data/auto/quick/quick.json`). 39 short answers were written, for $0.041; 194 could not be (88 no passage near the
+    question, 41 the writer found no answer in the passages, 25 the gates, 18 not the question that was asked, 9 the
+    reader, 8 the writer gave nothing that could be read, 5 of a kind never answered at once).
+    **Stricter than decision 50 in one way: nothing is shown before the editor has read it.** The editor read all 39,
+    each sentence against its source's own words, and at the source where the words shown did not carry it (the
+    Alcohol and Drug Foundation's pages on DXM and on 2C-B). 32 read; 5 held, each with why: words that are not the
+    source's ("Street heroin may still contain heroin"); a comparison of ways of taking and of drugs for their risk of
+    addiction (opium), which the site shows only in a version he approved; a sentence that gives carisoprodol what its
+    source says of meprobamate; alcohol withdrawal, where the short form lists the milder signs and can never say that
+    it can be dangerous; diphenhydramine, where the medicine's common side effects stand for the risks of taking it to
+    get high. 2 wait: a part of each could not be checked at the source that day (the pages of the NHS and CAMH could
+    not be opened from the editor's session). The build then left one more out by the lane's own last gate (a number
+    of hours "after"): 31 are shown.
+    **Where a reader meets one** (`site/build.js`, `AUTO_QUICK`; `site/src/app.insight.js`, `insAhead`, `wlQuick`):
+    under the listed question, wherever that question is asked: in Insight's result ("A short answer so far. A
+    question like yours is on our list: ..."), on the list's page and on a started page, folded. In the form of every
+    such answer: the fact, its source beside it as a link, the source's own words folded, and the line "Drafted
+    automatically on DAY from N official page(s) ... A fuller answer follows when it is written." Nothing is sent or
+    asked for it: it came with the page. It leaves by itself when the lane publishes an answer for the question, when
+    the question leaves the list, when the editor holds it, or when a source is no longer one the sources rule takes.
+    Not in `data/claims`, not a lane record, not under "New answers", no certainty bars.
+    **The list Insight looks in.** 27 of the 31 answer questions of the system's own list (`wanted-auto.json`), which
+    were not on the public list. Those that have a read short answer now join it (`site/build.js`), with their six
+    ways of asking. Measured before it was done, as the rule for the list asks (`scripts/editor/list_eval.py`, the
+    400 real forum questions of the gold set): with 39 listed questions 16 forum questions are taken for a listed
+    one; with 66, the same 16: no new match, right or wrong. On the editor's own tries, "can you get addicted to
+    poppers", "do you get tolerant to pcp", "how long does acid last" and "how does cocaine work" each find their
+    listed question and its short answer at once, with no call to the server.
+    **What it does not do.** It answers a part of most questions; 194 of 233 got nothing; and the kinds never answered
+    at once stay with the lane's stricter bar or with a person. **To do it again** (the editor, until a run does it by
+    itself): `node scripts/editor/answer_exam_request.js <a built site served on this machine> data/auto/requests/instant-ahead-NNNN.json ahead`,
+    commit; when the run has written, `python3 -I scripts/editor/read_quick.py`, read every one, then `--read DAY ID
+    ...` or `--hold ID "why"`. An answer the editor has judged is not written again for 45 days unless the request
+    says `"again": true`. **Switching it off**: remove `data/auto/quick/quick.json`, or hold the entries.
 
 ## The machine lane: what must be true before a machine-written claim is shown
 
