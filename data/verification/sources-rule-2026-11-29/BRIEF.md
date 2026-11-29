@@ -69,3 +69,40 @@ publisher's document). Do not open reader 818's or the first readers' other file
 
 Write `out_reader820.json`: `{"reader": "820", "date": "2026-11-29", "anchors": [{"id": ..., "url": ..., "quote": ...,
 "check": "confirmed" | "partly" | "not found" | "not official", "note": "..."}]}`.
+
+## Reader 821 (first reader): an official source for the part of a first-aid line that no official quote carries
+
+Reader 818 judged 30 of 54 lines "partly": the official anchors that stay carry a part of the line only. Five small ones were
+cut to what is carried. The other 25 are advice a person needs when they feel unwell ("sit or lie down", "take slow, deep
+breaths", "don't take more", when to call an ambulance) and are NOT cut until an official source has been looked for: they are
+in `tasks_reader821.json`, each with its line, the part no official quote carries (`missing`), and the anchors that stay. Many
+lines repeat under several drug classes; there are 14 different lines.
+
+Find, for each `missing` part, a page of an OFFICIAL body (`data/site/official-bodies.json`: a government, its health ministry,
+health service or agency, a UN or EU body, a public health authority or public hospital; FRANK, the NHS, NHS inform, Ireland's
+HSE and Drugs.ie, Health Canada, Healthdirect and the health departments of Australia and its states, the US agencies are the
+likeliest: their pages on what to do in an emergency, on a bad trip or a panic attack, on overdose, on each drug) that says it.
+
+- Search with WebSearch; open pages with WebFetch (only addresses a search gave you). No papers, no PDFs of publishers.
+- Never a charity's, a campaign's, a harm reduction group's, a company's, a student union's page, a wiki or a forum, and none of
+  the sites under `not_official` in that file. A document of another publisher that an official site merely hosts does not count.
+- The quote must be the page's own words, copied exactly, at most 15 words, and must carry the missing part. A page about drugs
+  in general ("if someone is panicking after taking drugs ...") serves every class; a page about one drug serves that class.
+  Say under `serves` which task ids the anchor serves.
+- If an official page says something narrower or different, give `line_now` for those ids: the line reworded to what the official
+  quotes (the ones that stay and yours) carry together, in the same plain, short style. No doses, no amounts.
+- If nothing official carries a part after a fair search (three searches at least), say so: `found: false`, with what you tried.
+
+Write `out_reader821.json`: `{"reader": "821", "date": "2026-11-29", "anchors": [{"serves": ["<task id>", ...], "carries": "<which
+missing part>", "publisher": ..., "title": ..., "url": ..., "where": ..., "quote": ..., "read_on": "2026-11-29", "read_how":
+"WebFetch"}], "lines": [{"id": ..., "found": true | false, "still_missing": "...", "line_now": "...", "tried": "..."}]}` with one
+entry under `lines` for each of the 25 ids. Commit after every five anchors.
+
+## Reader 822 (second reader): check reader 821's anchors at the source
+
+You wrote none of them. For each anchor in `out_reader821.json`: open the address with WebFetch and find the quote. `confirmed`
+(the quote stands there, on a page of an official body of the list, and carries the part named under `carries`), `partly` (say
+what is not carried), `not found` or `not official`. Do not open reader 818's file or the first readers' other files.
+
+Write `out_reader822.json`: `{"reader": "822", "date": "2026-11-29", "anchors": [{"url": ..., "quote": ..., "carries": ...,
+"check": "confirmed" | "partly" | "not found" | "not official", "note": "..."}]}`.
