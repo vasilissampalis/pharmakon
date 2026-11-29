@@ -333,11 +333,24 @@ const AUTO_SHOWN = (() => {
     { const bareW = t => String(t || "").toLowerCase().split(/\s+/).map(w => w.replace(/^[.,;:()\[\]%"'“”‘’]+|[.,;:()\[\]%"'“”‘’]+$/g, "")).filter(Boolean);
       const run = (x, y) => { const A = bareW(x), B = bareW(y); let best = 0, prev = new Array(B.length + 1).fill(0);
         for (let i = 1; i <= A.length; i++) { const cur = new Array(B.length + 1).fill(0); for (let j = 1; j <= B.length; j++) if (A[i - 1] === B[j - 1]) { cur[j] = prev[j - 1] + 1; if (cur[j] > best) best = cur[j]; } prev = cur; } return best; };
-      const sh = ((a.parts || []).find(p => p.part === "short") || {}).text || "";
+      // (each line is judged as it is SHOWN: with its source's name taken off by site/plain.js, as the reader sees it)
+      const nm = (a.sources || []).map(x => ({ short: x.short, name: x.name })), pl = t => { const w = String(t || "").trim(); try { return PLAIN.plainText(w, nm, null) || w; } catch (e) { return w; } };
+      const sh = pl(((a.parts || []).find(p => p.part === "short") || {}).text || "");
       // (and a line that rests on nothing but what kind of source it is, a D item: "A review of ... research examined its properties" taught nothing)
-      const again = (a.parts || []).filter(p => /^how\d+$/.test(p.part) && ((sh && run(p.text, sh) >= 8) || ((p.uses || []).length && p.uses.every(u => /^D[A-Z]$/.test(String(u))))));
-      const lines = (a.parts || []).filter(p => /^how\d+$/.test(p.part) && String(p.text || "").trim()).length;
-      if (again.length && again.length < lines) { a.parts = a.parts.filter(p => !again.includes(p)); howAgain += again.length; } }   // (never the last line: an answer has at least one)
+      const again = (a.parts || []).filter(p => /^how\d+$/.test(p.part) && ((sh && run(pl(p.text), sh) >= 8) || ((p.uses || []).length && p.uses.every(u => /^D[A-Z]$/.test(String(u))))));
+      // (the same evening, after his "never be repeated again") the lane's own rules for what it writes now (scripts/auto/lane.py: JARGON, adds_nothing), applied to
+      // what it wrote before: a line with a technical word not explained in brackets, or whose words are four fifths the short answer's or an earlier line's
+      const JARGON = /\b(?:attenuat\w*|circuitry|subjective(?:ly)?|statistically\s+significant\w*|placebo-controlled|efficac\w*|anxiolytic\w*|anticonvuls\w*|lipophilic\w*|pharmacokinetic\w*|pharmacodynamic\w*|non-?competitive|agonis\w*|antagonis\w*|metabolites?|neurophysiolog\w*|sympathetic\s+activity|vasoconstrict\w*|hepatotox\w*|nephrotox\w*|cardiotox\w*|dopaminergic|serotonergic|noradrenergic|glutamatergic|gabaergic|mesolimbic|catecholamin\w*|reuptake|hyperactivation|autobiographical|micromolar|in\s+vitro|in\s+vivo|comorbid\w*|a?etiolog\w*|sequelae|incentive\s+motivation|hedonic|psychotomimetic|sympathomimetic|analgesic\w*)\b/gi;
+      const jarg = t => { const x = String(t || ""); for (const m of x.matchAll(JARGON)) if (!x.slice(m.index + m[0].length, m.index + m[0].length + 40).includes("(")) return true; return false; };
+      const STOPW = new Set("the and for with from that this these those than then also can could may might will would should does did has have had not nor but into over under about after before between during among per more most less least very such some any each other their there which who whom whose what when where how are was were been being its it's they them many much often".split(" "));
+      const cw = t => new Set(bareW(t).filter(w => (w.length > 2 && !STOPW.has(w)) || /\d/.test(w)));
+      const hows = (a.parts || []).filter(p => /^how\d+$/.test(p.part) && String(p.text || "").trim()), shownH = [];
+      for (const p of hows) { if (again.includes(p)) continue;
+        const t = pl(p.text), mine = cw(t), have = new Set([sh].concat(shownH.map(q => pl(q.text))).flatMap(x => [...cw(x)])), old = [...mine].filter(w => have.has(w)).length;
+        if (jarg(t) || (mine.size >= 2 && old >= 0.8 * mine.size)) again.push(p); else shownH.push(p); }
+      const lines = hows.length;
+      while (again.length && again.length >= lines) again.pop();   // (never the last line: an answer has at least one; the first lines are kept before the later ones)
+      if (again.length) { a.parts = a.parts.filter(p => !again.includes(p)); howAgain += again.length; } }
     const part = k => (a.parts || []).filter(p => p.part === k || (k === "how" && /^how\d+$/.test(p.part))).map(p => String(p.text || "").trim()).filter(Boolean);
     // a source's reference: a paper's Crossref record (it has a DOI), or an official page's own (a web page with its body's name and its https address)
     const short = part("short")[0], but = part("but")[0], how = part("how"), first = part("first")[0] || "", amounts = a.kind === "amounts";
@@ -399,7 +412,7 @@ const AUTO_SHOWN = (() => {
   if (older) console.log("machine lane: " + older + " answers written by an older lane are not shown (they will be written again)");
   if (held_amounts) console.log("machine lane: " + held_amounts + " answers about amounts are not shown yet (data/auto/lane/policy.json, amounts: the editor reads the first real ones first)");
   if (out.length) console.log("machine lane: " + out.length + " answers written by the system are shown, each with its label");
-  if (plainAll) console.log("machine lane: " + plainN + " of " + plainAll + " of their sentences are shown without their source named in the text" + (howAgain ? "; " + howAgain + " line(s) of How not shown because they repeat their short answer or rest only on what kind of source it is" : "") + " (site/plain.js); every line has its sources as links beside it");
+  if (plainAll) console.log("machine lane: " + plainN + " of " + plainAll + " of their sentences are shown without their source named in the text" + (howAgain ? "; " + howAgain + " line(s) of How not shown (they repeat the short answer, add nothing to it, rest only on what kind of source it is, or carry a technical word not explained)" : "") + " (site/plain.js); every line has its sources as links beside it");
   if (Object.keys(startedPages).length) console.log("machine lane: " + Object.keys(startedPages).length + " pages started by the system are shown: " + Object.values(startedPages).join("; "));
   return out;
 })();

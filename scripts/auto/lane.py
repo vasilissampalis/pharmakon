@@ -800,7 +800,8 @@ WRITER_SYS = ("You write one answer for Pharmakon, a free drug encyclopedia that
               # (29 November 2026; the senior author, of an answer on kanna: "we don't want to give titles to the user about what he's about to learn if he clicks on the sources but get the actual knowledge from them")
               "- EVERY SENTENCE OF THE SHORT ANSWER AND OF HOW GIVES WHAT WAS FOUND: the result itself, with who was studied and, where the item says it, how it was measured (a brain scan, a questionnaire, a blood test). "
               "Never a sentence about what a source did or looked at ('A review examined its properties', 'Researchers studied its effects'): it teaches the reader nothing.\n"
-              "- Never copy a paper's technical phrase: say in everyday words what it means. Not 'attenuated amygdala reactivity' but 'the part of the brain that reacts to danger responded less'; not 'subjective effects' but 'what people said they felt'.\n"
+              "- Never copy a paper's technical phrase: say in everyday words what it means. Not 'attenuated amygdala reactivity' but 'the part of the brain that reacts to danger responded less'; not 'subjective effects' but 'what people said they felt'; "
+              "not 'antagonist of the NMDA receptor' but 'blocks a docking point on brain cells called the NMDA receptor'. Where a technical word is needed, explain it in brackets right after it.\n"
               "- Never say the same thing twice: the But and every line of How add something the short answer does not already say.\n"
               "- Never surer than the item: where it says 'can' or 'may', you say 'can' or 'may', not 'often' or 'usually'; where it says 'usually in people who ...' or 'in some people', keep those words.\n"
               "- If the question can be answered with yes or no, the short answer begins with 'Yes', 'No', 'It can', 'Sometimes', 'It depends' or 'Not known', and then says why.\n"
@@ -1510,7 +1511,7 @@ SOURCE_SUBJ = re.compile(r"^\W*(?:(?:an?|the|this|that|one|another|several|some|
 DID_ONLY = re.compile(r"\b(?:examin\w*|review(?:s|ed|ing)?|investigat\w*|explor\w*|assess\w*|evaluat\w*|describ\w*|discuss\w*|summari[sz]\w*|focus\w*|aim\w*|sought|set\s+out|look(?:s|ed|ing)?\s+(?:at|into)|outlin\w*|present\w*|cover\w*|address\w*"
                       r"|stud(?:y|ies|ied|ying)|test(?:s|ed|ing)?|measur\w*|compar\w*|analy[sz]\w*|consider\w*|characteri[sz]\w*|document\w*|survey\w*|interview\w*|recruit\w*|enrol\w*|includ\w*|collect\w*|gather\w*|overview|properties|territor\w*|report(?:s|ed|ing)?\s+on)\b", re.I)
 ASKED_ONLY = re.compile(r"\b(?:examin\w*|investigat\w*|explor\w*|assess\w*|evaluat\w*|test(?:s|ed|ing)?|look(?:s|ed|ing)?\s+(?:at|into)|stud(?:y|ies|ied|ying)|ask(?:s|ed|ing)?|consider\w*|review(?:s|ed|ing)?|discuss\w*|address\w*|focus\w*\s+on|describ\w*|explain(?:s|ed|ing)?|outlin\w*|summari[sz]\w*|present\w*)\s+"
-                        r"(?:whether|if|how|what|which|why|the\s+(?:question|role|effects?|use|evidence|properties|literature|research|potential|safety|risks?|benefits?|mechanisms?))\b", re.I)
+                        r"(?:whether|if|how|what|which|why|the\s+(?:question|role|effects?|use|evidence|properties|literature|research|potential|safety|risks?|benefits?|mechanisms?|development|history|aspects?|topic|issues?|state|current))\b", re.I)
 FOUND = re.compile(r"\b(?:found|finds?|showed|shows?|shown|demonstrat\w*|observ\w*|revealed?|reveals|conclud\w*|confirm\w*|report(?:s|ed)?(?!\s+on\b)|mixed|inconsistent|conflicting"
                    r"|says|said|notes?|noted|states?|stated|explains?\s+that|explained\s+that|writes|wrote|adds|argues|warns?|estimat\w*)\b", re.I)    # (a source that SAYS something gives it: "A 2019 review says LSD is ..." is a finding with its source named, which the build takes off)
 EFFECT = re.compile(r"\b(?:reduc\w*|increas\w*|decreas\w*|lower\w*|rais\w*|improv\w*|worsen\w*|associat\w*|linked|correlat\w*|predict\w*|caus\w*|led\s+to|leads?\s+to|result\w*\s+in|produc\w*|induc\w*|elicit\w*|alter\w*|enhanc\w*|impair\w*"
@@ -1549,6 +1550,25 @@ def shared_run(a, b):
         prev = cur
     return best
 SAME_BUT, SAME_HOW = 6, 8   # words in a row the But (or a line of How) may not share with the short answer
+# (29 November 2026, the same evening: "this answer and stupid answers like this have to be corrected ... and never be repeated again") A paper's technical word
+# that a 14-year-old would not know is not ours to copy: said in everyday words, or explained in brackets right after it. And a line of How whose words are,
+# for four fifths or more, the short answer's or an earlier line's adds nothing (three lines of one answer said "Salvia is not known to ... dependence").
+JARGON = re.compile(r"\b(?:attenuat\w*|circuitry|subjective(?:ly)?|statistically\s+significant\w*|placebo-controlled|efficac\w*|anxiolytic\w*|anticonvuls\w*|lipophilic\w*|pharmacokinetic\w*|pharmacodynamic\w*"
+                    r"|non-?competitive|agonis\w*|antagonis\w*|metabolites?|neurophysiolog\w*|sympathetic\s+activity|vasoconstrict\w*|hepatotox\w*|nephrotox\w*|cardiotox\w*|dopaminergic|serotonergic|noradrenergic"
+                    r"|glutamatergic|gabaergic|mesolimbic|catecholamin\w*|reuptake|hyperactivation|autobiographical|micromolar|in\s+vitro|in\s+vivo|comorbid\w*|a?etiolog\w*|sequelae|incentive\s+motivation|hedonic"
+                    r"|psychotomimetic|sympathomimetic|analgesic\w*)\b", re.I)
+def jargon(text):
+    """The first technical word of a sentence that is not explained in brackets right after it, or ""."""
+    t = str(text or "")
+    for m in JARGON.finditer(t):
+        if "(" not in t[m.end():m.end() + 40]: return m.group(0)
+    return ""
+def content_words(text): return {w for w in (bare(x) for x in str(text or "").split()) if (len(w) > 2 and w not in STOP) or any(c.isdigit() for c in w)}   # (a number is news too: "12 studies of 2,405 people")
+ADDS_NOTHING = 0.8
+def adds_nothing(text, before):
+    """True where four fifths or more of a line's own words (numbers counted) already stand in the short answer or an earlier line (before: their texts)."""
+    mine = content_words(text); have = set().union(*[content_words(b) for b in before]) if before else set()
+    return len(mine) >= 2 and len(mine & have) >= ADDS_NOTHING * len(mine)
 
 
 def rules(parts, labels, years=(), asked=()):
@@ -1564,6 +1584,10 @@ def rules(parts, labels, years=(), asked=()):
             bad.append((p["part"], "it says what a source did or looked at, not what it found: state the result itself, with who was studied and how it was measured where the items say it"))
         if (p["part"] == "short" or p["part"].startswith("how")) and p["uses"] and all(str(u).startswith("D") for u in p["uses"]):
             bad.append((p["part"], f"it rests only on what kind of source that is ({', '.join(p['uses'])}): a line of How, like the short answer, gives what a source FOUND, so it rests on a finding (an F item) of that source"))
+        w = jargon(p["text"])
+        if w: bad.append((p["part"], f"a word a 14-year-old would not know (“{w}”): say it in everyday words, or explain it in brackets right after it"))
+        if p["part"].startswith("how") and short and adds_nothing(p["text"], [short] + [q["text"] for q in parts[:parts.index(p)] if q["part"].startswith("how")]):
+            bad.append((p["part"], "it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"))
         if p["part"] != "short" and short:
             run = shared_run(p["text"], short)
             if len(run) >= (SAME_BUT if p["part"] == "but" else SAME_HOW):
@@ -3641,7 +3665,12 @@ def selftest():
                  {"part": "how1", "text": "A review of Sceletium tortuosum research examined its properties.", "uses": ["DA"]}], lb)
     assert any(q == "but" and w.startswith("it repeats 8 words of the short answer") for q, w in got) and any(q == "how1" and w.startswith("it says what a source did") for q, w in got) and any(q == "how1" and w.startswith("it rests only on what kind of source") for q, w in got), got
     assert not rules([{"part": "short", "text": "Yes. In healthy adults, one dose made the part of the brain that reacts to danger respond less.", "uses": ["F1"]}, {"part": "but", "text": "People did not say they felt a change in mood.", "uses": ["F1"]}], lb), "a sound answer breaks no new rule"
-    print("lane selftest: ok (a finding that is only a paper's aim thrown away; a line about what a source did, or resting only on what kind of source it is, and a But that repeats the short answer, break a rule; published with every sentence tied to the paper's own words; a retracted paper never read; quotes that are not in the paper and numbers that are not in the quote thrown away; "
+    assert jargon("Memantine is a noncompetitive antagonist of the NMDA receptor.") == "noncompetitive" and jargon("It has attenuating effects on the threat circuitry.") == "attenuating"
+    assert not jargon("It blocks the NMDA receptor (a docking point on brain cells).") and jargon("It is an antagonist (it blocks) of the NMDA receptor.") == "" and not jargon("Kratom can be addictive.")
+    assert says_nothing("A review discusses the development of addiction with withdrawal signs and symptoms for PCP.")
+    assert adds_nothing("Salvia is not known to be physically addictive or to cause psychological dependence.", ["Not known. Salvia is not known to be addictive or to cause dependence.", "Salvia is not known to cause physical or psychological dependence."])
+    assert not adds_nothing("In a survey of 500 people who use salvia, few reported cravings.", ["Not known. Salvia is not known to be addictive or to cause dependence."])
+    print("lane selftest: ok (a technical word not explained, and a line of How that adds nothing, break a rule; a finding that is only a paper's aim thrown away; a line about what a source did, or resting only on what kind of source it is, and a But that repeats the short answer, break a rule; published with every sentence tied to the paper's own words; a retracted paper never read; quotes that are not in the paper and numbers that are not in the quote thrown away; "
           "a broken rule written again; a refused line dropped; a refused short answer means no answer; a question about dying waits for a person; one study alone is not enough; a nearer paper that cannot be read means not complete; "
           "an official body's page is a source and is named; a review behind a paywall is read in summary and the answer says so; an answer about amounts holds only the sources' own words, 15 at most, under the lines the code writes, "
           "with the line about tolerance first for an opioid, and nothing from animals, harm or timing; the answer it replaces is kept in its history; "

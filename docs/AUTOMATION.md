@@ -2192,6 +2192,18 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
     shown, a line of How that repeats its short answer or rests only on a D item is no longer shown (5 lines; never an
     answer's last line); two answers whose But repeats the short answer are held for the lane to write again, with what to
     mind (`data/auto/held.json`: kanna, and microdosing and creativity).
+    **The same evening** (21:10; his words: "this answer and stupid answers like this have to be corrected (the ones that are
+    now up on the website) and never be repeated again"): two more rules in code, for what the lane writes and, in the
+    build, for what it wrote before: a technical word a 14-year-old would not know, not explained in brackets right after
+    it (`JARGON`: "attenuating", "circuitry", "antagonist", "anxiolytic", "mesolimbic", "subjective" ...), and a line of How
+    whose words are, for four fifths or more, the short answer's or an earlier line's (`adds_nothing`; numbers count as
+    news). The build judges each line as it is shown, with its source's name taken off. The editor read all 41 answers
+    shown and held 13 more whose short answer itself was poor, each with what the next writer must mind: jargon (why drugs
+    feel good; ibogaine; fentanyl's addictiveness), a sentence about the sources (nerve medicines), a short answer that
+    repeats itself or answers another question (diazepam), lines that say nothing (5-MeO-DALT; PCP withdrawal), vague or
+    thin answers (MXP; LSD and shared visions; alcohol; caffeine tolerance; meth and amphetamine), and a flat "low liver
+    damage risk" for kava. 28 answers stay, with 16 lines hidden; the held ones are written again by the lane under the new
+    rules, the paid team first from 02:00 Athens (decision 54).
 54. **A daily limit on the paid models (29 November 2026, 20:55 Athens).** His question: "is there a daily limit the key uses
     so as to not run out of monthly tokens?" Until now only the lane's own list of questions had one (an even share of the
     month a day); a question a person sent was paid for while the month's pot held it, so a busy week could have spent the
