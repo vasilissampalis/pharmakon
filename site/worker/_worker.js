@@ -44,7 +44,9 @@
                                ID: a question of our list that the reader asked to be told about. Read from one small file in the public
                                repository (data/auto/live.json, written by scripts/auto/live.py in a run of the system). Nothing is kept or
                                logged. The full account stands above the code, below.
-   POST /api/answer         -> {"ok": true, "off": true}. Sites 2.18 and 2.19 asked a language model here; 2.20 does not.
+   POST /api/answer {q, names, words, off} -> {"ok": true, "off": true} without a key for it (as since 2.20); with one (site 2.30, 29 November 2026): {"ok": true, "a": {lines, refs,
+                               complete}} an answer written at once from official pages and papers' summaries, each sentence with its source, or {"ok": true, "none": why}.
+                               The full account stands above the code, below ("an answer written at once").
    An address with a slash at its end ("/api/ask/") is taken as the same address. */
 // The free store takes 1,000 writes a day and a question kept or counted costs two, so at most 400 are taken in a day.
 // One question is counted at most 20 times a day: nobody is known here, so this is what keeps one sender from making a
@@ -578,7 +580,7 @@ async function findPapers(env, r, most, ctx) {
   if (!more && out.length < 3 && Q.loose) add(near(await one(Q.loose, "CITED%20desc", 4)));
   if (!more && out.length < 2 && r.groups.length) add(near(await one(Q.nameRev, "CITED%20desc", 4)));
   const papers = out.slice(0, most).map(p => { let pick = null; try { pick = r.noq ? null : iaPick(p, r.groups, all, r.def); } catch (e) { pick = null; }
-    const o = { t: p.t, a: p.a, j: p.j, y: p.y, doi: p.doi, pmid: p.pmid, oa: p.oa, kind: p.kind }; if (p.near) o.n = 1; if (pick) { o.q = pick.q; if (pick.an) o.an = pick.an; } return o; });
+    const o = { t: p.t, a: p.a, j: p.j, y: p.y, doi: p.doi, pmid: p.pmid, oa: p.oa, kind: p.kind }; if (p.near) o.n = 1; if (pick) { o.q = pick.q; if (pick.an) o.an = pick.an; } if (r.ab) o.ab = p.ab; return o; });   // (2.30) ab: the summary itself, only for this server's own use (answer, below): never given to a page
   return { papers, more, down, ms: ms || [], again, won, own, kept };
 }
 async function find(request, url, env, ctx) {
@@ -694,17 +696,243 @@ async function want(request, url, store) {
     return json({ ok: true });
   } catch (e) { return json({ ok: false, error: "store" }, 503); }
 }
+/* ---------- an answer written at once (POST /api/answer; site 2.30, 29 November 2026) ----------
+   The senior author, 29 November 2026, 13:06: "our website still gives answers very slowly if it already does not have the answers and we have to make it
+   instant"; "in the instant answers we just want to give the answers with their sources easy to click on, like how the rest of the website's format works ...
+   the same applies for our instant ai answers too". On 18 November two trials with free models showed that a model's sentences said more than their papers
+   (one in three), and since site 2.20 no model took part in what a reader is shown at once. His word of 29 November brings one back, on these terms
+   (docs/AUTOMATION.md, decision 50, with the exam it sat before a reader met it):
+   - it runs ONLY where he has given this server a key of its own for it (env.OPENROUTER_API_KEY: a key with its own monthly limit, made and pasted by him
+     alone); without the key this address answers {"off": true} and the page shows the papers as before;
+   - what is read, at once and side by side: up to three pages of official health bodies about the drug (only hosts of the list below, only where the site's
+     robots.txt allows a reader that gives its name, never around a refusal), and the summaries of the papers /api/find finds;
+   - one model writes at most four sentences, each with the EXACT words of a passage it rests on; code then refuses a sentence whose words are not in that
+     passage, a number that is not in them, a "may" or "can" the sentence dropped, a word that says more than the source's ("most", "causes", "often",
+     "severe"), a "not" gained or lost, an amount, advice, a way of taking a drug, "safe", and anything about dying, overdose, pregnancy, children or self-harm;
+   - a second model of another family reads each sentence beside its whole passage and the question, and only what it accepts is given; where the first
+     sentence falls, or does not answer the question that was asked, nothing written is given at all;
+   - a question about amounts, suicide or self-harm gets nothing here (readFind, held), and one about dying, overdose, pregnancy or children gets the papers
+     by title as before (noq): never a sentence written at once;
+   - money: the key's own monthly limit is the end; before that, this server spends along a straight line through the month (what OpenRouter says the key has
+     spent, read at most every ten minutes), so that the last day of the month still has its share.
+   What arrives: the question (as /api/ask takes it: no link, address or long number), the drug's names and key words (as /api/find), and up to four addresses
+   of official pages about the drug, which must be on the hosts below. What goes out: the names and key words to Europe PMC; a request for each page to its
+   official site; the question and the passages chosen (public pages and summaries, never anything about the reader) to the two models through OpenRouter, with
+   providers that keep or train on what is sent refused. Nothing is kept or logged here. The answer is not stored: the system's own, fuller answer follows from
+   the lane and takes its place. */
+export const AN = { writer: "anthropic/claude-haiku-5.5", checker: "openai/gpt-6-luna", max: { "anthropic/claude-haiku-5.5": [0.1, 0.5], "openai/gpt-6-luna": [0.1, 0.5], "openai/gpt-oss-120b": [0.1, 0.5] },
+  SRC_MS: 3200, WRITE_MS: 9000, CHECK_MS: 8000, PAGES: 3, PASSAGES: 9, UA: "Pharmakon/2.5 (https://pharmakon.world; mailto:contact@pharmakon.world) site/worker (an answer at once)" };
+// the official bodies whose pages may be read at once: host -> [the body's short name on a link, tier]. data/auto/official/sources.json without the bodies
+// that refused our reader (scripts/ux/worker_test.mjs holds the two lists together)
+export const AN_HOSTS = { "www.nhs.uk": ["NHS", 1], "www.talktofrank.com": ["FRANK", 1], "www.gov.uk": ["GOV.UK", 1], "www2.hse.ie": ["HSE (Ireland)", 1], "www.cdc.gov": ["CDC (US)", 1], "www.samhsa.gov": ["SAMHSA (US)", 1],
+  "www.niaaa.nih.gov": ["NIAAA (US)", 1], "www.nccih.nih.gov": ["NCCIH (US)", 1], "medlineplus.gov": ["MedlinePlus (US)", 1], "www.who.int": ["WHO", 1], "www.canada.ca": ["Health Canada", 1], "www.health.gov.au": ["Australian health department", 1],
+  "www.healthdirect.gov.au": ["Healthdirect (Australia)", 1], "www.betterhealth.vic.gov.au": ["Better Health (Victoria)", 1], "adf.org.au": ["ADF (Australia)", 2], "www.fda.gov": ["FDA (US)", 1], "www.efsa.europa.eu": ["EFSA (EU)", 1],
+  "www.ccsa.ca": ["CCSA (Canada)", 1], "www.nhmrc.gov.au": ["NHMRC (Australia)", 1], "ods.od.nih.gov": ["NIH (US)", 1], "www.camh.ca": ["CAMH (Canada)", 2] };
+const anFlat = t => String(t || "").normalize("NFKC").replace(/[‘’‚′`]/g, "'").replace(/[“”„″]/g, '"').replace(/[‐‑‒–—−]/g, "-").replace(/\s+/g, " ").trim();
+const anWords = t => (String(t).match(/[A-Za-z0-9µμ][A-Za-z0-9'’µμ-]*/g) || []);
+// robots.txt, as scripts/auto/official.py reads it: our own group, else "*"; with * and $; the longest rule wins, Allow wins a tie
+export function robotsAllows(text, url, agent) {
+  const groups = []; let agents = [], rules = [], lastAgent = false;
+  for (const raw of String(text || "").split(/\r?\n/)) { const line = raw.split("#")[0].trim(), c = line.indexOf(":"); if (c < 0) continue;
+    const k = line.slice(0, c).trim().toLowerCase(), v = line.slice(c + 1).trim();
+    if (k === "user-agent") { if (!lastAgent && agents.length) { groups.push([agents, rules]); agents = []; rules = []; } agents.push(v.toLowerCase()); lastAgent = true; }
+    else if (k === "allow" || k === "disallow") { lastAgent = false; if (agents.length) rules.push([k, v]); } else if (k === "crawl-delay") lastAgent = false; }
+  if (agents.length) groups.push([agents, rules]);
+  const mine = groups.filter(g => g[0].includes(String(agent || "pharmakon").toLowerCase())), use = (mine.length ? mine : groups.filter(g => g[0].includes("*"))).flatMap(g => g[1]);
+  let u; try { u = new URL(url); } catch (e) { return false; } const path = (u.pathname || "/") + (u.search || "");
+  let best = -1, ok = true;
+  for (const [kind, pat] of use) { if (!pat) continue;
+    const rx = new RegExp("^" + pat.replace(/\$$/, "").split("*").map(s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(".*") + (/\$$/.test(pat) ? "$" : ""));
+    if (rx.test(path) && (pat.length > best || (pat.length === best && kind === "allow"))) { best = pat.length; ok = kind === "allow"; } }
+  return ok;
+}
+const AN_ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", ldquo: "“", rdquo: "”", ndash: "–", mdash: "—", hellip: "…", micro: "µ", deg: "°", eacute: "é", pound: "£" };
+const anText = h => String(h).replace(/<[^>]+>/g, " ").replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (m, e) => { if (e[0] === "#") { const n = /^#x/i.test(e) ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10); return n > 31 && n < 0x10ffff ? String.fromCodePoint(n) : " "; } return AN_ENT[e.toLowerCase()] || " "; }).replace(/\s+/g, " ").trim();
+const AN_JUNK = /\b(?:cookies?|javascript|skip to|sign in|log in|subscribe|newsletter|share this|print this|feedback|was this (?:page|article) helpful|page last reviewed|next review due|©|all rights reserved|privacy|terms of use|accessibility|follow us|contact us)\b/i;
+// a page's own text as passages: its main part without menus, scripts and footers; each passage under its heading, 110 words at most
+export function pageParts(html) {
+  let h = String(html || "").replace(/<!--[\s\S]*?-->/g, " ").replace(/<(script|style|noscript|svg|nav|header|footer|aside|form|button|select|iframe|template|figure)\b[\s\S]*?<\/\1\s*>/gi, " ");
+  const main = /<main\b[\s\S]*<\/main\s*>/i.exec(h) || /<article\b[\s\S]*<\/article\s*>/i.exec(h); if (main) h = main[0];
+  h = h.replace(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]\s*>/gi, (m, x) => "\n\u0001" + anText(x) + "\n").replace(/<\/(?:p|li|div|section|tr|dd|dt|blockquote|ul|ol|table|summary|details)\s*>|<br\s*\/?>|<li\b[^>]*>/gi, "\n");
+  const out = []; let head = "", cur = [];
+  const flush = () => { const t = cur.join(" ").trim(); cur = []; if (anWords(t).length < 8 || AN_JUNK.test(t.slice(0, 160))) return;
+    const sents = t.split(/(?<=[.!?])\s+(?=[A-Z0-9“"(])/); let part = [];
+    for (const s of sents) { if (anWords(part.concat(s).join(" ")).length > 110 && part.length) { out.push({ head, text: part.join(" ") }); part = []; } part.push(s); }
+    if (part.length && anWords(part.join(" ")).length >= 8) out.push({ head, text: part.join(" ") }); };
+  for (const raw of h.split("\n")) { if (raw[0] === "\u0001") { flush(); head = raw.slice(1).slice(0, 120); continue; } const t = anText(raw); if (!t) continue;
+    cur.push(/[.!?:;]$/.test(t) ? t : t + "."); if (anWords(cur.join(" ")).length > 70) flush(); }
+  flush();
+  return out.slice(0, 120);
+}
+// what a sentence may not hold, whatever its source says
+const AN_AMOUNT = /\b\d+(?:[.,]\d+)?\s?(?:mg|milligrams?|µg|μg|ug|mcg|micrograms?|g|grams?|ml|millilit(?:re|er)s?|pills?|tablets?|tabs?|capsules?|lines?|hits?|drops?|puffs?|units?|drinks?)\b|\b(?:half|quarter|one|two|three|four)\s+(?:a\s+)?(?:pills?|tablets?|tabs?|capsules?|lines?|hits?|drops?|puffs?)\b/i;
+const AN_ADVICE = /\byou\s+(?:should|must|need to|can|could|may|might want)\b|\b(?:should|must|recommended to|best to|make sure|be sure to|always|never)\s+(?:take|use|start|try|avoid|wait|mix|combine|test|dose|snort|inject|smoke|swallow|eat|drink)\b|\bre-?dos\w*|\bsafe(?:ly|r|st)?\b|\bharmless\b/i;
+const AN_WAY = /\b(?:snort\w*|sniff\w*|inject\w*|boof\w*|plug\w*|insufflat\w*|intraven\w*|smok\w+ it|vaporis\w*|vaporiz\w*)\b[^.]{0,60}\b(?:stronger|faster|quicker|more intense|better|bigger|harder|effective)\b|\b(?:stronger|faster|quicker|more intense|better|harder)\b[^.]{0,40}\b(?:when|if)\s+(?:snorted|sniffed|injected|smoked|swallowed|plugged|vaped)\b|\b(?:potentiat\w*|boosts? the (?:high|effect)|make (?:it|the high|the effect) (?:stronger|last longer)|enhances? the (?:high|effect))\b/i;
+const AN_STAKES = /\b(?:die|dies|died|dying|death|deaths|deadly|fatal\w*|lethal\w*|kill\w*|overdos\w*|suicid\w*|self-?harm\w*|pregnan\w*|breast-?feed\w*|f(?:o)?etus|f(?:o)?etal|bab(?:y|ies)|newborns?|infants?|child(?:ren)?|kids?|teen\w*|adolescen\w*|minors?)\b/i;
+const AN_PERSON = /\b(?:addicts?|abusers?|junkies?|alcoholics?|druggies?|stoners?|crackheads?)\b/i;
+// a doubt the source states must stay in the sentence, as a doubt
+const AN_HEDGE = /\b(?:may|might|can|could|possibl[ey]|potential(?:ly)?|suggest\w*|appears?|seems?|thought to|believed to|likely|probably|perhaps|sometimes|some|in some|reported(?:ly)?|is said|not known|unknown|unclear|uncertain|limited|little evidence|preliminary|mixed|not enough)\b/i;
+// words that say how much, how often, how sure: they stand only where the source's own words carry them
+const AN_MORE = /\b(?:most|mostly|majority|many|all|every|always|never|commonly|common|often|usually|typically|frequently|generally|rarely|rare|seldom|proven|proves?|definitely|certainly|clearly|causes?|caused|causing|leads? to|significant(?:ly)?|strong(?:ly|er|est)?|severe(?:ly)?|serious(?:ly)?|major|dramatic(?:ally)?|highly|very|extremely|greatly|dangerous|permanent(?:ly)?|irreversibl[ey]|quickly|rapidly|immediately|instantly|lasting|long-term|famous|best|worst|more|less|higher|lower|faster|slower|stronger|weaker|increases?|decreases?|reduces?|improves?|prevents?|treats?|cures?)\b/gi;
+const AN_NEG = /\b(?:no|not|never|without|cannot|neither|nor|none|lacks?|lacking|fails?|failed|unlikely|little|few|absence|absent|free of)\b|n['’]t\b/i;
+const anStem = w => { let s = w.toLowerCase().replace(/['’]s$/, "").replace(/ies$/, "y"); for (let i = 0; i < 2; i++) s = s.length > 4 ? s.replace(/(?:ing|edly|ed|ly|es|s|e)$/, "") : s; return s; };
+const anNums = t => new Set((String(t).replace(/(\d),(\d{3})\b/g, "$1$2").match(/\d+(?:\.\d+)?/g) || []).map(Number).map(String));
+// why a sentence may not be given, by code; "" where the code has nothing against it. quote: the words the writer gave as its source's; passage: where they must stand
+export function anGate(text, quote, passage) {
+  // the word the answer opens with (Yes, No, It can ...) is the writer's reading of the question: the second reader judges it; the code reads the rest
+  const t = anFlat(text).replace(/^(?:Yes|No|It can|It may|Sometimes|It depends|Not known|Unknown|Probably|Possibly)[.,:;]\s+/, ""), q = anFlat(quote), p = anFlat(passage), tw = anWords(t), qw = anWords(q);
+  if (tw.length < 4 || tw.length > 34) return "its length";
+  if (qw.length < 5 || qw.length > 45) return "its source's words are fewer than five or more than 45";
+  if (!p.toLowerCase().includes(q.toLowerCase())) return "its source's words do not stand in the passage";
+  if (/["“”]/.test(t)) return "a quotation mark";
+  if (AN_AMOUNT.test(t)) return "an amount"; if (AN_ADVICE.test(t)) return "advice, or the word safe"; if (AN_WAY.test(t)) return "a way of taking a drug, or of making it stronger";
+  if (AN_STAKES.test(t) || AN_STAKES.test(q)) return "it is about dying, overdose, pregnancy, children or self-harm: never written at once";
+  if (AN_PERSON.test(t)) return "a word for people that the site does not use";
+  for (const n of anNums(t)) if (!anNums(q).has(n)) return "a number that is not in its source's words (" + n + ")";
+  // ("no evidence to suggest that ..." states no doubt: its "suggest" is not one)
+  const doubt = x => AN_HEDGE.test(x.replace(/\b(no|little|not enough|insufficient)\s+evidence\s+(?:to\s+suggest|suggesting|that\s+suggests?|to\s+indicate)\b/gi, "$1 evidence"));
+  if (doubt(q) && !doubt(t)) return "its source says it with a doubt (may, can, some, reported) and the sentence does not";
+  if (AN_NEG.test(q) !== AN_NEG.test(t)) return "a not, no or without that the sentence gained or lost";
+  const have = new Set(qw.map(anStem));
+  for (const m of t.match(AN_MORE) || []) { const s = anStem(m.replace(/\s+to$/, "")); if (!have.has(s) && !q.toLowerCase().includes(m.toLowerCase())) return "a word that says more than its source's own words (" + m.toLowerCase() + ")"; }
+  // most of what the sentence says must be its source's own: at least half of its longer words stand in the source's words
+  const long = tw.filter(w => w.length > 4).map(anStem), hit = long.filter(s => have.has(s) || [...have].some(h => h.length > 4 && (h.startsWith(s) || s.startsWith(h)))).length;
+  if (long.length >= 4 && hit / long.length < 0.5) return "most of its words are not its source's";
+  return "";
+}
+// a name of a source at the start of a sentence, taken off (the page shows the source as a link beside it)
+const AN_NAMED = new RegExp("^(?:According to [^,]{2,60},\\s+|(?:The\\s+)?(?:" + [...new Set(Object.values(AN_HOSTS).map(v => v[0].replace(/\s*\(.*$/, "")).concat(["World Health Organization", "Alcohol and Drug Foundation", "Food and Drug Administration", "page", "passage", "summary", "review", "study", "official page"]))].map(s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")\\s+(?:also\\s+)?(?:says|states|notes|reports|found|explains|warns)\\s+(?:that\\s+)?)(.{12,})$", "i");
+const anPlain = t => { const m = AN_NAMED.exec(String(t)); return m ? m[1].charAt(0).toUpperCase() + m[1].slice(1) : String(t); };
+const AN_WRITER = "You answer one question for Pharmakon, a free drug encyclopedia for the public, from the PASSAGES you are given and from nothing else: nothing from memory. JSON only.\n" +
+  "Rules:\n- Write 1 to 4 short sentences in plain words a 14-year-old can read. The FIRST sentence answers the question itself. If the question can be answered with yes or no, begin it with Yes, No, It can, Sometimes, It depends or Not known.\n" +
+  "- Each sentence states ONE fact that ONE passage states, and gives \"p\" (that passage's number) and \"quote\": 6 to 30 words copied EXACTLY, letter for letter, from that passage, that carry the whole fact.\n" +
+  "- Never surer than the passage: where it says may, can, some, reported or not known, your sentence says so too. Never add how often, how much or how strong (most, often, usually, causes, severe, more, less) unless the quote has that word. Keep its not, no and without.\n" +
+  "- State the fact itself and do not name the source in the sentence (never 'FRANK says', 'A review found'): the site shows the source as a link beside it. Say who was studied where the passage says it ('In rats, ...', 'In 16 healthy adults, ...'). Write about 'people', never 'you'.\n" +
+  "- Never amounts or doses, never timing between uses, never ways of taking a drug or of making an effect stronger, no advice (never 'you should'), never the word safe. Person-first words: 'people who use cannabis', never 'users' or 'addicts'.\n" +
+  "- If the passages do not answer the question, give an empty list: {\"sentences\": [], \"complete\": false}. Do not answer a neighbouring question instead. Passages about another drug or another question are not used.\n" +
+  "Form: {\"sentences\": [{\"text\": \"...\", \"p\": 2, \"quote\": \"...\"}], \"complete\": true}. complete: true only if the first sentence answers the very question asked.";
+const AN_CHECKER = "You check sentences written for the public against the passage each one is said to rest on. You are strict and you use only the passage, nothing you know. JSON only.\n" +
+  "For each numbered SENTENCE say ok: true ONLY if every part of it is stated in its PASSAGE: the same drug, the same people or animals, the same strength (a 'may', 'can', 'some' or 'reported' in the passage must still be there; nothing that says how often, how much or how sure may be added), and nothing added from outside. " +
+  "ok: false if it says more than the passage, if it turns a possibility into a fact, if it is about something the passage does not say, if it gives advice, or if you are not sure. Give \"why\" in a few words where ok is false.\n" +
+  "Then \"answers\": true only if sentence 1 answers the QUESTION that was asked, directly and for the drug asked about (not a neighbouring question).\n" +
+  "Form: {\"v\": [{\"i\": 1, \"ok\": true, \"why\": \"\"}], \"answers\": true}";
+// one call to a model through OpenRouter: never above the price ceiling, never a provider that keeps or trains on what is sent. Gives { out, usd, ms } or { error }
+async function anAsk(env, model, system, user, maxTokens, ms) {
+  const get = env.FETCH || fetch, t0 = Date.now(), ctl = typeof AbortController === "function" ? new AbortController() : null, timer = ctl ? setTimeout(() => ctl.abort(), ms) : null;
+  try {
+    const price = AN.max[model]; if (!price) return { error: "no price ceiling" };
+    const r = await get("https://openrouter.ai/api/v1/chat/completions", { method: "POST", signal: ctl ? ctl.signal : undefined,
+      headers: { authorization: "Bearer " + String(env.OPENROUTER_API_KEY).trim(), "content-type": "application/json", "HTTP-Referer": "https://pharmakon.world", "X-Title": "Pharmakon" },
+      body: JSON.stringify({ model, messages: [{ role: "system", content: system }, { role: "user", content: user }], max_tokens: maxTokens, temperature: 0, response_format: { type: "json_object" },
+        provider: { data_collection: "deny", allow_fallbacks: true, sort: "throughput", max_price: { prompt: price[0], completion: price[1] } }, usage: { include: true } }) });
+    const text = await r.text(); if (r.status !== 200) return { error: "the model answered " + r.status, status: r.status, ms: Date.now() - t0 };
+    const d = JSON.parse(text), raw = String((((d.choices || [])[0] || {}).message || {}).content || ""), usd = +((d.usage || {}).cost || 0) || 0;
+    const a = raw.indexOf("{"), b = raw.lastIndexOf("}"); let out = null; try { out = a >= 0 && b > a ? JSON.parse(raw.slice(a, b + 1)) : null; } catch (e) { out = null; }
+    return out ? { out, usd, ms: Date.now() - t0, tin: +((d.usage || {}).prompt_tokens || 0), tout: +((d.usage || {}).completion_tokens || 0) } : { error: "no JSON", usd, ms: Date.now() - t0 };
+  } catch (e) { return { error: e && e.name === "AbortError" ? "the model did not answer in time" : "the model could not be reached", ms: Date.now() - t0 }; }
+  finally { if (timer) clearTimeout(timer); }
+}
+// may money be spent now? The key's own monthly limit is the end; before it, a straight line through the month, so that the last day still has its share.
+// What OpenRouter says of the key is read at most every ten minutes (kept in Cloudflare's cache; never in the store: no write is spent on it).
+const AN_KEY_NOTE = "https://pharmakon.world/__answer-key";
+async function anMoney(env, cache) {
+  if (env.AN_MONEY) return env.AN_MONEY;   // (the trials: a stand-in)
+  try {
+    if (cache) { const had = await cache.match(AN_KEY_NOTE); if (had) return await had.json(); }
+    const r = await (env.FETCH || fetch)("https://openrouter.ai/api/v1/key", { headers: { authorization: "Bearer " + String(env.OPENROUTER_API_KEY).trim() } });
+    if (r.status !== 200) return { ok: false, why: "the key was not accepted (" + r.status + ")" };
+    const k = ((await r.json()) || {}).data || {}, limit = typeof k.limit === "number" ? k.limit : null, spent = +(k.usage_monthly != null ? k.usage_monthly : k.usage) || 0, left = typeof k.limit_remaining === "number" ? k.limit_remaining : null;
+    const now = new Date(), days = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 0)).getUTCDate(), day = now.getUTCDate() + now.getUTCHours() / 24;
+    // a key with no limit of its own is not used: the limit is what makes this safe to leave alone
+    const line = limit == null ? 0 : limit * Math.min(1, (day + 1) / days), note = limit == null ? { ok: false, why: "the key has no monthly limit of its own" } : left != null && left < 0.01 ? { ok: false, why: "the key's limit is reached" }
+      : spent > line ? { ok: false, why: "this month's share so far is spent (a straight line through the month)" } : { ok: true };
+    if (cache) await cache.put(AN_KEY_NOTE, new Response(JSON.stringify(note), { headers: { "content-type": "application/json", "cache-control": "max-age=600" } }));
+    return note;
+  } catch (e) { return { ok: false, why: "the key could not be asked about" }; }
+}
+// an official page, read at once: only a host of the list, only where its robots.txt allows a reader that gives its name; kept a day
+async function anPage(env, cache, address, left) {
+  let u; try { u = new URL(address); } catch (e) { return null; }
+  const body = AN_HOSTS[u.hostname]; if (!body || u.protocol !== "https:" || u.username || u.port || address.length > 300) return null;
+  const get = env.FETCH || fetch, note = "https://pharmakon.world/__answer-page?u=" + encodeURIComponent(u.href);
+  try {
+    if (cache) { const had = await cache.match(note); if (had) { const d = await had.json(); return d && d.parts ? { u: u.href, chip: body[0], tier: body[1], title: d.title, parts: d.parts } : null; } }
+    const opt = { headers: { "user-agent": AN.UA, accept: "text/html", "accept-language": "en" }, redirect: "follow" };
+    const within = (p, ms) => Promise.race([p, new Promise(res => setTimeout(() => res(null), ms))]);
+    const rb = await within(get("https://" + u.hostname + "/robots.txt", opt), Math.min(1500, left())); if (!rb || rb.status >= 500) return null;
+    if (rb.status === 200 && !robotsAllows(await rb.text(), u.href, "pharmakon")) return null;     // a refusal is never gone around
+    if (rb.status === 401 || rb.status === 403) return null;                                        // the site does not answer a reader like ours: not asked for its pages either
+    const r = await within(get(u.href, opt), Math.max(300, left())); if (!r || r.status !== 200 || !/html/i.test(String(r.headers.get("content-type") || "html"))) return null;
+    const html = (await r.text()).slice(0, 900000), title = anText((/<title\b[^>]*>([\s\S]*?)<\/title\s*>/i.exec(html) || ["", ""])[1]).split(/\s[|–—-]\s/)[0].slice(0, 120), parts = pageParts(html);
+    if (cache && parts.length) await cache.put(note, new Response(JSON.stringify({ title, parts }), { headers: { "content-type": "application/json", "cache-control": "max-age=86400" } }));
+    return parts.length ? { u: u.href, chip: body[0], tier: body[1], title, parts } : null;
+  } catch (e) { return null; }
+}
+export function readAnswer(body) {
+  const rq = readQuestion(body); if (rq.error) return { error: rq.error };
+  const rf = readFind(body); if (rf.error) return { error: rf.error };
+  const off = []; for (const a of (Array.isArray(body && body.off) ? body.off : []).slice(0, 6)) { let u = null; try { u = new URL(String(a)); } catch (e) { u = null; } if (u && u.protocol === "https:" && AN_HOSTS[u.hostname] && !off.includes(u.href)) off.push(u.href); }
+  return { q: rq.q, find: rf, off: off.slice(0, 4), held: rf.held || AN_STAKES.test(rq.q) || /\b(?:how much|how many|dose|dosage|mg|milligrams?|grams?)\b/i.test(rq.q), noq: rf.noq };
+}
+async function answer(request, url, env, ctx) {
+  if (request.method !== "POST") return json({ ok: true, off: !String((env && env.OPENROUTER_API_KEY) || "").trim() });
+  if (!String((env && env.OPENROUTER_API_KEY) || "").trim()) return json({ ok: true, off: true });
+  const origin = request.headers.get("origin");
+  if (origin) { let host = ""; try { host = new URL(origin).host; } catch (e) { host = ""; } if (host !== url.host) return json({ ok: false, error: "origin" }, 403); }
+  let body = null;
+  try { const t = await request.text(); if (t.length > 4000) return json({ ok: false, error: "too long" }, 413); body = JSON.parse(t); } catch (e) { return json({ ok: false, error: "json" }, 400); }
+  const r = readAnswer(body); if (r.error) return json({ ok: false, error: r.error }, 422);
+  if (r.held || r.noq) return json({ ok: true, none: "held" });
+  const began = Date.now(), trial = !!env.TRIAL, notes = [], say = s => { if (trial) notes.push(s); };
+  let cache = env.CACHE || null; if (!cache) { try { cache = (typeof caches !== "undefined" && caches.default) || null; } catch (e) { cache = null; } }
+  const money = await anMoney(env, cache); if (!money.ok) return json(Object.assign({ ok: true, none: "money" }, trial ? { why: money.why } : {}));
+  // 1. the sources, side by side: official pages about the drug and the summaries of the papers on the question
+  const left = () => AN.SRC_MS - (Date.now() - began);
+  const [pages, found] = await Promise.all([Promise.all(r.off.slice(0, AN.PAGES).map(a => anPage(env, cache, a, left))),
+    Promise.race([findPapers(env, Object.assign({}, r.find, { ab: true }), 4, ctx).catch(() => null), new Promise(res => setTimeout(() => res(null), AN.SRC_MS))])]);
+  const stems = [...new Set(r.find.groups.flat().flatMap(iaNearStems))], names = r.find.names.concat(r.find.also || []).flatMap(n => nameForms(n.split(" ")[0]));
+  const score = (head, text) => { const w = anWords((head + " " + text).toLowerCase()), hw = anWords(String(head).toLowerCase());
+    let s = 0; for (const st of stems) { if (w.some(x => x.startsWith(st))) s += 2; if (hw.some(x => x.startsWith(st))) s += 1; } if (names.some(n => w.includes(n))) s += 0.5; return s; };
+  const cands = [], refs = [];
+  for (const pg of pages.filter(Boolean)) { const ri = refs.push({ k: "page", chip: pg.chip, u: pg.u, t: pg.title, tier: pg.tier }) - 1;
+    pg.parts.map(x => ({ ri, head: x.head, text: x.text, s: score(x.head, x.text) + (pg.tier === 1 ? 0.3 : 0) })).filter(x => x.s >= 2).sort((a, b) => b.s - a.s).slice(0, 4).forEach(x => cands.push(x)); }
+  for (const p of ((found && found.papers) || []).filter(p => p.ab && !p.n && (p.kind === "Review of studies" || p.kind === "Review" || p.kind === "Trial")).slice(0, 3)) {
+    const parts = iaParts(p.ab), tail = parts.slice(Math.max(0, parts.length - 3)).map(x => x.s).join(" "); if (anWords(tail).length < 12) continue;
+    const ri = refs.push({ k: "paper", a: p.a, y: p.y, t: p.t, j: p.j, doi: p.doi, pmid: p.pmid, kind: p.kind }) - 1;
+    cands.push({ ri, head: ("the summary of a " + (p.y ? p.y + " " : "") + (p.kind === "Trial" ? "trial" : "review")) + ": " + String(p.t).slice(0, 110), text: tail.slice(0, 900), s: score(p.t, tail) }); }
+  cands.sort((a, b) => b.s - a.s); const use = cands.slice(0, AN.PASSAGES);
+  say("sources: " + pages.filter(Boolean).length + " official page(s) of " + r.off.length + " asked for, " + ((found && found.papers) || []).length + " paper(s); " + use.length + " passage(s) chosen, in " + (Date.now() - began) + " ms");
+  if (!use.length || !use.some(x => refs[x.ri].k === "page" || /^Review/.test(refs[x.ri].kind || ""))) return json(Object.assign({ ok: true, none: "sources" }, trial ? { notes } : {}));
+  // 2. the writer
+  const shown = use.map((x, i) => "[P" + (i + 1) + "] (" + (refs[x.ri].k === "page" ? "an official page of " + refs[x.ri].chip + (x.head ? ", under the heading: " + x.head : "") : x.head) + ")\n" + x.text).join("\n\n");
+  const w = await anAsk(env, env.AN_WRITER || AN.writer, AN_WRITER, "QUESTION: " + r.q + "\n\nPASSAGES:\n" + shown, 700, AN.WRITE_MS);
+  let usd = w.usd || 0; if (w.error) return json(Object.assign({ ok: true, none: "writer" }, trial ? { notes: notes.concat(w.error), usd } : {}));
+  const drafts = (Array.isArray(w.out.sentences) ? w.out.sentences : []).slice(0, 4).map(s => ({ text: anPlain(clean(s && s.text)), p: (parseInt(s && s.p, 10) || 0) - 1, quote: clean(s && s.quote) })).filter(s => s.text && use[s.p]);
+  const kept = [], dropped = [];
+  for (const s of drafts) { const why = anGate(s.text, s.quote, use[s.p].text); if (why) dropped.push({ text: s.text, why, by: "code" }); else kept.push(s); }
+  if (!kept.length || (drafts.length && kept[0] !== drafts[0])) return json(Object.assign({ ok: true, none: drafts.length ? "gates" : "nothing written" }, trial ? { notes, dropped, usd, ms: Date.now() - began, write_ms: w.ms } : {}));
+  // 3. the second reader, of another family
+  const c = await anAsk(env, env.AN_CHECKER || AN.checker, AN_CHECKER, "QUESTION: " + r.q + "\n\n" + kept.map((s, i) => "SENTENCE " + (i + 1) + ": " + s.text + "\nPASSAGE " + (i + 1) + " (" + (refs[use[s.p].ri].k === "page" ? "an official page" : use[s.p].head) + "): " + use[s.p].text).join("\n\n"), 400, AN.CHECK_MS);
+  usd += c.usd || 0; if (c.error) return json(Object.assign({ ok: true, none: "reader" }, trial ? { notes: notes.concat(c.error), usd } : {}));
+  const verdict = new Map((Array.isArray(c.out.v) ? c.out.v : []).map(v => [parseInt(v && v.i, 10), v])), good = [];
+  kept.forEach((s, i) => { const v = verdict.get(i + 1); if (v && v.ok === true) good.push(s); else dropped.push({ text: s.text, why: clean(v && v.why).slice(0, 160) || "the second reader gave no verdict", by: "reader" }); });
+  if (!good.length || good[0] !== kept[0] || c.out.answers !== true) return json(Object.assign({ ok: true, none: c.out.answers !== true && good[0] === kept[0] ? "not the question" : "reader" }, trial ? { notes, dropped, usd, ms: Date.now() - began, write_ms: w.ms, check_ms: c.ms } : {}));
+  // 4. what the page gets: each sentence with its source and, at most 15 of them, the source's own words
+  const usedRefs = [...new Set(good.map(s => use[s.p].ri))], lines = good.map(s => ({ t: s.text, r: usedRefs.indexOf(use[s.p].ri), q: anWords(s.quote).length <= 15 ? s.quote : s.quote.split(/\s+/).slice(0, 15).join(" ") + "…" }));
+  return json(Object.assign({ ok: true, a: { lines, refs: usedRefs.map(i => refs[i]), complete: w.out.complete === true && good.length === drafts.length } }, trial ? { notes, dropped, usd, ms: Date.now() - began, write_ms: w.ms, check_ms: c.ms, quotes: good.map(s => s.quote), pass: good.map(s => use[s.p].text) } : {}));   // (quotes, pass: for a trial's own memory, never written anywhere)
+}
+export { anAsk, AN_CHECKER };   // (for the trials: scripts/auto/instant_trial.mjs asks a third model about what was given)
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url), at = url.pathname.replace(/\/+$/, "");   // "/api/ask/" is "/api/ask"
     if (at === "/api/find") return find(request, url, env, ctx);
     if (at === "/api/asked") return asked(request, url, env);
-    if (at === "/api/answer") return json({ ok: true, off: true });   // (sites 2.18 and 2.19 asked a model here; since 2.20 the papers' own words come with /api/find, by rule. A page of those versions still open is told it is off)
+    if (at === "/api/answer") return answer(request, url, env, ctx);   // (2.30) an answer written at once, only where the senior author gave this server a key for it; without the key: {"off": true}, as since 2.20
     if (at !== "/api/ask" && at !== "/api/want") return url.pathname.startsWith("/api/") ? json({ ok: false, error: "not found" }, 404) : env.ASSETS.fetch(request);
     const store = env.QUESTIONS;
     if (at === "/api/want") return want(request, url, store);
     if (request.method === "GET") {   // what this server can do. 200 either way: a missing store is a state, not an error in the reader's console
-      const can = { ok: !!store, find: true, auto: !!store, quick: false, live: true, start: !!String((env && env.GH_RUN_TOKEN) || "").trim() };   // (2.23) live: GET /api/asked says what the system is doing for a sent question   // (2.21.3) start: is the key there that starts the work when a question arrives (never the key itself)
+      const can = { ok: !!store, find: true, auto: !!store, quick: !!String((env && env.OPENROUTER_API_KEY) || "").trim(), live: true, start: !!String((env && env.GH_RUN_TOKEN) || "").trim() };   // (2.23) live: GET /api/asked says what the system is doing for a sent question   // (2.21.3) start: is the key there that starts the work when a question arrives (never the key itself)
       if (store && url.searchParams.get("run") === "1") { try { const s = await store.get(RUN_LAST, "json"); if (s && s.what) can.started = { what: String(s.what).slice(0, 40), since: String(s.since || "").slice(0, 24) }; } catch (e) { /* no note */ } }   // asked for by the publishing's check only: a page's own look reads nothing from the store
       return json(can);
     }

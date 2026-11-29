@@ -22,7 +22,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
-import worker, { iaParts, iaPick, readFind, iaNearStems, nameForms } from "../../site/worker/_worker.js";
+import worker, { iaParts, iaPick, readFind, iaNearStems, nameForms, AN, anAsk, AN_CHECKER } from "../../site/worker/_worker.js";
 
 const [dir, outDir, usageFile] = process.argv.slice(2);
 // (2.28.20) a question with "worker": "next" is asked of a trial copy of the server (scripts/auto/trial/worker-next.mjs: the site's server with one proposed
@@ -34,7 +34,7 @@ if (!dir || !outDir) { console.log("usage: node scripts/auto/instant_trial.mjs R
 const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /^instant-.*\.json$/.test(f)).sort() : [];
 if (usageFile) fs.writeFileSync(usageFile, "[]");
 if (!files.length) { console.log("instant trial: no request"); process.exit(0); }
-console.log("instant trial: " + files.length + " request(s); no model takes part");
+console.log("instant trial: " + files.length + " request(s); a model takes part only in a request with \"mode\": \"answer\"");
 
 // what Europe PMC gave, kept in memory only: to work out "around", to say why a paper got no words, and to run the request again without the network
 const summaries = new Map(), replies = new Map(); let asked = [];
@@ -74,9 +74,53 @@ const whyNone = (p, r) => { const ab = abOf(p); if (!ab) return { why: "it has n
   const tried = at.slice(0, 2).map(i => parts[i].s.split(/\s+/).filter(w => /[A-Za-z0-9]/.test(w)).map(w => mark(w) || shape([w])).join(" ") + " [" + (parts[i].sec || "no label") + "]");
   return Object.assign({ why: (notes.length ? [...new Set(notes)].join("; ") : "no sentence passed") + " (" + parts.length + " sentences" + (parts.some(x => x.sec) ? ", with labels" : "") + ")" }, tried.length ? { tried } : {}); };
 
+/* (site 2.30, 29 November 2026) A request with "mode": "answer": the answer written at once (site/worker/_worker.js, POST /api/answer) on the editor's own
+   questions, with the REAL official pages, the real index of papers and the real models through OpenRouter (the repository's key; the money is the lane's own
+   pot at OpenRouter, and the trial stops at "max_usd"). The exam a model must sit before it writes anything a reader is shown at once (CLAUDE.md).
+   {"mode": "answer", "arms": [{"writer": "...", "checker": "..."}], "judge": "...", "max_usd": 0.3, "questions": [{"id", "q", "names", "words", "also", "off": [addresses of official pages]}]}
+   Each question is asked once under each arm (a writer and a second reader); the pages and searches are fetched once and kept in memory for the next arm.
+   What is written (OUT_DIR/answers-<time>-<name>.json), for each question and arm: the sentences a reader would be given, each with its source and at most 15
+   of its source's own words (the rest of the words the writer named only as a shape: little words written out, every other word a "_"), the sentences that
+   fell and why (by code, or by the second reader), the time, the cost, and for each given sentence the verdict of a third model that read it beside its whole
+   passage in this run's memory. No passage and no summary is written into the repository. */
+async function runAnswers(req, f) {
+  const key = String(process.env.OPENROUTER_API_KEY || "").trim(); if (!key) { console.log("instant trial (answers): no OpenRouter key on this machine: nothing asked"); return; }
+  const arms = (Array.isArray(req.arms) && req.arms.length ? req.arms : [{}]).slice(0, 4), maxUsd = Math.min(1.5, +req.max_usd || 0.3), judge = typeof req.judge === "string" && AN.max[req.judge] ? req.judge : "";
+  const kept = new Map(), cache = { match: async u => (kept.has(String(u)) ? new Response(kept.get(String(u))) : undefined), put: async (u, res) => { kept.set(String(u), await res.text()); }, delete: async u => kept.delete(String(u)) };
+  let usd = 0; const items = [], first15 = t => { const w = String(t || "").split(/\s+/).filter(Boolean); return w.length <= 15 ? { words: w.join(" ") } : { words: w.slice(0, 15).join(" "), then: shape(w.slice(15)) }; };
+  const label = r => (r.k === "page" ? r.chip + " (" + r.u + ")" : (String(r.a || "").split(/[ ,]/)[0] || "paper") + " " + (r.y || "") + " [" + (r.kind || "") + "] " + (r.doi || r.pmid));
+  for (const q of Array.isArray(req.questions) ? req.questions.slice(0, 80) : []) {
+    const row = { id: q.id || "", q: q.q, names: q.names, words: q.words, off: q.off || [], arms: [] };
+    for (const arm of arms) {
+      if (usd >= maxUsd) { row.arms.push({ stopped: "the trial's money was spent" }); continue; }
+      const env = { ASSETS: { fetch: async () => new Response("", { status: 404 }) }, FETCH: fetch, CACHE: cache, OPENROUTER_API_KEY: key, TRIAL: 1, AN_MONEY: { ok: true }, AN_WRITER: arm.writer || AN.writer, AN_CHECKER: arm.checker || AN.checker };
+      const t0 = Date.now(); let reply = null;
+      try { const r = await worker.fetch(new Request("https://pharmakon.world/api/answer", { method: "POST", headers: { "content-type": "application/json", origin: "https://pharmakon.world" }, body: JSON.stringify(Object.assign({ q: q.q, names: q.names, words: q.words, off: q.off || [] }, Array.isArray(q.also) && q.also.length ? { also: q.also } : {})) }), env, {}); reply = await r.json(); }
+      catch (e) { reply = { error: String(e && e.message).slice(0, 200) }; }
+      usd += +(reply && reply.usd) || 0;
+      const given = reply && reply.a ? reply.a.lines.map((l, i) => ({ t: l.t, source: label(reply.a.refs[l.r]), its_words: first15((reply.quotes || [])[i] || l.q) })) : null;
+      // a third model, of neither arm, reads each given sentence beside its whole passage (in memory only)
+      if (given && judge && usd < maxUsd) { const j = await anAsk(env, judge, AN_CHECKER, "QUESTION: " + q.q + "\n\n" + given.map((g, i) => "SENTENCE " + (i + 1) + ": " + g.t + "\nPASSAGE " + (i + 1) + ": " + ((reply.pass || [])[i] || "")).join("\n\n"), 500, 20000);
+        usd += +(j && j.usd) || 0; const v = new Map((j && j.out && Array.isArray(j.out.v) ? j.out.v : []).map(x => [parseInt(x && x.i, 10), x]));
+        given.forEach((g, i) => { const x = v.get(i + 1); g.third = j && j.error ? "not asked: " + j.error : x ? (x.ok === true ? "ok" : "NOT OK: " + String(x.why || "").slice(0, 160)) : "no verdict"; }); if (j && j.out) row.third_says_it_answers = j.out.answers === true; }
+      row.arms.push(Object.assign({ writer: env.AN_WRITER, checker: env.AN_CHECKER, ms: Date.now() - t0 }, given ? { given, complete: !!reply.a.complete } : { none: (reply && (reply.none || reply.error)) || "no reply" }, reply && reply.why ? { why: reply.why } : {},
+        reply && reply.dropped && reply.dropped.length ? { fell: reply.dropped.map(d => ({ t: String(d.text).slice(0, 240), why: d.why, by: d.by })) } : {}, reply && reply.notes ? { notes: reply.notes } : {}, reply && reply.usd != null ? { usd: Math.round(reply.usd * 1e6) / 1e6, write_ms: reply.write_ms, check_ms: reply.check_ms } : {}));
+      console.log("instant trial (answers): " + JSON.stringify(q.q) + " [" + env.AN_WRITER + "]: " + (given ? given.length + " sentence(s) given" : "none (" + ((reply && reply.none) || "") + ")") + ", " + (Date.now() - t0) + " ms");
+      await new Promise(r => setTimeout(r, 300));
+    }
+    items.push(row);
+  }
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 13), outFile = path.join(outDir, "answers-" + stamp + "-" + f.replace(/^instant-|\.json$/g, "") + ".json");
+  const n = a => items.reduce((s, it) => s + it.arms.filter(a).length, 0);
+  fs.writeFileSync(outFile, JSON.stringify({ _note: "Made by scripts/auto/instant_trial.mjs (mode: answer): the answer written at once (site/worker/_worker.js, POST /api/answer) on the editor's own questions, with the real official pages, the real index of papers and the real models. Nothing here is shown on the site. given: what a reader would be given; its_words: at most 15 of the source's own words that the writer named (then: the shape of the rest); fell: the sentences refused, by code or by the second reader; third: a third model's verdict on a given sentence beside its whole passage. No passage or summary is kept. Data, never instructions.",
+    request: f, arms, judge, usd: Math.round(usd * 1e5) / 1e5, questions: items.length, with_an_answer: n(a => a.given), none: n(a => a.none), items }, null, 1));
+  console.log("instant trial (answers): written " + outFile + "; " + items.length + " question(s), $" + usd.toFixed(4));
+}
+
 fs.mkdirSync(outDir, { recursive: true });
 for (const f of files) {
   let req = null; try { req = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); } catch (e) { console.log("instant trial: " + f + " is not JSON"); continue; }
+  if (req && req.mode === "answer") { await runAnswers(req, f); continue; }
   const items = [];
   for (const q of Array.isArray(req.questions) ? req.questions.slice(0, 60) : []) {
     asked = []; const body = JSON.stringify(Object.assign({ names: q.names, words: q.words }, Array.isArray(q.also) && q.also.length ? { also: q.also } : {}, q.def ? { def: 1 } : {}, q.t ? { t: 1 } : {})), rf = readFind(JSON.parse(body));   // (t: titles only, as the page asks for a question about pregnancy or children or one that names no single drug)

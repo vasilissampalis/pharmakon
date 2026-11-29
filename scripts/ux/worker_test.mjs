@@ -331,4 +331,79 @@ ok("readQuestion keeps Greek", readQuestion({ q: "είναι ασφαλές το
     const kk = [...s.m.keys()].find(k => k.startsWith("aq:")).slice(3);
     ok("the reply to a sent question carries the question's own key in the store (20 hex), the first time and again; and the server says it can tell what became of a question", p1.j.k === kk && /^[0-9a-f]{20}$/.test(kk) && p2.j.k === kk && p2.j.again === true && g.j.live === true, JSON.stringify([p1.j, p2.j, g.j])); }
   liveForget(); }
+// ---- (2.30) an answer written at once: POST /api/answer, with stand-ins for the official site, Europe PMC and the two models
+{ const W = await import("../../site/worker/_worker.js"), fs = await import("node:fs");
+  const src = JSON.parse(fs.readFileSync(new URL("../../data/auto/official/sources.json", import.meta.url), "utf8")).sources;
+  const open = src.filter(b => !b.refused && b.id !== "fda"), hostOf = b => new URL(b.base).hostname;
+  ok("answer: the hosts that may be read at once are the listed official bodies that did not refuse our reader, each with its short name and tier",
+    open.every(b => W.AN_HOSTS[hostOf(b)] && W.AN_HOSTS[hostOf(b)][0] === b.chip && W.AN_HOSTS[hostOf(b)][1] === b.tier) && Object.keys(W.AN_HOSTS).every(h => open.some(b => hostOf(b) === h)), JSON.stringify(open.filter(b => !W.AN_HOSTS[hostOf(b)]).map(b => b.id)));
+  const R = "User-agent: *\nDisallow: /private/\nAllow: /private/open\nDisallow: /*.pdf$\n\nUser-agent: pharmakon\nDisallow: /drug/secret\n";
+  ok("robots: our own group is the one read; the longest rule wins; * and $ are understood; no robots.txt allows",
+    W.robotsAllows(R, "https://x.org/drug/lsd", "pharmakon") && !W.robotsAllows(R, "https://x.org/drug/secret", "pharmakon") && W.robotsAllows(R, "https://x.org/private/", "pharmakon")
+    && !W.robotsAllows(R, "https://x.org/private/a", "other") && W.robotsAllows(R, "https://x.org/private/open/a", "other") && !W.robotsAllows(R, "https://x.org/a/b.pdf", "other") && W.robotsAllows(R, "https://x.org/a/b.pdf?x=1", "other") && W.robotsAllows("", "https://x.org/a", "pharmakon")
+    && !W.robotsAllows("User-agent: *\nDisallow: /", "https://x.org/a", "pharmakon"));
+  const HTML = "<html><head><title>LSD | FRANK</title><script>var a = 'LSD is safe';</script></head><body><nav><a href='/'>Home</a> Skip to content</nav><main><h1>LSD</h1><h2>Addiction</h2><p>Can you get addicted? There is no evidence to suggest that LSD is addictive, but you can become tolerant to its effects.</p>" +
+    "<h2>How long it lasts</h2><ul><li>LSD trips can last several hours and how long depends on how much you have taken.</li><li>LSD will typically show up in a urine sample for 1 to 3 days.</li></ul></main><footer>&copy; Crown copyright. Cookies and privacy.</footer></body></html>";
+  const parts = W.pageParts(HTML);
+  ok("a page's own text: its main part under its headings, without the menu, the script or the footer", parts.length === 2 && parts[0].head === "Addiction" && /no evidence to suggest that LSD is addictive/.test(parts[0].text) && parts[1].head === "How long it lasts" && /urine sample for 1 to 3 days/.test(parts[1].text) && !parts.some(x => /Home|Cookies|safe/.test(x.text)), JSON.stringify(parts));
+  const P = "Can you get addicted? There is no evidence to suggest that LSD is addictive, but you can become tolerant to its effects.";
+  const gate = (t, q, p) => W.anGate(t, q, p || P);
+  ok("gate: a plain sentence that keeps its source's measure passes", gate("There is no evidence that LSD is addictive.", "There is no evidence to suggest that LSD is addictive") === "" && gate("No. There is no evidence that LSD is addictive.", "There is no evidence to suggest that LSD is addictive") === "" && gate("People can become tolerant to the effects of LSD.", "you can become tolerant to its effects") === "", gate("People can become tolerant to the effects of LSD.", "you can become tolerant to its effects"));
+  ok("gate: words that are not in the passage", /do not stand in the passage/.test(gate("There is no evidence that LSD is addictive.", "LSD has never been shown to be addictive in any study")));
+  ok("gate: a doubt the source states and the sentence dropped", /with a doubt/.test(gate("People become tolerant to the effects of LSD.", "you can become tolerant to its effects")));
+  ok("gate: a not gained or lost", /gained or lost/.test(gate("Research shows that LSD is addictive.", "There is no evidence to suggest that LSD is addictive")) && /gained or lost|doubt/.test(gate("People cannot become tolerant to its effects.", "you can become tolerant to its effects")), gate("Research shows that LSD is addictive.", "There is no evidence to suggest that LSD is addictive"));
+  ok("gate: a word that says more than the source's own", /says more/.test(gate("People can often become tolerant to its effects.", "you can become tolerant to its effects")) && /says more/.test(gate("People can become strongly tolerant to its effects.", "you can become tolerant to its effects")));
+  ok("gate: a number that is not in the source's words", /a number/.test(gate("LSD can show up in a urine sample for 5 days.", "LSD will typically show up in a urine sample for 1 to 3 days", "LSD will typically show up in a urine sample for 1 to 3 days.")));
+  ok("gate: an amount, advice, the word safe, a way of taking, dying or children: never", /amount/.test(gate("People can become tolerant after 100 mg of it.", "you can become tolerant to its effects")) && /advice/.test(gate("You should wait before you can become tolerant to it.", "you can become tolerant to its effects")) && /advice/.test(gate("It can be safe to become tolerant to its effects.", "you can become tolerant to its effects"))
+    && /never written at once/.test(gate("People can die when they become tolerant to its effects.", "you can become tolerant to its effects")) && /never written at once/.test(gate("Children can become tolerant to its effects.", "you can become tolerant to its effects")));
+  ok("gate: mostly words of its own", /not its source's/.test(gate("Scientists believe that serotonin receptors in the brain can explain hallucinations.", "you can become tolerant to its effects")));
+  // the whole way, with stand-ins
+  const EPMC = JSON.stringify({ resultList: { result: [{ title: "The pharmacology of lysergic acid diethylamide: a review", authorString: "Passie T, Halpern JH.", journalTitle: "CNS Neurosci Ther", pubYear: "2008", doi: "10.1111/j.1755-5949.2008.00059.x", pmid: "19040555", source: "MED", pubType: "review; journal article", isOpenAccess: "Y",
+    abstractText: "Lysergic acid diethylamide (LSD) was synthesized in 1938. This review covers its pharmacology. LSD is physiologically well tolerated and psychological reactions are variable. There is no evidence for long-lasting effects on the brain. LSD does not appear to cause physical dependence." }] } });
+  const asked = []; let writerOut = null, checkerOut = null, robots = "User-agent: *\nAllow: /", keyData = { limit: 3, usage_monthly: 0.1, limit_remaining: 2.9 };
+  const FETCH = async (u, o) => { const url = String(u); asked.push([url, o]);
+    if (/openrouter\.ai\/api\/v1\/key$/.test(url)) return new Response(JSON.stringify({ data: keyData }), { status: 200 });
+    if (/openrouter\.ai\/api\/v1\/chat\/completions$/.test(url)) { const b = JSON.parse(o.body), out = /check sentences/.test(b.messages[0].content) ? checkerOut : writerOut; return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(out) } }], usage: { cost: 0.0004, prompt_tokens: 900, completion_tokens: 120 } }), { status: 200 }); }
+    if (/\/robots\.txt$/.test(url)) return new Response(robots, { status: 200 });
+    if (/talktofrank\.com\/drug\/lsd$/.test(url)) return new Response(HTML, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
+    if (/europepmc/.test(url)) return new Response(EPMC, { status: 200, headers: { "content-type": "application/json" } });
+    return new Response("", { status: 404 }); };
+  const mem = () => { const m = new Map(); return { match: async u => (m.has(String(u)) ? new Response(m.get(String(u))) : undefined), put: async (u, r) => { m.set(String(u), await r.text()); }, delete: async u => m.delete(String(u)) }; };
+  const post = async (env, body) => { const r = await worker.fetch(new Request("https://pharmakon.world/api/answer", { method: "POST", headers: { "content-type": "application/json", origin: "https://pharmakon.world" }, body: JSON.stringify(body) }), env, {}); return { status: r.status, j: await r.json() }; };
+  const Q = { q: "is lsd addictive", names: ["lsd"], words: ["addictive"], off: ["https://www.talktofrank.com/drug/lsd", "https://evil.example/drug/lsd", "http://www.nhs.uk/x"] };
+  let x = await post({ ASSETS: assets, FETCH, CACHE: mem() }, Q); ok("answer: without a key of its own this server writes nothing, and asks nobody", x.j.ok === true && x.j.off === true && asked.length === 0);
+  const env = () => ({ ASSETS: assets, FETCH, CACHE: mem(), OPENROUTER_API_KEY: "sk-test", TRIAL: 1 });
+  writerOut = { sentences: [{ text: "No. There is no evidence that LSD is addictive.", p: 1, quote: "There is no evidence to suggest that LSD is addictive" }, { text: "FRANK says people can become tolerant to its effects.", p: 1, quote: "you can become tolerant to its effects" },
+    { text: "LSD often causes lasting brain damage.", p: 2, quote: "There is no evidence for long-lasting effects on the brain" }, { text: "LSD is the most popular psychedelic.", p: 1, quote: "LSD is the most popular psychedelic drug in the world today" }], complete: true };
+  checkerOut = { v: [{ i: 1, ok: true }, { i: 2, ok: true }], answers: true };
+  asked.length = 0; x = await post(env(), Q);
+  ok("answer: the sentences that pass the code and the second reader are given, each with its source and at most 15 of its source's words; a source named in a sentence is taken off", x.j.ok === true && x.j.a && x.j.a.lines.length === 2 && x.j.a.lines[0].t === "No. There is no evidence that LSD is addictive." && x.j.a.lines[1].t === "People can become tolerant to its effects."
+    && x.j.a.refs.length === 1 && x.j.a.refs[0].chip === "FRANK" && x.j.a.refs[0].u === "https://www.talktofrank.com/drug/lsd" && x.j.a.lines.every(l => l.r === 0 && l.q.split(/\s+/).length <= 15), JSON.stringify(x.j).slice(0, 900));
+  ok("answer: a sentence whose words are not its source's, or that says more, is dropped by code and never given", x.j.dropped.length === 2 && x.j.dropped.every(d => d.by === "code") && !JSON.stringify(x.j.a).includes("brain damage") && !JSON.stringify(x.j.a).includes("popular"), JSON.stringify(x.j.dropped));
+  ok("answer: only the listed official host was asked for a page, after its robots.txt, with our name; the models got no key in an address and no provider that keeps what is sent", asked.some(a => /talktofrank\.com\/robots\.txt$/.test(a[0])) && !asked.some(a => /evil\.example|nhs\.uk/.test(a[0]))
+    && asked.filter(a => /talktofrank/.test(a[0])).every(a => /Pharmakon/.test(a[1].headers["user-agent"])) && asked.filter(a => /chat\/completions/.test(a[0])).every(a => { const b = JSON.parse(a[1].body); return b.provider.data_collection === "deny" && b.provider.max_price.prompt <= 0.1 && !/sk-test/.test(a[0]) && b.messages[1].content.includes("is lsd addictive"); }));
+  checkerOut = { v: [{ i: 1, ok: false, why: "the passage does not say this" }, { i: 2, ok: true }], answers: true }; x = await post(env(), Q);
+  ok("answer: where the second reader does not accept the first sentence, nothing written is given", x.j.ok === true && !x.j.a && x.j.none === "reader");
+  checkerOut = { v: [{ i: 1, ok: true }, { i: 2, ok: true }], answers: false }; x = await post(env(), Q);
+  ok("answer: where the first sentence does not answer the question that was asked, nothing written is given", !x.j.a && x.j.none === "not the question");
+  checkerOut = { v: [{ i: 1, ok: true }, { i: 2, ok: true }], answers: true };
+  writerOut = { sentences: [{ text: "LSD is very addictive.", p: 1, quote: "There is no evidence to suggest that LSD is addictive" }, { text: "People can become tolerant to its effects.", p: 1, quote: "you can become tolerant to its effects" }], complete: true }; x = await post(env(), Q);
+  ok("answer: where the code refuses the first sentence, nothing written is given, however good the rest", !x.j.a && x.j.none === "gates", JSON.stringify(x.j));
+  writerOut = { sentences: [], complete: false }; x = await post(env(), Q); ok("answer: a writer that finds no answer in the passages gives none", !x.j.a && x.j.none === "nothing written");
+  writerOut = { sentences: [{ text: "No. There is no evidence that LSD is addictive.", p: 1, quote: "There is no evidence to suggest that LSD is addictive" }], complete: true }; checkerOut = { v: [{ i: 1, ok: true }], answers: true };
+  robots = "User-agent: *\nDisallow: /"; asked.length = 0; x = await post(env(), Object.assign({}, Q, { names: ["zzzunknowndrug"], words: ["addictive"] }));
+  ok("answer: a site whose robots.txt refuses is not read: its page is never asked for", !asked.some(a => /talktofrank\.com\/drug/.test(a[0])), JSON.stringify(asked.map(a => a[0])));
+  robots = "User-agent: *\nAllow: /";
+  x = await post(env(), Object.assign({}, Q, { q: "how much lsd is too much", words: ["much"] })); ok("answer: a question about amounts gets nothing written", x.j.none === "held" && !x.j.a);
+  x = await post(env(), Object.assign({}, Q, { q: "can lsd kill you", words: ["kill"] })); ok("answer: a question about dying gets nothing written at once", x.j.none === "held" && !x.j.a);
+  keyData = { limit: 3, usage_monthly: 2.99, limit_remaining: 0.005 }; x = await post(env(), Q); ok("answer: the key's own limit is the end", x.j.none === "money" && !x.j.a);
+  keyData = { limit: null, usage_monthly: 0 }; x = await post(env(), Q); ok("answer: a key with no monthly limit of its own is not used", x.j.none === "money" && /no monthly limit/.test(x.j.why));
+  { const now = new Date(), days = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 0)).getUTCDate(), share = 3 * Math.min(1, (now.getUTCDate() + now.getUTCHours() / 24 + 1) / days);
+    keyData = { limit: 3, usage_monthly: Math.min(2.9, share + 0.2), limit_remaining: 3 - Math.min(2.9, share + 0.2) }; x = await post(env(), Q);
+    ok("answer: before the limit, the month's money is spent along a straight line (more than this day's share so far: nothing now)", share + 0.2 > 2.9 || (x.j.none === "money" && /straight line/.test(x.j.why)), JSON.stringify(x.j)); }
+  keyData = { limit: 3, usage_monthly: 0.1, limit_remaining: 2.9 };
+  x = await post(env(), Object.assign({}, Q, { q: "see http://x.example about lsd" })); ok("answer: a question with a link is refused, as everywhere", x.status === 422);
+  const g = await call({ ASSETS: assets, QUESTIONS: kv(), OPENROUTER_API_KEY: "sk-test" }, "GET"), g0 = await call({ ASSETS: assets, QUESTIONS: kv() }, "GET");
+  ok("the server says whether it can write an answer at once (never the key itself)", g.j.quick === true && g0.j.quick === false && !JSON.stringify(g.j).includes("sk-test"));
+}
 console.log(fail ? fail + " of " + (pass + fail) + " checks failed" : "All " + pass + " checks passed"); process.exit(fail ? 1 : 0);

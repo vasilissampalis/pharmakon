@@ -1806,11 +1806,13 @@ let ASK_ON = (() => { try { const x = sessionStorage.getItem("pk-ask-on"); if (s
 const AUTO_OFF = "pk-auto";
 function autoOn() { try { return localStorage.getItem(AUTO_OFF) !== "0"; } catch (e) { return true; } }
 function autoSendOn() { return ASK_ON === true && AUTO_SRV && autoOn(); }
+// (2.30) QUICK_ON: the site's server can write an answer at once (POST api/answer): only where the senior author gave it a key for that. Never kept between visits.
+let QUICK_ON = false;
 // (2.18) The server is asked once on every opening of the page, not once per tab: what it can do changes with a publishing, and a tab left open must not
 // go on believing yesterday's answer. Until its reply is in, the page starts from what the tab learned before.
 function askProbe() {
   if (askProbe.p) return askProbe.p;
-  return (askProbe.p = fetch(ASK_API, { headers: { accept: "application/json" } }).then(r => r.ok ? r.json() : null).then(j => { FIND_ON = !!(j && j.find === true); AUTO_SRV = !!(j && j.auto === true); LIVE_ON = !!(j && j.live === true); return !!(j && j.ok === true); }, () => { FIND_ON = false; AUTO_SRV = false; LIVE_ON = false; return false; })
+  return (askProbe.p = fetch(ASK_API, { headers: { accept: "application/json" } }).then(r => r.ok ? r.json() : null).then(j => { FIND_ON = !!(j && j.find === true); AUTO_SRV = !!(j && j.auto === true); LIVE_ON = !!(j && j.live === true); QUICK_ON = !!(j && j.quick === true); return !!(j && j.ok === true); }, () => { FIND_ON = false; AUTO_SRV = false; LIVE_ON = false; QUICK_ON = false; return false; })
     .then(on => { const was = ASK_ON; ASK_ON = on; try { sessionStorage.setItem("pk-ask-on", on ? "1" : "0"); sessionStorage.setItem("pk-find-on", FIND_ON ? "1" : "0"); sessionStorage.setItem("pk-auto-on", AUTO_SRV ? "1" : "0"); sessionStorage.removeItem("pk-quick-on"); } catch (e) { /* this page only */ }   // (pk-quick-on: sites 2.18 and 2.19 kept it; it is cleared)
       if (was !== on && typeof askedBox === "function") askedBox(); if (LIVE_ON && typeof liveKick === "function") liveKick(true); return on; }));
 }
@@ -2625,7 +2627,62 @@ function insAuto(root, res, now) {
   const after = root.querySelector(".sr-fit-none, .ins-none"), slot = root.querySelector('.ins-slot[data-slot="found"]'), at = after || (res.unsure ? slot : null); if (!at) return;
   if (after) liveMount(after, res);   // (2.23) a question this reader sent: what our system is doing for it, as it happens
   insOfficial(root, res);   // (2.22) the pages of official bodies about the drug: they are on the page already, so they stand there at once
-  askProbe().then(() => { if (!at.isConnected) return; const found = insAutoFind(at, res, now, slot); if (after) insAutoSend(after, res, now, found); });
+  askProbe().then(() => { if (!at.isConnected) return; if (after) insQuick(after, res); const found = insAutoFind(at, res, now, slot); if (after) insAutoSend(after, res, now, found); });
+}
+/* (2.30, 29 November 2026; the senior author, 13:06: "our website still gives answers very slowly if it already does not have the answers and we have to make it
+   instant ... in the instant answers we just want to give the answers with their sources easy to click on, like how the rest of the website's format works ...
+   the same applies for our instant ai answers too".) An answer written at once. Where the site has no answer of ours to a question about a drug, and the
+   server holds a key for it (QUICK_ON; without it nothing here runs), the page asks the server for a short answer: the question, the drug's names and key
+   words, and the addresses of up to four official pages about the drug (insQuickOff: from the list that came with the page). The server reads those pages and
+   the summaries of the papers on the question, has one language model write at most four sentences, each tied to its source's exact words, refuses by code
+   what the site never says, and has a second model check each sentence (site/worker/_worker.js, answer). What comes back is shown as our answers are: each
+   sentence states the fact, with its source beside it as a small link; under it, one line says it was drafted automatically just now, and that a fuller
+   answer follows. Nothing is shown where the server gives nothing: the papers and the official pages stand as before. It runs only where the reader has left
+   "Send unanswered questions and look up research by themselves" on, never for a question about amounts, dying, overdose, pregnancy, children or self-harm
+   (the server refuses those too), and never under a best match the judge is not sure of. */
+const QUICK_API = "api/answer", QUICK_MEM = new Map();
+function insQuickOff(res) {
+  if (typeof OFFICIAL !== "object" || !OFFICIAL || !OFFICIAL.by) return [];
+  const g = (res.groups || [])[0], st = (res.routes || []).find(r => r.started), key = g && g.length === 1 ? g[0] : st ? "new:" + st.started : "";
+  const all = key && Array.isArray(OFFICIAL.by[key]) ? OFFICIAL.by[key] : []; if (!all.length) return [];
+  const words = [...new Set((String(typeof insMask === "function" ? insMask(res.core || res.q) : res.q).toLowerCase().match(/[a-z]{4,}/g) || []).filter(w => !FIND_STOP.has(w)))];
+  const same = (x, y) => { let n = 0; while (n < x.length && n < y.length && x[n] === y[n]) n++; return n >= Math.max(4, Math.min(x.length, y.length) - 1); };
+  const hits = r => { if (r[3]) return 0; const tw = String(r[2]).toLowerCase().match(/[a-z]{4,}/g) || []; return words.filter(w => tw.some(x => same(x, w))).length; };
+  // a page on the very part of the subject the question names first, then each body's own page about the drug, in the list's order (health services first)
+  const part = all.map((r, n) => ({ r, n, h: hits(r) })).filter(x => x.h > 0).sort((a, b) => b.h - a.h || a.n - b.n).slice(0, 2).map(x => x.r[1]), main = all.filter(r => r[3]).map(r => r[1]);
+  return [...new Set(part.concat(main))].filter(u => /^https:\/\/[^\s"'<>]+$/.test(u)).slice(0, 6);
+}
+// what the page may show of the server's reply: sentences, each with a source of the reply's own list; a source is an official page or a paper, with an https address
+function quickOk(a) {
+  const str = x => typeof x === "string" && x.length > 0 && x.length < 600;
+  if (!a || typeof a !== "object" || !Array.isArray(a.lines) || !a.lines.length || a.lines.length > 4 || !Array.isArray(a.refs) || !a.refs.length || a.refs.length > 6) return false;
+  if (!a.refs.every(r => r && typeof r === "object" && (r.k === "page" ? str(r.chip) && /^https:\/\/[^\s"'<>]+$/.test(String(r.u || "")) : r.k === "paper" && str(r.t) && (/^10\.\d{4,9}\/[^\s"<>]{1,200}$/.test(String(r.doi || "")) || /^\d{1,9}$/.test(String(r.pmid || "")))))) return false;
+  return a.lines.every(l => l && str(l.t) && Number.isInteger(l.r) && l.r >= 0 && l.r < a.refs.length && (l.q === undefined || typeof l.q === "string"));
+}
+function quickChip(r) {
+  if (r.k === "page") return '<a class="evcite' + (String(r.chip).length > 26 ? " long" : "") + '" href="' + esc(r.u) + '" target="_blank" rel="noopener" title="' + esc((r.t ? r.t + ", " : "") + r.chip) + '" aria-label="Source: ' + esc(r.chip) + '">' + esc(r.chip) + "</a>";
+  const who = String(r.a || "").split(/[ ,]/)[0] || "Paper", lab = who + (r.y ? " " + r.y : "");
+  return '<a class="evcite" href="' + esc(r.doi ? "https://doi.org/" + r.doi : "https://europepmc.org/abstract/MED/" + r.pmid) + '" target="_blank" rel="noopener" title="' + esc(r.t) + '" aria-label="Source: ' + esc(lab) + ', summary only">' + esc(lab) + '<span class="src-m"> \u00b7 summary only</span></a>';
+}
+function insQuickHtml(a) {
+  const chip = l => '<span class="howsrc">' + quickChip(a.refs[l.r]) + "</span>", pages = a.refs.filter(r => r.k === "page").length, papers = a.refs.length - pages, bits = [];
+  if (pages) bits.push(pages + (pages === 1 ? " official page" : " official pages")); if (papers) bits.push(papers === 1 ? "the summary of 1 paper" : "the summaries of " + papers + " papers");
+  const own = a.lines.filter(l => l.q).map(l => "<li><q>" + esc(l.q) + '</q> <span class="how-src">' + esc(a.refs[l.r].k === "page" ? a.refs[l.r].chip : (String(a.refs[l.r].a || "").split(/[ ,]/)[0] || "Paper") + (a.refs[l.r].y ? ", " + a.refs[l.r].y : "")) + "</span></li>").join("");
+  return '<p class="ask-short">' + esc(a.lines[0].t) + chip(a.lines[0]) + "</p>" + (a.lines.length > 1 ? '<ul class="ask-howl">' + a.lines.slice(1).map(l => "<li>" + esc(l.t) + chip(l) + "</li>").join("") + "</ul>" : "") +
+    (own ? '<details class="how-own"><summary>The sources\u2019 own words</summary><ul class="how-ownl">' + own + "</ul></details>" : "") +
+    '<p class="auto-l">Drafted automatically just now from ' + bits.join(" and ") + ". A fuller answer follows when it is written.</p>";
+}
+function insQuick(after, res) {
+  if (!QUICK_ON || !autoOn() || !insOpen(res) || res.unsure || res.emergency || res.note === "other") return;
+  const terms = insFindTerms(res); if (!terms || terms.t) return;                      // nothing is looked up for it, or by title only: nothing is written at once either
+  const off = insQuickOff(res), q = String(res.focus || res.q || "").slice(0, 200), body = JSON.stringify(Object.assign({ q }, terms, { off }));
+  const box = document.createElement("div"); box.className = "ins-quick"; box.setAttribute("aria-live", "polite");
+  const show = a => { if (!after.isConnected || !quickOk(a)) { box.remove(); return; } box.innerHTML = insQuickHtml(a); if (!box.isConnected) after.insertAdjacentElement("afterend", box); if (typeof insJump === "function") insJump(box.closest(".sr-fit, .ins")); };
+  box.addEventListener("click", e => e.stopPropagation());                               // a source opens in its own tab: the question and its results stay as they are
+  if (QUICK_MEM.has(body)) { const a = QUICK_MEM.get(body); if (a) show(a); return; }
+  box.innerHTML = '<p class="ins-found-n">Writing a short answer from official pages and published research\u2026</p>'; after.insertAdjacentElement("afterend", box);
+  fetch(QUICK_API, { method: "POST", headers: { "content-type": "application/json" }, body }).then(r => (r.ok ? r.json() : null)).catch(() => null).then(d => { const a = d && d.ok && d.a ? d.a : null;
+    QUICK_MEM.set(body, a); if (QUICK_MEM.size > 40) QUICK_MEM.delete(QUICK_MEM.keys().next().value); if (a) show(a); else box.remove(); });
 }
 /* (2.22, 18 November 2026; the senior author: "the site should include all valid drug websites worldwide for every site ... to give instant answers when it
    does not have the answer ready".) The pages of official bodies about the drug a question names: health services, agencies and information services, from
