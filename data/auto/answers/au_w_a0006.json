@@ -15,38 +15,43 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-26",
+  "on": "2026-11-29",
   "models": {
    "reader": "gemini:gemini-3.5-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "@cf/openai/gpt-oss-120b",
+   "checker": "openrouter:openai/gpt-6-luna",
    "planner": "groq:openai/gpt-oss-120b",
    "also1": "gemini:gemini-3.5-flash-lite",
    "also2": "gemini:gemini-3.6-flash",
    "team": "team I",
    "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
    "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "45732936451",
-  "read_seconds": 84,
+  "run": "46265743151",
+  "read_by": {
+   "gemini-3.5-flash-lite": 7,
+   "gpt-oss-20b": 3,
+   "gemini-3.1-flash-lite": 1
+  },
+  "read_seconds": 138,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
-  "neurons": 380.8,
-  "seconds": 169
+  "neurons": 0.0,
+  "seconds": 202
  },
  "status": "none",
- "why": "the answer was not accepted: our own checker does not find it in the words it rests on (0.03): say only what those words say, in their own measure",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The study reports results for recently abstinent PCE users; “people who use” omits that qualification. The passages do not report a wisdom measure.); but (The passage reports findings for regular PCE users, not users without that qualification.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 2 single studies in people, 0 case report(s) (which do not count), 0 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “It can improve strategic thinking and decision-making in people who use MPH for PCE.”: Passage reports better strategic thinking in PCE users but explicitly states it is unlikely that MPH caused the improvement; thus the causal claim 'It can improve' is not supported.",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how2: words that are not person-first (“users”))",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.83, but 0.03, how1 0.45",
-  "check": "short: NOT accepted: it does not answer the question itself (Sentences 1 and 2 are directly backed by the cited passages. Sentence 3 overstates the survey findings, which are not presented in the passages. Sentence 2 provides a limitation that directly qualifies the claim in sentence 1, so it fits as); but: NOT accepted: our own checker does not find it in the words it rests on (0.03): say only what those words say, in their own measure; how1: NOT accepted: The passages describe the surgeon survey method but do not report that the survey found slight effects on higher cognitive domains; the discussion’s statement about such effects is not presented as a result of the survey."
+  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 2 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “It can be linked to better strategic thinking in people who use methylphenidate. Stimulants may have slight effects on higher thinking.”: it does not answer the question itself (Sentences 1 and 2 are directly backed by the cited passages. Sentence 3 overstates the survey findings, ",
+  "rules": "broken at try 3: short: words that are not person-first (“users”); how1: a number that is not in the paper's words it rests on (25)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.19, but 0.92, how1 0.94, how2 0.96, how3 0.98",
+  "check": "not accepted at try 2: a second reader did not accept short (The study reports results for recently abstinent PCE users; “people who use” omits that qualification. The passages do not report a wisdom measure.); but (The passage reports findings for regular PCE users, not users without that qualification.). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
  },
  "sources": [
   {
@@ -103,10 +108,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-26",
+     "verified_on": "2026-11-29",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-26"
+      "checked_on": "2026-11-29"
      }
     },
     "volume": "10",
@@ -130,150 +135,135 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "Thus, we investigated whether the cognitive performance and personality of healthy individuals with regular nonmedical methylphenidate (MPH) use for PCE differ from stimulant-naïve controls.",
-    "text": "investigation of cognitive performance and personality in healthy individuals using methylphenidate for pharmacological cognitive enhancement compared to stimulant-naïve controls"
+    "quote": "Twenty-five healthy individuals using MPH for PCE were compared with 39 age-, sex-, and education-matched healthy controls regarding cognitive performance and personality assessed by a comprehensive neuropsychological test battery",
+    "text": "Cross‑sectional study of healthy adults using methylphenidate for cognitive enhancement compared with stimulant‑naïve controls"
    },
    "findings": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "Recently abstinent PCE users showed no cognitive impairment but superior strategic thinking and decision-making.",
-     "text": "Recently abstinent PCE users showed no cognitive impairment but superior strategic thinking and decision-making.",
+     "passage": 20,
+     "where": "Discussion",
+     "quote": "PCE users performed better in strategic thinking and decision-making",
+     "text": "People who use methylphenidate for cognitive enhancement performed better in strategic thinking and decision-making than stimulant‑naïve controls",
      "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 20,
      "where": "Discussion",
-     "quote": "recently abstinent PCE users and stimulant-naïve controls performed equally in most of the cognitive tasks but PCE users performed better in strategic thinking and decision-making",
-     "text": "Recently abstinent PCE users and stimulant-naïve controls performed equally in most of the cognitive tasks but PCE users performed better in strategic thinking and decision-making.",
+     "quote": "PCE users showed higher impulsivity, higher novelty seeking, higher Machiavellianism, and more pronounced antisocial and negativistic personality traits, in combination with lower social reward dependence compared to controls",
+     "text": "People who use methylphenidate for cognitive enhancement displayed higher impulsivity, novelty seeking, Machiavellianism, antisocial and negativistic traits, and lower social reward dependence than controls",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 21,
+     "passage": 20,
      "where": "Discussion",
-     "quote": "it is unlikely that MPH actually improved general cognitive functioning of the present PCE users because they already performed very well and sometimes better than controls.",
-     "text": "It is unlikely that MPH actually improved general cognitive functioning of the present PCE users because they already performed very well and sometimes better than controls.",
+     "quote": "recently abstinent PCE users and stimulant‑naïve controls performed equally in most of the cognitive tasks but PCE users performed better in strategic thinking and decision‑making",
+     "text": "People who use methylphenidate for cognitive enhancement performed equally to controls on most cognitive tasks, with no cognitive impairment",
      "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 23,
-     "where": "Discussion",
-     "quote": "Third, we used a cross-sectional design but a longitudinal design would have been most appropriate to investigate cause-effect relationships between PCE drug use and changes in cognition and personality.",
-     "text": "A cross-sectional design was used instead of a longitudinal design, which would have been most appropriate to investigate cause-effect relationships between PCE drug use and changes in cognition and personality.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "A"
   },
   {
    "read": "full",
    "ref": {
-    "id": "franke_2013",
+    "id": "myrseth_2018",
     "type": "article-journal",
-    "title": "Use of illicit and prescription drugs for cognitive or mood enhancement among surgeons",
+    "title": "Prevalence and correlates of stimulant and depressant pharmacological cognitive enhancement among Norwegian students",
     "author": [
      {
-      "family": "Franke",
-      "given": "Andreas G"
+      "family": "Myrseth",
+      "given": "Helga"
      },
      {
-      "family": "Bagusat",
-      "given": "Christiana"
+      "family": "Pallesen",
+      "given": "Ståle"
      },
      {
-      "family": "Dietz",
-      "given": "Pavel"
+      "family": "Torsheim",
+      "given": "Torbjørn"
      },
      {
-      "family": "Hoffmann",
-      "given": "Isabell"
-     },
-     {
-      "family": "Simon",
-      "given": "Perikles"
-     },
-     {
-      "family": "Ulrich",
-      "given": "Rolf"
-     },
-     {
-      "family": "Lieb",
-      "given": "Klaus"
+      "family": "Erevik",
+      "given": "Eilin Kristine"
      }
     ],
-    "container-title": "BMC Medicine",
+    "container-title": "Nordic Studies on Alcohol and Drugs",
     "issued": {
      "date-parts": [
       [
-       2013
+       2018
       ]
      ]
     },
-    "DOI": "10.1186/1741-7015-11-102",
+    "DOI": "10.1177/1455072518778493",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-26",
+     "verified_on": "2026-11-29",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-26"
+      "checked_on": "2026-11-29"
      }
     },
-    "volume": "11",
-    "issue": "1",
-    "number": "102",
-    "PMCID": "PMC3635891"
+    "volume": "35",
+    "issue": "5",
+    "page": "372-387",
+    "PMCID": "PMC7434145"
    },
-   "doi": "10.1186/1741-7015-11-102",
-   "pmcid": "PMC3635891",
-   "title": "Use of illicit and prescription drugs for cognitive or mood enhancement among surgeons",
-   "year": 2013,
-   "journal": "BMC medicine",
+   "doi": "10.1177/1455072518778493",
+   "pmcid": "PMC7434145",
+   "title": "Prevalence and correlates of stimulant and depressant pharmacological cognitive enhancement among Norwegian students",
+   "year": 2018,
+   "journal": "Nordisk alkohol- & narkotikatidskrift : NAT",
    "kind": "other",
    "people": true,
-   "near": 0.528,
-   "money": [
-    "The authors declare that they have no competing interests."
-   ],
+   "near": 0.647,
+   "money": [],
    "design": {
-    "passage": 2,
+    "passage": 1,
     "where": "Abstract",
-    "quote": "Surgeons who attended five international conferences in 2011 were surveyed with an anonymous self-report questionnaire (AQ) regarding the use of prescription or illicit drugs for CE and ME and factors associated with their use.",
-    "text": "survey of surgeons attending international conferences"
+    "quote": "To assess the prevalence and factors associated with stimulant and depressant pharmacological cognitive enhancement (PCE) drug use among Norwegian students.",
+    "text": "A study assessing the prevalence and factors associated with pharmacological cognitive enhancement drug use among Norwegian students."
    },
    "findings": [
     {
-     "passage": 39,
-     "where": "Discussion",
-     "quote": "According to randomized controlled trials (RCTs), reviews and meta-analyses there are almost no pro-cognitive effects regarding normal healthy non-sleep-deprived subjects on simple and higher cognitive domains.",
-     "text": "According to randomized controlled trials, reviews, and meta-analyses, there are almost no pro-cognitive effects for normal healthy non-sleep-deprived subjects on simple and higher cognitive domains.",
+     "passage": 6,
+     "where": "Text",
+     "quote": "smart drugs, enhancement drugs or “nootropics” are increasingly being consumed to enhance or augment cognitive abilities among high school and college students.",
+     "text": "In one survey, students consume smart drugs, enhancement drugs or nootropics to enhance or augment cognitive abilities.",
      "id": "F4",
      "second_hand": ""
     },
     {
-     "passage": 40,
-     "where": "Discussion",
-     "quote": "furthermore, there are slightly pro-cognitive effects on higher cognitive domains and, beyond that, stimulants have subjective ‘pro-effects’.",
-     "text": "Stimulants have slightly pro-cognitive effects on higher cognitive domains, and they also have subjective pro-effects.",
+     "passage": 9,
+     "where": "Text",
+     "quote": "Drug-induced cognitive enhancement can be defined as “pharmaceutical augmentation of mental abilities (e.g., learning or memory) without medical necessity”.",
+     "text": "Drug-induced cognitive enhancement is defined as the pharmaceutical augmentation of mental abilities like learning or memory without medical necessity.",
      "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 9,
+     "where": "Text",
+     "quote": "The most commonly used enhancement drugs are stimulants, e.g., methylphenidate (e.g., ®Ritalin/Concerta) and mixed amphetamine salts (e.g., ®Adderall), which are usually prescribed for attention deficit hyperactivity disorder (ADHD) and are assumed to improve the ability to focus attention",
+     "text": "Stimulants like methylphenidate and mixed amphetamine salts are assumed to improve the ability to focus attention.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "The prevalence of surgeons taking pharmacological cognitive enhancement (CE) or mood enhancement (ME) drugs has not been systematically assessed so far.",
-     "text": "The prevalence of surgeons taking pharmacological cognitive enhancement or mood enhancement drugs had not been systematically assessed so far.",
-     "id": "L2",
+     "passage": 39,
+     "where": "Conclusion",
+     "quote": "Although the rates of PCE drug use increased from T1 to T2, the prevalence rates among Norwegian students were similar to rates reported among German students, but lower compared to the US.",
+     "text": "The prevalence rates of pharmacological cognitive enhancement drug use among Norwegian students are lower than those reported in the US.",
+     "id": "L1",
      "second_hand": ""
     }
    ],
@@ -282,13 +272,13 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "direct evidence on wisdom",
+ "missing": "direct evidence that drugs increase wisdom",
  "wanted": [
   {
    "doi": "10.1007/s00406-014-0537-1",
    "apa": "Franke, A. G., Bagusat, C., Rust, S., Engel, A., & Lieb, K. (2014). Substances used and prevalence rates of pharmacological cognitive enhancement among healthy subjects. European Archives of Psychiatry and Clinical Neuroscience, 264(S1), 83–90. https://doi.org/10.1007/s00406-014-0537-1",
-   "near": 0.764,
-   "why": "a review or meta-analysis in people; nearness to the question 0.76; cited 57 times; its full text is not open",
+   "near": 0.768,
+   "why": "a review or meta-analysis in people; nearness to the question 0.77; cited 57 times; its full text is not open",
    "file": "franke_2014_s00406_014_0537_1.pdf"
   },
   {
@@ -308,14 +298,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-20",
-   "lane": 19,
-   "status": "published",
-   "why": "passed every gate",
-   "short": "Not known. The sources say stimulants can improve focus and fight fatigue, but they do not say if any drug increases wisdom.",
-   "complete": false
-  },
   {
    "on": "2026-11-20",
    "lane": 19,
@@ -355,6 +337,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-26",
+   "lane": 19,
+   "status": "none",
+   "why": "the answer was not accepted: our own checker does not find it in the words it rests on (0.03): say only what those words say, in their own measure",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -367,9 +357,21 @@
    "thrown": [
     {
      "kind": "finding",
-     "text": "Regular nonmedical MPH use for PCE over more than two years was not associated with cognitive deficits, and users performed equally to controls or better in tasks requiring strategic thinking.",
-     "quote": "This is the first study that broadly characterized individuals regularly using MPH for PCE by applying a comprehensive neuropsychological test battery in combination with a thorough personality assess",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+     "text": "People who use methylphenidate for cognitive enhancement are unlikely to cause a widespread epidemic of use",
+     "quote": "a forthcoming epidemic of MPH use for PCE is considered unlikely",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The findings are limited by the small number of people who use methylphenidate for cognitive enhancement",
+     "quote": "First, the number of PCE users was relatively small. This is obviously a threat to the statistical power of the reported analysis",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The findings are limited by the cross‑sectional design, which cannot establish causal relationships",
+     "quote": "Third, we used a cross‑sectional design but a longitudinal design would have been most appropriate to investigate cause‑effect relationships between PCE drug use and changes in cognition and personali",
+     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   },
@@ -394,39 +396,7 @@
    "read": "full",
    "kind": "other",
    "at": "10.1177/1455072518778493",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Cognitive Training Effectiveness on Memory, Executive Functioning, and Processing Speed in Individuals With Substance Use Disorders: A Systematic Review",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3389/fpsyg.2021.730165",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "A Systematic Review and Narrative Synthesis of Cognitive Training in the Treatment of Mental Illness and Substance Use Disorder",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3390/jcm13154348",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Cognitive Enhancement Therapy Improves Frontolimbic Regulation of Emotion in Alcohol and/or Cannabis Misusing Schizophrenia: A Preliminary Study",
-   "read": "full",
-   "kind": "other",
-   "at": "10.3389/fpsyt.2015.00186",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Use of illicit and prescription drugs for cognitive or mood enhancement among surgeons",
-   "read": "full",
-   "kind": "other",
-   "at": "10.1186/1741-7015-11-102",
-   "kept": 2,
+   "kept": 3,
    "thrown": []
   },
   {
@@ -488,117 +458,364 @@
  ],
  "plan": {
   "short": [
-   "F5",
-   "F1"
+   "F1",
+   "F2"
   ],
-  "direct": "It can",
+  "direct": "Not known",
   "but": [
-   "L1"
+   "F2"
   ],
   "how": [
    [
-    "DB",
-    "F5"
+    "DA",
+    "F1",
+    "F2"
    ],
    [
-    "DA",
-    "F1"
+    "DB",
+    "F5",
+    "F6"
    ]
   ],
-  "unanswered": "direct evidence on wisdom"
+  "unanswered": "direct evidence that drugs increase wisdom"
  },
- "dropped": [
+ "tries": [
   {
    "try": 1,
-   "part": "how2",
-   "text": "A study of healthy people using methylphenidate found recently abstinent users had superior strategic thinking.",
-   "rests_on": [
+   "why": "a rule was broken: written again",
+   "parts": [
     {
-     "label": "DA",
-     "ref": "maier_2015",
-     "where": "Abstract",
-     "quote": "Thus, we investigated whether the cognitive performance and personality of healthy individuals with regular nonmedical methylphenidate (MPH) use for PCE differ from stimulant-naïve controls.",
-     "sha": "8b2c234a70b4fb68"
+     "part": "short",
+     "text": "Not known. No source measured wisdom. In 25 healthy adults, methylphenidate users performed better in strategic thinking and decision-making than controls.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "maier_2015",
+       "where": "Discussion",
+       "quote": "PCE users performed better in strategic thinking and decision-making",
+       "sha": "a90a52238786aa5f"
+      },
+      {
+       "label": "F2",
+       "ref": "maier_2015",
+       "where": "Discussion",
+       "quote": "PCE users showed higher impulsivity, higher novelty seeking, higher Machiavellianism, and more pronounced antisocial and negativistic personality traits, in combination with lower social reward dependence compared to controls",
+       "sha": "a90a52238786aa5f"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“users”); a number that is not in the paper's words it rests on (25)"
     },
     {
-     "label": "F1",
-     "ref": "maier_2015",
-     "where": "Abstract",
-     "quote": "Recently abstinent PCE users showed no cognitive impairment but superior strategic thinking and decision-making.",
-     "sha": "8b2c234a70b4fb68"
+     "part": "but",
+     "text": "The study found higher impulsivity and antisocial traits in methylphenidate users, not wisdom.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "maier_2015",
+       "where": "Discussion",
+       "quote": "PCE users showed higher impulsivity, higher novelty seeking, higher Machiavellianism, and more pronounced antisocial and negativistic personality traits, in combination with lower social reward dependence compared to controls",
+       "sha": "a90a52238786aa5f"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“users”)"
+    },
+    {
+     "part": "how1",
+     "text": "In 25 healthy adults using methylphenidate, performance in strategic thinking and decision-making was better than in 39 controls.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "maier_2015",
+       "where": "Abstract",
+       "quote": "Twenty-five healthy individuals using MPH for PCE were compared with 39 age-, sex-, and education-matched healthy controls regarding cognitive performance and personality assessed by a comprehensive neuropsychological test battery",
+       "sha": "8b2c234a70b4fb68"
+      },
+      {
+       "label": "F1",
+       "ref": "maier_2015",
+       "where": "Discussion",
+       "quote": "PCE users performed better in strategic thinking and decision-making",
+       "sha": "a90a52238786aa5f"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a number that is not in the paper's words it rests on (25)"
+    },
+    {
+     "part": "how2",
+     "text": "Methylphenidate users showed higher impulsivity, novelty seeking, and antisocial traits, and lower social reward dependence than controls.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "maier_2015",
+       "where": "Discussion",
+       "quote": "PCE users showed higher impulsivity, higher novelty seeking, higher Machiavellianism, and more pronounced antisocial and negativistic personality traits, in combination with lower social reward dependence compared to controls",
+       "sha": "a90a52238786aa5f"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“users”)"
+    },
+    {
+     "part": "how3",
+     "text": "Drug-induced cognitive enhancement is defined as improving mental abilities like learning or memory without medical necessity.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "myrseth_2018",
+       "where": "Abstract",
+       "quote": "To assess the prevalence and factors associated with stimulant and depressant pharmacological cognitive enhancement (PCE) drug use among Norwegian students.",
+       "sha": "e20f499d50143167"
+      },
+      {
+       "label": "F5",
+       "ref": "myrseth_2018",
+       "where": "Text",
+       "quote": "Drug-induced cognitive enhancement can be defined as “pharmaceutical augmentation of mental abilities (e.g., learning or memory) without medical necessity”.",
+       "sha": "f1998e1fea2f455e"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "Stimulants like methylphenidate are assumed to improve the ability to focus attention.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "myrseth_2018",
+       "where": "Text",
+       "quote": "The most commonly used enhancement drugs are stimulants, e.g., methylphenidate (e.g., ®Ritalin/Concerta) and mixed amphetamine salts (e.g., ®Adderall), which are usually prescribed for attention deficit hyperactivity disorder (ADHD) and are assumed to improve the ability to focus attention",
+       "sha": "f1998e1fea2f455e"
+      }
+     ],
+     "ok": true
     }
-   ],
-   "by": "a rule",
-   "said": "a rule: words that are not person-first (“users”)"
+   ]
   },
   {
    "try": 2,
-   "part": "how2",
-   "text": "A study of healthy people using methylphenidate found recently abstinent users showed superior strategic thinking and decision-making.",
-   "rests_on": [
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
     {
-     "label": "DA",
-     "ref": "maier_2015",
-     "where": "Abstract",
-     "quote": "Thus, we investigated whether the cognitive performance and personality of healthy individuals with regular nonmedical methylphenidate (MPH) use for PCE differ from stimulant-naïve controls.",
-     "sha": "8b2c234a70b4fb68"
+     "part": "short",
+     "text": "Not known. No source measured wisdom. In healthy adults, people who use methylphenidate for cognitive enhancement performed better in strategic thinking and decision-making than controls.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "maier_2015",
+       "where": "Discussion",
+       "quote": "PCE users performed better in strategic thinking and decision-making",
+       "sha": "a90a52238786aa5f"
+      },
+      {
+       "label": "F2",
+       "ref": "maier_2015",
+       "where": "Discussion",
+       "quote": "PCE users showed higher impulsivity, higher novelty seeking, higher Machiavellianism, and more pronounced antisocial and negativistic personality traits, in combination with lower social reward dependence compared to controls",
+       "sha": "a90a52238786aa5f"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The study reports results for recently abstinent PCE users; “people who use” omits that qualification. The passages do not report a wisdom measure."
     },
     {
-     "label": "F1",
-     "ref": "maier_2015",
-     "where": "Abstract",
-     "quote": "Recently abstinent PCE users showed no cognitive impairment but superior strategic thinking and decision-making.",
-     "sha": "8b2c234a70b4fb68"
+     "part": "but",
+     "text": "People who use methylphenidate for cognitive enhancement displayed higher impulsivity, novelty seeking, and antisocial traits than controls.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "maier_2015",
+       "where": "Discussion",
+       "quote": "PCE users showed higher impulsivity, higher novelty seeking, higher Machiavellianism, and more pronounced antisocial and negativistic personality traits, in combination with lower social reward dependence compared to controls",
+       "sha": "a90a52238786aa5f"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage reports findings for regular PCE users, not users without that qualification."
+    },
+    {
+     "part": "how1",
+     "text": "In a study of healthy adults, people who use methylphenidate for cognitive enhancement performed better in strategic thinking and decision-making than stimulant-naïve controls.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "maier_2015",
+       "where": "Abstract",
+       "quote": "Twenty-five healthy individuals using MPH for PCE were compared with 39 age-, sex-, and education-matched healthy controls regarding cognitive performance and personality assessed by a comprehensive neuropsychological test battery",
+       "sha": "8b2c234a70b4fb68"
+      },
+      {
+       "label": "F1",
+       "ref": "maier_2015",
+       "where": "Discussion",
+       "quote": "PCE users performed better in strategic thinking and decision-making",
+       "sha": "a90a52238786aa5f"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The study reports superior performance for recently abstinent PCE users; “people who use” omits that qualification."
+    },
+    {
+     "part": "how2",
+     "text": "In a study of Norwegian students, drug-induced cognitive enhancement is defined as improving mental abilities like learning or memory without medical necessity.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "myrseth_2018",
+       "where": "Abstract",
+       "quote": "To assess the prevalence and factors associated with stimulant and depressant pharmacological cognitive enhancement (PCE) drug use among Norwegian students.",
+       "sha": "e20f499d50143167"
+      },
+      {
+       "label": "F5",
+       "ref": "myrseth_2018",
+       "where": "Text",
+       "quote": "Drug-induced cognitive enhancement can be defined as “pharmaceutical augmentation of mental abilities (e.g., learning or memory) without medical necessity”.",
+       "sha": "f1998e1fea2f455e"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Stimulants like methylphenidate are assumed to improve the ability to focus attention.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "myrseth_2018",
+       "where": "Text",
+       "quote": "The most commonly used enhancement drugs are stimulants, e.g., methylphenidate (e.g., ®Ritalin/Concerta) and mixed amphetamine salts (e.g., ®Adderall), which are usually prescribed for attention deficit hyperactivity disorder (ADHD) and are assumed to improve the ability to focus attention",
+       "sha": "f1998e1fea2f455e"
+      }
+     ],
+     "ok": true
     }
-   ],
-   "by": "a rule",
-   "said": "a rule: words that are not person-first (“users”)"
+   ]
   },
   {
    "try": 3,
-   "part": "how2",
-   "text": "A study of healthy people using methylphenidate found recently abstinent users had superior strategic thinking.",
-   "rests_on": [
+   "why": "a rule was broken: written again",
+   "parts": [
     {
-     "label": "DA",
-     "ref": "maier_2015",
-     "where": "Abstract",
-     "quote": "Thus, we investigated whether the cognitive performance and personality of healthy individuals with regular nonmedical methylphenidate (MPH) use for PCE differ from stimulant-naïve controls.",
-     "sha": "8b2c234a70b4fb68"
+     "part": "short",
+     "text": "Not known. No source measured wisdom. In healthy adults, methylphenidate users performed better in strategic thinking and decision-making than controls.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "maier_2015",
+       "where": "Discussion",
+       "quote": "PCE users performed better in strategic thinking and decision-making",
+       "sha": "a90a52238786aa5f"
+      },
+      {
+       "label": "F2",
+       "ref": "maier_2015",
+       "where": "Discussion",
+       "quote": "PCE users showed higher impulsivity, higher novelty seeking, higher Machiavellianism, and more pronounced antisocial and negativistic personality traits, in combination with lower social reward dependence compared to controls",
+       "sha": "a90a52238786aa5f"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“users”)"
     },
     {
-     "label": "F1",
-     "ref": "maier_2015",
-     "where": "Abstract",
-     "quote": "Recently abstinent PCE users showed no cognitive impairment but superior strategic thinking and decision-making.",
-     "sha": "8b2c234a70b4fb68"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: words that are not person-first (“users”)"
-  },
-  {
-   "try": 3,
-   "part": "how1",
-   "text": "A survey of surgeons at international conferences found stimulants have slight effects on higher thinking.",
-   "rests_on": [
-    {
-     "label": "DB",
-     "ref": "franke_2013",
-     "where": "Abstract",
-     "quote": "Surgeons who attended five international conferences in 2011 were surveyed with an anonymous self-report questionnaire (AQ) regarding the use of prescription or illicit drugs for CE and ME and factors associated with their use.",
-     "sha": "6cf6d1e066beced4"
+     "part": "but",
+     "text": "The study found higher impulsivity and antisocial traits in the methylphenidate group, not a general gain in wisdom.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "maier_2015",
+       "where": "Discussion",
+       "quote": "PCE users showed higher impulsivity, higher novelty seeking, higher Machiavellianism, and more pronounced antisocial and negativistic personality traits, in combination with lower social reward dependence compared to controls",
+       "sha": "a90a52238786aa5f"
+      }
+     ],
+     "ok": true
     },
     {
-     "label": "F5",
-     "ref": "franke_2013",
-     "where": "Discussion",
-     "quote": "furthermore, there are slightly pro-cognitive effects on higher cognitive domains and, beyond that, stimulants have subjective ‘pro-effects’.",
-     "sha": "ddc5fcc63dd5e780"
+     "part": "how1",
+     "text": "In 25 healthy adults using methylphenidate for cognitive enhancement, performance in strategic thinking and decision-making was better than in 39 controls.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "maier_2015",
+       "where": "Abstract",
+       "quote": "Twenty-five healthy individuals using MPH for PCE were compared with 39 age-, sex-, and education-matched healthy controls regarding cognitive performance and personality assessed by a comprehensive neuropsychological test battery",
+       "sha": "8b2c234a70b4fb68"
+      },
+      {
+       "label": "F1",
+       "ref": "maier_2015",
+       "where": "Discussion",
+       "quote": "PCE users performed better in strategic thinking and decision-making",
+       "sha": "a90a52238786aa5f"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a number that is not in the paper's words it rests on (25)"
+    },
+    {
+     "part": "how2",
+     "text": "These same adults showed higher impulsivity, novelty seeking, and antisocial traits, and lower social reward dependence than the controls.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "maier_2015",
+       "where": "Discussion",
+       "quote": "PCE users showed higher impulsivity, higher novelty seeking, higher Machiavellianism, and more pronounced antisocial and negativistic personality traits, in combination with lower social reward dependence compared to controls",
+       "sha": "a90a52238786aa5f"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Drug-induced cognitive enhancement is defined as improving mental abilities like learning or memory without medical necessity.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "myrseth_2018",
+       "where": "Abstract",
+       "quote": "To assess the prevalence and factors associated with stimulant and depressant pharmacological cognitive enhancement (PCE) drug use among Norwegian students.",
+       "sha": "e20f499d50143167"
+      },
+      {
+       "label": "F5",
+       "ref": "myrseth_2018",
+       "where": "Text",
+       "quote": "Drug-induced cognitive enhancement can be defined as “pharmaceutical augmentation of mental abilities (e.g., learning or memory) without medical necessity”.",
+       "sha": "f1998e1fea2f455e"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "Stimulants like methylphenidate are assumed to improve the ability to focus attention.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "myrseth_2018",
+       "where": "Text",
+       "quote": "The most commonly used enhancement drugs are stimulants, e.g., methylphenidate (e.g., ®Ritalin/Concerta) and mixed amphetamine salts (e.g., ®Adderall), which are usually prescribed for attention deficit hyperactivity disorder (ADHD) and are assumed to improve the ability to focus attention",
+       "sha": "f1998e1fea2f455e"
+      }
+     ],
+     "ok": true
     }
-   ],
-   "by": "the second reader",
-   "said": "The passages describe the surgeon survey method but do not report that the survey found slight effects on higher cognitive domains; the discussion’s statement about such effects is not presented as a result of the survey."
+   ]
   }
  ],
  "panel_gap": [],
@@ -606,220 +823,20 @@
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.8267,
-   "but": 0.032,
-   "how1": 0.4457
+   "short": 0.1942,
+   "but": 0.9161,
+   "how1": 0.9379,
+   "how2": 0.9562,
+   "how3": 0.9813
   },
   "scores_quotes_alone": {
-   "short": 0.4086,
-   "but": 0.0159,
-   "how1": 0.6546
+   "short": 0.1426,
+   "but": 0.062,
+   "how1": 0.0065,
+   "how2": 0.814,
+   "how3": 0.9867
   }
  },
- "tries": [
-  {
-   "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "It can be linked to better strategic thinking in people who use methylphenidate. Stimulants may have slight effects on higher thinking.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "maier_2015",
-       "where": "Abstract",
-       "quote": "Recently abstinent PCE users showed no cognitive impairment but superior strategic thinking and decision-making.",
-       "sha": "8b2c234a70b4fb68"
-      },
-      {
-       "label": "F5",
-       "ref": "franke_2013",
-       "where": "Discussion",
-       "quote": "furthermore, there are slightly pro-cognitive effects on higher cognitive domains and, beyond that, stimulants have subjective ‘pro-effects’.",
-       "sha": "ddc5fcc63dd5e780"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it does not answer the question itself (Sentence 1 discusses strategic thinking, not wisdom, so it does not answer the question. Sentence 2 provides a limitation on the causal inference of the study cited in sentence 1, thus it fits as a doubt about sentence 1.)"
-    },
-    {
-     "part": "but",
-     "text": "The study was a one-time snapshot, so it cannot show if the drug caused the change in thinking.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "maier_2015",
-       "where": "Discussion",
-       "quote": "Third, we used a cross-sectional design but a longitudinal design would have been most appropriate to investigate cause-effect relationships between PCE drug use and changes in cognition and personality.",
-       "sha": "d608ed23817bd792"
-      }
-     ],
-     "ok": false,
-     "by": "our own checker",
-     "said": "our own checker does not find it in the words it rests on (0.03): say only what those words say, in their own measure"
-    },
-    {
-     "part": "how1",
-     "text": "A survey of surgeons at international conferences found stimulants have slight effects on higher thinking.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "franke_2013",
-       "where": "Abstract",
-       "quote": "Surgeons who attended five international conferences in 2011 were surveyed with an anonymous self-report questionnaire (AQ) regarding the use of prescription or illicit drugs for CE and ME and factors associated with their use.",
-       "sha": "6cf6d1e066beced4"
-      },
-      {
-       "label": "F5",
-       "ref": "franke_2013",
-       "where": "Discussion",
-       "quote": "furthermore, there are slightly pro-cognitive effects on higher cognitive domains and, beyond that, stimulants have subjective ‘pro-effects’.",
-       "sha": "ddc5fcc63dd5e780"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "Passages do not state that the surgeon survey found slight effects on higher thinking; the discussion mentions such effects but does not attribute them to the survey results."
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "It can be linked to better strategic thinking and decision-making in people who use methylphenidate. Stimulants have slightly pro-cognitive effects on higher cognitive domains.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "maier_2015",
-       "where": "Abstract",
-       "quote": "Recently abstinent PCE users showed no cognitive impairment but superior strategic thinking and decision-making.",
-       "sha": "8b2c234a70b4fb68"
-      },
-      {
-       "label": "F5",
-       "ref": "franke_2013",
-       "where": "Discussion",
-       "quote": "furthermore, there are slightly pro-cognitive effects on higher cognitive domains and, beyond that, stimulants have subjective ‘pro-effects’.",
-       "sha": "ddc5fcc63dd5e780"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it does not answer the question itself (Sentence 1 and 2 are directly supported by the cited passages. Sentence 3 overstates the survey findings. The second sentence provides a limitation that qualifies the claim in sentence 1, so it fits as a doubt/limit.)"
-    },
-    {
-     "part": "but",
-     "text": "The study used a cross-sectional design, so it cannot show cause-effect relationships between drug use and changes in cognition.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "maier_2015",
-       "where": "Discussion",
-       "quote": "Third, we used a cross-sectional design but a longitudinal design would have been most appropriate to investigate cause-effect relationships between PCE drug use and changes in cognition and personality.",
-       "sha": "d608ed23817bd792"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "A survey of surgeons at international conferences found stimulants have slightly pro-cognitive effects on higher cognitive domains.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "franke_2013",
-       "where": "Abstract",
-       "quote": "Surgeons who attended five international conferences in 2011 were surveyed with an anonymous self-report questionnaire (AQ) regarding the use of prescription or illicit drugs for CE and ME and factors associated with their use.",
-       "sha": "6cf6d1e066beced4"
-      },
-      {
-       "label": "F5",
-       "ref": "franke_2013",
-       "where": "Discussion",
-       "quote": "furthermore, there are slightly pro-cognitive effects on higher cognitive domains and, beyond that, stimulants have subjective ‘pro-effects’.",
-       "sha": "ddc5fcc63dd5e780"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not state that the surgeon survey found slightly pro‑cognitive effects; the discussion mentions such effects in general, not as a survey result."
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "It can be linked to better strategic thinking in people who use methylphenidate. Stimulants may have slight effects on higher thinking.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "maier_2015",
-       "where": "Abstract",
-       "quote": "Recently abstinent PCE users showed no cognitive impairment but superior strategic thinking and decision-making.",
-       "sha": "8b2c234a70b4fb68"
-      },
-      {
-       "label": "F5",
-       "ref": "franke_2013",
-       "where": "Discussion",
-       "quote": "furthermore, there are slightly pro-cognitive effects on higher cognitive domains and, beyond that, stimulants have subjective ‘pro-effects’.",
-       "sha": "ddc5fcc63dd5e780"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it does not answer the question itself (Sentences 1 and 2 are directly backed by the cited passages. Sentence 3 overstates the survey findings, which are not presented in the passages. Sentence 2 provides a limitation that directly qualifies the claim in sentence 1, so it fits as)"
-    },
-    {
-     "part": "but",
-     "text": "The study was a one-time snapshot, so it cannot show if the drug caused the change in thinking.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "maier_2015",
-       "where": "Discussion",
-       "quote": "Third, we used a cross-sectional design but a longitudinal design would have been most appropriate to investigate cause-effect relationships between PCE drug use and changes in cognition and personality.",
-       "sha": "d608ed23817bd792"
-      }
-     ],
-     "ok": false,
-     "by": "our own checker",
-     "said": "our own checker does not find it in the words it rests on (0.03): say only what those words say, in their own measure"
-    },
-    {
-     "part": "how1",
-     "text": "A survey of surgeons at international conferences found stimulants have slight effects on higher thinking.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "franke_2013",
-       "where": "Abstract",
-       "quote": "Surgeons who attended five international conferences in 2011 were surveyed with an anonymous self-report questionnaire (AQ) regarding the use of prescription or illicit drugs for CE and ME and factors associated with their use.",
-       "sha": "6cf6d1e066beced4"
-      },
-      {
-       "label": "F5",
-       "ref": "franke_2013",
-       "where": "Discussion",
-       "quote": "furthermore, there are slightly pro-cognitive effects on higher cognitive domains and, beyond that, stimulants have subjective ‘pro-effects’.",
-       "sha": "ddc5fcc63dd5e780"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages describe the surgeon survey method but do not report that the survey found slight effects on higher cognitive domains; the discussion’s statement about such effects is not presented as a result of the survey."
-    }
-   ]
-  }
- ],
  "place": {
   "home": "facts",
   "also": [],

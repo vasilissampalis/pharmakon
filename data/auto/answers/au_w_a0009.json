@@ -15,38 +15,38 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-23",
+  "on": "2026-11-29",
   "models": {
    "reader": "gemini:gemini-3.5-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "@cf/openai/gpt-oss-120b",
+   "checker": "openrouter:openai/gpt-6-luna",
    "planner": "groq:openai/gpt-oss-120b",
    "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3-flash-preview",
-   "team": "team H",
-   "reader_2": "groq:openai/gpt-oss-20b",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also2_else": "gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "45086364526",
+  "run": "46265743151",
   "read_by": {
-   "gemini-3.5-flash-lite": 17,
-   "llama-4-scout-17b-16e-instruct": 1
+   "gemini-3.5-flash-lite": 12,
+   "gpt-oss-20b": 3,
+   "gemini-3.1-flash-lite": 2
   },
-  "read_seconds": 116,
+  "read_seconds": 150,
   "from": {
    "papers": 0,
    "summaries": 0,
    "official": 0
   },
-  "neurons": 32.4,
-  "seconds": 116
+  "neurons": 0.0,
+  "seconds": 150
  },
  "status": "none",
- "why": "no source that can be read gave a finding for this question (2 source(s) could not be fetched just now: tried again in the next run)",
+ "why": "no source that can be read gave a finding for this question (2 source(s) could not be fetched just now, 2 of them for want of time: tried again in the next run)",
  "gates": {
-  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gemini-3.5-flash-lite read from there",
+  "time": "2 source(s) were not read: the time this run has for reading one question (150 seconds) was over",
   "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)"
  },
  "sources": [],
@@ -78,14 +78,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-18",
-   "lane": 19,
-   "status": "none",
-   "why": "no source that can be read gave a finding for this question (1 source(s) could not be fetched just now: tried again in the next run)",
-   "short": "",
-   "complete": false
-  },
   {
    "on": "2026-11-18",
    "lane": 19,
@@ -125,6 +117,14 @@
    "why": "no source that can be read gave a finding for this question (2 source(s) could not be fetched just now, 2 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-23",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question (2 source(s) could not be fetched just now: tried again in the next run)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -150,7 +150,14 @@
    "kind": "review",
    "at": "10.18773/austprescr.2019.070",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "a research paper",
+     "quote": "Psychoactive drugs and driving (2019), Australian prescriber.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "Representations of Psychoactive Drugs' Use in Mass Culture and Their Impact on Audiences",
@@ -182,8 +189,7 @@
    "kind": "review",
    "at": "10.1016/s2468-2667(24)00160-9",
    "kept": 0,
-   "thrown": [],
-   "fault": "its full text could not be fetched (HTTPError)"
+   "thrown": []
   },
   {
    "title": "Dependence of psychopharmacological drug effects on early social stress experience: An analysis aligned with the research domain criteria framework",
@@ -191,8 +197,7 @@
    "kind": "review",
    "at": "10.1016/j.jpet.2025.103710",
    "kept": 0,
-   "thrown": [],
-   "fault": "its full text could not be fetched (HTTPError)"
+   "thrown": []
   },
   {
    "title": "Experimental Evidence on Age-related Differential Outcomes Associated With Substance Abuse",
@@ -266,20 +271,13 @@
    "thrown": []
   },
   {
-   "title": "2C drugs",
-   "read": "page",
-   "kind": "official",
-   "at": "https://thelevel.org.nz/drug-information/2c",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Social Homeostasis and Psychoactive Drugs: What Can We Learn From Opioid and Amphetamine Drug Challenge Studies in Humans?",
+   "title": "",
    "read": "summary",
    "kind": "review",
    "at": "10.1016/j.biopsych.2024.09.006",
    "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   },
   {
    "title": "Set and setting, psychedelics and the placebo response: An extra-pharmacological perspective on psychopharmacology",
@@ -290,19 +288,13 @@
    "thrown": []
   },
   {
-   "title": "Classical conditioning in drug-dependent humans",
+   "title": "",
    "read": "summary",
    "kind": "review",
    "at": "10.1111/j.1749-6632.1992.tb25984.x",
    "kept": 0,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "A summary of a study involving drug-dependent humans",
-     "quote": "Classical conditioning in drug-dependent humans (1992)",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   }
  ],
  "soft": "a source could not be fetched",
