@@ -196,7 +196,8 @@ export function findQueries(names, groups) {
   const nm = inTitle => "(" + names.map(n => one(n, inTitle)).join(" OR ") + ")";
   const gs = (groups || []).map(g => [...new Set((Array.isArray(g) ? g : [g]).flatMap(findForms))]).filter(g => g.length);
   const key = inTitle => gs.map(g => " AND (" + g.map(t => inTitle ? `TITLE:"${t}"` : `TITLE:"${t}" OR ABSTRACT:"${t}"`).join(" OR ") + ")").join("");
-  const tail = ' AND LANG:eng NOT PUB_TYPE:"retracted publication" NOT PUB_TYPE:"retraction of publication"';
+  // (29 November 2026, the senior author's rule: only peer-reviewed papers and official bodies) SRC: what PubMed or PubMed Central holds; never a preprint (PPR), a thesis or a patent
+  const tail = ' AND LANG:eng AND (SRC:MED OR SRC:PMC) NOT PUB_TYPE:"retracted publication" NOT PUB_TYPE:"retraction of publication"';
   const rev = '(PUB_TYPE:"review" OR PUB_TYPE:"systematic review" OR PUB_TYPE:"meta-analysis")';
   const kT = key(true).replace(/^ AND /, ""), kA = key(false).replace(/^ AND /, "");
   return { cited: nm(true) + (gs.length ? " AND ((" + kT + ") OR (" + kA + " AND " + rev + "))" : "") + tail,   // the drug in the title, and: every key word in the title too, or a review that holds every key word (asked for the most cited)
@@ -213,6 +214,8 @@ export function findPaper(r) {
   if (!r || typeof r !== "object") return null;
   const t = clean(unEnt(String(r.title || "").replace(/<[^>]+>/g, "")).replace(/<[^>]+>/g, "")).replace(/\.$/, "").slice(0, 300); if (t.length < 8) return null;   // (2.28.7) a tag written as entities ("&lt;b&gt;") is a tag too, once read: trial 21 showed "<b>Dose-dependent effects ..." as a title
   const types = String(r.pubType || (r.pubTypeList && r.pubTypeList.pubType ? [].concat(r.pubTypeList.pubType).join("; ") : "")).toLowerCase();
+  // (29 November 2026, the senior author's rule: only peer-reviewed papers) a preprint, a thesis or a patent is never shown, whatever the search let through
+  if ((r.source && !/^(?:MED|PMC)$/i.test(String(r.source))) || /\bpreprint\b/.test(types)) return null;
   const doi = /^10\.\d{4,9}\/[^\s"<>]{1,200}$/.test(String(r.doi || "")) ? String(r.doi) : "", pmid = /^\d{1,9}$/.test(String(r.pmid || "")) ? String(r.pmid) : "";
   if (!doi && !pmid) return null;
   return { t, a: clean(r.authorString || "").slice(0, 120), j: clean(r.journalTitle || (r.journalInfo && r.journalInfo.journal && r.journalInfo.journal.title) || "").slice(0, 120), y: /^(19|20)\d\d$/.test(String(r.pubYear || "")) ? String(r.pubYear) : "",

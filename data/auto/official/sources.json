@@ -1,5 +1,5 @@
 {
- "_note": "The official bodies the machine lane may read (scripts/auto/official.py), by the senior author's decision of 15 November 2026: 'I want it to read official websites too where it can get access'; 'official sites like NHS and EVERYTHING similar it's so many official sites worldwide'. tier 1: a health service, a health ministry or agency, or a UN or EU body. tier 2: an information service that a government pays for. author: the body's name as the reference gives it (APA 7 group author); site: the website's name where it is not the author; short: how an answer names the body in its text. hubs: pages of the site whose links lead to its pages about drugs; include: which of those addresses count (regular expressions on the path); deep: pages read one step further; children: a page that fits leads to the pages under it; api: the body answers a search itself (its public service is asked instead). A body is read only where its own robots.txt allows it; whether it does is found out on the machine that reads (official.py probe, written to _probe.json), never assumed here. To add a body: add a line, run the probe, read what it says. English first: a page in another language is not read yet. Law-enforcement pages are not listed: they are not health bodies. refused: a body whose site said no to our reader, with the day; it is not asked again until someone names it in a request (a refusal is never gone around). 16 November 2026: five more bodies after the first real answers about amounts missed the best-known statements on caffeine (the FDA's pages for consumers, the European Food Safety Authority, Health Canada's page on caffeine in foods) and Canada's newer guidance on alcohol (the Canadian Centre on Substance Use and Addiction); Australia's National Health and Medical Research Council for its alcohol guidelines; Drug Science as a second-tier body. What each site allows is found by the probe, as for the others.",
+ "_note": "The official bodies the machine lane may read (scripts/auto/official.py), by the senior author's decision of 15 November 2026: 'I want it to read official websites too where it can get access'; 'official sites like NHS and EVERYTHING similar it's so many official sites worldwide'. tier 1: a health service, a health ministry or agency, or a UN or EU body. tier 2: an information service that a government pays for. author: the body's name as the reference gives it (APA 7 group author); site: the website's name where it is not the author; short: how an answer names the body in its text. hubs: pages of the site whose links lead to its pages about drugs; include: which of those addresses count (regular expressions on the path); deep: pages read one step further; children: a page that fits leads to the pages under it; api: the body answers a search itself (its public service is asked instead). A body is read only where its own robots.txt allows it; whether it does is found out on the machine that reads (official.py probe, written to _probe.json), never assumed here. To add a body: add a line, run the probe, read what it says. English first: a page in another language is not read yet. Law-enforcement pages are not listed: they are not health bodies. refused: a body whose site said no to our reader, with the day; it is not asked again until someone names it in a request (a refusal is never gone around). 16 November 2026: five more bodies after the first real answers about amounts missed the best-known statements on caffeine (the FDA's pages for consumers, the European Food Safety Authority, Health Canada's page on caffeine in foods) and Canada's newer guidance on alcohol (the Canadian Centre on Substance Use and Addiction); Australia's National Health and Medical Research Council for its alcohol guidelines; Drug Science as a second-tier body. What each site allows is found by the probe, as for the others. 29 November 2026, the senior author's rule for the whole site: \"we only want valid sources like academic peer reviewed papers and official websites which are 100% validated on drug researches and official trustworthy organizations\". tier 1 is as before (a government, its health service or agency, a UN or EU body). tier 2 is now only a body that governments fund to inform the public or to treat people: the Alcohol and Drug Foundation (a charity \"funded by state and federal governments\", adf.org.au/about) and CAMH (Canada's largest mental health teaching hospital, a public hospital). Two bodies left the list that day and are never read again (\"removed\", with why): Drug Science and The Level. A charity, a campaign, a company, a wiki or a forum is not added, however good its pages; the list of hosts that count for the site's own sourced lines is data/site/official-bodies.json.",
  "sources": [
   {
    "id": "nhs",
@@ -361,21 +361,6 @@
    "_note": "Its list of drug facts is drawn by a script (no links in the page itself) and its robots.txt names no sitemap: the usual address of one is tried."
   },
   {
-   "id": "thelevel",
-   "author": "NZ Drug Foundation",
-   "site": "The Level",
-   "short": "the NZ Drug Foundation",
-   "country": "New Zealand",
-   "tier": 2,
-   "base": "https://thelevel.org.nz",
-   "hubs": [
-    "https://thelevel.org.nz/drug-information"
-   ],
-   "include": [
-    "^/drug-information/[a-z0-9-]+/?$"
-   ]
-  },
-  {
    "id": "fdaconsumer",
    "author": "U.S. Food and Drug Administration",
    "short": "the US Food and Drug Administration",
@@ -452,21 +437,6 @@
    ]
   },
   {
-   "id": "drugscience",
-   "author": "Drug Science",
-   "short": "Drug Science, a UK charity of scientists",
-   "country": "United Kingdom",
-   "tier": 2,
-   "base": "https://www.drugscience.org.uk",
-   "include": [
-    "^/drugs/[a-z0-9-]+/?$"
-   ],
-   "sitemaps": [
-    "https://www.drugscience.org.uk/sitemap.xml"
-   ],
-   "hubs": []
-  },
-  {
    "id": "ods",
    "author": "National Institutes of Health, Office of Dietary Supplements",
    "short": "the US National Institutes of Health's Office of Dietary Supplements",
@@ -503,6 +473,42 @@
    "sitemaps": [
     "https://www.camh.ca/sitemap.xml"
    ]
+  }
+ ],
+ "removed": [
+  {
+   "id": "thelevel",
+   "author": "NZ Drug Foundation",
+   "site": "The Level",
+   "short": "the NZ Drug Foundation",
+   "country": "New Zealand",
+   "tier": 2,
+   "base": "https://thelevel.org.nz",
+   "hubs": [
+    "https://thelevel.org.nz/drug-information"
+   ],
+   "include": [
+    "^/drug-information/[a-z0-9-]+/?$"
+   ],
+   "removed_on": "2026-11-29",
+   "why": "The Level is run by the New Zealand Drug Foundation, a charity; its own page says it builds its information \"from people with lived experiences of drug use and peer-reviewed research\" (thelevel.org.nz/about-the-level, read 29 November 2026): not an official body, and not research alone."
+  },
+  {
+   "id": "drugscience",
+   "author": "Drug Science",
+   "short": "Drug Science, a UK charity of scientists",
+   "country": "United Kingdom",
+   "tier": 2,
+   "base": "https://www.drugscience.org.uk",
+   "include": [
+    "^/drugs/[a-z0-9-]+/?$"
+   ],
+   "sitemaps": [
+    "https://www.drugscience.org.uk/sitemap.xml"
+   ],
+   "hubs": [],
+   "removed_on": "2026-11-29",
+   "why": "Drug Science describes itself as \"the only completely independent, science-led drugs charity\" (drugscience.org.uk/about, read 29 November 2026): a charity with no official role and no government behind it."
   }
  ]
 }

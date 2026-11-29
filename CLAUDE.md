@@ -38,6 +38,19 @@ co-editor decides and he reviews. Site version and protocol version: `data/site/
 - Nothing unverified. Every statement rests on anchors: a passage found by one reader and checked at the source by
   another who wrote none of it. Second readers do not open `data/claims` or first readers' files, except the claim
   named for context.
+- Which sources count (his rule of 29 November 2026, 13:06, for the whole site): "we only want valid sources like academic
+  peer reviewed papers and official websites which are 100% validated on drug researches and official trustworthy
+  organizations. this rule applies to the whole website. we are 100% scientifically/evidence-based/fact-checked verified".
+  A statement rests only on a peer-reviewed paper or on an official body's own page: a government, its health ministry,
+  health service or agency, a UN or EU body, a public health authority or public hospital, or one of the few bodies that
+  governments fund to inform the public, each named with what it is (`data/site/official-bodies.json`; the machine lane's
+  list of bodies it reads: `data/auto/official/sources.json`). Never a preprint, a thesis or a patent (the paper searches
+  ask for PubMed and PubMed Central only), never a charity's, a campaign's or a harm reduction group's page, a company, a
+  student union, a wiki or a forum. FRANK counts: the UK Department of Health and Social Care runs it. Drug Science and
+  The Level left the lists that day. The build shows no anchor of another kind, and a line left with none is left out
+  until a reader finds it an official source or a paper (`site/build.js`, `officialUrl`). To add a body: say what it is
+  and who stands behind it, with the page that says so; when in doubt, it is not added. The directories of services
+  (drug checking, test kits, where to get them) and the links on his Doses card name services, not evidence: his to decide.
 - One marked exception, the senior author's decision of 15 November 2026 (METHODS §12.2, `docs/AUTOMATION.md`): the machine
   lane. Answers written by the system (`scripts/auto/lane.py`, on GitHub's machines with free models) are published before
   a person has checked them, always with their label, never in `data/claims`, never with certainty bars. The label is one short line,

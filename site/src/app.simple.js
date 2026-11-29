@@ -405,7 +405,7 @@ function lawWait() {
   document.querySelectorAll(".lawwait[data-law]").forEach(box => { const slug = box.dataset.law; box.removeAttribute("data-law");
     whenReady(() => loadFull(slug), box, "The law", () => { const sec = box.closest(".sec-b"); if (sec && renderedDrug === slug) sec.innerHTML = lawHtml(slug); }); });
 }
-/* Sourced lines for the drug page (data/site/stay-safer.json, descriptions.json): official and non-profit pages and
+/* Sourced lines for the drug page (data/site/stay-safer.json, descriptions.json): official bodies' pages (since 29 November 2026 only those: site/build.js, officialUrl) and
    papers, each line checked at its source by a second AI reader before it is shown: what to do if it gets too much, by
    drug family; what home tests can show; and each drug's short description. */
 const SAFE = (typeof STAY_SAFER !== "undefined" && STAY_SAFER) || { tests: {}, signs: {} };

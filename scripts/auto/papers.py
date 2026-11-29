@@ -135,6 +135,7 @@ def paper(r):
             "abstract": clean(r.get("abstractText")), "oa": r.get("isOpenAccess") == "Y", "in_epmc": r.get("inEPMC") == "Y", "types": types, "cited": int(r.get("citedByCount") or 0),
             "license": r.get("license") or "", "lang": (r.get("language") or "").lower(),
             "kind": "retracted" if any("retracted publication" in t for t in types) else "notice" if any(t in ("retraction of publication", "published erratum", "expression of concern") for t in types)
+                    else "preprint" if str(r.get("source") or "MED").upper() not in ("MED", "PMC") or any("preprint" in t for t in types)   # (29 November 2026) not peer-reviewed: never a source
                     else "opinion" if any(t in OPINION for t in types) else "review" if any(t in REVIEW for t in types) else "case" if any(t == "case reports" for t in types)
                     else "study" if any(t in TRIAL for t in types) else "other"}
 
@@ -457,7 +458,9 @@ def searches(question, ways, names, drugs=None, terms=None, extra=None):
     core = drug + (" AND " + topic if topic else "")
     for pl in places_named(question): core += " AND " + field(pl)          # (a question about a place: its papers name the place)
     rev = '(PUB_TYPE:"review" OR PUB_TYPE:"systematic review" OR PUB_TYPE:"meta-analysis")'
-    not_retr = 'NOT PUB_TYPE:"retracted publication" NOT PUB_TYPE:"retraction of publication"'
+    # (29 November 2026, the senior author's rule: "only valid sources like academic peer reviewed papers and official websites") SRC: only what PubMed or PubMed
+    # Central holds. Europe PMC also indexes preprints (PPR), theses (ETH), patents (PAT) and books; none of them is a peer-reviewed paper, and none is read.
+    not_retr = 'AND (SRC:MED OR SRC:PMC) NOT PUB_TYPE:"retracted publication" NOT PUB_TYPE:"retraction of publication"'
     out = [{"for": "reviews and meta-analyses whose full text is open", "query": f"{core} AND {rev} AND OPEN_ACCESS:y AND LANG:eng {not_retr}"},
            {"for": "any paper whose full text is open", "query": f"{core} AND OPEN_ACCESS:y AND LANG:eng {not_retr}"},
            {"for": "reviews and meta-analyses, open or not (the ones that cannot be read are listed as wanted)", "query": f"{core} AND {rev} AND LANG:eng {not_retr}"}]
@@ -570,7 +573,7 @@ def find(item, names, enc, opener=None):
         except (IOError, ValueError) as e: problems.append("a search failed: " + str(e)[:200]); continue
         log.append(dict({"for": s["for"], "query": s["query"], "found": hits, "read": len(got)}, **({"sort": s["sort"]} if s.get("sort") else {})))
         for p in got:
-            if p["kind"] in ("retracted", "notice", "opinion") or not p["title"]: continue
+            if p["kind"] in ("retracted", "notice", "opinion", "preprint") or not p["title"]: continue
             k = p["doi"] or p["epmc"]
             if k not in seen: seen[k] = p
     # (18 November 2026) A drug with few papers, or a question that asks what a drug IS: the topic words find little, and what there is on the drug itself is
@@ -579,12 +582,12 @@ def find(item, names, enc, opener=None):
     # title alone found none of them); the ranking by meaning then picks.
     if groups and not problems and sum(1 for p in seen.values() if p["oa"] and p["pmcid"]) < 4:
         s = {"for": "any open paper that names the drug in its title or summary, whatever its topic (the searches above found few that can be read)",
-             "query": " AND ".join(field(g) for g in groups) + ' AND OPEN_ACCESS:y AND LANG:eng NOT PUB_TYPE:"retracted publication" NOT PUB_TYPE:"retraction of publication"'}
+             "query": " AND ".join(field(g) for g in groups) + ' AND OPEN_ACCESS:y AND LANG:eng AND (SRC:MED OR SRC:PMC) NOT PUB_TYPE:"retracted publication" NOT PUB_TYPE:"retraction of publication"'}
         try:
             got, hits = epmc_search(s["query"], opener=opener)
             log.append({"for": s["for"], "query": s["query"], "found": hits, "read": len(got)})
             for p in got:
-                if p["kind"] in ("retracted", "notice", "opinion") or not p["title"]: continue
+                if p["kind"] in ("retracted", "notice", "opinion", "preprint") or not p["title"]: continue
                 k = p["doi"] or p["epmc"]
                 if k not in seen: seen[k] = p
         except Refused as e: problems.append("Europe PMC said no: " + str(e))
@@ -702,6 +705,8 @@ def selftest():
     assert lk[0]["ok"] and lk[0]["apa"].startswith("Smith, J. (2021). Causes of death from alcohol. Addiction, 1, 1–9.") and lk[0]["id"] == "smith_2021" and not lk[0]["retraction"], lk[0]
     assert not lk[1]["ok"] and lk[1]["why"], lk[1]
     assert lk[2]["ok"] and [m["doi"] for m in lk[2]["matches"]] == ["10.1016/j.x.2011.1"] and lk[2]["matches"][0]["year"] == 2011 and lk[2]["matches"][0]["authors"] == ["Kurtz"], lk[2]
+    assert paper({"source": "PPR", "id": "PPR1", "title": "A preprint.", "pubTypeList": {"pubType": ["Preprint"]}})["kind"] == "preprint" and paper({"source": "MED", "id": "1", "title": "A paper.", "pubTypeList": {"pubType": ["Journal Article"]}})["kind"] == "other"
+    assert all("(SRC:MED OR SRC:PMC)" in q["query"] for q in qs)   # (29 November 2026) every search: peer-reviewed sources only
     print("papers selftest: ok (the editor's Crossref lookup; a full text as passages without its reference marks, tables and reference list; a Crossref record as an APA 7 reference; the searches; a pretend search with a retracted paper left out and a paper that cannot be read listed as wanted)")
 
 

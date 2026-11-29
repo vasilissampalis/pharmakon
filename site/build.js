@@ -103,8 +103,19 @@ let simpleShown = null;
    checked at the source ("confirmed", or "partly" / "corrected" where the line was then rewritten to what the source says).
    A line whose anchors all still wait for that check is left out and listed here (CLAUDE.md: nothing unverified). */
 const ANCHOR_OK = new Set(["confirmed", "partly", "corrected"]);
-const slimLine = l => Object.assign({ line: l.line, anchors: (l.anchors || []).filter(a => ANCHOR_OK.has(a.check)).map(a => a.reference ? { ref: a.reference } : { publisher: a.publisher, title: a.title, url: a.url }) }, l.kind ? { kind: l.kind } : {}, Array.isArray(l.only) ? { only: l.only } : {});   // only: the drug pages a "For you" line is shown on (written for those)
-const sourcedLines = (list, what) => (list || []).map(slimLine).filter(l => { if (l.anchors.length) return true; console.error("NOTE: a line of " + what + " is left out until a second reader has checked a source for it: " + String(l.line).slice(0, 70)); return false; });
+/* (29 November 2026, the senior author's rule for the whole site: "we only want valid sources like academic peer reviewed papers and official websites which are
+   100% validated on drug researches and official trustworthy organizations") An anchor counts only where it is a paper of data/references or a page of an official
+   body (data/site/official-bodies.json: governments, their health services and agencies, UN and EU bodies, public health authorities, and the few bodies governments
+   fund to inform the public). An anchor of any other site is not shown, and a line left with none is left out, and named here, until a reader finds it an official
+   source or a paper. directory: the lines that say where a service or a shop is (who sells or gives out test kits): they name services, they are not evidence. */
+const OFFICIAL_BODIES = JSON.parse(fs.readFileSync(path.join(ROOT, "data/site/official-bodies.json"), "utf8"));
+const officialUrl = u => { let h; try { h = new URL(String(u)).hostname.toLowerCase().replace(/^www\d?\./, ""); } catch (e) { return false; }
+  return Object.keys(OFFICIAL_BODIES.hosts).some(k => h === k || h.endsWith("." + k)) || OFFICIAL_BODIES.suffixes.some(s => h.endsWith(s)); };
+let notOfficial = 0;
+const slimLine = (l, directory) => Object.assign({ line: l.line, anchors: (l.anchors || []).filter(a => ANCHOR_OK.has(a.check)).filter(a => { const ok = directory === true || !!a.reference || officialUrl(a.url); if (!ok) notOfficial++; return ok; })
+  .map(a => a.reference ? { ref: a.reference } : { publisher: a.publisher, title: a.title, url: a.url }) }, l.kind ? { kind: l.kind } : {}, Array.isArray(l.only) ? { only: l.only } : {});   // only: the drug pages a "For you" line is shown on (written for those)
+const leftOut = [];
+const sourcedLines = (list, what, directory) => (list || []).map(l => slimLine(l, directory)).filter(l => { if (l.anchors.length) return true; leftOut.push(what + ": " + String(l.line).slice(0, 90)); console.error("NOTE: a line of " + what + " is left out until a reader has checked an official source or a paper for it: " + String(l.line).slice(0, 70)); return false; });
 const data = [
   "const EVIDENCE_MAPS = " + JSON.stringify(maps) + ";",
   "const REFS = " + JSON.stringify(refs.map(lightRef)) + ";",
@@ -125,9 +136,9 @@ const data = [
   // Staying safer: home tests, where kits can be had, first aid by family; only lines a second reader checked (decision s-stay-safer).
   // (How these lines are checked is said once, on the Methods page, not under each list: site 2.3.)
   "const STAY_SAFER = " + JSON.stringify((() => { const f = path.join(ROOT, "data/site/stay-safer.json"); if (!fs.existsSync(f)) return { tests: {}, signs: {} };
-    const d = JSON.parse(fs.readFileSync(f, "utf8")), slim = slimLine; // a paper is cited by its reference id; kind: where the drug page shows a first-aid line (calm, help, aid)
-    const mapL = o => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [k, sourcedLines(v, "stay-safer " + k)]));
-    return { tests: { common: (d.tests.common || []).map(slim), drugs: mapL(d.tests.drugs), more: mapL(d.tests.more), where: mapL(d.tests.where), none_found: d.tests.none_found || [], none_validated: d.tests.none_validated || [] },
+    const d = JSON.parse(fs.readFileSync(f, "utf8")); // a paper is cited by its reference id; kind: where the drug page shows a first-aid line (calm, help, aid)
+    const mapL = (o, directory) => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [k, sourcedLines(v, "stay-safer " + k, directory)]));
+    return { tests: { common: sourcedLines(d.tests.common, "stay-safer, every home test"), drugs: mapL(d.tests.drugs), more: mapL(d.tests.more), where: mapL(d.tests.where, true), none_found: d.tests.none_found || [], none_validated: d.tests.none_validated || [] },
       signs: Object.fromEntries(Object.entries(d.signs || {}).map(([k, v]) => [k, mapL(v)])) }; })()) + ";",
   // Where to get tests, country by country: only records a second reader confirmed (data/site/tests-world.json; decision p-kits-world)
   "const TESTS_WORLD = " + JSON.stringify((() => { const f = path.join(ROOT, "data/site/tests-world.json"); if (!fs.existsSync(f)) return { sellers: [], post: [], free: [], law: [] };
@@ -556,4 +567,5 @@ const photoDir = path.join(__dirname, "photos"), imgDir = path.join(__dirname, "
   const files = Object.values(AUTO_PICS).flat().concat(Object.values(AUTO_FORMS).flatMap(x => Object.values(x))).flatMap(p => [p.file + "-m.webp", p.file + "-t.webp"]);
   if (files.length) { fs.mkdirSync(to, { recursive: true }); files.forEach(f => fs.copyFileSync(path.join(from, f), path.join(to, f))); console.log("copied", files.length, "files of pictures the system found to dist/img/auto"); } }
 if (fs.existsSync(photoDir)) { fs.mkdirSync(imgDir, { recursive: true }); const n = fs.readdirSync(photoDir).filter(f => f.endsWith(".webp")).map(f => fs.copyFileSync(path.join(photoDir, f), path.join(imgDir, f))).length; console.log("copied", n, "photo files to dist/img"); }
+console.log("sources rule (only papers and official bodies): " + notOfficial + " anchors of other sites are not shown; " + leftOut.length + " lines are left out until a reader finds an official source or a paper for them");
 console.log("built dist/index.html", (html.length / 1024).toFixed(1) + " KB;", refs.length, "refs,", Object.keys(cards).length, "cards,", claims.length, "claims; evidence maps:", Object.keys(maps).length);
