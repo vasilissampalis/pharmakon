@@ -19,44 +19,159 @@
  "made": {
   "on": "2026-11-29",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
+   "reader": "gemini:gemini-3.5-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "gemini:gemma-4-31b-it",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "writer_2": "groq:qwen/qwen3.8-27b",
-   "writer_first": "openrouter:anthropic/claude-haiku-5.5"
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "46265743151",
+  "run": "46278525758",
   "read_by": {
-   "gemini-3.5-flash-lite": 7,
-   "gpt-oss-120b": 3,
-   "gpt-oss-20b": 1
+   "gemini-3.5-flash-lite": 6,
+   "gemini-3.1-flash-lite": 4
   },
-  "read_seconds": 28,
+  "read_seconds": 25,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 74
+  "seconds": 121
  },
  "status": "none",
- "why": "about pregnancy or children: written, but it does not meet the stricter bar for such an answer (no further reader read it): no answer yet",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 8 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 1959 characters, wrote 1030) claude-haiku-5.5 gave no answer in the form asked for: qwen3.8-27b wrote from there.",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.77, but 0.98, how1 0.47, how2 0.94, how3 0.96, how4 0.96",
-  "check": "every sentence kept was accepted by the second reader (openrouter:openai/gpt-6-luna); 1 How-do-we-know line(s) dropped; it also found that the short answer answers the question and that the But is about that answer",
-  "rules": "nothing against it",
-  "checked": "set beside the checked claims of the same page: nothing against them; 2 sentence(s) say what a checked claim says",
-  "stakes": "about pregnancy or children: the stricter bar for such an answer: NOT met: no further reader read it"
+  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how2: it copies 19 words of its source in a row (“children of women who consumed caffeine during pregnancy …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.12, but 0.98, how1 0.07, how2 0.98",
+  "check": "short: NOT accepted: The passage supports the reported lower height z-scores in children, but it does not say that the rat findings were in rats or that caffeine can stop bone growth. The editor’s note also requires identifying the animal exposure as prenatal c; but: NOT accepted: it is about something else than the short answer (Yes is fair given the reported lower height z-scores in children whose mothers consumed caffeine during pregnancy and the review’s conclusion about caffeine and longitudinal bone growth inhibition. Sentence 2’s uncertainty concerns prenatal); how1: NOT accepted: The cited abstract does not identify rats, and the editor’s note requires specifying that the rat findings concern prenatal caffeine exposure through the mother, not unspecified caffeine intake. The passage relates cartilage alterations to ; how2: accepted"
  },
  "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "guillnfresco_2020",
+    "type": "article-journal",
+    "title": "Caffeine, a risk factor for osteoarthritis and longitudinal bone growth inhibition",
+    "author": [
+     {
+      "family": "Guillán-Fresco",
+      "given": "María"
+     },
+     {
+      "family": "Franco-Trepat",
+      "given": "Eloi"
+     },
+     {
+      "family": "Alonso-Pérez",
+      "given": "Ana"
+     },
+     {
+      "family": "Jorge-Mora",
+      "given": "Alberto"
+     },
+     {
+      "family": "López-Fagúndez",
+      "given": "Miriam"
+     },
+     {
+      "family": "Pazos-Pérez",
+      "given": "Andrés"
+     },
+     {
+      "family": "Gualillo",
+      "given": "Oreste"
+     },
+     {
+      "family": "Gómez",
+      "given": "Rodolfo"
+     }
+    ],
+    "container-title": "Journal of Clinical Medicine",
+    "issued": {
+     "date-parts": [
+      [
+       2020
+      ]
+     ]
+    },
+    "DOI": "10.3390/jcm9041163",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-11-29",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-11-29"
+     }
+    },
+    "volume": "9",
+    "issue": "4",
+    "number": "1163",
+    "PMCID": "PMC7230935"
+   },
+   "doi": "10.3390/jcm9041163",
+   "pmcid": "PMC7230935",
+   "title": "Caffeine, a Risk Factor for Osteoarthritis and Longitudinal Bone Growth Inhibition",
+   "year": 2020,
+   "journal": "Journal of clinical medicine",
+   "kind": "review",
+   "people": false,
+   "near": 0.704,
+   "money": [],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Accordingly, in this review, we summarize all current knowledge in the PubMed database about caffeine catabolic effects on articular and growth plate cartilage. Specifically, we focus on the correlation between OA and LBGI with caffeine prenatal or direct exposure.",
+    "text": "a review of current knowledge in the PubMed database regarding caffeine's effects on cartilage and bone growth"
+   },
+   "findings": [
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Overall, there is ample evidence indicating that caffeine intake negatively affects the physiology of both articular and growth plate cartilage, increasing consumers predisposition to suffer OA and LBGI.",
+     "text": "Caffeine intake negatively affects the physiology of growth plate cartilage, which increases the predisposition to suffer longitudinal bone growth inhibition.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 19,
+     "where": "5. Caffeine’s Role in Cartilage-Related Disorders",
+     "quote": "Caffeine has also been related to abnormal bone growth due to alterations in the growth plate cartilage.",
+     "text": "Caffeine is related to abnormal bone growth because it causes alterations in the growth plate cartilage.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 35,
+     "where": "5. Caffeine’s Role in Cartilage-Related Disorders › 5.2. Caffeine Effects on the Growth Plate: Longitudinal Bone Growth Inhibition › 5.2.2. Direct and Indirect Effect of Caffeine on Growth Plate Chondrocytes",
+     "quote": "In vivo rat models of EO, developed through the subcutaneous implantation of demineralized bone particles, revealed that caffeine may exert local harmful effects on the growth plates of growing rats.",
+     "text": "In vivo rat models show that caffeine may exert local harmful effects on the growth plates of growing rats.",
+     "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 34,
+     "where": "5. Caffeine’s Role in Cartilage-Related Disorders › 5.2. Caffeine Effects on the Growth Plate: Longitudinal Bone Growth Inhibition › 5.2.2. Direct and Indirect Effect of Caffeine on Growth Plate Chondrocytes",
+     "quote": "In vivo and in vitro experiments designed to evaluate the effects of caffeine on the growth plate have revealed that caffeine’s direct effects on the GPCh may be different from those observed in PCE in vivo experiments",
+     "text": "Direct effects of caffeine on growth plate chondrocytes may differ from the effects observed in prenatal caffeine exposure experiments.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
+   "tag": "A"
+  },
   {
    "read": "full",
    "ref": {
@@ -122,126 +237,36 @@
     "The authors declare no conflicts of interest.",
     "This research received no external funding."
    ],
-   "design": null,
-   "findings": [
-    {
-     "passage": 17,
-     "where": "5. Experimental Evidence on the Mechanisms of Caffeine Action During Pregnancy › 5.1. Caffeine and Adverse Developmental Outcomes in Offspring",
-     "quote": "In Swiss mice, high-dose caffeine (1 mg/mL) resulted in lower offspring body weight at 14, 21, and 30 days compared with low-dose (0.3 mg/mL) and control groups.",
-     "text": "High-dose caffeine reduces offspring body weight in Swiss mice.",
-     "id": "F1",
-     "second_hand": ""
-    },
-    {
-     "passage": 38,
-     "where": "6. Clinical Studies on Caffeine Exposure During Pregnancy—An Update from the Last 5 Years › 6.4. Impact of Prenatal Caffeine Exposure on Child Development and Health › 6.4.1. Effects on Fetal Growth and Birth Outcomes",
-     "quote": "Children born to mothers who consumed caffeine during pregnancy manifested reduced fetal development measures, as well as delays in motor skills.",
-     "text": "Prenatal caffeine consumption is linked to reduced fetal development measures and motor skill delays in children.",
-     "id": "F2",
-     "second_hand": ""
-    }
-   ],
-   "limits": [
-    {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "However, evidence from human studies remains heterogeneous and often inconclusive.",
-     "text": "Human evidence on caffeine’s effects is heterogeneous and often inconclusive.",
-     "id": "L1",
-     "second_hand": "These findings suggest that caffeine may influence multiple physiological pathways during gestation, including epigenetic modifications and metabolic programming."
-    }
-   ],
-   "tag": "A"
-  },
-  {
-   "read": "full",
-   "ref": {
-    "id": "lakin_2023",
-    "type": "article-journal",
-    "title": "Maternal caffeine consumption and its impact on the fetus: A review",
-    "author": [
-     {
-      "family": "Lakin",
-      "given": "Hunter"
-     },
-     {
-      "family": "Sheehan",
-      "given": "Patrick"
-     },
-     {
-      "family": "Soti",
-      "given": "Varun"
-     }
-    ],
-    "container-title": "Cureus",
-    "issued": {
-     "date-parts": [
-      [
-       2023
-      ]
-     ]
-    },
-    "DOI": "10.7759/cureus.48266",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-29",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-11-29"
-     }
-    },
-    "PMCID": "PMC10625456"
-   },
-   "doi": "10.7759/cureus.48266",
-   "pmcid": "PMC10625456",
-   "title": "Maternal Caffeine Consumption and Its Impact on the Fetus: A Review",
-   "year": 2023,
-   "journal": "Cureus",
-   "kind": "review",
-   "people": true,
-   "near": 0.617,
-   "money": [],
    "design": {
-    "passage": 8,
-    "where": "Review",
-    "quote": "We conducted a literature search from September 2022 to January 2023, following the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) guidelines.",
-    "text": "Systematic review of clinical studies on maternal caffeine consumption and fetal growth"
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Recent cohort studies and meta-analyses have reported that moderate maternal caffeine intake is not significantly associated with increased risks of gestational diabetes mellitus",
+    "text": "A literature review analyzing recent human and animal studies on pregnancy and caffeine metabolism"
    },
    "findings": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "It increases fetal breathing and heart rates but can lead to reduced growth and a lower birth weight.",
-     "text": "Caffeine consumption during pregnancy can lead to reduced growth and lower birth weight.",
-     "id": "F3",
-     "second_hand": ""
-    },
-    {
-     "passage": 26,
-     "where": "Review",
-     "quote": "caffeine intake was negatively correlated with fetal birth weight (p<0.001). These findings support the hypothesis that caffeine consumption during pregnancy is associated with intrauterine growth restriction.",
-     "text": "Caffeine intake is negatively correlated with fetal birth weight and is associated with intrauterine growth restriction.",
+     "passage": 40,
+     "where": "6. Clinical Studies on Caffeine Exposure During Pregnancy—An Update from the Last 5 Years › 6.4. Impact of Prenatal Caffeine Exposure on Child Development and Health › 6.4.1. Effects on Fetal Growth and Birth Outcomes",
+     "quote": "In a different study, children of women who consumed caffeine during pregnancy had reduced height z-scores compared to those with no exposure.",
+     "text": "Children of women who consumed caffeine during pregnancy had reduced height z-scores compared to those with no exposure.",
      "id": "F4",
      "second_hand": ""
     },
     {
-     "passage": 38,
-     "where": "Conclusions",
-     "quote": "it can raise the fetal heart rate and lead to a lower birth weight, which can impact the baby’s overall growth.",
-     "text": "Caffeine can lower birth weight, which may affect overall infant growth.",
+     "passage": 17,
+     "where": "5. Experimental Evidence on the Mechanisms of Caffeine Action During Pregnancy › 5.1. Caffeine and Adverse Developmental Outcomes in Offspring",
+     "quote": "Similarly, in Sprague–Dawley rats, maternal caffeine exposure (40 mg/kg/day, from gestational days 3.5 to 19.5) resulted in a significant reduction in fetal body weight, fetal stem length, and fetal tail length.",
+     "text": "In Sprague-Dawley rats, maternal caffeine exposure resulted in a significant reduction in fetal body weight, fetal stem length, and fetal tail length.",
      "id": "F5",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 26,
-     "where": "Review",
-     "quote": "Firstly, it failed to adequately control the confounding effects of smoking, which could have influenced fetal growth in ways not accounted for by the researchers.",
-     "text": "The study did not adequately control for smoking, a confounding factor that could affect fetal growth.",
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Despite these findings, the magnitude and clinical relevance of these effects remain uncertain, partly due to variability in caffeine sources, dosages, stud",
+     "text": "The magnitude and clinical relevance of these effects remain uncertain, partly due to variability in caffeine sources and dosages.",
      "id": "L2",
      "second_hand": ""
     }
@@ -249,110 +274,9 @@
    "tag": "B"
   }
  ],
- "parts": [
-  {
-   "part": "short",
-   "text": "Yes. Caffeine taken during pregnancy can lead to reduced growth and lower birth weight, which may affect overall infant growth.",
-   "uses": [
-    "F3",
-    "F5"
-   ],
-   "rests_on": [
-    {
-     "label": "F3",
-     "ref": "lakin_2023",
-     "where": "Abstract",
-     "quote": "It increases fetal breathing and heart rates but can lead to reduced growth and a lower birth weight.",
-     "sha": "860a86bbc8401a93"
-    },
-    {
-     "label": "F5",
-     "ref": "lakin_2023",
-     "where": "Conclusions",
-     "quote": "it can raise the fetal heart rate and lead to a lower birth weight, which can impact the baby’s overall growth.",
-     "sha": "6d069990ccf00768"
-    }
-   ]
-  },
-  {
-   "part": "but",
-   "text": "Evidence from human studies remains heterogeneous and often inconclusive.",
-   "uses": [
-    "L1"
-   ],
-   "rests_on": [
-    {
-     "label": "L1",
-     "ref": "struniewicz_2025",
-     "where": "Abstract",
-     "quote": "However, evidence from human studies remains heterogeneous and often inconclusive.",
-     "sha": "616afddde64f2a67"
-    }
-   ]
-  },
-  {
-   "part": "how2",
-   "text": "Caffeine consumption during pregnancy can raise fetal heart rate and lead to lower birth weight, which can impact the baby’s overall growth.",
-   "uses": [
-    "F3",
-    "F5"
-   ],
-   "rests_on": [
-    {
-     "label": "F3",
-     "ref": "lakin_2023",
-     "where": "Abstract",
-     "quote": "It increases fetal breathing and heart rates but can lead to reduced growth and a lower birth weight.",
-     "sha": "860a86bbc8401a93"
-    },
-    {
-     "label": "F5",
-     "ref": "lakin_2023",
-     "where": "Conclusions",
-     "quote": "it can raise the fetal heart rate and lead to a lower birth weight, which can impact the baby’s overall growth.",
-     "sha": "6d069990ccf00768"
-    }
-   ],
-   "quote": "breathing and heart rates but can lead to reduced growth and a lower birth weight",
-   "quote_ref": "lakin_2023"
-  },
-  {
-   "part": "how3",
-   "text": "Children born to mothers who consumed caffeine during pregnancy showed reduced fetal development measures and delays in motor skills.",
-   "uses": [
-    "F2"
-   ],
-   "rests_on": [
-    {
-     "label": "F2",
-     "ref": "struniewicz_2025",
-     "where": "6. Clinical Studies on Caffeine Exposure During Pregnancy—An Update from the Last 5 Years › 6.4. Impact of Prenatal Caffeine Exposure on Child Development and Health › 6.4.1. Effects on Fetal Growth and Birth Outcomes",
-     "quote": "Children born to mothers who consumed caffeine during pregnancy manifested reduced fetal development measures, as well as delays in motor skills.",
-     "sha": "77750ddaecaa7016"
-    }
-   ],
-   "quote": "Children born to mothers who consumed caffeine during pregnancy manifested reduced fetal development measures",
-   "quote_ref": "struniewicz_2025"
-  },
-  {
-   "part": "how4",
-   "text": "In Swiss mice, high-dose caffeine given to mothers resulted in lower offspring body weight at 14, 21, and 30 days.",
-   "uses": [
-    "F1"
-   ],
-   "rests_on": [
-    {
-     "label": "F1",
-     "ref": "struniewicz_2025",
-     "where": "5. Experimental Evidence on the Mechanisms of Caffeine Action During Pregnancy › 5.1. Caffeine and Adverse Developmental Outcomes in Offspring",
-     "quote": "In Swiss mice, high-dose caffeine (1 mg/mL) resulted in lower offspring body weight at 14, 21, and 30 days compared with low-dose (0.3 mg/mL) and control groups.",
-     "sha": "2153472b2c9317fa"
-    }
-   ]
-  }
- ],
+ "parts": [],
  "complete": false,
- "missing": "a paper that stands nearer the question could not be read",
+ "missing": "extent and clinical significance in humans",
  "wanted": [
   {
    "doi": "10.1080/10408398.2022.2068499",
@@ -378,14 +302,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-21",
-   "lane": 19,
-   "status": "published",
-   "why": "passed every gate",
-   "short": "It can affect bone growth. Caffeine intake negatively affects growth plate cartilage.",
-   "complete": false
-  },
   {
    "on": "2026-11-27",
    "lane": 19,
@@ -425,6 +341,14 @@
    "why": "no draft passed: broken at try 3: but: it says “mostly”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so; but: it says “mostly”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-29",
+   "lane": 19,
+   "status": "none",
+   "why": "about pregnancy or children: written, but it does not meet the stricter bar for such an answer (no further reader read it): no answer yet",
+   "short": "Yes. Caffeine taken during pregnancy can lead to reduced growth and lower birth weight, which may affect overall infant growth.",
+   "complete": false
   }
  ],
  "looked": [
@@ -441,33 +365,8 @@
    "read": "full",
    "kind": "review",
    "at": "10.3390/jcm9041163",
-   "kept": 0,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "Prenatal caffeine exposure in rats upregulates Mig‑6, reduces EGFR signaling, and causes a widened hypertrophic zone of the growth plate, leading to growth retardation.",
-     "quote": "In agreement with this, the suppression of EGFR expression observed in the growth plate HZ of PCE rats was linked to a significantly widened HZ of the growth plate.",
-     "why": "a number of the sentence is not in its quote"
-    },
-    {
-     "kind": "finding",
-     "text": "Caffeine ingestion in rats reduces c‑myc expression and decreases up to 40% the expression of TGF‑β, COL2A1, COL1A1 and OCN, inhibiting chondrocyte proliferation.",
-     "quote": "In vivo rat models of EO, developed through the subcutaneous implantation of demineralized bone particles, revealed that caffeine may exert local harmful effects on the growth plates of growing rats.",
-     "why": "a number of the sentence is not in its quote"
-    },
-    {
-     "kind": "limit",
-     "text": "These results are based on rat models, so their applicability to human growth is uncertain.",
-     "quote": "In vivo rat models of EO, developed through the subcutaneous implantation of demineralized bone particles, revealed that caffeine may exert local harmful effects on the growth plates of growing rats.",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "The evidence comes from rat models of prenatal caffeine exposure, and the mechanisms in humans remain to be confirmed.",
-     "quote": "In agreement with this, the suppression of EGFR expression observed in the growth plate HZ of PCE rats was linked to a significantly widened HZ of the growth plate.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "kept": 3,
+   "thrown": []
   },
   {
    "title": "Pregnancy and Caffeine Metabolism: Updated Insights and Implications for Maternal-Fetal Health",
@@ -477,37 +376,16 @@
    "kept": 2,
    "thrown": [
     {
-     "kind": "text",
-     "text": "Review of recent experimental and clinical studies on caffeine exposure during pregnancy",
-     "quote": "In, we present studies conducted over the past 5 years using animal models.",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
      "kind": "finding",
-     "text": "Maternal caffeine exposure reduces fetal body weight and length in Sprague–Dawley rats.",
-     "quote": "In Sprague–Dawley rats, maternal caffeine exposure (40 mg/kg/day, from gestational days 3.5 to 19.5) resulted in a significant reduction in fetal body weight, fetal stem length, and fetal tail length.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "finding",
-     "text": "Higher maternal caffeine intake (>50 mg/day) is associated with lower birth weight and reduced anthropometric measures in newborns.",
+     "text": "Women who reported drinking >50 mg of caffeine daily gave birth to children with lower birth weight and length, reduced arm and thigh circumference, and smaller anterior thigh skin fold compared to no",
      "quote": "Women who reported drinking >50 mg of caffeine daily gave birth to children with lower birth weight (LBW) and length, reduced arm and thigh circumference, and smaller anterior thigh skin fold compared",
      "why": "it holds an amount or a time between uses"
-    }
-   ]
-  },
-  {
-   "title": "Maternal Caffeine Consumption and Its Impact on the Fetus: A Review",
-   "read": "full",
-   "kind": "review",
-   "at": "10.7759/cureus.48266",
-   "kept": 3,
-   "thrown": [
+    },
     {
-     "kind": "limit",
-     "text": "The study lacked long-term follow-up of neonatal growth rates.",
-     "quote": "There were no long-term follow-ups regarding neonatal growth rates.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+     "kind": "finding",
+     "text": "Daily caffeine intake below the recommended dosage (<200 mg) was associated with reduced birth weight and a small for gestational age.",
+     "quote": "These findings are consistent with two more studies, in which daily caffeine intake below the recommended dosage (<200 mg) was associated with reduced birth weight and a small for gestational age (SGA",
+     "why": "it holds an amount or a time between uses"
     }
    ]
   },
@@ -570,88 +448,334 @@
  ],
  "plan": {
   "short": [
-   "F3",
-   "F5",
+   "F4",
    "F1"
   ],
   "direct": "Yes",
   "but": [
-   "L1"
+   "L2"
   ],
   "how": [
    [
-    "DB",
-    "F3",
-    "F4",
-    "F5"
+    "DA",
+    "F1"
    ],
    [
-    "F2",
-    "F1"
+    "DB",
+    "F4"
    ]
   ],
-  "unanswered": "effects on adult growth"
+  "unanswered": "extent and clinical significance in humans"
  },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how2",
+   "text": "In a literature review of human and animal studies, children of women who consumed caffeine during pregnancy had reduced height z-scores compared to those with no exposure.",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "struniewicz_2025",
+     "where": "Abstract",
+     "quote": "Recent cohort studies and meta-analyses have reported that moderate maternal caffeine intake is not significantly associated with increased risks of gestational diabetes mellitus",
+     "sha": "616afddde64f2a67"
+    },
+    {
+     "label": "F4",
+     "ref": "struniewicz_2025",
+     "where": "6. Clinical Studies on Caffeine Exposure During Pregnancy—An Update from the Last 5 Years › 6.4. Impact of Prenatal Caffeine Exposure on Child Development and Health › 6.4.1. Effects on Fetal Growth and Birth Outcomes",
+     "quote": "In a different study, children of women who consumed caffeine during pregnancy had reduced height z-scores compared to those with no exposure.",
+     "sha": "bec486b937e52c61"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it copies 19 words of its source in a row (“children of women who consumed caffeine during pregnancy …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+  },
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "A review of research found that caffeine intake can negatively affect growth plate cartilage in rats, which may stop bone growth.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "guillnfresco_2020",
+     "where": "Abstract",
+     "quote": "Accordingly, in this review, we summarize all current knowledge in the PubMed database about caffeine catabolic effects on articular and growth plate cartilage. Specifically, we focus on the correlation between OA and LBGI with caffeine prenatal or direct exposure.",
+     "sha": "c9cd1592add6e1bd"
+    },
+    {
+     "label": "F1",
+     "ref": "guillnfresco_2020",
+     "where": "Abstract",
+     "quote": "Overall, there is ample evidence indicating that caffeine intake negatively affects the physiology of both articular and growth plate cartilage, increasing consumers predisposition to suffer OA and LBGI.",
+     "sha": "c9cd1592add6e1bd"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The cited abstract does not identify rats, and the editor’s note requires specifying that the rat findings concern prenatal caffeine exposure through the mother, not unspecified caffeine intake. The passage relates cartilage alterations to "
+  }
+ ],
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.7684,
-   "but": 0.9784,
-   "how1": 0.4685,
-   "how2": 0.9389,
-   "how3": 0.9584,
-   "how4": 0.9571
+   "short": 0.121,
+   "but": 0.9838,
+   "how1": 0.0726,
+   "how2": 0.983
   },
   "scores_quotes_alone": {
-   "short": 0.4326,
-   "but": 0.9501,
-   "how1": 0.2271,
-   "how2": 0.5355,
-   "how3": 0.9007,
-   "how4": 0.4783
+   "short": 0.0115,
+   "but": 0.9245,
+   "how1": 0.0054,
+   "how2": 0.9744
   }
  },
- "dropped": [
+ "tries": [
   {
-   "try": 2,
-   "part": "how1",
-   "text": "In a systematic review of clinical studies, caffeine intake was negatively correlated with fetal birth weight and associated with intrauterine growth restriction.",
-   "rests_on": [
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
     {
-     "label": "DB",
-     "ref": "lakin_2023",
-     "where": "Review",
-     "quote": "We conducted a literature search from September 2022 to January 2023, following the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) guidelines.",
-     "sha": "e25c3609225acb7a"
+     "part": "short",
+     "text": "Yes. In children of women who consumed caffeine during pregnancy, height z-scores were reduced. Caffeine intake can also negatively affect growth plate cartilage physiology.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "struniewicz_2025",
+       "where": "6. Clinical Studies on Caffeine Exposure During Pregnancy—An Update from the Last 5 Years › 6.4. Impact of Prenatal Caffeine Exposure on Child Development and Health › 6.4.1. Effects on Fetal Growth and Birth Outcomes",
+       "quote": "In a different study, children of women who consumed caffeine during pregnancy had reduced height z-scores compared to those with no exposure.",
+       "sha": "bec486b937e52c61"
+      },
+      {
+       "label": "F1",
+       "ref": "guillnfresco_2020",
+       "where": "Abstract",
+       "quote": "Overall, there is ample evidence indicating that caffeine intake negatively affects the physiology of both articular and growth plate cartilage, increasing consumers predisposition to suffer OA and LBGI.",
+       "sha": "c9cd1592add6e1bd"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The height z-score finding is stated for children of women who consumed caffeine during pregnancy. But the growth-plate claim does not identify who was exposed or distinguish the animal findings from effects in people, as the editor’s note "
     },
     {
-     "label": "F4",
-     "ref": "lakin_2023",
-     "where": "Review",
-     "quote": "caffeine intake was negatively correlated with fetal birth weight (p<0.001). These findings support the hypothesis that caffeine consumption during pregnancy is associated with intrauterine growth restriction.",
-     "sha": "c88ba064079d6dac"
+     "part": "but",
+     "text": "The size and clinical relevance of these effects remain uncertain, partly due to variability in caffeine sources and dosages.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "struniewicz_2025",
+       "where": "Abstract",
+       "quote": "Despite these findings, the magnitude and clinical relevance of these effects remain uncertain, partly due to variability in caffeine sources, dosages, stud",
+       "sha": "616afddde64f2a67"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "A review of current knowledge found that caffeine intake negatively affects the physiology of growth plate cartilage, increasing the risk of longitudinal bone growth inhibition.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "guillnfresco_2020",
+       "where": "Abstract",
+       "quote": "Accordingly, in this review, we summarize all current knowledge in the PubMed database about caffeine catabolic effects on articular and growth plate cartilage. Specifically, we focus on the correlation between OA and LBGI with caffeine prenatal or direct exposure.",
+       "sha": "c9cd1592add6e1bd"
+      },
+      {
+       "label": "F1",
+       "ref": "guillnfresco_2020",
+       "where": "Abstract",
+       "quote": "Overall, there is ample evidence indicating that caffeine intake negatively affects the physiology of both articular and growth plate cartilage, increasing consumers predisposition to suffer OA and LBGI.",
+       "sha": "c9cd1592add6e1bd"
+      }
+     ],
+     "ok": true
     }
-   ],
-   "by": "the second reader",
-   "said": "The correlation and association with intrauterine growth restriction are attributed to one study in the passage, not to the systematic review’s findings overall."
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. Children of women who consumed caffeine during pregnancy had reduced height z-scores. Caffeine intake negatively affects growth plate cartilage physiology.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "struniewicz_2025",
+       "where": "6. Clinical Studies on Caffeine Exposure During Pregnancy—An Update from the Last 5 Years › 6.4. Impact of Prenatal Caffeine Exposure on Child Development and Health › 6.4.1. Effects on Fetal Growth and Birth Outcomes",
+       "quote": "In a different study, children of women who consumed caffeine during pregnancy had reduced height z-scores compared to those with no exposure.",
+       "sha": "bec486b937e52c61"
+      },
+      {
+       "label": "F1",
+       "ref": "guillnfresco_2020",
+       "where": "Abstract",
+       "quote": "Overall, there is ample evidence indicating that caffeine intake negatively affects the physiology of both articular and growth plate cartilage, increasing consumers predisposition to suffer OA and LBGI.",
+       "sha": "c9cd1592add6e1bd"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The height z-score finding is reported for one study, but the sentence presents it as a general finding. It also states the growth-plate effect without the rat-study qualification required by the editor’s note."
+    },
+    {
+     "part": "but",
+     "text": "The size and clinical relevance of these effects remain uncertain, partly due to variability in caffeine sources and dosages.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "struniewicz_2025",
+       "where": "Abstract",
+       "quote": "Despite these findings, the magnitude and clinical relevance of these effects remain uncertain, partly due to variability in caffeine sources, dosages, stud",
+       "sha": "616afddde64f2a67"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The uncertainty and source/dosage variability concern potential effects of prenatal caffeine exposure in the pregnancy review; they do not establish uncertainty about the growth-plate cartilage claim."
+    },
+    {
+     "part": "how1",
+     "text": "A review of current knowledge found caffeine intake negatively affects growth plate cartilage, increasing predisposition to bone growth inhibition.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "guillnfresco_2020",
+       "where": "Abstract",
+       "quote": "Accordingly, in this review, we summarize all current knowledge in the PubMed database about caffeine catabolic effects on articular and growth plate cartilage. Specifically, we focus on the correlation between OA and LBGI with caffeine prenatal or direct exposure.",
+       "sha": "c9cd1592add6e1bd"
+      },
+      {
+       "label": "F1",
+       "ref": "guillnfresco_2020",
+       "where": "Abstract",
+       "quote": "Overall, there is ample evidence indicating that caffeine intake negatively affects the physiology of both articular and growth plate cartilage, increasing consumers predisposition to suffer OA and LBGI.",
+       "sha": "c9cd1592add6e1bd"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The editor’s note requires identifying the growth-plate findings as coming from rat studies and keeping the species limitation. The sentence presents the finding generally."
+    },
+    {
+     "part": "how2",
+     "text": "In a study of children, those whose mothers consumed caffeine during pregnancy had reduced height z-scores compared to those with no exposure.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "struniewicz_2025",
+       "where": "Abstract",
+       "quote": "Recent cohort studies and meta-analyses have reported that moderate maternal caffeine intake is not significantly associated with increased risks of gestational diabetes mellitus",
+       "sha": "616afddde64f2a67"
+      },
+      {
+       "label": "F4",
+       "ref": "struniewicz_2025",
+       "where": "6. Clinical Studies on Caffeine Exposure During Pregnancy—An Update from the Last 5 Years › 6.4. Impact of Prenatal Caffeine Exposure on Child Development and Health › 6.4.1. Effects on Fetal Growth and Birth Outcomes",
+       "quote": "In a different study, children of women who consumed caffeine during pregnancy had reduced height z-scores compared to those with no exposure.",
+       "sha": "bec486b937e52c61"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. In one study, children of women who used caffeine during pregnancy had lower height scores. In rats, caffeine can stop bone growth.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "struniewicz_2025",
+       "where": "6. Clinical Studies on Caffeine Exposure During Pregnancy—An Update from the Last 5 Years › 6.4. Impact of Prenatal Caffeine Exposure on Child Development and Health › 6.4.1. Effects on Fetal Growth and Birth Outcomes",
+       "quote": "In a different study, children of women who consumed caffeine during pregnancy had reduced height z-scores compared to those with no exposure.",
+       "sha": "bec486b937e52c61"
+      },
+      {
+       "label": "F1",
+       "ref": "guillnfresco_2020",
+       "where": "Abstract",
+       "quote": "Overall, there is ample evidence indicating that caffeine intake negatively affects the physiology of both articular and growth plate cartilage, increasing consumers predisposition to suffer OA and LBGI.",
+       "sha": "c9cd1592add6e1bd"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage supports the reported lower height z-scores in children, but it does not say that the rat findings were in rats or that caffeine can stop bone growth. The editor’s note also requires identifying the animal exposure as prenatal c"
+    },
+    {
+     "part": "but",
+     "text": "The size and real-world impact of these effects are not known, partly because caffeine sources and amounts vary.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "struniewicz_2025",
+       "where": "Abstract",
+       "quote": "Despite these findings, the magnitude and clinical relevance of these effects remain uncertain, partly due to variability in caffeine sources, dosages, stud",
+       "sha": "616afddde64f2a67"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (Yes is fair given the reported lower height z-scores in children whose mothers consumed caffeine during pregnancy and the review’s conclusion about caffeine and longitudinal bone growth inhibition. Sentence 2’s uncertainty concerns prenatal)"
+    },
+    {
+     "part": "how1",
+     "text": "A review of research found that caffeine intake can negatively affect growth plate cartilage in rats, which may stop bone growth.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "guillnfresco_2020",
+       "where": "Abstract",
+       "quote": "Accordingly, in this review, we summarize all current knowledge in the PubMed database about caffeine catabolic effects on articular and growth plate cartilage. Specifically, we focus on the correlation between OA and LBGI with caffeine prenatal or direct exposure.",
+       "sha": "c9cd1592add6e1bd"
+      },
+      {
+       "label": "F1",
+       "ref": "guillnfresco_2020",
+       "where": "Abstract",
+       "quote": "Overall, there is ample evidence indicating that caffeine intake negatively affects the physiology of both articular and growth plate cartilage, increasing consumers predisposition to suffer OA and LBGI.",
+       "sha": "c9cd1592add6e1bd"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The cited abstract does not identify rats, and the editor’s note requires specifying that the rat findings concern prenatal caffeine exposure through the mother, not unspecified caffeine intake. The passage relates cartilage alterations to "
+    },
+    {
+     "part": "how2",
+     "text": "In a study of children, those whose mothers used caffeine during pregnancy had lower height scores than those with no exposure.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "struniewicz_2025",
+       "where": "Abstract",
+       "quote": "Recent cohort studies and meta-analyses have reported that moderate maternal caffeine intake is not significantly associated with increased risks of gestational diabetes mellitus",
+       "sha": "616afddde64f2a67"
+      },
+      {
+       "label": "F4",
+       "ref": "struniewicz_2025",
+       "where": "6. Clinical Studies on Caffeine Exposure During Pregnancy—An Update from the Last 5 Years › 6.4. Impact of Prenatal Caffeine Exposure on Child Development and Health › 6.4.1. Effects on Fetal Growth and Birth Outcomes",
+       "quote": "In a different study, children of women who consumed caffeine during pregnancy had reduced height z-scores compared to those with no exposure.",
+       "sha": "bec486b937e52c61"
+      }
+     ],
+     "ok": true
+    }
+   ]
   }
  ],
- "stakes": "pregnancy or children",
- "with_checked": {
-  "differs": [],
-  "same": [
-   {
-    "part": "how2",
-    "claim": "cl_caf_coffee_health"
-   },
-   {
-    "part": "short",
-    "claim": "cl_caf_coffee_health"
-   }
-  ]
- },
  "place": {
   "home": "caffeine",
   "also": [],
