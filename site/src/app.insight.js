@@ -1978,6 +1978,10 @@ function liveAnswerOk(a) {
   if (!a.refs.every(r => r && typeof r === "object" && str(r.id) && str(r.title) && arr(r.author) && r.author.length)) return false;
   if (a.howq !== undefined && !(arr(a.howq) && a.howq.every(h => h === null || (h && str(h.q) && str(h.ref))))) return false;
   if (a.from !== undefined && !(a.from && typeof a.from === "object")) return false;
+  // (2.29) each line's sources: [which reference, marks], nothing else
+  const chipsOk = l => arr(l) && l.every(e => arr(e) && e.length === 2 && Number.isInteger(e[0]) && e[0] >= 0 && e[0] < a.refs.length && typeof e[1] === "string" && /^[a-z]{0,4}$/.test(e[1]));
+  if (a.src !== undefined && a.src !== null && !(typeof a.src === "object" && chipsOk(a.src.s) && chipsOk(a.src.b) && arr(a.src.h) && a.src.h.every(chipsOk))) return false;
+  if (!a.refs.every(r => r.chip === undefined || (typeof r.chip === "string" && r.chip.length <= 40))) return false;
   if (a.kind === "amounts" && !(arr(a.rows) && a.rows.every(r => r && str(r.who) && str(r.what) && str(r.quote) && str(r.ref)))) return false;
   return a.kind === undefined || a.kind === "amounts";
 }
@@ -2817,19 +2821,35 @@ function autoLabel(a) {
   return (a.risk ? '<p class="auto-sos">In an emergency call your <a href="#emergency">local emergency number</a>.</p>' : "") +
     '<p class="auto-l">Drafted automatically from ' + autoFrom(a) + "." + (a.complete ? "" : ' <span class="auto-inc">Not complete yet.</span>') + "</p>";
 }
-function autoBodyHtml(id) {
-  const a = AUTO[id];
+/* (2.29; the senior author, 29 November 2026: "in the instant answers we just want to give the answers with their sources easy to click on, like how the rest of
+   the website's format works. for example nobody cares to read 'FRANK says...' we just want the source and the facts immediately like the rest of the website")
+   A source as a small link beside the sentence it carries, as on a checked answer: an official page by its body's short name, a paper by its first author and
+   year. It opens the page or the paper itself. Marks: the source reports this from an earlier work; a case report; only its summary could be read. */
+function autoChip(a, e) {
+  const r = a.refs[e[0]], f = String(e[1] || ""); if (!r) return "";
+  const lab = inTextLabel(r, a.refs), au = r.author[0] || {}, name = r.type === "webpage" ? (r.chip || au.short || au.literal || "") : shortLabel(r);
+  const marks = [/h/.test(f) ? "cited there" : "", /c/.test(f) ? "case report" : "", /s/.test(f) ? "summary only" : ""].filter(Boolean).join(", ");
+  return '<a class="evcite' + (name.length > 26 ? " long" : "") + '" href="' + esc(refLink(r)) + '" target="_blank" rel="noopener" title="' + esc(lab + (marks ? " (" + marks + ")" : "")) + '" aria-label="Source: ' + esc(lab + (marks ? ", " + marks : "")) + '">' +
+    esc(name) + (marks ? '<span class="src-m"> · ' + esc(marks) + "</span>" : "") + "</a>";
+}
+function autoChips(a, list) { const h = (Array.isArray(list) ? list : []).map(e => autoChip(a, e)).join(""); return h ? '<span class="howsrc">' + h + "</span>" : ""; }
+// card: the short answer is the card's own line (as on a checked card), and the list stands open under its heading
+function autoBodyHtml(id, card) {
+  const a = AUTO[id], sc = a.src || {};
   const tail = autoLabel(a) + '<details class="auto-src"><summary>Sources (' + a.refs.length + ')</summary><ol class="auto-refs">' + a.refs.map(r => "<li>" + apaReference(r) + "</li>").join("") + "</ol></details>" +
     '<p class="auto-acts"><button type="button" class="linklike" data-auto-report="' + esc(id) + '">Report a mistake in this answer</button></p>';
   // an answer about amounts (2.7; the senior author's decisions of 15 November 2026): the lines the code wrote, then each amount in
   // its source's own words (15 at most), with who received it, under what care, and whose words they are
-  if (a.kind === "amounts") return (a.first ? '<p class="auto-first" role="note">' + esc(a.first) + "</p>" : "") + '<p class="ask-short">' + esc(a.short) + '</p><p class="ask-but">' + esc(a.but) + "</p>" +
+  if (a.kind === "amounts") return (a.first ? '<p class="auto-first" role="note">' + esc(a.first) + "</p>" : "") + (card ? "" : '<p class="ask-short">' + esc(a.short) + "</p>") + '<p class="ask-but">' + esc(a.but) + "</p>" +
     '<ul class="auto-rows">' + a.rows.map(r => { const ref = a.refs.find(x => x.id === r.ref);
       return '<li class="ar"><span class="ar-who">' + esc(r.who) + "; " + esc(r.what) + '.</span> <q class="ar-q">' + esc(r.quote) + '</q> <span class="ar-src">' + (ref ? esc(inTextLabel(ref, a.refs)) : "") + (r.read === "summary" ? ", read in summary only" : "") + "</span></li>"; }).join("") + "</ul>" + tail;
-  return '<p class="ask-short">' + esc(a.short) + '</p><p class="ask-but"><b>But</b> ' + esc(a.but.replace(/^but[,:]?\s+/i, "")) + "</p>" +
-    '<details class="ask-how"><summary>' + (a.from && a.from.official ? "What the sources found" : "What the research found") + '</summary><ul class="ask-howl">' + a.how.map((t, i) => { const hq = a.howq && a.howq[i], ref = hq && a.refs.find(x => x.id === hq.ref);
-      // (2.7.1) the source's own words under the line, 15 at most: what the system wrote can be compared with what the source says
-      return "<li>" + esc(t) + (hq && ref ? '<span class="how-q"><q>' + esc(hq.q) + '</q> <span class="how-src">' + esc(inTextLabel(ref, a.refs)) + "</span></span>" : "") + "</li>"; }).join("") + "</ul></details>" + tail;
+  const head = a.from && a.from.official ? "What the sources found" : "What the research found";
+  const list = '<ul class="ask-howl">' + a.how.map((t, i) => "<li>" + esc(t) + autoChips(a, (sc.h || [])[i]) + "</li>").join("") + "</ul>";
+  // (2.7.1, 2.29) each source's own words for a line, 15 at most, so that what the system wrote can be compared with what the source says: folded under the list
+  const own = (a.howq || []).map(hq => { const ref = hq && a.refs.find(x => x.id === hq.ref); return hq && ref ? "<li><q>" + esc(hq.q) + '</q> <span class="how-src">' + esc(inTextLabel(ref, a.refs)) + "</span></li>" : ""; }).join("");
+  return (card ? "" : '<p class="ask-short">' + esc(a.short) + autoChips(a, sc.s) + "</p>") + '<p class="ask-but"><b>But</b> ' + esc(a.but.replace(/^but[,:]?\s+/i, "")) + autoChips(a, sc.b) + "</p>" +
+    (card ? '<div class="ask-how"><p class="ask-howk">' + head + "</p>" + list + "</div>" : '<details class="ask-how" open><summary>' + head + "</summary>" + list + "</details>") +
+    (own ? '<details class="how-own"><summary>The sources’ own words</summary><ul class="how-ownl">' + own + "</ul></details>" : "") + tail;
 }
 /* (2.27; the senior author, 20 November 2026, 00:51: "our ai should enrichen the drug page menus and all the other sections of the site with new information it
    answers instantly and endlessly. it should categorize the answers to sections of the menu or create new sections") Where each answer the system wrote for a
@@ -2848,7 +2868,7 @@ function autoPlaced(page, items) {
 function autoAnsHtml(id, q, pre) {
   const a = AUTO[id];
   return '<details class="ask ask-auto' + (wasSeen(id) ? " seen" : "") + '" id="' + (pre || "ask-") + id + '" data-cid="' + id + '"><summary><span class="ask-h"><span class="ask-q">' + esc(q || a.q) + '</span><span class="ask-s">' + esc(a.short) + '</span><span class="ask-m auto-m">Drafted automatically</span></span>' +
-    '<span class="ask-seen" title="You have read this">' + icon("check") + '</span><span class="ask-i" aria-hidden="true"></span></summary><div class="ask-a">' + autoBodyHtml(id).replace('<p class="ask-short">' + esc(a.short) + "</p>", "") + "</div></details>";   // (the short answer is the card's own, as on a checked card)
+    '<span class="ask-seen" title="You have read this">' + icon("check") + '</span><span class="ask-i" aria-hidden="true"></span></summary><div class="ask-a">' + autoBodyHtml(id, true) + "</div></details>";   // (the short answer is the card's own, as on a checked card)
 }
 function autoRowHtml(x, best) {
   const a = AUTO[x.id], w = mfWhere(a.page);

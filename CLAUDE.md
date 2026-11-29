@@ -51,6 +51,13 @@ co-editor decides and he reviews. Site version and protocol version: `data/site/
   until a reader finds it an official source or a paper (`site/build.js`, `officialUrl`). To add a body: say what it is
   and who stands behind it, with the page that says so; when in doubt, it is not added. The directories of services
   (drug checking, test kits, where to get them) and the links on his Doses card name services, not evidence: his to decide.
+- The fact, with its sources beside it (his words of 29 November 2026, 13:06: "nobody cares to read 'FRANK says...' we just want the
+  source and the facts immediately like the rest of the website, the same applies for our instant ai answers too"; `docs/AUTOMATION.md`,
+  decision 49; site 2.29.0). A system-written sentence states the fact and its sources stand beside it as links (`autoChip`). A source still
+  named in a sentence is taken off BY FIXED RULES, never by a model (`site/plain.js`, tested before every build): what stays is the checked
+  sentence's own words, with who was studied and the year of what is known so far kept in front; when in doubt a sentence stands as written.
+  Before changing a rule: `node scripts/editor/plain_survey.js --tries` and read every changed line. The writer is told to write so; that is
+  an instruction, not a gate, and the lane's number is not raised for a change of form.
 - One marked exception, the senior author's decision of 15 November 2026 (METHODS §12.2, `docs/AUTOMATION.md`): the machine
   lane. Answers written by the system (`scripts/auto/lane.py`, on GitHub's machines with free models) are published before
   a person has checked them, always with their label, never in `data/claims`, never with certainty bars. The label is one short line,

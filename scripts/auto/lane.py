@@ -798,18 +798,21 @@ WRITER_SYS = ("You write one answer for Pharmakon, a free drug encyclopedia that
               "- Never surer than the item: where it says 'can' or 'may', you say 'can' or 'may', not 'often' or 'usually'; where it says 'usually in people who ...' or 'in some people', keep those words.\n"
               "- If the question can be answered with yes or no, the short answer begins with 'Yes', 'No', 'It can', 'Sometimes', 'It depends' or 'Not known', and then says why.\n"
               "- Everyday words: 'addicted' or 'dependent', 'withdrawal symptoms', 'the heart', 'the gut', 'works', 'stopping'. Not 'abstinence symptoms', 'withdrawal syndrome', 'pharmacological', 'cardiovascular', 'efficacy', 'cessation'.\n"
-              "- Say who was studied when the findings say it (how many people, where, or that it was animals or a laboratory).\n"
+              "- Say who was studied when the findings say it (how many people, where, or that it was animals or a laboratory), INSIDE the sentence: 'In 16 healthy adults, ...', 'In rats, ...', 'In one reported case, ...', 'In a survey of 278 people, ...'.\n"
               "- Keep every number exactly as the finding has it. Never claim more than the findings do: a link is not a cause; one study is not proof.\n"
               "- Never give amounts, doses, timing between uses, or ways of taking a drug. Never say how to make an effect stronger, or how much is needed to feel an effect. No advice: never 'you should'. Never call anything 'safe'.\n"
               "- Person-first words: 'people who use cannabis', 'people with an alcohol use disorder'. Never 'users', 'addicts', 'abusers', 'abuse', 'alcoholics', 'clean'.\n"
-              "- No quotation marks, no brackets with sources, no mention of 'findings', 'passages' or 'the paper says F1'. Never write 'Paper A': say what it is, for example 'A 2024 review of case reports' or 'A survey of 278 people'.\n"
+              "- No quotation marks, no brackets with sources, no mention of 'findings', 'passages', 'Paper A' or 'the paper says F1'.\n"
+              # (29 November 2026; the senior author: "nobody cares to read 'FRANK says...' we just want the source and the facts immediately like the rest of the website")
+              "- STATE THE FACT ITSELF. The site shows the sources of every sentence as links beside it, so do NOT name a source in a sentence: never 'FRANK says', 'The NHS says', "
+              "'A 2019 review found', 'One study reports', 'According to ...'. Write what the item says, in its own measure: 'Ketamine can be addictive.', not 'Health Canada says ketamine can be addictive.'\n"
+              "- What a paper says is known SO FAR ('no study has shown', 'it is not known', 'has not been studied') keeps the paper's year in front: 'As of 2021, no study had ...'.\n"
               "- Write 'times', never the sign ×. Write 'people who microdose', 'people who smoke', 'people who drink', never 'microdosers', 'smokers', 'drinkers'. Write 'use' or 'use disorder', never 'abuse' or 'misuse'.\n"
               "- The But must be a limit of THIS answer. The best But is a finding that says for whom, or under what conditions, the answer holds (for example: it was reported after frequent use over a long time; mostly in people who also used other drugs). "
               "Otherwise: who was not studied, how the studies were done, or what a source itself says is not known about the question. Never borrow a limit that a source states about something else, "
               "and never say what the sources do not say or do not tell: you have not read all of them.\n"
               "- The short answer answers every part of the question, in the order it was asked.\n"
-              "- An official page is a statement by that body, not a study. Say whose it is: 'The NHS says ...'. Never write 'studies show' for it.\n"
-              "- Where only a paper's summary could be read, say so: 'The summary of a 2021 review says ...'.\n"
+              "- An official page is a statement by that body, not a study: never write 'studies show' or 'research found' for what only an official page says.\n"
               "- If the findings do not answer the question, say plainly what they do show, and set \"complete\" to false.")
 
 
@@ -857,11 +860,11 @@ def writer_prompt(question, sources, examples, fix="", plan=None, note="", last=
     if plan: sources = [dict(s, design=s.get("design") if "D" + s["tag"] in chosen else None, findings=[f for f in s["findings"] if f["id"] in chosen], limits=[l for l in s["limits"] if l["id"] in chosen]) for s in sources]
     if plan: sources = [s for s in sources if s.get("design") or s["findings"] or s["limits"]]
     for s in sources:
-        if s["read"] == "page": lines.append(f"OFFICIAL PAGE {s['tag']}: \"{s['title']}\", a page of {s['name']}" + (f" ({s['year']})" if s.get("year") else "") + f". When you use it, name the body: \"{s['short'][0].upper() + s['short'][1:]} says\".")
+        if s["read"] == "page": lines.append(f"OFFICIAL PAGE {s['tag']}: \"{s['title']}\", a page of {s['name']}" + (f" ({s['year']})" if s.get("year") else "") + f". State what it says as a plain fact; its link stands beside your sentence, so do not name the body.")
         else: lines.append(f"PAPER {s['tag']}{' (ONLY ITS SUMMARY COULD BE READ)' if s['read'] == 'summary' else ''}: {s['title']} ({s.get('year') or 'n.d.'}). {('A review or meta-analysis.' if s['kind'] == 'review' else 'A case report: one person or a few.' if s['kind'] == 'case' else 'A single study.')}")
         if s.get("design"): lines.append(f"  [D{s['tag']}] what it is and who was studied: {s['design']['text']} (the paper's words: {s['design']['quote']})")
         other = lambda x: ((" (IT SAYS THIS IN ITS METHODS, where it tells how the study was done: never say that this source found it; say that the study describes it so, or leave it out)" if str(x["second_hand"]).startswith("(the paper's methods") else
-                            " (IT REPORTS THIS FROM ANOTHER STUDY" + (f", in the passage's words: “{x['second_hand']}”" if isinstance(x.get("second_hand"), str) else "") + ": never say that this source found it; say that it reports or cites that earlier work, called what the passage calls it)") if x.get("second_hand") else "")
+                            " (IT REPORTS THIS FROM ANOTHER STUDY" + (f", in the passage's words: “{x['second_hand']}”" if isinstance(x.get("second_hand"), str) else "") + ": say whose finding it is in plain words, called what the passage calls it (“Earlier work found ...”, “In an earlier survey, ...”); never give it as a finding of the paper you are reading)") if x.get("second_hand") else "")
         for f in s["findings"]: lines.append(f"  [{f['id']}] {f['text']} (the paper's words: {f['quote']})" + other(f))
         for l in s["limits"]: lines.append(f"  [{l['id']}] a limit the paper states: {l['text']} (the paper's words: {l['quote']})" + other(l))
     ex = "\n\n".join(f"Question: {e['q']}\nshort: {e['short']}\nbut: {e['but']}\nhow: " + " | ".join(e["how"][:3]) for e in examples)
@@ -874,7 +877,7 @@ def writer_prompt(question, sources, examples, fix="", plan=None, note="", last=
             "TASK. Write the answer to the QUESTION from the labelled items only:\n"
             '- "short": the answer itself, 1 or 2 sentences, at most 45 words.\n'
             '- "but": the main limit or doubt, 1 sentence, at most 35 words. It must rest on a limit item or on what kind of study it was.\n'
-            '- "how": 2 to 4 lines, one for each source used, each at most 35 words: what kind of study and who was studied, or whose page it is, and what it found or says.\n'
+            '- "how": 2 to 4 lines, one for each source used, each at most 35 words: the fact that source gives, stated plainly, with who was studied where the items say it ("In 16 healthy adults, ...", "In rats, ...", "In one reported case, ..."). Do not name the source: its link stands beside the line.\n'
             'For "short", for "but" and for every line of "how", give "uses": the labels of the items that sentence rests on (at least one).\n'
             '- "complete": true if the items answer the question, false if they answer only a part or a neighbouring question; "missing": in a few words, what is not answered.\n'
             + (f"\nAN EDITOR READ AN EARLIER ANSWER TO THIS QUESTION AND DID NOT LET IT OUT. Mind what the editor found: {note}\n" if note else "")      # (lane 19) data/auto/held.json, \"say\": what the editor found goes to the writer, so that the answer is written again by itself
@@ -3039,7 +3042,7 @@ def selftest():
     calls.clear(); script["writer"] = [W(nhs_short)]; script["checker"] = [V(True, True, True, True)]
     r = make(item, {"can_read": [], "wanted": []}, chat, Enc(), MODELS, fulltext=lambda pmcid: xml, crossref=crossref, ex=ex, official=[nhs], page=page)
     assert r["status"] == "published" and r["made"]["from"] == {"papers": 0, "summaries": 0, "official": 1} and r["sources"][0]["ref"]["type"] == "webpage" and r["sources"][0]["read"] == "page", (r["status"], r["why"], r["gates"])
-    assert 'OFFICIAL PAGE: "Ketamine", a page of NHS for the public (2025).' in calls[0][2] and '"design"' not in calls[0][2] and 'OFFICIAL PAGE A: "Ketamine", a page of NHS (2025). When you use it, name the body: "The NHS says".' in calls[1][2], calls[1][2][:600]
+    assert 'OFFICIAL PAGE: "Ketamine", a page of NHS for the public (2025).' in calls[0][2] and '"design"' not in calls[0][2] and 'OFFICIAL PAGE A: "Ketamine", a page of NHS (2025). State what it says as a plain fact; its link stands beside your sentence, so do not name the body.' in calls[1][2] and "never 'FRANK says'" in WRITER_SYS, calls[1][2][:600]
     assert "PASSAGE (NHS: Ketamine; The risks)" in calls[2][2]
     # a page of a government-paid service (tier 2) alone is not enough; with one study in people it is
     lvl = dict(nhs, body="thelevel", name="NZ Drug Foundation", short="the NZ Drug Foundation", tier=2)

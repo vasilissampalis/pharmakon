@@ -1960,6 +1960,43 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
     waited: every team now has a last reader through OpenRouter (`models.json` "reader_last", `reader_3`), asked only where its
     own reader and the one that stands by cannot read, as the senior author asked of OpenRouter ("a fallback when free capacity
     is insufficient"). A reader only copies, and code checks every quote it copies.
+49. **The fact, with its sources beside it (29 November 2026, 13:06 to 14:20 Athens; site 2.29.0, protocol 0.6.4; no gate
+    changed).** His words: "in the instant answers we just want to give the answers with their sources easy to click on, like
+    how the rest of the website's format works. for example nobody cares to read 'FRANK says...' we just want the source and
+    the facts immediately like the rest of the website, the same applies for our instant ai answers too". Until this day a
+    machine-lane sentence named its source ("FRANK says ...", "A 2019 review found ..."), because the writer was told to, and
+    the source's own words stood under every line; a checked answer states the fact and shows its source as a small link.
+    What was done, in three places:
+    - *The page* (`site/src/app.insight.js`, `autoChip`, `autoBodyHtml`): beside the short answer, the But and every line of
+      "What the research found" stand the sources that sentence rests on, as links in the checked answers' own form: an
+      official page by its body's short name (`data/auto/official/sources.json`, "chip": "FRANK", "Health Canada", "US
+      label"), a paper by its first author and year. A link opens the page or the paper itself in a new tab. Marks, from the
+      record and not from a model: "summary only" (the paper was read in its summary), "case report", "cited there" (the
+      source reports the finding from an earlier work: `second_hand`). The list stands open. The sources' own words for each
+      line, 15 at most, are folded under it ("The sources' own words").
+    - *What was written before, and what a writer still names* (`site/plain.js`; `site/build.js` runs its self-test before
+      every build): fixed rules take the naming words off a sentence. No model takes part, and what stays is, word for word,
+      the rest of the sentence the readers accepted. From the words taken off the rules keep who was studied ("A 2017 study
+      of healthy subjects found X" becomes "In healthy subjects, X"; a case report whose sentence tells what happened
+      becomes "In one reported case, X"; a review of case reports, "In reported cases, X") and the year of what a paper says
+      is known so far ("As of 2019, no study to date has shown ..."). A rule fires only on a neutral verb of reporting. Left
+      as written: a hedge ("suggests"), a description ("describes X as"), a list, a case report's general statement, a rest
+      that begins with "it" where "it" stood for words taken off, a rest in which the source still speaks (", and noted
+      ..."), and a rest that is not a sentence of its own, by a word list that says no when in doubt ("found low liver
+      damage risk" stays). A part changes whole or not at all. The build's last gate (amounts, advice, quotation marks,
+      timing) reads the changed sentence, and a sentence that would not pass stands as written.
+    - *The writer* (`scripts/auto/lane.py`, `WRITER_SYS`, `writer_prompt`): told to state the fact itself and never to name a
+      source in a sentence; who was studied inside the sentence; the year in front of what is known so far; what a source
+      reports from earlier work said as that work's ("Earlier work found ..."). No rule was added and none removed: the gates
+      read a plain sentence as they read a named one, and the lane's number stays 19, so nothing is written again for this.
+    How it was tried before it was trusted: the rules were run over every sentence of the 52 published answers (214
+    sentences: 88 changed, 19 that name a source left as written) and the editor read each changed line; then over every
+    draft of every try the lane ever kept (2,288 sentences, 951 changed), reading every line that got a lead ("In ...", "As
+    of ...") and every line that passed the strict sentence test. Each broken result became a rule and a line of the
+    self-test ("An anxiolytic effect in patients with anxiety linked to ..." is no sentence; "A 2019 review of case reports
+    found ..., and noted some were fatal" still has its source speaking; "In children's opioid use, ..." was no "who").
+    `scripts/editor/plain_survey.js` prints all of it again. What it costs: nothing a month (no model call). What stays to
+    do: read the first answers the lane writes under the new instructions, as every change to the writer is read.
 
 ## The machine lane: what must be true before a machine-written claim is shown
 

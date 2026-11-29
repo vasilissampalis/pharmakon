@@ -5,6 +5,8 @@ const fs = require("fs"); const path = require("path");
 try { require("child_process").execFileSync("node", [path.join(__dirname, "..", "scripts", "check_citations.js")], { stdio: "inherit" }); } catch (e) { console.error("WARNING: unresolved in-text citations (see above)"); }
 const ROOT = path.join(__dirname, "..");
 const { trimQuotes } = require(path.join(__dirname, "..", "scripts", "quote_limits.js"));
+const PLAIN = require(path.join(__dirname, "plain.js"));   // (2.29) a system-written sentence without its source named in it, by fixed rules
+PLAIN.selftest();                                          // the rules' own test, before every build: a build with a broken rule stops here
 const src = p => fs.readFileSync(path.join(__dirname, "src", p), "utf8");
 const loadAll = dir => fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith(".json")).sort().flatMap(f => { const j = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); return Array.isArray(j) ? j : [j]; }) : [];
 const refs = loadAll(path.join(ROOT, "data/references"));
@@ -314,6 +316,12 @@ const AUTO_SHOWN = (() => {
   const timing = /\bre-?dos\w*|\bevery\s+\d+(?:\s*(?:to|-|or)\s*\d+)?\s+(?:minutes?|hours?)\b|\b\d+\s+(?:minutes?|hours?)\s+(?:before|after|apart|later)\b|\bsupplement\w*|\byou\s+(?:should|must|need to)\b/i;
   // (2.27) the editor's word on where an answer stands on its page: [page, topic] (data/auto/topics.json); kept only where it names the page the answer is on
   const TOPICS = ((readJson("data", "auto", "topics.json") || {}).topics) || {};
+  // a case report, as scripts/auto/lane.py knows one (CASES)
+  const CASES_RE = /\bcase (?:reports?|series)\b|\b(?:describes?|reports?|reported|presents?|presented) (?:a|an|one|two|three|four|five|[1-5]) (?:\w+ )?(?:cases?|patients?)\b/i;
+  let plainN = 0, plainAll = 0;
+  // the short name of an official body on the small link beside a sentence (data/auto/official/sources.json, chip)
+  const CHIPS = Object.fromEntries((((readJson("data", "auto", "official", "sources.json") || {}).sources) || []).map(x => [x.id, x.chip || ""]));
+  const chipOf = r => r.type === "webpage" ? (r.genre === "Drug label" ? CHIPS.fda : CHIPS[String(r.id).split("_")[0]]) || "" : "";
   for (const f of (fs.existsSync(AUTO_DIR) ? fs.readdirSync(AUTO_DIR) : []).filter(f => /^au_[a-z0-9_]+\.json$/.test(f)).sort()) {
     const a = JSON.parse(fs.readFileSync(path.join(AUTO_DIR, f), "utf8"));
     if (a.status !== "published" || held.has(a.id, a.lane, a.made && a.made.run)) continue;
@@ -339,6 +347,26 @@ const AUTO_SHOWN = (() => {
     // the longer quote the record keeps for that line and hold nothing the site never shows; otherwise the line stands without them
     const howq = amounts ? [] : (a.parts || []).filter(p => /^how\d+$/.test(p.part) && String(p.text || "").trim()).map(p => { const q = String(p.quote || "").trim();
       return q && q.split(/\s+/).length <= 15 && !/["“”]/.test(q) && !bad.test(q) && !timing.test(q) && (p.rests_on || []).some(r => flat(r.quote).includes(flat(q))) && refs.some(x => x.id === p.quote_ref) ? { q, ref: p.quote_ref } : null; });
+    /* (2.29, 29 November 2026; the senior author: "nobody cares to read 'FRANK says...' we just want the source and the facts immediately like the rest of the
+       website") The plain form: each sentence without its source named in it (site/plain.js: fixed rules, never a model; what stays is the checked sentence's
+       own words, with who was studied and the year of what is known so far put in front from the words taken off), and beside it the sources it rests on, as
+       links (src: for the short answer, the But and each line; [which reference, marks]: s = only its summary was read, c = a case report, h = the source
+       reports this from an earlier work). The last gate holds for the plain form too: where it would not pass, the sentence stands as written. */
+    let src = null, pShort = short, pBut = but, pHow = how;
+    if (!amounts) {
+      const names = (a.sources || []).map(s => ({ short: s.short, name: s.name })), srcOf = id => (a.sources || []).find(s => s.ref && s.ref.id === id);
+      const hand = new Map(); (a.sources || []).forEach(s => (s.findings || []).concat(s.limits || []).forEach(f => { if (f && f.id) hand.set(f.id, f.second_hand); }));
+      const isCase = s => s.kind === "case" || (s.kind === "other" && s.read !== "page" && CASES_RE.test([s.title, (s.design || {}).text, (s.design || {}).quote].join(" ")));
+      const idsOf = p => [...new Set((p.rests_on || []).map(r => r.ref))];
+      const one = p => { const ids = idsOf(p), x = ids.length === 1 ? srcOf(ids[0]) : null; return x ? { kind: isCase(x) ? "case" : x.kind, year: x.read === "page" ? null : x.year } : null; };
+      const plain = p => { const was = String(p.text || "").trim(), t = PLAIN.plainText(was, names, one(p)); plainAll++; if (t === was) return was; if (bad.test(t) || timing.test(t)) return was; plainN++; return t; };
+      const chips = p => /^This rests on \d/.test(String(p.text || "")) ? [] : idsOf(p).map(id => { const x = srcOf(id), i = refs.findIndex(r => r.id === id); if (!x || i < 0) return null;
+        const cited = (p.rests_on || []).some(r => { const h = hand.get(r.label); return r.ref === id && !!h && !(typeof h === "string" && /^\(the paper's methods/.test(h)); });
+        return [i, (x.read === "summary" ? "s" : "") + (isCase(x) ? "c" : "") + (cited ? "h" : "")]; }).filter(Boolean);
+      const P = k => (a.parts || []).filter(p => (p.part === k || (k === "how" && /^how\d+$/.test(p.part))) && String(p.text || "").trim());
+      pShort = plain(P("short")[0]); pBut = plain(P("but")[0]); pHow = P("how").map(plain);
+      src = { s: chips(P("short")[0]), b: chips(P("but")[0]), h: P("how").map(chips) };
+    }
     const drugs = (a.drugs || []).filter(d => drugSlugs.has(d));
     // (2.8) where the answer belongs (scripts/auto/place.py wrote it into the record; no model had a say): a drug's page; a page the system
     // starts for a drug that has none (its name must be one the filing knows: data/auto/filing.json, data/auto/pages.json); or one of the
@@ -353,13 +381,14 @@ const AUTO_SHOWN = (() => {
     else if (!drugs.length && GEN_HOMES[home]) page = GEN_HOMES[home];
     const et = TOPICS[a.id], topic = et && et.page === page && typeof et.topic === "string" && /^[A-Za-z][A-Za-z0-9 ,'’()-]{1,58}$/.test(et.topic) && !amounts ? et.topic : "";
     if (et && !topic) console.error("WARNING: data/auto/topics.json: " + a.id + " names " + et.page + " / " + et.topic + ", but the answer is on " + page + (amounts ? " (and is about amounts)" : ""));
-    out.push(Object.assign({ id: a.id, q: a.question, ways: a.ways || [], short, but, how: amounts ? [] : how, howq, refs, from, made: (a.made || {}).on || "", complete: a.complete === true, wanted: (a.wanted || []).length, drugs, page, risk: typeof a.stakes === "string" && /^[a-z ,-]{3,40}$/.test(a.stakes) ? a.stakes : "" },   // (2.21, lane 19) risk: the answer is about dying, overdose, mixing, pregnancy or children: the page puts the way to the emergency numbers under it
+    out.push(Object.assign({ id: a.id, q: a.question, ways: a.ways || [], short: pShort, but: pBut, how: amounts ? [] : pHow, howq, src, refs: refs.map(r => { const c = chipOf(r); return c ? Object.assign({}, r, { chip: c }) : r; }), from, made: (a.made || {}).on || "", complete: a.complete === true, wanted: (a.wanted || []).length, drugs, page, risk: typeof a.stakes === "string" && /^[a-z ,-]{3,40}$/.test(a.stakes) ? a.stakes : "" },   // (2.21, lane 19) risk: the answer is about dying, overdose, mixing, pregnancy or children: the page puts the way to the emergency numbers under it
       amounts ? { kind: "amounts", first, rows: rows.map(r => ({ who: r.who, what: r.what, quote: r.quote, ref: r.ref, read: r.read })) } : {}, topic ? { topic } : {}));
   }
   if (left.length) console.error("WARNING: machine-lane answers left out of the site: " + left.join("; "));
   if (older) console.log("machine lane: " + older + " answers written by an older lane are not shown (they will be written again)");
   if (held_amounts) console.log("machine lane: " + held_amounts + " answers about amounts are not shown yet (data/auto/lane/policy.json, amounts: the editor reads the first real ones first)");
   if (out.length) console.log("machine lane: " + out.length + " answers written by the system are shown, each with its label");
+  if (plainAll) console.log("machine lane: " + plainN + " of " + plainAll + " of their sentences are shown without their source named in the text (site/plain.js); every line has its sources as links beside it");
   if (Object.keys(startedPages).length) console.log("machine lane: " + Object.keys(startedPages).length + " pages started by the system are shown: " + Object.values(startedPages).join("; "));
   return out;
 })();
@@ -462,7 +491,7 @@ const OFFICIAL = (() => {
   const n = Object.keys(by).length; if (n) console.log("official pages: " + n + " drugs and started pages have pages of " + Object.keys(src).length + " official bodies to link to (" + Object.values(by).reduce((a, r) => a + r.length, 0) + " pages)");
   return n ? { made: idx.made || "", src, by } : null;
 })();
-const AUTO_OBJ = Object.fromEntries(AUTO_SHOWN.map(a => [a.id, Object.assign({ q: a.q, short: a.short, but: a.but, how: a.how, howq: a.howq.some(Boolean) ? a.howq : undefined, refs: a.refs, from: a.from, made: a.made, complete: a.complete, wanted: a.wanted, drugs: a.drugs, page: a.page }, a.risk ? { risk: a.risk } : {}, a.kind ? { kind: a.kind, first: a.first, rows: a.rows } : {}, a.topic ? { topic: a.topic } : {})]));
+const AUTO_OBJ = Object.fromEntries(AUTO_SHOWN.map(a => [a.id, Object.assign({ q: a.q, short: a.short, but: a.but, how: a.how, howq: a.howq.some(Boolean) ? a.howq : undefined, src: a.src || undefined, refs: a.refs, from: a.from, made: a.made, complete: a.complete, wanted: a.wanted, drugs: a.drugs, page: a.page }, a.risk ? { risk: a.risk } : {}, a.kind ? { kind: a.kind, first: a.first, rows: a.rows } : {}, a.topic ? { topic: a.topic } : {})]));
 const data2 = data + "\nconst OFFICIAL = " + JSON.stringify(OFFICIAL) + ";\nconst AUTO = " + JSON.stringify(AUTO_OBJ) +
   ";\nconst AUTO_STATE = " + JSON.stringify(AUTO_STATE) + ";\nconst AUTO_PAGES = " + JSON.stringify(startedPages) + ";\nconst AUTO_SHELL = " + JSON.stringify(AUTO_SHELL) + ";\nconst AUTO_PICS = " + JSON.stringify(AUTO_PICS) + ";\nconst AUTO_FORMS = " + JSON.stringify(AUTO_FORMS) + ";\nconst AUTO_NAMES = " + JSON.stringify(AUTO_NAMES) + ";\nconst AUTO_LOOP = " + JSON.stringify(AUTO_LOOP) + ";\nconst SITE_BUILD = " + JSON.stringify(SITE_BUILD) + ";\nconst SITE_VERSION = " + JSON.stringify(VERSION.site) + ";\nconst PROTOCOL_VERSION = " + JSON.stringify(VERSION.protocol) + ";";
 const js = [data2, src("app.core.js"), src("app.simple.js"), src("app.views.js"), src("app.insight.js")].join("\n\n");

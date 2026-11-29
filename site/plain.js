@@ -307,9 +307,8 @@ function plainText(text, sources, one) {
   return bad ? t : out.join("");
 }
 
-module.exports = { plainText, plainSentence, bodyNames, clause };
-
-if (require.main === module && process.argv.includes("--selftest")) {
+// the rules' own test: site/build.js runs it before every build (a rule that broke shows nothing), and so does --selftest
+function selftest() {
   const assert = require("assert"), S = [{ short: "FRANK", name: "FRANK" }, { short: "Health Canada", name: "Health Canada" }, { short: "Australia's Alcohol and Drug Foundation", name: "Alcohol and Drug Foundation" },
     { short: "the NHS", name: "NHS" }, { short: "Ireland's health service (HSE)", name: "Health Service Executive" }, { short: "the US label", name: "DailyMed" }];
   const eq = (a, b, one) => assert.strictEqual(plainText(a, S, one), b);
@@ -417,5 +416,9 @@ if (require.main === module && process.argv.includes("--selftest")) {
     ["patients rated themselves as more contented", true], ["inhalants lack a defined withdrawal syndrome", true], ["most urine assays do not screen for it", true], ["increased heart rate in users", false], ["the use of ketamine", false],
     ["euphoria when people use it", false], ["caffeine affects people differently based on size", true], ["a need to use more", false], ["heart muscle scarring increases as the time using meth gets longer", true]])
     assert.strictEqual(clause(t), want, t);
-  console.log("plain selftest: ok (a body or a paper named first is taken off a sentence by rule; who was studied and the year of what is known so far stay; a hedge, a description, a list and a rest that is no sentence stay as written; a part changes whole or not at all)");
+  return "plain selftest: ok (a body or a paper named first is taken off a sentence by rule; who was studied and the year of what is known so far stay; a hedge, a description, a list and a rest that is no sentence stay as written; a part changes whole or not at all)";
 }
+
+module.exports = { plainText, plainSentence, bodyNames, clause, selftest };
+
+if (require.main === module && process.argv.includes("--selftest")) console.log(selftest());
