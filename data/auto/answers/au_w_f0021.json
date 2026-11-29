@@ -17,35 +17,197 @@
   "prescription-opioids"
  ],
  "made": {
-  "on": "2026-11-28",
+  "on": "2026-11-29",
   "models": {
-   "reader": "groq:openai/gpt-oss-20b",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "groq:openai/gpt-oss-120b",
+   "reader": "openrouter:openai/gpt-oss-120b",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "openrouter:openai/gpt-6-luna",
    "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.6-flash",
-   "team": "team H2",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
   },
-  "run": "46203445913",
+  "run": "46209283058",
+  "read_by": {
+   "llama-4-scout-17b-16e-instruct": 1,
+   "gpt-oss-120b": 1
+  },
   "read_seconds": 100,
   "from": {
-   "papers": 0,
+   "papers": 2,
    "summaries": 0,
    "official": 0
   },
-  "neurons": 0.0,
-  "seconds": 100
+  "neurons": 403.4,
+  "seconds": 115
  },
  "status": "none",
- "why": "no source that can be read gave a finding for this question (2 source(s) could not be fetched just now, 2 of them for want of time: tried again in the next run)",
+ "why": "no draft passed: broken at try 3: short: words that are not person-first (“misuse”); how2: words that are not person-first (“misused”)",
  "gates": {
-  "time": "2 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gpt-oss-120b read from there",
+  "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
+  "read": "3 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 6 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "rules": "broken at try 3: short: words that are not person-first (“misuse”); how2: words that are not person-first (“misused”)"
  },
- "sources": [],
+ "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "gouldiii_2015",
+    "type": "article-journal",
+    "title": "Critical appraisal of extended-release hydrocodone for chronic pain: Patient considerations",
+    "author": [
+     {
+      "family": "Gould, III",
+      "given": "Harry"
+     },
+     {
+      "family": "Paul",
+      "given": "Dennis"
+     }
+    ],
+    "container-title": "Therapeutics and Clinical Risk Management",
+    "issued": {
+     "date-parts": [
+      [
+       2015
+      ]
+     ]
+    },
+    "DOI": "10.2147/tcrm.s81979",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-11-29",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-11-29"
+     }
+    },
+    "page": "1635",
+    "PMCID": "PMC4622415"
+   },
+   "doi": "10.2147/tcrm.s81979",
+   "pmcid": "PMC4622415",
+   "title": "Critical appraisal of extended-release hydrocodone for chronic pain: patient considerations",
+   "year": 2015,
+   "journal": "Therapeutics and clinical risk management",
+   "kind": "review",
+   "people": true,
+   "near": 0.642,
+   "money": [],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "the management of both acute and chronic forms of moderate-to-severe pain",
+    "text": "Critical appraisal of extended-release hydrocodone for chronic pain: patient considerations"
+   },
+   "findings": [
+    {
+     "passage": 8,
+     "where": "Potential limitations to improvements for patients and prescribers",
+     "quote": "the most effective medications used in our striving to provide comfort while doing no harm are frequently misused, abused, and diverted leading to harm",
+     "text": "hydrocodone can be misused, abused, and diverted",
+     "id": "F1",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "coates_2023",
+    "type": "article-journal",
+    "title": "Hydrocodone, oxycodone, and morphine metabolism and drug–drug interactions",
+    "author": [
+     {
+      "family": "Coates",
+      "given": "Shelby"
+     },
+     {
+      "family": "Lazarus",
+      "given": "Philip"
+     }
+    ],
+    "container-title": "The Journal of Pharmacology and Experimental Therapeutics",
+    "issued": {
+     "date-parts": [
+      [
+       2023
+      ]
+     ]
+    },
+    "DOI": "10.1124/jpet.123.001651",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-11-29",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-11-29"
+     }
+    },
+    "volume": "387",
+    "issue": "2",
+    "page": "150-169",
+    "PMCID": "PMC10586512"
+   },
+   "doi": "10.1124/jpet.123.001651",
+   "pmcid": "PMC10586512",
+   "title": "Hydrocodone, Oxycodone, and Morphine Metabolism and Drug-Drug Interactions",
+   "year": 2023,
+   "journal": "The Journal of pharmacology and experimental therapeutics",
+   "kind": "review",
+   "people": true,
+   "near": 0.605,
+   "money": [
+    "Data AvailabilityThis article contains no datasets generated or analyzed during the current study."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "This review focuses on the current knowledge of common opioid drug–drug interactions (DDIs), focusing specifically on hydrocodone, oxycodone, and morphine DDIs.",
+    "text": "review of opioid drug–drug interactions focusing on hydrocodone, oxycodone, and morphine"
+   },
+   "findings": [
+    {
+     "passage": 10,
+     "where": "Results › Metabolism and Activity of Hydrocodone, Oxycodone, and Morphine and their Metabolites › Hydrocodone Metabolism",
+     "quote": "hydromorphone has been shown to have 10- to 33-fold higher affinity to mu‑opioid receptors and greater analgesic potency than morphine when administered subcutaneously",
+     "text": "Hydromorphone, the active metabolite of hydrocodone, has 10‑ to 33‑fold higher affinity to mu‑opioid receptors and greater analgesic potency, indicating a stronger opioid effect.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Not only do opioids have narrow therapeutic indexes and are extensively used, but they have the potential to cause severe toxicity",
+     "text": "Hydrocodone, like other opioids, has a narrow therapeutic index and can cause severe toxicity.",
+     "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 10,
+     "where": "Results › Metabolism and Activity of Hydrocodone, Oxycodone, and Morphine and their Metabolites › Hydrocodone Metabolism",
+     "quote": "the contribution of CYP3A5 to hydrocodone metabolism is still unclear",
+     "text": "The role of CYP3A5 in hydrocodone metabolism remains unclear.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
+   "tag": "B"
+  }
+ ],
  "parts": [],
  "complete": false,
  "missing": "",
@@ -97,6 +259,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-28",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question (2 source(s) could not be fetched just now, 2 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -105,8 +275,27 @@
    "read": "full",
    "kind": "review",
    "at": "10.2147/tcrm.s81979",
-   "kept": 0,
-   "thrown": []
+   "kept": 1,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "long-term use of hydrocodone carries risks of overdose, dependence, or addiction",
+     "quote": "there is “no substantial evidence for the maintenance of pain relief or improved function over long periods of time without incurring serious risk of overdose, dependence, or addiction”",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "the study notes a correlation but does not establish causation",
+     "quote": "the rapid increase in the prescribing of opioid medications that has taken place in the last 30 years parallels an unprecedented and correspondingly steep increase in opioid-associated morbidity and m",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "patient perceptions and concerns may affect the study's findings",
+     "quote": "For patients who already perceive opioid medications as evil and have strong concerns about their potential deleterious effects, the controversy and sensational coverage of the ill-advised approval of",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "A Benefit Risk Review of Pediatric Use of Hydrocodone/Chlorpheniramine, a Prescription Opioid Antitussive Agent for the Treatment of Cough",
@@ -122,20 +311,357 @@
    "read": "full",
    "kind": "review",
    "at": "10.1124/jpet.123.001651",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Misuse of Tramadol in the United States: An Analysis of the National Survey of Drug Use and Health 2002-2017",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1177/1178221820930006",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Hydrocodone itself produces analgesic activity even without conversion to hydromorphone, showing it can cause opioid effects on its own.",
+     "quote": "previous studies have shown that in the absence of CYP2D6, hydrocodone dosing still elicits analgesic activity, suggesting that hydrocodone has its own analgesic properties",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "finding",
+     "text": "Co‑administration with CYP3A4 inhibitors can raise hydrocodone exposure (up to 90% higher AUC), increasing risk of adverse drug events and prompting dose reduction.",
+     "quote": "This concomitant administration led to a 27% and 90% increase in Cmax and AUC of hydrocodone, respectively... The researchers recommended a 50% dose reduction in hydrocodone to account for the increas",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "It is not yet known how inhibition of CYP3A4 will affect hydrocodone’s pharmacodynamics.",
+     "quote": "Future studies will be required to determine how the inhibition of this major metabolic pathway will affect the pharmacodynamics of hydrocodone",
+     "why": "a number of the sentence is not in its quote"
+    }
+   ]
   }
  ],
- "soft": "a source could not be fetched",
+ "plan": {
+  "short": [
+   "F2",
+   "F1",
+   "F3"
+  ],
+  "direct": "Yes",
+  "but": [
+   "L1"
+  ],
+  "how": [
+   [
+    "DB",
+    "F2",
+    "F3"
+   ],
+   [
+    "DA",
+    "F1"
+   ]
+  ],
+  "unanswered": ""
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes, hydrocodone can cause a high and has risks of misuse, severe toxicity, and stronger opioid effect.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "coates_2023",
+       "where": "Results › Metabolism and Activity of Hydrocodone, Oxycodone, and Morphine and their Metabolites › Hydrocodone Metabolism",
+       "quote": "hydromorphone has been shown to have 10- to 33-fold higher affinity to mu‑opioid receptors and greater analgesic potency than morphine when administered subcutaneously",
+       "sha": "93196f7025a921ac"
+      },
+      {
+       "label": "F1",
+       "ref": "gouldiii_2015",
+       "where": "Potential limitations to improvements for patients and prescribers",
+       "quote": "the most effective medications used in our striving to provide comfort while doing no harm are frequently misused, abused, and diverted leading to harm",
+       "sha": "dfe808331fe870f1"
+      },
+      {
+       "label": "F3",
+       "ref": "coates_2023",
+       "where": "Abstract",
+       "quote": "Not only do opioids have narrow therapeutic indexes and are extensively used, but they have the potential to cause severe toxicity",
+       "sha": "b655c9a1a1c61d98"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“misuse”)"
+    },
+    {
+     "part": "but",
+     "text": "The role of CYP3A5 in hydrocodone metabolism remains unclear.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "coates_2023",
+       "where": "Results › Metabolism and Activity of Hydrocodone, Oxycodone, and Morphine and their Metabolites › Hydrocodone Metabolism",
+       "quote": "the contribution of CYP3A5 to hydrocodone metabolism is still unclear",
+       "sha": "93196f7025a921ac"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "A 2023 review of opioid drug-drug interactions found hydrocodone has a stronger opioid effect.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "coates_2023",
+       "where": "Abstract",
+       "quote": "This review focuses on the current knowledge of common opioid drug–drug interactions (DDIs), focusing specifically on hydrocodone, oxycodone, and morphine DDIs.",
+       "sha": "b655c9a1a1c61d98"
+      },
+      {
+       "label": "F2",
+       "ref": "coates_2023",
+       "where": "Results › Metabolism and Activity of Hydrocodone, Oxycodone, and Morphine and their Metabolites › Hydrocodone Metabolism",
+       "quote": "hydromorphone has been shown to have 10- to 33-fold higher affinity to mu‑opioid receptors and greater analgesic potency than morphine when administered subcutaneously",
+       "sha": "93196f7025a921ac"
+      },
+      {
+       "label": "F3",
+       "ref": "coates_2023",
+       "where": "Abstract",
+       "quote": "Not only do opioids have narrow therapeutic indexes and are extensively used, but they have the potential to cause severe toxicity",
+       "sha": "b655c9a1a1c61d98"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "A 2015 review of extended-release hydrocodone for chronic pain noted misuse and abuse.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "gouldiii_2015",
+       "where": "Abstract",
+       "quote": "the management of both acute and chronic forms of moderate-to-severe pain",
+       "sha": "c759d15a1cd2a8f7"
+      },
+      {
+       "label": "F1",
+       "ref": "gouldiii_2015",
+       "where": "Potential limitations to improvements for patients and prescribers",
+       "quote": "the most effective medications used in our striving to provide comfort while doing no harm are frequently misused, abused, and diverted leading to harm",
+       "sha": "dfe808331fe870f1"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“misuse”)"
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes, hydrocodone can cause a high and has risks of misuse, abuse, and diversion, and can cause severe toxicity.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "coates_2023",
+       "where": "Results › Metabolism and Activity of Hydrocodone, Oxycodone, and Morphine and their Metabolites › Hydrocodone Metabolism",
+       "quote": "hydromorphone has been shown to have 10- to 33-fold higher affinity to mu‑opioid receptors and greater analgesic potency than morphine when administered subcutaneously",
+       "sha": "93196f7025a921ac"
+      },
+      {
+       "label": "F1",
+       "ref": "gouldiii_2015",
+       "where": "Potential limitations to improvements for patients and prescribers",
+       "quote": "the most effective medications used in our striving to provide comfort while doing no harm are frequently misused, abused, and diverted leading to harm",
+       "sha": "dfe808331fe870f1"
+      },
+      {
+       "label": "F3",
+       "ref": "coates_2023",
+       "where": "Abstract",
+       "quote": "Not only do opioids have narrow therapeutic indexes and are extensively used, but they have the potential to cause severe toxicity",
+       "sha": "b655c9a1a1c61d98"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“misuse”)"
+    },
+    {
+     "part": "but",
+     "text": "The role of CYP3A5 in hydrocodone metabolism remains unclear.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "coates_2023",
+       "where": "Results › Metabolism and Activity of Hydrocodone, Oxycodone, and Morphine and their Metabolites › Hydrocodone Metabolism",
+       "quote": "the contribution of CYP3A5 to hydrocodone metabolism is still unclear",
+       "sha": "93196f7025a921ac"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "A 2023 review of opioid drug–drug interactions studied hydrocodone, oxycodone, and morphine.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "coates_2023",
+       "where": "Abstract",
+       "quote": "This review focuses on the current knowledge of common opioid drug–drug interactions (DDIs), focusing specifically on hydrocodone, oxycodone, and morphine DDIs.",
+       "sha": "b655c9a1a1c61d98"
+      },
+      {
+       "label": "F2",
+       "ref": "coates_2023",
+       "where": "Results › Metabolism and Activity of Hydrocodone, Oxycodone, and Morphine and their Metabolites › Hydrocodone Metabolism",
+       "quote": "hydromorphone has been shown to have 10- to 33-fold higher affinity to mu‑opioid receptors and greater analgesic potency than morphine when administered subcutaneously",
+       "sha": "93196f7025a921ac"
+      },
+      {
+       "label": "F3",
+       "ref": "coates_2023",
+       "where": "Abstract",
+       "quote": "Not only do opioids have narrow therapeutic indexes and are extensively used, but they have the potential to cause severe toxicity",
+       "sha": "b655c9a1a1c61d98"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "A 2015 review of extended-release hydrocodone for chronic pain found it can be misused, abused, and diverted.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "gouldiii_2015",
+       "where": "Abstract",
+       "quote": "the management of both acute and chronic forms of moderate-to-severe pain",
+       "sha": "c759d15a1cd2a8f7"
+      },
+      {
+       "label": "F1",
+       "ref": "gouldiii_2015",
+       "where": "Potential limitations to improvements for patients and prescribers",
+       "quote": "the most effective medications used in our striving to provide comfort while doing no harm are frequently misused, abused, and diverted leading to harm",
+       "sha": "dfe808331fe870f1"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“misused”)"
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes, hydrocodone can cause a high and has risks, as people who use it can misuse it and it can cause severe toxicity.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "coates_2023",
+       "where": "Results › Metabolism and Activity of Hydrocodone, Oxycodone, and Morphine and their Metabolites › Hydrocodone Metabolism",
+       "quote": "hydromorphone has been shown to have 10- to 33-fold higher affinity to mu‑opioid receptors and greater analgesic potency than morphine when administered subcutaneously",
+       "sha": "93196f7025a921ac"
+      },
+      {
+       "label": "F1",
+       "ref": "gouldiii_2015",
+       "where": "Potential limitations to improvements for patients and prescribers",
+       "quote": "the most effective medications used in our striving to provide comfort while doing no harm are frequently misused, abused, and diverted leading to harm",
+       "sha": "dfe808331fe870f1"
+      },
+      {
+       "label": "F3",
+       "ref": "coates_2023",
+       "where": "Abstract",
+       "quote": "Not only do opioids have narrow therapeutic indexes and are extensively used, but they have the potential to cause severe toxicity",
+       "sha": "b655c9a1a1c61d98"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“misuse”)"
+    },
+    {
+     "part": "but",
+     "text": "The role of CYP3A5 in hydrocodone metabolism remains unclear.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "coates_2023",
+       "where": "Results › Metabolism and Activity of Hydrocodone, Oxycodone, and Morphine and their Metabolites › Hydrocodone Metabolism",
+       "quote": "the contribution of CYP3A5 to hydrocodone metabolism is still unclear",
+       "sha": "93196f7025a921ac"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "A 2023 review of opioid drug–drug interactions studied hydrocodone, oxycodone, and morphine.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "coates_2023",
+       "where": "Abstract",
+       "quote": "This review focuses on the current knowledge of common opioid drug–drug interactions (DDIs), focusing specifically on hydrocodone, oxycodone, and morphine DDIs.",
+       "sha": "b655c9a1a1c61d98"
+      },
+      {
+       "label": "F2",
+       "ref": "coates_2023",
+       "where": "Results › Metabolism and Activity of Hydrocodone, Oxycodone, and Morphine and their Metabolites › Hydrocodone Metabolism",
+       "quote": "hydromorphone has been shown to have 10- to 33-fold higher affinity to mu‑opioid receptors and greater analgesic potency than morphine when administered subcutaneously",
+       "sha": "93196f7025a921ac"
+      },
+      {
+       "label": "F3",
+       "ref": "coates_2023",
+       "where": "Abstract",
+       "quote": "Not only do opioids have narrow therapeutic indexes and are extensively used, but they have the potential to cause severe toxicity",
+       "sha": "b655c9a1a1c61d98"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "A 2015 review of extended-release hydrocodone for chronic pain found it can be misused by people who use it.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "gouldiii_2015",
+       "where": "Abstract",
+       "quote": "the management of both acute and chronic forms of moderate-to-severe pain",
+       "sha": "c759d15a1cd2a8f7"
+      },
+      {
+       "label": "F1",
+       "ref": "gouldiii_2015",
+       "where": "Potential limitations to improvements for patients and prescribers",
+       "quote": "the most effective medications used in our striving to provide comfort while doing no harm are frequently misused, abused, and diverted leading to harm",
+       "sha": "dfe808331fe870f1"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“misused”)"
+    }
+   ]
+  }
+ ],
  "place": {
   "home": "prescription-opioids",
   "also": [],
