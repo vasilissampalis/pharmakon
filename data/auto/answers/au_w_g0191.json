@@ -17,36 +17,36 @@
   "pcp"
  ],
  "made": {
-  "on": "2026-11-26",
+  "on": "2026-11-30",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
-   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "checker": "openrouter:openai/gpt-oss-120b",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "writer_2": "groq:qwen/qwen3.8-27b"
+   "reader": "gemini:gemini-3.1-flash-lite",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "openrouter:openai/gpt-6-luna",
+   "planner": "groq:openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
   },
-  "run": "45870383772",
-  "read_seconds": 25,
+  "run": "46331449642",
+  "read_seconds": 39,
   "from": {
-   "papers": 1,
+   "papers": 2,
    "summaries": 0,
    "official": 1
   },
-  "neurons": 0.0,
-  "seconds": 60
+  "neurons": 291.5,
+  "seconds": 65
  },
- "status": "published",
- "why": "passed every gate",
+ "status": "none",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "read": "5 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.91, but 0.18, how1 0.96, how2 0.95",
-  "check": "every sentence kept was accepted by the second reader (openrouter:openai/gpt-oss-120b); it also found that the short answer answers the question and that the But is about that answer",
-  "but": "the writer's But was not accepted (The sentence claims the statement is based on a Health Canada general statement and a literature review, but the passages do not explicitly state this source at): the code wrote the But itself, from what this answer rests on",
-  "rules": "nothing against it",
-  "checked": "set beside the checked claims of the same page: nothing against them"
+  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gemini-3.1-flash-lite read from there",
+  "read": "4 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how1: it repeats 9 words of the short answer (“people who stop taking pcp abruptly after prolonged use”): each line of How adds so)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.95, but 0.01, how2 0.98",
+  "check": "short: accepted; but: NOT accepted: The passages do not say that the claim is based on both a review and an official page, or that no study of people stopping PCP exists. This is also evidence commentary, not a finding about withdrawal.; how2: NOT accepted: Although the passage says this has been discussed, the sentence reports what has been discussed rather than giving a finding about what PCP withdrawal is like, as the editor's note requires."
  },
  "sources": [
   {
@@ -99,10 +99,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-26",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-26"
+      "checked_on": "2026-11-30"
      }
     },
     "volume": "17",
@@ -128,13 +128,113 @@
      "passage": 20,
      "where": "1. Introduction › 1.2. About 3-Methoxy-Phencyclidine › 1.2.3. The Effects of Other PCP-Derivatives and Novel Dissociative Compounds",
      "quote": "The development of addiction with withdrawal signs and symptoms has been discussed for both PCP/PCP-analogues and ketamine",
-     "text": "The development of addiction with withdrawal signs and symptoms has been discussed for PCP and PCP-analogues.",
+     "text": "The development of addiction with withdrawal signs and symptoms has been discussed for both PCP/PCP-analogues and ketamine.",
      "id": "F1",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 21,
+     "where": "1. Introduction › 1.3. Limitations and ‘Unmet Needs’",
+     "quote": "The psychoactive consequences of 3-MeO-PCP, both in the short and long term, have only been partially understood, possibly because of some limitations of the available evidence.",
+     "text": "The short and long term psychoactive consequences of 3-MeO-PCP are only partially understood due to limitations in the available evidence.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "li_2024",
+    "type": "article-journal",
+    "title": "Advances in the study of phencyclidine-induced schizophrenia-like animal models and the underlying neural mechanisms",
+    "author": [
+     {
+      "family": "Li",
+      "given": "Dabing"
+     },
+     {
+      "family": "Pan",
+      "given": "Qiangwen"
+     },
+     {
+      "family": "Xiao",
+      "given": "Yewei"
+     },
+     {
+      "family": "Hu",
+      "given": "Kehui"
+     }
+    ],
+    "container-title": "Schizophrenia",
+    "issued": {
+     "date-parts": [
+      [
+       2024
+      ]
+     ]
+    },
+    "DOI": "10.1038/s41537-024-00485-x",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-11-30",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-11-30"
+     }
+    },
+    "volume": "10",
+    "issue": "1",
+    "number": "65",
+    "PMCID": "PMC11263595"
+   },
+   "doi": "10.1038/s41537-024-00485-x",
+   "pmcid": "PMC11263595",
+   "title": "Advances in the study of phencyclidine-induced schizophrenia-like animal models and the underlying neural mechanisms",
+   "year": 2024,
+   "journal": "Schizophrenia (Heidelberg, Germany)",
+   "kind": "review",
+   "people": false,
+   "near": 0.54,
+   "money": [
+    "The authors declare no competing interests."
+   ],
+   "design": null,
+   "findings": [
+    {
+     "passage": 7,
+     "where": "Effects of PCP on psychological behaviors",
+     "quote": "After long-term ( > 2 weeks) administration of PCP, monkeys exhibit deficits in “detour fetch” behaviors for at least 4 weeks following termination of PCP treatment",
+     "text": "After long-term administration of PCP for more than 2 weeks, monkeys show deficits in detour fetch behaviors for at least 4 weeks after the treatment is stopped.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 7,
+     "where": "Effects of PCP on psychological behaviors",
+     "quote": "deficits in associative motor learning measured by eyeblink conditioning in adult cynomolgus monkeys were still evident 18 months after two weeks of repeated PCP administration.",
+     "text": "Deficits in associative motor learning measured by eyeblink conditioning in adult cynomolgus monkeys were still present 18 months after two weeks of repeated PCP administration.",
+     "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "However, the neural mechanism underlying PCP-induced SZ-like symptoms is not fully understood.",
+     "text": "The neural mechanism behind symptoms induced by PCP is not fully understood.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
+   "tag": "B"
   },
   {
    "read": "page",
@@ -162,14 +262,14 @@
       [
        2026,
        11,
-       26
+       30
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-26"
+     "verified_on": "2026-11-30"
     },
     "publisher": "Government of Canada"
    },
@@ -190,8 +290,8 @@
      "passage": 12,
      "where": "Substance use disorders and withdrawal",
      "quote": "If you stop taking PCP abruptly after prolonged use, you may have symptoms of withdrawal. These include: sweating; headaches; cravings for the drug",
-     "text": "Stopping PCP abruptly after prolonged use can cause withdrawal symptoms including sweating, headaches, and cravings for the drug.",
-     "id": "F5",
+     "text": "People who stop taking PCP abruptly after prolonged use may experience withdrawal symptoms including sweating, headaches, and cravings for the drug.",
+     "id": "F4",
      "second_hand": ""
     }
    ],
@@ -199,87 +299,9 @@
    "tag": "C"
   }
  ],
- "parts": [
-  {
-   "part": "short",
-   "text": "Stopping PCP abruptly after prolonged use can cause withdrawal symptoms including sweating, headaches, and cravings for the drug.",
-   "uses": [
-    "F5"
-   ],
-   "rests_on": [
-    {
-     "label": "F5",
-     "ref": "healthcanada_pcp",
-     "where": "Substance use disorders and withdrawal",
-     "quote": "If you stop taking PCP abruptly after prolonged use, you may have symptoms of withdrawal. These include: sweating; headaches; cravings for the drug",
-     "sha": "81fc960d208b31ec"
-    }
-   ]
-  },
-  {
-   "part": "but",
-   "text": "This rests on 1 review and 1 official page.",
-   "uses": [
-    "F1",
-    "F5"
-   ],
-   "fixed": true,
-   "rests_on": [
-    {
-     "label": "F1",
-     "ref": "pepe_2024",
-     "where": "1. Introduction › 1.2. About 3-Methoxy-Phencyclidine › 1.2.3. The Effects of Other PCP-Derivatives and Novel Dissociative Compounds",
-     "quote": "The development of addiction with withdrawal signs and symptoms has been discussed for both PCP/PCP-analogues and ketamine",
-     "sha": "e8666ad99d35c3b4"
-    },
-    {
-     "label": "F5",
-     "ref": "healthcanada_pcp",
-     "where": "Substance use disorders and withdrawal",
-     "quote": "If you stop taking PCP abruptly after prolonged use, you may have symptoms of withdrawal. These include: sweating; headaches; cravings for the drug",
-     "sha": "81fc960d208b31ec"
-    }
-   ]
-  },
-  {
-   "part": "how1",
-   "text": "Health Canada says stopping PCP abruptly after prolonged use can cause withdrawal symptoms.",
-   "uses": [
-    "F5"
-   ],
-   "rests_on": [
-    {
-     "label": "F5",
-     "ref": "healthcanada_pcp",
-     "where": "Substance use disorders and withdrawal",
-     "quote": "If you stop taking PCP abruptly after prolonged use, you may have symptoms of withdrawal. These include: sweating; headaches; cravings for the drug",
-     "sha": "81fc960d208b31ec"
-    }
-   ],
-   "quote": "If you stop taking PCP abruptly after prolonged use, you may have symptoms of withdrawal",
-   "quote_ref": "healthcanada_pcp"
-  },
-  {
-   "part": "how2",
-   "text": "A review discusses the development of addiction with withdrawal signs and symptoms for PCP.",
-   "uses": [
-    "F1"
-   ],
-   "rests_on": [
-    {
-     "label": "F1",
-     "ref": "pepe_2024",
-     "where": "1. Introduction › 1.2. About 3-Methoxy-Phencyclidine › 1.2.3. The Effects of Other PCP-Derivatives and Novel Dissociative Compounds",
-     "quote": "The development of addiction with withdrawal signs and symptoms has been discussed for both PCP/PCP-analogues and ketamine",
-     "sha": "e8666ad99d35c3b4"
-    }
-   ],
-   "quote": "The development of addiction with withdrawal signs and symptoms has been discussed for both PCP/PCP-analogues",
-   "quote_ref": "pepe_2024"
-  }
- ],
+ "parts": [],
  "complete": false,
- "missing": "a paper that stands nearer the question could not be read",
+ "missing": "severity and duration",
  "wanted": [
   {
    "doi": "10.1016/j.neuint.2007.06.019",
@@ -304,7 +326,16 @@
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-26",
+   "lane": 19,
+   "status": "published",
+   "why": "passed every gate",
+   "short": "Stopping PCP abruptly after prolonged use can cause withdrawal symptoms including sweating, headaches, and cravings for the drug.",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "3-Methoxy-Phencyclidine Induced Psychotic Disorder: A Literature Review and an <sup>18</sup>F-FDG PET/CT Case Report",
@@ -315,21 +346,9 @@
    "thrown": [
     {
      "kind": "text",
-     "text": "A literature review and a case report on 3-Methoxy-Phencyclidine induced psychotic disorder.",
+     "text": "A literature review and a case report of a 29-year-old man with substance-induced psychosis following 3-MeO-PCP intake.",
      "quote": "This literature review aimed to summarize available evidence about 3-MeO-PCP mechanisms of action and physical and psychotropic effects and to spread preliminary findings about persistent psychotic sy",
      "why": "a number of the sentence is not in its quote"
-    },
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "The psychoactive consequences of 3-MeO-PCP, both in the short and long term, have only been partially understood, possibly because of some limitations of the available evidence.",
-     "why": "no sentence"
-    },
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "Lastly, once the acute symptoms of intoxication are remitted, patients are usually discharged from the hospital within a few days, and information on what happens afterward is missing.",
-     "why": "no sentence"
     }
    ]
   },
@@ -338,21 +357,13 @@
    "read": "full",
    "kind": "review",
    "at": "10.1038/s41537-024-00485-x",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Severe tremors induced by tiletamine e-cigarette and alcohol use: a case report",
-   "read": "full",
-   "kind": "case",
-   "at": "10.3389/fpsyt.2025.1537822",
-   "kept": 3,
+   "kept": 2,
    "thrown": [
     {
-     "kind": "finding",
-     "text": "Initially, intravenous diazepam at 20 mg/day effectively alleviated tremors, but during later hospitalizations the same dose took longer to work and an increased dose of 30 mg/day failed to reduce the",
-     "quote": "Initially, intravenous diazepam (20 mg/day) effectively alleviated the tremors. During the second hospitalization, the same dose took longer to take effect, and by the third hospitalization, the dose ",
-     "why": "it holds an amount or a time between uses"
+     "kind": "text",
+     "text": "A review of research on phencyclidine-induced schizophrenia-like animal models and neural mechanisms.",
+     "quote": "In this review, we summarize studies on the behavioral and metabolic effects of PCP and the cellular and circuitary targets of PCP in the PFC and hippocampus (HIP).",
+     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   },
@@ -371,61 +382,36 @@
    "at": "https://www.talktofrank.com/drug/pcp",
    "kept": 0,
    "thrown": []
-  },
-  {
-   "title": "PCP",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.drugscience.org.uk/drugs/pcp",
-   "kept": 0,
-   "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "F5",
+   "F4",
    "F1"
   ],
   "direct": "",
   "but": [],
   "how": [
    [
-    "F5"
+    "F4"
    ],
    [
     "F1"
    ]
   ],
-  "unanswered": "additional symptoms not listed (e.g., anxiety, insomnia, depression)"
- },
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.9114,
-   "but": 0.1803,
-   "how1": 0.96,
-   "how2": 0.9469
-  },
-  "scores_quotes_alone": {
-   "short": 0.8376,
-   "but": 0.055,
-   "how1": 0.9433,
-   "how2": 0.7383
-  }
+  "unanswered": "severity and duration"
  },
  "tries": [
   {
    "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Stopping PCP can cause withdrawal symptoms like sweating and headaches. It can also cause cravings for the drug.",
+     "text": "People who stop taking PCP after prolonged use may experience withdrawal symptoms like sweating, headaches, and cravings. Withdrawal signs and symptoms have been discussed for PCP.",
      "rests_on": [
       {
-       "label": "F5",
+       "label": "F4",
        "ref": "healthcanada_pcp",
        "where": "Substance use disorders and withdrawal",
        "quote": "If you stop taking PCP abruptly after prolonged use, you may have symptoms of withdrawal. These include: sweating; headaches; cravings for the drug",
@@ -443,7 +429,7 @@
     },
     {
      "part": "but",
-     "text": "But this is from a review and an official page, not a controlled study.",
+     "text": "But this comes from a review and an official page, not a study of PCP users.",
      "rests_on": [
       {
        "label": "F1",
@@ -454,26 +440,28 @@
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "Passage does not state that the information is from a review and official page rather than a controlled study"
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“users”)"
     },
     {
      "part": "how1",
-     "text": "Health Canada says stopping PCP abruptly after prolonged use can cause withdrawal symptoms.",
+     "text": "People who stop taking PCP abruptly after prolonged use may experience sweating, headaches, and cravings for the drug.",
      "rests_on": [
       {
-       "label": "F5",
+       "label": "F4",
        "ref": "healthcanada_pcp",
        "where": "Substance use disorders and withdrawal",
        "quote": "If you stop taking PCP abruptly after prolonged use, you may have symptoms of withdrawal. These include: sweating; headaches; cravings for the drug",
        "sha": "81fc960d208b31ec"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
     },
     {
      "part": "how2",
-     "text": "A 2024 review discusses the development of addiction with withdrawal signs and symptoms for PCP.",
+     "text": "The development of addiction with withdrawal signs and symptoms has been discussed for PCP.",
      "rests_on": [
       {
        "label": "F1",
@@ -493,10 +481,10 @@
    "parts": [
     {
      "part": "short",
-     "text": "Stopping PCP abruptly after prolonged use can cause withdrawal symptoms including sweating, headaches, and cravings for the drug. Withdrawal signs and symptoms have been discussed for PCP.",
+     "text": "People who stop taking PCP abruptly after prolonged use may experience withdrawal symptoms including sweating, headaches, and cravings for the drug.",
      "rests_on": [
       {
-       "label": "F5",
+       "label": "F4",
        "ref": "healthcanada_pcp",
        "where": "Substance use disorders and withdrawal",
        "quote": "If you stop taking PCP abruptly after prolonged use, you may have symptoms of withdrawal. These include: sweating; headaches; cravings for the drug",
@@ -514,7 +502,7 @@
     },
     {
      "part": "but",
-     "text": "But this comes from a review and an official page, not a controlled study.",
+     "text": "But this comes from a review and an official page, not a study of people who use PCP.",
      "rests_on": [
       {
        "label": "F1",
@@ -522,36 +510,15 @@
        "where": "1. Introduction › 1.2. About 3-Methoxy-Phencyclidine › 1.2.3. The Effects of Other PCP-Derivatives and Novel Dissociative Compounds",
        "quote": "The development of addiction with withdrawal signs and symptoms has been discussed for both PCP/PCP-analogues and ketamine",
        "sha": "e8666ad99d35c3b4"
-      },
-      {
-       "label": "F5",
-       "ref": "healthcanada_pcp",
-       "where": "Substance use disorders and withdrawal",
-       "quote": "If you stop taking PCP abruptly after prolonged use, you may have symptoms of withdrawal. These include: sweating; headaches; cravings for the drug",
-       "sha": "81fc960d208b31ec"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "the passages do not state that the information comes from a review and an official page rather than a controlled study"
-    },
-    {
-     "part": "how1",
-     "text": "Health Canada says stopping PCP abruptly after prolonged use can cause withdrawal symptoms.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "healthcanada_pcp",
-       "where": "Substance use disorders and withdrawal",
-       "quote": "If you stop taking PCP abruptly after prolonged use, you may have symptoms of withdrawal. These include: sweating; headaches; cravings for the drug",
-       "sha": "81fc960d208b31ec"
-      }
-     ],
-     "ok": true
+     "said": "The passages do not state that these sources are not studies of people who use PCP. This is also a comment about source type, not a finding about PCP withdrawal, contrary to the editor’s instruction."
     },
     {
      "part": "how2",
-     "text": "A 2024 review discusses the development of addiction with withdrawal signs and symptoms for PCP.",
+     "text": "Addiction with withdrawal signs and symptoms has been discussed for PCP and its analogues.",
      "rests_on": [
       {
        "label": "F1",
@@ -564,13 +531,97 @@
      "ok": true
     }
    ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "People who stop taking PCP abruptly after prolonged use may experience withdrawal symptoms including sweating, headaches, and cravings for the drug.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "healthcanada_pcp",
+       "where": "Substance use disorders and withdrawal",
+       "quote": "If you stop taking PCP abruptly after prolonged use, you may have symptoms of withdrawal. These include: sweating; headaches; cravings for the drug",
+       "sha": "81fc960d208b31ec"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "But this is based on a review and an official page, not a study of people stopping PCP.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "pepe_2024",
+       "where": "1. Introduction › 1.2. About 3-Methoxy-Phencyclidine › 1.2.3. The Effects of Other PCP-Derivatives and Novel Dissociative Compounds",
+       "quote": "The development of addiction with withdrawal signs and symptoms has been discussed for both PCP/PCP-analogues and ketamine",
+       "sha": "e8666ad99d35c3b4"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages do not say that the claim is based on both a review and an official page, or that no study of people stopping PCP exists. This is also evidence commentary, not a finding about withdrawal."
+    },
+    {
+     "part": "how2",
+     "text": "The development of addiction with withdrawal signs and symptoms has been discussed for PCP.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "pepe_2024",
+       "where": "1. Introduction › 1.2. About 3-Methoxy-Phencyclidine › 1.2.3. The Effects of Other PCP-Derivatives and Novel Dissociative Compounds",
+       "quote": "The development of addiction with withdrawal signs and symptoms has been discussed for both PCP/PCP-analogues and ketamine",
+       "sha": "e8666ad99d35c3b4"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Although the passage says this has been discussed, the sentence reports what has been discussed rather than giving a finding about what PCP withdrawal is like, as the editor's note requires."
+    }
+   ]
   }
  ],
  "dropped": [
   {
+   "try": 2,
+   "part": "how1",
+   "text": "In people who stop taking PCP abruptly after prolonged use, withdrawal symptoms include sweating, headaches, and cravings for the drug.",
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "healthcanada_pcp",
+     "where": "Substance use disorders and withdrawal",
+     "quote": "If you stop taking PCP abruptly after prolonged use, you may have symptoms of withdrawal. These include: sweating; headaches; cravings for the drug",
+     "sha": "81fc960d208b31ec"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 9 words of the short answer (“people who stop taking pcp abruptly after prolonged use”): each line of How adds someth"
+  },
+  {
    "try": 3,
-   "part": "but",
-   "text": "But this is based on a general statement from Health Canada and a literature review.",
+   "part": "how1",
+   "text": "In people who stop taking PCP abruptly after prolonged use, withdrawal symptoms include sweating, headaches, and cravings for the drug.",
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "healthcanada_pcp",
+     "where": "Substance use disorders and withdrawal",
+     "quote": "If you stop taking PCP abruptly after prolonged use, you may have symptoms of withdrawal. These include: sweating; headaches; cravings for the drug",
+     "sha": "81fc960d208b31ec"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 9 words of the short answer (“people who stop taking pcp abruptly after prolonged use”): each line of How adds someth"
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "The development of addiction with withdrawal signs and symptoms has been discussed for PCP.",
    "rests_on": [
     {
      "label": "F1",
@@ -578,22 +629,26 @@
      "where": "1. Introduction › 1.2. About 3-Methoxy-Phencyclidine › 1.2.3. The Effects of Other PCP-Derivatives and Novel Dissociative Compounds",
      "quote": "The development of addiction with withdrawal signs and symptoms has been discussed for both PCP/PCP-analogues and ketamine",
      "sha": "e8666ad99d35c3b4"
-    },
-    {
-     "label": "F5",
-     "ref": "healthcanada_pcp",
-     "where": "Substance use disorders and withdrawal",
-     "quote": "If you stop taking PCP abruptly after prolonged use, you may have symptoms of withdrawal. These include: sweating; headaches; cravings for the drug",
-     "sha": "81fc960d208b31ec"
     }
    ],
    "by": "the second reader",
-   "said": "The sentence claims the statement is based on a Health Canada general statement and a literature review, but the passages do not explicitly state this source attribution."
+   "said": "Although the passage says this has been discussed, the sentence reports what has been discussed rather than giving a finding about what PCP withdrawal is like, as the editor's note requires."
   }
  ],
- "with_checked": {
-  "differs": [],
-  "same": []
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.9513,
+   "but": 0.0125,
+   "how2": 0.9836
+  },
+  "scores_quotes_alone": {
+   "short": 0.8481,
+   "but": 0.0186,
+   "how2": 0.984
+  }
  },
  "place": {
   "home": "pcp",
