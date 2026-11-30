@@ -15,41 +15,42 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-21",
+  "on": "2026-11-30",
   "models": {
    "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "groq:openai/gpt-oss-120b",
-   "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "writer": "openrouter:anthropic/claude-haiku-5.5",
+   "checker": "openrouter:openai/gpt-6-luna",
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "openrouter:openai/gpt-oss-120b",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "44887506042",
+  "run": "46426327373",
   "read_by": {
    "gemini-3.5-flash-lite": 3,
-   "gpt-oss-20b": 1
+   "gemini-3.1-flash-lite": 1
   },
-  "read_seconds": 26,
+  "read_seconds": 32,
   "from": {
-   "papers": 1,
+   "papers": 2,
    "summaries": 0,
    "official": 2
   },
   "neurons": 0.0,
-  "seconds": 222
+  "seconds": 57
  },
  "status": "none",
  "why": "about dying: written, but it does not meet the stricter bar for such an answer (no further reader read it): no answer yet",
  "gates": {
-  "read": "10 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 2 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.95, but 0.03, how1 0.96, how2 0.92, how3 0.48, how4 0.31",
-  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash; 1 How-do-we-know line(s) dropped",
-  "but": "the writer's But was not accepted (Passages do not state that the 2020 source is a review of literature nor that it cannot show frequency of effects): the code wrote the But itself, from what this answer rests on",
-  "rules": "nothing against it",
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
+  "read": "12 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 2 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the But “The 2020 source is a review of literature, not a study of specific people, so it does not show how often these effects happen.”: Passages do not state that the 2020 source is a review of literature nor that it fails to show frequency of effects",
+  "writer": "try 1: no JSON (how the reply ended: length; reasoned 2499 characters, wrote 672)",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how1: it repeats 16 words of the short answer (“nbomes are powerful hallucinogens similar to lsd that change”): each line of How a)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.96, but 0.52, how2 0.83, how3 0.17",
+  "check": "every sentence kept was accepted by the second reader (openrouter:openai/gpt-6-luna); 1 How-do-we-know line(s) dropped; it also found that the short answer answers the question and that the But is about that answer",
   "checked": "set beside the checked claims of the same page: nothing against them",
   "stakes": "about dying: the stricter bar for such an answer: NOT met: no further reader read it"
  },
@@ -88,10 +89,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-21",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-21"
+      "checked_on": "2026-11-30"
      }
     },
     "volume": "14",
@@ -111,39 +112,132 @@
     "Funding. This work was supported by the Medical University of Łódź (grant no. 503/3-011-01/503-31-001-19-00)."
    ],
    "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "Recently, a new class of psychedelic compounds named NBOMe (or 25X-NBOMe) has appeared on the illegal drug market.",
-    "text": "Literature review of NBOMe compounds and their toxicology"
+    "passage": 4,
+    "where": "Methods",
+    "quote": "This literature review was based on an exhaustive search of PubMed (U.S. National Library of Medicine) that used “NBOMe” and each of the compound names listed in as keywords.",
+    "text": "a literature review based on an exhaustive search of PubMed and official reports"
    },
    "findings": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "NBOMe compounds are ultrapotent and highly efficacious agonists of serotonin 5-HT2A and 5-HT2C receptors (Ki values in low nanomolar range) with more than 1000-fold selectivity for 5-HT2A compared with 5-HT1A.",
-     "text": "NBOMe compounds are ultrapotent agonists of serotonin 5-HT2A and 5-HT2C receptors, with Ki values in the low nanomolar range and more than 1000‑fold selectivity for 5-HT2A over 5-HT1A.",
+     "passage": 44,
+     "where": "Concluding Remarks",
+     "quote": "NBOMe drugs are highly toxic and their intake has been associated with severe adverse reactions including deaths.",
+     "text": "NBOMe drugs are highly toxic and their intake has been associated with severe adverse reactions including deaths.",
      "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 1,
      "where": "Abstract",
-     "quote": "Commonly observed adverse effects include visual and auditory hallucinations, confusion, anxiety, panic and fear, agitation, uncontrollable violent behavior, seizures, excited delirium, and sympathomimetic signs such mydriasis, tachycardia, hypertension, hyperthermia, and diaphoresis.",
-     "text": "Common adverse effects of NBOMe use are visual and auditory hallucinations, confusion, anxiety, panic, agitation, violent behavior, seizures, excited delirium, and sympathomimetic signs such as mydriasis, tachycardia, hypertension, hyperthermia, and diaphoresis.",
+     "quote": "Since their introduction in the early 2010s, numerous reports have been published on clinical intoxications and fatalities resulting from the consumption of NBOMe compounds.",
+     "text": "Since their introduction in the early 2010s, numerous reports have been published on clinical intoxications and fatalities resulting from the consumption of NBOMe compounds.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 44,
-     "where": "Concluding Remarks",
-     "quote": "NBOMe drugs are highly toxic and their intake has been associated with severe adverse reactions including deaths.",
-     "text": "NBOMe drugs are highly toxic and their intake has been associated with severe adverse reactions, including deaths.",
+     "passage": 16,
+     "where": "Available Forms of Products and Pattern of Use",
+     "quote": "According to the limited information available from user websites and clinical case reports, NBOMes have been sold as a ‘legal’ alternative to LSD (“legal LSD”) or as LSD due to the very potent psychedelic activity",
+     "text": "NBOMes have been sold as a legal alternative to LSD or as LSD due to their very potent psychedelic activity.",
      "id": "F3",
+     "second_hand": "According to the limited information available from user websites and clinical case reports, NBOMes have been sold as a 'legal' alternative to LSD (\"legal LSD\") or as LSD due to th"
+    }
+   ],
+   "limits": [
+    {
+     "passage": 16,
+     "where": "Available Forms of Products and Pattern of Use",
+     "quote": "According to the limited information available from user websites and clinical case reports, NBOMes have been sold as a ‘legal’ alternative to LSD",
+     "text": "Information available from user websites and clinical case reports is limited.",
+     "id": "L1",
+     "second_hand": "According to the limited information available from user websites and clinical case reports, NBOMes have been sold as a 'legal' alternative to LSD (\"legal LSD\") or as LSD due to th"
+    }
+   ],
+   "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "weaver_2015",
+    "type": "article-journal",
+    "title": "Designer drugs 2015: Assessment and management",
+    "author": [
+     {
+      "family": "Weaver",
+      "given": "Michael F"
+     },
+     {
+      "family": "Hopper",
+      "given": "John A"
+     },
+     {
+      "family": "Gunderson",
+      "given": "Erik W"
+     }
+    ],
+    "container-title": "Addiction Science & Clinical Practice",
+    "issued": {
+     "date-parts": [
+      [
+       2015
+      ]
+     ]
+    },
+    "DOI": "10.1186/s13722-015-0024-7",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-11-30",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-11-30"
+     }
+    },
+    "volume": "10",
+    "issue": "1",
+    "number": "8",
+    "PMCID": "PMC4422150"
+   },
+   "doi": "10.1186/s13722-015-0024-7",
+   "pmcid": "PMC4422150",
+   "title": "Designer drugs 2015: assessment and management",
+   "year": 2015,
+   "journal": "Addiction science & clinical practice",
+   "kind": "other",
+   "people": true,
+   "near": 0.688,
+   "money": [],
+   "design": null,
+   "findings": [
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "synthetic hallucinogens (25I-NBOMe, or N-bomb). Compound availability has evolved rapidly to evade legal regulation and detection by routine drug testing.",
+     "text": "Synthetic hallucinogens like 25I-NBOMe (N-bomb) have rapidly evolving availability designed to evade legal regulation and routine drug testing.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Acute toxicity is common and often manifests with a constellation of psychiatric and medical effects, which may be severe (e.g., anxiety, agitation, psychosis, and tachycardia), and multiple deaths have been reported with each of these types of designer drugs.",
+     "text": "Acute toxicity is common and can manifest as severe psychiatric and medical effects such as anxiety, agitation, psychosis, and tachycardia, with multiple deaths reported.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 50,
+     "where": "Conclusions",
+     "quote": "Bath salts, SC, and 25I-NBOMe are relatively new designer drugs that continue to remain popular drugs of abuse, especially among young adults.",
+     "text": "25I-NBOMe is a relatively new designer drug that remains popular, especially among young adults.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
    "limits": [],
-   "tag": "A"
+   "tag": "B"
   },
   {
    "read": "page",
@@ -171,14 +265,14 @@
       [
        2026,
        11,
-       21
+       30
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-21"
+     "verified_on": "2026-11-30"
     }
    },
    "title": "NBOMes",
@@ -197,17 +291,25 @@
     {
      "passage": 1,
      "where": "What are NBOMes?",
-     "quote": "NBOMes (N-methoxybenzyl) are a group of psychedelics, which means they can affect all the senses, impacting a person’s thinking, sense of time and emotions. Psychedelics can also cause a person to hallucinate",
-     "text": "NBOMes are a group of psychedelics that can affect all senses, impact thinking, time sense, and emotions, and cause hallucinations.",
-     "id": "F6",
+     "quote": "NBOMes (N-methoxybenzyl) are a group of psychedelics, which means they can affect all the senses, impacting a person’s thinking, sense of time and emotions.",
+     "text": "NBOMes are a group of psychedelics that can affect all the senses and impact a person's thinking, sense of time and emotions.",
+     "id": "F7",
      "second_hand": ""
     },
     {
      "passage": 6,
      "where": "Effects of NBOMes",
-     "quote": "NBOMes can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the type of NBOMe; the strength of the drug (varies from batch to batch); the environment",
-     "text": "NBOMes can affect everyone differently depending on size, weight, health, previous use, other drugs taken, amount, drug type and strength, and the environment.",
-     "id": "F7",
+     "quote": "NBOMes can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the type of NBOMe; the strength of the drug (varies from batch to batch); the environment (where the drug is taken).",
+     "text": "NBOMes can affect everyone differently based on factors such as size, weight, health, previous use, other drugs taken, amount, type, drug strength, and environment.",
+     "id": "F8",
+     "second_hand": ""
+    },
+    {
+     "passage": 17,
+     "where": "Reducing harm / Long-term effects",
+     "quote": "Regular use may eventually contribute to: new or worse symptoms of some mental health conditions such as psychosis, schizophrenia, or bipolar disorder.",
+     "text": "Regular use of NBOMes may eventually contribute to new or worse symptoms of some mental health conditions such as psychosis, schizophrenia, or bipolar disorder.",
+     "id": "F9",
      "second_hand": ""
     }
    ],
@@ -216,8 +318,8 @@
      "passage": 17,
      "where": "Reducing harm / Long-term effects",
      "quote": "There is limited evidence on the long-term effects of NBOMes.",
-     "text": "There is limited evidence regarding the long-term effects of NBOMes.",
-     "id": "L1",
+     "text": "There is limited evidence on the long-term effects of NBOMes.",
+     "id": "L2",
      "second_hand": ""
     }
    ],
@@ -245,14 +347,14 @@
       [
        2026,
        11,
-       21
+       30
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-21"
+     "verified_on": "2026-11-30"
     }
    },
    "title": "N-BOMes",
@@ -271,172 +373,110 @@
     {
      "passage": 4,
      "where": "Mixing N-BOMes with other drugs / How does it make you feel?",
-     "quote": "The main effects of taking hallucinogens, like N-Bomb, are: Time and movement can appear to speed up and slow down. Colour, sound and objects can get distorted and you can experience double vision.",
-     "text": "The main effects of taking N-Bomb include time and movement appearing to speed up and slow down, and distortions of colour, sound and objects.",
-     "id": "F8",
-     "second_hand": ""
-    },
-    {
-     "passage": 6,
-     "where": "Mixing N-BOMes with other drugs / Physical health risks",
-     "quote": "Physical health risks include feeling sick and nauseous, and body tremors and shaking.",
-     "text": "Physical health risks of N-Bombs include feeling sick and nauseous, and body tremors and shaking.",
-     "id": "F9",
-     "second_hand": ""
-    },
-    {
-     "passage": 6,
-     "where": "Mixing N-BOMes with other drugs / Physical health risks",
-     "quote": "Increased heart rate and blood pressure, which can put pressure on your heart and circulation system and in extreme cases can lead to heart failure.",
-     "text": "N-Bombs can cause increased heart rate and blood pressure, putting pressure on the heart and circulation system and leading to heart failure in extreme cases.",
+     "quote": "N-Bombs (members of the NBOMe family of drugs) are powerful hallucinogens, similar to LSD, which means it changes the way you see objects and reality.",
+     "text": "N-Bombs are powerful hallucinogens similar to LSD that alter the perception of objects and reality.",
      "id": "F10",
      "second_hand": ""
-    }
-   ],
-   "limits": [
+    },
     {
-     "passage": 4,
-     "where": "Mixing N-BOMes with other drugs / How does it make you feel?",
-     "quote": "Trips can be good or bad, but until you take it you don’t know how it will affect you – and once you’re on a trip you can't stop it.",
-     "text": "Until you take an N-Bomb you do not know how it will affect you, and once on a trip you cannot stop it.",
-     "id": "L2",
+     "passage": 6,
+     "where": "Mixing N-BOMes with other drugs / Physical health risks",
+     "quote": "Doctors who have treated people who have taken N-Bombs have reported the following common effects/risks: Increased heart rate and blood pressure, which can put pressure on your heart and circulation system and in extreme cases can lead to heart failure.",
+     "text": "Doctors have reported that N-Bombs can cause increased heart rate and blood pressure, which may lead to heart failure in extreme cases.",
+     "id": "F11",
+     "second_hand": ""
+    },
+    {
+     "passage": 7,
+     "where": "Mixing N-BOMes with other drugs / Mental health risks",
+     "quote": "Doctors who have treated people who have taken N-Bombs have reported the following common effects/risks: Feelings of confusion and paranoia. Insomnia, this is where someone finds it very hard to fall asleep or to stay asleep for a normal amount of time. Agitation and aggression.",
+     "text": "Doctors have reported that N-Bombs can cause confusion, paranoia, insomnia, agitation, and aggression.",
+     "id": "F12",
      "second_hand": ""
     }
    ],
+   "limits": [],
    "tag": "D"
   }
  ],
  "parts": [
   {
    "part": "short",
-   "text": "NBOMes are psychedelics that can affect senses, thinking, and emotions. They are highly toxic and have been linked to severe reactions and deaths.",
+   "text": "NBOMes are powerful hallucinogens similar to LSD that change the way people see objects and reality. They are highly toxic, and their use has been linked to severe reactions, including deaths.",
    "uses": [
-    "F6",
-    "F3"
+    "F10",
+    "F1",
+    "F5"
    ],
    "rests_on": [
     {
-     "label": "F6",
-     "ref": "adf_nbomes",
-     "where": "What are NBOMes?",
-     "quote": "NBOMes (N-methoxybenzyl) are a group of psychedelics, which means they can affect all the senses, impacting a person’s thinking, sense of time and emotions. Psychedelics can also cause a person to hallucinate",
-     "sha": "4858323718ac20ad"
+     "label": "F10",
+     "ref": "frank_n-bomb",
+     "where": "Mixing N-BOMes with other drugs / How does it make you feel?",
+     "quote": "N-Bombs (members of the NBOMe family of drugs) are powerful hallucinogens, similar to LSD, which means it changes the way you see objects and reality.",
+     "sha": "f3ca758e9ccb254e"
     },
     {
-     "label": "F3",
+     "label": "F1",
      "ref": "zawilska_2020",
      "where": "Concluding Remarks",
      "quote": "NBOMe drugs are highly toxic and their intake has been associated with severe adverse reactions including deaths.",
      "sha": "f912a372fcb1a3d8"
+    },
+    {
+     "label": "F5",
+     "ref": "weaver_2015",
+     "where": "Abstract",
+     "quote": "Acute toxicity is common and often manifests with a constellation of psychiatric and medical effects, which may be severe (e.g., anxiety, agitation, psychosis, and tachycardia), and multiple deaths have been reported with each of these types of designer drugs.",
+     "sha": "50868605d8931f07"
     }
    ]
   },
   {
    "part": "but",
-   "text": "This rests on 1 review and 2 official pages.",
+   "text": "NBOMes can affect everyone differently, depending on body size, health, whether the person is used to taking them, other drugs taken at the same time, the amount, and the strength, which varies from batch to batch.",
    "uses": [
-    "DA",
-    "F6",
     "F8"
    ],
-   "fixed": true,
    "rests_on": [
     {
-     "label": "DA",
-     "ref": "zawilska_2020",
-     "where": "Abstract",
-     "quote": "Recently, a new class of psychedelic compounds named NBOMe (or 25X-NBOMe) has appeared on the illegal drug market.",
-     "sha": "fa3fa31f73c04eda"
-    },
-    {
-     "label": "F6",
-     "ref": "adf_nbomes",
-     "where": "What are NBOMes?",
-     "quote": "NBOMes (N-methoxybenzyl) are a group of psychedelics, which means they can affect all the senses, impacting a person’s thinking, sense of time and emotions. Psychedelics can also cause a person to hallucinate",
-     "sha": "4858323718ac20ad"
-    },
-    {
      "label": "F8",
-     "ref": "frank_n-bomb",
-     "where": "Mixing N-BOMes with other drugs / How does it make you feel?",
-     "quote": "The main effects of taking hallucinogens, like N-Bomb, are: Time and movement can appear to speed up and slow down. Colour, sound and objects can get distorted and you can experience double vision.",
-     "sha": "f3ca758e9ccb254e"
+     "ref": "adf_nbomes",
+     "where": "Effects of NBOMes",
+     "quote": "NBOMes can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the type of NBOMe; the strength of the drug (varies from batch to batch); the environment (where the drug is taken).",
+     "sha": "c653b136df9db9b4"
     }
    ]
   },
   {
-   "part": "how1",
-   "text": "FRANK says N-Bombs can make time and movement seem to speed up or slow down, and distort colour, sound, and objects.",
-   "uses": [
-    "F8"
-   ],
-   "rests_on": [
-    {
-     "label": "F8",
-     "ref": "frank_n-bomb",
-     "where": "Mixing N-BOMes with other drugs / How does it make you feel?",
-     "quote": "The main effects of taking hallucinogens, like N-Bomb, are: Time and movement can appear to speed up and slow down. Colour, sound and objects can get distorted and you can experience double vision.",
-     "sha": "f3ca758e9ccb254e"
-    }
-   ],
-   "quote": "like N-Bomb, are: Time and movement can appear to speed up and slow down",
-   "quote_ref": "frank_n-bomb"
-  },
-  {
    "part": "how2",
-   "text": "FRANK says physical risks include feeling sick, body tremors, and shaking. It also says they can raise heart rate and blood pressure, which can lead to heart failure in extreme cases.",
+   "text": "A review of published literature and official reports linked NBOMe drugs to severe reactions, including deaths.",
    "uses": [
-    "F9",
-    "F10"
+    "DA",
+    "F1"
    ],
    "rests_on": [
     {
-     "label": "F9",
-     "ref": "frank_n-bomb",
-     "where": "Mixing N-BOMes with other drugs / Physical health risks",
-     "quote": "Physical health risks include feeling sick and nauseous, and body tremors and shaking.",
-     "sha": "fd3ebc04ef47a768"
+     "label": "DA",
+     "ref": "zawilska_2020",
+     "where": "Methods",
+     "quote": "This literature review was based on an exhaustive search of PubMed (U.S. National Library of Medicine) that used “NBOMe” and each of the compound names listed in as keywords.",
+     "sha": "7e23a4575821aa47"
     },
     {
-     "label": "F10",
-     "ref": "frank_n-bomb",
-     "where": "Mixing N-BOMes with other drugs / Physical health risks",
-     "quote": "Increased heart rate and blood pressure, which can put pressure on your heart and circulation system and in extreme cases can lead to heart failure.",
-     "sha": "fd3ebc04ef47a768"
+     "label": "F1",
+     "ref": "zawilska_2020",
+     "where": "Concluding Remarks",
+     "quote": "NBOMe drugs are highly toxic and their intake has been associated with severe adverse reactions including deaths.",
+     "sha": "f912a372fcb1a3d8"
     }
    ],
-   "quote": "Physical health risks include feeling sick and nauseous, and body tremors and shaking",
-   "quote_ref": "frank_n-bomb"
-  },
-  {
-   "part": "how3",
-   "text": "Australia's Alcohol and Drug Foundation says NBOMes can affect everyone differently based on size, weight, health, other drugs, amount, type, strength, and environment.",
-   "uses": [
-    "F6",
-    "F7"
-   ],
-   "rests_on": [
-    {
-     "label": "F6",
-     "ref": "adf_nbomes",
-     "where": "What are NBOMes?",
-     "quote": "NBOMes (N-methoxybenzyl) are a group of psychedelics, which means they can affect all the senses, impacting a person’s thinking, sense of time and emotions. Psychedelics can also cause a person to hallucinate",
-     "sha": "4858323718ac20ad"
-    },
-    {
-     "label": "F7",
-     "ref": "adf_nbomes",
-     "where": "Effects of NBOMes",
-     "quote": "NBOMes can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the type of NBOMe; the strength of the drug (varies from batch to batch); the environment",
-     "sha": "c653b136df9db9b4"
-    }
-   ],
-   "quote": "NBOMes (N-methoxybenzyl) are a group of psychedelics, which means they can affect all the senses",
-   "quote_ref": "adf_nbomes"
+   "quote": "highly toxic and their intake has been associated with severe adverse reactions including deaths",
+   "quote_ref": "zawilska_2020"
   }
  ],
- "complete": true,
- "missing": "",
+ "complete": false,
+ "missing": "No study shows how often serious reactions happen in people who use NBOMes.",
  "wanted": [
   {
    "doi": "10.1007/7854_2016_64",
@@ -461,7 +501,16 @@
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-21",
+   "lane": 19,
+   "status": "none",
+   "why": "about dying: written, but it does not meet the stricter bar for such an answer (no further reader read it): no answer yet",
+   "short": "NBOMes are psychedelics that can affect senses, thinking, and emotions. They are highly toxic and have been linked to severe reactions and deaths.",
+   "complete": true
+  }
+ ],
  "looked": [
   {
    "title": "NBOMes-Highly Potent and Toxic Alternatives of LSD",
@@ -469,45 +518,20 @@
    "kind": "review",
    "at": "10.3389/fnins.2020.00078",
    "kept": 3,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "In a survey of 148 NBOMe intoxication cases, 40.5% reported hallucinations/delusions, 8.8% had single‑episode seizures, and 50.0% required benzodiazepine administration, higher than the corresponding ",
-     "quote": "They reported higher numbers of hallucinations/delusions, single-episode seizures, and benzodiazepine administration in NBOMe exposures (40.5, 8.8, and 50.0%, respectively) than those of 2C exposures ",
-     "why": "a number of the sentence is not in its quote"
-    },
-    {
-     "kind": "limit",
-     "text": "Detection of NBOMes in biological materials is limited by the need for highly sensitive and specific analytical methods.",
-     "quote": "Only sensitive and specific analytical methods can be used for the detection, identification, and determination of NBOMes in biological materials.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "limit",
-     "text": "Information on NBOMe use is limited, relying mainly on user websites and clinical case reports, which may not fully represent real‑world patterns.",
-     "quote": "According to the limited information available from user websites and clinical case reports, NBOMes have been sold as a ‘legal’ alternative to LSD (“legal LSD”) or as LSD due to the very potent psyche",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Designer drugs 2015: assessment and management",
    "read": "full",
    "kind": "other",
    "at": "10.1186/s13722-015-0024-7",
-   "kept": 2,
+   "kept": 3,
    "thrown": [
     {
      "kind": "text",
-     "text": "An assessment of designer drugs and their management",
+     "text": "An overview of designer drugs including synthetic hallucinogens",
      "quote": "Recent designer drugs, also known as “legal highs,” include substituted cathinones ... and synthetic hallucinogens (25I-NBOMe, or N-bomb).",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "Young adults are the primary users, but trends are changing rapidly; use has become popular among members of the military.",
-     "why": "no sentence"
     }
    ]
   },
@@ -516,7 +540,7 @@
    "read": "page",
    "kind": "official",
    "at": "https://adf.org.au/drug-facts/nbomes/",
-   "kept": 2,
+   "kept": 3,
    "thrown": []
   },
   {
@@ -525,365 +549,103 @@
    "kind": "official",
    "at": "https://www.talktofrank.com/drug/n-bomb",
    "kept": 3,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Physical health risks of N-Bombs include nausea, tremors, shaking, seizures, and high body temperature.",
+     "quote": "Physical health risks include feeling sick and nauseous, and body tremors and shaking. Some people might have seizures and a fever or high body temperature.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "The effects of taking N-Bombs are unpredictable and cannot be stopped once they begin.",
+     "quote": "Trips can be good or bad, but until you take it you don’t know how it will affect you – and once you’re on a trip you can't stop it.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "It is not possible to be certain that the substance purchased is actually what it is claimed to be.",
+     "quote": "However, with drugs like N-Bombs, you can never really be sure what you're buying contains what it says it does.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   }
  ],
  "plan": {
   "short": [
-   "F6",
-   "F3"
+   "F10",
+   "F1",
+   "F5"
   ],
   "direct": "",
-  "but": [],
+  "but": [
+   "F8"
+  ],
   "how": [
    [
-    "F8",
-    "F9",
     "F10"
    ],
    [
-    "F6",
-    "F7"
-   ],
-   [
     "DA",
-    "F2",
-    "F3"
+    "F1"
    ],
    [
-    "F5",
-    "F4"
+    "F5"
    ]
   ],
-  "unanswered": "long‑term health effects"
+  "unanswered": "long‑term effects"
  },
+ "dropped": [
+  {
+   "try": 2,
+   "part": "how1",
+   "text": "NBOMes are powerful hallucinogens, similar to LSD, that change the way people see objects and reality.",
+   "rests_on": [
+    {
+     "label": "F10",
+     "ref": "frank_n-bomb",
+     "where": "Mixing N-BOMes with other drugs / How does it make you feel?",
+     "quote": "N-Bombs (members of the NBOMe family of drugs) are powerful hallucinogens, similar to LSD, which means it changes the way you see objects and reality.",
+     "sha": "f3ca758e9ccb254e"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 16 words of the short answer (“nbomes are powerful hallucinogens similar to lsd that change”): each line of How adds "
+  },
+  {
+   "try": 2,
+   "part": "how3",
+   "text": "In a review of designer drugs, severe anxiety, agitation, psychosis and a fast heartbeat were reported, and multiple deaths were reported with each type of designer drug.",
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "weaver_2015",
+     "where": "Abstract",
+     "quote": "Acute toxicity is common and often manifests with a constellation of psychiatric and medical effects, which may be severe (e.g., anxiety, agitation, psychosis, and tachycardia), and multiple deaths have been reported with each of these types of designer drugs.",
+     "sha": "50868605d8931f07"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage says the effects may be severe and gives anxiety, agitation, psychosis and tachycardia as examples; it does not say those effects were themselves severe."
+  }
+ ],
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.9513,
-   "but": 0.0275,
-   "how1": 0.9642,
-   "how2": 0.9206,
-   "how3": 0.4805,
-   "how4": 0.3064
+   "short": 0.9613,
+   "but": 0.5157,
+   "how2": 0.8327,
+   "how3": 0.1676
   },
   "scores_quotes_alone": {
-   "short": 0.805,
-   "but": 0.0081,
-   "how1": 0.543,
-   "how2": 0.4419,
-   "how3": 0.2268,
-   "how4": 0.2564
+   "short": 0.6862,
+   "but": 0.5205,
+   "how2": 0.027,
+   "how3": 0.6213
   }
  },
- "tries": [
-  {
-   "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Australia's Alcohol and Drug Foundation says NBOMes are psychedelics that can affect senses and cause hallucinations. A 2020 review says they are highly toxic and linked to deaths.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "adf_nbomes",
-       "where": "What are NBOMes?",
-       "quote": "NBOMes (N-methoxybenzyl) are a group of psychedelics, which means they can affect all the senses, impacting a person’s thinking, sense of time and emotions. Psychedelics can also cause a person to hallucinate",
-       "sha": "4858323718ac20ad"
-      },
-      {
-       "label": "F3",
-       "ref": "zawilska_2020",
-       "where": "Concluding Remarks",
-       "quote": "NBOMe drugs are highly toxic and their intake has been associated with severe adverse reactions including deaths.",
-       "sha": "f912a372fcb1a3d8"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "The 2020 review is a literature review of reports, not a study of specific people, so it cannot show how often these effects happen.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "zawilska_2020",
-       "where": "Abstract",
-       "quote": "Recently, a new class of psychedelic compounds named NBOMe (or 25X-NBOMe) has appeared on the illegal drug market.",
-       "sha": "fa3fa31f73c04eda"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not state that the 2020 review is a literature review of reports nor that it cannot show how often effects happen."
-    },
-    {
-     "part": "how1",
-     "text": "FRANK says N-Bombs can make time and movement seem to speed up or slow down, and distort colour, sound, and objects.",
-     "rests_on": [
-      {
-       "label": "F8",
-       "ref": "frank_n-bomb",
-       "where": "Mixing N-BOMes with other drugs / How does it make you feel?",
-       "quote": "The main effects of taking hallucinogens, like N-Bomb, are: Time and movement can appear to speed up and slow down. Colour, sound and objects can get distorted and you can experience double vision.",
-       "sha": "f3ca758e9ccb254e"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "FRANK says physical risks include feeling sick, body tremors, and shaking. It also says they can raise heart rate and blood pressure, which can lead to heart failure in extreme cases.",
-     "rests_on": [
-      {
-       "label": "F9",
-       "ref": "frank_n-bomb",
-       "where": "Mixing N-BOMes with other drugs / Physical health risks",
-       "quote": "Physical health risks include feeling sick and nauseous, and body tremors and shaking.",
-       "sha": "fd3ebc04ef47a768"
-      },
-      {
-       "label": "F10",
-       "ref": "frank_n-bomb",
-       "where": "Mixing N-BOMes with other drugs / Physical health risks",
-       "quote": "Increased heart rate and blood pressure, which can put pressure on your heart and circulation system and in extreme cases can lead to heart failure.",
-       "sha": "fd3ebc04ef47a768"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "Australia's Alcohol and Drug Foundation says NBOMes can affect everyone differently based on size, weight, health, other drugs, amount, type, strength, and environment.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "adf_nbomes",
-       "where": "What are NBOMes?",
-       "quote": "NBOMes (N-methoxybenzyl) are a group of psychedelics, which means they can affect all the senses, impacting a person’s thinking, sense of time and emotions. Psychedelics can also cause a person to hallucinate",
-       "sha": "4858323718ac20ad"
-      },
-      {
-       "label": "F7",
-       "ref": "adf_nbomes",
-       "where": "Effects of NBOMes",
-       "quote": "NBOMes can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the type of NBOMe; the strength of the drug (varies from batch to batch); the environment",
-       "sha": "c653b136df9db9b4"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how4",
-     "text": "A 2020 review of literature says common effects include hallucinations, confusion, anxiety, seizures, and high blood pressure. It says the drugs are highly toxic and linked to deaths.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "zawilska_2020",
-       "where": "Abstract",
-       "quote": "Recently, a new class of psychedelic compounds named NBOMe (or 25X-NBOMe) has appeared on the illegal drug market.",
-       "sha": "fa3fa31f73c04eda"
-      },
-      {
-       "label": "F2",
-       "ref": "zawilska_2020",
-       "where": "Abstract",
-       "quote": "Commonly observed adverse effects include visual and auditory hallucinations, confusion, anxiety, panic and fear, agitation, uncontrollable violent behavior, seizures, excited delirium, and sympathomimetic signs such mydriasis, tachycardia, hypertension, hyperthermia, and diaphoresis.",
-       "sha": "fa3fa31f73c04eda"
-      },
-      {
-       "label": "F3",
-       "ref": "zawilska_2020",
-       "where": "Concluding Remarks",
-       "quote": "NBOMe drugs are highly toxic and their intake has been associated with severe adverse reactions including deaths.",
-       "sha": "f912a372fcb1a3d8"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "NBOMes are psychedelics that can affect senses, thinking, and emotions. They are highly toxic and have been linked to severe reactions and deaths.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "adf_nbomes",
-       "where": "What are NBOMes?",
-       "quote": "NBOMes (N-methoxybenzyl) are a group of psychedelics, which means they can affect all the senses, impacting a person’s thinking, sense of time and emotions. Psychedelics can also cause a person to hallucinate",
-       "sha": "4858323718ac20ad"
-      },
-      {
-       "label": "F3",
-       "ref": "zawilska_2020",
-       "where": "Concluding Remarks",
-       "quote": "NBOMe drugs are highly toxic and their intake has been associated with severe adverse reactions including deaths.",
-       "sha": "f912a372fcb1a3d8"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "The 2020 source is a review of literature, not a study of specific people, so it does not show how often these effects happen.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "zawilska_2020",
-       "where": "Abstract",
-       "quote": "Recently, a new class of psychedelic compounds named NBOMe (or 25X-NBOMe) has appeared on the illegal drug market.",
-       "sha": "fa3fa31f73c04eda"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "Passages do not state that the 2020 source is a review of literature nor that it fails to show frequency of effects"
-    },
-    {
-     "part": "how1",
-     "text": "FRANK says N-Bombs can make time and movement seem to speed up or slow down, and distort colour, sound, and objects.",
-     "rests_on": [
-      {
-       "label": "F8",
-       "ref": "frank_n-bomb",
-       "where": "Mixing N-BOMes with other drugs / How does it make you feel?",
-       "quote": "The main effects of taking hallucinogens, like N-Bomb, are: Time and movement can appear to speed up and slow down. Colour, sound and objects can get distorted and you can experience double vision.",
-       "sha": "f3ca758e9ccb254e"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "FRANK lists physical risks like feeling sick, body tremors, and shaking. It also says they can raise heart rate and blood pressure, which can lead to heart failure in extreme cases.",
-     "rests_on": [
-      {
-       "label": "F9",
-       "ref": "frank_n-bomb",
-       "where": "Mixing N-BOMes with other drugs / Physical health risks",
-       "quote": "Physical health risks include feeling sick and nauseous, and body tremors and shaking.",
-       "sha": "fd3ebc04ef47a768"
-      },
-      {
-       "label": "F10",
-       "ref": "frank_n-bomb",
-       "where": "Mixing N-BOMes with other drugs / Physical health risks",
-       "quote": "Increased heart rate and blood pressure, which can put pressure on your heart and circulation system and in extreme cases can lead to heart failure.",
-       "sha": "fd3ebc04ef47a768"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "Australia's Alcohol and Drug Foundation says NBOMes can affect everyone differently based on size, weight, health, other drugs, amount, type, strength, and environment.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "adf_nbomes",
-       "where": "What are NBOMes?",
-       "quote": "NBOMes (N-methoxybenzyl) are a group of psychedelics, which means they can affect all the senses, impacting a person’s thinking, sense of time and emotions. Psychedelics can also cause a person to hallucinate",
-       "sha": "4858323718ac20ad"
-      },
-      {
-       "label": "F7",
-       "ref": "adf_nbomes",
-       "where": "Effects of NBOMes",
-       "quote": "NBOMes can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the type of NBOMe; the strength of the drug (varies from batch to batch); the environment",
-       "sha": "c653b136df9db9b4"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how4",
-     "text": "A 2020 review of literature says common effects include hallucinations, confusion, anxiety, seizures, and high blood pressure. It notes the drugs are highly toxic and linked to deaths.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "zawilska_2020",
-       "where": "Abstract",
-       "quote": "Recently, a new class of psychedelic compounds named NBOMe (or 25X-NBOMe) has appeared on the illegal drug market.",
-       "sha": "fa3fa31f73c04eda"
-      },
-      {
-       "label": "F2",
-       "ref": "zawilska_2020",
-       "where": "Abstract",
-       "quote": "Commonly observed adverse effects include visual and auditory hallucinations, confusion, anxiety, panic and fear, agitation, uncontrollable violent behavior, seizures, excited delirium, and sympathomimetic signs such mydriasis, tachycardia, hypertension, hyperthermia, and diaphoresis.",
-       "sha": "fa3fa31f73c04eda"
-      },
-      {
-       "label": "F3",
-       "ref": "zawilska_2020",
-       "where": "Concluding Remarks",
-       "quote": "NBOMe drugs are highly toxic and their intake has been associated with severe adverse reactions including deaths.",
-       "sha": "f912a372fcb1a3d8"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "Passages do not describe the 2020 source as a review of literature"
-    }
-   ]
-  }
- ],
- "dropped": [
-  {
-   "try": 3,
-   "part": "but",
-   "text": "The 2020 source is a review of literature, not a study of specific people, so it does not show how often these effects happen.",
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "zawilska_2020",
-     "where": "Abstract",
-     "quote": "Recently, a new class of psychedelic compounds named NBOMe (or 25X-NBOMe) has appeared on the illegal drug market.",
-     "sha": "fa3fa31f73c04eda"
-    }
-   ],
-   "by": "the second reader",
-   "said": "Passages do not state that the 2020 source is a review of literature nor that it cannot show frequency of effects"
-  },
-  {
-   "try": 3,
-   "part": "how4",
-   "text": "A 2020 review of literature says common effects include hallucinations, confusion, anxiety, seizures, and high blood pressure. It says NBOMes are highly toxic and linked to deaths.",
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "zawilska_2020",
-     "where": "Abstract",
-     "quote": "Recently, a new class of psychedelic compounds named NBOMe (or 25X-NBOMe) has appeared on the illegal drug market.",
-     "sha": "fa3fa31f73c04eda"
-    },
-    {
-     "label": "F2",
-     "ref": "zawilska_2020",
-     "where": "Abstract",
-     "quote": "Commonly observed adverse effects include visual and auditory hallucinations, confusion, anxiety, panic and fear, agitation, uncontrollable violent behavior, seizures, excited delirium, and sympathomimetic signs such mydriasis, tachycardia, hypertension, hyperthermia, and diaphoresis.",
-     "sha": "fa3fa31f73c04eda"
-    },
-    {
-     "label": "F3",
-     "ref": "zawilska_2020",
-     "where": "Concluding Remarks",
-     "quote": "NBOMe drugs are highly toxic and their intake has been associated with severe adverse reactions including deaths.",
-     "sha": "f912a372fcb1a3d8"
-    }
-   ],
-   "by": "the second reader",
-   "said": "Passages do not describe the 2020 source as a review of literature; only the effects and toxicity are mentioned"
-  }
- ],
  "stakes": "dying",
  "with_checked": {
   "differs": [],
