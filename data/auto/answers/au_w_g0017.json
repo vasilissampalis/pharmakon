@@ -17,42 +17,36 @@
  "made": {
   "on": "2026-11-30",
   "models": {
-   "reader": "gemini:gemini-3.1-flash-lite",
-   "writer": "gemini:gemma-4-26b-a4b-it",
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
    "checker": "groq:openai/gpt-oss-120b",
-   "planner": "gemini:gemma-4-31b-it",
+   "planner": "groq:openai/gpt-oss-120b",
    "also1": "gemini:gemini-3.5-flash-lite",
    "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "46438600277",
-  "read_by": {
-   "gemini-3.1-flash-lite": 3,
-   "gemini-3.5-flash-lite": 3,
-   "gpt-oss-20b": 2
-  },
-  "read_seconds": 55,
+  "run": "46445066366",
+  "read_seconds": 43,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 366
+  "seconds": 175
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 1: a second reader did not accept short (the word it opens with (“Yes”) is not the answer the passages bear out: The question asks for how long quetiapine stays in the body and whether it can be detected in drug tests. A single word “Yes” does not address either component, so it i). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
-  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "2 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.51, but 0.97, how1 0.96, how2 0.37",
-  "check": "not accepted at try 1: a second reader did not accept short (the word it opens with (“Yes”) is not the answer the passages bear out: The question asks for how long quetiapine stays in the body and whether it can be detected in drug tests. A single word “Yes” does not address either component, so it i). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
-  "writer": "try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 7166) try 3: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8025)"
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes, quetiapine can be found in drug tests. In 25 specimens, 23 were positive for quetiapine, and the typical half-life [the time it takes for the amount of drug in the body to reduce by half] was estimated at 16.5 hours”: the word it opens with (“Yes”) is not the answer the passag",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.24, but 0.66, how2 0.16",
+  "check": "short: NOT accepted: The passage reports a 16.5 h half‑life in overdose, but does not state that quetiapine itself can be detected in urine drug tests; it only describes quetiapine metabolites interfering with norbuprenorphine assays.; but: accepted; how2: accepted",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how1: it repeats 8 words of the short answer (“in cases of taking too much quetiapine the”): each line of How adds something the s)"
  },
  "sources": [
   {
@@ -119,23 +113,15 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "A structured literature review and analysis were conducted to assess the relationship between the kinetic and dynamic profiles in acute quetiapine intoxication.",
-    "text": "structured literature review and analysis of acute quetiapine ingestion cases"
+    "text": "structured literature review and analysis of acute quetiapine intoxication cases"
    },
    "findings": [
     {
      "passage": 1,
      "where": "Abstract",
      "quote": "The typical half-life was estimated to be 16.5 h, significantly longer than at therapeutic doses.",
-     "text": "The typical half-life was estimated to be 16.5 h, significantly longer than at therapeutic doses.",
+     "text": "The typical half-life was estimated to be 16.5 h in acute intoxication events, which is significantly longer than at therapeutic doses.",
      "id": "F1",
-     "second_hand": ""
-    },
-    {
-     "passage": 43,
-     "where": "3. Analysis of Published Cases of Acute Quetiapine Intoxication › 3.2. Results and Discussion › 3.2.1. Dose–Concentration Correlation",
-     "quote": "The cmax of 10.2 µmol/L was reached 62 h post-admission, and the concentrations were still elevated after 80 h.",
-     "text": "In one case, the cmax of 10.2 µmol/L was reached 62 h post-admission, and the concentrations were still elevated after 80 h.",
-     "id": "F2",
      "second_hand": ""
     }
    ],
@@ -229,44 +215,19 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "Here, we present the study of four quetiapine metabolites found to have significant direct or potential interferences in norbuprenorphine quantitation.",
-    "text": "a study of four quetiapine metabolites found in patient specimens"
+    "text": "A study of four quetiapine metabolites found to have significant direct or potential interferences in norbuprenorphine quantitation in urine specimens."
    },
    "findings": [
     {
      "passage": 1,
      "where": "Abstract",
      "quote": "Upon investigation, the interferences were correlated with prescribed quetiapine (Seroquel, Seroquel XR), a second-generation antipsychotic medication approved for the treatment of schizophrenia, bipolar disorder and more recently as an adjunct treatment for major depressive disorder.",
-     "text": "The interferences were correlated with prescribed quetiapine (Seroquel, Seroquel XR), a second-generation antipsychotic medication approved for the treatment of schizophrenia, bipolar disorder and more recently as an adjunct treatment for major depressive disorder.",
-     "id": "F3",
-     "second_hand": ""
-    },
-    {
-     "passage": 20,
-     "where": "Results and Discussion",
-     "quote": "Of the 25 specimens analyzed, 23 were positive for quetiapine.",
-     "text": "Of the 25 specimens analyzed, 23 were positive for quetiapine.",
-     "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 20,
-     "where": "Results and Discussion",
-     "quote": "Additionally, 22 patient specimens that tested positive for quetiapine but had no buprenorphine medication history were analyzed by the buprenorphine confirmation method. As expected, buprenorphine and naloxone were negative for all 22 samples, but norbuprenorphine-like peaks similar to those shown in were observed in all cases.",
-     "text": "Patient specimens that tested positive for quetiapine but had no buprenorphine medication history tested negative for buprenorphine and naloxone, but norbuprenorphine-like peaks were observed in all cases.",
-     "id": "F5",
+     "text": "The observed urine drug testing interferences were correlated with prescribed quetiapine, an antipsychotic medication.",
+     "id": "F2",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 23,
-     "where": "Results and Discussion",
-     "quote": "Quetiapine metabolites with accurate mass of m/z 414.1482 were not commercially available; therefore, to characterize the unknown metabolites, quetiapine, 7-hydroxyquetiapine, quetiapine acid and quetiapine sulfoxide standards were used. As such, identification of the unknown metabolites could be proposed but not confirmed.",
-     "text": "Because quetiapine metabolites with an accurate mass of m/z 414.1482 were not commercially available, identification of the unknown metabolites could be proposed but not confirmed.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "B"
   }
  ],
@@ -321,6 +282,14 @@
    "why": "no draft passed: the form was wrong: no JSON",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-30",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 1: a second reader did not accept short (the word it opens with (“Yes”) is not the answer the passages bear out: The question asks for how long quetiapine stays in the body and whether it can be detected in drug tests. A single word “Yes” does not address either component, so it i). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -330,7 +299,14 @@
    "kind": "review",
    "at": "10.3389/fpsyt.2026.1887284",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "A systematic review and meta-analysis of randomized controlled trials comparing quetiapine versus other atypical antipsychotics for behavioral and psychological symptoms of dementia in Alzheimer's dis",
+     "quote": "A systematic search of PubMed, Embase, Cochrane Library, Web of Science, CNKI, and WanFang databases was conducted up to March 15, 2024, for randomized controlled trials (RCTs).",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "The Added Value of Liquid Antipsychotics: The Case of Quetiapine",
@@ -346,35 +322,35 @@
    "kind": "review",
    "at": "10.7759/cureus.86258",
    "kept": 0,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "Clinicians are often hesitant to use once-a-day formulations because missing a single dose of the extended-release version results in missing the entire daily dose.",
-     "quote": "However, clinicians are often hesitant to use once-a-day formulations. There is a concern that if a single XR dose administration is missed, 100% of the daily dose is missed.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Acute Quetiapine Intoxication: Relationship Between Ingested Dose, Serum Concentration and Clinical Presentation-Structured Literature Review and Analysis",
    "read": "full",
    "kind": "review",
    "at": "10.3390/jox14040085",
-   "kept": 2,
-   "thrown": []
+   "kept": 1,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "In one case of a 39-year-old female patient who ingested 30 g of quetiapine, the maximum concentration was reached 62 h post-admission, and concentrations were still elevated after 80 h.",
+     "quote": "The cmax of 10.2 µmol/L was reached 62 h post-admission, and the concentrations were still elevated after 80 h.",
+     "why": "a number of the sentence is not in its quote"
+    }
+   ]
   },
   {
    "title": "Norbuprenorphine Interferences in Urine Drug Testing LC-MS-MS Confirmation Methods from Quetiapine Metabolites",
    "read": "full",
    "kind": "other",
    "at": "10.1093/jat/bkab113",
-   "kept": 3,
+   "kept": 1,
    "thrown": [
     {
-     "kind": "finding",
-     "text": "Four quetiapine metabolites can potentially interfere with norbuprenorphine urine drug testing by LC-MS-MS.",
-     "quote": "In this study, we investigated and proposed identifications for four quetiapine metabolites that can potentially interfere with norbuprenorphine urine drug testing by LC–MS-MS.",
-     "why": "it says what the source set out to do or looked at, not what it found"
+     "kind": "limit",
+     "text": "",
+     "quote": "Quetiapine metabolites with accurate mass of m/z 414.1482 were not commercially available; therefore, to characterize the unknown metabolites, quetiapine, 7-hydroxyquetiapine, quetiapine acid and quet",
+     "why": "no sentence"
     }
    ]
   },
@@ -406,22 +382,20 @@
  "plan": {
   "short": [
    "F1",
-   "F4"
+   "F2"
   ],
-  "direct": "Yes",
+  "direct": "",
   "but": [
-   "F1"
+   "F2"
   ],
   "how": [
    [
     "DA",
-    "F1",
-    "F2"
+    "F1"
    ],
    [
     "DB",
-    "F4",
-    "F5"
+    "F2"
    ]
   ],
   "unanswered": "other antipsychotics"
@@ -431,16 +405,14 @@
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.5125,
-   "but": 0.9718,
-   "how1": 0.9624,
-   "how2": 0.3654
+   "short": 0.2436,
+   "but": 0.6585,
+   "how2": 0.1616
   },
   "scores_quotes_alone": {
-   "short": 0.4966,
-   "but": 0.5985,
-   "how1": 0.8037,
-   "how2": 0.9204
+   "short": 0.0788,
+   "but": 0.9738,
+   "how2": 0.04
   }
  },
  "tries": [
@@ -450,7 +422,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, quetiapine can be found in drug tests. In 25 specimens, 23 were positive for quetiapine, and the typical half-life [the time it takes for the amount of drug in the body to reduce by half] was estimated at 16.5 hours.",
+     "text": "In acute overdose cases, quetiapine's half-life was 16.5 hours. Its breakdown products can interfere with urine tests for other drugs.",
      "rests_on": [
       {
        "label": "F1",
@@ -460,34 +432,36 @@
        "sha": "1b95ad3655b9da9b"
       },
       {
-       "label": "F4",
+       "label": "F2",
        "ref": "muozmuoz_2022",
-       "where": "Results and Discussion",
-       "quote": "Of the 25 specimens analyzed, 23 were positive for quetiapine.",
-       "sha": "877e26097bce48e4"
+       "where": "Abstract",
+       "quote": "Upon investigation, the interferences were correlated with prescribed quetiapine (Seroquel, Seroquel XR), a second-generation antipsychotic medication approved for the treatment of schizophrenia, bipolar disorder and more recently as an adjunct treatment for major depressive disorder.",
+       "sha": "27f36ccd0778e44c"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The question asks for how long quetiapine stays in the body and whether it can be detected in drug tests. A single word “Yes” does not address either component, so it i"
+     "said": "The clause \"breakdown products can interfere with urine tests for other drugs\" overgeneralizes; the passage only reports interference with norbuprenorphine, not with multiple other drugs."
     },
     {
      "part": "but",
-     "text": "The 16.5 hour half-life was estimated to be longer than when the drug is taken at therapeutic [standard treatment] doses.",
+     "text": "The test interference was linked to prescribed quetiapine, not necessarily to drug use or overdose.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "dobravcverbi_2024",
+       "label": "F2",
+       "ref": "muozmuoz_2022",
        "where": "Abstract",
-       "quote": "The typical half-life was estimated to be 16.5 h, significantly longer than at therapeutic doses.",
-       "sha": "1b95ad3655b9da9b"
+       "quote": "Upon investigation, the interferences were correlated with prescribed quetiapine (Seroquel, Seroquel XR), a second-generation antipsychotic medication approved for the treatment of schizophrenia, bipolar disorder and more recently as an adjunct treatment for major depressive disorder.",
+       "sha": "27f36ccd0778e44c"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The phrase \"not necessarily to drug use or overdose\" is not stated in the passage; the passage only links interference to prescribed quetiapine without commenting on drug use or overdose."
     },
     {
      "part": "how1",
-     "text": "In a review of acute ingestion cases, the typical half-life was estimated at 16.5 hours, and in one case, concentrations remained elevated after 80 hours.",
+     "text": "In a review of acute intoxication cases, the typical half-life was estimated at 16.5 hours.",
      "rests_on": [
       {
        "label": "DA",
@@ -502,20 +476,13 @@
        "where": "Abstract",
        "quote": "The typical half-life was estimated to be 16.5 h, significantly longer than at therapeutic doses.",
        "sha": "1b95ad3655b9da9b"
-      },
-      {
-       "label": "F2",
-       "ref": "dobravcverbi_2024",
-       "where": "3. Analysis of Published Cases of Acute Quetiapine Intoxication › 3.2. Results and Discussion › 3.2.1. Dose–Concentration Correlation",
-       "quote": "The cmax of 10.2 µmol/L was reached 62 h post-admission, and the concentrations were still elevated after 80 h.",
-       "sha": "0206c58660f826d2"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "In 25 specimens, 23 tested positive for quetiapine, and in 22 of those, peaks similar to norbuprenorphine [a breakdown product of buprenorphine] were observed.",
+     "text": "In urine specimens, four quetiapine breakdown products were found to interfere with tests for norbuprenorphine.",
      "rests_on": [
       {
        "label": "DB",
@@ -525,18 +492,162 @@
        "sha": "27f36ccd0778e44c"
       },
       {
-       "label": "F4",
+       "label": "F2",
        "ref": "muozmuoz_2022",
-       "where": "Results and Discussion",
-       "quote": "Of the 25 specimens analyzed, 23 were positive for quetiapine.",
-       "sha": "877e26097bce48e4"
+       "where": "Abstract",
+       "quote": "Upon investigation, the interferences were correlated with prescribed quetiapine (Seroquel, Seroquel XR), a second-generation antipsychotic medication approved for the treatment of schizophrenia, bipolar disorder and more recently as an adjunct treatment for major depressive disorder.",
+       "sha": "27f36ccd0778e44c"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "In acute intoxication, quetiapine's half-life was 16.5 hours. Quetiapine metabolites can interfere with urine tests for norbuprenorphine.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "dobravcverbi_2024",
+       "where": "Abstract",
+       "quote": "The typical half-life was estimated to be 16.5 h, significantly longer than at therapeutic doses.",
+       "sha": "1b95ad3655b9da9b"
       },
       {
-       "label": "F5",
+       "label": "F2",
        "ref": "muozmuoz_2022",
-       "where": "Results and Discussion",
-       "quote": "Additionally, 22 patient specimens that tested positive for quetiapine but had no buprenorphine medication history were analyzed by the buprenorphine confirmation method. As expected, buprenorphine and naloxone were negative for all 22 samples, but norbuprenorphine-like peaks similar to those shown in were observed in all cases.",
-       "sha": "877e26097bce48e4"
+       "where": "Abstract",
+       "quote": "Upon investigation, the interferences were correlated with prescribed quetiapine (Seroquel, Seroquel XR), a second-generation antipsychotic medication approved for the treatment of schizophrenia, bipolar disorder and more recently as an adjunct treatment for major depressive disorder.",
+       "sha": "27f36ccd0778e44c"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a word a 14-year-old would not know (“metabolites”): say it in everyday words, or explain it in brackets right after it; a clinical word where an everyday one exists (“intoxication”): say it plainly"
+    },
+    {
+     "part": "but",
+     "text": "The interference was linked to prescribed quetiapine, not necessarily to drug use or overdose.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "muozmuoz_2022",
+       "where": "Abstract",
+       "quote": "Upon investigation, the interferences were correlated with prescribed quetiapine (Seroquel, Seroquel XR), a second-generation antipsychotic medication approved for the treatment of schizophrenia, bipolar disorder and more recently as an adjunct treatment for major depressive disorder.",
+       "sha": "27f36ccd0778e44c"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "In acute quetiapine intoxication cases, the typical half-life was estimated at 16.5 hours, longer than at therapeutic doses.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "dobravcverbi_2024",
+       "where": "Abstract",
+       "quote": "A structured literature review and analysis were conducted to assess the relationship between the kinetic and dynamic profiles in acute quetiapine intoxication.",
+       "sha": "1b95ad3655b9da9b"
+      },
+      {
+       "label": "F1",
+       "ref": "dobravcverbi_2024",
+       "where": "Abstract",
+       "quote": "The typical half-life was estimated to be 16.5 h, significantly longer than at therapeutic doses.",
+       "sha": "1b95ad3655b9da9b"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Four quetiapine metabolites were found to interfere with norbuprenorphine quantitation in urine specimens.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "muozmuoz_2022",
+       "where": "Abstract",
+       "quote": "Here, we present the study of four quetiapine metabolites found to have significant direct or potential interferences in norbuprenorphine quantitation.",
+       "sha": "27f36ccd0778e44c"
+      },
+      {
+       "label": "F2",
+       "ref": "muozmuoz_2022",
+       "where": "Abstract",
+       "quote": "Upon investigation, the interferences were correlated with prescribed quetiapine (Seroquel, Seroquel XR), a second-generation antipsychotic medication approved for the treatment of schizophrenia, bipolar disorder and more recently as an adjunct treatment for major depressive disorder.",
+       "sha": "27f36ccd0778e44c"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a word a 14-year-old would not know (“metabolites”): say it in everyday words, or explain it in brackets right after it"
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "In cases of taking too much quetiapine, the body takes about 16.5 hours to clear half of it. Quetiapine can also show up in urine drug tests.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "dobravcverbi_2024",
+       "where": "Abstract",
+       "quote": "The typical half-life was estimated to be 16.5 h, significantly longer than at therapeutic doses.",
+       "sha": "1b95ad3655b9da9b"
+      },
+      {
+       "label": "F2",
+       "ref": "muozmuoz_2022",
+       "where": "Abstract",
+       "quote": "Upon investigation, the interferences were correlated with prescribed quetiapine (Seroquel, Seroquel XR), a second-generation antipsychotic medication approved for the treatment of schizophrenia, bipolar disorder and more recently as an adjunct treatment for major depressive disorder.",
+       "sha": "27f36ccd0778e44c"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage reports a 16.5 h half‑life in overdose, but does not state that quetiapine itself can be detected in urine drug tests; it only describes quetiapine metabolites interfering with norbuprenorphine assays."
+    },
+    {
+     "part": "but",
+     "text": "The link to drug tests was found in people taking quetiapine as prescribed for mental health conditions.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "muozmuoz_2022",
+       "where": "Abstract",
+       "quote": "Upon investigation, the interferences were correlated with prescribed quetiapine (Seroquel, Seroquel XR), a second-generation antipsychotic medication approved for the treatment of schizophrenia, bipolar disorder and more recently as an adjunct treatment for major depressive disorder.",
+       "sha": "27f36ccd0778e44c"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "In urine samples from people taking quetiapine, the body's breakdown products of the drug interfered with tests for another substance.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "muozmuoz_2022",
+       "where": "Abstract",
+       "quote": "Here, we present the study of four quetiapine metabolites found to have significant direct or potential interferences in norbuprenorphine quantitation.",
+       "sha": "27f36ccd0778e44c"
+      },
+      {
+       "label": "F2",
+       "ref": "muozmuoz_2022",
+       "where": "Abstract",
+       "quote": "Upon investigation, the interferences were correlated with prescribed quetiapine (Seroquel, Seroquel XR), a second-generation antipsychotic medication approved for the treatment of schizophrenia, bipolar disorder and more recently as an adjunct treatment for major depressive disorder.",
+       "sha": "27f36ccd0778e44c"
       }
      ],
      "ok": true
@@ -544,7 +655,31 @@
    ]
   }
  ],
- "soft": "the writer's reply was not in the form asked for",
+ "dropped": [
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "In cases of taking too much quetiapine, the time to clear half the drug was estimated at 16.5 hours.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "dobravcverbi_2024",
+     "where": "Abstract",
+     "quote": "A structured literature review and analysis were conducted to assess the relationship between the kinetic and dynamic profiles in acute quetiapine intoxication.",
+     "sha": "1b95ad3655b9da9b"
+    },
+    {
+     "label": "F1",
+     "ref": "dobravcverbi_2024",
+     "where": "Abstract",
+     "quote": "The typical half-life was estimated to be 16.5 h, significantly longer than at therapeutic doses.",
+     "sha": "1b95ad3655b9da9b"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 8 words of the short answer (“in cases of taking too much quetiapine the”): each line of How adds something the short"
+  }
+ ],
  "place": {
   "home": "new:Antipsychotics",
   "also": [],
