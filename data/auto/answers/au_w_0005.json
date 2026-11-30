@@ -19,39 +19,43 @@
   "amphetamine"
  ],
  "made": {
-  "on": "2026-11-28",
+  "on": "2026-11-30",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "reader": "gemini:gemini-3.1-flash-lite",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "openrouter:openai/gpt-oss-120b",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "planner": "@cf/openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
   },
-  "run": "46144047930",
+  "run": "46334308361",
   "read_by": {
-   "gemini-3.5-flash-lite": 4,
-   "gemini-3.1-flash-lite": 1
+   "gemini-3.1-flash-lite": 2,
+   "llama-4-scout-17b-16e-instruct": 2
   },
-  "read_seconds": 33,
+  "read_seconds": 39,
   "from": {
-   "papers": 2,
+   "papers": 1,
    "summaries": 0,
-   "official": 2
+   "official": 1
   },
-  "neurons": 0.0,
-  "seconds": 103
+  "neurons": 616.9,
+  "seconds": 118
  },
- "status": "none",
- "why": "the answer was not accepted: our own checker does not find it in the words it rests on (0.04): say only what those words say, in their own measure",
+ "status": "published",
+ "why": "passed every gate",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
-  "read": "9 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "rules": "broken at try 1: but: it copies 16 words of its source in a row (“there are significant discrepancies in previous studies on …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.04, but 0.98, how1 0.97, how2 0.61, how3 0.99",
-  "check": "short: NOT accepted: our own checker does not find it in the words it rests on (0.04): say only what those words say, in their own measure; but: NOT accepted: it is about something else than the short answer (Sentence 1 directly compares how MDMA and methamphetamine/amphetamines act. Sentence 2 discusses discrepancies in studies of transporter potencies, not a limit or doubt about the release mechanisms stated in sentence 1.); how1: accepted; how2: accepted; how3: accepted"
+  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gemini-3.1-flash-lite read from there",
+  "read": "7 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “MDMA binds to the serotonin transporter and releases serotonin and dopamine, whereas meth and speed mainly release dopamine and norepinephrine.”: our own checker does not find it in the words it rests on (0.04): say only what those words say, in their own measure | the But “There a",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.75, but 0.87, how1 0.63, how3 0.98",
+  "check": "every sentence kept was accepted by the second reader (openrouter:openai/gpt-6-luna); 1 How-do-we-know line(s) dropped",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how2: a word a 14-year-old would not know (“serotonergic”): say it in everyday words, or explain it in brackets right after it)",
+  "but": "the writer's But was not accepted (it is about something else than the short answer (Sentence 1 directly contrasts how MDMA and amphetamines act. Sentence 2 concerns whether they cause neurotoxic): the code wrote the But itself, from what this answer rests on",
+  "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
   {
@@ -84,10 +88,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-28",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-28"
+      "checked_on": "2026-11-30"
      },
      "online_first_year": 2022
     },
@@ -103,200 +107,51 @@
    "journal": "Dialogues in clinical neuroscience",
    "kind": "review",
    "people": true,
-   "near": 0.752,
+   "near": 0.751,
    "money": [],
    "design": {
     "passage": 1,
     "where": "Abstract",
     "quote": "In this paper, we will review the literature focusing on human studies.",
-    "text": "a review of the literature focusing on human studies regarding neurotoxicity of MDMA and amphetamines"
+    "text": "A literature review of human studies on the neurotoxicity of MDMA and amphetamines."
    },
    "findings": [
-    {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "MDMA causes selective and persistent lesions of central serotonergic nerve terminals, whereas amphetamines damage both the serotonergic and dopaminergic systems.",
-     "text": "MDMA causes selective and persistent lesions of central serotonergic nerve terminals, whereas amphetamines damage both the serotonergic and dopaminergic systems.",
-     "id": "F1",
-     "second_hand": ""
-    },
     {
      "passage": 5,
      "where": "Text",
      "quote": "The main mechanism of amphetamines is the enhanced release of dopamine (DA), particularly in the striatal system, and norepinephrine (NE). MDMA binds most strongly to the serotonin (5-HT) transporter (SERT) and induces rapid and powerful release of both 5-HT and DA.",
-     "text": "The main mechanism of amphetamines is the enhanced release of dopamine, particularly in the striatal system, and norepinephrine, while MDMA binds most strongly to the serotonin transporter and induces rapid and powerful release of both serotonin and dopamine.",
-     "id": "F2",
+     "text": "Amphetamines primarily enhance the release of dopamine and norepinephrine, whereas MDMA binds most strongly to the serotonin transporter and induces the release of both serotonin and dopamine.",
+     "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 34,
      "where": "Conclusions",
      "quote": "High and repeated doses of MDMA cause selective and long-lasting degeneration of 5-HT axon terminals in several brain regions, whereas METH and AMPH damage both serotonergic and dopaminergic neurons.",
-     "text": "High and repeated doses of MDMA cause selective and long-lasting degeneration of serotonin axon terminals in several brain regions, whereas methamphetamine and amphetamine damage both serotonergic and dopaminergic neurons.",
+     "text": "In animal studies, high and repeated doses of MDMA cause selective degeneration of serotonin axon terminals, while methamphetamine and amphetamine damage both serotonergic and dopaminergic neurons.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 7,
+     "where": "Text",
+     "quote": "The addictive potential of amphetamines is generally lower than that of cocaine or heroin, but it becomes high when the drugs are used intravenously. MDMA is considerably less addictive",
+     "text": "The addictive potential of amphetamines is generally lower than that of cocaine or heroin but becomes high with intravenous use, while MDMA is considerably less addictive.",
      "id": "F3",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "A"
-  },
-  {
-   "read": "full",
-   "ref": {
-    "id": "han_2006",
-    "type": "article-journal",
-    "title": "Comparison of the monoamine transporters from human and mouse in their sensitivities to psychostimulant drugs",
-    "author": [
-     {
-      "family": "Han",
-      "given": "Dawn D"
-     },
-     {
-      "family": "Gu",
-      "given": "Howard H"
-     }
-    ],
-    "container-title": "BMC Pharmacology",
-    "issued": {
-     "date-parts": [
-      [
-       2006
-      ]
-     ]
-    },
-    "DOI": "10.1186/1471-2210-6-6",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-28",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-11-28"
-     }
-    },
-    "volume": "6",
-    "issue": "1",
-    "number": "6",
-    "PMCID": "PMC1448202"
-   },
-   "doi": "10.1186/1471-2210-6-6",
-   "pmcid": "PMC1448202",
-   "title": "Comparison of the monoamine transporters from human and mouse in their sensitivities to psychostimulant drugs",
-   "year": 2006,
-   "journal": "BMC pharmacology",
-   "kind": "study",
-   "people": false,
-   "near": 0.743,
-   "money": [
-    "AcknowledgementsThis work was supported by a grant from National Institute on Drug Abuse (DA014610). Some of the psychostimulants were kindly provided by National Institute on Drug Abuse through its Drug Supply Program. The authors also thank Dr. Michael Tilley for critical reading of the manuscript."
-   ],
-   "design": {
-    "passage": 2,
-    "where": "Abstract",
-    "quote": "In this study, we compared the potencies of five psychostimulant drugs to inhibit human and mouse DAT, SERT and NET in the same cellular background.",
-    "text": "comparison of human and mouse monoamine transporters sensitivities to psychostimulant drugs"
-   },
-   "findings": [
-    {
-     "passage": 13,
-     "where": "Results and discussion › Amphetamine and methamphetamine",
-     "quote": "Therefore, amphetamine and methamphetamine are at least 100-fold less potent at inhibiting SERT than DAT or NET.",
-     "text": "Amphetamine and methamphetamine are at least 100-fold less potent at inhibiting SERT than DAT or NET.",
-     "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 15,
-     "where": "Results and discussion › MDMA",
-     "quote": "Our results indicate that MDMA is more potent in inhibiting SERT than DAT, which is in contrary to the other amphetamine derivatives.",
-     "text": "MDMA is more potent in inhibiting SERT than DAT, which is in contrary to the other amphetamine derivatives.",
-     "id": "F5",
-     "second_hand": ""
-    },
-    {
-     "passage": 16,
-     "where": "Conclusion",
-     "quote": "In contrast, MDMA, another amphetamine derivative, exhibited higher potency at SERT than at DAT.",
-     "text": "MDMA, another amphetamine derivative, exhibited higher potency at SERT than at DAT.",
-     "id": "F6",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 16,
-     "where": "Conclusion",
-     "quote": "There are significant discrepancies in previous studies on the potencies of psychostimulant drugs at monoamine transporters, likely due to differences in experimental setups, expression systems, tissue preparations, and/or drug qualities.",
-     "text": "There are significant discrepancies in previous studies on the potencies of psychostimulant drugs at monoamine transporters, likely due to differences in experimental setups, expression systems, tissue preparations, and/or drug qualities.",
+     "passage": 36,
+     "where": "Conclusions",
+     "quote": "To date, the message we have to convey to young people in information campaigns is: “MDMA and amphetamine neurotoxicity for humans is not yet proven, but it is highly likely.”",
+     "text": "Neurotoxicity of MDMA and amphetamines in humans is not yet proven, though it is considered highly likely.",
      "id": "L1",
      "second_hand": ""
     }
    ],
-   "tag": "B"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "betterhealth_mdma-ecstasy",
-    "type": "webpage",
-    "title": "MDMA (ecstasy)",
-    "author": [
-     {
-      "literal": "Department of Health, State Government of Victoria"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      [
-       2000,
-       6,
-       13
-      ]
-     ]
-    },
-    "URL": "https://www.betterhealth.vic.gov.au/health/healthyliving/mdma-ecstasy",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       11,
-       28
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-28"
-    },
-    "publisher": "Better Health Channel"
-   },
-   "title": "MDMA (ecstasy)",
-   "year": 2000,
-   "kind": "official",
-   "people": true,
-   "near": 0.677,
-   "name": "Department of Health, State Government of Victoria",
-   "short": "Victoria's health department (Australia)",
-   "tier": 1,
-   "address": "https://www.betterhealth.vic.gov.au/health/healthyliving/mdma-ecstasy",
-   "money": [],
-   "label": false,
-   "design": null,
-   "findings": [
-    {
-     "passage": 1,
-     "where": "Summary",
-     "quote": "MDMA (also known as ecstasy) is an illegal synthetic drug that is classed as an empathogen (increases feeling of empathy and compassion towards others) but also acts as a nervous system stimulant.",
-     "text": "MDMA is an illegal synthetic drug classified as an empathogen that also functions as a nervous system stimulant.",
-     "id": "F7",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "C"
+   "tag": "A"
   },
   {
    "read": "page",
@@ -324,14 +179,14 @@
       [
        2026,
        11,
-       28
+       30
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-28"
+     "verified_on": "2026-11-30"
     },
     "publisher": "Government of Canada"
    },
@@ -351,17 +206,17 @@
     {
      "passage": 3,
      "where": "About MDMA",
-     "quote": "MDMA has stimulant properties like amphetamine. It can also cause hallucinations.",
-     "text": "MDMA has stimulant properties like amphetamine and can also cause hallucinations.",
-     "id": "F8",
+     "quote": "MDMA has stimulant properties like amphetamine.",
+     "text": "MDMA has stimulant properties like amphetamine.",
+     "id": "F6",
      "second_hand": ""
     },
     {
      "passage": 9,
      "where": "Risks related to MDMA use",
-     "quote": "Common additions include: anesthetics such as ketamine or PCP; stimulants such as methamphetamine, amphetamine or cocaine",
-     "text": "Pills sold as MDMA are often mixed with other substances, including stimulants such as methamphetamine, amphetamine or cocaine.",
-     "id": "F9",
+     "quote": "Common additions include: anesthetics such as ketamine or PCP; stimulants such as methamphetamine, amphetamine or cocaine;",
+     "text": "Pills sold as MDMA are often mixed with stimulants such as methamphetamine or amphetamine.",
+     "id": "F7",
      "second_hand": ""
     }
    ],
@@ -369,30 +224,90 @@
    "tag": "D"
   }
  ],
- "parts": [],
- "complete": false,
+ "parts": [
+  {
+   "part": "short",
+   "text": "MDMA binds most strongly to the serotonin transporter and induces the release of both serotonin and dopamine, whereas amphetamines primarily enhance the release of dopamine and norepinephrine.",
+   "uses": [
+    "F1"
+   ],
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "gouzoulismayfrank_2009",
+     "where": "Text",
+     "quote": "The main mechanism of amphetamines is the enhanced release of dopamine (DA), particularly in the striatal system, and norepinephrine (NE). MDMA binds most strongly to the serotonin (5-HT) transporter (SERT) and induces rapid and powerful release of both 5-HT and DA.",
+     "sha": "396d41bfffdfed37"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "This rests on 1 review and 1 official page.",
+   "uses": [
+    "DA",
+    "F6"
+   ],
+   "fixed": true,
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "gouzoulismayfrank_2009",
+     "where": "Abstract",
+     "quote": "In this paper, we will review the literature focusing on human studies.",
+     "sha": "992d2488cb0b0697"
+    },
+    {
+     "label": "F6",
+     "ref": "healthcanada_ecstasy",
+     "where": "About MDMA",
+     "quote": "MDMA has stimulant properties like amphetamine.",
+     "sha": "a226ac18e27622e6"
+    }
+   ]
+  },
+  {
+   "part": "how3",
+   "text": "MDMA has stimulant properties like amphetamine.",
+   "uses": [
+    "F6"
+   ],
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "healthcanada_ecstasy",
+     "where": "About MDMA",
+     "quote": "MDMA has stimulant properties like amphetamine.",
+     "sha": "a226ac18e27622e6"
+    }
+   ],
+   "quote": "MDMA has stimulant properties like amphetamine",
+   "quote_ref": "healthcanada_ecstasy"
+  }
+ ],
+ "complete": true,
  "missing": "",
  "wanted": [
   {
    "doi": "10.1177/0269881116663120",
    "apa": "Bershad, A. K., Miller, M. A., Baggott, M. J., & de Wit, H. (2016). The effects of MDMA on socio-emotional processing: Does MDMA differ from other stimulants? Journal of Psychopharmacology, 30(12), 1248–1258. https://doi.org/10.1177/0269881116663120",
    "near": 0.73,
-   "why": "a review or meta-analysis; nearness to the question 0.73; cited 83 times; its full text is not open",
+   "why": "a review or meta-analysis; nearness to the question 0.73; cited 87 times; its full text is not open",
    "file": "bershad_2016_0269881116663120.pdf"
   },
   {
    "doi": "10.1016/j.lfs.2013.07.014",
    "apa": "Halpin, L. E., Collins, S. A., & Yamamoto, B. K. (2014). Neurotoxicity of methamphetamine and 3,4-methylenedioxymethamphetamine. Life Sciences, 97(1), 37–44. https://doi.org/10.1016/j.lfs.2013.07.014",
    "near": 0.683,
-   "why": "a review or meta-analysis; nearness to the question 0.68; cited 145 times; its full text is not open",
+   "why": "a review or meta-analysis; nearness to the question 0.68; cited 152 times; its full text is not open",
    "file": "halpin_2014_j_lfs_2013_07_014.pdf"
   },
   {
-   "doi": "10.1007/7854_2016_54",
-   "apa": "Aarde, S. M., & Taffe, M. A. (2016). Predicting the abuse liability of entactogen-class, New and emerging psychoactive substances via preclinical models of drug self-administration. Current Topics in Behavioral Neurosciences, 145–164. https://doi.org/10.1007/7854_2016_54",
-   "near": 0.664,
-   "why": "a review or meta-analysis in people; nearness to the question 0.66; cited 19 times; its full text is not open",
-   "file": "aarde_2016_7854_2016_54.pdf"
+   "doi": "10.1515/bc.2011.016",
+   "apa": "Steinkellner, T., Freissmuth, M., Sitte, H. H., & Montgomery, T. (2011). The ugly side of amphetamines: Short- and long-term toxicity of 3,4-methylenedioxymethamphetamine (MDMA, ‘ecstasy’), methamphetamine and d-amphetamine. Biological Chemistry, 392(1–2). https://doi.org/10.1515/bc.2011.016",
+   "near": 0.658,
+   "why": "a review or meta-analysis; nearness to the question 0.66; cited 73 times; its full text is not open",
+   "file": "steinkellner_2011_bc_2011_016.pdf"
   }
  ],
  "person": null,
@@ -420,6 +335,14 @@
    "why": "no source that can be read gave a finding for this question (4 source(s) could not be fetched just now, 4 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-28",
+   "lane": 19,
+   "status": "none",
+   "why": "the answer was not accepted: our own checker does not find it in the words it rests on (0.04): say only what those words say, in their own measure",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -429,36 +352,22 @@
    "kind": "review",
    "at": "10.31887/dcns.2009.11.3/egmayfrank",
    "kept": 3,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "Despite large methodological problems, the bulk of evidence suggests residual alterations of serotonergic transmission in MDMA users",
-     "why": "no sentence"
-    },
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "MDMA and amphetamine neurotoxicity for humans is not yet proven, but it is highly likely.",
-     "why": "no sentence"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Navigating Treatment Challenges: A Case Study on Refractory Psychosis in a Chronic MDMA (3,4-Methylenedioxymethamphetamine) User",
    "read": "full",
    "kind": "case",
    "at": "10.7759/cureus.59641",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Comparison of the monoamine transporters from human and mouse in their sensitivities to psychostimulant drugs",
-   "read": "full",
-   "kind": "study",
-   "at": "10.1186/1471-2210-6-6",
-   "kept": 3,
-   "thrown": []
+   "kept": 1,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "MDMA is a synthetic amphetamine that has both hallucinogenic and stimulant properties.",
+     "quote": "MDMA (3,4-methylenedioxymethamphetamine), also known as Ecstasy, is a synthetic amphetamine with hallucinogenic and stimulant properties",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "MDMA (ecstasy)",
@@ -474,14 +383,27 @@
    "kind": "official",
    "at": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/ecstasy.html",
    "kept": 2,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The page does not provide information on the specific effects of MDMA, meth, or speed when used together.",
+     "quote": "There are also risks related to co-use with other illegal drugs or prescription medications.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The page does not provide a detailed chemical comparison between MDMA and meth or speed.",
+     "quote": "MDMA is made and sold illegally.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   }
  ],
  "plan": {
   "short": [
-   "F2",
    "F1",
-   "F7"
+   "F2",
+   "F3"
   ],
   "direct": "",
   "but": [
@@ -489,120 +411,102 @@
   ],
   "how": [
    [
-    "F7"
-   ],
-   [
+    "DA",
+    "F1",
     "F2",
-    "F1"
+    "F3"
    ],
    [
-    "F5",
     "F6"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "subjective effects"
+ },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.7473,
+   "but": 0.8702,
+   "how1": 0.6266,
+   "how3": 0.9797
+  },
+  "scores_quotes_alone": {
+   "short": 0.4478,
+   "but": 0.7343,
+   "how1": 0.1252,
+   "how3": 0.964
+  }
  },
  "tries": [
   {
    "try": 1,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "MDMA binds to the serotonin transporter, releasing serotonin and dopamine, whereas meth and speed mainly release dopamine and norepinephrine. Victoria's health department (Australia) says MDMA is also a nervous system stimulant.",
+     "text": "MDMA binds most strongly to the serotonin transporter and induces the release of both serotonin and dopamine, whereas amphetamines primarily enhance the release of dopamine and norepinephrine.",
      "rests_on": [
       {
-       "label": "F2",
+       "label": "F1",
        "ref": "gouzoulismayfrank_2009",
        "where": "Text",
        "quote": "The main mechanism of amphetamines is the enhanced release of dopamine (DA), particularly in the striatal system, and norepinephrine (NE). MDMA binds most strongly to the serotonin (5-HT) transporter (SERT) and induces rapid and powerful release of both 5-HT and DA.",
        "sha": "396d41bfffdfed37"
-      },
-      {
-       "label": "F1",
-       "ref": "gouzoulismayfrank_2009",
-       "where": "Abstract",
-       "quote": "MDMA causes selective and persistent lesions of central serotonergic nerve terminals, whereas amphetamines damage both the serotonergic and dopaminergic systems.",
-       "sha": "992d2488cb0b0697"
-      },
-      {
-       "label": "F7",
-       "ref": "betterhealth_mdma-ecstasy",
-       "where": "Summary",
-       "quote": "MDMA (also known as ecstasy) is an illegal synthetic drug that is classed as an empathogen (increases feeling of empathy and compassion towards others) but also acts as a nervous system stimulant.",
-       "sha": "052fa0f9cf299b1e"
       }
      ],
      "ok": true
     },
     {
      "part": "but",
-     "text": "There are significant discrepancies in previous studies on the potencies of psychostimulant drugs at monoamine transporters.",
+     "text": "Neurotoxicity of MDMA and amphetamines in humans is not yet proven, though it is considered highly likely.",
      "rests_on": [
       {
        "label": "L1",
-       "ref": "han_2006",
-       "where": "Conclusion",
-       "quote": "There are significant discrepancies in previous studies on the potencies of psychostimulant drugs at monoamine transporters, likely due to differences in experimental setups, expression systems, tissue preparations, and/or drug qualities.",
-       "sha": "cea1396336d4187f"
+       "ref": "gouzoulismayfrank_2009",
+       "where": "Conclusions",
+       "quote": "To date, the message we have to convey to young people in information campaigns is: “MDMA and amphetamine neurotoxicity for humans is not yet proven, but it is highly likely.”",
+       "sha": "a0d3743f41b7b9c0"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: it copies 16 words of its source in a row (“there are significant discrepancies in previous studies on …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (Sentence 1 directly contrasts how MDMA and amphetamines act. Sentence 2 concerns neurotoxicity in humans, not a limitation or doubt about that contrast.)"
     },
     {
      "part": "how1",
-     "text": "Victoria's health department (Australia) says MDMA is an empathogen and nervous system stimulant.",
+     "text": "In human studies, MDMA and amphetamines have different effects on neurotransmitters.",
      "rests_on": [
       {
-       "label": "F7",
-       "ref": "betterhealth_mdma-ecstasy",
-       "where": "Summary",
-       "quote": "MDMA (also known as ecstasy) is an illegal synthetic drug that is classed as an empathogen (increases feeling of empathy and compassion towards others) but also acts as a nervous system stimulant.",
-       "sha": "052fa0f9cf299b1e"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "A 2009 review found MDMA and amphetamines have different mechanisms of action.",
-     "rests_on": [
-      {
-       "label": "F2",
+       "label": "DA",
        "ref": "gouzoulismayfrank_2009",
-       "where": "Text",
-       "quote": "The main mechanism of amphetamines is the enhanced release of dopamine (DA), particularly in the striatal system, and norepinephrine (NE). MDMA binds most strongly to the serotonin (5-HT) transporter (SERT) and induces rapid and powerful release of both 5-HT and DA.",
-       "sha": "396d41bfffdfed37"
+       "where": "Abstract",
+       "quote": "In this paper, we will review the literature focusing on human studies.",
+       "sha": "992d2488cb0b0697"
       },
       {
        "label": "F1",
        "ref": "gouzoulismayfrank_2009",
-       "where": "Abstract",
-       "quote": "MDMA causes selective and persistent lesions of central serotonergic nerve terminals, whereas amphetamines damage both the serotonergic and dopaminergic systems.",
-       "sha": "992d2488cb0b0697"
+       "where": "Text",
+       "quote": "The main mechanism of amphetamines is the enhanced release of dopamine (DA), particularly in the striatal system, and norepinephrine (NE). MDMA binds most strongly to the serotonin (5-HT) transporter (SERT) and induces rapid and powerful release of both 5-HT and DA.",
+       "sha": "396d41bfffdfed37"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The human-study findings are qualified: the evidence for persistent dopaminergic alterations in METH users is preliminary, and studies of stimulant use are scarce. The sentence turns those limited findings into an unqualified claim about MD"
     },
     {
-     "part": "how3",
-     "text": "A 2006 study found MDMA is more potent in inhibiting the serotonin transporter than the dopamine transporter.",
+     "part": "how2",
+     "text": "MDMA has stimulant properties like amphetamine.",
      "rests_on": [
       {
-       "label": "F5",
-       "ref": "han_2006",
-       "where": "Results and discussion › MDMA",
-       "quote": "Our results indicate that MDMA is more potent in inhibiting SERT than DAT, which is in contrary to the other amphetamine derivatives.",
-       "sha": "b3c7cac8e33fd070"
-      },
-      {
        "label": "F6",
-       "ref": "han_2006",
-       "where": "Conclusion",
-       "quote": "In contrast, MDMA, another amphetamine derivative, exhibited higher potency at SERT than at DAT.",
-       "sha": "cea1396336d4187f"
+       "ref": "healthcanada_ecstasy",
+       "where": "About MDMA",
+       "quote": "MDMA has stimulant properties like amphetamine.",
+       "sha": "a226ac18e27622e6"
       }
      ],
      "ok": true
@@ -615,203 +519,67 @@
    "parts": [
     {
      "part": "short",
-     "text": "MDMA binds to the serotonin transporter, releasing serotonin and dopamine. Meth and speed mainly release dopamine.",
+     "text": "MDMA binds most strongly to the serotonin transporter and induces the release of both serotonin and dopamine, whereas amphetamines primarily enhance the release of dopamine and norepinephrine.",
      "rests_on": [
       {
-       "label": "F2",
+       "label": "F1",
        "ref": "gouzoulismayfrank_2009",
        "where": "Text",
        "quote": "The main mechanism of amphetamines is the enhanced release of dopamine (DA), particularly in the striatal system, and norepinephrine (NE). MDMA binds most strongly to the serotonin (5-HT) transporter (SERT) and induces rapid and powerful release of both 5-HT and DA.",
        "sha": "396d41bfffdfed37"
-      },
-      {
-       "label": "F1",
-       "ref": "gouzoulismayfrank_2009",
-       "where": "Abstract",
-       "quote": "MDMA causes selective and persistent lesions of central serotonergic nerve terminals, whereas amphetamines damage both the serotonergic and dopaminergic systems.",
-       "sha": "992d2488cb0b0697"
-      },
-      {
-       "label": "F7",
-       "ref": "betterhealth_mdma-ecstasy",
-       "where": "Summary",
-       "quote": "MDMA (also known as ecstasy) is an illegal synthetic drug that is classed as an empathogen (increases feeling of empathy and compassion towards others) but also acts as a nervous system stimulant.",
-       "sha": "052fa0f9cf299b1e"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says amphetamines’ main mechanism is enhanced release of both dopamine and norepinephrine; it does not establish that they mainly release dopamine."
+     "ok": true
     },
     {
      "part": "but",
-     "text": "Previous studies had different results, likely due to differences in how they were done.",
+     "text": "Neurotoxicity of MDMA and amphetamines in humans is not yet proven, though it is considered highly likely.",
      "rests_on": [
       {
        "label": "L1",
-       "ref": "han_2006",
-       "where": "Conclusion",
-       "quote": "There are significant discrepancies in previous studies on the potencies of psychostimulant drugs at monoamine transporters, likely due to differences in experimental setups, expression systems, tissue preparations, and/or drug qualities.",
-       "sha": "cea1396336d4187f"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Victoria's health department (Australia) says MDMA is a nervous system stimulant.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "betterhealth_mdma-ecstasy",
-       "where": "Summary",
-       "quote": "MDMA (also known as ecstasy) is an illegal synthetic drug that is classed as an empathogen (increases feeling of empathy and compassion towards others) but also acts as a nervous system stimulant.",
-       "sha": "052fa0f9cf299b1e"
+       "ref": "gouzoulismayfrank_2009",
+       "where": "Conclusions",
+       "quote": "To date, the message we have to convey to young people in information campaigns is: “MDMA and amphetamine neurotoxicity for humans is not yet proven, but it is highly likely.”",
+       "sha": "a0d3743f41b7b9c0"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage identifies Victoria’s Department of Health but does not say it is in Australia."
+     "said": "it is about something else than the short answer (Sentence 1 directly compares how MDMA and amphetamines act, addressing how MDMA differs from meth or speed. Sentence 2 concerns whether neurotoxicity in humans is proven, not a limit or doubt about the mechanisms in sentence 1.)"
     },
     {
-     "part": "how2",
-     "text": "A 2009 review found MDMA and amphetamines affect the brain differently.",
+     "part": "how1",
+     "text": "In human studies, MDMA and amphetamines have different effects on neurotransmitter release.",
      "rests_on": [
       {
-       "label": "F2",
+       "label": "DA",
        "ref": "gouzoulismayfrank_2009",
-       "where": "Text",
-       "quote": "The main mechanism of amphetamines is the enhanced release of dopamine (DA), particularly in the striatal system, and norepinephrine (NE). MDMA binds most strongly to the serotonin (5-HT) transporter (SERT) and induces rapid and powerful release of both 5-HT and DA.",
-       "sha": "396d41bfffdfed37"
+       "where": "Abstract",
+       "quote": "In this paper, we will review the literature focusing on human studies.",
+       "sha": "992d2488cb0b0697"
       },
       {
        "label": "F1",
        "ref": "gouzoulismayfrank_2009",
-       "where": "Abstract",
-       "quote": "MDMA causes selective and persistent lesions of central serotonergic nerve terminals, whereas amphetamines damage both the serotonergic and dopaminergic systems.",
-       "sha": "992d2488cb0b0697"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "A 2006 study found MDMA is more potent at the serotonin transporter.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "han_2006",
-       "where": "Results and discussion › MDMA",
-       "quote": "Our results indicate that MDMA is more potent in inhibiting SERT than DAT, which is in contrary to the other amphetamine derivatives.",
-       "sha": "b3c7cac8e33fd070"
-      },
-      {
-       "label": "F6",
-       "ref": "han_2006",
-       "where": "Conclusion",
-       "quote": "In contrast, MDMA, another amphetamine derivative, exhibited higher potency at SERT than at DAT.",
-       "sha": "cea1396336d4187f"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "MDMA binds to the serotonin transporter and releases serotonin and dopamine, whereas meth and speed mainly release dopamine and norepinephrine.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "gouzoulismayfrank_2009",
        "where": "Text",
        "quote": "The main mechanism of amphetamines is the enhanced release of dopamine (DA), particularly in the striatal system, and norepinephrine (NE). MDMA binds most strongly to the serotonin (5-HT) transporter (SERT) and induces rapid and powerful release of both 5-HT and DA.",
        "sha": "396d41bfffdfed37"
-      },
-      {
-       "label": "F7",
-       "ref": "betterhealth_mdma-ecstasy",
-       "where": "Summary",
-       "quote": "MDMA (also known as ecstasy) is an illegal synthetic drug that is classed as an empathogen (increases feeling of empathy and compassion towards others) but also acts as a nervous system stimulant.",
-       "sha": "052fa0f9cf299b1e"
-      }
-     ],
-     "ok": false,
-     "by": "our own checker",
-     "said": "our own checker does not find it in the words it rests on (0.04): say only what those words say, in their own measure"
-    },
-    {
-     "part": "but",
-     "text": "There are significant discrepancies in previous studies on the potencies of psychostimulant drugs.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "han_2006",
-       "where": "Conclusion",
-       "quote": "There are significant discrepancies in previous studies on the potencies of psychostimulant drugs at monoamine transporters, likely due to differences in experimental setups, expression systems, tissue preparations, and/or drug qualities.",
-       "sha": "cea1396336d4187f"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 directly compares how MDMA and methamphetamine/amphetamines act. Sentence 2 discusses discrepancies in studies of transporter potencies, not a limit or doubt about the release mechanisms stated in sentence 1.)"
-    },
-    {
-     "part": "how1",
-     "text": "Victoria's health department (Australia) says MDMA is a nervous system stimulant.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "betterhealth_mdma-ecstasy",
-       "where": "Summary",
-       "quote": "MDMA (also known as ecstasy) is an illegal synthetic drug that is classed as an empathogen (increases feeling of empathy and compassion towards others) but also acts as a nervous system stimulant.",
-       "sha": "052fa0f9cf299b1e"
-      }
-     ],
-     "ok": true
+     "said": "The passages describe different acute mechanisms but do not say these differences were found in human studies. The human-studies passage discusses neurotoxic effects and possible functional sequelae, not different effects on neurotransmitte"
     },
     {
      "part": "how2",
-     "text": "A review found MDMA and amphetamines have different mechanisms.",
+     "text": "MDMA has stimulant properties like amphetamine.",
      "rests_on": [
-      {
-       "label": "F1",
-       "ref": "gouzoulismayfrank_2009",
-       "where": "Abstract",
-       "quote": "MDMA causes selective and persistent lesions of central serotonergic nerve terminals, whereas amphetamines damage both the serotonergic and dopaminergic systems.",
-       "sha": "992d2488cb0b0697"
-      },
-      {
-       "label": "F2",
-       "ref": "gouzoulismayfrank_2009",
-       "where": "Text",
-       "quote": "The main mechanism of amphetamines is the enhanced release of dopamine (DA), particularly in the striatal system, and norepinephrine (NE). MDMA binds most strongly to the serotonin (5-HT) transporter (SERT) and induces rapid and powerful release of both 5-HT and DA.",
-       "sha": "396d41bfffdfed37"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "A study found MDMA is more potent in inhibiting SERT than DAT.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "han_2006",
-       "where": "Results and discussion › MDMA",
-       "quote": "Our results indicate that MDMA is more potent in inhibiting SERT than DAT, which is in contrary to the other amphetamine derivatives.",
-       "sha": "b3c7cac8e33fd070"
-      },
       {
        "label": "F6",
-       "ref": "han_2006",
-       "where": "Conclusion",
-       "quote": "In contrast, MDMA, another amphetamine derivative, exhibited higher potency at SERT than at DAT.",
-       "sha": "cea1396336d4187f"
+       "ref": "healthcanada_ecstasy",
+       "where": "About MDMA",
+       "quote": "MDMA has stimulant properties like amphetamine.",
+       "sha": "a226ac18e27622e6"
       }
      ],
      "ok": true
@@ -819,24 +587,66 @@
    ]
   }
  ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.0359,
-   "but": 0.9771,
-   "how1": 0.9737,
-   "how2": 0.606,
-   "how3": 0.9867
+ "dropped": [
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "In animal studies, high and repeated doses of MDMA cause selective degeneration of serotonin axon terminals, while methamphetamine and amphetamine damage both serotonergic and dopaminergic neurons.",
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "gouzoulismayfrank_2009",
+     "where": "Conclusions",
+     "quote": "High and repeated doses of MDMA cause selective and long-lasting degeneration of 5-HT axon terminals in several brain regions, whereas METH and AMPH damage both serotonergic and dopaminergic neurons.",
+     "sha": "6413910da0b68e1a"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: a word a 14-year-old would not know (“serotonergic”): say it in everyday words, or explain it in brackets right after it"
   },
-  "scores_quotes_alone": {
-   "short": 0.0115,
-   "but": 0.9839,
-   "how1": 0.8911,
-   "how2": 0.76,
-   "how3": 0.9752
+  {
+   "try": 3,
+   "part": "but",
+   "text": "Neurotoxicity of MDMA and amphetamines in humans is not yet proven.",
+   "rests_on": [
+    {
+     "label": "L1",
+     "ref": "gouzoulismayfrank_2009",
+     "where": "Conclusions",
+     "quote": "To date, the message we have to convey to young people in information campaigns is: “MDMA and amphetamine neurotoxicity for humans is not yet proven, but it is highly likely.”",
+     "sha": "a0d3743f41b7b9c0"
+    }
+   ],
+   "by": "the second reader",
+   "said": "it is about something else than the short answer (Sentence 1 directly contrasts how MDMA and amphetamines act. Sentence 2 concerns whether they cause neurotoxicity in humans, not the mechanisms described in sentence 1.)"
+  },
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "In human studies, MDMA and amphetamines have different mechanisms of action, with MDMA binding to the serotonin transporter and amphetamines enhancing dopamine and norepinephrine release.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "gouzoulismayfrank_2009",
+     "where": "Abstract",
+     "quote": "In this paper, we will review the literature focusing on human studies.",
+     "sha": "992d2488cb0b0697"
+    },
+    {
+     "label": "F1",
+     "ref": "gouzoulismayfrank_2009",
+     "where": "Text",
+     "quote": "The main mechanism of amphetamines is the enhanced release of dopamine (DA), particularly in the striatal system, and norepinephrine (NE). MDMA binds most strongly to the serotonin (5-HT) transporter (SERT) and induces rapid and powerful release of both 5-HT and DA.",
+     "sha": "396d41bfffdfed37"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage describes the drugs’ acute pharmacology but does not say these mechanisms were established in human studies."
   }
+ ],
+ "with_checked": {
+  "differs": [],
+  "same": []
  },
  "place": {
   "home": "mdma",
