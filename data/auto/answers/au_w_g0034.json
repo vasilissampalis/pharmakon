@@ -17,43 +17,42 @@
   "prescription-opioids"
  ],
  "made": {
-  "on": "2026-11-22",
+  "on": "2026-11-30",
   "models": {
    "reader": "gemini:gemini-3.1-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
    "checker": "groq:openai/gpt-oss-120b",
    "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
+   "also1": "gemini:gemini-3.6-flash",
+   "team": "team G",
    "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "gemini:gemini-3.5-flash-lite"
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "45002642447",
-  "read_by": {
-   "gemini-3.1-flash-lite": 7,
-   "gemini-3.5-flash-lite": 1
-  },
-  "read_seconds": 42,
+  "run": "46514126004",
+  "read_seconds": 88,
   "from": {
-   "papers": 2,
+   "papers": 1,
    "summaries": 0,
-   "official": 2
+   "official": 1
   },
-  "neurons": 0.0,
-  "seconds": 138
+  "neurons": 38.1,
+  "seconds": 314
  },
- "status": "none",
- "why": "the answer was not accepted: a further reader (gemini-3.6-flash) did not accept it: The sentence is more certain than the passage, which states \"it appears that\" prescription opioids can be detected for these timeframes.",
+ "status": "published",
+ "why": "passed every gate",
  "gates": {
-  "reader": "gemini-3.5-flash-lite could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
-  "read": "7 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 2 official page(s), 0 paper(s) read in summary only",
-  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 4 of 5; gemini-3.6-flash accepted 1 of 5",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.80, but 0.95, how1 0.97, how2 0.90, how3 0.52",
-  "check": "short: NOT accepted: a further reader (gemini-3.6-flash) did not accept it: The sentence is more certain than the passage, which states \"it appears that\" prescription opioids can be detected for these timeframes.; but: NOT accepted: a further reader (gemini-3.6-flash) did not accept it: The sentence states that detection times \"vary\", whereas the passage says they \"can vary\". It also omits that this refers specifically to prescription opioids.; how1: NOT accepted: a further reader (gemini-3.5-flash-lite) did not accept it: the passage does not mention the NZ Drug Foundation saying this; how2: accepted; how3: NOT accepted: a further reader (gemini-3.6-flash) did not accept it: The passages do not state that the publication is a \"review\", and they specify that oxycodone is detected at 1 ng/mL in oral fluid using specific oxycodone-directed ELISA kits, rather than stating it as a general fact."
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
+  "read": "7 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Prescription opioids can be detected for less than 48 hours in blood, 1-3 days in urine, 1-4 days in saliva, and up to 90 days in hair.”: a further reader (gemini-3.6-flash) did not accept it: The sentence is more certain than the passage, which states \"it appears that\" prescriptio",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.6-flash accepted 2 of 3",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.71, but 0.97, how1 0.86",
+  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.6-flash; it also found that the short answer answers the question and that the But is about that answer",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how2: a word a 14-year-old would not know (“metabolites”): say it in everyday words, or explain it in brackets right after it)",
+  "but": "the writer's But was not accepted (a further reader (gemini-3.6-flash) did not accept it: The sentence states that results depend on the manufacturer of the test, whereas the passage states more ): the code wrote the But itself, from what this answer rests on",
+  "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
   {
@@ -102,10 +101,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-22",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-22"
+      "checked_on": "2026-11-30"
      }
     },
     "volume": "16",
@@ -129,14 +128,14 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "This narrative review examines oxycodone at the intersection of pain management, non-medical use, and toxicological investigation, with emphasis on its pharmacology, clinical applications, abuse liability, overdose risk, and detection in biological matrices.",
-    "text": "a narrative review examining oxycodone"
+    "text": "a narrative review of oxycodone's pharmacology, clinical applications, and detection in biological matrices"
    },
    "findings": [
     {
      "passage": 148,
      "where": "3. Results › 3.4. Methods of Oxycodone Detection",
      "quote": "In the case of oxycodone, it is up to 4 days.",
-     "text": "The detection window for oxycodone in urine is up to 4 days.",
+     "text": "Oxycodone can be detected in urine for up to 4 days.",
      "id": "F1",
      "second_hand": ""
     },
@@ -144,166 +143,30 @@
      "passage": 149,
      "where": "3. Results › 3.4. Methods of Oxycodone Detection",
      "quote": "extending the detection of oxycodone in urine to include its metabolites, such as noroxycodone or glucuronide compounds, allows the detection window to be extended by 48 h.",
-     "text": "Including metabolites like noroxycodone or glucuronide compounds allows the urine detection window to be extended by 48 h.",
+     "text": "Including metabolites like noroxycodone or glucuronide compounds in urine testing can extend the detection window by 48 hours.",
      "id": "F2",
      "second_hand": "Based on tests carried out on 15 urine samples collected from a single patient following the ingestion of IR oxycodone, in 2020, Truver et al demonstrated that extending the detect"
     },
     {
      "passage": 132,
      "where": "3. Results › 3.4. Methods of Oxycodone Detection",
-     "quote": "There are oxycodone-directed ELISA kits that detect this compound at a concentration of 1 ng/mL in oral fluid.",
-     "text": "Oxycodone-directed ELISA kits can detect oxycodone at a concentration of 1 ng/mL in oral fluid.",
+     "quote": "There are tests that specifically detect oxycodone, but there are also those that detect an entire group, such as opioids, allowing only the identification of the group rather than a specific compound.",
+     "text": "Some drug tests identify the entire opioid group, while others specifically detect oxycodone.",
      "id": "F3",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "A"
-  },
-  {
-   "read": "full",
-   "ref": {
-    "id": "marie_2023",
-    "type": "article-journal",
-    "title": "Oxycodone, an opioid like the others?",
-    "author": [
-     {
-      "family": "Marie",
-      "given": "Nicolas"
-     },
-     {
-      "family": "Noble",
-      "given": "Florence"
-     }
-    ],
-    "container-title": "Frontiers in Psychiatry",
-    "issued": {
-     "date-parts": [
-      [
-       2023
-      ]
-     ]
-    },
-    "DOI": "10.3389/fpsyt.2023.1229439",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-22",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-11-22"
-     }
-    },
-    "volume": "14",
-    "number": "1229439",
-    "PMCID": "PMC10751306"
-   },
-   "doi": "10.3389/fpsyt.2023.1229439",
-   "pmcid": "PMC10751306",
-   "title": "Oxycodone, an opioid like the others?",
-   "year": 2023,
-   "journal": "Frontiers in psychiatry",
-   "kind": "review",
-   "people": false,
-   "near": 0.677,
-   "money": [
-    "The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest."
-   ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "The aim of this review is to focus on the genomic and epigenetic regulatory features of oxycodone compared with other opioid agonists.",
-    "text": "a review of preclinical data on oxycodone compared with other opioid agonists"
-   },
-   "findings": [
-    {
-     "passage": 34,
-     "where": "Behavioral consequences of chronic opioid treatments › Intravenous self-administration paradigms",
-     "quote": "This may be explain by the favorable pharmacokinetic parameters of oxycodone, e.g., better brain penetration, formation of long half-life metabolites, longer dopamine release",
-     "text": "Oxycodone has favorable pharmacokinetic parameters including the formation of long half-life metabolites.",
-     "id": "F4",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 34,
-     "where": "Behavioral consequences of chronic opioid treatments › Intravenous self-administration paradigms",
-     "quote": "This review focuses mainly on preclinical studies, however, and will not go into detail.",
-     "text": "This review focuses mainly on preclinical studies and does not provide details on human studies.",
+     "passage": 132,
+     "where": "3. Results › 3.4. Methods of Oxycodone Detection",
+     "quote": "The results obtained depend on the type of immunoenzymatic assay used, its specificity, and detection capacity. Results may vary depending on the manufacturer of the test.",
+     "text": "Test results for oxycodone depend on the specific immunoenzymatic assay used and the manufacturer of the test.",
      "id": "L1",
      "second_hand": ""
     }
    ],
-   "tag": "B"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "thelevel_prescription-opioids",
-    "type": "webpage",
-    "title": "Prescription Opioids",
-    "author": [
-     {
-      "literal": "NZ Drug Foundation"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      []
-     ]
-    },
-    "URL": "https://thelevel.org.nz/drug-information/prescription-opioids",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       11,
-       22
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-22"
-    },
-    "publisher": "The Level"
-   },
-   "title": "Prescription Opioids",
-   "year": null,
-   "kind": "official",
-   "people": true,
-   "near": 0.682,
-   "name": "NZ Drug Foundation",
-   "short": "the NZ Drug Foundation",
-   "tier": 2,
-   "address": "https://thelevel.org.nz/drug-information/prescription-opioids",
-   "money": [],
-   "label": false,
-   "design": null,
-   "findings": [
-    {
-     "passage": 27,
-     "where": "Working and driving / If you take prescription opioids, will it show up on a drug test?",
-     "quote": "Based on research, it appears that prescription opioids can be detected for less than 48 hours in blood , 1-3 days in urine, 1-4 days in saliva and up to 90 days in hair.",
-     "text": "Based on research, prescription opioids can be detected for less than 48 hours in blood, 1-3 days in urine, 1-4 days in saliva, and up to 90 days in hair.",
-     "id": "F5",
-     "second_hand": ""
-    },
-    {
-     "passage": 27,
-     "where": "Working and driving / If you take prescription opioids, will it show up on a drug test?",
-     "quote": "As there are so many prescription opioids, the detection times can vary depending on which drug you use, how much you use and your individual body.",
-     "text": "Detection times for prescription opioids vary depending on the specific drug used, the amount used, and the individual body.",
-     "id": "F6",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "C"
+   "tag": "A"
   },
   {
    "read": "page",
@@ -327,14 +190,14 @@
       [
        2026,
        11,
-       22
+       30
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-22"
+     "verified_on": "2026-11-30"
     }
    },
    "title": "Opioid painkillers",
@@ -354,24 +217,92 @@
      "passage": 5,
      "where": "Mixing Opioid painkillers with other drugs / How does it make you feel?",
      "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
-     "text": "The duration that the drug remains in your system is dependent on the amount taken, your body size, and other drugs you may have consumed.",
-     "id": "F7",
+     "text": "The duration that opioid painkillers remain in your system depends on the amount taken, your body size, and any other drugs you have consumed.",
+     "id": "F5",
      "second_hand": ""
     }
    ],
    "limits": [],
-   "tag": "D"
+   "tag": "C"
   }
  ],
- "parts": [],
+ "parts": [
+  {
+   "part": "short",
+   "text": "Oxycodone can be found in urine for up to 4 days. Some tests detect the whole opioid group, while others find oxycodone specifically.",
+   "uses": [
+    "F1",
+    "F3"
+   ],
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "lebioda_2026",
+     "where": "3. Results › 3.4. Methods of Oxycodone Detection",
+     "quote": "In the case of oxycodone, it is up to 4 days.",
+     "sha": "fc8ee2546b47839e"
+    },
+    {
+     "label": "F3",
+     "ref": "lebioda_2026",
+     "where": "3. Results › 3.4. Methods of Oxycodone Detection",
+     "quote": "There are tests that specifically detect oxycodone, but there are also those that detect an entire group, such as opioids, allowing only the identification of the group rather than a specific compound.",
+     "sha": "27fc3ed883c3a42f"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "This rests on 1 review and 1 official page.",
+   "uses": [
+    "DA",
+    "F5"
+   ],
+   "fixed": true,
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "lebioda_2026",
+     "where": "Abstract",
+     "quote": "This narrative review examines oxycodone at the intersection of pain management, non-medical use, and toxicological investigation, with emphasis on its pharmacology, clinical applications, abuse liability, overdose risk, and detection in biological matrices.",
+     "sha": "d51e10213544347a"
+    },
+    {
+     "label": "F5",
+     "ref": "frank_opiateopioid-painkillers",
+     "where": "Mixing Opioid painkillers with other drugs / How does it make you feel?",
+     "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+     "sha": "67c8d7613fcaa3f3"
+    }
+   ]
+  },
+  {
+   "part": "how1",
+   "text": "How long opioid painkillers stay in your system depends on the amount taken, your body size, and any other drugs you have consumed.",
+   "uses": [
+    "F5"
+   ],
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "frank_opiateopioid-painkillers",
+     "where": "Mixing Opioid painkillers with other drugs / How does it make you feel?",
+     "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+     "sha": "67c8d7613fcaa3f3"
+    }
+   ],
+   "quote": "how much you've taken, your size and what other drugs you may have also taken",
+   "quote_ref": "frank_opiateopioid-painkillers"
+  }
+ ],
  "complete": false,
- "missing": "",
+ "missing": "a paper that stands nearer the question could not be read",
  "wanted": [
   {
    "doi": "10.1300/j354v18n04_03",
    "apa": "Lugo, R., & Kern, S. (2005). The pharmacokinetics of oxycodone. Journal Of Pain & Palliative Care Pharmacotherapy, 18(4), 17–30. https://doi.org/10.1300/j354v18n04_03",
    "near": 0.74,
-   "why": "a review or meta-analysis in people; nearness to the question 0.74; cited 38 times; its full text is not open",
+   "why": "a review or meta-analysis in people; nearness to the question 0.74; cited 37 times; its full text is not open",
    "file": "lugo_2005_j354v18n04_03.pdf"
   },
   {
@@ -390,7 +321,16 @@
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-22",
+   "lane": 19,
+   "status": "none",
+   "why": "the answer was not accepted: a further reader (gemini-3.6-flash) did not accept it: The sentence is more certain than the passage, which states \"it appears that\" prescription opioids can be detected for these timeframes.",
+   "short": "",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "Hydrocodone, Oxycodone, and Morphine Metabolism and Drug-Drug Interactions",
@@ -406,14 +346,7 @@
    "kind": "review",
    "at": "10.3390/metabo16100719",
    "kept": 3,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "A limitation of this study was that, as it was conducted on only one individual, it does not account for individual differences and may not be representative of the wider population.",
-     "why": "no sentence"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Advances in the clinical application of oxycodone in the perioperative period",
@@ -444,7 +377,14 @@
    "kind": "review",
    "at": "10.3389/fpsyt.2023.1229439",
    "kept": 1,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "This review focuses primarily on preclinical studies rather than human clinical data.",
+     "quote": "This review focuses mainly on preclinical studies, however, and will not go into detail.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Oxycodone Hydrochloride",
@@ -455,26 +395,19 @@
    "thrown": []
   },
   {
-   "title": "Prescription Opioids",
-   "read": "page",
-   "kind": "official",
-   "at": "https://thelevel.org.nz/drug-information/prescription-opioids",
-   "kept": 2,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "Detection times are not fixed because they depend on the specific drug, the amount used, and the individual.",
-     "quote": "As there are so many prescription opioids, the detection times can vary depending on which drug you use, how much you use and your individual body.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
-  },
-  {
    "title": "Opioid painkillers",
    "read": "page",
    "kind": "official",
    "at": "https://www.talktofrank.com/drug/opiateopioid-painkillers",
    "kept": 1,
+   "thrown": []
+  },
+  {
+   "title": "Opioids",
+   "read": "page",
+   "kind": "official",
+   "at": "https://adf.org.au/drug-facts/opioids/",
+   "kept": 2,
    "thrown": []
   }
  ],
@@ -484,68 +417,35 @@
    "F1",
    "F3"
   ],
-  "direct": "Yes",
+  "direct": "",
   "but": [
-   "F6"
+   "L1"
   ],
   "how": [
    [
-    "F5",
-    "F6"
-   ],
-   [
-    "F7"
+    "F5"
    ],
    [
     "F1",
+    "F2",
     "F3"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "Exact typical elimination time for average use"
  },
  "panel": {
-  "gemini:gemini-3.5-flash-lite": {
-   "short": [
-    true,
-    ""
-   ],
-   "but": [
-    true,
-    ""
-   ],
-   "how1": [
-    false,
-    "the passage does not mention the NZ Drug Foundation saying this"
-   ],
-   "how2": [
-    true,
-    ""
-   ],
-   "how3": [
-    true,
-    ""
-   ]
-  },
   "gemini:gemini-3.6-flash": {
    "short": [
-    false,
-    "The sentence is more certain than the passage, which states \"it appears that\" prescription opioids can be detected for these timeframes."
-   ],
-   "but": [
-    false,
-    "The sentence states that detection times \"vary\", whereas the passage says they \"can vary\". It also omits that this refers specifically to prescription opioids."
-   ],
-   "how1": [
-    false,
-    "The sentence states that detection times \"vary\", whereas the passage says they \"can vary\"."
-   ],
-   "how2": [
     true,
     ""
    ],
-   "how3": [
+   "but": [
     false,
-    "The passages do not state that the publication is a \"review\", and they specify that oxycodone is detected at 1 ng/mL in oral fluid using specific oxycodone-directed ELISA kits, rather than stating it as a general fact."
+    "The sentence states that results depend on the manufacturer of the test, whereas the passage states more conditionally that results may vary depending on the manufacturer."
+   ],
+   "how1": [
+    true,
+    ""
    ]
   }
  },
@@ -554,18 +454,14 @@
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.8005,
-   "but": 0.9481,
-   "how1": 0.971,
-   "how2": 0.8956,
-   "how3": 0.5222
+   "short": 0.7052,
+   "but": 0.974,
+   "how1": 0.8619
   },
   "scores_quotes_alone": {
-   "short": 0.6798,
-   "but": 0.8386,
-   "how1": 0.9705,
-   "how2": 0.8651,
-   "how3": 0.0751
+   "short": 0.1727,
+   "but": 0.7357,
+   "how1": 0.684
   }
  },
  "tries": [
@@ -575,63 +471,49 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, drug tests can find prescription opioids. The NZ Drug Foundation says they can be detected for less than 48 hours in blood, 1-3 days in urine, 1-4 days in saliva, and up to 90 days in hair.",
+     "text": "Oxycodone can be found in urine for up to 4 days. How long it stays depends on the amount taken, your size, and other drugs.",
      "rests_on": [
       {
+       "label": "F1",
+       "ref": "lebioda_2026",
+       "where": "3. Results › 3.4. Methods of Oxycodone Detection",
+       "quote": "In the case of oxycodone, it is up to 4 days.",
+       "sha": "fc8ee2546b47839e"
+      },
+      {
        "label": "F5",
-       "ref": "thelevel_prescription-opioids",
-       "where": "Working and driving / If you take prescription opioids, will it show up on a drug test?",
-       "quote": "Based on research, it appears that prescription opioids can be detected for less than 48 hours in blood , 1-3 days in urine, 1-4 days in saliva and up to 90 days in hair.",
-       "sha": "4f004ca47dff514c"
+       "ref": "frank_opiateopioid-painkillers",
+       "where": "Mixing Opioid painkillers with other drugs / How does it make you feel?",
+       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+       "sha": "67c8d7613fcaa3f3"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passages state that how long an opioid painkiller stays in your system depends on size, amount, and other drugs taken, but they do not state that this specific rule applies to oxycodone."
     },
     {
      "part": "but",
-     "text": "Detection times vary depending on the specific drug used, the amount used, and the individual body.",
+     "text": "Results depend on the specific test type and manufacturer used.",
      "rests_on": [
       {
-       "label": "F6",
-       "ref": "thelevel_prescription-opioids",
-       "where": "Working and driving / If you take prescription opioids, will it show up on a drug test?",
-       "quote": "As there are so many prescription opioids, the detection times can vary depending on which drug you use, how much you use and your individual body.",
-       "sha": "4f004ca47dff514c"
+       "label": "L1",
+       "ref": "lebioda_2026",
+       "where": "3. Results › 3.4. Methods of Oxycodone Detection",
+       "quote": "The results obtained depend on the type of immunoenzymatic assay used, its specificity, and detection capacity. Results may vary depending on the manufacturer of the test.",
+       "sha": "27fc3ed883c3a42f"
       }
      ],
      "ok": false,
      "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The sentence states that detection times 'vary' rather than 'can vary', making it more certain than the passage, and it omits that the passage specifically discusses prescription opioids."
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The sentence states that results depend on the manufacturer used, whereas the passage states results 'may vary' depending on the manufacturer, making the sentence stronger and more certain than the passage."
     },
     {
      "part": "how1",
-     "text": "The NZ Drug Foundation says detection times vary by drug, amount, and body.",
+     "text": "How long opioid painkillers stay in your system depends on the amount taken, your body size, and any other drugs consumed.",
      "rests_on": [
       {
        "label": "F5",
-       "ref": "thelevel_prescription-opioids",
-       "where": "Working and driving / If you take prescription opioids, will it show up on a drug test?",
-       "quote": "Based on research, it appears that prescription opioids can be detected for less than 48 hours in blood , 1-3 days in urine, 1-4 days in saliva and up to 90 days in hair.",
-       "sha": "4f004ca47dff514c"
-      },
-      {
-       "label": "F6",
-       "ref": "thelevel_prescription-opioids",
-       "where": "Working and driving / If you take prescription opioids, will it show up on a drug test?",
-       "quote": "As there are so many prescription opioids, the detection times can vary depending on which drug you use, how much you use and your individual body.",
-       "sha": "4f004ca47dff514c"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The sentence states that detection times 'vary' rather than 'can vary', making it stronger than the passage, and it leaves out that the statement specifically applies to prescription opioids."
-    },
-    {
-     "part": "how2",
-     "text": "FRANK says how long the drug stays depends on amount, body size, and other drugs taken.",
-     "rests_on": [
-      {
-       "label": "F7",
        "ref": "frank_opiateopioid-painkillers",
        "where": "Mixing Opioid painkillers with other drugs / How does it make you feel?",
        "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
@@ -641,8 +523,8 @@
      "ok": true
     },
     {
-     "part": "how3",
-     "text": "A 2026 review says oxycodone is detectable in urine for up to 4 days and in oral fluid at 1 ng/mL.",
+     "part": "how2",
+     "text": "Oxycodone can be detected in urine for up to 4 days. Some tests find the whole opioid group, while others find only oxycodone.",
      "rests_on": [
       {
        "label": "F1",
@@ -655,7 +537,7 @@
        "label": "F3",
        "ref": "lebioda_2026",
        "where": "3. Results › 3.4. Methods of Oxycodone Detection",
-       "quote": "There are oxycodone-directed ELISA kits that detect this compound at a concentration of 1 ng/mL in oral fluid.",
+       "quote": "There are tests that specifically detect oxycodone, but there are also those that detect an entire group, such as opioids, allowing only the identification of the group rather than a specific compound.",
        "sha": "27fc3ed883c3a42f"
       }
      ],
@@ -669,72 +551,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, drug tests can find prescription opioids. The NZ Drug Foundation says they can be detected for less than 48 hours in blood, 1-3 days in urine, 1-4 days in saliva, and up to 90 days in hair.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "thelevel_prescription-opioids",
-       "where": "Working and driving / If you take prescription opioids, will it show up on a drug test?",
-       "quote": "Based on research, it appears that prescription opioids can be detected for less than 48 hours in blood , 1-3 days in urine, 1-4 days in saliva and up to 90 days in hair.",
-       "sha": "4f004ca47dff514c"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The opening word “Yes” does not directly answer the question, which asks for duration and detectability; a simple yes/no does not provide the required information."
-    },
-    {
-     "part": "but",
-     "text": "The NZ Drug Foundation says detection times for prescription opioids can vary depending on the specific drug used, the amount used, and the individual body.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "thelevel_prescription-opioids",
-       "where": "Working and driving / If you take prescription opioids, will it show up on a drug test?",
-       "quote": "As there are so many prescription opioids, the detection times can vary depending on which drug you use, how much you use and your individual body.",
-       "sha": "4f004ca47dff514c"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "The NZ Drug Foundation says detection times for prescription opioids can vary depending on the specific drug used, the amount used, and the individual body.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "thelevel_prescription-opioids",
-       "where": "Working and driving / If you take prescription opioids, will it show up on a drug test?",
-       "quote": "Based on research, it appears that prescription opioids can be detected for less than 48 hours in blood , 1-3 days in urine, 1-4 days in saliva and up to 90 days in hair.",
-       "sha": "4f004ca47dff514c"
-      },
-      {
-       "label": "F6",
-       "ref": "thelevel_prescription-opioids",
-       "where": "Working and driving / If you take prescription opioids, will it show up on a drug test?",
-       "quote": "As there are so many prescription opioids, the detection times can vary depending on which drug you use, how much you use and your individual body.",
-       "sha": "4f004ca47dff514c"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "FRANK says how long the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "frank_opiateopioid-painkillers",
-       "where": "Mixing Opioid painkillers with other drugs / How does it make you feel?",
-       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
-       "sha": "67c8d7613fcaa3f3"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "A 2026 review says the detection window for oxycodone in urine is up to 4 days, and kits can detect it at 1 ng/mL in oral fluid.",
+     "text": "Oxycodone can be found in urine for up to 4 days. Some tests detect the whole opioid group, while others look for oxycodone alone.",
      "rests_on": [
       {
        "label": "F1",
@@ -747,79 +564,34 @@
        "label": "F3",
        "ref": "lebioda_2026",
        "where": "3. Results › 3.4. Methods of Oxycodone Detection",
-       "quote": "There are oxycodone-directed ELISA kits that detect this compound at a concentration of 1 ng/mL in oral fluid.",
+       "quote": "There are tests that specifically detect oxycodone, but there are also those that detect an entire group, such as opioids, allowing only the identification of the group rather than a specific compound.",
        "sha": "27fc3ed883c3a42f"
       }
      ],
      "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Prescription opioids can be detected for less than 48 hours in blood, 1-3 days in urine, 1-4 days in saliva, and up to 90 days in hair.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "thelevel_prescription-opioids",
-       "where": "Working and driving / If you take prescription opioids, will it show up on a drug test?",
-       "quote": "Based on research, it appears that prescription opioids can be detected for less than 48 hours in blood , 1-3 days in urine, 1-4 days in saliva and up to 90 days in hair.",
-       "sha": "4f004ca47dff514c"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The sentence is more certain than the passage, which states \"it appears that\" prescription opioids can be detected for these timeframes."
     },
     {
      "part": "but",
-     "text": "Detection times vary depending on the specific drug used, the amount used, and the individual body.",
+     "text": "Test results may vary depending on the specific test type and the manufacturer of the test.",
      "rests_on": [
       {
-       "label": "F6",
-       "ref": "thelevel_prescription-opioids",
-       "where": "Working and driving / If you take prescription opioids, will it show up on a drug test?",
-       "quote": "As there are so many prescription opioids, the detection times can vary depending on which drug you use, how much you use and your individual body.",
-       "sha": "4f004ca47dff514c"
+       "label": "L1",
+       "ref": "lebioda_2026",
+       "where": "3. Results › 3.4. Methods of Oxycodone Detection",
+       "quote": "The results obtained depend on the type of immunoenzymatic assay used, its specificity, and detection capacity. Results may vary depending on the manufacturer of the test.",
+       "sha": "27fc3ed883c3a42f"
       }
      ],
      "ok": false,
      "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The sentence states that detection times \"vary\", whereas the passage says they \"can vary\". It also omits that this refers specifically to prescription opioids."
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passages state that results depend specifically on the type of immunoenzymatic assay used, not test types in general."
     },
     {
      "part": "how1",
-     "text": "The NZ Drug Foundation says detection times vary by drug, amount, and body.",
+     "text": "How long opioid painkillers stay in your system depends on the amount taken, your body size, and any other drugs you have consumed.",
      "rests_on": [
       {
        "label": "F5",
-       "ref": "thelevel_prescription-opioids",
-       "where": "Working and driving / If you take prescription opioids, will it show up on a drug test?",
-       "quote": "Based on research, it appears that prescription opioids can be detected for less than 48 hours in blood , 1-3 days in urine, 1-4 days in saliva and up to 90 days in hair.",
-       "sha": "4f004ca47dff514c"
-      },
-      {
-       "label": "F6",
-       "ref": "thelevel_prescription-opioids",
-       "where": "Working and driving / If you take prescription opioids, will it show up on a drug test?",
-       "quote": "As there are so many prescription opioids, the detection times can vary depending on which drug you use, how much you use and your individual body.",
-       "sha": "4f004ca47dff514c"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: the passage does not mention the NZ Drug Foundation saying this"
-    },
-    {
-     "part": "how2",
-     "text": "FRANK says how long the drug stays depends on amount, body size, and other drugs.",
-     "rests_on": [
-      {
-       "label": "F7",
        "ref": "frank_opiateopioid-painkillers",
        "where": "Mixing Opioid painkillers with other drugs / How does it make you feel?",
        "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
@@ -829,8 +601,8 @@
      "ok": true
     },
     {
-     "part": "how3",
-     "text": "A 2026 review says oxycodone is detectable in urine for up to 4 days and in oral fluid at 1 ng/mL.",
+     "part": "how2",
+     "text": "Oxycodone can be detected in urine for up to 4 days. Earlier work found that including certain breakdown products can extend this window by 48 hours.",
      "rests_on": [
       {
        "label": "F1",
@@ -840,16 +612,16 @@
        "sha": "fc8ee2546b47839e"
       },
       {
-       "label": "F3",
+       "label": "F2",
        "ref": "lebioda_2026",
        "where": "3. Results › 3.4. Methods of Oxycodone Detection",
-       "quote": "There are oxycodone-directed ELISA kits that detect this compound at a concentration of 1 ng/mL in oral fluid.",
-       "sha": "27fc3ed883c3a42f"
+       "quote": "extending the detection of oxycodone in urine to include its metabolites, such as noroxycodone or glucuronide compounds, allows the detection window to be extended by 48 h.",
+       "sha": "7b621e6fc56fdf0b"
       }
      ],
      "ok": false,
      "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The passages do not state that the publication is a \"review\", and they specify that oxycodone is detected at 1 ng/mL in oral fluid using specific oxycodone-directed ELISA kits, rather than stating it as a general fact."
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The sentence presents the finding as a general fact without noting that the earlier work was a single-patient study that may not be representative of the wider population."
     }
    ]
   }
@@ -857,31 +629,8 @@
  "dropped": [
   {
    "try": 3,
-   "part": "how1",
-   "text": "The NZ Drug Foundation says detection times vary by drug, amount, and body.",
-   "rests_on": [
-    {
-     "label": "F5",
-     "ref": "thelevel_prescription-opioids",
-     "where": "Working and driving / If you take prescription opioids, will it show up on a drug test?",
-     "quote": "Based on research, it appears that prescription opioids can be detected for less than 48 hours in blood , 1-3 days in urine, 1-4 days in saliva and up to 90 days in hair.",
-     "sha": "4f004ca47dff514c"
-    },
-    {
-     "label": "F6",
-     "ref": "thelevel_prescription-opioids",
-     "where": "Working and driving / If you take prescription opioids, will it show up on a drug test?",
-     "quote": "As there are so many prescription opioids, the detection times can vary depending on which drug you use, how much you use and your individual body.",
-     "sha": "4f004ca47dff514c"
-    }
-   ],
-   "by": "a further reader",
-   "said": "a further reader (gemini-3.5-flash-lite) did not accept it: the passage does not mention the NZ Drug Foundation saying this"
-  },
-  {
-   "try": 3,
-   "part": "how3",
-   "text": "A 2026 review says oxycodone is detectable in urine for up to 4 days and in oral fluid at 1 ng/mL.",
+   "part": "how2",
+   "text": "Oxycodone can be detected in urine for up to 4 days. Earlier work found that including metabolites can extend this window by 48 hours.",
    "rests_on": [
     {
      "label": "F1",
@@ -891,17 +640,37 @@
      "sha": "fc8ee2546b47839e"
     },
     {
-     "label": "F3",
+     "label": "F2",
      "ref": "lebioda_2026",
      "where": "3. Results › 3.4. Methods of Oxycodone Detection",
-     "quote": "There are oxycodone-directed ELISA kits that detect this compound at a concentration of 1 ng/mL in oral fluid.",
+     "quote": "extending the detection of oxycodone in urine to include its metabolites, such as noroxycodone or glucuronide compounds, allows the detection window to be extended by 48 h.",
+     "sha": "7b621e6fc56fdf0b"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: a word a 14-year-old would not know (“metabolites”): say it in everyday words, or explain it in brackets right after it"
+  },
+  {
+   "try": 3,
+   "part": "but",
+   "text": "Results depend on the specific immunoenzymatic assay used and the manufacturer of the test.",
+   "rests_on": [
+    {
+     "label": "L1",
+     "ref": "lebioda_2026",
+     "where": "3. Results › 3.4. Methods of Oxycodone Detection",
+     "quote": "The results obtained depend on the type of immunoenzymatic assay used, its specificity, and detection capacity. Results may vary depending on the manufacturer of the test.",
      "sha": "27fc3ed883c3a42f"
     }
    ],
    "by": "a further reader",
-   "said": "a further reader (gemini-3.6-flash) did not accept it: The passages do not state that the publication is a \"review\", and they specify that oxycodone is detected at 1 ng/mL in oral fluid using specific oxycodone-directed ELISA kits, rather than stating it as a general fact."
+   "said": "a further reader (gemini-3.6-flash) did not accept it: The sentence states that results depend on the manufacturer of the test, whereas the passage states more conditionally that results may vary depending on the manufacturer."
   }
  ],
+ "with_checked": {
+  "differs": [],
+  "same": []
+ },
  "place": {
   "home": "prescription-opioids",
   "also": [],
