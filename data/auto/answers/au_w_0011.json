@@ -18,34 +18,43 @@
   "prescription-opioids"
  ],
  "made": {
-  "on": "2026-11-28",
+  "on": "2026-11-30",
   "models": {
    "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer": "groq:qwen/qwen3.8-27b",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "openrouter:openai/gpt-oss-120b",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "46144983379",
-  "read_seconds": 79,
+  "run": "46396464347",
+  "read_by": {
+   "gemini-3.5-flash-lite": 2,
+   "gpt-oss-20b": 1
+  },
+  "read_seconds": 100,
   "from": {
    "papers": 2,
    "summaries": 0,
-   "official": 2
+   "official": 0
   },
   "neurons": 0.0,
-  "seconds": 147
+  "seconds": 179
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "the answer was not accepted: our own checker does not find it in the words it rests on (0.04): say only what those words say, in their own measure",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
-  "read": "6 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.92, but 0.93, how1 0.92, how2 0.73, how3 0.94",
-  "check": "short: NOT accepted: The passage saying death is usually from respiratory depression is about the novel synthetic opioids discussed in that review. Health Canada says breathing can slow and lead to death, but does not say death from opioid overdose is usually f; but: NOT accepted: The passage describes acute oxycodone overdose, while the sentence generalizes to acute overdose without that limitation.; how1: accepted; how2: accepted; how3: accepted"
+  "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
+  "read": "3 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Death is usually from respiratory depression. Opioids affect the part of the brain that controls breathing, and when a person takes more opioids than the body can handle, breathing slows, which can lead to unconsciousnes”: The passage saying death is usually from respiratory depres",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.12, but 0.03, how1 0.04, how2 0.92",
+  "check": "short: NOT accepted: The passage is about novel synthetic opioids (NSOs), but the sentence generalizes to opioid overdoses overall.; but: NOT accepted: The passage describes NSO overdoses, not what usually happens in overdoses generally; it does not explain the brain mechanism.; how1: NOT accepted: our own checker does not find it in the words it rests on (0.04): say only what those words say, in their own measure; how2: NOT accepted: The passage specifically says users are more likely to experience fatal hypoxia; the sentence broadens this to people having a lack of oxygen."
  },
  "sources": [
   {
@@ -82,10 +91,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-28",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-28"
+      "checked_on": "2026-11-30"
      }
     },
     "volume": "11",
@@ -103,31 +112,30 @@
    "near": 0.722,
    "money": [],
    "design": {
-    "passage": 28,
-    "where": "OTHER EMERGING THREATS",
-    "quote": "For the purposes of the present review, we decided not to include carfentanil along with other NSOs, because the drug is not novel",
-    "text": "a review of novel synthetic opioids and overdose deaths"
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Novel synthetic opioids (NSOs) include various analogs of fentanyl and newly emerging non-fentanyl compounds.",
+    "text": "Review of novel synthetic opioid misuse and overdose"
    },
    "findings": [
     {
      "passage": 21,
      "where": "INTOXICATION AND MANAGEMENT",
      "quote": "Death is usually from respiratory depression.",
-     "text": "Death is usually from respiratory depression.",
+     "text": "Death from an opioid overdose is usually caused by respiratory depression.",
      "id": "F1",
      "second_hand": ""
-    }
-   ],
-   "limits": [
+    },
     {
-     "passage": 8,
-     "where": "EPIDEMIOLOGY OF USE",
-     "quote": "It is estimated the true numbers of synthetic opioid-related deaths could be much higher than noted above, because many medical examiners and state crime laboratories do not test for fentanyl or NSOs unless given a specific reason to do so.",
-     "text": "It is estimated the true numbers of synthetic opioid-related deaths could be much higher than noted above, because many medical examiners and state crime laboratories do not test for fentanyl or NSOs unless given a specific reason to do so.",
-     "id": "L1",
+     "passage": 21,
+     "where": "INTOXICATION AND MANAGEMENT",
+     "quote": "Under conditions of overdose, NSOs induce an opioid toxidrome associated with loss of consciousness, bradycardia, respiratory depression, cyanosis, and miosis.",
+     "text": "In an overdose, NSOs produce an opioid toxidrome that includes loss of consciousness, bradycardia, respiratory depression, cyanosis, and miosis.",
+     "id": "F2",
      "second_hand": ""
     }
    ],
+   "limits": [],
    "tag": "A"
   },
   {
@@ -188,10 +196,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-28",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-28"
+      "checked_on": "2026-11-30"
      }
     },
     "volume": "12",
@@ -214,166 +222,25 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "Opioid-induced respiratory depression (OIRD) deaths are ~80,000 a year in the US and are a major public health issue.",
-    "text": "a research paper discussing opioid-induced respiratory depression deaths, synthetic opioids, and naloxone treatment"
+    "text": "a research paper reviewing opioid-induced respiratory depression deaths"
    },
    "findings": [
     {
      "passage": 3,
      "where": "Introduction: the current face of the opioid epidemic",
      "quote": "Pure fentanyl, for example, has 224 times greater potency than morphine, increasing the likelihood that users will experience respiratory depression and fatal hypoxia.",
-     "text": "Pure fentanyl has 224 times greater potency than morphine, increasing the likelihood that users will experience respiratory depression and fatal hypoxia.",
-     "id": "F2",
+     "text": "Pure fentanyl has 224 times greater potency than morphine, which increases the likelihood that users will experience respiratory depression and fatal hypoxia.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [],
    "tag": "B"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "healthcanada_about-opioids",
-    "type": "webpage",
-    "title": "About opioids",
-    "author": [
-     {
-      "literal": "Health Canada"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      [
-       2024,
-       6,
-       3
-      ]
-     ]
-    },
-    "URL": "https://www.canada.ca/en/health-canada/services/opioids/about-opioids.html",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       11,
-       28
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-28"
-    },
-    "publisher": "Government of Canada"
-   },
-   "title": "About opioids",
-   "year": 2024,
-   "kind": "official",
-   "people": true,
-   "near": 0.702,
-   "name": "Health Canada",
-   "short": "Health Canada",
-   "tier": 1,
-   "address": "https://www.canada.ca/en/health-canada/services/opioids/about-opioids.html",
-   "money": [],
-   "label": false,
-   "design": null,
-   "findings": [
-    {
-     "passage": 12,
-     "where": "Overdose",
-     "quote": "Opioids affect the part of your brain that controls your breathing. When you take more opioids than your body can handle, your breathing slows. This can lead to unconsciousness and even death.",
-     "text": "Opioids affect the part of the brain that controls breathing, and when a person takes more opioids than the body can handle, breathing slows, which can lead to unconsciousness and death.",
-     "id": "F3",
-     "second_hand": ""
-    },
-    {
-     "passage": 5,
-     "where": "Short-term effects of opioids",
-     "quote": "The short-term side effects of using opioids may include: drowsiness; constipation; impotence in men; nausea and vomiting; euphoria (feeling high); difficulty breathing, which can lead to or worsen sleep apnea; headaches, dizziness and confusion, which can lead to falls and fractures",
-     "text": "Short-term side effects of using opioids may include difficulty breathing.",
-     "id": "F4",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "C"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "label_oxycodone-hydrochloride",
-    "type": "webpage",
-    "title": "Oxycodone Hydrochloride",
-    "author": [
-     {
-      "literal": "American Health Packaging"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      [
-       2026,
-       11,
-       5
-      ]
-     ]
-    },
-    "URL": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aa7ac2bf-d9ed-445d-b394-4d3fe39780ca",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       11,
-       28
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-28"
-    },
-    "publisher": "DailyMed",
-    "genre": "Drug label"
-   },
-   "title": "Oxycodone Hydrochloride",
-   "year": 2026,
-   "kind": "official",
-   "people": true,
-   "near": 0.698,
-   "name": "U.S. Food and Drug Administration",
-   "short": "the US label for oxycodone",
-   "tier": 1,
-   "address": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aa7ac2bf-d9ed-445d-b394-4d3fe39780ca",
-   "money": [],
-   "label": true,
-   "design": null,
-   "findings": [
-    {
-     "passage": 30,
-     "where": "Warnings and precautions",
-     "quote": "Accidental ingestion of even one dose of oxycodone hydrochloride, especially by children, can result in respiratory depression and death due to an overdose of oxycodone.",
-     "text": "Accidental ingestion of even one dose of oxycodone hydrochloride can lead to respiratory depression and death due to an overdose.",
-     "id": "F5",
-     "second_hand": ""
-    },
-    {
-     "passage": 56,
-     "where": "Overdosage",
-     "quote": "Acute overdose with oxycodone can be manifested by respiratory depression, somnolence progressing to stupor or coma, skeletal muscle flaccidity, cold and clammy skin, constricted pupils, and in some cases, pulmonary edema, bradycardia, hypotension, hypoglycemia, partial or complete airway obstruction, atypical snoring, and death.",
-     "text": "Acute overdose with oxycodone can manifest with respiratory depression, coma, skeletal muscle flaccidity, pulmonary edema, bradycardia, hypotension, and death among other signs.",
-     "id": "F6",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "D"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "non‑respiratory mechanisms",
  "wanted": [
   {
    "doi": "10.1046/j.1360-0443.1999.9479612.x",
@@ -390,11 +257,11 @@
    "file": "pergolizzi_2021_jcpt_13462.pdf"
   },
   {
-   "doi": "10.1016/j.neuropharm.2019.02.008",
-   "apa": "Kiyatkin, E. A. (2019). Respiratory depression and brain hypoxia induced by opioid drugs: Morphine, oxycodone, heroin, and fentanyl. Neuropharmacology, 151, 219–226. https://doi.org/10.1016/j.neuropharm.2019.02.008",
-   "near": 0.764,
-   "why": "a review or meta-analysis in people; nearness to the question 0.76; cited 146 times; its full text is not open",
-   "file": "kiyatkin_2019_j_neuropharm_2019_02_008.pdf"
+   "doi": "10.1007/s00204-021-03068-2",
+   "apa": "Baldo, B. A. (2021). Toxicities of opioid analgesics: Respiratory depression, histamine release, hemodynamic changes, hypersensitivity, serotonin toxicity. Archives of Toxicology, 95(8), 2627–2642. https://doi.org/10.1007/s00204-021-03068-2",
+   "near": 0.75,
+   "why": "a review or meta-analysis in people; nearness to the question 0.75; cited 123 times; its full text is not open",
+   "file": "baldo_2021_s00204_021_03068_2.pdf"
   }
  ],
  "person": null,
@@ -430,6 +297,14 @@
    "why": "no draft passed: not accepted at try 2: a second reader did not accept but (The passage says no controlled clinical studies have examined the pharmacology of NSOs (novel synthetic opioids). The sentence widens this to the effects of opioids in general, which the passages do not say.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-28",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -438,8 +313,15 @@
    "read": "full",
    "kind": "review",
    "at": "10.1097/adm.0000000000000324",
-   "kept": 1,
-   "thrown": []
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The paper notes that higher naloxone doses (10–20 mg) may be needed to reverse potent synthetic opioid overdoses, indicating uncertainty about optimal dosing.",
+     "quote": "The recommended initial dose of naloxone is 0.4 to 2 mg. However, it is known that doses of 10 to 20 mg may be required to reverse the effects of potent synthetic opioids.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "A Critical Review of the Social and Behavioral Contributions to the Overdose Epidemic",
@@ -448,7 +330,7 @@
    "at": "10.1146/annurev-publhealth-090419-102727",
    "kept": 0,
    "thrown": [],
-   "fault": "its full text could not be fetched (HTTPError)"
+   "fault": "it was not read: the time this run has for reading was over"
   },
   {
    "title": "Drug and Opioid-Involved Overdose Deaths - United States, 2017-2018",
@@ -465,66 +347,45 @@
    "at": "10.3389/fpubh.2024.1346109",
    "kept": 1,
    "thrown": []
-  },
-  {
-   "title": "About opioids",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.canada.ca/en/health-canada/services/opioids/about-opioids.html",
-   "kept": 2,
-   "thrown": []
-  },
-  {
-   "title": "Oxycodone Hydrochloride",
-   "read": "page",
-   "kind": "official",
-   "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aa7ac2bf-d9ed-445d-b394-4d3fe39780ca",
-   "kept": 2,
-   "thrown": []
   }
  ],
  "plan": {
   "short": [
    "F1",
-   "F3",
-   "F5"
+   "F2"
   ],
   "direct": "",
   "but": [
-   "F6"
+   "F1"
   ],
   "how": [
    [
-    "F5",
-    "F6"
-   ],
-   [
     "DA",
-    "F1"
+    "F1",
+    "F2"
    ],
    [
+    "DB",
     "F3"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "non‑respiratory mechanisms"
  },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.9182,
-   "but": 0.9334,
-   "how1": 0.9157,
-   "how2": 0.7293,
-   "how3": 0.9447
+   "short": 0.1211,
+   "but": 0.0295,
+   "how1": 0.0376,
+   "how2": 0.917
   },
   "scores_quotes_alone": {
-   "short": 0.6217,
-   "but": 0.9112,
-   "how1": 0.7551,
-   "how2": 0.4274,
-   "how3": 0.9422
+   "short": 0.4739,
+   "but": 0.0084,
+   "how1": 0.0081,
+   "how2": 0.6054
   }
  },
  "tries": [
@@ -534,7 +395,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Opioids can kill by slowing breathing, leading to unconsciousness and death.",
+     "text": "Death from an opioid overdose is usually caused by breathing slowing down. In an overdose, people may lose consciousness and their breathing may stop.",
      "rests_on": [
       {
        "label": "F1",
@@ -544,70 +405,21 @@
        "sha": "ad3088bd4b113041"
       },
       {
-       "label": "F3",
-       "ref": "healthcanada_about-opioids",
-       "where": "Overdose",
-       "quote": "Opioids affect the part of your brain that controls your breathing. When you take more opioids than your body can handle, your breathing slows. This can lead to unconsciousness and even death.",
-       "sha": "56215de61c5f7b8b"
-      },
-      {
-       "label": "F5",
-       "ref": "label_oxycodone-hydrochloride",
-       "where": "Warnings and precautions",
-       "quote": "Accidental ingestion of even one dose of oxycodone hydrochloride, especially by children, can result in respiratory depression and death due to an overdose of oxycodone.",
-       "sha": "d22ce8b3319f46b1"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "This can manifest with other signs like coma and pulmonary edema.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "label_oxycodone-hydrochloride",
-       "where": "Overdosage",
-       "quote": "Acute overdose with oxycodone can be manifested by respiratory depression, somnolence progressing to stupor or coma, skeletal muscle flaccidity, cold and clammy skin, constricted pupils, and in some cases, pulmonary edema, bradycardia, hypotension, hypoglycemia, partial or complete airway obstruction, atypical snoring, and death.",
-       "sha": "52721935d4d9a830"
+       "label": "F2",
+       "ref": "prekupec_2017",
+       "where": "INTOXICATION AND MANAGEMENT",
+       "quote": "Under conditions of overdose, NSOs induce an opioid toxidrome associated with loss of consciousness, bradycardia, respiratory depression, cyanosis, and miosis.",
+       "sha": "ad3088bd4b113041"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage is about oxycodone overdose, and says pulmonary edema occurs in some cases; the sentence presents these as general signs without that qualification."
+     "said": "The passage is about novel synthetic opioids, not opioid overdoses generally, and it says respiratory depression—not that breathing may stop."
     },
     {
-     "part": "how1",
-     "text": "The US label for oxycodone says accidental ingestion can lead to respiratory depression and death.",
+     "part": "but",
+     "text": "This is usually the cause of death, but other signs like slow heart rate and blue skin can also appear.",
      "rests_on": [
-      {
-       "label": "F5",
-       "ref": "label_oxycodone-hydrochloride",
-       "where": "Warnings and precautions",
-       "quote": "Accidental ingestion of even one dose of oxycodone hydrochloride, especially by children, can result in respiratory depression and death due to an overdose of oxycodone.",
-       "sha": "d22ce8b3319f46b1"
-      },
-      {
-       "label": "F6",
-       "ref": "label_oxycodone-hydrochloride",
-       "where": "Overdosage",
-       "quote": "Acute overdose with oxycodone can be manifested by respiratory depression, somnolence progressing to stupor or coma, skeletal muscle flaccidity, cold and clammy skin, constricted pupils, and in some cases, pulmonary edema, bradycardia, hypotension, hypoglycemia, partial or complete airway obstruction, atypical snoring, and death.",
-       "sha": "52721935d4d9a830"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "A review of novel synthetic opioids found death is usually from respiratory depression.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "prekupec_2017",
-       "where": "OTHER EMERGING THREATS",
-       "quote": "For the purposes of the present review, we decided not to include carfentanil along with other NSOs, because the drug is not novel",
-       "sha": "ca1a9243b621a34f"
-      },
       {
        "label": "F1",
        "ref": "prekupec_2017",
@@ -616,18 +428,57 @@
        "sha": "ad3088bd4b113041"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.00): say only what those words say, in their own measure"
     },
     {
-     "part": "how3",
-     "text": "Health Canada says opioids affect the part of the brain that controls breathing.",
+     "part": "how1",
+     "text": "In a review of novel synthetic opioids, death was usually from breathing slowing down, along with loss of consciousness and blue skin.",
      "rests_on": [
       {
+       "label": "DA",
+       "ref": "prekupec_2017",
+       "where": "Abstract",
+       "quote": "Novel synthetic opioids (NSOs) include various analogs of fentanyl and newly emerging non-fentanyl compounds.",
+       "sha": "405522c704044569"
+      },
+      {
+       "label": "F1",
+       "ref": "prekupec_2017",
+       "where": "INTOXICATION AND MANAGEMENT",
+       "quote": "Death is usually from respiratory depression.",
+       "sha": "ad3088bd4b113041"
+      },
+      {
+       "label": "F2",
+       "ref": "prekupec_2017",
+       "where": "INTOXICATION AND MANAGEMENT",
+       "quote": "Under conditions of overdose, NSOs induce an opioid toxidrome associated with loss of consciousness, bradycardia, respiratory depression, cyanosis, and miosis.",
+       "sha": "ad3088bd4b113041"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says loss of consciousness and cyanosis are associated with NSO overdose, but does not say they accompany deaths from respiratory depression."
+    },
+    {
+     "part": "how2",
+     "text": "Pure fentanyl is 224 times stronger than morphine, which increases the chance of breathing slowing down and lack of oxygen.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "dahan_2024",
+       "where": "Abstract",
+       "quote": "Opioid-induced respiratory depression (OIRD) deaths are ~80,000 a year in the US and are a major public health issue.",
+       "sha": "c9d435d0d27ea8c2"
+      },
+      {
        "label": "F3",
-       "ref": "healthcanada_about-opioids",
-       "where": "Overdose",
-       "quote": "Opioids affect the part of your brain that controls your breathing. When you take more opioids than your body can handle, your breathing slows. This can lead to unconsciousness and even death.",
-       "sha": "56215de61c5f7b8b"
+       "ref": "dahan_2024",
+       "where": "Introduction: the current face of the opioid epidemic",
+       "quote": "Pure fentanyl, for example, has 224 times greater potency than morphine, increasing the likelihood that users will experience respiratory depression and fatal hypoxia.",
+       "sha": "0fbd9920e228508f"
       }
      ],
      "ok": true
@@ -640,7 +491,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Death is usually from respiratory depression. Opioids affect the part of the brain that controls breathing, and when a person takes more opioids than the body can handle, breathing slows, which can lead to unconsciousness and death.",
+     "text": "In novel synthetic opioid overdoses, death is usually from respiratory depression. This includes loss of consciousness, slow heart rate, and blue skin.",
      "rests_on": [
       {
        "label": "F1",
@@ -650,81 +501,76 @@
        "sha": "ad3088bd4b113041"
       },
       {
-       "label": "F3",
-       "ref": "healthcanada_about-opioids",
-       "where": "Overdose",
-       "quote": "Opioids affect the part of your brain that controls your breathing. When you take more opioids than your body can handle, your breathing slows. This can lead to unconsciousness and even death.",
-       "sha": "56215de61c5f7b8b"
+       "label": "F2",
+       "ref": "prekupec_2017",
+       "where": "INTOXICATION AND MANAGEMENT",
+       "quote": "Under conditions of overdose, NSOs induce an opioid toxidrome associated with loss of consciousness, bradycardia, respiratory depression, cyanosis, and miosis.",
+       "sha": "ad3088bd4b113041"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage says death is usually from respiratory depression for the novel synthetic opioids it discusses, not for opioids generally."
+     "said": "The passage lists loss of consciousness, bradycardia, and cyanosis as features associated with the overdose toxidrome; it does not say they are included in respiratory depression."
     },
     {
      "part": "but",
-     "text": "It can manifest with other signs, such as coma, skeletal muscle flaccidity, and pulmonary edema, in some cases.",
+     "text": "This describes what usually happens in novel synthetic opioid overdoses, not all opioid types.",
      "rests_on": [
       {
-       "label": "F6",
-       "ref": "label_oxycodone-hydrochloride",
-       "where": "Overdosage",
-       "quote": "Acute overdose with oxycodone can be manifested by respiratory depression, somnolence progressing to stupor or coma, skeletal muscle flaccidity, cold and clammy skin, constricted pupils, and in some cases, pulmonary edema, bradycardia, hypotension, hypoglycemia, partial or complete airway obstruction, atypical snoring, and death.",
-       "sha": "52721935d4d9a830"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage is specifically about acute oxycodone overdose; the sentence does not preserve that scope."
-    },
-    {
-     "part": "how1",
-     "text": "The US label for oxycodone says accidental ingestion can lead to respiratory depression and death.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "label_oxycodone-hydrochloride",
-       "where": "Warnings and precautions",
-       "quote": "Accidental ingestion of even one dose of oxycodone hydrochloride, especially by children, can result in respiratory depression and death due to an overdose of oxycodone.",
-       "sha": "d22ce8b3319f46b1"
+       "label": "F1",
+       "ref": "prekupec_2017",
+       "where": "INTOXICATION AND MANAGEMENT",
+       "quote": "Death is usually from respiratory depression.",
+       "sha": "ad3088bd4b113041"
       }
      ],
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "A review of novel synthetic opioids found death is usually from respiratory depression.",
+     "part": "how1",
+     "text": "In novel synthetic opioid overdoses, people show loss of consciousness, slow heart rate, breathing problems, blue skin, and small pupils.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "prekupec_2017",
-       "where": "OTHER EMERGING THREATS",
-       "quote": "For the purposes of the present review, we decided not to include carfentanil along with other NSOs, because the drug is not novel",
-       "sha": "ca1a9243b621a34f"
+       "where": "Abstract",
+       "quote": "Novel synthetic opioids (NSOs) include various analogs of fentanyl and newly emerging non-fentanyl compounds.",
+       "sha": "405522c704044569"
       },
       {
-       "label": "F1",
+       "label": "F2",
        "ref": "prekupec_2017",
        "where": "INTOXICATION AND MANAGEMENT",
-       "quote": "Death is usually from respiratory depression.",
+       "quote": "Under conditions of overdose, NSOs induce an opioid toxidrome associated with loss of consciousness, bradycardia, respiratory depression, cyanosis, and miosis.",
        "sha": "ad3088bd4b113041"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.01): say only what those words say, in their own measure"
     },
     {
-     "part": "how3",
-     "text": "Health Canada says opioids affect the part of the brain that controls breathing.",
+     "part": "how2",
+     "text": "Pure fentanyl is 224 times stronger than morphine, which increases the chance of breathing stopping and lack of oxygen.",
      "rests_on": [
       {
+       "label": "DB",
+       "ref": "dahan_2024",
+       "where": "Abstract",
+       "quote": "Opioid-induced respiratory depression (OIRD) deaths are ~80,000 a year in the US and are a major public health issue.",
+       "sha": "c9d435d0d27ea8c2"
+      },
+      {
        "label": "F3",
-       "ref": "healthcanada_about-opioids",
-       "where": "Overdose",
-       "quote": "Opioids affect the part of your brain that controls your breathing. When you take more opioids than your body can handle, your breathing slows. This can lead to unconsciousness and even death.",
-       "sha": "56215de61c5f7b8b"
+       "ref": "dahan_2024",
+       "where": "Introduction: the current face of the opioid epidemic",
+       "quote": "Pure fentanyl, for example, has 224 times greater potency than morphine, increasing the likelihood that users will experience respiratory depression and fatal hypoxia.",
+       "sha": "0fbd9920e228508f"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says pure fentanyl increases the likelihood of respiratory depression and fatal hypoxia; it does not say it increases the chance of breathing stopping."
     }
    ]
   },
@@ -734,7 +580,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Death is usually from respiratory depression. Opioids affect the part of the brain that controls breathing, and when a person takes more opioids than the body can handle, breathing slows, which can lead to unconsciousness and death.",
+     "text": "Death from an opioid overdose is usually caused by respiratory depression. In an overdose, these drugs cause breathing to slow, along with loss of consciousness and a slow heart rate.",
      "rests_on": [
       {
        "label": "F1",
@@ -744,57 +590,43 @@
        "sha": "ad3088bd4b113041"
       },
       {
-       "label": "F3",
-       "ref": "healthcanada_about-opioids",
-       "where": "Overdose",
-       "quote": "Opioids affect the part of your brain that controls your breathing. When you take more opioids than your body can handle, your breathing slows. This can lead to unconsciousness and even death.",
-       "sha": "56215de61c5f7b8b"
+       "label": "F2",
+       "ref": "prekupec_2017",
+       "where": "INTOXICATION AND MANAGEMENT",
+       "quote": "Under conditions of overdose, NSOs induce an opioid toxidrome associated with loss of consciousness, bradycardia, respiratory depression, cyanosis, and miosis.",
+       "sha": "ad3088bd4b113041"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage saying death is usually from respiratory depression is about the novel synthetic opioids discussed in that review. Health Canada says breathing can slow and lead to death, but does not say death from opioid overdose is usually f"
+     "said": "The passage is about novel synthetic opioids (NSOs), but the sentence generalizes to opioid overdoses overall."
     },
     {
      "part": "but",
-     "text": "Acute overdose can manifest with other signs, such as coma, skeletal muscle flaccidity, and pulmonary edema.",
+     "text": "This describes what usually happens in an overdose, but it does not explain how the drug affects the brain to stop breathing.",
      "rests_on": [
       {
-       "label": "F6",
-       "ref": "label_oxycodone-hydrochloride",
-       "where": "Overdosage",
-       "quote": "Acute overdose with oxycodone can be manifested by respiratory depression, somnolence progressing to stupor or coma, skeletal muscle flaccidity, cold and clammy skin, constricted pupils, and in some cases, pulmonary edema, bradycardia, hypotension, hypoglycemia, partial or complete airway obstruction, atypical snoring, and death.",
-       "sha": "52721935d4d9a830"
+       "label": "F1",
+       "ref": "prekupec_2017",
+       "where": "INTOXICATION AND MANAGEMENT",
+       "quote": "Death is usually from respiratory depression.",
+       "sha": "ad3088bd4b113041"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage describes acute oxycodone overdose, while the sentence generalizes to acute overdose without that limitation."
+     "said": "The passage describes NSO overdoses, not what usually happens in overdoses generally; it does not explain the brain mechanism."
     },
     {
      "part": "how1",
-     "text": "The US label for oxycodone says accidental ingestion can lead to respiratory depression and death.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "label_oxycodone-hydrochloride",
-       "where": "Warnings and precautions",
-       "quote": "Accidental ingestion of even one dose of oxycodone hydrochloride, especially by children, can result in respiratory depression and death due to an overdose of oxycodone.",
-       "sha": "d22ce8b3319f46b1"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "A review of novel synthetic opioids found death is usually from respiratory depression.",
+     "text": "In a review of novel synthetic opioids, death was usually from respiratory depression. Overdose also caused loss of consciousness, slow heart rate, and blue skin.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "prekupec_2017",
-       "where": "OTHER EMERGING THREATS",
-       "quote": "For the purposes of the present review, we decided not to include carfentanil along with other NSOs, because the drug is not novel",
-       "sha": "ca1a9243b621a34f"
+       "where": "Abstract",
+       "quote": "Novel synthetic opioids (NSOs) include various analogs of fentanyl and newly emerging non-fentanyl compounds.",
+       "sha": "405522c704044569"
       },
       {
        "label": "F1",
@@ -802,25 +634,98 @@
        "where": "INTOXICATION AND MANAGEMENT",
        "quote": "Death is usually from respiratory depression.",
        "sha": "ad3088bd4b113041"
+      },
+      {
+       "label": "F2",
+       "ref": "prekupec_2017",
+       "where": "INTOXICATION AND MANAGEMENT",
+       "quote": "Under conditions of overdose, NSOs induce an opioid toxidrome associated with loss of consciousness, bradycardia, respiratory depression, cyanosis, and miosis.",
+       "sha": "ad3088bd4b113041"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.04): say only what those words say, in their own measure"
     },
     {
-     "part": "how3",
-     "text": "Health Canada says opioids affect the part of the brain that controls breathing.",
+     "part": "how2",
+     "text": "Pure fentanyl is 224 times stronger than morphine. This high strength increases the chance that people will have breathing problems and lack of oxygen.",
      "rests_on": [
       {
+       "label": "DB",
+       "ref": "dahan_2024",
+       "where": "Abstract",
+       "quote": "Opioid-induced respiratory depression (OIRD) deaths are ~80,000 a year in the US and are a major public health issue.",
+       "sha": "c9d435d0d27ea8c2"
+      },
+      {
        "label": "F3",
-       "ref": "healthcanada_about-opioids",
-       "where": "Overdose",
-       "quote": "Opioids affect the part of your brain that controls your breathing. When you take more opioids than your body can handle, your breathing slows. This can lead to unconsciousness and even death.",
-       "sha": "56215de61c5f7b8b"
+       "ref": "dahan_2024",
+       "where": "Introduction: the current face of the opioid epidemic",
+       "quote": "Pure fentanyl, for example, has 224 times greater potency than morphine, increasing the likelihood that users will experience respiratory depression and fatal hypoxia.",
+       "sha": "0fbd9920e228508f"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage specifically says users are more likely to experience fatal hypoxia; the sentence broadens this to people having a lack of oxygen."
     }
    ]
+  }
+ ],
+ "dropped": [
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "In a review of novel synthetic opioids, death was usually from respiratory depression. Overdose also caused loss of consciousness, slow heart rate, and blue skin.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "prekupec_2017",
+     "where": "Abstract",
+     "quote": "Novel synthetic opioids (NSOs) include various analogs of fentanyl and newly emerging non-fentanyl compounds.",
+     "sha": "405522c704044569"
+    },
+    {
+     "label": "F1",
+     "ref": "prekupec_2017",
+     "where": "INTOXICATION AND MANAGEMENT",
+     "quote": "Death is usually from respiratory depression.",
+     "sha": "ad3088bd4b113041"
+    },
+    {
+     "label": "F2",
+     "ref": "prekupec_2017",
+     "where": "INTOXICATION AND MANAGEMENT",
+     "quote": "Under conditions of overdose, NSOs induce an opioid toxidrome associated with loss of consciousness, bradycardia, respiratory depression, cyanosis, and miosis.",
+     "sha": "ad3088bd4b113041"
+    }
+   ],
+   "by": "our own checker",
+   "said": "our own checker does not find it in the words it rests on (0.04): say only what those words say, in their own measure"
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "Pure fentanyl is 224 times stronger than morphine. This high strength increases the chance that people will have breathing problems and lack of oxygen.",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "dahan_2024",
+     "where": "Abstract",
+     "quote": "Opioid-induced respiratory depression (OIRD) deaths are ~80,000 a year in the US and are a major public health issue.",
+     "sha": "c9d435d0d27ea8c2"
+    },
+    {
+     "label": "F3",
+     "ref": "dahan_2024",
+     "where": "Introduction: the current face of the opioid epidemic",
+     "quote": "Pure fentanyl, for example, has 224 times greater potency than morphine, increasing the likelihood that users will experience respiratory depression and fatal hypoxia.",
+     "sha": "0fbd9920e228508f"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage specifically says users are more likely to experience fatal hypoxia; the sentence broadens this to people having a lack of oxygen."
   }
  ],
  "place": {
