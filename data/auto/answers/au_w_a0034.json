@@ -17,36 +17,42 @@
  "made": {
   "on": "2026-11-30",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "openrouter:anthropic/claude-haiku-5.5",
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "gemini:gemma-4-31b-it",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "writer_2": "groq:qwen/qwen3.8-27b"
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "46393312650",
+  "run": "46394340005",
   "read_by": {
-   "gpt-oss-20b": 2,
-   "gpt-oss-120b": 1
+   "gemini-3.1-flash-lite": 1,
+   "gpt-oss-20b": 1,
+   "gemini-3.5-flash-lite": 1
   },
-  "read_seconds": 58,
+  "read_seconds": 5,
   "from": {
    "papers": 3,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 119
+  "seconds": 81
  },
  "status": "none",
  "why": "the second reader did not accept the answer",
  "gates": {
-  "read": "9 findings kept from 3 sources (3 papers read in full, 0 official pages, 0 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "8 findings kept from 3 sources (3 papers read in full, 0 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "1 review(s) or meta-analyses, 0 single studies in people, 1 case report(s) (which do not count), 1 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.87, but 0.09, how1 0.99, how2 0.64",
-  "check": "short: NOT accepted: The passages do not say that the GABAA receptor system is in the brain.; but: NOT accepted: The passage says Amanita muscaria is largely unstudied medically, but does not say its health effects are uncertain or that this follows from being unstudied.; how1: accepted; how2: accepted"
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Amanita muscaria is a mushroom. It contains muscimol, which can cause euphoria, altered perception and hallucinations. Its effects come mainly from muscimol acting on the GABAA receptor system in the brain, not on seroto”: The passages do not say that the GABAA receptor system is i",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it repeats 9 words of the short answer (“contains muscimol which causes euphoria hallucinations and altered perception”): each line of How adds something the short answer does not already say)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.95, but 0.03, how1 0.77, how2 0.78",
+  "check": "short: NOT accepted: The passages do not say the cap is often bright red with white warts; they say it is most readily recognized by that appearance despite considerable variation.; but: NOT accepted: The passage says 27 publications were included in the analysis, but does not say the information is not from a single new experiment.; how1: accepted; how2: NOT accepted: The passage specifies that the traditional use to attract and sedate flies was in milk; the sentence omits that qualification."
  },
  "sources": [
   {
@@ -100,43 +106,43 @@
    "near": 0.792,
    "money": [],
    "design": {
-    "passage": 1,
+    "passage": 2,
     "where": "Abstract",
-    "quote": "The increasing popularity of Amanita muscaria, driven by its hallucinogenic properties, has raised significant public health concerns, particularly as it remains largely unregulated across most European Union countries.",
-    "text": "case report study on emerging risks of Amanita muscaria consumption"
+    "quote": "a systematic search was conducted using the PubMed database with the following keyword combinations: ‘Amanita muscaria’, ‘Amanita muscaria toxicity’, ‘muscimol’, ‘ibotenic acid’, ‘psilocybin’, and ‘hallucinogenic fungi’. After screening for relevance and eligibility, a total of 27 publications met the inclusion criteria",
+    "text": "a systematic review of 27 publications regarding Amanita muscaria consumption and toxicity"
    },
    "findings": [
     {
      "passage": 1,
      "where": "Abstract",
-     "quote": "The mushroom contains muscimol, a compound that induces euphoria, altered perception, and hallucinations, and its precursor, ibotenic acid, converts to muscimol when dried or heated, reducing toxicity while preserving psychoactive effects.",
-     "text": "Amanita muscaria contains muscimol and ibotenic acid, which induce euphoria, altered perception, and hallucinations.",
+     "quote": "The mushroom contains muscimol, a compound that induces euphoria, altered perception, and hallucinations, and its precursor, ibotenic acid, converts to muscimol when dried or heated",
+     "text": "Amanita muscaria contains muscimol, which causes euphoria, hallucinations, and altered perception, and its precursor ibotenic acid, which turns into muscimol when heated or dried.",
      "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 13,
      "where": "Discussion",
-     "quote": "Amanita muscaria and its primary active compound, muscimol, do not interact with serotonin 5-HT2A receptors. The psychoactive effects of Amanita muscaria are often misinterpreted as therapeutic or beneficial, although they are primarily attributed to muscimol’s modulation of the GABAA receptor system.",
-     "text": "Amanita muscaria’s psychoactive effects are primarily due to muscimol’s modulation of the GABAA receptor system, not interaction with serotonin 5-HT2A receptors.",
+     "quote": "The psychoactive effects of Amanita muscaria are often misinterpreted as therapeutic or beneficial, although they are primarily attributed to muscimol’s modulation of the GABAA receptor system.",
+     "text": "The psychoactive effects of Amanita muscaria are primarily caused by muscimol modulating the GABAA receptor system, though they are often wrongly seen as therapeutic.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 10,
-     "where": "Discussion",
-     "quote": "Within the European Union, Amanita muscaria has already been banned in Romania and the Netherlands, while its commercial sale is prohibited in Poland.",
-     "text": "Amanita muscaria is banned in Romania and the Netherlands and its commercial sale is prohibited in Poland.",
+     "passage": 15,
+     "where": "Conclusion",
+     "quote": "Unlike psilocybin, which is currently undergoing clinical investigation for its potential therapeutic applications, Amanita muscaria remains largely unstudied in a medical context and presents notable toxicity risks.",
+     "text": "Amanita muscaria is largely unstudied in a medical context and has notable toxicity risks, unlike psilocybin which is being clinically investigated.",
      "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 15,
-     "where": "Conclusion",
-     "quote": "Amanita muscaria remains largely unstudied in a medical context and presents notable toxicity risks.",
-     "text": "Amanita muscaria is largely unstudied medically, leaving its health effects uncertain.",
+     "passage": 14,
+     "where": "Discussion",
+     "quote": "no scientifically rigorous studies on Amanita muscaria microdosing have been published in peer-reviewed journals, rendering all claims regarding its potential benefits in popular literature still unverified.",
+     "text": "There are no scientifically rigorous peer-reviewed studies on microdosing Amanita muscaria, so claims about its benefits remain unverified.",
      "id": "L1",
      "second_hand": ""
     }
@@ -320,35 +326,22 @@
    "money": [
     "This work was supported by the European Union–NextGenerationEU through the National Recovery and Resilience Plan of the Republic of Bulgaria [project No. BG-RRP-2.004-0009-C02, Research Group 3.1.1. Natura4Health, which is part of the MUVE-TEAM project No. BG-RRP-2.004-0009-C02]."
    ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "Amanita muscaria (L.) Lam., commonly known as fly agaric, remains an uncommon yet clinically important cause of acute mushroom intoxication.",
-    "text": "Literature review and case reports on Amanita muscaria toxicity"
-   },
+   "design": null,
    "findings": [
     {
-     "passage": 12,
-     "where": "3. Acute Poisoning and Toxicodynamics of A. muscaria",
-     "quote": "Mortality from accidental A. muscaria poisoning is exceedingly low, ranging between 2% and 5% of reported cases.",
-     "text": "Accidental Amanita muscaria poisoning has a mortality rate of 2% to 5%.",
+     "passage": 3,
+     "where": "1. Introduction",
+     "quote": "Amanita muscaria (L.) Lam. (A. muscaria) belongs to the phylum Basidiomycota, order Agaricales, and family Amanitaceae. The species exhibits considerable phenotypic diversity, particularly in cap coloration; nonetheless, it is most readily recognized by its bright red cap adorned with white warts—a visual hallmark that has become iconic in both mycology and religious symbolism.",
+     "text": "Amanita muscaria belongs to the phylum Basidiomycota, order Agaricales, and family Amanitaceae, and is most readily recognized by its bright red cap adorned with white warts.",
      "id": "F7",
      "second_hand": ""
     },
     {
-     "passage": 12,
-     "where": "3. Acute Poisoning and Toxicodynamics of A. muscaria",
-     "quote": "Clinical manifestations typically resolve within a few hours.",
-     "text": "The clinical symptoms of Amanita muscaria poisoning usually resolve within a few hours.",
+     "passage": 3,
+     "where": "1. Introduction",
+     "quote": "For centuries, the mushroom has been known in various cultures as fly agaric or fly amanita due to its traditional use in milk to attract and sedate flies through its bioactive compounds.",
+     "text": "The mushroom has been known as fly agaric or fly amanita due to its traditional use in milk to attract and sedate flies through its bioactive compounds.",
      "id": "F8",
-     "second_hand": ""
-    },
-    {
-     "passage": 12,
-     "where": "3. Acute Poisoning and Toxicodynamics of A. muscaria",
-     "quote": "Given that the intoxication profile of A. muscaria combines both cholinergic and anticholinergic effects, no specific antidote exists.",
-     "text": "No specific antidote is available for Amanita muscaria poisoning.",
-     "id": "F9",
      "second_hand": ""
     }
    ],
@@ -383,7 +376,16 @@
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-30",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "Emerging Risks of Amanita Muscaria: Case Reports on Increasing Consumption and Health Risks",
@@ -391,14 +393,7 @@
    "kind": "other",
    "at": "10.15388/amed.2025.32.1.23",
    "kept": 3,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "In 2023, poisoning incidents in Lithuania were caused by intentional recreational consumption of Amanita muscaria.",
-     "quote": "In 2023, all four reported poisoning incidents in Lithuania resulted from intentional consumption of Amanita muscaria for recreational purposes.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Reasons, Form of Ingestion and Side Effects Associated with Consumption of Amanita muscaria",
@@ -420,66 +415,121 @@
    "read": "full",
    "kind": "review",
    "at": "10.3390/toxins17120570",
-   "kept": 3,
+   "kept": 2,
    "thrown": [
     {
+     "kind": "text",
+     "text": "a literature review and two case reports",
+     "quote": "Acute Amanita muscaria Toxicity: A Literature Review and Two Case Reports in Elderly Spouses Following Home Preparation",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
      "kind": "finding",
-     "text": "A single Amanita muscaria fruiting body contains about 6 mg muscimol and up to 70 mg ibotenic acid.",
+     "text": "A single Amanita muscaria fruiting body typically contains approximately 6 mg muscimol and up to 70 mg ibotenic acid, which is sufficient to elicit pronounced psychoactive effects in an adult.",
      "quote": "Active compound content is variable, but a single A. muscaria fruiting body (50–70 g fresh weight) typically contains approximately 6 mg muscimol and up to 70 mg ibotenic acid—sufficient to elicit pro",
      "why": "it holds an amount or a time between uses"
     },
     {
      "kind": "limit",
-     "text": "The lack of a specific antidote limits definitive pharmacological treatment for Amanita muscaria poisoning.",
-     "quote": "Given that the intoxication profile of A. muscaria combines both cholinergic and anticholinergic effects, no specific antidote exists.",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "Toxicity of Amanita muscaria varies seasonally, making it uncertain how toxin levels differ across growth periods.",
-     "quote": "Seasonal variations significantly affect toxicity, with spring and summer specimens containing up to ten times more toxins than autumnal mushrooms.",
-     "why": "the sentence is not carried by its quote and passage"
+     "text": "",
+     "quote": "Given that processing affects bioactive compound content, further study is needed to determine its impact on clinical outcomes.",
+     "why": "no sentence"
     }
    ]
   }
  ],
  "plan": {
   "short": [
-   "F1",
-   "F2"
+   "F7",
+   "F8",
+   "F1"
   ],
   "direct": "",
-  "but": [
-   "L1"
-  ],
+  "but": [],
   "how": [
    [
-    "DC",
-    "F7"
+    "DA",
+    "F1"
    ],
    [
-    "DA",
-    "F1",
-    "F2"
+    "F7",
+    "F8"
    ]
   ],
   "unanswered": ""
  },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how1",
+   "text": "The mushroom contains muscimol, which causes euphoria, hallucinations, and altered perception. Its precursor, ibotenic acid, turns into muscimol when dried or heated.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "savickait_2025",
+     "where": "Abstract",
+     "quote": "The mushroom contains muscimol, a compound that induces euphoria, altered perception, and hallucinations, and its precursor, ibotenic acid, converts to muscimol when dried or heated",
+     "sha": "f9dd0da297fc7b77"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 9 words of the short answer (“contains muscimol which causes euphoria hallucinations and altered perception”): each line of How adds something the short answer does not already say"
+  },
+  {
+   "try": 2,
+   "part": "how1",
+   "text": "The mushroom contains muscimol, which causes euphoria, hallucinations, and altered perception. Its precursor, ibotenic acid, turns into muscimol when dried or heated.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "savickait_2025",
+     "where": "Abstract",
+     "quote": "The mushroom contains muscimol, a compound that induces euphoria, altered perception, and hallucinations, and its precursor, ibotenic acid, converts to muscimol when dried or heated",
+     "sha": "f9dd0da297fc7b77"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 9 words of the short answer (“contains muscimol which causes euphoria hallucinations and altered perception”): each line of How adds something the short answer does not already say"
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "Amanita muscaria is most readily recognized by its bright red cap with white warts. It is also known as fly agaric for its traditional use to sedate flies.",
+   "rests_on": [
+    {
+     "label": "F7",
+     "ref": "stoevagrigorova_2025",
+     "where": "1. Introduction",
+     "quote": "Amanita muscaria (L.) Lam. (A. muscaria) belongs to the phylum Basidiomycota, order Agaricales, and family Amanitaceae. The species exhibits considerable phenotypic diversity, particularly in cap coloration; nonetheless, it is most readily recognized by its bright red cap adorned with white warts—a visual hallmark that has become iconic in both mycology and religious symbolism.",
+     "sha": "e35e67d632c0fd15"
+    },
+    {
+     "label": "F8",
+     "ref": "stoevagrigorova_2025",
+     "where": "1. Introduction",
+     "quote": "For centuries, the mushroom has been known in various cultures as fly agaric or fly amanita due to its traditional use in milk to attract and sedate flies through its bioactive compounds.",
+     "sha": "e35e67d632c0fd15"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage specifies that the traditional use to attract and sedate flies was in milk; the sentence omits that qualification."
+  }
+ ],
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.8667,
-   "but": 0.0944,
-   "how1": 0.9858,
-   "how2": 0.6362
+   "short": 0.9496,
+   "but": 0.0278,
+   "how1": 0.7718,
+   "how2": 0.78
   },
   "scores_quotes_alone": {
-   "short": 0.6296,
-   "but": 0.1556,
-   "how1": 0.9825,
-   "how2": 0.5853
+   "short": 0.8438,
+   "but": 0.0107,
+   "how1": 0.776,
+   "how2": 0.888
   }
  },
  "tries": [
@@ -489,83 +539,58 @@
    "parts": [
     {
      "part": "short",
-     "text": "Amanita muscaria is a mushroom, also called fly agaric. It contains muscimol, which can cause euphoria, altered perception and hallucinations. Its main effects come from muscimol acting on the GABAA receptor system, not from the serotonin 5-HT2A receptors that many psychedelics act on.",
+     "text": "Amanita muscaria is a mushroom with a bright red cap and white warts. It contains muscimol, which causes euphoria, hallucinations, and altered perception.",
      "rests_on": [
+      {
+       "label": "F7",
+       "ref": "stoevagrigorova_2025",
+       "where": "1. Introduction",
+       "quote": "Amanita muscaria (L.) Lam. (A. muscaria) belongs to the phylum Basidiomycota, order Agaricales, and family Amanitaceae. The species exhibits considerable phenotypic diversity, particularly in cap coloration; nonetheless, it is most readily recognized by its bright red cap adorned with white warts—a visual hallmark that has become iconic in both mycology and religious symbolism.",
+       "sha": "e35e67d632c0fd15"
+      },
       {
        "label": "F1",
        "ref": "savickait_2025",
        "where": "Abstract",
-       "quote": "The mushroom contains muscimol, a compound that induces euphoria, altered perception, and hallucinations, and its precursor, ibotenic acid, converts to muscimol when dried or heated, reducing toxicity while preserving psychoactive effects.",
+       "quote": "The mushroom contains muscimol, a compound that induces euphoria, altered perception, and hallucinations, and its precursor, ibotenic acid, converts to muscimol when dried or heated",
        "sha": "f9dd0da297fc7b77"
-      },
-      {
-       "label": "F2",
-       "ref": "savickait_2025",
-       "where": "Discussion",
-       "quote": "Amanita muscaria and its primary active compound, muscimol, do not interact with serotonin 5-HT2A receptors. The psychoactive effects of Amanita muscaria are often misinterpreted as therapeutic or beneficial, although they are primarily attributed to muscimol’s modulation of the GABAA receptor system.",
-       "sha": "4f3c949caf4a9806"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not say that many psychedelics act on serotonin 5-HT2A receptors."
+     "ok": true
     },
     {
      "part": "but",
-     "text": "The paper itself says Amanita muscaria remains largely unstudied in a medical context, so its health effects are uncertain.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "savickait_2025",
-       "where": "Conclusion",
-       "quote": "Amanita muscaria remains largely unstudied in a medical context and presents notable toxicity risks.",
-       "sha": "b9ac32917c06d9f4"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says Amanita muscaria is largely unstudied in a medical context, but does not state that its health effects are uncertain."
-    },
-    {
-     "part": "how1",
-     "text": "In a review of the medical literature and two case reports of elderly spouses who prepared the mushroom at home, accidental poisoning with Amanita muscaria had a death rate of 2% to 5%.",
-     "rests_on": [
-      {
-       "label": "DC",
-       "ref": "stoevagrigorova_2025",
-       "where": "Abstract",
-       "quote": "Amanita muscaria (L.) Lam., commonly known as fly agaric, remains an uncommon yet clinically important cause of acute mushroom intoxication.",
-       "sha": "dbfb7cad8c375612"
-      },
-      {
-       "label": "F7",
-       "ref": "stoevagrigorova_2025",
-       "where": "3. Acute Poisoning and Toxicodynamics of A. muscaria",
-       "quote": "Mortality from accidental A. muscaria poisoning is exceedingly low, ranging between 2% and 5% of reported cases.",
-       "sha": "519da318f6671bac"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The 2% to 5% mortality figure is for reported cases; the sentence omits that limitation."
-    },
-    {
-     "part": "how2",
-     "text": "A case report study found that the mushroom contains muscimol, which causes euphoria and hallucinations, and that its precursor ibotenic acid turns into muscimol when dried or heated, lowering toxicity while keeping the psychoactive effects.",
+     "text": "The information comes from a review of 27 publications, not from a single new experiment.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "savickait_2025",
        "where": "Abstract",
-       "quote": "The increasing popularity of Amanita muscaria, driven by its hallucinogenic properties, has raised significant public health concerns, particularly as it remains largely unregulated across most European Union countries.",
-       "sha": "f9dd0da297fc7b77"
+       "quote": "a systematic search was conducted using the PubMed database with the following keyword combinations: ‘Amanita muscaria’, ‘Amanita muscaria toxicity’, ‘muscimol’, ‘ibotenic acid’, ‘psilocybin’, and ‘hallucinogenic fungi’. After screening for relevance and eligibility, a total of 27 publications met the inclusion criteria",
+       "sha": "70979a68a8da48e8"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says 27 publications were included in the final analysis, but does not say the information did not come from a single new experiment."
+    },
+    {
+     "part": "how2",
+     "text": "It belongs to the family Amanitaceae. It is known as fly agaric because people traditionally used it in milk to attract and sedate flies.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "stoevagrigorova_2025",
+       "where": "1. Introduction",
+       "quote": "Amanita muscaria (L.) Lam. (A. muscaria) belongs to the phylum Basidiomycota, order Agaricales, and family Amanitaceae. The species exhibits considerable phenotypic diversity, particularly in cap coloration; nonetheless, it is most readily recognized by its bright red cap adorned with white warts—a visual hallmark that has become iconic in both mycology and religious symbolism.",
+       "sha": "e35e67d632c0fd15"
       },
       {
-       "label": "F1",
-       "ref": "savickait_2025",
-       "where": "Abstract",
-       "quote": "The mushroom contains muscimol, a compound that induces euphoria, altered perception, and hallucinations, and its precursor, ibotenic acid, converts to muscimol when dried or heated, reducing toxicity while preserving psychoactive effects.",
-       "sha": "f9dd0da297fc7b77"
+       "label": "F8",
+       "ref": "stoevagrigorova_2025",
+       "where": "1. Introduction",
+       "quote": "For centuries, the mushroom has been known in various cultures as fly agaric or fly amanita due to its traditional use in milk to attract and sedate flies through its bioactive compounds.",
+       "sha": "e35e67d632c0fd15"
       }
      ],
      "ok": true
@@ -578,81 +603,60 @@
    "parts": [
     {
      "part": "short",
-     "text": "Amanita muscaria is a mushroom, also called fly agaric. It contains muscimol and ibotenic acid, which can cause euphoria, altered perception and hallucinations. Its effects come mainly from muscimol acting on the GABAA receptor system, a calming signal system in the brain, not from serotonin 5-HT2A receptors.",
+     "text": "Amanita muscaria is a mushroom with a bright red cap and white warts. It contains muscimol, which causes euphoria, hallucinations, and altered perception.",
      "rests_on": [
+      {
+       "label": "F7",
+       "ref": "stoevagrigorova_2025",
+       "where": "1. Introduction",
+       "quote": "Amanita muscaria (L.) Lam. (A. muscaria) belongs to the phylum Basidiomycota, order Agaricales, and family Amanitaceae. The species exhibits considerable phenotypic diversity, particularly in cap coloration; nonetheless, it is most readily recognized by its bright red cap adorned with white warts—a visual hallmark that has become iconic in both mycology and religious symbolism.",
+       "sha": "e35e67d632c0fd15"
+      },
       {
        "label": "F1",
        "ref": "savickait_2025",
        "where": "Abstract",
-       "quote": "The mushroom contains muscimol, a compound that induces euphoria, altered perception, and hallucinations, and its precursor, ibotenic acid, converts to muscimol when dried or heated, reducing toxicity while preserving psychoactive effects.",
+       "quote": "The mushroom contains muscimol, a compound that induces euphoria, altered perception, and hallucinations, and its precursor, ibotenic acid, converts to muscimol when dried or heated",
        "sha": "f9dd0da297fc7b77"
-      },
-      {
-       "label": "F2",
-       "ref": "savickait_2025",
-       "where": "Discussion",
-       "quote": "Amanita muscaria and its primary active compound, muscimol, do not interact with serotonin 5-HT2A receptors. The psychoactive effects of Amanita muscaria are often misinterpreted as therapeutic or beneficial, although they are primarily attributed to muscimol’s modulation of the GABAA receptor system.",
-       "sha": "4f3c949caf4a9806"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passages do not say it is also called fly agaric or describe GABAA as a calming signal system in the brain. They attribute the psychoactive effects primarily to muscimol and say it does not interact with serotonin 5-HT2A receptors."
+     "said": "The passage says Amanita muscaria has considerable phenotypic diversity and is most readily recognized by its bright red cap and white warts; the sentence presents that appearance without the qualification."
     },
     {
      "part": "but",
-     "text": "The mushroom is largely unstudied in a medical context, and it presents notable toxicity risks, so its health effects are not well understood.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "savickait_2025",
-       "where": "Conclusion",
-       "quote": "Amanita muscaria remains largely unstudied in a medical context and presents notable toxicity risks.",
-       "sha": "b9ac32917c06d9f4"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says it is largely unstudied in a medical context and presents toxicity risks, but it does not state that its health effects are therefore not well understood."
-    },
-    {
-     "part": "how1",
-     "text": "In reported cases of accidental poisoning, 2% to 5% of people died.",
-     "rests_on": [
-      {
-       "label": "DC",
-       "ref": "stoevagrigorova_2025",
-       "where": "Abstract",
-       "quote": "Amanita muscaria (L.) Lam., commonly known as fly agaric, remains an uncommon yet clinically important cause of acute mushroom intoxication.",
-       "sha": "dbfb7cad8c375612"
-      },
-      {
-       "label": "F7",
-       "ref": "stoevagrigorova_2025",
-       "where": "3. Acute Poisoning and Toxicodynamics of A. muscaria",
-       "quote": "Mortality from accidental A. muscaria poisoning is exceedingly low, ranging between 2% and 5% of reported cases.",
-       "sha": "519da318f6671bac"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "Muscimol induces euphoria, altered perception and hallucinations. Ibotenic acid turns into muscimol when dried or heated, lowering toxicity while keeping the mind-altering effects.",
+     "text": "The information comes from a review of 27 existing publications, not from a single new experiment.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "savickait_2025",
        "where": "Abstract",
-       "quote": "The increasing popularity of Amanita muscaria, driven by its hallucinogenic properties, has raised significant public health concerns, particularly as it remains largely unregulated across most European Union countries.",
-       "sha": "f9dd0da297fc7b77"
+       "quote": "a systematic search was conducted using the PubMed database with the following keyword combinations: ‘Amanita muscaria’, ‘Amanita muscaria toxicity’, ‘muscimol’, ‘ibotenic acid’, ‘psilocybin’, and ‘hallucinogenic fungi’. After screening for relevance and eligibility, a total of 27 publications met the inclusion criteria",
+       "sha": "70979a68a8da48e8"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says 27 publications were included in the analysis, but does not say the information came only from a review or that it was not from a single new experiment."
+    },
+    {
+     "part": "how2",
+     "text": "It belongs to the family Amanitaceae and is recognized by its bright red cap with white warts. It is also known as fly agaric.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "stoevagrigorova_2025",
+       "where": "1. Introduction",
+       "quote": "Amanita muscaria (L.) Lam. (A. muscaria) belongs to the phylum Basidiomycota, order Agaricales, and family Amanitaceae. The species exhibits considerable phenotypic diversity, particularly in cap coloration; nonetheless, it is most readily recognized by its bright red cap adorned with white warts—a visual hallmark that has become iconic in both mycology and religious symbolism.",
+       "sha": "e35e67d632c0fd15"
       },
       {
-       "label": "F1",
-       "ref": "savickait_2025",
-       "where": "Abstract",
-       "quote": "The mushroom contains muscimol, a compound that induces euphoria, altered perception, and hallucinations, and its precursor, ibotenic acid, converts to muscimol when dried or heated, reducing toxicity while preserving psychoactive effects.",
-       "sha": "f9dd0da297fc7b77"
+       "label": "F8",
+       "ref": "stoevagrigorova_2025",
+       "where": "1. Introduction",
+       "quote": "For centuries, the mushroom has been known in various cultures as fly agaric or fly amanita due to its traditional use in milk to attract and sedate flies through its bioactive compounds.",
+       "sha": "e35e67d632c0fd15"
       }
      ],
      "ok": true
@@ -665,84 +669,79 @@
    "parts": [
     {
      "part": "short",
-     "text": "Amanita muscaria is a mushroom. It contains muscimol, which can cause euphoria, altered perception and hallucinations. Its effects come mainly from muscimol acting on the GABAA receptor system in the brain, not on serotonin 5-HT2A receptors.",
+     "text": "Amanita muscaria is a mushroom, often with a bright red cap and white warts. It contains muscimol, which can cause euphoria, hallucinations, and altered perception.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "stoevagrigorova_2025",
+       "where": "1. Introduction",
+       "quote": "Amanita muscaria (L.) Lam. (A. muscaria) belongs to the phylum Basidiomycota, order Agaricales, and family Amanitaceae. The species exhibits considerable phenotypic diversity, particularly in cap coloration; nonetheless, it is most readily recognized by its bright red cap adorned with white warts—a visual hallmark that has become iconic in both mycology and religious symbolism.",
+       "sha": "e35e67d632c0fd15"
+      },
+      {
+       "label": "F1",
+       "ref": "savickait_2025",
+       "where": "Abstract",
+       "quote": "The mushroom contains muscimol, a compound that induces euphoria, altered perception, and hallucinations, and its precursor, ibotenic acid, converts to muscimol when dried or heated",
+       "sha": "f9dd0da297fc7b77"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages do not say the cap is often bright red with white warts; they say it is most readily recognized by that appearance despite considerable variation."
+    },
+    {
+     "part": "but",
+     "text": "The information comes from a review of 27 publications, not from a single new experiment.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "savickait_2025",
+       "where": "Abstract",
+       "quote": "a systematic search was conducted using the PubMed database with the following keyword combinations: ‘Amanita muscaria’, ‘Amanita muscaria toxicity’, ‘muscimol’, ‘ibotenic acid’, ‘psilocybin’, and ‘hallucinogenic fungi’. After screening for relevance and eligibility, a total of 27 publications met the inclusion criteria",
+       "sha": "70979a68a8da48e8"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says 27 publications were included in the analysis, but does not say the information is not from a single new experiment."
+    },
+    {
+     "part": "how1",
+     "text": "The mushroom contains muscimol, which causes euphoria, hallucinations, and altered perception. Its precursor, ibotenic acid, turns into muscimol when dried or heated.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "savickait_2025",
        "where": "Abstract",
-       "quote": "The mushroom contains muscimol, a compound that induces euphoria, altered perception, and hallucinations, and its precursor, ibotenic acid, converts to muscimol when dried or heated, reducing toxicity while preserving psychoactive effects.",
+       "quote": "The mushroom contains muscimol, a compound that induces euphoria, altered perception, and hallucinations, and its precursor, ibotenic acid, converts to muscimol when dried or heated",
        "sha": "f9dd0da297fc7b77"
-      },
-      {
-       "label": "F2",
-       "ref": "savickait_2025",
-       "where": "Discussion",
-       "quote": "Amanita muscaria and its primary active compound, muscimol, do not interact with serotonin 5-HT2A receptors. The psychoactive effects of Amanita muscaria are often misinterpreted as therapeutic or beneficial, although they are primarily attributed to muscimol’s modulation of the GABAA receptor system.",
-       "sha": "4f3c949caf4a9806"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not say that the GABAA receptor system is in the brain."
-    },
-    {
-     "part": "but",
-     "text": "The paper says Amanita muscaria remains largely unstudied in a medical context, so its health effects are uncertain.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "savickait_2025",
-       "where": "Conclusion",
-       "quote": "Amanita muscaria remains largely unstudied in a medical context and presents notable toxicity risks.",
-       "sha": "b9ac32917c06d9f4"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says Amanita muscaria is largely unstudied medically, but does not say its health effects are uncertain or that this follows from being unstudied."
-    },
-    {
-     "part": "how1",
-     "text": "Reported cases of accidental poisoning with Amanita muscaria had a death rate of 2% to 5%.",
-     "rests_on": [
-      {
-       "label": "DC",
-       "ref": "stoevagrigorova_2025",
-       "where": "Abstract",
-       "quote": "Amanita muscaria (L.) Lam., commonly known as fly agaric, remains an uncommon yet clinically important cause of acute mushroom intoxication.",
-       "sha": "dbfb7cad8c375612"
-      },
-      {
-       "label": "F7",
-       "ref": "stoevagrigorova_2025",
-       "where": "3. Acute Poisoning and Toxicodynamics of A. muscaria",
-       "quote": "Mortality from accidental A. muscaria poisoning is exceedingly low, ranging between 2% and 5% of reported cases.",
-       "sha": "519da318f6671bac"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "In a case report study of rising use, muscimol induces euphoria, altered perception and hallucinations; its precursor ibotenic acid turns into muscimol when dried or heated, lowering toxicity while keeping psychoactive effects.",
+     "text": "Amanita muscaria is most readily recognized by its bright red cap with white warts. It is also known as fly agaric for its traditional use to sedate flies.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "savickait_2025",
-       "where": "Abstract",
-       "quote": "The increasing popularity of Amanita muscaria, driven by its hallucinogenic properties, has raised significant public health concerns, particularly as it remains largely unregulated across most European Union countries.",
-       "sha": "f9dd0da297fc7b77"
+       "label": "F7",
+       "ref": "stoevagrigorova_2025",
+       "where": "1. Introduction",
+       "quote": "Amanita muscaria (L.) Lam. (A. muscaria) belongs to the phylum Basidiomycota, order Agaricales, and family Amanitaceae. The species exhibits considerable phenotypic diversity, particularly in cap coloration; nonetheless, it is most readily recognized by its bright red cap adorned with white warts—a visual hallmark that has become iconic in both mycology and religious symbolism.",
+       "sha": "e35e67d632c0fd15"
       },
       {
-       "label": "F1",
-       "ref": "savickait_2025",
-       "where": "Abstract",
-       "quote": "The mushroom contains muscimol, a compound that induces euphoria, altered perception, and hallucinations, and its precursor, ibotenic acid, converts to muscimol when dried or heated, reducing toxicity while preserving psychoactive effects.",
-       "sha": "f9dd0da297fc7b77"
+       "label": "F8",
+       "ref": "stoevagrigorova_2025",
+       "where": "1. Introduction",
+       "quote": "For centuries, the mushroom has been known in various cultures as fly agaric or fly amanita due to its traditional use in milk to attract and sedate flies through its bioactive compounds.",
+       "sha": "e35e67d632c0fd15"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage specifies that the traditional use to attract and sedate flies was in milk; the sentence omits that qualification."
     }
    ]
   }
