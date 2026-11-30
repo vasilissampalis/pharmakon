@@ -17,7 +17,7 @@
   "cannabis"
  ],
  "made": {
-  "on": "2026-11-28",
+  "on": "2026-11-30",
   "models": {
    "reader": "gemini:gemini-3.5-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
@@ -28,28 +28,32 @@
    "team": "team I",
    "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
    "reader_3": "openrouter:openai/gpt-oss-120b",
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
    "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "46146766276",
-  "read_seconds": 48,
+  "run": "46398122605",
+  "read_by": {
+   "gemini-3.5-flash-lite": 5,
+   "gemini-3.1-flash-lite": 2,
+   "gpt-oss-20b": 1
+  },
+  "read_seconds": 19,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 112
+  "seconds": 105
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The review says THC-COOH can remain for several days to weeks depending on users’ doses. The sentence omits that dose-dependence qualifier.); but (it is about something else than the short answer (Sentence 1 gives a duration for THC-COOH, which the passage identifies as a marker for cannabis consumption. Sentence 2 limits half-life findings from a different subject—the two pediatric cases—not the review’s THC-COOH duration claim in s)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "read": "3 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "1 review(s) or meta-analyses, 0 single studies in people, 1 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “It can remain in the body for several days to weeks, depending on the doses of the people who use cannabis.”: The passage says THC-COOH can remain in the body; it does not say cannabis itself remains there for that duration. | the But “The answer is limited by the doses of the peop",
-  "mended": "the item that holds a number of a sentence was added to what the sentence rests on: but + F2 (half)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.67, but 0.79, how1 0.88, how2 0.67",
-  "check": "not accepted at try 2: a second reader did not accept short (The review says THC-COOH can remain for several days to weeks depending on users’ doses. The sentence omits that dose-dependence qualifier.); but (it is about something else than the short answer (Sentence 1 gives a duration for THC-COOH, which the passage identifies as a marker for cannabis consumption. Sentence 2 limits half-life findings from a different subject—the two pediatric cases—not the review’s THC-COOH duration claim in s)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
-  "rules": "broken at try 3: but: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
+  "rules": "broken at try 1: how1: it rests only on what kind of source that is (DB): a line of How, like the short answer, gives what a source FOUND, so it rests on a finding (an F item) of that source; how2: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how3: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how2: it says “the main”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.21, but 0.12, how1 0.19, how2 0.92",
+  "check": "short: NOT accepted: The passages report THC half-lives in two children, not how long THC stayed in their bodies. A half-life is not the total time a drug stays in the system, and this case series does not answer how long cannabis stays in the system of a perso; but: accepted; how1: accepted; how2: NOT accepted: The sentence says both times are longer than 20–30 hours, but 21.7 hours is within that range. The passages report half-lives, not total time THC stays in the body."
  },
  "sources": [
   {
@@ -82,10 +86,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-28",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-28"
+      "checked_on": "2026-11-30"
      }
     },
     "volume": "268",
@@ -99,18 +103,39 @@
    "journal": "Environmental pollution (Barking, Essex : 1987)",
    "kind": "review",
    "people": false,
-   "near": 0.614,
+   "near": 0.615,
    "money": [
     "The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper."
    ],
-   "design": null,
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Cannabinoids are a group of organic compounds found in cannabis.",
+    "text": "Review of environmental occurrence and fate of cannabinoids"
+   },
    "findings": [
+    {
+     "passage": 8,
+     "where": "Introduction",
+     "quote": "After inhalation, THC is distributed to liver, spleen, adipose tissue, and lungs. When inhaled, THC quickly enters the bloodstream via the lungs and is then metabolized to 11-hydroxy-Δ9-tetrahydrocannabinol (THC-OH) by the liver.",
+     "text": "After inhalation, THC is rapidly absorbed into the bloodstream and metabolized to THC-OH by the liver.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 8,
+     "where": "Introduction",
+     "quote": "THC-OH is then converted into the main metabolite 11‑nor‑9‑carboxy‑Δ9‑tetrahydrocannabinol (THC‑COOH), which is then excreted in human urine and feces, as a glucuronic acid conjugate.",
+     "text": "The main metabolite THC‑COOH is excreted in human urine and feces.",
+     "id": "F2",
+     "second_hand": ""
+    },
     {
      "passage": 9,
      "where": "Introduction",
-     "quote": "While THC-COOH is not a psychoactive compound, it can remain in the body from several days to weeks, depending on the doses of the users.",
-     "text": "While THC-COOH is not a psychoactive compound, it can remain in the body from several days to weeks, depending on the doses of the users.",
-     "id": "F1",
+     "quote": "Therefore, THC‑COOH has been used in many studies as biological marker for cannabis consumption and in several sewage epidemiology studies as a surveillance tool.",
+     "text": "THC‑COOH is used as a biological marker for cannabis consumption.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
@@ -183,10 +208,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-28",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-28"
+      "checked_on": "2026-11-30"
      }
     },
     "volume": "16",
@@ -208,7 +233,7 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "We report the toxicokinetic (TK) profiles of delta-9-tetrahydrocannabinol (THC) and cannabidiol (CBD) following unintentional ingestion of cannabis in two pediatric cases, aged 12 and 15 months, respectively.",
-    "text": "toxicokinetic profiles of cannabis in two pediatric cases following unintentional ingestion"
+    "text": "toxicokinetic profiles of delta-9-tetrahydrocannabinol and cannabidiol in two pediatric cases following unintentional ingestion of cannabis"
    },
    "findings": [
     {
@@ -216,7 +241,7 @@
      "where": "Abstract",
      "quote": "The elimination rate constant (kel) was 0.013 h−1 in Case 1 and 0.031 h−1 in Case 2, corresponding to an half-life (t½) of 52.5 and 21.7 h, respectively.",
      "text": "The elimination rate constant was 0.013 h−1 in Case 1 and 0.031 h−1 in Case 2, corresponding to a half-life of 52.5 and 21.7 h, respectively.",
-     "id": "F2",
+     "id": "F4",
      "second_hand": ""
     },
     {
@@ -224,45 +249,36 @@
      "where": "Discussion",
      "quote": "With regard to elimination kinetics, the estimated half-lives (52.5 h and 21.7 h) indicate markedly prolonged THC persistence compared with adult data, where half-lives typically range from 20 to 30 h.",
      "text": "The estimated half-lives of 52.5 h and 21.7 h indicate markedly prolonged THC persistence compared with adult data, where half-lives typically range from 20 to 30 h.",
-     "id": "F3",
+     "id": "F5",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 18,
-     "where": "Discussion",
-     "quote": "The toxicokinetic evaluation is further limited by the small number of samples (four per patient) and the inclusion of only two cases, which precludes broader generalization of the findings.",
-     "text": "The toxicokinetic evaluation is limited by the small number of samples and the inclusion of only two cases, which precludes broader generalization of the findings.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "B"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "specific detection windows for urine, blood, hair",
+ "missing": "how dose, frequency, and test type affect detection time",
  "wanted": [
   {
    "doi": "10.1097/00007691-200404000-00020",
    "apa": "Verstraete, A. G. (2004). Detection times of drugs of abuse in blood, urine, and oral fluid. Therapeutic Drug Monitoring, 26(2), 200–205. https://doi.org/10.1097/00007691-200404000-00020",
    "near": 0.723,
-   "why": "a review or meta-analysis in people; nearness to the question 0.72; cited 296 times; its full text is not open",
+   "why": "a review or meta-analysis in people; nearness to the question 0.72; cited 312 times; its full text is not open",
    "file": "verstraete_2004_00007691_200404000_00020.pdf"
   },
   {
    "doi": "10.4065/83.1.66",
    "apa": "Moeller, K. E., Lee, K. C., & Kissack, J. C. (2008). Urine drug screening: Practical guide for clinicians. Mayo Clinic Proceedings, 83(1), 66–76. https://doi.org/10.4065/83.1.66",
-   "near": 0.659,
-   "why": "a review or meta-analysis; nearness to the question 0.66; cited 311 times; its full text is not open",
+   "near": 0.653,
+   "why": "a review or meta-analysis; nearness to the question 0.65; cited 311 times; its full text is not open",
    "file": "moeller_2008_83_1_66.pdf"
   },
   {
    "doi": "10.1093/jat/bkag007",
    "apa": "Saitman, A., Fitzgerald, R. L., Lund, K., Suhandynata, R. T., & Menlyadiev, M. (2026). False positive urine drug screens. Journal of Analytical Toxicology, 50(4), Article bkag007. https://doi.org/10.1093/jat/bkag007",
-   "near": 0.642,
+   "near": 0.641,
    "why": "a review or meta-analysis in people; nearness to the question 0.64; cited 0 times; its full text is not open",
    "file": "saitman_2026_bkag007.pdf"
   }
@@ -292,6 +308,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-28",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The review says THC-COOH can remain for several days to weeks depending on users’ doses. The sentence omits that dose-dependence qualifier.); but (it is about something else than the short answer (Sentence 1 gives a duration for THC-COOH, which the passage identifies as a marker for cannabis consumption. Sentence 2 limits half-life findings from a different subject—the two pediatric cases—not the review’s THC-COOH duration claim in s)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -300,13 +324,25 @@
    "read": "full",
    "kind": "review",
    "at": "10.1016/j.envpol.2020.115642",
-   "kept": 1,
+   "kept": 3,
    "thrown": [
     {
-     "kind": "text",
-     "text": "A critical review on the detection, occurrence, fate, toxicity, and removal of cannabinoids in the water system and the environment",
-     "quote": "A critical review on the detection, occurrence, fate, toxicity, and removal of cannabinoids in the water system and the environment",
+     "kind": "finding",
+     "text": "THC‑COOH can remain in the body from several days to weeks, depending on the doses of the users.",
+     "quote": "THC‑COOH can remain in the body from several days to weeks, depending on the doses of the users.",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "The duration that THC‑COOH remains in the body varies with the dose taken.",
+     "quote": "THC‑COOH can remain in the body from several days to weeks, depending on the doses of the users.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "The use of THC‑COOH as a marker does not provide an exact time frame for its elimination from the body.",
+     "quote": "Therefore, THC‑COOH has been used in many studies as biological marker for cannabis consumption and in several sewage epidemiology studies as a surveillance tool.",
+     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   },
@@ -316,7 +352,14 @@
    "kind": "case",
    "at": "10.3389/fphar.2025.1695194",
    "kept": 2,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "The toxicokinetic evaluation is further limited by the small number of samples (four per patient) and the inclusion of only two cases, which precludes broader generalization of the findings.",
+     "why": "no sentence"
+    }
+   ]
   },
   {
    "title": "Cannabis",
@@ -369,119 +412,82 @@
  ],
  "plan": {
   "short": [
-   "F1",
-   "F3"
+   "F5",
+   "F4"
   ],
   "direct": "",
-  "but": [
-   "L1"
-  ],
+  "but": [],
   "how": [
    [
-    "F1"
-   ],
-   [
-    "F2",
-    "F3"
+    "DB",
+    "F5",
+    "F4"
    ]
   ],
-  "unanswered": "specific detection windows for urine, blood, hair"
- },
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.6686,
-   "but": 0.7908,
-   "how1": 0.8762,
-   "how2": 0.6711
-  },
-  "scores_quotes_alone": {
-   "short": 0.4572,
-   "but": 0.1915,
-   "how1": 0.6802,
-   "how2": 0.4837
-  }
+  "unanswered": "how dose, frequency, and test type affect detection time"
  },
  "tries": [
   {
    "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "A 2021 review says THC-COOH, a breakdown product, can remain in the body for several days to weeks. Adult data typically show a half-life of 20 to 30 hours.",
+     "text": "In adults, the main part of weed usually takes 20 to 30 hours to cut in half. In two young children, it stayed longer, taking 21.7 to 52.5 hours.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "how_2021",
-       "where": "Introduction",
-       "quote": "While THC-COOH is not a psychoactive compound, it can remain in the body from several days to weeks, depending on the doses of the users.",
-       "sha": "89ef1a3f60d891cc"
-      },
-      {
-       "label": "F3",
+       "label": "F5",
        "ref": "cafaro_2025",
        "where": "Discussion",
        "quote": "With regard to elimination kinetics, the estimated half-lives (52.5 h and 21.7 h) indicate markedly prolonged THC persistence compared with adult data, where half-lives typically range from 20 to 30 h.",
        "sha": "91467a81b46304a3"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not call THC-COOH a breakdown product, and the half-life passage discusses THC, not THC-COOH."
-    },
-    {
-     "part": "but",
-     "text": "The half-life data come from a case report of two young children, which limits broader generalization to other people.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "cafaro_2025",
-       "where": "Discussion",
-       "quote": "The toxicokinetic evaluation is further limited by the small number of samples (four per patient) and the inclusion of only two cases, which precludes broader generalization of the findings.",
-       "sha": "80bc6921e5850a2d"
       },
       {
-       "label": "F2",
+       "label": "F4",
        "ref": "cafaro_2025",
        "where": "Abstract",
        "quote": "The elimination rate constant (kel) was 0.013 h−1 in Case 1 and 0.031 h−1 in Case 2, corresponding to an half-life (t½) of 52.5 and 21.7 h, respectively.",
        "sha": "d661225744fada1f"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 directly gives a duration for THC-COOH based on the review. Sentence 2 limits findings from the pediatric cases, not the review’s duration claim or the adult half-life claim in sentence 1.)"
-    },
-    {
-     "part": "how1",
-     "text": "A 2021 review of environmental and body data notes that THC-COOH can stay in the body for several days to weeks.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "how_2021",
-       "where": "Introduction",
-       "quote": "While THC-COOH is not a psychoactive compound, it can remain in the body from several days to weeks, depending on the doses of the users.",
-       "sha": "89ef1a3f60d891cc"
       }
      ],
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "A 2025 case report of two young children found half-lives of 52.5 and 21.7 hours, compared to 20 to 30 hours in adults.",
+     "part": "but",
+     "text": "This comes from a report on two young children who accidentally ate weed, not from people who smoke or eat it on purpose.",
      "rests_on": [
       {
-       "label": "F2",
+       "label": "DB",
        "ref": "cafaro_2025",
        "where": "Abstract",
-       "quote": "The elimination rate constant (kel) was 0.013 h−1 in Case 1 and 0.031 h−1 in Case 2, corresponding to an half-life (t½) of 52.5 and 21.7 h, respectively.",
+       "quote": "We report the toxicokinetic (TK) profiles of delta-9-tetrahydrocannabinol (THC) and cannabidiol (CBD) following unintentional ingestion of cannabis in two pediatric cases, aged 12 and 15 months, respectively.",
        "sha": "d661225744fada1f"
-      },
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "In two children aged 12 and 15 months who accidentally ate weed, the drug stayed in their bodies for different lengths of time.",
+     "rests_on": [
       {
-       "label": "F3",
+       "label": "DB",
+       "ref": "cafaro_2025",
+       "where": "Abstract",
+       "quote": "We report the toxicokinetic (TK) profiles of delta-9-tetrahydrocannabinol (THC) and cannabidiol (CBD) following unintentional ingestion of cannabis in two pediatric cases, aged 12 and 15 months, respectively.",
+       "sha": "d661225744fada1f"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it rests only on what kind of source that is (DB): a line of How, like the short answer, gives what a source FOUND, so it rests on a finding (an F item) of that source"
+    },
+    {
+     "part": "how2",
+     "text": "In adults, the time it takes for the main part of weed to cut in half is usually 20 to 30 hours.",
+     "rests_on": [
+      {
+       "label": "F5",
        "ref": "cafaro_2025",
        "where": "Discussion",
        "quote": "With regard to elimination kinetics, the estimated half-lives (52.5 h and 21.7 h) indicate markedly prolonged THC persistence compared with adult data, where half-lives typically range from 20 to 30 h.",
@@ -489,8 +495,24 @@
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The source is a case series, and, as the editor warns, half-life data are not an answer to how long cannabis can be found in the body."
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it says “the main”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the wor"
+    },
+    {
+     "part": "how3",
+     "text": "In the two children, the time for the drug to cut in half was 52.5 hours for one and 21.7 hours for the other.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "cafaro_2025",
+       "where": "Abstract",
+       "quote": "The elimination rate constant (kel) was 0.013 h−1 in Case 1 and 0.031 h−1 in Case 2, corresponding to an half-life (t½) of 52.5 and 21.7 h, respectively.",
+       "sha": "d661225744fada1f"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
     }
    ]
   },
@@ -500,79 +522,70 @@
    "parts": [
     {
      "part": "short",
-     "text": "A 2021 review says THC-COOH can remain in the body for several days to weeks. Adult data show THC half-lives typically range from 20 to 30 hours.",
+     "text": "In adults, the main part of weed leaves the body in 20 to 30 hours. In two young children, it stayed for 21.7 to 52.5 hours.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "how_2021",
-       "where": "Introduction",
-       "quote": "While THC-COOH is not a psychoactive compound, it can remain in the body from several days to weeks, depending on the doses of the users.",
-       "sha": "89ef1a3f60d891cc"
-      },
-      {
-       "label": "F3",
+       "label": "F5",
        "ref": "cafaro_2025",
        "where": "Discussion",
        "quote": "With regard to elimination kinetics, the estimated half-lives (52.5 h and 21.7 h) indicate markedly prolonged THC persistence compared with adult data, where half-lives typically range from 20 to 30 h.",
        "sha": "91467a81b46304a3"
+      },
+      {
+       "label": "F4",
+       "ref": "cafaro_2025",
+       "where": "Abstract",
+       "quote": "The elimination rate constant (kel) was 0.013 h−1 in Case 1 and 0.031 h−1 in Case 2, corresponding to an half-life (t½) of 52.5 and 21.7 h, respectively.",
+       "sha": "d661225744fada1f"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The review says THC-COOH can remain for several days to weeks depending on users’ doses. The sentence omits that dose-dependence qualifier."
+     "said": "The passages report THC half-lives, not how long the main part of weed leaves the body or how long weed stays in the system. The editor’s note specifically warns that a half-life is not how long a drug stays."
     },
     {
      "part": "but",
-     "text": "The half-life data come from only two young children, which prevents broader generalization of the findings.",
+     "text": "This comes from a report on two children who accidentally ate weed, not from people who smoke or eat it on purpose.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "cafaro_2025",
-       "where": "Discussion",
-       "quote": "The toxicokinetic evaluation is further limited by the small number of samples (four per patient) and the inclusion of only two cases, which precludes broader generalization of the findings.",
-       "sha": "80bc6921e5850a2d"
-      },
-      {
-       "label": "F2",
+       "label": "DB",
        "ref": "cafaro_2025",
        "where": "Abstract",
-       "quote": "The elimination rate constant (kel) was 0.013 h−1 in Case 1 and 0.031 h−1 in Case 2, corresponding to an half-life (t½) of 52.5 and 21.7 h, respectively.",
+       "quote": "We report the toxicokinetic (TK) profiles of delta-9-tetrahydrocannabinol (THC) and cannabidiol (CBD) following unintentional ingestion of cannabis in two pediatric cases, aged 12 and 15 months, respectively.",
        "sha": "d661225744fada1f"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 gives a duration for THC-COOH, which the passage identifies as a marker for cannabis consumption. Sentence 2 limits half-life findings from a different subject—the two pediatric cases—not the review’s THC-COOH duration claim in s)"
+     "ok": true
     },
     {
      "part": "how1",
-     "text": "A 2021 review of cannabinoids in water and the environment notes THC-COOH can stay in the body for days to weeks.",
+     "text": "In two children aged 12 and 15 months, the time for half the weed to leave the body was 52.5 and 21.7 hours.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "how_2021",
-       "where": "Introduction",
-       "quote": "While THC-COOH is not a psychoactive compound, it can remain in the body from several days to weeks, depending on the doses of the users.",
-       "sha": "89ef1a3f60d891cc"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage qualifies the duration as depending on users’ doses; the sentence leaves out that narrowing detail."
-    },
-    {
-     "part": "how2",
-     "text": "A 2025 case report of two young children found THC half-lives of 52.5 and 21.7 hours, compared to 20 to 30 hours in adults.",
-     "rests_on": [
+       "label": "DB",
+       "ref": "cafaro_2025",
+       "where": "Abstract",
+       "quote": "We report the toxicokinetic (TK) profiles of delta-9-tetrahydrocannabinol (THC) and cannabidiol (CBD) following unintentional ingestion of cannabis in two pediatric cases, aged 12 and 15 months, respectively.",
+       "sha": "d661225744fada1f"
+      },
       {
-       "label": "F2",
+       "label": "F4",
        "ref": "cafaro_2025",
        "where": "Abstract",
        "quote": "The elimination rate constant (kel) was 0.013 h−1 in Case 1 and 0.031 h−1 in Case 2, corresponding to an half-life (t½) of 52.5 and 21.7 h, respectively.",
        "sha": "d661225744fada1f"
-      },
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The reported times are half-lives for THC, not the time for half the weed to leave the body. The editor’s note specifically warns against treating a half-life as how long a drug stays."
+    },
+    {
+     "part": "how2",
+     "text": "These times are much longer than the 20 to 30 hours seen in adults.",
+     "rests_on": [
       {
-       "label": "F3",
+       "label": "F5",
        "ref": "cafaro_2025",
        "where": "Discussion",
        "quote": "With regard to elimination kinetics, the estimated half-lives (52.5 h and 21.7 h) indicate markedly prolonged THC persistence compared with adult data, where half-lives typically range from 20 to 30 h.",
@@ -581,80 +594,124 @@
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The editor’s note rules out using this two-child case series’ half-life estimates as an answer to how long cannabis stays in the body; a half-life is not the duration the drug stays."
+     "said": "The reported half-lives are 52.5 and 21.7 hours, while adult half-lives typically range from 20 to 30 hours; 21.7 hours is within that range, so both times are not much longer."
     }
    ]
   },
   {
    "try": 3,
-   "why": "a rule was broken: written again",
+   "why": "the last draft: no answer",
    "parts": [
     {
      "part": "short",
-     "text": "A 2021 review says THC-COOH, a marker for cannabis use, can remain in the body for several days to weeks, depending on the doses of the people who use it.",
+     "text": "In two young children, THC stayed in the body for 21.7 to 52.5 hours. In adults, it typically stays for 20 to 30 hours.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "how_2021",
-       "where": "Introduction",
-       "quote": "While THC-COOH is not a psychoactive compound, it can remain in the body from several days to weeks, depending on the doses of the users.",
-       "sha": "89ef1a3f60d891cc"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "The review does not say how long the drug itself stays, only how long this marker can be found.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "how_2021",
-       "where": "Introduction",
-       "quote": "While THC-COOH is not a psychoactive compound, it can remain in the body from several days to weeks, depending on the doses of the users.",
-       "sha": "89ef1a3f60d891cc"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
-    },
-    {
-     "part": "how1",
-     "text": "A 2021 review of research says THC-COOH is not psychoactive but can stay in the body for days to weeks based on dose.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "how_2021",
-       "where": "Introduction",
-       "quote": "While THC-COOH is not a psychoactive compound, it can remain in the body from several days to weeks, depending on the doses of the users.",
-       "sha": "89ef1a3f60d891cc"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "A 2025 report on two young children found THC half-lives of 52.5 and 21.7 hours, which is longer than the 20 to 30 hours typical in adults.",
-     "rests_on": [
-      {
-       "label": "F2",
+       "label": "F4",
        "ref": "cafaro_2025",
        "where": "Abstract",
        "quote": "The elimination rate constant (kel) was 0.013 h−1 in Case 1 and 0.031 h−1 in Case 2, corresponding to an half-life (t½) of 52.5 and 21.7 h, respectively.",
        "sha": "d661225744fada1f"
       },
       {
-       "label": "F3",
+       "label": "F5",
        "ref": "cafaro_2025",
        "where": "Discussion",
        "quote": "With regard to elimination kinetics, the estimated half-lives (52.5 h and 21.7 h) indicate markedly prolonged THC persistence compared with adult data, where half-lives typically range from 20 to 30 h.",
        "sha": "91467a81b46304a3"
       }
      ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages report THC half-lives in two children, not how long THC stayed in their bodies. A half-life is not the total time a drug stays in the system, and this case series does not answer how long cannabis stays in the system of a perso"
+    },
+    {
+     "part": "but",
+     "text": "This comes from a case report of two children, not a study of how long weed stays in the system of people who use it.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "cafaro_2025",
+       "where": "Abstract",
+       "quote": "We report the toxicokinetic (TK) profiles of delta-9-tetrahydrocannabinol (THC) and cannabidiol (CBD) following unintentional ingestion of cannabis in two pediatric cases, aged 12 and 15 months, respectively.",
+       "sha": "d661225744fada1f"
+      }
+     ],
      "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "In two children aged 12 and 15 months, THC levels dropped by half in 52.5 and 21.7 hours.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "cafaro_2025",
+       "where": "Abstract",
+       "quote": "We report the toxicokinetic (TK) profiles of delta-9-tetrahydrocannabinol (THC) and cannabidiol (CBD) following unintentional ingestion of cannabis in two pediatric cases, aged 12 and 15 months, respectively.",
+       "sha": "d661225744fada1f"
+      },
+      {
+       "label": "F4",
+       "ref": "cafaro_2025",
+       "where": "Abstract",
+       "quote": "The elimination rate constant (kel) was 0.013 h−1 in Case 1 and 0.031 h−1 in Case 2, corresponding to an half-life (t½) of 52.5 and 21.7 h, respectively.",
+       "sha": "d661225744fada1f"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "These times are longer than the 20 to 30 hours typical for adults.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "cafaro_2025",
+       "where": "Discussion",
+       "quote": "With regard to elimination kinetics, the estimated half-lives (52.5 h and 21.7 h) indicate markedly prolonged THC persistence compared with adult data, where half-lives typically range from 20 to 30 h.",
+       "sha": "91467a81b46304a3"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The sentence says both times are longer than 20–30 hours, but 21.7 hours is within that range. The passages report half-lives, not total time THC stays in the body."
     }
    ]
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.2085,
+   "but": 0.1244,
+   "how1": 0.1867,
+   "how2": 0.9206
+  },
+  "scores_quotes_alone": {
+   "short": 0.1039,
+   "but": 0.025,
+   "how1": 0.0237,
+   "how2": 0.8766
+  }
+ },
+ "dropped": [
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "These times are longer than the 20 to 30 hours typical for adults.",
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "cafaro_2025",
+     "where": "Discussion",
+     "quote": "With regard to elimination kinetics, the estimated half-lives (52.5 h and 21.7 h) indicate markedly prolonged THC persistence compared with adult data, where half-lives typically range from 20 to 30 h.",
+     "sha": "91467a81b46304a3"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The sentence says both times are longer than 20–30 hours, but 21.7 hours is within that range. The passages report half-lives, not total time THC stays in the body."
   }
  ],
  "place": {

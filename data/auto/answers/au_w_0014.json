@@ -17,40 +17,46 @@
   "mdma"
  ],
  "made": {
-  "on": "2026-11-28",
+  "on": "2026-11-30",
   "models": {
    "reader": "gemini:gemini-3.1-flash-lite",
-   "writer": "gemini:gemma-4-26b-a4b-it",
+   "writer": "groq:qwen/qwen3.8-27b",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "gemini:gemma-4-31b-it",
+   "planner": "groq:openai/gpt-oss-120b",
    "also1": "gemini:gemini-3.5-flash-lite",
    "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
    "reader_3": "openrouter:openai/gpt-oss-120b",
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
    "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "reader_first": "gemini:gemini-3.5-flash-lite"
   },
-  "run": "46144983379",
-  "read_seconds": 45,
+  "run": "46398122605",
+  "read_by": {
+   "gemini-3.1-flash-lite": 3,
+   "gpt-oss-20b": 1
+  },
+  "read_seconds": 18,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
   "neurons": 0.0,
-  "seconds": 287
+  "seconds": 109
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 2: a second reader did not accept but (it is about something else than the short answer (Sentence 1 directly describes what an MDMA overdose or bad reaction can look like. Sentence 2 concerns how other substance use complicates research interpretation, not a limit on the symptoms described in sentence 1.)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "the answer was not accepted: a further reader (gemini-3.6-flash) did not accept it: The sentence presents the symptoms as definite signs ('include'), whereas the passage states that signs 'can include'. It also omits details such as 'non-responsive' for passed out.",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
-  "read": "11 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "reader": "gemini-3.5-flash-lite could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
+  "read": "10 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “MDMA overdose or bad reaction can cause agitation, liver failure, seizures, coma, and death. Collapse, convulsions, or coma may be caused by MDMA.”: The passages list agitation and liver failure as MDMA adverse effects, but say seizures, coma, and death may follow hyponatraemia; th",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.13, but 0.98, how1 0.65, how2 0.82, how3 0.89, how4 0.89",
-  "check": "not accepted at try 2: a second reader did not accept but (it is about something else than the short answer (Sentence 1 directly describes what an MDMA overdose or bad reaction can look like. Sentence 2 concerns how other substance use complicates research interpretation, not a limit on the symptoms described in sentence 1.)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
-  "writer": "try 3: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9221)"
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the But “Research interpretation is complicated because most people who use ecstasy also consume other substances.”: it is about something else than the short answer (Sentence 1 directly describes what an MDMA overdose or bad reaction can look like. Sentence 2 concerns how other substance use compli",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.93, but 0.57, how1 0.88, how2 0.02",
+  "check": "short: NOT accepted: a further reader (gemini-3.6-flash) did not accept it: The sentence presents the symptoms as definite signs ('include'), whereas the passage states that signs 'can include'. It also omits details such as 'non-responsive' for passed out.; but: NOT accepted: a further reader (gemini-3.6-flash) did not accept it:  The passage does not state that these signs are 'not a guaranteed set for every person who takes MDMA'.; how1: NOT accepted: a further reader (gemini-3.6-flash) did not accept it: The sentence claims taking a large amount or strong batch 'may cause' these effects, whereas the passage only states 'you may also experience' them.; how2: NOT accepted: a further reader (gemini-3.6-flash) did not accept it: The passage lists the adverse reactions as 'tachycardia, bruxism, and trismus', without stating that these refer to a fast heart rate, jaw clenching, or jaw locking.",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how3: it says “Serious”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out)",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 4 of 4; gemini-3.6-flash accepted 0 of 4"
  },
  "sources": [
   {
@@ -79,10 +85,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-28",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-28"
+      "checked_on": "2026-11-30"
      }
     },
     "page": "83",
@@ -98,43 +104,35 @@
    "near": 0.701,
    "money": [],
    "design": {
-    "passage": 22,
-    "where": "Effects of repeated or high-dose MDMA/ecstasy use",
-    "quote": "This section will review our current knowledge regarding the adverse effects of heavy exposure to MDMA produced either by many episodes of use or by binge use.",
-    "text": "A review of current perspectives on MDMA/ecstasy use and its effects."
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Ecstasy is a widely used recreational drug that usually consists primarily of 3,4-methylenedioxymethamphetamine (MDMA).",
+    "text": "Review of recreational MDMA (ecstasy) use and its acute effects"
    },
    "findings": [
     {
      "passage": 13,
      "where": "Acute effects and aftereffects of MDMA/ecstasy use › Acute subjective and physiological effects",
-     "quote": "Along with the various positive effects associated with ecstasy, users report a number of adverse reactions, such as nausea, headache, agitation, tachycardia, dry mouth, bruxism, and trismus.",
-     "text": "People who use ecstasy report adverse reactions including nausea, headache, agitation, tachycardia, dry mouth, bruxism, and trismus.",
-     "id": "F1",
-     "second_hand": ""
-    },
-    {
-     "passage": 13,
-     "where": "Acute effects and aftereffects of MDMA/ecstasy use › Acute subjective and physiological effects",
      "quote": "Increased anxiety may also be experienced, particularly in inexperienced users.",
-     "text": "People who use ecstasy may experience increased anxiety, especially if they are inexperienced.",
-     "id": "F2",
+     "text": "Inexperienced users may experience increased anxiety after MDMA use.",
+     "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 1,
      "where": "Abstract",
      "quote": "some common adverse reactions are nausea, headache, tachycardia, bruxism, and trismus.",
-     "text": "Common adverse reactions to ecstasy include nausea, headache, tachycardia, bruxism, and trismus.",
-     "id": "F3",
+     "text": "Common adverse reactions to MDMA are nausea, headache, tachycardia, bruxism, and trismus.",
+     "id": "F2",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "Most ecstasy users consume other substances as well, which complicates the interpretation of research in this field.",
-     "text": "Research interpretation is complicated because most people who use ecstasy also consume other substances.",
+     "passage": 9,
+     "where": "Recreational use of MDMA/ecstasy › Prevalence and characteristics of use",
+     "quote": "Second, as discussed in the next section, most ecstasy users are polydrug users and, therefore, it is often unclear to what extent the psychological problems reported by these individuals are specifically attributable to their MDMA consumption.",
+     "text": "It is unclear how much of the reported psychological problems are due specifically to MDMA because most users take other drugs as well.",
      "id": "L1",
      "second_hand": ""
     }
@@ -175,10 +173,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-28",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-28"
+      "checked_on": "2026-11-30"
      },
      "online_first_year": 2025
     },
@@ -201,32 +199,24 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "The present review outlines the main clinical manifestations and prevalence of MDMA-induced hyponatraemia, its pathophysiological mechanisms and the therapeutical approaches to correct this electrolyte imbalance.",
+    "quote": "The present review outlines the main clinical manifestations and prevalence of MDMA‐induced hyponatraemia, its pathophysiological mechanisms and the therapeutical approaches to correct this electrolyte imbalance.",
     "text": "a review of the clinical manifestations and prevalence of MDMA-induced hyponatraemia"
    },
    "findings": [
     {
      "passage": 5,
      "where": "INTRODUCTION",
-     "quote": "Besides its psychostimulant effects, adverse effects of MDMA include agitation, liver failure, rhabdomyolysis, dysrhythmias, myocardial infarction, disseminated intravascular coagulation, hyperthermia and hyponatraemia",
-     "text": "Adverse effects of MDMA include agitation, liver failure, rhabdomyolysis, dysrhythmias, myocardial infarction, disseminated intravascular coagulation, hyperthermia and hyponatraemia.",
+     "quote": "adverse effects of MDMA include agitation, liver failure, rhabdomyolysis, dysrhythmias, myocardial infarction, disseminated intravascular coagulation, hyperthermia and hyponatraemia, with the latter condition not infrequently progressing to seizures, coma, cerebral oedema and ultimately death",
+     "text": "Adverse effects of MDMA include agitation, liver failure, rhabdomyolysis, dysrhythmias, myocardial infarction, disseminated intravascular coagulation, hyperthermia, and hyponatraemia, which can progress to seizures, coma, cerebral oedema, and death.",
+     "id": "F3",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "hyponatraemia (a low blood sodium concentration that can cause an altered mental state) being increasingly reported.",
+     "text": "Hyponatraemia is a low blood sodium concentration that can cause an altered mental state.",
      "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 5,
-     "where": "INTRODUCTION",
-     "quote": "hyponatraemia, with the latter condition not infrequently progressing to seizures, coma, cerebral oedema and ultimately death",
-     "text": "Hyponatraemia can progress to seizures, coma, cerebral oedema and death.",
-     "id": "F5",
-     "second_hand": ""
-    },
-    {
-     "passage": 9,
-     "where": "CLINICAL PRESENTATION",
-     "quote": "the clinical report describing the lowest serum sodium level following MDMA ingestion concerns a 26‐year‐old female who presented with severe hyponatraemia, seizures and pulmonary oedema.",
-     "text": "One clinical report of a 26-year-old female following MDMA ingestion involved severe hyponatraemia, seizures and pulmonary oedema.",
-     "id": "F6",
      "second_hand": ""
     }
    ],
@@ -235,7 +225,7 @@
      "passage": 9,
      "where": "CLINICAL PRESENTATION",
      "quote": "This case highlights the variability in clinical outcomes.",
-     "text": "Clinical outcomes following MDMA ingestion are variable.",
+     "text": "Clinical outcomes for MDMA-induced hyponatraemia are variable.",
      "id": "L2",
      "second_hand": ""
     }
@@ -268,14 +258,14 @@
       [
        2026,
        11,
-       28
+       30
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-28"
+     "verified_on": "2026-11-30"
     }
    },
    "title": "MDMA (ecstasy)",
@@ -296,15 +286,23 @@
      "where": "Overdose",
      "quote": "Signs of an MDMA overdose can include: passed out and non-responsive; spasms or seizures; heart attack symptoms such as: difficulty breathing; sharp pain/discomfort in chest, arm, shoulder, back, neck, or jaw; severe agitation, confusion, or panic; racing heartbeat; very high body temperature (hyperthermia); hot, flushed (red), or sweaty skin; very large pupils.",
      "text": "Signs of an MDMA overdose include being passed out and non-responsive, spasms or seizures, heart attack symptoms, severe agitation, confusion or panic, a racing heartbeat, very high body temperature, hot, flushed or sweaty skin, and very large pupils.",
-     "id": "F7",
+     "id": "F5",
      "second_hand": ""
     },
     {
      "passage": 7,
      "where": "Effects of MDMA / Effects",
      "quote": "If you take a large amount or have a strong batch of MDMA, you may also experience: floating sensations; perceptual changes, such as visual and auditory hallucinations; out-of-character or irrational behaviour; anxiety; irritability, paranoia and aggression; vomiting; high body temperature; racing heartbeat; convulsions.",
-     "text": "Taking a large amount or a strong batch of MDMA may cause floating sensations, hallucinations, irrational behavior, anxiety, irritability, paranoia, aggression, vomiting, high body temperature, a racing heartbeat, and convulsions.",
-     "id": "F8",
+     "text": "Taking a large amount or a strong batch of MDMA may cause floating sensations, hallucinations, irrational behaviour, anxiety, irritability, paranoia, aggression, vomiting, high body temperature, a racing heartbeat, and convulsions.",
+     "id": "F6",
+     "second_hand": ""
+    },
+    {
+     "passage": 7,
+     "where": "Effects of MDMA / Effects",
+     "quote": "feeling the need to drink excessive amounts of water (can cause death).",
+     "text": "Feeling the need to drink excessive amounts of water can cause death.",
+     "id": "F7",
      "second_hand": ""
     }
    ],
@@ -337,14 +335,14 @@
       [
        2026,
        11,
-       28
+       30
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-28"
+     "verified_on": "2026-11-30"
     },
     "publisher": "Government of Canada"
    },
@@ -366,23 +364,23 @@
      "where": "Top of the page",
      "quote": "It is even possible to die from complications that arise from using it.",
      "text": "It is possible to die from complications that arise from using MDMA.",
-     "id": "F9",
+     "id": "F8",
      "second_hand": ""
     },
     {
      "passage": 5,
      "where": "Short-term effects of MDMA / Mental effects",
      "quote": "However, when the pleasurable effects start to wear off you can experience: fatigue; depression; confusion or paranoia; trouble concentrating; panic attacks or anxiety; delirium or hallucinations",
-     "text": "When the pleasurable effects of MDMA wear off, people who use MDMA can experience fatigue, depression, confusion, paranoia, trouble concentrating, panic attacks, anxiety, delirium, or hallucinations.",
-     "id": "F10",
+     "text": "When the pleasurable effects of MDMA wear off, people who use it can experience fatigue, depression, confusion, paranoia, trouble concentrating, panic attacks, anxiety, delirium, or hallucinations.",
+     "id": "F9",
      "second_hand": ""
     },
     {
-     "passage": 7,
-     "where": "Long-term effects of MDMA / Mental effects",
-     "quote": "During or after taking MDMA you may experience: paranoia; depression; hallucinations; sleeplessness; mental confusion Delusions and other psychotic symptoms may last for several days.",
-     "text": "People who use MDMA may experience paranoia, depression, hallucinations, sleeplessness, and mental confusion, with delusions and psychotic symptoms potentially lasting for several days.",
-     "id": "F11",
+     "passage": 10,
+     "where": "Risks related to MDMA use",
+     "quote": "If you have a cardiac disease, the short-term effects of MDMA such as increased blood pressure and heart rate could be potentially harmful. They may cause strokes.",
+     "text": "For people who have a cardiac disease, the increased blood pressure and heart rate caused by MDMA can be harmful and may cause strokes.",
+     "id": "F10",
      "second_hand": ""
     }
    ],
@@ -441,6 +439,14 @@
    "why": "about dying: written, but it does not meet the stricter bar for such an answer (no further reader read it): no answer yet",
    "short": "Collapse, convulsions, or coma may be caused by MDMA. Hyponatraemia can progress to seizures, coma, cerebral oedema and death.",
    "complete": false
+  },
+  {
+   "on": "2026-11-28",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept but (it is about something else than the short answer (Sentence 1 directly describes what an MDMA overdose or bad reaction can look like. Sentence 2 concerns how other substance use complicates research interpretation, not a limit on the symptoms described in sentence 1.)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -449,13 +455,25 @@
    "read": "full",
    "kind": "review",
    "at": "10.2147/sar.s37258",
-   "kept": 3,
+   "kept": 2,
    "thrown": [
     {
      "kind": "finding",
-     "text": "Doses of MDMA higher than 180 mg produce only adverse responses in people who use ecstasy.",
-     "quote": "In fact, MDMA doses greater than 180 mg were found to produce only adverse responses in users.",
+     "text": "MDMA doses over 180 mg produce only adverse responses in users.",
+     "quote": "MDMA doses greater than 180 mg were found to produce only adverse responses in users.",
      "why": "it holds an amount or a time between uses"
+    },
+    {
+     "kind": "finding",
+     "text": "Adverse reactions to MDMA include nausea, headache, agitation, tachycardia, dry mouth, bruxism, and trismus.",
+     "quote": "adverse reactions such as nausea, headache, agitation, tachycardia, dry mouth, bruxism, and trismus.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "The reported adverse reactions may be influenced by other psychoactive substances present in ecstasy tablets.",
+     "quote": "First, many ecstasy tablets contain psychoactive substances other than MDMA.",
+     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   },
@@ -464,7 +482,7 @@
    "read": "full",
    "kind": "review",
    "at": "10.1111/add.70255",
-   "kept": 3,
+   "kept": 2,
    "thrown": []
   },
   {
@@ -472,7 +490,7 @@
    "read": "page",
    "kind": "official",
    "at": "https://adf.org.au/drug-facts/mdma/",
-   "kept": 2,
+   "kept": 3,
    "thrown": []
   },
   {
@@ -486,28 +504,20 @@
  ],
  "plan": {
   "short": [
-   "F7",
-   "F8",
-   "F4",
-   "F5"
+   "F5",
+   "F6"
   ],
   "direct": "",
-  "but": [
-   "L1"
-  ],
+  "but": [],
   "how": [
    [
-    "F7",
-    "F8"
+    "F5",
+    "F6"
    ],
    [
-    "DB",
-    "F4",
-    "F5"
+    "F2"
    ],
    [
-    "DA",
-    "F1",
     "F3"
    ]
   ],
@@ -518,20 +528,16 @@
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.1291,
-   "but": 0.9844,
-   "how1": 0.6469,
-   "how2": 0.8211,
-   "how3": 0.8884,
-   "how4": 0.8904
+   "short": 0.9261,
+   "but": 0.5657,
+   "how1": 0.8814,
+   "how2": 0.0154
   },
   "scores_quotes_alone": {
-   "short": 0.8246,
-   "but": 0.9817,
-   "how1": 0.2492,
-   "how2": 0.5317,
-   "how3": 0.4641,
-   "how4": 0.6674
+   "short": 0.7315,
+   "but": 0.109,
+   "how1": 0.5645,
+   "how2": 0.0766
   }
  },
  "tries": [
@@ -541,119 +547,56 @@
    "parts": [
     {
      "part": "short",
-     "text": "Signs of an MDMA overdose can include being passed out, seizures, a racing heartbeat, very high body temperature, and large pupils. Low salt levels can progress to coma or death.",
+     "text": "Signs of an MDMA overdose include being passed out, spasms, heart attack symptoms, severe agitation, racing heartbeat, very high body temperature, and very large pupils.",
      "rests_on": [
       {
-       "label": "F7",
+       "label": "F5",
        "ref": "adf_mdma",
        "where": "Overdose",
        "quote": "Signs of an MDMA overdose can include: passed out and non-responsive; spasms or seizures; heart attack symptoms such as: difficulty breathing; sharp pain/discomfort in chest, arm, shoulder, back, neck, or jaw; severe agitation, confusion, or panic; racing heartbeat; very high body temperature (hyperthermia); hot, flushed (red), or sweaty skin; very large pupils.",
        "sha": "157600d8e8c7f5de"
-      },
-      {
-       "label": "F8",
-       "ref": "adf_mdma",
-       "where": "Effects of MDMA / Effects",
-       "quote": "If you take a large amount or have a strong batch of MDMA, you may also experience: floating sensations; perceptual changes, such as visual and auditory hallucinations; out-of-character or irrational behaviour; anxiety; irritability, paranoia and aggression; vomiting; high body temperature; racing heartbeat; convulsions.",
-       "sha": "dad1119c9c8c9766"
-      },
-      {
-       "label": "F5",
-       "ref": "garcia_2026",
-       "where": "INTRODUCTION",
-       "quote": "hyponatraemia, with the latter condition not infrequently progressing to seizures, coma, cerebral oedema and ultimately death",
-       "sha": "3533443a671fcba0"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says overdose signs can include these symptoms; the sentence states without that qualification that they include them."
     },
     {
      "part": "but",
-     "text": "Research interpretation is complicated because most people who use ecstasy also consume other substances.",
+     "text": "These signs are listed in a review, which summarizes past reports rather than testing people in a controlled setting.",
      "rests_on": [
       {
-       "label": "L1",
+       "label": "DA",
        "ref": "meyer_2013",
        "where": "Abstract",
-       "quote": "Most ecstasy users consume other substances as well, which complicates the interpretation of research in this field.",
+       "quote": "Ecstasy is a widely used recreational drug that usually consists primarily of 3,4-methylenedioxymethamphetamine (MDMA).",
        "sha": "88fb313ec6f049da"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 directly describes overdose signs and a possible progression of hyponatraemia. Sentence 2 concerns research interpretation, not a limit or doubt about those symptoms.)"
+     "said": "The passage does not say these signs are listed in a review, that the review summarizes past reports, or that it did not test people in a controlled setting."
     },
     {
      "part": "how1",
-     "text": "Australia's Alcohol and Drug Foundation says an overdose can include being non-responsive, confusion, panic, or heart attack symptoms like chest pain.",
+     "text": "Taking a large amount or a strong batch may cause floating sensations, hallucinations, irrational behaviour, anxiety, paranoia, aggression, vomiting, high body temperature, racing heartbeat, and convulsions.",
      "rests_on": [
       {
-       "label": "F7",
-       "ref": "adf_mdma",
-       "where": "Overdose",
-       "quote": "Signs of an MDMA overdose can include: passed out and non-responsive; spasms or seizures; heart attack symptoms such as: difficulty breathing; sharp pain/discomfort in chest, arm, shoulder, back, neck, or jaw; severe agitation, confusion, or panic; racing heartbeat; very high body temperature (hyperthermia); hot, flushed (red), or sweaty skin; very large pupils.",
-       "sha": "157600d8e8c7f5de"
-      },
-      {
-       "label": "F8",
+       "label": "F6",
        "ref": "adf_mdma",
        "where": "Effects of MDMA / Effects",
        "quote": "If you take a large amount or have a strong batch of MDMA, you may also experience: floating sensations; perceptual changes, such as visual and auditory hallucinations; out-of-character or irrational behaviour; anxiety; irritability, paranoia and aggression; vomiting; high body temperature; racing heartbeat; convulsions.",
        "sha": "dad1119c9c8c9766"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage supports the listed overdose symptoms, but does not say the Alcohol and Drug Foundation is Australia's."
-    },
-    {
-     "part": "how2",
-     "text": "A review of clinical manifestations says adverse effects include liver failure, agitation, and low salt levels, which can lead to seizures or death.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "garcia_2026",
-       "where": "Abstract",
-       "quote": "The present review outlines the main clinical manifestations and prevalence of MDMA-induced hyponatraemia, its pathophysiological mechanisms and the therapeutical approaches to correct this electrolyte imbalance.",
-       "sha": "9104848812df2e61"
-      },
-      {
-       "label": "F4",
-       "ref": "garcia_2026",
-       "where": "INTRODUCTION",
-       "quote": "Besides its psychostimulant effects, adverse effects of MDMA include agitation, liver failure, rhabdomyolysis, dysrhythmias, myocardial infarction, disseminated intravascular coagulation, hyperthermia and hyponatraemia",
-       "sha": "3533443a671fcba0"
-      },
-      {
-       "label": "F5",
-       "ref": "garcia_2026",
-       "where": "INTRODUCTION",
-       "quote": "hyponatraemia, with the latter condition not infrequently progressing to seizures, coma, cerebral oedema and ultimately death",
-       "sha": "3533443a671fcba0"
-      }
-     ],
      "ok": true
     },
     {
-     "part": "how3",
-     "text": "A review of current perspectives says people who use ecstasy report nausea, headache, agitation, dry mouth, and jaw tightness.",
+     "part": "how2",
+     "text": "Common adverse reactions include nausea, headache, a fast heart rate, and jaw clenching or locking.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "meyer_2013",
-       "where": "Effects of repeated or high-dose MDMA/ecstasy use",
-       "quote": "This section will review our current knowledge regarding the adverse effects of heavy exposure to MDMA produced either by many episodes of use or by binge use.",
-       "sha": "3df184822b9d7a76"
-      },
-      {
-       "label": "F1",
-       "ref": "meyer_2013",
-       "where": "Acute effects and aftereffects of MDMA/ecstasy use › Acute subjective and physiological effects",
-       "quote": "Along with the various positive effects associated with ecstasy, users report a number of adverse reactions, such as nausea, headache, agitation, tachycardia, dry mouth, bruxism, and trismus.",
-       "sha": "6d01afba14fa36a4"
-      },
-      {
-       "label": "F3",
+       "label": "F2",
        "ref": "meyer_2013",
        "where": "Abstract",
        "quote": "some common adverse reactions are nausea, headache, tachycardia, bruxism, and trismus.",
@@ -661,8 +604,24 @@
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passage lists bruxism and trismus, but does not state “jaw tightness.”"
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure"
+    },
+    {
+     "part": "how3",
+     "text": "Adverse effects can include liver failure, muscle breakdown, heart rhythm problems, heart attack, blood clotting issues, high body temperature, and low salt levels in the blood.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "garcia_2026",
+       "where": "INTRODUCTION",
+       "quote": "adverse effects of MDMA include agitation, liver failure, rhabdomyolysis, dysrhythmias, myocardial infarction, disseminated intravascular coagulation, hyperthermia and hyponatraemia, with the latter condition not infrequently progressing to seizures, coma, cerebral oedema and ultimately death",
+       "sha": "3533443a671fcba0"
+      }
+     ],
+     "ok": false,
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.03): say only what those words say, in their own measure"
     }
    ]
   },
@@ -672,77 +631,40 @@
    "parts": [
     {
      "part": "short",
-     "text": "Signs of an MDMA overdose can include being passed out, seizures, heart attack symptoms, severe agitation, confusion, a racing heartbeat, very high body temperature, and very large pupils. Hyponatraemia can progress to coma or death.",
+     "text": "Signs of an MDMA overdose can include being passed out, spasms, heart attack symptoms, severe agitation, racing heartbeat, very high body temperature, and very large pupils.",
      "rests_on": [
       {
-       "label": "F7",
+       "label": "F5",
        "ref": "adf_mdma",
        "where": "Overdose",
        "quote": "Signs of an MDMA overdose can include: passed out and non-responsive; spasms or seizures; heart attack symptoms such as: difficulty breathing; sharp pain/discomfort in chest, arm, shoulder, back, neck, or jaw; severe agitation, confusion, or panic; racing heartbeat; very high body temperature (hyperthermia); hot, flushed (red), or sweaty skin; very large pupils.",
        "sha": "157600d8e8c7f5de"
-      },
-      {
-       "label": "F8",
-       "ref": "adf_mdma",
-       "where": "Effects of MDMA / Effects",
-       "quote": "If you take a large amount or have a strong batch of MDMA, you may also experience: floating sensations; perceptual changes, such as visual and auditory hallucinations; out-of-character or irrational behaviour; anxiety; irritability, paranoia and aggression; vomiting; high body temperature; racing heartbeat; convulsions.",
-       "sha": "dad1119c9c8c9766"
-      },
-      {
-       "label": "F4",
-       "ref": "garcia_2026",
-       "where": "INTRODUCTION",
-       "quote": "Besides its psychostimulant effects, adverse effects of MDMA include agitation, liver failure, rhabdomyolysis, dysrhythmias, myocardial infarction, disseminated intravascular coagulation, hyperthermia and hyponatraemia",
-       "sha": "3533443a671fcba0"
-      },
-      {
-       "label": "F5",
-       "ref": "garcia_2026",
-       "where": "INTRODUCTION",
-       "quote": "hyponatraemia, with the latter condition not infrequently progressing to seizures, coma, cerebral oedema and ultimately death",
-       "sha": "3533443a671fcba0"
       }
      ],
      "ok": true
     },
     {
      "part": "but",
-     "text": "Research interpretation is complicated because most people who use ecstasy also consume other substances.",
+     "text": "These signs are listed in a review, which summarizes past reports rather than testing people in a controlled setting.",
      "rests_on": [
       {
-       "label": "L1",
+       "label": "DA",
        "ref": "meyer_2013",
        "where": "Abstract",
-       "quote": "Most ecstasy users consume other substances as well, which complicates the interpretation of research in this field.",
+       "quote": "Ecstasy is a widely used recreational drug that usually consists primarily of 3,4-methylenedioxymethamphetamine (MDMA).",
        "sha": "88fb313ec6f049da"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 directly describes what an MDMA overdose or bad reaction can look like. Sentence 2 concerns how other substance use complicates research interpretation, not a limit on the symptoms described in sentence 1.)"
+     "said": "The passage does not say this is a review, that it summarizes past reports, or that it did not test people in a controlled setting."
     },
     {
      "part": "how1",
-     "text": "Australia's Alcohol and Drug Foundation says overdose signs can include being non-responsive, spasms, heart attack symptoms, agitation, confusion, racing heartbeat, high body temperature, and large pupils.",
+     "text": "Taking a large amount or a strong batch may cause floating sensations, hallucinations, irrational behaviour, anxiety, paranoia, aggression, vomiting, high body temperature, racing heartbeat, and convulsions.",
      "rests_on": [
       {
-       "label": "F7",
-       "ref": "adf_mdma",
-       "where": "Overdose",
-       "quote": "Signs of an MDMA overdose can include: passed out and non-responsive; spasms or seizures; heart attack symptoms such as: difficulty breathing; sharp pain/discomfort in chest, arm, shoulder, back, neck, or jaw; severe agitation, confusion, or panic; racing heartbeat; very high body temperature (hyperthermia); hot, flushed (red), or sweaty skin; very large pupils.",
-       "sha": "157600d8e8c7f5de"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage specifies severe agitation, very high body temperature, and very large pupils; the sentence drops those narrowing qualifiers."
-    },
-    {
-     "part": "how2",
-     "text": "Taking a large amount or a strong batch may cause floating sensations, hallucinations, irrational behavior, anxiety, irritability, paranoia, aggression, vomiting, high body temperature, racing heartbeat, and convulsions.",
-     "rests_on": [
-      {
-       "label": "F8",
+       "label": "F6",
        "ref": "adf_mdma",
        "where": "Effects of MDMA / Effects",
        "quote": "If you take a large amount or have a strong batch of MDMA, you may also experience: floating sensations; perceptual changes, such as visual and auditory hallucinations; out-of-character or irrational behaviour; anxiety; irritability, paranoia and aggression; vomiting; high body temperature; racing heartbeat; convulsions.",
@@ -752,64 +674,196 @@
      "ok": true
     },
     {
-     "part": "how3",
-     "text": "A review of clinical manifestations of MDMA-induced hyponatraemia says adverse effects include agitation, liver failure, rhabdomyolysis, dysrhythmias, myocardial infarction, disseminated intravascular coagulation, hyperthermia, and hyponatraemia, which can progress to seizures, coma, cerebral oedema, and death.",
+     "part": "how2",
+     "text": "Common adverse reactions are nausea, headache, a fast heart rate, and jaw clenching.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "garcia_2026",
-       "where": "Abstract",
-       "quote": "The present review outlines the main clinical manifestations and prevalence of MDMA-induced hyponatraemia, its pathophysiological mechanisms and the therapeutical approaches to correct this electrolyte imbalance.",
-       "sha": "9104848812df2e61"
-      },
-      {
-       "label": "F4",
-       "ref": "garcia_2026",
-       "where": "INTRODUCTION",
-       "quote": "Besides its psychostimulant effects, adverse effects of MDMA include agitation, liver failure, rhabdomyolysis, dysrhythmias, myocardial infarction, disseminated intravascular coagulation, hyperthermia and hyponatraemia",
-       "sha": "3533443a671fcba0"
-      },
-      {
-       "label": "F5",
-       "ref": "garcia_2026",
-       "where": "INTRODUCTION",
-       "quote": "hyponatraemia, with the latter condition not infrequently progressing to seizures, coma, cerebral oedema and ultimately death",
-       "sha": "3533443a671fcba0"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how4",
-     "text": "A review of current perspectives on MDMA use says people who use ecstasy report adverse reactions including nausea, headache, agitation, tachycardia, dry mouth, bruxism, and trismus.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "meyer_2013",
-       "where": "Effects of repeated or high-dose MDMA/ecstasy use",
-       "quote": "This section will review our current knowledge regarding the adverse effects of heavy exposure to MDMA produced either by many episodes of use or by binge use.",
-       "sha": "3df184822b9d7a76"
-      },
-      {
-       "label": "F1",
-       "ref": "meyer_2013",
-       "where": "Acute effects and aftereffects of MDMA/ecstasy use › Acute subjective and physiological effects",
-       "quote": "Along with the various positive effects associated with ecstasy, users report a number of adverse reactions, such as nausea, headache, agitation, tachycardia, dry mouth, bruxism, and trismus.",
-       "sha": "6d01afba14fa36a4"
-      },
-      {
-       "label": "F3",
+       "label": "F2",
        "ref": "meyer_2013",
        "where": "Abstract",
        "quote": "some common adverse reactions are nausea, headache, tachycardia, bruxism, and trismus.",
        "sha": "88fb313ec6f049da"
       }
      ],
+     "ok": false,
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.01): say only what those words say, in their own measure"
+    },
+    {
+     "part": "how3",
+     "text": "Adverse effects include liver failure, muscle breakdown, heart rhythm problems, heart attack, blood clotting issues, high body temperature, and low salt levels that can lead to seizures, coma, or death.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "garcia_2026",
+       "where": "INTRODUCTION",
+       "quote": "adverse effects of MDMA include agitation, liver failure, rhabdomyolysis, dysrhythmias, myocardial infarction, disseminated intravascular coagulation, hyperthermia and hyponatraemia, with the latter condition not infrequently progressing to seizures, coma, cerebral oedema and ultimately death",
+       "sha": "3533443a671fcba0"
+      }
+     ],
      "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Signs of an MDMA overdose include being passed out, spasms, heart attack symptoms, severe agitation, racing heartbeat, very high body temperature, and very large pupils.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "adf_mdma",
+       "where": "Overdose",
+       "quote": "Signs of an MDMA overdose can include: passed out and non-responsive; spasms or seizures; heart attack symptoms such as: difficulty breathing; sharp pain/discomfort in chest, arm, shoulder, back, neck, or jaw; severe agitation, confusion, or panic; racing heartbeat; very high body temperature (hyperthermia); hot, flushed (red), or sweaty skin; very large pupils.",
+       "sha": "157600d8e8c7f5de"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The sentence presents the symptoms as definite signs ('include'), whereas the passage states that signs 'can include'. It also omits details such as 'non-responsive' for passed out."
+    },
+    {
+     "part": "but",
+     "text": "These signs are listed as possible indicators, not a guaranteed set for every person who takes MDMA.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "adf_mdma",
+       "where": "Overdose",
+       "quote": "Signs of an MDMA overdose can include: passed out and non-responsive; spasms or seizures; heart attack symptoms such as: difficulty breathing; sharp pain/discomfort in chest, arm, shoulder, back, neck, or jaw; severe agitation, confusion, or panic; racing heartbeat; very high body temperature (hyperthermia); hot, flushed (red), or sweaty skin; very large pupils.",
+       "sha": "157600d8e8c7f5de"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it:  The passage does not state that these signs are 'not a guaranteed set for every person who takes MDMA'."
+    },
+    {
+     "part": "how1",
+     "text": "Taking a large amount or a strong batch may cause floating sensations, hallucinations, irrational behaviour, anxiety, paranoia, aggression, vomiting, and convulsions.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "adf_mdma",
+       "where": "Effects of MDMA / Effects",
+       "quote": "If you take a large amount or have a strong batch of MDMA, you may also experience: floating sensations; perceptual changes, such as visual and auditory hallucinations; out-of-character or irrational behaviour; anxiety; irritability, paranoia and aggression; vomiting; high body temperature; racing heartbeat; convulsions.",
+       "sha": "dad1119c9c8c9766"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The sentence claims taking a large amount or strong batch 'may cause' these effects, whereas the passage only states 'you may also experience' them."
+    },
+    {
+     "part": "how2",
+     "text": "Common adverse reactions include nausea, headache, a fast heart rate, and jaw clenching or locking.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "meyer_2013",
+       "where": "Abstract",
+       "quote": "some common adverse reactions are nausea, headache, tachycardia, bruxism, and trismus.",
+       "sha": "88fb313ec6f049da"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage lists the adverse reactions as 'tachycardia, bruxism, and trismus', without stating that these refer to a fast heart rate, jaw clenching, or jaw locking."
     }
    ]
   }
  ],
+ "dropped": [
+  {
+   "try": 3,
+   "part": "how3",
+   "text": "Serious effects can include liver failure, muscle breakdown, heart rhythm problems, heart attack, and low sodium levels that can lead to seizures, coma, or death.",
+   "rests_on": [
+    {
+     "label": "F3",
+     "ref": "garcia_2026",
+     "where": "INTRODUCTION",
+     "quote": "adverse effects of MDMA include agitation, liver failure, rhabdomyolysis, dysrhythmias, myocardial infarction, disseminated intravascular coagulation, hyperthermia and hyponatraemia, with the latter condition not infrequently progressing to seizures, coma, cerebral oedema and ultimately death",
+     "sha": "3533443a671fcba0"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it says “Serious”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
+  },
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "Taking a large amount or a strong batch may cause floating sensations, hallucinations, irrational behaviour, anxiety, paranoia, aggression, vomiting, and convulsions.",
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "adf_mdma",
+     "where": "Effects of MDMA / Effects",
+     "quote": "If you take a large amount or have a strong batch of MDMA, you may also experience: floating sensations; perceptual changes, such as visual and auditory hallucinations; out-of-character or irrational behaviour; anxiety; irritability, paranoia and aggression; vomiting; high body temperature; racing heartbeat; convulsions.",
+     "sha": "dad1119c9c8c9766"
+    }
+   ],
+   "by": "a further reader",
+   "said": "a further reader (gemini-3.6-flash) did not accept it: The sentence claims taking a large amount or strong batch 'may cause' these effects, whereas the passage only states 'you may also experience' them."
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "Common adverse reactions include nausea, headache, a fast heart rate, and jaw clenching or locking.",
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "meyer_2013",
+     "where": "Abstract",
+     "quote": "some common adverse reactions are nausea, headache, tachycardia, bruxism, and trismus.",
+     "sha": "88fb313ec6f049da"
+    }
+   ],
+   "by": "a further reader",
+   "said": "a further reader (gemini-3.6-flash) did not accept it: The passage lists the adverse reactions as 'tachycardia, bruxism, and trismus', without stating that these refer to a fast heart rate, jaw clenching, or jaw locking."
+  }
+ ],
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    true,
+    ""
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    true,
+    ""
+   ],
+   "how2": [
+    true,
+    ""
+   ]
+  },
+  "gemini:gemini-3.6-flash": {
+   "short": [
+    false,
+    "The sentence presents the symptoms as definite signs ('include'), whereas the passage states that signs 'can include'. It also omits details such as 'non-responsive' for passed out."
+   ],
+   "but": [
+    false,
+    " The passage does not state that these signs are 'not a guaranteed set for every person who takes MDMA'."
+   ],
+   "how1": [
+    false,
+    "The sentence claims taking a large amount or strong batch 'may cause' these effects, whereas the passage only states 'you may also experience' them."
+   ],
+   "how2": [
+    false,
+    "The passage lists the adverse reactions as 'tachycardia, bruxism, and trismus', without stating that these refer to a fast heart rate, jaw clenching, or jaw locking."
+   ]
+  }
+ },
  "place": {
   "home": "mdma",
   "also": [
