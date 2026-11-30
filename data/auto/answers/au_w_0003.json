@@ -15,54 +15,326 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-26",
+  "on": "2026-11-30",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "openrouter:anthropic/claude-haiku-5.5",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3-flash-preview",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
-   "also2_else": "gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "reader": "gemini:gemini-3.1-flash-lite",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "openrouter:openai/gpt-6-luna",
+   "planner": "groq:openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
   },
-  "run": "45890040586",
-  "read_seconds": 100,
+  "run": "46333339802",
+  "read_by": {
+   "gemini-3.1-flash-lite": 4,
+   "llama-4-scout-17b-16e-instruct": 2
+  },
+  "read_seconds": 47,
   "from": {
-   "papers": 0,
+   "papers": 2,
    "summaries": 0,
-   "official": 0
+   "official": 1
   },
-  "neurons": 0.0,
-  "seconds": 100
+  "neurons": 363.4,
+  "seconds": 65
  },
  "status": "none",
- "why": "no source that can be read gave a finding for this question (2 source(s) could not be fetched just now, 2 of them for want of time: tried again in the next run)",
+ "why": "no draft passed: broken at try 3: short: it says “often”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so; how2: it says “usually”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
-  "time": "2 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gemini-3.1-flash-lite read from there",
+  "read": "6 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
+  "rules": "broken at try 3: short: it says “often”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so; how2: it says “usually”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so"
  },
- "sources": [],
+ "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "harper_2017",
+    "type": "article-journal",
+    "title": "An overview of forensic drug testing methods and their suitability for harm reduction point-of-care services",
+    "author": [
+     {
+      "family": "Harper",
+      "given": "Lane"
+     },
+     {
+      "family": "Powell",
+      "given": "Jeff"
+     },
+     {
+      "family": "Pijl",
+      "given": "Em M."
+     }
+    ],
+    "container-title": "Harm Reduction Journal",
+    "issued": {
+     "date-parts": [
+      [
+       2017
+      ]
+     ]
+    },
+    "DOI": "10.1186/s12954-017-0179-5",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-11-30",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-11-30"
+     }
+    },
+    "volume": "14",
+    "issue": "1",
+    "number": "52",
+    "PMCID": "PMC5537996"
+   },
+   "doi": "10.1186/s12954-017-0179-5",
+   "pmcid": "PMC5537996",
+   "title": "An overview of forensic drug testing methods and their suitability for harm reduction point-of-care services",
+   "year": 2017,
+   "journal": "Harm reduction journal",
+   "kind": "review",
+   "people": true,
+   "near": 0.542,
+   "money": [
+    "AcknowledgementsNAFundingNAAvailability of data and materialsNA"
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "The goal of this paper is to describe the most common methods for testing illicit substances and then, based on this broad, encompassing review, recommend the most appropriate methods for testing at point of care.",
+    "text": "a review of forensic drug testing methods for harm reduction point-of-care services"
+   },
+   "findings": [
+    {
+     "passage": 63,
+     "where": "Conclusion",
+     "quote": "At best, an immunoassay can indicate the presence of drug(s), and at worst, they can give a high proportion of false positives.",
+     "text": "Immunoassays can at best indicate the presence of drugs and at worst produce a high proportion of false positives.",
+     "id": "F1",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 37,
+     "where": "Least discriminatory › Thin-layer chromatography › What substances can be detected and how accurately?",
+     "quote": "Using TLC, it may be difficult to separate and identify novel psychoactive substances. TLC performs fairly poorly at separating complex mixtures.",
+     "text": "Thin-layer chromatography has difficulty separating complex mixtures and identifying novel psychoactive substances.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
+   "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "coney_2025",
+    "type": "article-journal",
+    "title": "Comparison of strength and adulteration between illicit drugs obtained from cryptomarkets versus off-line",
+    "author": [
+     {
+      "family": "Coney",
+      "given": "Leigh"
+     },
+     {
+      "family": "Peacock",
+      "given": "Amy"
+     },
+     {
+      "family": "van der Gouwe",
+      "given": "Daan"
+     },
+     {
+      "family": "Smit-Rigter",
+      "given": "Laura"
+     },
+     {
+      "family": "Hutten",
+      "given": "Nadia"
+     },
+     {
+      "family": "Ventura",
+      "given": "Mireia"
+     },
+     {
+      "family": "Quesada",
+      "given": "Adrià"
+     },
+     {
+      "family": "Barratt",
+      "given": "Monica J."
+     }
+    ],
+    "container-title": "Addiction",
+    "issued": {
+     "date-parts": [
+      [
+       2025
+      ]
+     ]
+    },
+    "DOI": "10.1111/add.16665",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-11-30",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-11-30"
+     },
+     "online_first_year": 2024
+    },
+    "volume": "120",
+    "issue": "1",
+    "page": "128-137",
+    "PMCID": "PMC11638503"
+   },
+   "doi": "10.1111/add.16665",
+   "pmcid": "PMC11638503",
+   "title": "Comparison of strength and adulteration between illicit drugs obtained from cryptomarkets versus off-line",
+   "year": 2025,
+   "journal": "Addiction (Abingdon, England)",
+   "kind": "study",
+   "people": false,
+   "near": 0.628,
+   "money": [
+    "A.P. has received untied educational grants from Seqirus and Mundipharma. Funding from these organizations has now ceased, funding was for work unrelated to this project and the funding bodies had no role in study design, analysis and reporting. No pharmaceutical grants were received for this study. M.J.B. has an unpaid role as Research Lead for The Loop Australia, a charity that delivers drug‐checking services in Australia. All other authors have no further relevant disclosures of interest to declare."
+   ],
+   "design": {
+    "passage": 2,
+    "where": "Abstract",
+    "quote": "A between‐groups design was used to compare cryptomarket versus off‐line‐sourced drugs. Regression analyses controlling for year and service were conducted. Drug‐checking services were conducted in Spain (Energy Control) and the Netherlands (Drugs Information and Monitoring System).",
+    "text": "A between-groups study comparing cryptomarket and off-line sourced drugs using data from drug-checking services in Spain and the Netherlands."
+   },
+   "findings": [
+    {
+     "passage": 30,
+     "where": "DISCUSSION",
+     "quote": "The current study found a similar pattern for each substance except amphetamine, with cryptomarket sourcing associated with a higher likelihood of matching the advertised description.",
+     "text": "With the exception of amphetamine, drugs sourced from cryptomarkets were more likely to match their advertised description than those sourced off-line.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 25,
+     "where": "RESULTS › Matching advertised substance",
+     "quote": "MDMA tablets, MDMA powder, cocaine and LSD were significantly more likely to match their advertised description (in terms of containing any amount of the substance) when sourced from cryptomarkets",
+     "text": "MDMA tablets, MDMA powder, cocaine, and LSD were significantly more likely to contain the advertised substance when purchased from cryptomarkets.",
+     "id": "F3",
+     "second_hand": ""
+    },
+    {
+     "passage": 25,
+     "where": "RESULTS › Matching advertised substance",
+     "quote": "Amphetamine and methamphetamine matching their advertisements were not significantly associated with source",
+     "text": "Whether amphetamine and methamphetamine matched their advertised description was not significantly associated with the source of the drug.",
+     "id": "F4",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 35,
+     "where": "DISCUSSION › Limitations",
+     "quote": "Cryptomarkets are increasingly used for larger, wholesale drug transactions, raising questions concerning the interplay between purchase size and product quality on these market‐places.",
+     "text": "The increasing use of cryptomarkets for wholesale transactions raises questions about how purchase size affects product quality.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
+   "tag": "B"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "healthcanada_canadian-drugs-substances-strategy",
+    "type": "webpage",
+    "title": "Canadian Drugs and Substances Strategy: Overview",
+    "author": [
+     {
+      "literal": "Health Canada"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2024,
+       7,
+       29
+      ]
+     ]
+    },
+    "URL": "https://www.canada.ca/en/health-canada/services/substance-use/canadian-drugs-substances-strategy.html",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       11,
+       30
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-11-30"
+    },
+    "publisher": "Government of Canada"
+   },
+   "title": "Canadian Drugs and Substances Strategy: Overview",
+   "year": 2024,
+   "kind": "official",
+   "people": true,
+   "near": 0.517,
+   "name": "Health Canada",
+   "short": "Health Canada",
+   "tier": 1,
+   "address": "https://www.canada.ca/en/health-canada/services/substance-use/canadian-drugs-substances-strategy.html",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 9,
+     "where": "Comprehensive",
+     "quote": "The strategy also recognizes that many substance use related harms arise from: illegal drug trade; the toxic illegal drug supply",
+     "text": "The strategy recognizes that many substance use related harms arise from the illegal drug trade and the toxic illegal drug supply.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 9,
+     "where": "Comprehensive",
+     "quote": "The current overdose crisis and an increasingly toxic illegal drug supply are also causing deaths and other substance use related harms.",
+     "text": "The current overdose crisis and an increasingly toxic illegal drug supply are causing deaths and other substance use related harms.",
+     "id": "F6",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "C"
+  }
+ ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "overall prevalence across all drug types and sources",
  "wanted": [
   {
    "doi": "10.5055/jom.2015.0252",
    "apa": "Kirsh, PhD, K. L., Christo, MD, MBA, P. J., Heit, MD, H., Steffel, PharmD, K., & Passik, PhD, S. D. (2015). Specimen validity testing in urine drug monitoring of medications and illicit drugs: Clinical implications. Journal of Opioid Management, 11(1). https://doi.org/10.5055/jom.2015.0252",
-   "near": 0.685,
+   "near": 0.687,
    "why": "a review or meta-analysis in people; nearness to the question 0.69; cited 5 times; its full text is not open",
    "file": "kirshphd_2015_jom_2015_0252.pdf"
-  },
-  {
-   "doi": "10.1097/ftd.0000000000001360",
-   "apa": "Dasgupta, A. (2026). Beating drug tests by ingesting detoxifying agents or adulterating urine in vitro: Are these practices effective? Therapeutic Drug Monitoring, 48(3), 283–294. https://doi.org/10.1097/ftd.0000000000001360",
-   "near": 0.675,
-   "why": "a review or meta-analysis in people; nearness to the question 0.68; cited 0 times; its full text is not open",
-   "file": "dasgupta_2026_ftd_0000000000001360.pdf"
   },
   {
    "doi": "10.1002/dta.220",
@@ -70,6 +342,13 @@
    "near": 0.604,
    "why": "a review or meta-analysis in people; nearness to the question 0.60; cited 156 times; its full text is not open",
    "file": "cole_2011_dta_220.pdf"
+  },
+  {
+   "doi": "10.1007/978-1-4419-7615-4_3",
+   "apa": "Daughton, C. G. (2011). Illicit drugs: Contaminants in the environment and utility in forensic epidemiology. Reviews of Environmental Contamination and Toxicology, 59–110. https://doi.org/10.1007/978-1-4419-7615-4_3",
+   "near": 0.565,
+   "why": "a review or meta-analysis in people; nearness to the question 0.56; cited 57 times; its full text is not open",
+   "file": "daughton_2011_978_1_4419_7615_4_3.pdf"
   }
  ],
  "person": null,
@@ -105,6 +384,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-26",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question (2 source(s) could not be fetched just now, 2 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -113,44 +400,375 @@
    "read": "full",
    "kind": "review",
    "at": "10.1186/s12954-017-0179-5",
-   "kept": 0,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "An overview of forensic drug testing methods",
-     "quote": "An overview of forensic drug testing methods and their suitability for harm reduction point-of-care services (2017), Harm reduction journal.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
+   "kept": 1,
+   "thrown": []
   },
   {
    "title": "Comparison of strength and adulteration between illicit drugs obtained from cryptomarkets versus off-line",
    "read": "full",
    "kind": "study",
    "at": "10.1111/add.16665",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 3,
+   "thrown": []
   },
   {
-   "title": "Patterns of ecstasy use amongst live music event attendees and their opinions on pill testing: a cross sectional study",
-   "read": "full",
-   "kind": "other",
-   "at": "10.1186/s13011-020-00295-1",
+   "title": "Drinking Alcohol While Using Other Drugs Can Be Deadly",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.cdc.gov/alcohol/about-alcohol-use/other-drug-use.html",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
   },
   {
-   "title": "Music festival attendees' illicit drug use, knowledge and practices regarding drug content and purity: a cross-sectional survey",
-   "read": "full",
-   "kind": "other",
-   "at": "10.1186/s12954-017-0205-7",
+   "title": "Controlled and illegal drugs",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs.html",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Canadian Drugs and Substances Strategy: Overview",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.canada.ca/en/health-canada/services/substance-use/canadian-drugs-substances-strategy.html",
+   "kept": 2,
+   "thrown": []
+  },
+  {
+   "title": "Mixing alcohol with medicines or drugs",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www2.hse.ie/living-well/alcohol/health/how-alcohol-can-affect-everyday-life/mixing-alcohol-with-medicines-or-drugs/",
    "kept": 0,
    "thrown": []
   }
  ],
- "soft": "a source could not be fetched",
+ "plan": {
+  "short": [
+   "F2",
+   "F3",
+   "F4"
+  ],
+  "direct": "",
+  "but": [
+   "L2"
+  ],
+  "how": [
+   [
+    "DB",
+    "F2",
+    "F3",
+    "F4"
+   ]
+  ],
+  "unanswered": "overall prevalence across all drug types and sources"
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Drugs from cryptomarkets often match their description, except amphetamine.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "coney_2025",
+       "where": "DISCUSSION",
+       "quote": "The current study found a similar pattern for each substance except amphetamine, with cryptomarket sourcing associated with a higher likelihood of matching the advertised description.",
+       "sha": "da98041968837a8f"
+      },
+      {
+       "label": "F3",
+       "ref": "coney_2025",
+       "where": "RESULTS › Matching advertised substance",
+       "quote": "MDMA tablets, MDMA powder, cocaine and LSD were significantly more likely to match their advertised description (in terms of containing any amount of the substance) when sourced from cryptomarkets",
+       "sha": "73cff75c91f0f0a9"
+      },
+      {
+       "label": "F4",
+       "ref": "coney_2025",
+       "where": "RESULTS › Matching advertised substance",
+       "quote": "Amphetamine and methamphetamine matching their advertisements were not significantly associated with source",
+       "sha": "73cff75c91f0f0a9"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it says “often”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so"
+    },
+    {
+     "part": "but",
+     "text": "Purchase size may affect product quality.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "coney_2025",
+       "where": "DISCUSSION › Limitations",
+       "quote": "Cryptomarkets are increasingly used for larger, wholesale drug transactions, raising questions concerning the interplay between purchase size and product quality on these market‐places.",
+       "sha": "90cf70c7d09c6e69"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "In Spain and the Netherlands, cryptomarket drugs were more likely to match their description.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "coney_2025",
+       "where": "Abstract",
+       "quote": "A between‐groups design was used to compare cryptomarket versus off‐line‐sourced drugs. Regression analyses controlling for year and service were conducted. Drug‐checking services were conducted in Spain (Energy Control) and the Netherlands (Drugs Information and Monitoring System).",
+       "sha": "5bbdef04a667d82e"
+      },
+      {
+       "label": "F2",
+       "ref": "coney_2025",
+       "where": "DISCUSSION",
+       "quote": "The current study found a similar pattern for each substance except amphetamine, with cryptomarket sourcing associated with a higher likelihood of matching the advertised description.",
+       "sha": "da98041968837a8f"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "MDMA, cocaine, and LSD from cryptomarkets often contained the advertised substance.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "coney_2025",
+       "where": "RESULTS › Matching advertised substance",
+       "quote": "MDMA tablets, MDMA powder, cocaine and LSD were significantly more likely to match their advertised description (in terms of containing any amount of the substance) when sourced from cryptomarkets",
+       "sha": "73cff75c91f0f0a9"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it says “often”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so"
+    },
+    {
+     "part": "how3",
+     "text": "Amphetamine and methamphetamine matching their ads was not linked to the source.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "coney_2025",
+       "where": "RESULTS › Matching advertised substance",
+       "quote": "Amphetamine and methamphetamine matching their advertisements were not significantly associated with source",
+       "sha": "73cff75c91f0f0a9"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Drugs from cryptomarkets often match their description, except amphetamine.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "coney_2025",
+       "where": "DISCUSSION",
+       "quote": "The current study found a similar pattern for each substance except amphetamine, with cryptomarket sourcing associated with a higher likelihood of matching the advertised description.",
+       "sha": "da98041968837a8f"
+      },
+      {
+       "label": "F3",
+       "ref": "coney_2025",
+       "where": "RESULTS › Matching advertised substance",
+       "quote": "MDMA tablets, MDMA powder, cocaine and LSD were significantly more likely to match their advertised description (in terms of containing any amount of the substance) when sourced from cryptomarkets",
+       "sha": "73cff75c91f0f0a9"
+      },
+      {
+       "label": "F4",
+       "ref": "coney_2025",
+       "where": "RESULTS › Matching advertised substance",
+       "quote": "Amphetamine and methamphetamine matching their advertisements were not significantly associated with source",
+       "sha": "73cff75c91f0f0a9"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it says “often”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so"
+    },
+    {
+     "part": "but",
+     "text": "The answer may not hold for wholesale transactions.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "coney_2025",
+       "where": "DISCUSSION › Limitations",
+       "quote": "Cryptomarkets are increasingly used for larger, wholesale drug transactions, raising questions concerning the interplay between purchase size and product quality on these market‐places.",
+       "sha": "90cf70c7d09c6e69"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "In Spain and the Netherlands, cryptomarket drugs were more likely to match their description.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "coney_2025",
+       "where": "Abstract",
+       "quote": "A between‐groups design was used to compare cryptomarket versus off‐line‐sourced drugs. Regression analyses controlling for year and service were conducted. Drug‐checking services were conducted in Spain (Energy Control) and the Netherlands (Drugs Information and Monitoring System).",
+       "sha": "5bbdef04a667d82e"
+      },
+      {
+       "label": "F2",
+       "ref": "coney_2025",
+       "where": "DISCUSSION",
+       "quote": "The current study found a similar pattern for each substance except amphetamine, with cryptomarket sourcing associated with a higher likelihood of matching the advertised description.",
+       "sha": "da98041968837a8f"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "MDMA, cocaine, and LSD from cryptomarkets usually contained the advertised substance.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "coney_2025",
+       "where": "RESULTS › Matching advertised substance",
+       "quote": "MDMA tablets, MDMA powder, cocaine and LSD were significantly more likely to match their advertised description (in terms of containing any amount of the substance) when sourced from cryptomarkets",
+       "sha": "73cff75c91f0f0a9"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it says “usually”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so"
+    },
+    {
+     "part": "how3",
+     "text": "Amphetamine and methamphetamine matching their ads was not linked to the source.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "coney_2025",
+       "where": "RESULTS › Matching advertised substance",
+       "quote": "Amphetamine and methamphetamine matching their advertisements were not significantly associated with source",
+       "sha": "73cff75c91f0f0a9"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Drugs from cryptomarkets often match their description, except amphetamine.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "coney_2025",
+       "where": "DISCUSSION",
+       "quote": "The current study found a similar pattern for each substance except amphetamine, with cryptomarket sourcing associated with a higher likelihood of matching the advertised description.",
+       "sha": "da98041968837a8f"
+      },
+      {
+       "label": "F3",
+       "ref": "coney_2025",
+       "where": "RESULTS › Matching advertised substance",
+       "quote": "MDMA tablets, MDMA powder, cocaine and LSD were significantly more likely to match their advertised description (in terms of containing any amount of the substance) when sourced from cryptomarkets",
+       "sha": "73cff75c91f0f0a9"
+      },
+      {
+       "label": "F4",
+       "ref": "coney_2025",
+       "where": "RESULTS › Matching advertised substance",
+       "quote": "Amphetamine and methamphetamine matching their advertisements were not significantly associated with source",
+       "sha": "73cff75c91f0f0a9"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it says “often”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so"
+    },
+    {
+     "part": "but",
+     "text": "The answer may not hold for wholesale transactions.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "coney_2025",
+       "where": "DISCUSSION › Limitations",
+       "quote": "Cryptomarkets are increasingly used for larger, wholesale drug transactions, raising questions concerning the interplay between purchase size and product quality on these market‐places.",
+       "sha": "90cf70c7d09c6e69"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "In Spain and the Netherlands, cryptomarket drugs were more likely to match their description.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "coney_2025",
+       "where": "Abstract",
+       "quote": "A between‐groups design was used to compare cryptomarket versus off‐line‐sourced drugs. Regression analyses controlling for year and service were conducted. Drug‐checking services were conducted in Spain (Energy Control) and the Netherlands (Drugs Information and Monitoring System).",
+       "sha": "5bbdef04a667d82e"
+      },
+      {
+       "label": "F2",
+       "ref": "coney_2025",
+       "where": "DISCUSSION",
+       "quote": "The current study found a similar pattern for each substance except amphetamine, with cryptomarket sourcing associated with a higher likelihood of matching the advertised description.",
+       "sha": "da98041968837a8f"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "MDMA, cocaine, and LSD from cryptomarkets usually contained the advertised substance.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "coney_2025",
+       "where": "RESULTS › Matching advertised substance",
+       "quote": "MDMA tablets, MDMA powder, cocaine and LSD were significantly more likely to match their advertised description (in terms of containing any amount of the substance) when sourced from cryptomarkets",
+       "sha": "73cff75c91f0f0a9"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it says “usually”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so"
+    },
+    {
+     "part": "how3",
+     "text": "Amphetamine and methamphetamine matching their ads was not linked to the source.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "coney_2025",
+       "where": "RESULTS › Matching advertised substance",
+       "quote": "Amphetamine and methamphetamine matching their advertisements were not significantly associated with source",
+       "sha": "73cff75c91f0f0a9"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
  "place": {
   "home": "facts",
   "also": [],

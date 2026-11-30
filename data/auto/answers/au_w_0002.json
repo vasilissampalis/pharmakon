@@ -17,36 +17,38 @@
   "benzodiazepines"
  ],
  "made": {
-  "on": "2026-11-25",
+  "on": "2026-11-30",
   "models": {
-   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "groq:openai/gpt-oss-120b",
+   "reader": "gemini:gemini-3.1-flash-lite",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "openrouter:openai/gpt-6-luna",
    "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.6-flash",
-   "team": "team G",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
   },
-  "run": "45521561139",
-  "read_seconds": 100,
+  "run": "46333339802",
+  "read_seconds": 65,
   "from": {
    "papers": 2,
    "summaries": 0,
-   "official": 0
+   "official": 1
   },
-  "neurons": 395.6,
-  "seconds": 165
+  "neurons": 385.8,
+  "seconds": 151
  },
- "status": "none",
- "why": "no draft passed: broken at try 3: but: it says “all”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out",
+ "status": "published",
+ "why": "passed every gate",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): llama-4-scout-17b-16e-instruct read from there",
-  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 official page(s), 0 paper(s) read in summary only",
-  "rules": "broken at try 3: but: it says “all”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
+  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gemini-3.1-flash-lite read from there",
+  "read": "9 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.79, but 0.93, how1 0.58, how2 0.93, how3 0.97",
+  "check": "every sentence kept was accepted by the second reader (openrouter:openai/gpt-6-luna); it also found that the short answer answers the question and that the But is about that answer",
+  "but": "the writer's But was not accepted (The passage says you cannot normally be sure of purity unless you have personally been prescribed the drug; it does not say that any prescription is enough.): the code wrote the But itself, from what this answer rests on",
+  "rules": "nothing against it",
+  "checked": "set beside the checked claims of the same page: nothing against them; 2 sentence(s) say what a checked claim says"
  },
  "sources": [
   {
@@ -111,10 +113,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-25",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-25"
+      "checked_on": "2026-11-30"
      }
     },
     "volume": "14",
@@ -133,29 +135,34 @@
    "money": [
     "This research received no external funding."
    ],
-   "design": null,
+   "design": {
+    "passage": 4,
+    "where": "1. Introduction",
+    "quote": "This review discussed these designer DBZs and the dangers and adverse effects that the clinician should know.",
+    "text": "a comprehensive review of clinical and adverse effects of novel designer benzodiazepines"
+   },
    "findings": [
     {
-     "passage": 18,
-     "where": "1. Introduction › 1.7. Clonazolam",
-     "quote": "It is reportedly over twice as potent as alprazolam and can be found in tablets, capsules, blotters, or liquid form.",
-     "text": "Clonazolam is reportedly over twice as potent as alprazolam.",
+     "passage": 29,
+     "where": "2. Clinical Studies › 2.1. Prevalence of Designer Benzodiazepines",
+     "quote": "An article from 2018 published in the Journal of Applied Laboratory Medicine detailed the discovery of the DBZs clonazolam and flubromazolam in candy-like pills, specifically PEZ-like, that came from an online seller.",
+     "text": "Designer benzodiazepines including clonazolam and flubromazolam have been discovered in candy-like pills sold by an online seller.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 4,
-     "where": "1. Introduction",
-     "quote": "The most anxiolytic was reported to be pyrazolam, and the most hypnotic was flubromazolam. Etizolam was the most euphoric, and flubromazolam and clonazolam were the most amnesic.",
-     "text": "Flubromazolam and clonazolam were reported to cause amnesia.",
+     "passage": 30,
+     "where": "2. Clinical Studies › 2.2. Difficulties in Managing and Diagnosing Designer Benzodiazepine Use",
+     "quote": "DBZ users often do not know exactly what drug they are taking or the dose.",
+     "text": "People who use designer benzodiazepines often do not know exactly what drug they are taking or the dose.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "The most common effects noted by recreational users include heavy hypnosis and sedation, long-lasting amnesia, and rapid development of tolerance.",
-     "text": "Recreational users reported heavy hypnosis and sedation, long-lasting amnesia, and rapid development of tolerance.",
+     "passage": 39,
+     "where": "3. Conclusions",
+     "quote": "These DBZs are structurally derived from medically approved benzodiazepines; however, they have never been licensed as medical drugs in the United States or Western Europe.",
+     "text": "Designer benzodiazepines are structurally derived from medically approved benzodiazepines but have never been licensed as medical drugs in the United States or Western Europe.",
      "id": "F3",
      "second_hand": ""
     }
@@ -164,8 +171,8 @@
     {
      "passage": 30,
      "where": "2. Clinical Studies › 2.2. Difficulties in Managing and Diagnosing Designer Benzodiazepine Use",
-     "quote": "DBZ users often do not know exactly what drug they are taking or the dose.",
-     "text": "The studies did not know exactly what drug the users were taking or the dose.",
+     "quote": "There are many challenges regarding diagnosing and managing DBZ use, especially because the clinical presentation of their misuse is not fully understood.",
+     "text": "The clinical presentation of designer benzodiazepine use is not fully understood.",
      "id": "L1",
      "second_hand": ""
     }
@@ -242,10 +249,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-25",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-25"
+      "checked_on": "2026-11-30"
      }
     },
     "volume": "13",
@@ -267,46 +274,256 @@
    "design": null,
    "findings": [
     {
-     "passage": 13,
-     "where": "Case Studies",
-     "quote": "etizolam was the most frequently detected compound in the illicit tablets",
-     "text": "Etizolam was the most frequently detected compound in counterfeit pharmaceuticals.",
-     "id": "F4",
-     "second_hand": "Demonstrating the prevalence and potential dangers of etizolam in counterfeit tablets, Blakey et al conducted a dosage survey of designer benzodiazepines in counterfeit pharmaceuti"
-    },
-    {
      "passage": 1,
      "where": "Abstract",
-     "quote": "Counterfeit Xanax tablets contain variable amounts of etizolam",
-     "text": "Counterfeit Xanax tablets contain variable amounts of etizolam.",
-     "id": "F5",
+     "quote": "Counterfeit Xanax tablets contain variable amounts of etizolam. Tablets with high amounts of etizolam can cause toxicity if ingested, especially when combined with other substances.",
+     "text": "Counterfeit Xanax tablets contain variable amounts of etizolam, which can cause toxicity if ingested, especially when combined with other substances.",
+     "id": "F4",
      "second_hand": ""
     },
     {
      "passage": 12,
      "where": "Etizolam: Pharmacokinetics and Pharmacodynamics Considerations",
-     "quote": "most reported overdoses involving etizolam typically involve polypharmacy—including coadministration with several other drugs",
-     "text": "Most reported overdoses involving etizolam involve polypharmacy.",
+     "quote": "Counterfeit drugs, which are marketed as Xanax, may also contain other drugs such as fentanyl. This further increases the risk of toxicity from drug–drug interactions.",
+     "text": "Counterfeit drugs marketed as Xanax may contain other drugs such as fentanyl, which increases the risk of toxicity from drug-drug interactions.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 13,
+     "where": "Case Studies",
+     "quote": "Blakey et al. conducted a dosage survey of designer benzodiazepines in counterfeit pharmaceuticals and found etizolam was the most frequently detected compound in the illicit tablets.",
+     "text": "In one survey of designer benzodiazepines in counterfeit pharmaceuticals, etizolam was the most frequently detected compound in the illicit tablets.",
      "id": "F6",
+     "second_hand": "Demonstrating the prevalence and potential dangers of etizolam in counterfeit tablets, Blakey et al conducted a dosage survey of designer benzodiazepines in counterfeit pharmaceuti"
+    }
+   ],
+   "limits": [
+    {
+     "passage": 4,
+     "where": "Introduction",
+     "quote": "In preclinical studies involving mice, etizolam has been shown to be less lethal than other commonly used benzodiazepines.",
+     "text": "In preclinical studies involving mice, etizolam has been shown to be less lethal than other commonly used benzodiazepines.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
+   "tag": "B"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "frank_benzodiazepines",
+    "type": "webpage",
+    "title": "Benzodiazepines and derivatives",
+    "author": [
+     {
+      "literal": "FRANK"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      []
+     ]
+    },
+    "URL": "https://www.talktofrank.com/drug/benzodiazepines",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       11,
+       30
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-11-30"
+    }
+   },
+   "title": "Benzodiazepines and derivatives",
+   "year": null,
+   "kind": "official",
+   "people": true,
+   "near": 0.607,
+   "name": "FRANK",
+   "short": "FRANK",
+   "tier": 1,
+   "address": "https://www.talktofrank.com/drug/benzodiazepines",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 10,
+     "where": "Mixing benzodiazepines and derivatives with other drugs / What does it look like?",
+     "quote": "The tablets are usually sold as diazepam (Valium) or alprazolam (Xanax) but don’t often contain any of the drug they are sold as. Instead they might contain other dangerous benzodiazepines, their analogues or other chemicals.",
+     "text": "Tablets sold as Xanax often do not contain the drug they are sold as and may instead contain other dangerous benzodiazepines, their analogues, or other chemicals.",
+     "id": "F7",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "Top of the page",
+     "quote": "Some drugs are increasingly cut with dangerous synthetic opioids like nitazenes, which have killed 100s of people in the UK in the past year. This is happening in a wide range of drugs",
+     "text": "A wide range of drugs are increasingly being cut with dangerous synthetic opioids like nitazenes.",
+     "id": "F8",
+     "second_hand": ""
+    },
+    {
+     "passage": 9,
+     "where": "Mixing benzodiazepines and derivatives with other drugs / What are benzodiazepines and derivatives cut with?",
+     "quote": "Other street benzos are made illegally and often contain more dangerously potent substances than are displayed on the packaging.",
+     "text": "Illegally made street benzodiazepines often contain more dangerously potent substances than the packaging indicates.",
+     "id": "F9",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 13,
-     "where": "Case Studies",
-     "quote": "Blakey et al. conducted a dosage survey of designer benzodiazepines in counterfeit pharmaceuticals",
-     "text": "The findings are based on a dosage survey conducted by Blakey et al.",
-     "id": "L2",
-     "second_hand": "Demonstrating the prevalence and potential dangers of etizolam in counterfeit tablets, Blakey et al conducted a dosage survey of designer benzodiazepines in counterfeit pharmaceuti"
+     "passage": 9,
+     "where": "Mixing benzodiazepines and derivatives with other drugs / What are benzodiazepines and derivatives cut with?",
+     "quote": "You cannot normally be sure of the purity unless you have been prescribed the drug.",
+     "text": "The purity of a drug cannot normally be confirmed unless it has been prescribed to the individual.",
+     "id": "L3",
+     "second_hand": ""
     }
    ],
-   "tag": "B"
+   "tag": "C"
   }
  ],
- "parts": [],
+ "parts": [
+  {
+   "part": "short",
+   "text": "Fake Xanax bars can contain etizolam, fentanyl, or other substances.",
+   "uses": [
+    "F4",
+    "F5",
+    "F7"
+   ],
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "kaye_2024",
+     "where": "Abstract",
+     "quote": "Counterfeit Xanax tablets contain variable amounts of etizolam. Tablets with high amounts of etizolam can cause toxicity if ingested, especially when combined with other substances.",
+     "sha": "4e4f2f4786b174f5"
+    },
+    {
+     "label": "F5",
+     "ref": "kaye_2024",
+     "where": "Etizolam: Pharmacokinetics and Pharmacodynamics Considerations",
+     "quote": "Counterfeit drugs, which are marketed as Xanax, may also contain other drugs such as fentanyl. This further increases the risk of toxicity from drug–drug interactions.",
+     "sha": "ef19ff71d14d9a91"
+    },
+    {
+     "label": "F7",
+     "ref": "frank_benzodiazepines",
+     "where": "Mixing benzodiazepines and derivatives with other drugs / What does it look like?",
+     "quote": "The tablets are usually sold as diazepam (Valium) or alprazolam (Xanax) but don’t often contain any of the drug they are sold as. Instead they might contain other dangerous benzodiazepines, their analogues or other chemicals.",
+     "sha": "06770c27f848d9c1"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "This rests on 2 reviews and 1 official page.",
+   "uses": [
+    "DA",
+    "F4",
+    "F7"
+   ],
+   "fixed": true,
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "edinoff_2022",
+     "where": "1. Introduction",
+     "quote": "This review discussed these designer DBZs and the dangers and adverse effects that the clinician should know.",
+     "sha": "d481fe7f0d5430a4"
+    },
+    {
+     "label": "F4",
+     "ref": "kaye_2024",
+     "where": "Abstract",
+     "quote": "Counterfeit Xanax tablets contain variable amounts of etizolam. Tablets with high amounts of etizolam can cause toxicity if ingested, especially when combined with other substances.",
+     "sha": "4e4f2f4786b174f5"
+    },
+    {
+     "label": "F7",
+     "ref": "frank_benzodiazepines",
+     "where": "Mixing benzodiazepines and derivatives with other drugs / What does it look like?",
+     "quote": "The tablets are usually sold as diazepam (Valium) or alprazolam (Xanax) but don’t often contain any of the drug they are sold as. Instead they might contain other dangerous benzodiazepines, their analogues or other chemicals.",
+     "sha": "06770c27f848d9c1"
+    }
+   ]
+  },
+  {
+   "part": "how1",
+   "text": "Counterfeit Xanax tablets contain variable amounts of etizolam and may also contain fentanyl.",
+   "uses": [
+    "F4",
+    "F5"
+   ],
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "kaye_2024",
+     "where": "Abstract",
+     "quote": "Counterfeit Xanax tablets contain variable amounts of etizolam. Tablets with high amounts of etizolam can cause toxicity if ingested, especially when combined with other substances.",
+     "sha": "4e4f2f4786b174f5"
+    },
+    {
+     "label": "F5",
+     "ref": "kaye_2024",
+     "where": "Etizolam: Pharmacokinetics and Pharmacodynamics Considerations",
+     "quote": "Counterfeit drugs, which are marketed as Xanax, may also contain other drugs such as fentanyl. This further increases the risk of toxicity from drug–drug interactions.",
+     "sha": "ef19ff71d14d9a91"
+    }
+   ],
+   "quote": "Counterfeit Xanax tablets contain variable amounts of etizolam",
+   "quote_ref": "kaye_2024"
+  },
+  {
+   "part": "how2",
+   "text": "Tablets sold as Xanax often do not contain the drug they are sold as and may contain other dangerous substances.",
+   "uses": [
+    "F7"
+   ],
+   "rests_on": [
+    {
+     "label": "F7",
+     "ref": "frank_benzodiazepines",
+     "where": "Mixing benzodiazepines and derivatives with other drugs / What does it look like?",
+     "quote": "The tablets are usually sold as diazepam (Valium) or alprazolam (Xanax) but don’t often contain any of the drug they are sold as. Instead they might contain other dangerous benzodiazepines, their analogues or other chemicals.",
+     "sha": "06770c27f848d9c1"
+    }
+   ],
+   "quote": "alprazolam (Xanax) but don't often contain any of the drug they are sold as",
+   "quote_ref": "frank_benzodiazepines"
+  },
+  {
+   "part": "how3",
+   "text": "Designer benzodiazepines like clonazolam and flubromazolam have been found in candy-like pills.",
+   "uses": [
+    "F1"
+   ],
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "edinoff_2022",
+     "where": "2. Clinical Studies › 2.1. Prevalence of Designer Benzodiazepines",
+     "quote": "An article from 2018 published in the Journal of Applied Laboratory Medicine detailed the discovery of the DBZs clonazolam and flubromazolam in candy-like pills, specifically PEZ-like, that came from an online seller.",
+     "sha": "aea06ecd2a81884f"
+    }
+   ],
+   "quote": "Medicine detailed the discovery of the DBZs clonazolam and flubromazolam in candy-like pills, specifically PEZ-like",
+   "quote_ref": "edinoff_2022"
+  }
+ ],
  "complete": false,
- "missing": "Exact amounts and other substances",
+ "missing": "what is typically in fake Xanax bars",
  "wanted": [
   {
    "doi": "10.2174/138920008786049258",
@@ -363,6 +580,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-25",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: broken at try 3: but: it says “all”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -372,20 +597,7 @@
    "kind": "review",
    "at": "10.3390/neurolint14030053",
    "kept": 3,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "A comprehensive review of evolving clinical and adverse effects of novel designer benzodiazepines",
-     "quote": "Novel Designer Benzodiazepines: Comprehensive Review of Evolving Clinical and Adverse Effects (2022), Neurology international.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "finding",
-     "text": "Clonazolam and flubromazolam were found in candy-like pills.",
-     "quote": "The pills were found on an intoxicated patient when they were brought into the emergency department. ... The result was two unknown peaks on the total ion chromatogram, which were further identified a",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Fake Xanax: Designer Emerging Benzodiazepine Epidemic Linked to Morbidity and Mortality a Narrative Review",
@@ -396,100 +608,198 @@
    "thrown": [
     {
      "kind": "text",
-     "text": "A narrative review",
-     "quote": "a Narrative Review (2024)",
+     "text": "a narrative review of the designer benzodiazepine epidemic and counterfeit Xanax",
+     "quote": "Fake Xanax: Designer Emerging Benzodiazepine Epidemic Linked to Morbidity and Mortality a Narrative Review (2024), Neurology and therapy.",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     },
     {
      "kind": "finding",
-     "text": "The dosage of etizolam in counterfeit tablets ranged from 0.7 to 8.3 mg per tablet.",
-     "quote": "etizolam to have the most significant variation in dosage in visually similar counterfeit tablets, ranging from 0.7 to 8.3 mg per tablet",
+     "text": "Researchers found that etizolam has a significant variation in dosage in visually similar counterfeit tablets, ranging from 0.7 to 8.3 mg per tablet.",
+     "quote": "Researchers also found etizolam to have the most significant variation in dosage in visually similar counterfeit tablets, ranging from 0.7 to 8.3 mg per tablet.",
      "why": "it holds an amount or a time between uses"
+    }
+   ]
+  },
+  {
+   "title": "Benzodiazepines and derivatives",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.talktofrank.com/drug/benzodiazepines",
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "The specific drugs and their doses found in fake products vary between different samples.",
+     "quote": "The benzodiazepines (and other drugs) in illicit or fake products and their dose vary between samples.",
+     "why": "the sentence is not carried by its quote and passage"
     },
     {
      "kind": "limit",
-     "text": "The study is based on case reports, including one of a lethal etizolam and caffeine overdose.",
-     "quote": "Kolbe et al. described a lethal etizolam and caffeine overdose",
+     "text": "It is impossible to know for certain what substances are contained in any counterfeit drug.",
+     "quote": "you can never really know what is in any street or counterfeit drug.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
+  },
+  {
+   "title": "Benzodiazepines",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/benzodiazepines.html",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Benzodiazepines",
+   "read": "page",
+   "kind": "official",
+   "at": "https://adf.org.au/drug-facts/benzodiazepines/",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Benzodiazepines",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.betterhealth.vic.gov.au/health/healthyliving/benzodiazepines",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Anti-Anxiety Medications (Benzodiazepines)",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.camh.ca/en/health-info/mental-illness-and-addiction-index/anti-anxiety-medications-benzodiazepines",
+   "kept": 0,
+   "thrown": []
   }
  ],
  "plan": {
   "short": [
    "F4",
-   "F5"
+   "F5",
+   "F7",
+   "F1"
   ],
   "direct": "",
   "but": [
-   "L2"
+   "L3"
   ],
   "how": [
    [
     "F4",
-    "F5"
+    "F5",
+    "F6"
+   ],
+   [
+    "F7",
+    "F8",
+    "F9"
+   ],
+   [
+    "F1"
    ]
   ],
-  "unanswered": "Exact amounts and other substances"
+  "unanswered": "exact concentrations and variability of contaminants"
+ },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.7903,
+   "but": 0.9278,
+   "how1": 0.5794,
+   "how2": 0.9302,
+   "how3": 0.972
+  },
+  "scores_quotes_alone": {
+   "short": 0.669,
+   "but": 0.9342,
+   "how1": 0.6251,
+   "how2": 0.7987,
+   "how3": 0.9786
+  }
  },
  "tries": [
   {
    "try": 1,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "A 2024 review reports etizolam is the most common drug in fake Xanax. These pills hold variable amounts of etizolam.",
+     "text": "Fake Xanax bars can contain etizolam, fentanyl, or other designer benzodiazepines like clonazolam and flubromazolam.",
      "rests_on": [
+      {
+       "label": "F1",
+       "ref": "edinoff_2022",
+       "where": "2. Clinical Studies › 2.1. Prevalence of Designer Benzodiazepines",
+       "quote": "An article from 2018 published in the Journal of Applied Laboratory Medicine detailed the discovery of the DBZs clonazolam and flubromazolam in candy-like pills, specifically PEZ-like, that came from an online seller.",
+       "sha": "aea06ecd2a81884f"
+      },
       {
        "label": "F4",
        "ref": "kaye_2024",
-       "where": "Case Studies",
-       "quote": "etizolam was the most frequently detected compound in the illicit tablets",
-       "sha": "69c4bba467746742"
+       "where": "Abstract",
+       "quote": "Counterfeit Xanax tablets contain variable amounts of etizolam. Tablets with high amounts of etizolam can cause toxicity if ingested, especially when combined with other substances.",
+       "sha": "4e4f2f4786b174f5"
       },
       {
        "label": "F5",
        "ref": "kaye_2024",
-       "where": "Abstract",
-       "quote": "Counterfeit Xanax tablets contain variable amounts of etizolam",
-       "sha": "4e4f2f4786b174f5"
+       "where": "Etizolam: Pharmacokinetics and Pharmacodynamics Considerations",
+       "quote": "Counterfeit drugs, which are marketed as Xanax, may also contain other drugs such as fentanyl. This further increases the risk of toxicity from drug–drug interactions.",
+       "sha": "ef19ff71d14d9a91"
+      },
+      {
+       "label": "F7",
+       "ref": "frank_benzodiazepines",
+       "where": "Mixing benzodiazepines and derivatives with other drugs / What does it look like?",
+       "quote": "The tablets are usually sold as diazepam (Valium) or alprazolam (Xanax) but don’t often contain any of the drug they are sold as. Instead they might contain other dangerous benzodiazepines, their analogues or other chemicals.",
+       "sha": "06770c27f848d9c1"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages say etizolam and fentanyl may be in counterfeit Xanax, but they found clonazolam and flubromazolam in candy-like pills from an online seller—not specifically fake Xanax bars. This also fails to preserve the note’s limit that wh"
+    },
+    {
+     "part": "but",
+     "text": "The purity of a drug cannot normally be confirmed unless it has been prescribed.",
+     "rests_on": [
+      {
+       "label": "L3",
+       "ref": "frank_benzodiazepines",
+       "where": "Mixing benzodiazepines and derivatives with other drugs / What are benzodiazepines and derivatives cut with?",
+       "quote": "You cannot normally be sure of the purity unless you have been prescribed the drug.",
+       "sha": "94af6c0e3b473032"
       }
      ],
      "ok": true
     },
     {
-     "part": "but",
-     "text": "This comes from a dosage survey of designer benzodiazepines in counterfeit pharmaceuticals, not a full list of all contents.",
-     "rests_on": [
-      {
-       "label": "L2",
-       "ref": "kaye_2024",
-       "where": "Case Studies",
-       "quote": "Blakey et al. conducted a dosage survey of designer benzodiazepines in counterfeit pharmaceuticals",
-       "sha": "69c4bba467746742"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says “all”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
-    },
-    {
      "part": "how1",
-     "text": "A 2024 review cites a dosage survey by Blakey et al. that found etizolam in counterfeit tablets.",
+     "text": "Counterfeit Xanax tablets contain variable amounts of etizolam, which can cause toxicity, especially when combined with other substances.",
      "rests_on": [
       {
        "label": "F4",
        "ref": "kaye_2024",
-       "where": "Case Studies",
-       "quote": "etizolam was the most frequently detected compound in the illicit tablets",
-       "sha": "69c4bba467746742"
+       "where": "Abstract",
+       "quote": "Counterfeit Xanax tablets contain variable amounts of etizolam. Tablets with high amounts of etizolam can cause toxicity if ingested, especially when combined with other substances.",
+       "sha": "4e4f2f4786b174f5"
       },
       {
-       "label": "L2",
+       "label": "F5",
+       "ref": "kaye_2024",
+       "where": "Etizolam: Pharmacokinetics and Pharmacodynamics Considerations",
+       "quote": "Counterfeit drugs, which are marketed as Xanax, may also contain other drugs such as fentanyl. This further increases the risk of toxicity from drug–drug interactions.",
+       "sha": "ef19ff71d14d9a91"
+      },
+      {
+       "label": "F6",
        "ref": "kaye_2024",
        "where": "Case Studies",
-       "quote": "Blakey et al. conducted a dosage survey of designer benzodiazepines in counterfeit pharmaceuticals",
+       "quote": "Blakey et al. conducted a dosage survey of designer benzodiazepines in counterfeit pharmaceuticals and found etizolam was the most frequently detected compound in the illicit tablets.",
        "sha": "69c4bba467746742"
       }
      ],
@@ -497,14 +807,44 @@
     },
     {
      "part": "how2",
-     "text": "The review states counterfeit Xanax tablets contain variable amounts of etizolam.",
+     "text": "Tablets sold as Xanax often contain other dangerous benzodiazepines, their analogues, or other chemicals.",
      "rests_on": [
       {
-       "label": "F5",
-       "ref": "kaye_2024",
-       "where": "Abstract",
-       "quote": "Counterfeit Xanax tablets contain variable amounts of etizolam",
-       "sha": "4e4f2f4786b174f5"
+       "label": "F7",
+       "ref": "frank_benzodiazepines",
+       "where": "Mixing benzodiazepines and derivatives with other drugs / What does it look like?",
+       "quote": "The tablets are usually sold as diazepam (Valium) or alprazolam (Xanax) but don’t often contain any of the drug they are sold as. Instead they might contain other dangerous benzodiazepines, their analogues or other chemicals.",
+       "sha": "06770c27f848d9c1"
+      },
+      {
+       "label": "F8",
+       "ref": "frank_benzodiazepines",
+       "where": "Top of the page",
+       "quote": "Some drugs are increasingly cut with dangerous synthetic opioids like nitazenes, which have killed 100s of people in the UK in the past year. This is happening in a wide range of drugs",
+       "sha": "7a81551b15da3f16"
+      },
+      {
+       "label": "F9",
+       "ref": "frank_benzodiazepines",
+       "where": "Mixing benzodiazepines and derivatives with other drugs / What are benzodiazepines and derivatives cut with?",
+       "quote": "Other street benzos are made illegally and often contain more dangerously potent substances than are displayed on the packaging.",
+       "sha": "94af6c0e3b473032"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says the tablets might contain other dangerous benzodiazepines, analogues, or chemicals; it does not say they often do."
+    },
+    {
+     "part": "how3",
+     "text": "Designer benzodiazepines like clonazolam and flubromazolam have been found in candy-like pills sold online.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "edinoff_2022",
+       "where": "2. Clinical Studies › 2.1. Prevalence of Designer Benzodiazepines",
+       "quote": "An article from 2018 published in the Journal of Applied Laboratory Medicine detailed the discovery of the DBZs clonazolam and flubromazolam in candy-like pills, specifically PEZ-like, that came from an online seller.",
+       "sha": "aea06ecd2a81884f"
       }
      ],
      "ok": true
@@ -513,154 +853,127 @@
   },
   {
    "try": 2,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Fake Xanax bars often contain etizolam, a designer benzodiazepine. The amount of etizolam in these tablets can vary.",
+     "text": "Fake Xanax bars can contain etizolam, fentanyl, or other substances like clonazolam and flubromazolam.",
      "rests_on": [
       {
        "label": "F4",
        "ref": "kaye_2024",
-       "where": "Case Studies",
-       "quote": "etizolam was the most frequently detected compound in the illicit tablets",
-       "sha": "69c4bba467746742"
+       "where": "Abstract",
+       "quote": "Counterfeit Xanax tablets contain variable amounts of etizolam. Tablets with high amounts of etizolam can cause toxicity if ingested, especially when combined with other substances.",
+       "sha": "4e4f2f4786b174f5"
       },
       {
        "label": "F5",
        "ref": "kaye_2024",
-       "where": "Abstract",
-       "quote": "Counterfeit Xanax tablets contain variable amounts of etizolam",
-       "sha": "4e4f2f4786b174f5"
+       "where": "Etizolam: Pharmacokinetics and Pharmacodynamics Considerations",
+       "quote": "Counterfeit drugs, which are marketed as Xanax, may also contain other drugs such as fentanyl. This further increases the risk of toxicity from drug–drug interactions.",
+       "sha": "ef19ff71d14d9a91"
+      },
+      {
+       "label": "F1",
+       "ref": "edinoff_2022",
+       "where": "2. Clinical Studies › 2.1. Prevalence of Designer Benzodiazepines",
+       "quote": "An article from 2018 published in the Journal of Applied Laboratory Medicine detailed the discovery of the DBZs clonazolam and flubromazolam in candy-like pills, specifically PEZ-like, that came from an online seller.",
+       "sha": "aea06ecd2a81884f"
+      },
+      {
+       "label": "F7",
+       "ref": "frank_benzodiazepines",
+       "where": "Mixing benzodiazepines and derivatives with other drugs / What does it look like?",
+       "quote": "The tablets are usually sold as diazepam (Valium) or alprazolam (Xanax) but don’t often contain any of the drug they are sold as. Instead they might contain other dangerous benzodiazepines, their analogues or other chemicals.",
+       "sha": "06770c27f848d9c1"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages say etizolam and fentanyl may be in counterfeit Xanax, but clonazolam and flubromazolam were found in PEZ-like candy pills, not identified as fake Xanax bars. This also fails to keep the limit that what such pills contain is un"
+    },
+    {
+     "part": "but",
+     "text": "The purity of a drug cannot normally be confirmed unless it has been prescribed to the individual.",
+     "rests_on": [
+      {
+       "label": "L3",
+       "ref": "frank_benzodiazepines",
+       "where": "Mixing benzodiazepines and derivatives with other drugs / What are benzodiazepines and derivatives cut with?",
+       "quote": "You cannot normally be sure of the purity unless you have been prescribed the drug.",
+       "sha": "94af6c0e3b473032"
       }
      ],
      "ok": true
     },
     {
-     "part": "but",
-     "text": "This comes from a dosage survey of counterfeit pharmaceuticals, not a study of every fake pill.",
+     "part": "how1",
+     "text": "Counterfeit Xanax tablets contain variable amounts of etizolam, and may also contain fentanyl or other substances, which can cause toxicity.",
      "rests_on": [
       {
-       "label": "L2",
+       "label": "F4",
+       "ref": "kaye_2024",
+       "where": "Abstract",
+       "quote": "Counterfeit Xanax tablets contain variable amounts of etizolam. Tablets with high amounts of etizolam can cause toxicity if ingested, especially when combined with other substances.",
+       "sha": "4e4f2f4786b174f5"
+      },
+      {
+       "label": "F5",
+       "ref": "kaye_2024",
+       "where": "Etizolam: Pharmacokinetics and Pharmacodynamics Considerations",
+       "quote": "Counterfeit drugs, which are marketed as Xanax, may also contain other drugs such as fentanyl. This further increases the risk of toxicity from drug–drug interactions.",
+       "sha": "ef19ff71d14d9a91"
+      },
+      {
+       "label": "F6",
        "ref": "kaye_2024",
        "where": "Case Studies",
-       "quote": "Blakey et al. conducted a dosage survey of designer benzodiazepines in counterfeit pharmaceuticals",
+       "quote": "Blakey et al. conducted a dosage survey of designer benzodiazepines in counterfeit pharmaceuticals and found etizolam was the most frequently detected compound in the illicit tablets.",
        "sha": "69c4bba467746742"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says “every”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
-    },
-    {
-     "part": "how1",
-     "text": "A 2024 review reports that etizolam was the most frequently detected compound in illicit tablets.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "kaye_2024",
-       "where": "Case Studies",
-       "quote": "etizolam was the most frequently detected compound in the illicit tablets",
-       "sha": "69c4bba467746742"
-      }
-     ],
-     "ok": true
+     "by": "the second reader",
+     "said": "The passage says toxicity can result from tablets with high amounts of etizolam, especially when combined with other substances. The sentence omits that qualification and makes the toxicity claim more general."
     },
     {
      "part": "how2",
-     "text": "The review cites a dosage survey by Blakey et al. that found variable amounts of etizolam in counterfeit Xanax.",
+     "text": "Tablets sold as Xanax often do not contain the drug they are sold as and may instead contain other dangerous benzodiazepines or chemicals.",
      "rests_on": [
       {
-       "label": "F5",
-       "ref": "kaye_2024",
-       "where": "Abstract",
-       "quote": "Counterfeit Xanax tablets contain variable amounts of etizolam",
-       "sha": "4e4f2f4786b174f5"
+       "label": "F7",
+       "ref": "frank_benzodiazepines",
+       "where": "Mixing benzodiazepines and derivatives with other drugs / What does it look like?",
+       "quote": "The tablets are usually sold as diazepam (Valium) or alprazolam (Xanax) but don’t often contain any of the drug they are sold as. Instead they might contain other dangerous benzodiazepines, their analogues or other chemicals.",
+       "sha": "06770c27f848d9c1"
       },
       {
-       "label": "L2",
-       "ref": "kaye_2024",
-       "where": "Case Studies",
-       "quote": "Blakey et al. conducted a dosage survey of designer benzodiazepines in counterfeit pharmaceuticals",
-       "sha": "69c4bba467746742"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Fake Xanax bars often contain etizolam, a designer benzodiazepine. The amount of etizolam in these tablets can vary.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "kaye_2024",
-       "where": "Case Studies",
-       "quote": "etizolam was the most frequently detected compound in the illicit tablets",
-       "sha": "69c4bba467746742"
+       "label": "F8",
+       "ref": "frank_benzodiazepines",
+       "where": "Top of the page",
+       "quote": "Some drugs are increasingly cut with dangerous synthetic opioids like nitazenes, which have killed 100s of people in the UK in the past year. This is happening in a wide range of drugs",
+       "sha": "7a81551b15da3f16"
       },
       {
-       "label": "F5",
-       "ref": "kaye_2024",
-       "where": "Abstract",
-       "quote": "Counterfeit Xanax tablets contain variable amounts of etizolam",
-       "sha": "4e4f2f4786b174f5"
+       "label": "F9",
+       "ref": "frank_benzodiazepines",
+       "where": "Mixing benzodiazepines and derivatives with other drugs / What are benzodiazepines and derivatives cut with?",
+       "quote": "Other street benzos are made illegally and often contain more dangerously potent substances than are displayed on the packaging.",
+       "sha": "94af6c0e3b473032"
       }
      ],
      "ok": true
     },
     {
-     "part": "but",
-     "text": "This comes from a dosage survey of counterfeit pharmaceuticals, not a study of all fake pills.",
+     "part": "how3",
+     "text": "Designer benzodiazepines like clonazolam and flubromazolam have been found in candy-like pills sold online.",
      "rests_on": [
       {
-       "label": "L2",
-       "ref": "kaye_2024",
-       "where": "Case Studies",
-       "quote": "Blakey et al. conducted a dosage survey of designer benzodiazepines in counterfeit pharmaceuticals",
-       "sha": "69c4bba467746742"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says “all”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
-    },
-    {
-     "part": "how1",
-     "text": "A 2024 review reports that etizolam was the most frequently detected compound in illicit tablets.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "kaye_2024",
-       "where": "Case Studies",
-       "quote": "etizolam was the most frequently detected compound in the illicit tablets",
-       "sha": "69c4bba467746742"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "The review cites a dosage survey by Blakey et al. that found variable amounts of etizolam in counterfeit Xanax.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "kaye_2024",
-       "where": "Abstract",
-       "quote": "Counterfeit Xanax tablets contain variable amounts of etizolam",
-       "sha": "4e4f2f4786b174f5"
-      },
-      {
-       "label": "L2",
-       "ref": "kaye_2024",
-       "where": "Case Studies",
-       "quote": "Blakey et al. conducted a dosage survey of designer benzodiazepines in counterfeit pharmaceuticals",
-       "sha": "69c4bba467746742"
+       "label": "F1",
+       "ref": "edinoff_2022",
+       "where": "2. Clinical Studies › 2.1. Prevalence of Designer Benzodiazepines",
+       "quote": "An article from 2018 published in the Journal of Applied Laboratory Medicine detailed the discovery of the DBZs clonazolam and flubromazolam in candy-like pills, specifically PEZ-like, that came from an online seller.",
+       "sha": "aea06ecd2a81884f"
       }
      ],
      "ok": true
@@ -668,6 +981,37 @@
    ]
   }
  ],
+ "dropped": [
+  {
+   "try": 3,
+   "part": "but",
+   "text": "The purity of a drug cannot normally be confirmed unless it has been prescribed.",
+   "rests_on": [
+    {
+     "label": "L3",
+     "ref": "frank_benzodiazepines",
+     "where": "Mixing benzodiazepines and derivatives with other drugs / What are benzodiazepines and derivatives cut with?",
+     "quote": "You cannot normally be sure of the purity unless you have been prescribed the drug.",
+     "sha": "94af6c0e3b473032"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage says you cannot normally be sure of purity unless you have personally been prescribed the drug; it does not say that any prescription is enough."
+  }
+ ],
+ "with_checked": {
+  "differs": [],
+  "same": [
+   {
+    "part": "how2",
+    "claim": "cl_benzo_harm_reduction_services"
+   },
+   {
+    "part": "how1",
+    "claim": "cl_benzo_designer"
+   }
+  ]
+ },
  "place": {
   "home": "benzodiazepines",
   "also": [
