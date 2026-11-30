@@ -19,36 +19,41 @@
  "made": {
   "on": "2026-11-30",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
-   "writer": "openrouter:anthropic/claude-haiku-5.5",
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "openrouter:openai/gpt-oss-120b",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "46404023521",
+  "run": "46409334423",
   "read_by": {
-   "gemini-3.5-flash-lite": 2,
+   "gemini-3.5-flash-lite": 3,
    "gpt-oss-20b": 1,
    "gemini-3.1-flash-lite": 1
   },
-  "read_seconds": 78,
+  "read_seconds": 11,
   "from": {
    "papers": 2,
    "summaries": 0,
-   "official": 2
+   "official": 1
   },
   "neurons": 0.0,
-  "seconds": 107
+  "seconds": 206
  },
  "status": "none",
- "why": "no draft passed: the form was wrong: no JSON",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (a further reader (gemini-3-flash-preview) did not accept it: The passages for this sentence do not state that DXM causes a feeling of being detached from the body; they mention 'dissociative properties' but do not define them. The word 'euphoria' is also not in the passages, though 'euphoric' is.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "read": "10 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 1 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “High doses can cause feeling detached from your body. Regular use may cause dependence, withdrawal, and psychosis.”: The passage says regular use may increase the risk of psychosis, not that it may cause psychosis.",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 1937 characters, wrote 1165) try 2: no JSON (how the reply ended: length; reasoned 2297 characters, wrote 0)"
+  "read": "9 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 1 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
+  "rules": "broken at try 3: but: words that are not person-first (“user”)",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 5 of 5; gemini-3.6-flash could not be asked: gemini could not be reached: The read operation timed out; gemini-3-flash-preview accepted 3 of 5",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.02, but 0.97, how1 0.90, how2 0.93, how3 0.03",
+  "check": "not accepted at try 2: a second reader did not accept short (a further reader (gemini-3-flash-preview) did not accept it: The passages for this sentence do not state that DXM causes a feeling of being detached from the body; they mention 'dissociative properties' but do not define them. The word 'euphoria' is also not in the passages, though 'euphoric' is.). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
  },
  "sources": [
   {
@@ -219,14 +224,14 @@
     "passage": 2,
     "where": "Abstract",
     "quote": "We present the case of an 18‐year‐old female diagnosed with attention‐deficit/hyperactivity disorder (ADHD) and comorbid depressive symptoms who developed serotonin syndrome after the reinitiation of aripiprazole in the context of recent DXM overdose.",
-    "text": "case report of an 18-year-old female who developed serotonin syndrome after DXM overdose and aripiprazole reinitiation"
+    "text": "case report of an 18-year-old female who developed serotonin syndrome after a DXM overdose and subsequent aripiprazole reinitiation"
    },
    "findings": [
     {
      "passage": 1,
      "where": "Abstract",
      "quote": "Dextromethorphan (DXM), commonly used as a non‐prescription antitussive, can induce serotonin syndrome when taken in high doses or in combination with other serotonergic agents.",
-     "text": "Dextromethorphan can induce serotonin syndrome when taken in high doses or in combination with other serotonergic agents.",
+     "text": "Dextromethorphan (DXM) can induce serotonin syndrome when taken in high doses or in combination with other serotonergic agents.",
      "id": "F4",
      "second_hand": ""
     },
@@ -234,7 +239,7 @@
      "passage": 1,
      "where": "Abstract",
      "quote": "At supratherapeutic levels, DXM acts as a serotonin reuptake inhibitor and N‐methyl‐D‐aspartate (NMDA) receptor antagonist, thereby significantly increasing the risk of serotonin toxicity.",
-     "text": "At supratherapeutic levels, DXM acts as a serotonin reuptake inhibitor and N-methyl-D-aspartate receptor antagonist, significantly increasing the risk of serotonin toxicity.",
+     "text": "At supratherapeutic levels, DXM acts as a serotonin reuptake inhibitor and N-methyl-D-aspartate (NMDA) receptor antagonist, significantly increasing the risk of serotonin toxicity.",
      "id": "F5",
      "second_hand": ""
     },
@@ -303,7 +308,7 @@
      "passage": 2,
      "where": "What is DXM?",
      "quote": "When taken in high doses, DXM acts as a dissociative, which means it can cause people to feel separated or detached from their body or physical environment.",
-     "text": "When taken in high doses, DXM acts as a dissociative, meaning it can cause people to feel separated or detached from their body or physical environment.",
+     "text": "In high doses, DXM acts as a dissociative, causing people to feel separated or detached from their body or physical environment.",
      "id": "F7",
      "second_hand": ""
     },
@@ -311,7 +316,7 @@
      "passage": 6,
      "where": "Overdose",
      "quote": "If you take a large amount, or have a strong batch, you could overdose. DXM can cause death.",
-     "text": "Taking a large amount or a strong batch can lead to an overdose, and DXM can cause death.",
+     "text": "Taking a large amount or a strong batch of DXM can lead to an overdose, which can cause death.",
      "id": "F8",
      "second_hand": ""
     },
@@ -319,7 +324,7 @@
      "passage": 8,
      "where": "Overdose / Long-term effects",
      "quote": "Regular use of DXM may eventually cause: tolerance; psychological dependence; craving and withdrawal feelings; damage to thinking and memory; increased risk of psychosis; liver damage.",
-     "text": "Regular use of DXM may eventually cause tolerance, psychological dependence, cravings and withdrawal, damage to thinking and memory, increased risk of psychosis, and liver damage.",
+     "text": "Regular use of DXM may eventually cause tolerance, psychological dependence, cravings, withdrawal, damage to thinking and memory, increased risk of psychosis, and liver damage.",
      "id": "F9",
      "second_hand": ""
     }
@@ -329,80 +334,17 @@
      "passage": 1,
      "where": "Top of the page",
      "quote": "Due to the lack of formal research about the use and effects of dextromethorphan, some of the information provided below is based on anecdotal user reports.",
-     "text": "Due to a lack of formal research about the use and effects of DXM, some of the provided information is based on anecdotal user reports.",
+     "text": "Some information is based on anecdotal user reports because there is a lack of formal research about the use and effects of dextromethorphan.",
      "id": "L2",
      "second_hand": ""
     }
    ],
    "tag": "C"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "label_dextromethorphan-hydrobromide",
-    "type": "webpage",
-    "title": "Walgreen Adult Cough Plus Chest Congestion Dm (dextromethorphan hydrobromide)",
-    "author": [
-     {
-      "literal": "WALGREEN COMPANY"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      [
-       2026,
-       11,
-       24
-      ]
-     ]
-    },
-    "URL": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02ad9f98-07ad-4786-a1ab-169b870fec01",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       11,
-       30
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-30"
-    },
-    "publisher": "DailyMed",
-    "genre": "Drug label"
-   },
-   "title": "Walgreen Adult Cough Plus Chest Congestion Dm (dextromethorphan hydrobromide)",
-   "year": 2026,
-   "kind": "official",
-   "people": true,
-   "near": 0.578,
-   "name": "U.S. Food and Drug Administration",
-   "short": "the US label for dextromethorphan",
-   "tier": 1,
-   "address": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02ad9f98-07ad-4786-a1ab-169b870fec01",
-   "money": [],
-   "label": true,
-   "design": null,
-   "findings": [
-    {
-     "passage": 3,
-     "where": "Warnings",
-     "quote": "In case of overdose, get medical help or contact a Poison Control Center right away at 1-800-222-1222.",
-     "text": "In case of overdose, people should get medical help or contact a Poison Control Center at 1-800-222-1222.",
-     "id": "F10",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "D"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "exact probability of serious adverse effects",
+ "missing": "precise statistical risk levels",
  "wanted": [
   {
    "doi": "10.1331/japha.2009.08091",
@@ -459,6 +401,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-30",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: the form was wrong: no JSON",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -486,7 +436,7 @@
    "thrown": [
     {
      "kind": "finding",
-     "text": "Following ingestion of an estimated 600 mg of DXM, the patient exhibited signs of toxicity, and the subsequent administration of aripiprazole was associated with serotonin syndrome evidenced by hyperr",
+     "text": "Following ingestion of an estimated 600 mg of DXM, the patient exhibited signs of toxicity, and subsequent administration of aripiprazole was associated with serotonin syndrome evidenced by hyperrefle",
      "quote": "Following ingestion of an estimated 600 mg of DXM, the patient exhibited signs of toxicity. The subsequent administration of aripiprazole was temporally associated with the emergence of serotonin synd",
      "why": "it holds an amount or a time between uses"
     }
@@ -498,21 +448,22 @@
    "kind": "official",
    "at": "https://adf.org.au/drug-facts/dxm/",
    "kept": 3,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "Effects start within 30 to 60 minutes, last for around six hours, and may include euphoria, mood changes, physical sensations, hallucinations, detachment, and other symptoms.",
-     "quote": "Effects start within 30-60 minutes and last for around six hours, and may include: euphoria; increase in positive mood; reduced or increased anxiety; sweating; itchiness; tingling sensation; increased",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Walgreen Adult Cough Plus Chest Congestion Dm (dextromethorphan hydrobromide)",
    "read": "page",
    "kind": "official",
    "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=02ad9f98-07ad-4786-a1ab-169b870fec01",
-   "kept": 1,
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Codeine",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.talktofrank.com/drug/codeine",
+   "kept": 0,
    "thrown": []
   }
  ],
@@ -528,21 +479,451 @@
   "how": [
    [
     "F7",
-    "F8",
-    "F9"
+    "F8"
    ],
    [
+    "DA",
     "F1",
     "F3"
    ],
    [
+    "DB",
     "F5",
     "F6"
    ]
   ],
-  "unanswered": "exact probability of serious adverse effects"
+  "unanswered": "precise statistical risk levels"
  },
- "soft": "the writer's reply was not in the form asked for",
+ "tries": [
+  {
+   "try": 1,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "DXM can cause euphoria, hallucinations, and feeling detached from your body. Taking a large amount can lead to an overdose, which can cause death.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "zaremba_2023",
+       "where": "Abstract",
+       "quote": "DXM, a widely used antitussive drug, is a commonly abused drug because of its euphoric, hallucinogenic, and dissociative properties.",
+       "sha": "cdc911bb6e1357c2"
+      },
+      {
+       "label": "F8",
+       "ref": "adf_dxm",
+       "where": "Overdose",
+       "quote": "If you take a large amount, or have a strong batch, you could overdose. DXM can cause death.",
+       "sha": "aa92b669611d4b55"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "Some information is based on anecdotal user reports because there is a lack of formal research about the use and effects of dextromethorphan.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "adf_dxm",
+       "where": "Top of the page",
+       "quote": "Due to the lack of formal research about the use and effects of dextromethorphan, some of the information provided below is based on anecdotal user reports.",
+       "sha": "076b2b22a99acc54"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“user”)"
+    },
+    {
+     "part": "how1",
+     "text": "In high doses, DXM acts as a dissociative, causing people to feel separated or detached from their body or physical environment.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "adf_dxm",
+       "where": "What is DXM?",
+       "quote": "When taken in high doses, DXM acts as a dissociative, which means it can cause people to feel separated or detached from their body or physical environment.",
+       "sha": "aa1f5920c8e3758d"
+      },
+      {
+       "label": "F8",
+       "ref": "adf_dxm",
+       "where": "Overdose",
+       "quote": "If you take a large amount, or have a strong batch, you could overdose. DXM can cause death.",
+       "sha": "aa92b669611d4b55"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "DXM produces euphoria, hallucinations, and dissociation. The severity of toxicity varies with dose, with four distinct intoxication levels described.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "zaremba_2023",
+       "where": "Abstract",
+       "quote": "Psychosis is known as a broad term of symptoms that cause serious disorganization of behavior, thinking, and perception of reality. One of the medicines that recently gained much attention in terms of its psychotic potential is dextromethorphan (DXM).",
+       "sha": "cdc911bb6e1357c2"
+      },
+      {
+       "label": "F1",
+       "ref": "zaremba_2023",
+       "where": "Abstract",
+       "quote": "DXM, a widely used antitussive drug, is a commonly abused drug because of its euphoric, hallucinogenic, and dissociative properties.",
+       "sha": "cdc911bb6e1357c2"
+      },
+      {
+       "label": "F3",
+       "ref": "zaremba_2023",
+       "where": "3. Treatment of DXM Toxicity—Role of Antipsychotics › 3.1. DXM Toxicity",
+       "quote": "Depending on the ingested dose, DXM toxicity can have a wide range of symptoms. According to the published data, four specific levels (plateau) of DMX intoxication have been described.",
+       "sha": "a1adc4f292817bdf"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "In one reported case, an 18-year-old female developed serotonin syndrome after a DXM overdose. Signs of toxicity included dissociation, ataxia, and mild autonomic instability.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "saito_2025",
+       "where": "Abstract",
+       "quote": "We present the case of an 18‐year‐old female diagnosed with attention‐deficit/hyperactivity disorder (ADHD) and comorbid depressive symptoms who developed serotonin syndrome after the reinitiation of aripiprazole in the context of recent DXM overdose.",
+       "sha": "2e2e8db205e32ba1"
+      },
+      {
+       "label": "F5",
+       "ref": "saito_2025",
+       "where": "Abstract",
+       "quote": "At supratherapeutic levels, DXM acts as a serotonin reuptake inhibitor and N‐methyl‐D‐aspartate (NMDA) receptor antagonist, thereby significantly increasing the risk of serotonin toxicity.",
+       "sha": "8ef166dc448500a8"
+      },
+      {
+       "label": "F6",
+       "ref": "saito_2025",
+       "where": "CASE PRESENTATION",
+       "quote": "After an emergency admission, she presented with signs of DXM toxicity, including dissociation, ataxia, and mild autonomic instability.",
+       "sha": "a6d1b48ed4f9255b"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "DXM can cause euphoria, hallucinations, and feeling detached from your body. Taking a large amount can lead to an overdose that causes death.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "zaremba_2023",
+       "where": "Abstract",
+       "quote": "DXM, a widely used antitussive drug, is a commonly abused drug because of its euphoric, hallucinogenic, and dissociative properties.",
+       "sha": "cdc911bb6e1357c2"
+      },
+      {
+       "label": "F8",
+       "ref": "adf_dxm",
+       "where": "Overdose",
+       "quote": "If you take a large amount, or have a strong batch, you could overdose. DXM can cause death.",
+       "sha": "aa92b669611d4b55"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3-flash-preview) did not accept it: The passages for this sentence do not state that DXM causes a feeling of being detached from the body; they mention 'dissociative properties' but do not define them. The word 'euphoria' is also not in the passages, though 'euphoric' is."
+    },
+    {
+     "part": "but",
+     "text": "Some information is based on anecdotal reports from people who use DXM because there is a lack of formal research.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "adf_dxm",
+       "where": "Top of the page",
+       "quote": "Due to the lack of formal research about the use and effects of dextromethorphan, some of the information provided below is based on anecdotal user reports.",
+       "sha": "076b2b22a99acc54"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "In high doses, DXM acts as a dissociative, causing people to feel separated or detached from their body or physical environment.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "adf_dxm",
+       "where": "What is DXM?",
+       "quote": "When taken in high doses, DXM acts as a dissociative, which means it can cause people to feel separated or detached from their body or physical environment.",
+       "sha": "aa1f5920c8e3758d"
+      },
+      {
+       "label": "F8",
+       "ref": "adf_dxm",
+       "where": "Overdose",
+       "quote": "If you take a large amount, or have a strong batch, you could overdose. DXM can cause death.",
+       "sha": "aa92b669611d4b55"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "DXM produces euphoria, hallucinations, and dissociation. The severity of toxicity varies with dose, with four distinct intoxication levels described.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "zaremba_2023",
+       "where": "Abstract",
+       "quote": "Psychosis is known as a broad term of symptoms that cause serious disorganization of behavior, thinking, and perception of reality. One of the medicines that recently gained much attention in terms of its psychotic potential is dextromethorphan (DXM).",
+       "sha": "cdc911bb6e1357c2"
+      },
+      {
+       "label": "F1",
+       "ref": "zaremba_2023",
+       "where": "Abstract",
+       "quote": "DXM, a widely used antitussive drug, is a commonly abused drug because of its euphoric, hallucinogenic, and dissociative properties.",
+       "sha": "cdc911bb6e1357c2"
+      },
+      {
+       "label": "F3",
+       "ref": "zaremba_2023",
+       "where": "3. Treatment of DXM Toxicity—Role of Antipsychotics › 3.1. DXM Toxicity",
+       "quote": "Depending on the ingested dose, DXM toxicity can have a wide range of symptoms. According to the published data, four specific levels (plateau) of DMX intoxication have been described.",
+       "sha": "a1adc4f292817bdf"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "In one reported case, an 18-year-old had dissociation, unsteady walking, and mild autonomic instability after a DXM overdose.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "saito_2025",
+       "where": "Abstract",
+       "quote": "We present the case of an 18‐year‐old female diagnosed with attention‐deficit/hyperactivity disorder (ADHD) and comorbid depressive symptoms who developed serotonin syndrome after the reinitiation of aripiprazole in the context of recent DXM overdose.",
+       "sha": "2e2e8db205e32ba1"
+      },
+      {
+       "label": "F5",
+       "ref": "saito_2025",
+       "where": "Abstract",
+       "quote": "At supratherapeutic levels, DXM acts as a serotonin reuptake inhibitor and N‐methyl‐D‐aspartate (NMDA) receptor antagonist, thereby significantly increasing the risk of serotonin toxicity.",
+       "sha": "8ef166dc448500a8"
+      },
+      {
+       "label": "F6",
+       "ref": "saito_2025",
+       "where": "CASE PRESENTATION",
+       "quote": "After an emergency admission, she presented with signs of DXM toxicity, including dissociation, ataxia, and mild autonomic instability.",
+       "sha": "a6d1b48ed4f9255b"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3-flash-preview) did not accept it: The passages for this sentence do not state that the patient had 'unsteady walking'; they use the medical term 'ataxia' without defining it."
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "DXM can cause euphoria, hallucinations, and dissociation. Taking a large amount can lead to an overdose, which can cause death.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "zaremba_2023",
+       "where": "Abstract",
+       "quote": "DXM, a widely used antitussive drug, is a commonly abused drug because of its euphoric, hallucinogenic, and dissociative properties.",
+       "sha": "cdc911bb6e1357c2"
+      },
+      {
+       "label": "F8",
+       "ref": "adf_dxm",
+       "where": "Overdose",
+       "quote": "If you take a large amount, or have a strong batch, you could overdose. DXM can cause death.",
+       "sha": "aa92b669611d4b55"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "Some information is based on anecdotal user reports because there is a lack of formal research about the use and effects of dextromethorphan.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "adf_dxm",
+       "where": "Top of the page",
+       "quote": "Due to the lack of formal research about the use and effects of dextromethorphan, some of the information provided below is based on anecdotal user reports.",
+       "sha": "076b2b22a99acc54"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“user”)"
+    },
+    {
+     "part": "how1",
+     "text": "In high doses, DXM acts as a dissociative, causing people to feel separated or detached from their body or physical environment.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "adf_dxm",
+       "where": "What is DXM?",
+       "quote": "When taken in high doses, DXM acts as a dissociative, which means it can cause people to feel separated or detached from their body or physical environment.",
+       "sha": "aa1f5920c8e3758d"
+      },
+      {
+       "label": "F8",
+       "ref": "adf_dxm",
+       "where": "Overdose",
+       "quote": "If you take a large amount, or have a strong batch, you could overdose. DXM can cause death.",
+       "sha": "aa92b669611d4b55"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "DXM produces euphoria, hallucinations, and dissociation. The severity of toxicity varies with dose, with four distinct intoxication levels described.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "zaremba_2023",
+       "where": "Abstract",
+       "quote": "Psychosis is known as a broad term of symptoms that cause serious disorganization of behavior, thinking, and perception of reality. One of the medicines that recently gained much attention in terms of its psychotic potential is dextromethorphan (DXM).",
+       "sha": "cdc911bb6e1357c2"
+      },
+      {
+       "label": "F1",
+       "ref": "zaremba_2023",
+       "where": "Abstract",
+       "quote": "DXM, a widely used antitussive drug, is a commonly abused drug because of its euphoric, hallucinogenic, and dissociative properties.",
+       "sha": "cdc911bb6e1357c2"
+      },
+      {
+       "label": "F3",
+       "ref": "zaremba_2023",
+       "where": "3. Treatment of DXM Toxicity—Role of Antipsychotics › 3.1. DXM Toxicity",
+       "quote": "Depending on the ingested dose, DXM toxicity can have a wide range of symptoms. According to the published data, four specific levels (plateau) of DMX intoxication have been described.",
+       "sha": "a1adc4f292817bdf"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "In one reported case, an 18-year-old female developed serotonin syndrome after a DXM overdose. Signs of toxicity included dissociation, ataxia, and mild autonomic instability.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "saito_2025",
+       "where": "Abstract",
+       "quote": "We present the case of an 18‐year‐old female diagnosed with attention‐deficit/hyperactivity disorder (ADHD) and comorbid depressive symptoms who developed serotonin syndrome after the reinitiation of aripiprazole in the context of recent DXM overdose.",
+       "sha": "2e2e8db205e32ba1"
+      },
+      {
+       "label": "F5",
+       "ref": "saito_2025",
+       "where": "Abstract",
+       "quote": "At supratherapeutic levels, DXM acts as a serotonin reuptake inhibitor and N‐methyl‐D‐aspartate (NMDA) receptor antagonist, thereby significantly increasing the risk of serotonin toxicity.",
+       "sha": "8ef166dc448500a8"
+      },
+      {
+       "label": "F6",
+       "ref": "saito_2025",
+       "where": "CASE PRESENTATION",
+       "quote": "After an emergency admission, she presented with signs of DXM toxicity, including dissociation, ataxia, and mild autonomic instability.",
+       "sha": "a6d1b48ed4f9255b"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    true,
+    ""
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    true,
+    ""
+   ],
+   "how2": [
+    true,
+    ""
+   ],
+   "how3": [
+    true,
+    ""
+   ]
+  },
+  "gemini:gemini-3.6-flash": "could not be asked: gemini could not be reached: The read operation timed out",
+  "gemini:gemini-3-flash-preview": {
+   "short": [
+    false,
+    "The passages for this sentence do not state that DXM causes a feeling of being detached from the body; they mention 'dissociative properties' but do not define them. The word 'euphoria' is also not in the passages, though 'euphoric' is."
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    true,
+    ""
+   ],
+   "how2": [
+    true,
+    ""
+   ],
+   "how3": [
+    false,
+    "The passages for this sentence do not state that the patient had 'unsteady walking'; they use the medical term 'ataxia' without defining it."
+   ]
+  }
+ },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.0216,
+   "but": 0.9663,
+   "how1": 0.9015,
+   "how2": 0.9309,
+   "how3": 0.0284
+  },
+  "scores_quotes_alone": {
+   "short": 0.1383,
+   "but": 0.9558,
+   "how1": 0.7303,
+   "how2": 0.8443,
+   "how3": 0.0268
+  }
+ },
  "place": {
   "home": "dxm",
   "also": [],
