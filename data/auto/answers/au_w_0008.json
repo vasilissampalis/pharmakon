@@ -17,9 +17,9 @@
   "mdma"
  ],
  "made": {
-  "on": "2026-11-28",
+  "on": "2026-11-30",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
+   "reader": "gemini:gemini-3.1-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
    "checker": "openrouter:openai/gpt-6-luna",
    "planner": "groq:openai/gpt-oss-120b",
@@ -29,32 +29,33 @@
    "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
    "reader_3": "openrouter:openai/gpt-oss-120b",
    "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemini-3.5-flash-lite"
   },
-  "run": "46135719216",
+  "run": "46394340005",
   "read_by": {
-   "gemini-3.5-flash-lite": 3,
-   "gemini-3.1-flash-lite": 2,
-   "gpt-oss-20b": 1
+   "gemini-3.1-flash-lite": 4,
+   "gpt-oss-20b": 2
   },
-  "read_seconds": 36,
+  "read_seconds": 89,
   "from": {
    "papers": 2,
    "summaries": 2,
    "official": 2
   },
   "neurons": 0.0,
-  "seconds": 133
+  "seconds": 216
  },
  "status": "none",
- "why": "the answer was not accepted: a further reader (gemini-3.6-flash) did not accept it: The passages mention 'cognitive empathy', but they do not state that this means 'the ability to read what others feel'.",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (the word it opens with (“Yes”) is not the answer the passages bear out: “Yes” is too definite for the broader question about being more loving; the passages support a narrower claim about reported closeness and increased emotional empathy. ). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "read": "13 findings kept from 6 sources (2 papers read in full, 2 official pages, 2 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "reader": "gemini-3.5-flash-lite could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
+  "read": "11 findings kept from 6 sources (2 papers read in full, 2 official pages, 2 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "0 review(s) or meta-analyses, 2 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 2 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes, MDMA increases empathy and emotional connection, and people who use it often feel love and affection for others.”: The sentence presents increased empathy and emotional connection as an unqualified general fact. The editor's note requires distinguishing reported feelings from ",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.22, but 0.20, how1 0.05, how2 0.80, how3 0.98, how4 0.60",
-  "check": "short: NOT accepted: a further reader (gemini-3.6-flash) did not accept it: The passages mention 'cognitive empathy', but they do not state that this means 'the ability to read what others feel'.; but: NOT accepted: a further reader (gemini-3.6-flash) did not accept it: The passage discusses peripheral vs. central levels and plasma vs. CSF concentrations, but it does not specifically state 'blood' or 'in the brain'.; how1: NOT accepted: The passage does not identify Drug Science as a UK charity of scientists. It also describes effects that vary between people and are typically reported, rather than making the unqualified claim that MDMA causes them.; how2: NOT accepted: The passage connects emotional bonding to oxytocin’s rise alongside higher serotonin, but it does not say these levels are in the brain or describe oxytocin’s role as merely possible.; how3: accepted; how4: accepted",
-  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 5 of 6; gemini-3.6-flash accepted 2 of 6"
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “It can make people feel more emotionally connected. In studies, MDMA raised emotional empathy, but not the ability to read what others feel.”: a further reader (gemini-3.6-flash) did not accept it: The passages mention 'cognitive empathy', but they do not state that this means 'the",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.76, but 0.97, how1 0.74, how2 0.96, how3 0.91",
+  "check": "not accepted at try 2: a second reader did not accept short (the word it opens with (“Yes”) is not the answer the passages bear out: “Yes” is too definite for the broader question about being more loving; the passages support a narrower claim about reported closeness and increased emotional empathy. ). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+  "rules": "broken at try 3: short: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words"
  },
  "sources": [
   {
@@ -107,10 +108,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-28",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-28"
+      "checked_on": "2026-11-30"
      }
     },
     "volume": "9",
@@ -131,43 +132,39 @@
     "This work was supported by the Netherlands Organization for Scientific Research (NWO), Grant number: 400-07-2013, awarded to JR and KK. The funders had no role in study design, data collection and analysis, decision to publish, or preparation of the manuscript.",
     "The authors would like to thank A. Kus, J. Schmidt, A. M. C. van Oers, C.-S. Kind, R. Scharf, L. W. Wesseldijk, R. M. van der Hoeven for helping out with the data collection, and C van Leeuwen for the medical supervision."
    ],
-   "design": null,
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Participants were 20 healthy poly-drug MDMA users, aged between 18–26 years.",
+    "text": "placebo-controlled within-subject study of 20 healthy MDMA users"
+   },
    "findings": [
     {
-     "passage": 75,
-     "where": "Discussion",
-     "quote": "MDMA selectively enhances emotional empathy in humans.",
-     "text": "MDMA selectively enhances emotional empathy in humans.",
+     "passage": 42,
+     "where": "Results › Empathy tests and questionnaires › MET",
+     "quote": "participants felt more concerned and more aroused by the emotional content of the pictures compared with placebo.",
+     "text": "Under MDMA, participants reported increased concern and arousal in response to emotional pictures.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "left cognitive empathy, trust and reciprocity unaffected.",
-     "text": "MDMA does not affect cognitive empathy, trust or reciprocity.",
+     "passage": 64,
+     "where": "Discussion",
+     "quote": "MDMA selectively affected emotional empathy and left cognitive empathy, trust and reciprocity unaffected.",
+     "text": "MDMA’s effect on emotional empathy was not altered by co‑administration of pindolol.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 42,
-     "where": "Results › Empathy tests and questionnaires › MET",
-     "quote": "a significant effect on Implicit (p =.026) Emotional Empathy.",
-     "text": "MDMA produces a significant increase in implicit emotional empathy.",
+     "passage": 65,
+     "where": "Discussion",
+     "quote": "participants under the influence of MDMA, irrespective whether it was combined with pindolol or not, were more concerned and aroused when confronted with pictures of people with a positive or negative emotional expression.",
+     "text": "MDMA increases emotional concern and arousal regardless of pindolol co‑administration.",
      "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 74,
-     "where": "Discussion",
-     "quote": "use of peripheral measures of oxytocin as it has been shown recently that there is a substantial lag of 60 minutes between the oxytocin peak at peripheral level and that at central level.",
-     "text": "Peripheral oxytocin measurements may not reflect central oxytocin activity due to a lag between peripheral and central peaks.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "A"
   },
   {
@@ -208,10 +205,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-28",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-28"
+      "checked_on": "2026-11-30"
      }
     },
     "volume": "31",
@@ -236,14 +233,14 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "Participants (n = 118) from six placebo-controlled within-subject studies and two laboratories were included in the present pooled analysis.",
-    "text": "Pooled analysis of placebo-controlled studies on healthy volunteers"
+    "text": "A pooled analysis of six placebo-controlled within-subject studies involving healthy volunteers."
    },
    "findings": [
     {
      "passage": 1,
      "where": "Abstract",
      "quote": "We confirmed that MDMA increased emotional empathy at both doses without affecting cognitive empathy.",
-     "text": "MDMA increased emotional empathy at both doses without affecting cognitive empathy.",
+     "text": "MDMA increases emotional empathy in healthy volunteers without affecting cognitive empathy.",
      "id": "F4",
      "second_hand": ""
     },
@@ -251,15 +248,15 @@
      "passage": 1,
      "where": "Abstract",
      "quote": "This MDMA-related increase in empathy was most pronounced during presentation of positive emotions as compared with negative emotions.",
-     "text": "This MDMA-related increase in empathy was most pronounced during presentation of positive emotions as compared with negative emotions.",
+     "text": "The increase in empathy caused by MDMA is most noticeable when viewing positive emotions compared to negative emotions.",
      "id": "F5",
      "second_hand": ""
     },
     {
-     "passage": 28,
-     "where": "Results › Correlations › MET, MDMA blood concentrations and MDMA dose (mg/kg)",
-     "quote": "concern for positive emotions (r110 = 0.26; p = 0.005) and arousal for positive emotions (r110 = 0.20; p = 0.04) increased with increasing MDMA concentrations.",
-     "text": "Concern for positive emotions and arousal for positive emotions increased with increasing MDMA concentrations.",
+     "passage": 32,
+     "where": "Discussion",
+     "quote": "it could be explained as an increase in ‘positive empathy’, that is, the ability to share, celebrate, and enjoy others’ positive emotions",
+     "text": "The effect of MDMA could be explained as an increase in positive empathy, which is the ability to share, celebrate, and enjoy the positive emotions of others.",
      "id": "F6",
      "second_hand": ""
     }
@@ -268,9 +265,9 @@
     {
      "passage": 33,
      "where": "Discussion",
-     "quote": "However, it is important to note that we did not include subjects with excessively high MDMA use as the range of previous use was 0 to 100 times.",
-     "text": "The study did not include subjects with excessively high MDMA use as the range of previous use was 0 to 100 times.",
-     "id": "L2",
+     "quote": "it is important to note that we did not include subjects with excessively high MDMA use as the range of previous use was 0 to 100 times.",
+     "text": "The study did not include participants with very high levels of previous MDMA use.",
+     "id": "L1",
      "second_hand": ""
     }
    ],
@@ -298,14 +295,14 @@
       [
        2026,
        11,
-       28
+       30
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-28"
+     "verified_on": "2026-11-30"
     }
    },
    "title": "Ecstasy",
@@ -344,70 +341,59 @@
   {
    "read": "page",
    "ref": {
-    "id": "drugscience_mdma",
+    "id": "healthcanada_ecstasy",
     "type": "webpage",
     "title": "MDMA",
     "author": [
      {
-      "literal": "Drug Science"
+      "literal": "Health Canada"
      }
     ],
     "issued": {
      "date-parts": [
-      []
+      [
+       2023,
+       2,
+       8
+      ]
      ]
     },
-    "URL": "https://www.drugscience.org.uk/drugs/mdma",
+    "URL": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/ecstasy.html",
     "accessed": {
      "date-parts": [
       [
        2026,
        11,
-       28
+       30
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-28"
-    }
+     "verified_on": "2026-11-30"
+    },
+    "publisher": "Government of Canada"
    },
    "title": "MDMA",
-   "year": null,
+   "year": 2023,
    "kind": "official",
    "people": true,
-   "near": 0.711,
-   "name": "Drug Science",
-   "short": "Drug Science, a UK charity of scientists",
-   "tier": 2,
-   "address": "https://www.drugscience.org.uk/drugs/mdma",
+   "near": 0.663,
+   "name": "Health Canada",
+   "short": "Health Canada",
+   "tier": 1,
+   "address": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/ecstasy.html",
    "money": [],
    "label": false,
    "design": null,
    "findings": [
     {
-     "passage": 10,
-     "where": "How might the drug make you feel?",
-     "quote": "A vastly heightened sense of empathy and emotional connection with others. Perhaps the principle effect of the drug which most users report feeling. A direct consequence of the heightened levels of serotonin and possibly oxytocin in the brain.",
-     "text": "MDMA causes a vastly heightened sense of empathy and emotional connection with others, which is a direct consequence of heightened levels of serotonin and possibly oxytocin in the brain.",
+     "passage": 5,
+     "where": "Short-term effects of MDMA / Mental effects",
+     "quote": "MDMA triggers the brain to release ‘feel-good’ chemicals (serotonin and dopamine). You may experience: increased physical energy and confidence; feelings of pleasure and well-being (euphoria); sociability, friendliness and closeness with others (empathy)",
+     "text": "MDMA triggers the release of serotonin and dopamine in the brain, which may cause people who use MDMA to experience sociability, friendliness, and empathy.",
      "id": "F9",
-     "second_hand": ""
-    },
-    {
-     "passage": 4,
-     "where": "What is the science of MDMA?",
-     "quote": "Oxytocin is the hormone most closely associated with love and emotional bonding, and its rise, alongside higher serotonin, is thought to be a big part of why users feel so much more emotionally connected to people around them while under the influence.",
-     "text": "The rise of oxytocin, which is the hormone most closely associated with love and emotional bonding, alongside higher serotonin, is thought to be a big part of why people who use the drug feel so much more emotionally connected to people around them while under the influence.",
-     "id": "F10",
-     "second_hand": ""
-    },
-    {
-     "passage": 4,
-     "where": "What is the science of MDMA?",
-     "quote": "Controlled research backs this up directly, finding that MDMA increases blood oxytocin (along with cortisol and prolactin) and measurably reduces activity in the brain's threat-detection centre, the amygdala",
-     "text": "Controlled research backs this up directly by finding that MDMA increases blood oxytocin and measurably reduces activity in the brain's threat-detection centre, the amygdala.",
-     "id": "F11",
      "second_hand": ""
     }
    ],
@@ -444,10 +430,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-28",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-28"
+      "checked_on": "2026-11-30"
      }
     },
     "volume": "3",
@@ -462,14 +448,19 @@
    "people": true,
    "near": 0.755,
    "money": [],
-   "design": null,
+   "design": {
+    "passage": 1,
+    "where": "Summary",
+    "quote": "Ecstasy (MDMA, 3,4-methylenedioxymethamphetamine) is commonly used by college-aged individuals. Ecstasy leads to feelings of euphoria, emotional empathy, and increased energy.",
+    "text": "clinical review of MDMA effects on kidney"
+   },
    "findings": [
     {
      "passage": 1,
      "where": "Summary",
      "quote": "Ecstasy leads to feelings of euphoria, emotional empathy, and increased energy.",
-     "text": "Ecstasy leads to feelings of euphoria, emotional empathy, and increased energy.",
-     "id": "F12",
+     "text": "MDMA causes feelings of euphoria, emotional empathy, and increased energy.",
+     "id": "F10",
      "second_hand": ""
     }
    ],
@@ -518,10 +509,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-28",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-28"
+      "checked_on": "2026-11-30"
      }
     },
     "volume": "14",
@@ -539,16 +530,16 @@
    "design": {
     "passage": 1,
     "where": "Summary",
-    "quote": "The aim of this review is to present the main interindividual determinants in MDMA pharmacodynamics.",
-    "text": "a review presenting main interindividual determinants in MDMA pharmacodynamics"
+    "quote": "The aim of this review is to present the main interindividual determinants in MDMA pharmacodynamics. The principal sources of pharmacodynamic variability are reviewed, with special emphasis on sex-gender, race-ethnicity, genetic differences, interactions, and MDMA acute toxicity",
+    "text": "a review of interindividual determinants in MDMA pharmacodynamics"
    },
    "findings": [
     {
      "passage": 1,
      "where": "Summary",
      "quote": "MDMA produces characteristic amphetamine-like actions (euphoria, well-being), increases empathy, and induces pro-social effects that seem to motivate its recreational consumption and provide a basis for its potential therapeutic use.",
-     "text": "MDMA increases empathy and induces pro-social effects along with producing euphoria and well-being.",
-     "id": "F13",
+     "text": "MDMA increases empathy and induces pro-social effects, which appear to motivate its recreational use and support its potential therapeutic application.",
+     "id": "F11",
      "second_hand": ""
     }
    ],
@@ -556,9 +547,9 @@
     {
      "passage": 2,
      "where": "Summary",
-     "quote": "Very limited data on the relationship between race-ethnicity and MDMA effects are available.",
-     "text": "There are very limited data available on the relationship between race-ethnicity and the effects of MDMA.",
-     "id": "L3",
+     "quote": "Although a considerable number of studies exist about the acute effects of MDMA, the small number of subjects in each trial limits evaluation of the different interindividual factors and does not permit a clear conclusion about their influence.",
+     "text": "The small number of subjects in each trial limits the evaluation of interindividual factors and prevents clear conclusions about their influence.",
+     "id": "L2",
      "second_hand": ""
     }
    ],
@@ -567,7 +558,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "whether the increased empathy persists after the drug wears off",
+ "missing": "lasting behavioral change",
  "wanted": [
   {
    "doi": "10.2215/cjn.02080508",
@@ -587,7 +578,7 @@
    "doi": "10.1177/0269881116663120",
    "apa": "Bershad, A. K., Miller, M. A., Baggott, M. J., & de Wit, H. (2016). The effects of MDMA on socio-emotional processing: Does MDMA differ from other stimulants? Journal of Psychopharmacology, 30(12), 1248–1258. https://doi.org/10.1177/0269881116663120",
    "near": 0.717,
-   "why": "a review or meta-analysis; nearness to the question 0.72; cited 83 times; its full text is not open",
+   "why": "a review or meta-analysis; nearness to the question 0.72; cited 87 times; its full text is not open",
    "file": "bershad_2016_0269881116663120.pdf"
   }
  ],
@@ -632,6 +623,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-28",
+   "lane": 19,
+   "status": "none",
+   "why": "the answer was not accepted: a further reader (gemini-3.6-flash) did not accept it: The passages mention 'cognitive empathy', but they do not state that this means 'the ability to read what others feel'.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -643,16 +642,22 @@
    "kept": 3,
    "thrown": [
     {
-     "kind": "text",
-     "text": "placebo-controlled within-subject study of 20 healthy poly-drug MDMA users aged 18–26",
-     "quote": "The design was placebo-controlled within-subject with 4 treatment conditions: MDMA (75 mg), with or without pindolol (20 mg), oxytocin nasal spray (40 IU+16 IU) or placebo.",
+     "kind": "finding",
+     "text": "MDMA (75 mg) selectively enhances emotional empathy but does not affect cognitive empathy, trust or reciprocity.",
+     "quote": "MDMA selectively affected emotional empathy and left cognitive empathy, trust and reciprocity unaffected.",
      "why": "a number of the sentence is not in its quote"
     },
     {
      "kind": "limit",
-     "text": "The study used only a single dose of each drug, limiting generalizability across doses.",
-     "quote": "only single doses of the each drug were given",
+     "text": "The findings are based on a single low dose (75 mg) of MDMA, so effects at higher doses are unknown.",
+     "quote": "The dose of MDMA used in the present study, i.e. 75 mg equals a 1.07 mg/kg dose, which lies in the range usually used in this type of research e.g.: 0.75–1.89 mg/kg,,, but more to the lower end.",
      "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "Peripheral oxytocin measurements may not reflect central oxytocin activity, limiting conclusions about oxytocin’s role.",
+     "quote": "It has been shown that plasma and CSF oxytocin concentrations do not correlate on coincident sampling moments and that CSF concentrations were higher than plasma c",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
   },
@@ -662,7 +667,14 @@
    "kind": "other",
    "at": "10.1177/0269881117699617",
    "kept": 3,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The study notes that despite a double-blind design, most participants may have been able to identify their treatment condition.",
+     "quote": "It is worth noting that although we used a double-blind design, most pa",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Ecstasy",
@@ -676,8 +688,8 @@
    "title": "MDMA",
    "read": "page",
    "kind": "official",
-   "at": "https://www.drugscience.org.uk/drugs/mdma",
-   "kept": 3,
+   "at": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/ecstasy.html",
+   "kept": 1,
    "thrown": []
   },
   {
@@ -686,14 +698,7 @@
    "kind": "review",
    "at": "10.2215/cjn.02080508",
    "kept": 1,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "A summary of a research paper regarding the effects of MDMA on the kidney.",
-     "quote": "Ecstasy (MDMA, 3,4-methylenedioxymethamphetamine) is commonly used by college-aged individuals. Ecstasy leads to feelings of euphoria, emotional empathy, and increased energy.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Key interindividual determinants in MDMA pharmacodynamics",
@@ -707,52 +712,46 @@
  "plan": {
   "short": [
    "F9",
-   "F13"
+   "F11"
   ],
-  "direct": "It can",
+  "direct": "Yes",
   "but": [
    "L1"
   ],
   "how": [
    [
-    "F9",
-    "F10",
-    "F11"
+    "F9"
    ],
    [
     "DF",
-    "F13"
+    "F11"
    ],
    [
-    "F1"
-   ],
-   [
+    "DB",
     "F4",
     "F5",
     "F6"
    ]
   ],
-  "unanswered": "whether the increased empathy persists after the drug wears off"
+  "unanswered": "lasting behavioral change"
  },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.2182,
-   "but": 0.2034,
-   "how1": 0.0461,
-   "how2": 0.8015,
-   "how3": 0.9781,
-   "how4": 0.5982
+   "short": 0.7606,
+   "but": 0.9709,
+   "how1": 0.7356,
+   "how2": 0.9624,
+   "how3": 0.9128
   },
   "scores_quotes_alone": {
-   "short": 0.0591,
-   "but": 0.0814,
-   "how1": 0.0402,
-   "how2": 0.4182,
-   "how3": 0.9039,
-   "how4": 0.6898
+   "short": 0.9474,
+   "but": 0.8963,
+   "how1": 0.6768,
+   "how2": 0.9498,
+   "how3": 0.487
   }
  },
  "tries": [
@@ -762,84 +761,77 @@
    "parts": [
     {
      "part": "short",
-     "text": "It can make people feel more empathic. In placebo-controlled studies, MDMA raised emotional empathy, but not cognitive empathy.",
+     "text": "Yes. MDMA triggers brain chemicals that may cause feelings of closeness and empathy. It increases emotional empathy, the ability to share others' positive feelings.",
      "rests_on": [
       {
        "label": "F9",
-       "ref": "drugscience_mdma",
-       "where": "How might the drug make you feel?",
-       "quote": "A vastly heightened sense of empathy and emotional connection with others. Perhaps the principle effect of the drug which most users report feeling. A direct consequence of the heightened levels of serotonin and possibly oxytocin in the brain.",
-       "sha": "9eb185a31fd8c728"
+       "ref": "healthcanada_ecstasy",
+       "where": "Short-term effects of MDMA / Mental effects",
+       "quote": "MDMA triggers the brain to release ‘feel-good’ chemicals (serotonin and dopamine). You may experience: increased physical energy and confidence; feelings of pleasure and well-being (euphoria); sociability, friendliness and closeness with others (empathy)",
+       "sha": "86fa2cfdd03d18c7"
       },
       {
-       "label": "F13",
+       "label": "F11",
        "ref": "papaseit_2018",
        "where": "Summary",
        "quote": "MDMA produces characteristic amphetamine-like actions (euphoria, well-being), increases empathy, and induces pro-social effects that seem to motivate its recreational consumption and provide a basis for its potential therapeutic use.",
        "sha": "0268a5b9bacb3a85"
+      },
+      {
+       "label": "F4",
+       "ref": "kuypers_2017",
+       "where": "Abstract",
+       "quote": "We confirmed that MDMA increased emotional empathy at both doses without affecting cognitive empathy.",
+       "sha": "2a82991c082fd9db"
+      },
+      {
+       "label": "F6",
+       "ref": "kuypers_2017",
+       "where": "Discussion",
+       "quote": "it could be explained as an increase in ‘positive empathy’, that is, the ability to share, celebrate, and enjoy others’ positive emotions",
+       "sha": "f378f0efed629fde"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages report that people may experience closeness and empathy, and that MDMA increased emotional empathy in a study; they do not say the chemical release causes those feelings. The second claim also presents a study finding as a gene"
+    },
+    {
+     "part": "but",
+     "text": "The studies did not include people who had used MDMA more than 100 times.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "kuypers_2017",
+       "where": "Discussion",
+       "quote": "it is important to note that we did not include subjects with excessively high MDMA use as the range of previous use was 0 to 100 times.",
+       "sha": "962eda1f234016a0"
       }
      ],
      "ok": true
     },
     {
-     "part": "but",
-     "text": "Peripheral oxytocin measurements may not reflect central oxytocin activity due to a lag between peaks.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "kuypers_2014",
-       "where": "Discussion",
-       "quote": "use of peripheral measures of oxytocin as it has been shown recently that there is a substantial lag of 60 minutes between the oxytocin peak at peripheral level and that at central level.",
-       "sha": "289b9626c93d4988"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 directly answers the empathy part of the question with placebo-controlled findings. Sentence 2 concerns whether peripheral oxytocin measurements reflect central oxytocin activity; it does not qualify the empathy claim in sentence)"
-    },
-    {
      "part": "how1",
-     "text": "Drug Science, a UK charity of scientists says MDMA causes a heightened sense of empathy and connection, linked to serotonin and possibly oxytocin.",
+     "text": "MDMA triggers the brain to release serotonin and dopamine, which may cause sociability, friendliness, and empathy.",
      "rests_on": [
       {
        "label": "F9",
-       "ref": "drugscience_mdma",
-       "where": "How might the drug make you feel?",
-       "quote": "A vastly heightened sense of empathy and emotional connection with others. Perhaps the principle effect of the drug which most users report feeling. A direct consequence of the heightened levels of serotonin and possibly oxytocin in the brain.",
-       "sha": "9eb185a31fd8c728"
-      },
-      {
-       "label": "F10",
-       "ref": "drugscience_mdma",
-       "where": "What is the science of MDMA?",
-       "quote": "Oxytocin is the hormone most closely associated with love and emotional bonding, and its rise, alongside higher serotonin, is thought to be a big part of why users feel so much more emotionally connected to people around them while under the influence.",
-       "sha": "b159f53e04224baf"
-      },
-      {
-       "label": "F11",
-       "ref": "drugscience_mdma",
-       "where": "What is the science of MDMA?",
-       "quote": "Controlled research backs this up directly, finding that MDMA increases blood oxytocin (along with cortisol and prolactin) and measurably reduces activity in the brain's threat-detection centre, the amygdala",
-       "sha": "b159f53e04224baf"
+       "ref": "healthcanada_ecstasy",
+       "where": "Short-term effects of MDMA / Mental effects",
+       "quote": "MDMA triggers the brain to release ‘feel-good’ chemicals (serotonin and dopamine). You may experience: increased physical energy and confidence; feelings of pleasure and well-being (euphoria); sociability, friendliness and closeness with others (empathy)",
+       "sha": "86fa2cfdd03d18c7"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passages do not say Drug Science is a UK charity of scientists."
+     "said": "The passage says MDMA triggers serotonin and dopamine release and separately says people may experience sociability, friendliness, and empathy; it does not state that the chemicals cause those effects."
     },
     {
      "part": "how2",
-     "text": "A 2018 review says MDMA increases empathy and pro-social effects, along with euphoria and well-being.",
+     "text": "MDMA increases empathy and induces pro-social effects, which appear to motivate its recreational use.",
      "rests_on": [
       {
-       "label": "DF",
-       "ref": "papaseit_2018",
-       "where": "Summary",
-       "quote": "The aim of this review is to present the main interindividual determinants in MDMA pharmacodynamics.",
-       "sha": "0268a5b9bacb3a85"
-      },
-      {
-       "label": "F13",
+       "label": "F11",
        "ref": "papaseit_2018",
        "where": "Summary",
        "quote": "MDMA produces characteristic amphetamine-like actions (euphoria, well-being), increases empathy, and induces pro-social effects that seem to motivate its recreational consumption and provide a basis for its potential therapeutic use.",
@@ -850,24 +842,15 @@
     },
     {
      "part": "how3",
-     "text": "A 2014 study found MDMA selectively enhances emotional empathy in humans.",
+     "text": "In 118 healthy volunteers, MDMA increased emotional empathy but not cognitive empathy. The effect was strongest when viewing positive emotions.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "kuypers_2014",
-       "where": "Discussion",
-       "quote": "MDMA selectively enhances emotional empathy in humans.",
-       "sha": "a2c59b92fcd24cbe"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage limits this finding to a single 75 mg dose; the sentence omits that qualification."
-    },
-    {
-     "part": "how4",
-     "text": "A 2017 study of healthy volunteers found MDMA increased emotional empathy, especially for positive emotions, without affecting cognitive empathy.",
-     "rests_on": [
+       "label": "DB",
+       "ref": "kuypers_2017",
+       "where": "Abstract",
+       "quote": "Participants (n = 118) from six placebo-controlled within-subject studies and two laboratories were included in the present pooled analysis.",
+       "sha": "2a82991c082fd9db"
+      },
       {
        "label": "F4",
        "ref": "kuypers_2017",
@@ -881,18 +864,9 @@
        "where": "Abstract",
        "quote": "This MDMA-related increase in empathy was most pronounced during presentation of positive emotions as compared with negative emotions.",
        "sha": "2a82991c082fd9db"
-      },
-      {
-       "label": "F6",
-       "ref": "kuypers_2017",
-       "where": "Results › Correlations › MET, MDMA blood concentrations and MDMA dose (mg/kg)",
-       "quote": "concern for positive emotions (r110 = 0.26; p = 0.005) and arousal for positive emotions (r110 = 0.20; p = 0.04) increased with increasing MDMA concentrations.",
-       "sha": "022d805794af924a"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage reports the finding after single doses of 75 or 125 mg; the sentence omits that qualification."
+     "ok": true
     }
    ]
   },
@@ -902,17 +876,17 @@
    "parts": [
     {
      "part": "short",
-     "text": "It can make people feel more empathic. In placebo-controlled studies, MDMA raised emotional empathy but not cognitive empathy.",
+     "text": "Yes. MDMA triggers brain chemicals that may cause feelings of closeness and empathy. In studies, it raised emotional empathy, the ability to share others' positive feelings.",
      "rests_on": [
       {
        "label": "F9",
-       "ref": "drugscience_mdma",
-       "where": "How might the drug make you feel?",
-       "quote": "A vastly heightened sense of empathy and emotional connection with others. Perhaps the principle effect of the drug which most users report feeling. A direct consequence of the heightened levels of serotonin and possibly oxytocin in the brain.",
-       "sha": "9eb185a31fd8c728"
+       "ref": "healthcanada_ecstasy",
+       "where": "Short-term effects of MDMA / Mental effects",
+       "quote": "MDMA triggers the brain to release ‘feel-good’ chemicals (serotonin and dopamine). You may experience: increased physical energy and confidence; feelings of pleasure and well-being (euphoria); sociability, friendliness and closeness with others (empathy)",
+       "sha": "86fa2cfdd03d18c7"
       },
       {
-       "label": "F13",
+       "label": "F11",
        "ref": "papaseit_2018",
        "where": "Summary",
        "quote": "MDMA produces characteristic amphetamine-like actions (euphoria, well-being), increases empathy, and induces pro-social effects that seem to motivate its recreational consumption and provide a basis for its potential therapeutic use.",
@@ -924,89 +898,85 @@
        "where": "Abstract",
        "quote": "We confirmed that MDMA increased emotional empathy at both doses without affecting cognitive empathy.",
        "sha": "2a82991c082fd9db"
+      },
+      {
+       "label": "F6",
+       "ref": "kuypers_2017",
+       "where": "Discussion",
+       "quote": "it could be explained as an increase in ‘positive empathy’, that is, the ability to share, celebrate, and enjoy others’ positive emotions",
+       "sha": "f378f0efed629fde"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: “Yes” is too definite for the broader question about being more loving; the passages support a narrower claim about reported closeness and increased emotional empathy. "
     },
     {
      "part": "but",
-     "text": "Peripheral oxytocin measurements may not reflect central oxytocin activity due to a lag between peaks.",
+     "text": "The studies did not include people who had used MDMA more than 100 times.",
      "rests_on": [
       {
        "label": "L1",
-       "ref": "kuypers_2014",
+       "ref": "kuypers_2017",
        "where": "Discussion",
-       "quote": "use of peripheral measures of oxytocin as it has been shown recently that there is a substantial lag of 60 minutes between the oxytocin peak at peripheral level and that at central level.",
-       "sha": "289b9626c93d4988"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 directly addresses whether MDMA has an empathy effect beyond just feeling more connected: it reports increased emotional empathy in placebo-controlled studies, without answering “Yes.” Sentence 2 concerns peripheral oxytocin meas)"
-    },
-    {
-     "part": "how1",
-     "text": "Drug Science, a UK charity of scientists says MDMA causes a heightened sense of empathy and connection.",
-     "rests_on": [
-      {
-       "label": "F9",
-       "ref": "drugscience_mdma",
-       "where": "How might the drug make you feel?",
-       "quote": "A vastly heightened sense of empathy and emotional connection with others. Perhaps the principle effect of the drug which most users report feeling. A direct consequence of the heightened levels of serotonin and possibly oxytocin in the brain.",
-       "sha": "9eb185a31fd8c728"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage does not say Drug Science is a UK charity of scientists, and it describes heightened empathy and connection as effects that MDMA can have, not as an unqualified claim that MDMA causes them."
-    },
-    {
-     "part": "how2",
-     "text": "It says the rise of oxytocin and serotonin is thought to be a big part of why people feel connected.",
-     "rests_on": [
-      {
-       "label": "F10",
-       "ref": "drugscience_mdma",
-       "where": "What is the science of MDMA?",
-       "quote": "Oxytocin is the hormone most closely associated with love and emotional bonding, and its rise, alongside higher serotonin, is thought to be a big part of why users feel so much more emotionally connected to people around them while under the influence.",
-       "sha": "b159f53e04224baf"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage narrows this to users feeling more emotionally connected while under MDMA’s influence; the sentence leaves out that context."
-    },
-    {
-     "part": "how3",
-     "text": "Controlled research found MDMA increases blood oxytocin and reduces activity in the brain's threat-detection centre.",
-     "rests_on": [
-      {
-       "label": "F11",
-       "ref": "drugscience_mdma",
-       "where": "What is the science of MDMA?",
-       "quote": "Controlled research backs this up directly, finding that MDMA increases blood oxytocin (along with cortisol and prolactin) and measurably reduces activity in the brain's threat-detection centre, the amygdala",
-       "sha": "b159f53e04224baf"
+       "quote": "it is important to note that we did not include subjects with excessively high MDMA use as the range of previous use was 0 to 100 times.",
+       "sha": "962eda1f234016a0"
       }
      ],
      "ok": true
     },
     {
-     "part": "how4",
-     "text": "A 2018 review says MDMA increases empathy and induces pro-social effects along with euphoria and well-being.",
+     "part": "how1",
+     "text": "MDMA triggers the brain to release serotonin and dopamine, which may cause sociability, friendliness, and empathy.",
      "rests_on": [
       {
-       "label": "DF",
-       "ref": "papaseit_2018",
-       "where": "Summary",
-       "quote": "The aim of this review is to present the main interindividual determinants in MDMA pharmacodynamics.",
-       "sha": "0268a5b9bacb3a85"
-      },
+       "label": "F9",
+       "ref": "healthcanada_ecstasy",
+       "where": "Short-term effects of MDMA / Mental effects",
+       "quote": "MDMA triggers the brain to release ‘feel-good’ chemicals (serotonin and dopamine). You may experience: increased physical energy and confidence; feelings of pleasure and well-being (euphoria); sociability, friendliness and closeness with others (empathy)",
+       "sha": "86fa2cfdd03d18c7"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "MDMA increases empathy and induces pro-social effects, which appear to motivate its recreational use.",
+     "rests_on": [
       {
-       "label": "F13",
+       "label": "F11",
        "ref": "papaseit_2018",
        "where": "Summary",
        "quote": "MDMA produces characteristic amphetamine-like actions (euphoria, well-being), increases empathy, and induces pro-social effects that seem to motivate its recreational consumption and provide a basis for its potential therapeutic use.",
        "sha": "0268a5b9bacb3a85"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "In 118 healthy volunteers, MDMA increased emotional empathy but did not affect cognitive empathy. The effect was strongest when viewing positive emotions.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "kuypers_2017",
+       "where": "Abstract",
+       "quote": "Participants (n = 118) from six placebo-controlled within-subject studies and two laboratories were included in the present pooled analysis.",
+       "sha": "2a82991c082fd9db"
+      },
+      {
+       "label": "F4",
+       "ref": "kuypers_2017",
+       "where": "Abstract",
+       "quote": "We confirmed that MDMA increased emotional empathy at both doses without affecting cognitive empathy.",
+       "sha": "2a82991c082fd9db"
+      },
+      {
+       "label": "F5",
+       "ref": "kuypers_2017",
+       "where": "Abstract",
+       "quote": "This MDMA-related increase in empathy was most pronounced during presentation of positive emotions as compared with negative emotions.",
+       "sha": "2a82991c082fd9db"
       }
      ],
      "ok": true
@@ -1015,21 +985,21 @@
   },
   {
    "try": 3,
-   "why": "the last draft: no answer",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "It can make people feel more emotionally connected. In studies, MDMA raised emotional empathy, but not the ability to read what others feel.",
+     "text": "MDMA may make people feel closer to others. In healthy volunteers, it raised emotional empathy, the feeling for others, but not cognitive empathy.",
      "rests_on": [
       {
        "label": "F9",
-       "ref": "drugscience_mdma",
-       "where": "How might the drug make you feel?",
-       "quote": "A vastly heightened sense of empathy and emotional connection with others. Perhaps the principle effect of the drug which most users report feeling. A direct consequence of the heightened levels of serotonin and possibly oxytocin in the brain.",
-       "sha": "9eb185a31fd8c728"
+       "ref": "healthcanada_ecstasy",
+       "where": "Short-term effects of MDMA / Mental effects",
+       "quote": "MDMA triggers the brain to release ‘feel-good’ chemicals (serotonin and dopamine). You may experience: increased physical energy and confidence; feelings of pleasure and well-being (euphoria); sociability, friendliness and closeness with others (empathy)",
+       "sha": "86fa2cfdd03d18c7"
       },
       {
-       "label": "F13",
+       "label": "F11",
        "ref": "papaseit_2018",
        "where": "Summary",
        "quote": "MDMA produces characteristic amphetamine-like actions (euphoria, well-being), increases empathy, and induces pro-social effects that seem to motivate its recreational consumption and provide a basis for its potential therapeutic use.",
@@ -1044,84 +1014,43 @@
       }
      ],
      "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The passages mention 'cognitive empathy', but they do not state that this means 'the ability to read what others feel'."
+     "by": "a rule",
+     "said": "a rule: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words"
     },
     {
      "part": "but",
-     "text": "Measuring oxytocin in blood may not show what is happening in the brain because of a time lag.",
+     "text": "The studies did not include people who had used MDMA more than 100 times.",
      "rests_on": [
       {
        "label": "L1",
-       "ref": "kuypers_2014",
+       "ref": "kuypers_2017",
        "where": "Discussion",
-       "quote": "use of peripheral measures of oxytocin as it has been shown recently that there is a substantial lag of 60 minutes between the oxytocin peak at peripheral level and that at central level.",
-       "sha": "289b9626c93d4988"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage discusses peripheral vs. central levels and plasma vs. CSF concentrations, but it does not specifically state 'blood' or 'in the brain'."
-    },
-    {
-     "part": "how1",
-     "text": "Drug Science, a UK charity of scientists says MDMA causes a heightened sense of empathy and connection.",
-     "rests_on": [
-      {
-       "label": "F9",
-       "ref": "drugscience_mdma",
-       "where": "How might the drug make you feel?",
-       "quote": "A vastly heightened sense of empathy and emotional connection with others. Perhaps the principle effect of the drug which most users report feeling. A direct consequence of the heightened levels of serotonin and possibly oxytocin in the brain.",
-       "sha": "9eb185a31fd8c728"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage does not identify Drug Science as a UK charity of scientists. It also describes effects that vary between people and are typically reported, rather than making the unqualified claim that MDMA causes them."
-    },
-    {
-     "part": "how2",
-     "text": "It says this is thought to be due to higher serotonin and possibly oxytocin in the brain.",
-     "rests_on": [
-      {
-       "label": "F10",
-       "ref": "drugscience_mdma",
-       "where": "What is the science of MDMA?",
-       "quote": "Oxytocin is the hormone most closely associated with love and emotional bonding, and its rise, alongside higher serotonin, is thought to be a big part of why users feel so much more emotionally connected to people around them while under the influence.",
-       "sha": "b159f53e04224baf"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage connects emotional bonding to oxytocin’s rise alongside higher serotonin, but it does not say these levels are in the brain or describe oxytocin’s role as merely possible."
-    },
-    {
-     "part": "how3",
-     "text": "Controlled research found MDMA increases blood oxytocin and reduces activity in the brain's threat-detection centre.",
-     "rests_on": [
-      {
-       "label": "F11",
-       "ref": "drugscience_mdma",
-       "where": "What is the science of MDMA?",
-       "quote": "Controlled research backs this up directly, finding that MDMA increases blood oxytocin (along with cortisol and prolactin) and measurably reduces activity in the brain's threat-detection centre, the amygdala",
-       "sha": "b159f53e04224baf"
+       "quote": "it is important to note that we did not include subjects with excessively high MDMA use as the range of previous use was 0 to 100 times.",
+       "sha": "962eda1f234016a0"
       }
      ],
      "ok": true
     },
     {
-     "part": "how4",
-     "text": "A 2018 review says MDMA increases empathy and induces pro-social effects along with euphoria.",
+     "part": "how1",
+     "text": "MDMA triggers the brain to release serotonin and dopamine, which may cause feelings of sociability and closeness.",
      "rests_on": [
       {
-       "label": "DF",
-       "ref": "papaseit_2018",
-       "where": "Summary",
-       "quote": "The aim of this review is to present the main interindividual determinants in MDMA pharmacodynamics.",
-       "sha": "0268a5b9bacb3a85"
-      },
+       "label": "F9",
+       "ref": "healthcanada_ecstasy",
+       "where": "Short-term effects of MDMA / Mental effects",
+       "quote": "MDMA triggers the brain to release ‘feel-good’ chemicals (serotonin and dopamine). You may experience: increased physical energy and confidence; feelings of pleasure and well-being (euphoria); sociability, friendliness and closeness with others (empathy)",
+       "sha": "86fa2cfdd03d18c7"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "MDMA increases empathy and pro-social effects, which appear to motivate its recreational use.",
+     "rests_on": [
       {
-       "label": "F13",
+       "label": "F11",
        "ref": "papaseit_2018",
        "where": "Summary",
        "quote": "MDMA produces characteristic amphetamine-like actions (euphoria, well-being), increases empathy, and induces pro-social effects that seem to motivate its recreational consumption and provide a basis for its potential therapeutic use.",
@@ -1129,96 +1058,36 @@
       }
      ],
      "ok": true
-    }
-   ]
-  }
- ],
- "panel": {
-  "gemini:gemini-3.5-flash-lite": {
-   "short": [
-    true,
-    ""
-   ],
-   "but": [
-    true,
-    ""
-   ],
-   "how1": [
-    false,
-    "The passages do not state that Drug Science is a UK charity of scientists."
-   ],
-   "how2": [
-    true,
-    ""
-   ],
-   "how3": [
-    true,
-    ""
-   ],
-   "how4": [
-    true,
-    ""
-   ]
-  },
-  "gemini:gemini-3.6-flash": {
-   "short": [
-    false,
-    "The passages mention 'cognitive empathy', but they do not state that this means 'the ability to read what others feel'."
-   ],
-   "but": [
-    false,
-    "The passage discusses peripheral vs. central levels and plasma vs. CSF concentrations, but it does not specifically state 'blood' or 'in the brain'."
-   ],
-   "how1": [
-    false,
-    "The passages do not mention that Drug Science is a 'UK charity of scientists', nor do they state that MDMA definitely 'causes' these effects (stating instead that MDMA 'can' have them)."
-   ],
-   "how2": [
-    false,
-    "The passage stating that connection is 'thought to be' due to higher serotonin and oxytocin does not specify 'in the brain'."
-   ],
-   "how3": [
-    true,
-    ""
-   ],
-   "how4": [
-    true,
-    ""
-   ]
-  }
- },
- "dropped": [
-  {
-   "try": 3,
-   "part": "how1",
-   "text": "Drug Science, a UK charity of scientists says MDMA causes a heightened sense of empathy and connection.",
-   "rests_on": [
+    },
     {
-     "label": "F9",
-     "ref": "drugscience_mdma",
-     "where": "How might the drug make you feel?",
-     "quote": "A vastly heightened sense of empathy and emotional connection with others. Perhaps the principle effect of the drug which most users report feeling. A direct consequence of the heightened levels of serotonin and possibly oxytocin in the brain.",
-     "sha": "9eb185a31fd8c728"
+     "part": "how3",
+     "text": "In 118 healthy volunteers, MDMA increased emotional empathy, especially when viewing positive emotions, without affecting cognitive empathy.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "kuypers_2017",
+       "where": "Abstract",
+       "quote": "Participants (n = 118) from six placebo-controlled within-subject studies and two laboratories were included in the present pooled analysis.",
+       "sha": "2a82991c082fd9db"
+      },
+      {
+       "label": "F4",
+       "ref": "kuypers_2017",
+       "where": "Abstract",
+       "quote": "We confirmed that MDMA increased emotional empathy at both doses without affecting cognitive empathy.",
+       "sha": "2a82991c082fd9db"
+      },
+      {
+       "label": "F5",
+       "ref": "kuypers_2017",
+       "where": "Abstract",
+       "quote": "This MDMA-related increase in empathy was most pronounced during presentation of positive emotions as compared with negative emotions.",
+       "sha": "2a82991c082fd9db"
+      }
+     ],
+     "ok": true
     }
-   ],
-   "by": "the second reader",
-   "said": "The passage does not identify Drug Science as a UK charity of scientists. It also describes effects that vary between people and are typically reported, rather than making the unqualified claim that MDMA causes them."
-  },
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "It says this is thought to be due to higher serotonin and possibly oxytocin in the brain.",
-   "rests_on": [
-    {
-     "label": "F10",
-     "ref": "drugscience_mdma",
-     "where": "What is the science of MDMA?",
-     "quote": "Oxytocin is the hormone most closely associated with love and emotional bonding, and its rise, alongside higher serotonin, is thought to be a big part of why users feel so much more emotionally connected to people around them while under the influence.",
-     "sha": "b159f53e04224baf"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The passage connects emotional bonding to oxytocin’s rise alongside higher serotonin, but it does not say these levels are in the brain or describe oxytocin’s role as merely possible."
+   ]
   }
  ],
  "place": {
