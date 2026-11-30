@@ -15,44 +15,39 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-20",
+  "on": "2026-11-30",
   "models": {
    "reader": "gemini:gemma-4-31b-it",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "groq:openai/gpt-oss-120b",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
-   "writer_2": "groq:qwen/qwen3.8-27b",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "writer_first": "gemini:gemma-4-26b-a4b-it"
+   "writer": "openrouter:anthropic/claude-haiku-5.5",
+   "checker": "openrouter:openai/gpt-6-luna",
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "openrouter:openai/gpt-oss-120b",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "44714509262",
+  "run": "46432478645",
   "read_by": {
-   "gemini-3.1-flash-lite": 3,
-   "gpt-oss-20b": 2
+   "gemini-3.5-flash-lite": 3,
+   "gemini-3.1-flash-lite": 2
   },
-  "read_seconds": 43,
+  "read_seconds": 14,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 325
+  "seconds": 79
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 1: a second reader did not accept short (a further reader (gemini-3.5-flash-lite) did not accept it: The passages state that for quetiapine toxicity to be fatal, it is necessary to combine it with other drugs, but the sentence says an acute overdose can result in death without mentioning this necessity. Additionally, the passages say hypot); but (a further reader (gemini-3.5-flash-lite) did not accept it: The passage says it has limited potential for misuse, but the sentence says it has a limited potential for use.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 0 official page(s), 0 paper(s) read in summary only",
-  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 0 of 4",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.28, but 0.17, how1 0.05, how2 0.49",
-  "check": "not accepted at try 1: a second reader did not accept short (a further reader (gemini-3.5-flash-lite) did not accept it: The passages state that for quetiapine toxicity to be fatal, it is necessary to combine it with other drugs, but the sentence says an acute overdose can result in death without mentioning this necessity. Additionally, the passages say hypot); but (a further reader (gemini-3.5-flash-lite) did not accept it: The passage says it has limited potential for misuse, but the sentence says it has a limited potential for use.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
-  "rules": "broken at try 2: but: words that are not person-first (“misuse”)",
-  "writer": "try 3: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9213) gemma-4-26b-a4b-it gave no answer in the form asked for: qwen3.8-27b wrote from there."
+  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "writer": "try 1: no JSON (how the reply ended: length; reasoned 2662 characters, wrote 273)",
+  "rules": "broken at try 2: short: words that are not person-first (“misused”); but: words that are not person-first (“misuse”); how2: it repeats 8 words of the short answer (“severe overdoses can cause heart rhythm problems coma”): each line of How adds something the short answer does not already say; how4: words that are not person-first (“misused”)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.75, but 0.92, how1 0.77, how2 0.73",
+  "check": "short: NOT accepted: it does not answer the question itself (“Sometimes” is fair because the passages describe occasional misuse. But sentence 1 discusses drug-seeking, street terms, and overdose risks; it does not directly say whether quetiapine can get someone high.); but: NOT accepted: The passage says quetiapine is occasionally associated with drug misuse and has limited potential for misuse; it does not make those claims about drug use generally.; how1: NOT accepted: The passages report arrhythmias, coma, and death after acute overdose, and say severe overdosage may result in seizures requiring intubation or mechanical ventilation. They do not establish that all these outcomes followed severe overdoses ; how2: NOT accepted: The retrospective study discussion reports recreational use and use among imprisoned inmates as findings from other studies, not as findings of the retrospective study itself. The passage does support the claim about numerous emergency-room"
  },
  "sources": [
   {
@@ -101,10 +96,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-20",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-20"
+      "checked_on": "2026-11-30"
      }
     },
     "volume": "31",
@@ -129,38 +124,29 @@
     {
      "passage": 22,
      "where": "Discussion",
-     "quote": "Compared to other SGAs, quetiapine was found to be used for recreational purposes, and intranasal and intravenous quetiapine abuse was noticed among imprisoned inmates",
-     "text": "Quetiapine is used for recreational purposes, and intranasal and intravenous use has been observed among imprisoned inmates.",
+     "quote": "Compared to other SGAs, quetiapine was found to be used for recreational purposes, and intranasal and intravenous quetiapine abuse was noticed among imprisoned inmates, specifically for those with a substance abuse history.",
+     "text": "Quetiapine is found to be used for recreational purposes, with intranasal and intravenous use noticed among imprisoned inmates with a substance abuse history.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 26,
+     "passage": 22,
      "where": "Discussion",
-     "quote": "In our study, the dose range prescribed for MDA patients was smaller than for depressive and psychosis groups. This may indicate that those patients are using quetiapine for its sedative effects.",
-     "text": "Patients with a history of multiple drug use may be using quetiapine for its sedative effects.",
+     "quote": "Q-ball is a mixture of cocaine and quetiapine, which was reported to be used intravenously, orally, and intranasally among inmates for its anxiolytic properties.",
+     "text": "A mixture of cocaine and quetiapine is used intravenously, orally, and intranasally among inmates for its anxiolytic properties.",
      "id": "F2",
      "second_hand": ""
     },
     {
      "passage": 22,
      "where": "Discussion",
-     "quote": "All the previously discussed evidence questioned whether quetiapine is addictive.",
-     "text": "Evidence has raised questions regarding whether quetiapine is addictive.",
+     "quote": "Several studies have reported the misuse of quetiapine, and numerous emergency room visits were reported for patients who misused or abused quetiapine",
+     "text": "Numerous emergency room visits were reported for patients who misused or abused quetiapine.",
      "id": "F3",
-     "second_hand": ""
+     "second_hand": "Several studies have reported the misuse of quetiapine, and numerous emergency room visits were reported for patients who misused or abused quetiapine (,,,,)."
     }
    ],
-   "limits": [
-    {
-     "passage": 22,
-     "where": "Discussion",
-     "quote": "In a study aimed to find if quetiapine may increase the risk of fatal opioid poisoning by additive inhibitory effects on the central nervous system, quetiapine was detected in 20.4 % of fatal opioid poisonings",
-     "text": "One study examined whether quetiapine increases the risk of fatal opioid poisoning through additive inhibitory effects on the central nervous system.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "A"
   },
   {
@@ -189,10 +175,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-20",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-20"
+      "checked_on": "2026-11-30"
      }
     },
     "volume": "12",
@@ -215,31 +201,31 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "Therefore, a systematic literature review was performed, inclusive of PubMed, the Web of Science—core collection, and the Scopus databases; articles were screened for the terms “quetiapine”, “death”, and “autopsy”",
-    "text": "a systematic literature review of quetiapine-related deaths in medicolegal autopsies"
+    "quote": "a systematic literature review was performed, inclusive of PubMed, the Web of Science—core collection, and the Scopus databases; articles were screened for the terms “quetiapine”, “death”, and “autopsy”",
+    "text": "a systematic literature review of studies on quetiapine-related deaths"
    },
    "findings": [
     {
      "passage": 10,
      "where": "2. Use and Misuse",
      "quote": "Occasionally, quetiapine is associated with drug misuse, but it has limited potential for misuse.",
-     "text": "Quetiapine is sometimes associated with drug use, but it has a limited potential for use.",
+     "text": "Quetiapine is occasionally associated with drug use, but it has limited potential for such use.",
      "id": "F4",
      "second_hand": ""
     },
     {
      "passage": 11,
      "where": "2. Use and Misuse",
-     "quote": "quetiapine has been found to be associated with drug-seeking behavior more than any other atypical antipsychotic.",
-     "text": "Quetiapine is associated with drug-seeking behavior more than any other atypical antipsychotic.",
+     "quote": "quetiapine has been found to be associated with drug-seeking behavior more than any other atypical antipsychotic. It has standardized street prices and slang terms",
+     "text": "Quetiapine is associated with drug-seeking behavior more than any other atypical antipsychotic and has standardized street prices and slang terms.",
      "id": "F5",
      "second_hand": ""
     },
     {
      "passage": 4,
      "where": "1. Introduction",
-     "quote": "Acute overdose typically results in sedation or hypotension and tachycardia, but cardiac arrhythmias, coma, and death have also been reported.",
-     "text": "Acute overdose of quetiapine typically results in sedation, hypotension, and tachycardia, while cardiac arrhythmias, coma, and death have also been reported.",
+     "quote": "cardiac arrhythmias, coma, and death have also been reported. For some of them, severe overdosage may result in seizures requiring intubation/mechanical ventilation.",
+     "text": "Severe quetiapine overdosage can result in cardiac arrhythmias, coma, death, and seizures requiring intubation or mechanical ventilation.",
      "id": "F6",
      "second_hand": ""
     }
@@ -248,9 +234,9 @@
     {
      "passage": 1,
      "where": "Abstract",
-     "quote": "the studies presented models with poor goodness of fit. The distribution of quetiapine in distinct body compartments/tissues showed no statistically significant relatio",
-     "text": "The studies reviewed presented models with poor goodness of fit and showed no statistically significant relationship regarding the distribution of quetiapine in body tissues.",
-     "id": "L2",
+     "quote": "The distribution of quetiapine in distinct body compartments/tissues showed no statistically significant relatio",
+     "text": "The distribution of quetiapine in different body tissues showed no statistically significant relationship.",
+     "id": "L1",
      "second_hand": ""
     }
    ],
@@ -259,7 +245,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "how common recreational use is in the general population",
  "wanted": [
   {
    "doi": "10.1111/acps.70023",
@@ -284,7 +270,16 @@
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-20",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 1: a second reader did not accept short (a further reader (gemini-3.5-flash-lite) did not accept it: The passages state that for quetiapine toxicity to be fatal, it is necessary to combine it with other drugs, but the sentence says an acute overdose can result in death without mentioning this necessity. Additionally, the passages say hypot); but (a further reader (gemini-3.5-flash-lite) did not accept it: The passage says it has limited potential for misuse, but the sentence says it has a limited potential for use.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "Prescription patterns of quetiapine for multiple drug abuse, depression, and psychosis: A retrospective study",
@@ -295,9 +290,15 @@
    "thrown": [
     {
      "kind": "text",
-     "text": "A retrospective study of quetiapine prescription patterns in patients with multiple drug abuse, depression, and psychosis in a Saudi Arabian hospital.",
+     "text": "A retrospective single-center study of 158 patients in Madinah, Saudi Arabia",
      "quote": "This is a retrospective single-center study carried out in the main referral hospital for mental health in Madinah, Saudi Arabia for the period December 2020 till December 2021.",
-     "why": "the sentence is not carried by its quote and passage"
+     "why": "a number of the sentence is not in its quote"
+    },
+    {
+     "kind": "finding",
+     "text": "The dose range prescribed for patients with multiple drug abuse is smaller than for depressive and psychosis groups, which may indicate that those patients are using quetiapine for its sedative effect",
+     "quote": "In our study, the dose range prescribed for MDA patients was smaller than for depressive and psychosis groups. This may indicate that those patients are using quetiapine for its sedative effects.",
+     "why": "it says what the source set out to do or looked at, not what it found"
     }
    ]
   },
@@ -337,10 +338,9 @@
  "plan": {
   "short": [
    "F5",
-   "F1",
    "F6"
   ],
-  "direct": "Yes",
+  "direct": "Sometimes",
   "but": [
    "F4"
   ],
@@ -352,86 +352,19 @@
    ],
    [
     "F1",
-    "F2"
+    "F3"
    ]
   ],
-  "unanswered": ""
- },
- "panel": {
-  "gemini:gemini-3.5-flash-lite": {
-   "short": [
-    false,
-    "The passages state that for quetiapine toxicity to be fatal, it is necessary to combine it with other drugs, but the sentence says an acute overdose can result in death without mentioning this necessity. Additionally, the passages say hypot"
-   ],
-   "but": [
-    false,
-    "The passage says it has limited potential for misuse, but the sentence says it has a limited potential for use."
-   ],
-   "how1": [
-    false,
-    "The passages do not state that the systematic literature review found quetiapine is associated with drug-seeking behavior more than other atypical antipsychotics or that overdose can cause death; the review section mentions searching for ar"
-   ],
-   "how2": [
-    false,
-    "The passage states that Q-ball was reported to be used for its anxiolytic properties, not that people use it for its sedative effects (sedative effects are mentioned regarding the dose range prescribed for MDA patients for insomnia/sleep)."
-   ]
-  }
- },
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.2805,
-   "but": 0.1699,
-   "how1": 0.0541,
-   "how2": 0.4853
-  },
-  "scores_quotes_alone": {
-   "short": 0.433,
-   "but": 0.1395,
-   "how1": 0.1463,
-   "how2": 0.4997
-  }
+  "unanswered": "how common recreational use is in the general population"
  },
  "tries": [
   {
-   "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
+   "try": 2,
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Yes, quetiapine is associated with drug-seeking behavior more than other atypical antipsychotics. It can be used for recreational purposes, and an acute overdose can result in sedation, low blood pressure, fast heart rate, coma, or death.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "alqaaneh_2023",
-       "where": "Discussion",
-       "quote": "Compared to other SGAs, quetiapine was found to be used for recreational purposes, and intranasal and intravenous quetiapine abuse was noticed among imprisoned inmates",
-       "sha": "af9c11dc5fc587b6"
-      },
-      {
-       "label": "F5",
-       "ref": "oa_2024",
-       "where": "2. Use and Misuse",
-       "quote": "quetiapine has been found to be associated with drug-seeking behavior more than any other atypical antipsychotic.",
-       "sha": "8576d6a028173c29"
-      },
-      {
-       "label": "F6",
-       "ref": "oa_2024",
-       "where": "1. Introduction",
-       "quote": "Acute overdose typically results in sedation or hypotension and tachycardia, but cardiac arrhythmias, coma, and death have also been reported.",
-       "sha": "85d275a610e0c1ef"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passages state that for quetiapine toxicity to be fatal, it is necessary to combine it with other drugs, but the sentence says an acute overdose can result in death without mentioning this necessity. Additionally, the passages say hypot"
-    },
-    {
-     "part": "but",
-     "text": "A systematic literature review says quetiapine is sometimes associated with drug use, but it has a limited potential for use.",
+     "text": "Sometimes. Quetiapine is sometimes misused, and one review says people who take it may look for it to get a drug effect. It has street prices and slang names. Severe overdoses can cause heart rhythm problems, coma, seizures and death.",
      "rests_on": [
       {
        "label": "F4",
@@ -439,95 +372,29 @@
        "where": "2. Use and Misuse",
        "quote": "Occasionally, quetiapine is associated with drug misuse, but it has limited potential for misuse.",
        "sha": "ff3d5ad5bafeff86"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passage says it has limited potential for misuse, but the sentence says it has a limited potential for use."
-    },
-    {
-     "part": "how1",
-     "text": "A systematic literature review of quetiapine-related deaths in medicolegal autopsies found it is associated with drug-seeking behavior more than other atypical antipsychotics and that overdose can cause death.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "oa_2024",
-       "where": "Abstract",
-       "quote": "Therefore, a systematic literature review was performed, inclusive of PubMed, the Web of Science—core collection, and the Scopus databases; articles were screened for the terms “quetiapine”, “death”, and “autopsy”",
-       "sha": "2fb8010893241e39"
       },
       {
        "label": "F5",
        "ref": "oa_2024",
        "where": "2. Use and Misuse",
-       "quote": "quetiapine has been found to be associated with drug-seeking behavior more than any other atypical antipsychotic.",
+       "quote": "quetiapine has been found to be associated with drug-seeking behavior more than any other atypical antipsychotic. It has standardized street prices and slang terms",
        "sha": "8576d6a028173c29"
       },
       {
        "label": "F6",
        "ref": "oa_2024",
        "where": "1. Introduction",
-       "quote": "Acute overdose typically results in sedation or hypotension and tachycardia, but cardiac arrhythmias, coma, and death have also been reported.",
+       "quote": "cardiac arrhythmias, coma, and death have also been reported. For some of them, severe overdosage may result in seizures requiring intubation/mechanical ventilation.",
        "sha": "85d275a610e0c1ef"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not state that the systematic literature review of medicolegal autopsies found quetiapine is associated with drug‑seeking behavior more than other atypical antipsychotics; that claim comes from a different section not part o"
-    },
-    {
-     "part": "how2",
-     "text": "A 2023 study found quetiapine is used for recreational purposes, including intranasal and intravenous use among imprisoned inmates, and people with multiple drug use may use it for its sedative effects.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "alqaaneh_2023",
-       "where": "Discussion",
-       "quote": "Compared to other SGAs, quetiapine was found to be used for recreational purposes, and intranasal and intravenous quetiapine abuse was noticed among imprisoned inmates",
-       "sha": "af9c11dc5fc587b6"
-      },
-      {
-       "label": "F2",
-       "ref": "alqaaneh_2023",
-       "where": "Discussion",
-       "quote": "In our study, the dose range prescribed for MDA patients was smaller than for depressive and psychosis groups. This may indicate that those patients are using quetiapine for its sedative effects.",
-       "sha": "3da0f620d867c075"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passage states that Q-ball was reported to be used for its anxiolytic properties, not that people use it for its sedative effects (sedative effects are mentioned regarding the dose range prescribed for MDA patients for insomnia/sleep)."
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes, quetiapine can be used for recreational purposes. An acute overdose can result in sedation, low blood pressure, fast heart rate, coma, and death.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "alqaaneh_2023",
-       "where": "Discussion",
-       "quote": "Compared to other SGAs, quetiapine was found to be used for recreational purposes, and intranasal and intravenous quetiapine abuse was noticed among imprisoned inmates",
-       "sha": "af9c11dc5fc587b6"
-      },
-      {
-       "label": "F6",
-       "ref": "oa_2024",
-       "where": "1. Introduction",
-       "quote": "Acute overdose typically results in sedation or hypotension and tachycardia, but cardiac arrhythmias, coma, and death have also been reported.",
-       "sha": "85d275a610e0c1ef"
-      }
-     ],
-     "ok": true
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“misused”)"
     },
     {
      "part": "but",
-     "text": "A systematic literature review says quetiapine has a limited potential for misuse.",
+     "text": "Occasionally, quetiapine is linked to drug misuse, and it has limited potential for that misuse, so the risk is not common.",
      "rests_on": [
       {
        "label": "F4",
@@ -543,20 +410,20 @@
     },
     {
      "part": "how1",
-     "text": "A systematic literature review of quetiapine-related deaths in medicolegal autopsies found it is associated with drug-seeking behavior more than any other atypical antipsychotic.",
+     "text": "A systematic review of studies on quetiapine-related deaths found that quetiapine is linked more than any other atypical antipsychotic to drug-seeking behavior, and it has standardized street prices and slang terms.",
      "rests_on": [
       {
        "label": "DB",
        "ref": "oa_2024",
        "where": "Abstract",
-       "quote": "Therefore, a systematic literature review was performed, inclusive of PubMed, the Web of Science—core collection, and the Scopus databases; articles were screened for the terms “quetiapine”, “death”, and “autopsy”",
+       "quote": "a systematic literature review was performed, inclusive of PubMed, the Web of Science—core collection, and the Scopus databases; articles were screened for the terms “quetiapine”, “death”, and “autopsy”",
        "sha": "2fb8010893241e39"
       },
       {
        "label": "F5",
        "ref": "oa_2024",
        "where": "2. Use and Misuse",
-       "quote": "quetiapine has been found to be associated with drug-seeking behavior more than any other atypical antipsychotic.",
+       "quote": "quetiapine has been found to be associated with drug-seeking behavior more than any other atypical antipsychotic. It has standardized street prices and slang terms",
        "sha": "8576d6a028173c29"
       }
      ],
@@ -564,27 +431,36 @@
     },
     {
      "part": "how2",
-     "text": "An acute overdose typically results in sedation, hypotension, and tachycardia, but cardiac arrhythmias, coma, and death have also been reported.",
+     "text": "Severe overdoses can cause heart rhythm problems, coma, death, and seizures that need a breathing tube or machine breathing.",
      "rests_on": [
+      {
+       "label": "DB",
+       "ref": "oa_2024",
+       "where": "Abstract",
+       "quote": "a systematic literature review was performed, inclusive of PubMed, the Web of Science—core collection, and the Scopus databases; articles were screened for the terms “quetiapine”, “death”, and “autopsy”",
+       "sha": "2fb8010893241e39"
+      },
       {
        "label": "F6",
        "ref": "oa_2024",
        "where": "1. Introduction",
-       "quote": "Acute overdose typically results in sedation or hypotension and tachycardia, but cardiac arrhythmias, coma, and death have also been reported.",
+       "quote": "cardiac arrhythmias, coma, and death have also been reported. For some of them, severe overdosage may result in seizures requiring intubation/mechanical ventilation.",
        "sha": "85d275a610e0c1ef"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it repeats 8 words of the short answer (“severe overdoses can cause heart rhythm problems coma”): each line of How adds something the short answer does not already say"
     },
     {
      "part": "how3",
-     "text": "A 2023 study found quetiapine is used for recreational purposes, including intranasal and intravenous use among imprisoned inmates.",
+     "text": "In a retrospective study of prescriptions, quetiapine was used for recreational purposes, and snorting and injecting it were seen among prison inmates with a substance use history.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "alqaaneh_2023",
        "where": "Discussion",
-       "quote": "Compared to other SGAs, quetiapine was found to be used for recreational purposes, and intranasal and intravenous quetiapine abuse was noticed among imprisoned inmates",
+       "quote": "Compared to other SGAs, quetiapine was found to be used for recreational purposes, and intranasal and intravenous quetiapine abuse was noticed among imprisoned inmates, specifically for those with a substance abuse history.",
        "sha": "af9c11dc5fc587b6"
       }
      ],
@@ -592,19 +468,177 @@
     },
     {
      "part": "how4",
-     "text": "In a 2023 study, people with a history of multiple drug use may be using quetiapine for its sedative effects.",
+     "text": "Earlier work found numerous emergency room visits for people who misused quetiapine.",
      "rests_on": [
       {
-       "label": "F2",
+       "label": "F3",
        "ref": "alqaaneh_2023",
        "where": "Discussion",
-       "quote": "In our study, the dose range prescribed for MDA patients was smaller than for depressive and psychosis groups. This may indicate that those patients are using quetiapine for its sedative effects.",
-       "sha": "3da0f620d867c075"
+       "quote": "Several studies have reported the misuse of quetiapine, and numerous emergency room visits were reported for patients who misused or abused quetiapine",
+       "sha": "af9c11dc5fc587b6"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“misused”)"
     }
    ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Sometimes. Quetiapine is linked to drug-seeking more than any other atypical antipsychotic, and it has standard street prices and slang names. Severe overdoses are dangerous.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "oa_2024",
+       "where": "2. Use and Misuse",
+       "quote": "quetiapine has been found to be associated with drug-seeking behavior more than any other atypical antipsychotic. It has standardized street prices and slang terms",
+       "sha": "8576d6a028173c29"
+      },
+      {
+       "label": "F6",
+       "ref": "oa_2024",
+       "where": "1. Introduction",
+       "quote": "cardiac arrhythmias, coma, and death have also been reported. For some of them, severe overdosage may result in seizures requiring intubation/mechanical ventilation.",
+       "sha": "85d275a610e0c1ef"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it does not answer the question itself (“Sometimes” is fair because the passages describe occasional misuse. But sentence 1 discusses drug-seeking, street terms, and overdose risks; it does not directly say whether quetiapine can get someone high.)"
+    },
+    {
+     "part": "but",
+     "text": "The review says quetiapine is only occasionally linked to drug use and has limited potential for it.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "oa_2024",
+       "where": "2. Use and Misuse",
+       "quote": "Occasionally, quetiapine is associated with drug misuse, but it has limited potential for misuse.",
+       "sha": "ff3d5ad5bafeff86"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says quetiapine is occasionally associated with drug misuse and has limited potential for misuse; it does not make those claims about drug use generally."
+    },
+    {
+     "part": "how1",
+     "text": "In a systematic review of published quetiapine-related deaths, heart rhythm problems, coma, death and seizures were reported after severe overdoses. Some seizures needed a breathing tube or machine.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "oa_2024",
+       "where": "Abstract",
+       "quote": "a systematic literature review was performed, inclusive of PubMed, the Web of Science—core collection, and the Scopus databases; articles were screened for the terms “quetiapine”, “death”, and “autopsy”",
+       "sha": "2fb8010893241e39"
+      },
+      {
+       "label": "F6",
+       "ref": "oa_2024",
+       "where": "1. Introduction",
+       "quote": "cardiac arrhythmias, coma, and death have also been reported. For some of them, severe overdosage may result in seizures requiring intubation/mechanical ventilation.",
+       "sha": "85d275a610e0c1ef"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages report arrhythmias, coma, and death after acute overdose, and say severe overdosage may result in seizures requiring intubation or mechanical ventilation. They do not establish that all these outcomes followed severe overdoses "
+    },
+    {
+     "part": "how2",
+     "text": "In a retrospective study, quetiapine was found to be used recreationally, including among imprisoned people with a substance use history. Earlier work found many emergency room visits for people who used it outside prescription.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "alqaaneh_2023",
+       "where": "Discussion",
+       "quote": "Compared to other SGAs, quetiapine was found to be used for recreational purposes, and intranasal and intravenous quetiapine abuse was noticed among imprisoned inmates, specifically for those with a substance abuse history.",
+       "sha": "af9c11dc5fc587b6"
+      },
+      {
+       "label": "F3",
+       "ref": "alqaaneh_2023",
+       "where": "Discussion",
+       "quote": "Several studies have reported the misuse of quetiapine, and numerous emergency room visits were reported for patients who misused or abused quetiapine",
+       "sha": "af9c11dc5fc587b6"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The retrospective study discussion reports recreational use and use among imprisoned inmates as findings from other studies, not as findings of the retrospective study itself. The passage does support the claim about numerous emergency-room"
+    }
+   ]
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.7488,
+   "but": 0.9215,
+   "how1": 0.7704,
+   "how2": 0.7275
+  },
+  "scores_quotes_alone": {
+   "short": 0.4513,
+   "but": 0.7978,
+   "how1": 0.3721,
+   "how2": 0.6445
+  }
+ },
+ "dropped": [
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "In a systematic review of published quetiapine-related deaths, heart rhythm problems, coma, death and seizures were reported after severe overdoses. Some seizures needed a breathing tube or machine.",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "oa_2024",
+     "where": "Abstract",
+     "quote": "a systematic literature review was performed, inclusive of PubMed, the Web of Science—core collection, and the Scopus databases; articles were screened for the terms “quetiapine”, “death”, and “autopsy”",
+     "sha": "2fb8010893241e39"
+    },
+    {
+     "label": "F6",
+     "ref": "oa_2024",
+     "where": "1. Introduction",
+     "quote": "cardiac arrhythmias, coma, and death have also been reported. For some of them, severe overdosage may result in seizures requiring intubation/mechanical ventilation.",
+     "sha": "85d275a610e0c1ef"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passages report arrhythmias, coma, and death after acute overdose, and say severe overdosage may result in seizures requiring intubation or mechanical ventilation. They do not establish that all these outcomes followed severe overdoses "
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "In a retrospective study, quetiapine was found to be used recreationally, including among imprisoned people with a substance use history. Earlier work found many emergency room visits for people who used it outside prescription.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "alqaaneh_2023",
+     "where": "Discussion",
+     "quote": "Compared to other SGAs, quetiapine was found to be used for recreational purposes, and intranasal and intravenous quetiapine abuse was noticed among imprisoned inmates, specifically for those with a substance abuse history.",
+     "sha": "af9c11dc5fc587b6"
+    },
+    {
+     "label": "F3",
+     "ref": "alqaaneh_2023",
+     "where": "Discussion",
+     "quote": "Several studies have reported the misuse of quetiapine, and numerous emergency room visits were reported for patients who misused or abused quetiapine",
+     "sha": "af9c11dc5fc587b6"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The retrospective study discussion reports recreational use and use among imprisoned inmates as findings from other studies, not as findings of the retrospective study itself. The passage does support the claim about numerous emergency-room"
   }
  ],
  "place": {
