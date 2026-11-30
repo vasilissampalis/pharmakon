@@ -15,38 +15,333 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-28",
+  "on": "2026-11-30",
   "models": {
-   "reader": "groq:openai/gpt-oss-20b",
+   "reader": "gemini:gemini-3.5-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "groq:openai/gpt-oss-120b",
+   "checker": "openrouter:openai/gpt-6-luna",
    "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.6-flash",
-   "team": "team H2",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
    "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "46202829214",
-  "read_seconds": 100,
+  "run": "46420218048",
+  "read_by": {
+   "gemini-3.5-flash-lite": 12,
+   "gemini-3.1-flash-lite": 2
+  },
+  "read_seconds": 77,
   "from": {
    "papers": 0,
-   "summaries": 0,
-   "official": 0
+   "summaries": 1,
+   "official": 1
   },
   "neurons": 0.0,
-  "seconds": 100
+  "seconds": 161
  },
- "status": "none",
- "why": "no source that can be read gave a finding for this question (2 source(s) could not be fetched just now, 2 of them for want of time: tried again in the next run)",
+ "status": "published",
+ "why": "passed every gate",
  "gates": {
-  "time": "2 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "read": "6 findings kept from 2 sources (0 papers read in full, 1 official pages, 1 papers read in summary); 6 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 1 paper(s) read in summary only (the ones the answer rests on)",
+  "rules": "2 How-do-we-know line(s) left out for a rule (how2: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how3: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that )",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.42, but 0.02, how1 0.60, how2 0.94, how3 0.96, how4 0.48",
+  "check": "every sentence kept was accepted by the second reader (openrouter:openai/gpt-6-luna) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash; 1 How-do-we-know line(s) dropped",
+  "but": "the writer's But was not accepted (The passage says harms associated with emerging recreational drugs are not fully documented, but it does not identify AMT or state that AMT's specific risks are): the code wrote the But itself, from what this answer rests on",
+  "checked": "set beside the checked claims of the same page: nothing against them"
  },
- "sources": [],
- "parts": [],
+ "sources": [
+  {
+   "read": "page",
+   "ref": {
+    "id": "frank_tryptamines",
+    "type": "webpage",
+    "title": "Tryptamines",
+    "author": [
+     {
+      "literal": "FRANK"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      []
+     ]
+    },
+    "URL": "https://www.talktofrank.com/drug/tryptamines",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       11,
+       30
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-11-30"
+    }
+   },
+   "title": "Tryptamines",
+   "year": null,
+   "kind": "official",
+   "people": true,
+   "near": 0.584,
+   "name": "FRANK",
+   "short": "FRANK",
+   "tier": 1,
+   "address": "https://www.talktofrank.com/drug/tryptamines",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 5,
+     "where": "Mixing tryptamines with other drugs / Physical health risks",
+     "quote": "There is a small possibility that the tryptamine AMT may react with certain medicines and some foods (like certain wines and cheeses, or with Bovril or Marmite). This can cause a dangerous rise in blood pressure.",
+     "text": "There is a small possibility that AMT may react with certain medicines and foods, which can cause a dangerous rise in blood pressure.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 10,
+     "where": "Mixing tryptamines with other drugs / Can you get addicted?",
+     "quote": "we also know that some tryptamines, such as AMT, have some stimulant effects, so it is possible that these tryptamines may be addictive like many other stimulants.",
+     "text": "AMT has some stimulant effects, so it is possible that it may be addictive like many other stimulants.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "Top of the page",
+     "quote": "A family of drugs that share a similar chemical structure and can produce hallucinations These drugs appear to be no longer widely used",
+     "text": "AMT is part of a family of drugs that share a similar chemical structure and can produce hallucinations.",
+     "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "A"
+  },
+  {
+   "read": "summary",
+   "ref": {
+    "id": "hill_2011",
+    "type": "article-journal",
+    "title": "Clinical toxicology of newer recreational drugs",
+    "author": [
+     {
+      "family": "Hill",
+      "given": "Simon L."
+     },
+     {
+      "family": "Thomas",
+      "given": "Simon H. L."
+     }
+    ],
+    "container-title": "Clinical Toxicology",
+    "issued": {
+     "date-parts": [
+      [
+       2011
+      ]
+     ]
+    },
+    "DOI": "10.3109/15563650.2011.615318",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-11-30",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-11-30"
+     }
+    },
+    "volume": "49",
+    "issue": "8",
+    "page": "705-719"
+   },
+   "doi": "10.3109/15563650.2011.615318",
+   "title": "Clinical toxicology of newer recreational drugs",
+   "year": 2011,
+   "journal": "Clinical toxicology (Philadelphia, Pa.)",
+   "kind": "review",
+   "people": true,
+   "near": 0.644,
+   "money": [],
+   "design": {
+    "passage": 2,
+    "where": "Summary",
+    "quote": "A comprehensive review of the published literature was performed using PUBMED and Medline databases, together with additional non-peer reviewed information sources, including books, media reports, government publications and internet resources, including drug user web forums.",
+    "text": "A review of published literature and other sources on newer synthetic stimulant, entactogenic and hallucinogenic drugs."
+   },
+   "findings": [
+    {
+     "passage": 1,
+     "where": "Summary",
+     "quote": "Novel synthetic 'designer' drugs with stimulant, ecstasy-like (entactogenic) and/or hallucinogenic properties have become increasingly popular among recreational drug users in recent years.",
+     "text": "Novel synthetic designer drugs with stimulant, ecstasy-like and/or hallucinogenic properties have become increasingly popular among recreational drug users in recent years.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 4,
+     "where": "Summary",
+     "quote": "Piperazines, phenethylamines, tryptamines and piperidines have actions at multiple central nervous system (CNS) receptor sites, with patterns of effects varying between agents.",
+     "text": "Tryptamines have actions at multiple central nervous system receptor sites, with patterns of effects varying between agents.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 5,
+     "where": "Summary",
+     "quote": "The harms associated with emerging recreational drugs are not fully documented, although it is clear that they are not without risk.",
+     "text": "The harms associated with emerging recreational drugs are not fully documented, although it is clear that they are not without risk.",
+     "id": "F6",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "B"
+  }
+ ],
+ "parts": [
+  {
+   "part": "short",
+   "text": "AMT has some stimulant effects, so it may be addictive. It is part of a drug family that can produce hallucinations. It may react with some foods or medicines to raise blood pressure.",
+   "uses": [
+    "F3",
+    "F2",
+    "F1"
+   ],
+   "rests_on": [
+    {
+     "label": "F3",
+     "ref": "frank_tryptamines",
+     "where": "Top of the page",
+     "quote": "A family of drugs that share a similar chemical structure and can produce hallucinations These drugs appear to be no longer widely used",
+     "sha": "178f38545de26c3d"
+    },
+    {
+     "label": "F2",
+     "ref": "frank_tryptamines",
+     "where": "Mixing tryptamines with other drugs / Can you get addicted?",
+     "quote": "we also know that some tryptamines, such as AMT, have some stimulant effects, so it is possible that these tryptamines may be addictive like many other stimulants.",
+     "sha": "c7d2ba1ab015ebd3"
+    },
+    {
+     "label": "F1",
+     "ref": "frank_tryptamines",
+     "where": "Mixing tryptamines with other drugs / Physical health risks",
+     "quote": "There is a small possibility that the tryptamine AMT may react with certain medicines and some foods (like certain wines and cheeses, or with Bovril or Marmite). This can cause a dangerous rise in blood pressure.",
+     "sha": "3a16d75fa05d4e70"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "This rests on 1 official page and the summary of 1 paper.",
+   "uses": [
+    "F1",
+    "DB"
+   ],
+   "fixed": true,
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "frank_tryptamines",
+     "where": "Mixing tryptamines with other drugs / Physical health risks",
+     "quote": "There is a small possibility that the tryptamine AMT may react with certain medicines and some foods (like certain wines and cheeses, or with Bovril or Marmite). This can cause a dangerous rise in blood pressure.",
+     "sha": "3a16d75fa05d4e70"
+    },
+    {
+     "label": "DB",
+     "ref": "hill_2011",
+     "where": "Summary",
+     "quote": "A comprehensive review of the published literature was performed using PUBMED and Medline databases, together with additional non-peer reviewed information sources, including books, media reports, government publications and internet resources, including drug user web forums.",
+     "sha": "c2aa1c029c4cf5e1"
+    }
+   ]
+  },
+  {
+   "part": "how1",
+   "text": "AMT is in a family of drugs with a similar chemical structure that can produce hallucinations. These drugs appear to be no longer widely used.",
+   "uses": [
+    "F3"
+   ],
+   "rests_on": [
+    {
+     "label": "F3",
+     "ref": "frank_tryptamines",
+     "where": "Top of the page",
+     "quote": "A family of drugs that share a similar chemical structure and can produce hallucinations These drugs appear to be no longer widely used",
+     "sha": "178f38545de26c3d"
+    }
+   ],
+   "quote": "chemical structure and can produce hallucinations These drugs appear to be no longer widely used",
+   "quote_ref": "frank_tryptamines"
+  },
+  {
+   "part": "how2",
+   "text": "AMT has some stimulant effects. Because of this, it is possible that it may be addictive like many other stimulants.",
+   "uses": [
+    "F2"
+   ],
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "frank_tryptamines",
+     "where": "Mixing tryptamines with other drugs / Can you get addicted?",
+     "quote": "we also know that some tryptamines, such as AMT, have some stimulant effects, so it is possible that these tryptamines may be addictive like many other stimulants.",
+     "sha": "c7d2ba1ab015ebd3"
+    }
+   ],
+   "quote": "so it is possible that these tryptamines may be addictive like many other stimulants",
+   "quote_ref": "frank_tryptamines"
+  },
+  {
+   "part": "how4",
+   "text": "Tryptamines act at multiple central nervous system receptor sites, with patterns of effects varying between agents. The harms of these drugs are not fully documented.",
+   "uses": [
+    "DB",
+    "F5",
+    "F6"
+   ],
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "hill_2011",
+     "where": "Summary",
+     "quote": "A comprehensive review of the published literature was performed using PUBMED and Medline databases, together with additional non-peer reviewed information sources, including books, media reports, government publications and internet resources, including drug user web forums.",
+     "sha": "c2aa1c029c4cf5e1"
+    },
+    {
+     "label": "F5",
+     "ref": "hill_2011",
+     "where": "Summary",
+     "quote": "Piperazines, phenethylamines, tryptamines and piperidines have actions at multiple central nervous system (CNS) receptor sites, with patterns of effects varying between agents.",
+     "sha": "34bf0be033cb2a6c"
+    },
+    {
+     "label": "F6",
+     "ref": "hill_2011",
+     "where": "Summary",
+     "quote": "The harms associated with emerging recreational drugs are not fully documented, although it is clear that they are not without risk.",
+     "sha": "b92dcde2549bf2f5"
+    }
+   ],
+   "quote": "multiple central nervous system (CNS) receptor sites, with patterns of effects varying between agents",
+   "quote_ref": "hill_2011"
+  }
+ ],
  "complete": false,
- "missing": "",
+ "missing": "Specific effects of AMT itself, as sources only describe the tryptamine family or general emerging drug risks.",
  "wanted": [
   {
    "doi": "10.3109/15563650.2011.615318",
@@ -111,6 +406,14 @@
    "why": "no source that can be read gave a finding for this question (3 source(s) could not be fetched just now, 3 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-28",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question (2 source(s) could not be fetched just now, 2 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -128,7 +431,14 @@
    "kind": "case",
    "at": "10.1016/j.ajoc.2025.102267",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "a case report of an 18-year-old female with a traumatic macular hole and retinal detachment treated with amniotic membrane transplantation",
+     "quote": "We describe a case of a rhegmatogenous retinal detachment (RRD) associated with a traumatic macular hole (TMH) that was identified intraoperatively and successfully repaired with an amniotic membrane ",
+     "why": "a number of the sentence is not in its quote"
+    }
+   ]
   },
   {
    "title": "Metagenomic next-generation sequencing of aqueous humor guides targeted therapy for <i>Staphylococcus epidermidis</i> endophthalmitis in chronic ocular graft-versus-host disease: a case report",
@@ -136,8 +446,7 @@
    "kind": "case",
    "at": "10.3389/fimmu.2026.1966692",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
   },
   {
    "title": "Amniotic membrane transplantation in a patient with impending perforated corneal ulcer caused by Streptococcus mitis: A case report and review of literature",
@@ -145,11 +454,443 @@
    "kind": "case",
    "at": "10.12998/wjcc.v10.i12.3923",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "A case report of a 63-year-old woman with a corneal ulcer treated with amniotic membrane transplantation.",
+     "quote": "This report describes an unusual case of nonhealing descemetocele caused by S. mitis treated by antibiotics plus amniotic membrane transplantation (AMT).",
+     "why": "a number of the sentence is not in its quote"
+    }
+   ]
+  },
+  {
+   "title": "Cerebral Infarction Due to Aortic Mural Thrombus in a Non-atherosclerotic Ascending Aorta, Detected by Cardiac CT",
+   "read": "full",
+   "kind": "case",
+   "at": "10.2176/nmccrj.cr.2020-0289",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Management of Diathermy-Induced Corneal Burn following Upper Eyelid Blepharoplasty with Multilayer Amniotic Membrane Transplantation: A Case Report and Review of the Literature",
+   "read": "full",
+   "kind": "case",
+   "at": "10.1159/000543760",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Biological ammonium transporters from the Amt/Mep/Rh superfamily: mechanism, energetics, and technical limitations",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1042/bsr20211209",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Management of a neurotrophic deep corneal ulcer with amniotic membrane transplantation in a patient with functional monocular vision: A case report",
+   "read": "full",
+   "kind": "case",
+   "at": "10.1097/md.0000000000008997",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Discovery and Optimization of AMT-676, a CDH17-Targeting ADC for the Treatment of Advanced Gastrointestinal Cancers",
+   "read": "full",
+   "kind": "other",
+   "at": "10.1002/advs.77521",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Amniotic Membrane Transplant with a Special Technique (Motowa's Sandwich Technique) in Mooren's Ulcer",
+   "read": "full",
+   "kind": "case",
+   "at": "10.4103/0974-9233.159776",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Tryptamines",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.talktofrank.com/drug/tryptamines",
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "There is a small possibility that the tryptamine AMT may react with certain medicines and some foods",
+     "why": "no sentence"
+    }
+   ]
+  },
+  {
+   "title": "Clinical toxicology of newer recreational drugs",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.3109/15563650.2011.615318",
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Alpha-methyltryptamine can be classified according to chemical structure as a tryptamine.",
+     "quote": "alpha-methyltryptamine ... [can] be classified according to chemical structure as ... tryptamines",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "There are limited reliable data to guide clinicians managing patients with toxicity due to these substances.",
+     "why": "no sentence"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "The harms associated with emerging recreational drugs are not fully documented, although it is clear that they are not without risk.",
+     "why": "no sentence"
+    }
+   ]
+  },
+  {
+   "title": "A new model for predicting acute mucosal toxicity in head-and-neck cancer patients undergoing radiotherapy with altered schedules",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.1016/j.ijrobp.2012.02.004",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Anticancer antifolates: current status and future directions",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.2174/1381612033453712",
+   "kept": 0,
+   "thrown": []
   }
  ],
- "soft": "a source could not be fetched",
+ "plan": {
+  "short": [
+   "F3",
+   "F2",
+   "F1"
+  ],
+  "direct": "",
+  "but": [
+   "F6"
+  ],
+  "how": [
+   [
+    "F3",
+    "F2",
+    "F1"
+   ],
+   [
+    "DB",
+    "F5",
+    "F6"
+   ]
+  ],
+  "unanswered": "long‑term health effects and dosage thresholds"
+ },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how2",
+   "text": "AMT has some stimulant effects, so it is possible that it may be addictive like many other stimulants.",
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "frank_tryptamines",
+     "where": "Mixing tryptamines with other drugs / Can you get addicted?",
+     "quote": "we also know that some tryptamines, such as AMT, have some stimulant effects, so it is possible that these tryptamines may be addictive like many other stimulants.",
+     "sha": "c7d2ba1ab015ebd3"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  },
+  {
+   "try": 1,
+   "part": "how3",
+   "text": "AMT may react with certain medicines and foods, which can cause a dangerous rise in blood pressure.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "frank_tryptamines",
+     "where": "Mixing tryptamines with other drugs / Physical health risks",
+     "quote": "There is a small possibility that the tryptamine AMT may react with certain medicines and some foods (like certain wines and cheeses, or with Bovril or Marmite). This can cause a dangerous rise in blood pressure.",
+     "sha": "3a16d75fa05d4e70"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 8 words of the short answer (“can cause a dangerous rise in blood pressure”): each line of How adds something the sho"
+  },
+  {
+   "try": 2,
+   "part": "how2",
+   "text": "AMT has some stimulant effects, so it is possible that it may be addictive like many other stimulants.",
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "frank_tryptamines",
+     "where": "Mixing tryptamines with other drugs / Can you get addicted?",
+     "quote": "we also know that some tryptamines, such as AMT, have some stimulant effects, so it is possible that these tryptamines may be addictive like many other stimulants.",
+     "sha": "c7d2ba1ab015ebd3"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  },
+  {
+   "try": 2,
+   "part": "how3",
+   "text": "AMT may react with certain medicines and foods, which can cause a dangerous rise in blood pressure.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "frank_tryptamines",
+     "where": "Mixing tryptamines with other drugs / Physical health risks",
+     "quote": "There is a small possibility that the tryptamine AMT may react with certain medicines and some foods (like certain wines and cheeses, or with Bovril or Marmite). This can cause a dangerous rise in blood pressure.",
+     "sha": "3a16d75fa05d4e70"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 8 words of the short answer (“can cause a dangerous rise in blood pressure”): each line of How adds something the sho"
+  },
+  {
+   "try": 3,
+   "part": "but",
+   "text": "The harms of emerging recreational drugs are not fully documented, so the specific risks of AMT are not fully known.",
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "hill_2011",
+     "where": "Summary",
+     "quote": "The harms associated with emerging recreational drugs are not fully documented, although it is clear that they are not without risk.",
+     "sha": "b92dcde2549bf2f5"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage says harms associated with emerging recreational drugs are not fully documented, but it does not identify AMT or state that AMT's specific risks are not fully known."
+  },
+  {
+   "try": 3,
+   "part": "how3",
+   "text": "There is a small possibility that AMT may react with certain medicines and foods, which can cause a dangerous rise in blood pressure.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "frank_tryptamines",
+     "where": "Mixing tryptamines with other drugs / Physical health risks",
+     "quote": "There is a small possibility that the tryptamine AMT may react with certain medicines and some foods (like certain wines and cheeses, or with Bovril or Marmite). This can cause a dangerous rise in blood pressure.",
+     "sha": "3a16d75fa05d4e70"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage specifies certain medicines and some foods; the sentence does not preserve the narrowing to some foods."
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.4184,
+   "but": 0.0208,
+   "how1": 0.6016,
+   "how2": 0.9398,
+   "how3": 0.9582,
+   "how4": 0.4809
+  },
+  "scores_quotes_alone": {
+   "short": 0.3589,
+   "but": 0.0398,
+   "how1": 0.0202,
+   "how2": 0.7562,
+   "how3": 0.7301,
+   "how4": 0.8049
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "AMT is a hallucinogen with some stimulant effects. It may be addictive like other stimulants and can cause a dangerous rise in blood pressure with certain foods or medicines.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "frank_tryptamines",
+       "where": "Top of the page",
+       "quote": "A family of drugs that share a similar chemical structure and can produce hallucinations These drugs appear to be no longer widely used",
+       "sha": "178f38545de26c3d"
+      },
+      {
+       "label": "F2",
+       "ref": "frank_tryptamines",
+       "where": "Mixing tryptamines with other drugs / Can you get addicted?",
+       "quote": "we also know that some tryptamines, such as AMT, have some stimulant effects, so it is possible that these tryptamines may be addictive like many other stimulants.",
+       "sha": "c7d2ba1ab015ebd3"
+      },
+      {
+       "label": "F1",
+       "ref": "frank_tryptamines",
+       "where": "Mixing tryptamines with other drugs / Physical health risks",
+       "quote": "There is a small possibility that the tryptamine AMT may react with certain medicines and some foods (like certain wines and cheeses, or with Bovril or Marmite). This can cause a dangerous rise in blood pressure.",
+       "sha": "3a16d75fa05d4e70"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "The harms of emerging recreational drugs are not fully documented, although they are not without risk.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "hill_2011",
+       "where": "Summary",
+       "quote": "The harms associated with emerging recreational drugs are not fully documented, although it is clear that they are not without risk.",
+       "sha": "b92dcde2549bf2f5"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (Sentence 1 directly describes AMT and its risks. Sentence 2 limits claims about emerging recreational drugs generally, not specifically about AMT.)"
+    },
+    {
+     "part": "how1",
+     "text": "AMT belongs to a family of drugs with a similar chemical structure that can produce hallucinations.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "frank_tryptamines",
+       "where": "Top of the page",
+       "quote": "A family of drugs that share a similar chemical structure and can produce hallucinations These drugs appear to be no longer widely used",
+       "sha": "178f38545de26c3d"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "Tryptamines act at multiple central nervous system receptor sites, with patterns of effects varying between agents.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "hill_2011",
+       "where": "Summary",
+       "quote": "A comprehensive review of the published literature was performed using PUBMED and Medline databases, together with additional non-peer reviewed information sources, including books, media reports, government publications and internet resources, including drug user web forums.",
+       "sha": "c2aa1c029c4cf5e1"
+      },
+      {
+       "label": "F5",
+       "ref": "hill_2011",
+       "where": "Summary",
+       "quote": "Piperazines, phenethylamines, tryptamines and piperidines have actions at multiple central nervous system (CNS) receptor sites, with patterns of effects varying between agents.",
+       "sha": "34bf0be033cb2a6c"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "AMT is a hallucinogen with some stimulant effects. It may be addictive like other stimulants and can cause a dangerous rise in blood pressure if it reacts with certain medicines or foods.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "frank_tryptamines",
+       "where": "Top of the page",
+       "quote": "A family of drugs that share a similar chemical structure and can produce hallucinations These drugs appear to be no longer widely used",
+       "sha": "178f38545de26c3d"
+      },
+      {
+       "label": "F2",
+       "ref": "frank_tryptamines",
+       "where": "Mixing tryptamines with other drugs / Can you get addicted?",
+       "quote": "we also know that some tryptamines, such as AMT, have some stimulant effects, so it is possible that these tryptamines may be addictive like many other stimulants.",
+       "sha": "c7d2ba1ab015ebd3"
+      },
+      {
+       "label": "F1",
+       "ref": "frank_tryptamines",
+       "where": "Mixing tryptamines with other drugs / Physical health risks",
+       "quote": "There is a small possibility that the tryptamine AMT may react with certain medicines and some foods (like certain wines and cheeses, or with Bovril or Marmite). This can cause a dangerous rise in blood pressure.",
+       "sha": "3a16d75fa05d4e70"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages say the tryptamine family can produce hallucinations, but do not state that AMT itself is a hallucinogen."
+    },
+    {
+     "part": "but",
+     "text": "The harms of emerging recreational drugs are not fully documented, so the specific risks of AMT are not fully known.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "hill_2011",
+       "where": "Summary",
+       "quote": "The harms associated with emerging recreational drugs are not fully documented, although it is clear that they are not without risk.",
+       "sha": "b92dcde2549bf2f5"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says harms associated with emerging recreational drugs are not fully documented, but does not identify AMT or say its specific risks are not fully known."
+    },
+    {
+     "part": "how1",
+     "text": "AMT belongs to a family of drugs that share a similar chemical structure and can produce hallucinations.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "frank_tryptamines",
+       "where": "Top of the page",
+       "quote": "A family of drugs that share a similar chemical structure and can produce hallucinations These drugs appear to be no longer widely used",
+       "sha": "178f38545de26c3d"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "Tryptamines act at multiple central nervous system receptor sites, with patterns of effects varying between agents.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "hill_2011",
+       "where": "Summary",
+       "quote": "A comprehensive review of the published literature was performed using PUBMED and Medline databases, together with additional non-peer reviewed information sources, including books, media reports, government publications and internet resources, including drug user web forums.",
+       "sha": "c2aa1c029c4cf5e1"
+      },
+      {
+       "label": "F5",
+       "ref": "hill_2011",
+       "where": "Summary",
+       "quote": "Piperazines, phenethylamines, tryptamines and piperidines have actions at multiple central nervous system (CNS) receptor sites, with patterns of effects varying between agents.",
+       "sha": "34bf0be033cb2a6c"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "with_checked": {
+  "differs": [],
+  "same": []
+ },
  "place": {
   "home": "new:Other tryptamines (4-AcO-DMT, 4-HO-MET, DPT)",
   "also": [],
