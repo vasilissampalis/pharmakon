@@ -15,45 +15,42 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-20",
+  "on": "2026-11-30",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "groq:openai/gpt-oss-120b",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
-   "writer_2": "groq:qwen/qwen3.8-27b",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "gemini:gemma-4-31b-it",
-   "writer_first": "gemini:gemma-4-26b-a4b-it"
+   "reader": "gemini:gemma-4-31b-it",
+   "writer": "openrouter:anthropic/claude-haiku-5.5",
+   "checker": "openrouter:openai/gpt-6-luna",
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "openrouter:openai/gpt-oss-120b",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "44824634628",
+  "run": "46421625544",
   "read_by": {
    "gemini-3.5-flash-lite": 2,
-   "gemma-4-31b-it": 1
+   "gemini-3.1-flash-lite": 2,
+   "gpt-oss-20b": 1
   },
-  "read_seconds": 100,
+  "read_seconds": 8,
   "from": {
    "papers": 1,
    "summaries": 0,
-   "official": 0
+   "official": 1
   },
   "neurons": 0.0,
-  "seconds": 248
+  "seconds": 59
  },
- "status": "none",
- "why": "the second reader did not accept the answer",
+ "status": "published",
+ "why": "passed every gate",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
-  "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "1 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 official page(s), 0 paper(s) read in summary only",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9180) gemma-4-26b-a4b-it gave no answer in the form asked for: qwen3.8-27b wrote from there.",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.90, but 0.98, how1 0.81, how2 0.97",
-  "check": "short: NOT accepted: The clause \"It can be.\" is not stated in the passage.; but: NOT accepted: it is about something else than the short answer; how1: accepted; how2: accepted"
+  "read": "4 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “It can be. A 2025 review says smart drug use can be linked to addictive behavior.”: The clause \"It can be.\" is not stated in the passage. | the But “There is a lack of recent, detailed data on how many people use these drugs and what effects they have.”: it is about something else ",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how1: it repeats 17 words of the short answer (“some nootropic drugs raise levels of dopamine a brain”): each line of How adds som)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.95, but 0.01, how2 0.62, how3 0.76",
+  "check": "every sentence kept was accepted by the second reader (openrouter:openai/gpt-6-luna); 1 How-do-we-know line(s) dropped; it also found that the short answer answers the question and that the But is about that answer",
+  "but": "the writer's But was not accepted (our own checker does not find it in the words it rests on (0.01): say only what those words say, in their own measure): the code wrote the But itself, from what this answer rests on",
+  "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
   {
@@ -106,10 +103,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-20",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-20"
+      "checked_on": "2026-11-30"
      }
     },
     "volume": "14",
@@ -133,15 +130,15 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "This study reviews the clinical issues around popular nootropics and other substances used for this purpose.",
-    "text": "a narrative overview reviewing clinical issues around popular nootropics and other substances used for cognitive enhancement"
+    "text": "a narrative overview of nootropics and smart drugs"
    },
    "findings": [
     {
      "passage": 46,
      "where": "4. Discussion",
      "quote": "Furthermore, smart drugs’ use can be associated with paradoxical short- and long-term cognitive decline and addictive behavior.",
-     "text": "Smart drugs' use can be associated with addictive behavior.",
-     "id": "F1",
+     "text": "The use of smart drugs can be associated with addictive behavior and paradoxical short- and long-term cognitive decline.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
@@ -150,17 +147,154 @@
      "passage": 1,
      "where": "Abstract",
      "quote": "There is also a lack of recent, detailed data on how many people are using these drugs and what effects they’re having.",
-     "text": "There is a lack of recent, detailed data on how many people are using these drugs and what effects they are having.",
+     "text": "There is a lack of recent, detailed data regarding the number of people using these drugs and their effects.",
      "id": "L1",
      "second_hand": ""
     }
    ],
-   "tag": "A"
+   "tag": "B"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "adf_cognitive-enhancers",
+    "type": "webpage",
+    "title": "Nootropics",
+    "author": [
+     {
+      "literal": "Alcohol and Drug Foundation"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       5,
+       18
+      ]
+     ]
+    },
+    "URL": "https://adf.org.au/drug-facts/cognitive-enhancers/",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       11,
+       30
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-11-30"
+    }
+   },
+   "title": "Nootropics",
+   "year": 2025,
+   "kind": "official",
+   "people": true,
+   "near": 0.707,
+   "name": "Alcohol and Drug Foundation",
+   "short": "Australia's Alcohol and Drug Foundation",
+   "tier": 2,
+   "address": "https://adf.org.au/drug-facts/cognitive-enhancers/",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 4,
+     "where": "How do they work?",
+     "quote": "Some drugs increase the amount of certain chemicals (neurotransmitters) such as dopamine, which are released in the part of the brain associated with dependence.",
+     "text": "Some nootropic drugs increase the levels of neurotransmitters like dopamine, which are released in the area of the brain linked to dependence.",
+     "id": "F4",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "C"
   }
  ],
- "parts": [],
+ "parts": [
+  {
+   "part": "short",
+   "text": "Sometimes. Some nootropic drugs raise levels of dopamine, a brain chemical released in the area linked to dependence. Use of smart drugs can be associated with addictive behavior.",
+   "uses": [
+    "F4",
+    "F3"
+   ],
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "adf_cognitive-enhancers",
+     "where": "How do they work?",
+     "quote": "Some drugs increase the amount of certain chemicals (neurotransmitters) such as dopamine, which are released in the part of the brain associated with dependence.",
+     "sha": "b7d7478f0d628e83"
+    },
+    {
+     "label": "F3",
+     "ref": "schifano_2025",
+     "where": "4. Discussion",
+     "quote": "Furthermore, smart drugs’ use can be associated with paradoxical short- and long-term cognitive decline and addictive behavior.",
+     "sha": "17f584df328a9c03"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "This rests on 1 review and 1 official page.",
+   "uses": [
+    "DB",
+    "F4"
+   ],
+   "fixed": true,
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "schifano_2025",
+     "where": "Abstract",
+     "quote": "This study reviews the clinical issues around popular nootropics and other substances used for this purpose.",
+     "sha": "005e6eeab2adfea2"
+    },
+    {
+     "label": "F4",
+     "ref": "adf_cognitive-enhancers",
+     "where": "How do they work?",
+     "quote": "Some drugs increase the amount of certain chemicals (neurotransmitters) such as dopamine, which are released in the part of the brain associated with dependence.",
+     "sha": "b7d7478f0d628e83"
+    }
+   ]
+  },
+  {
+   "part": "how2",
+   "text": "A narrative review of nootropics and smart drugs reported that their use can be associated with addictive behavior, and with cognitive decline in both the short and long term.",
+   "uses": [
+    "DB",
+    "F3"
+   ],
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "schifano_2025",
+     "where": "Abstract",
+     "quote": "This study reviews the clinical issues around popular nootropics and other substances used for this purpose.",
+     "sha": "005e6eeab2adfea2"
+    },
+    {
+     "label": "F3",
+     "ref": "schifano_2025",
+     "where": "4. Discussion",
+     "quote": "Furthermore, smart drugs’ use can be associated with paradoxical short- and long-term cognitive decline and addictive behavior.",
+     "sha": "17f584df328a9c03"
+    }
+   ],
+   "quote": "drugs' use can be associated with paradoxical short- and long-term cognitive decline and addictive behavior",
+   "quote_ref": "schifano_2025"
+  }
+ ],
  "complete": false,
- "missing": "",
+ "missing": "whether all nootropics are addictive, and how use leads to addiction",
  "wanted": [
   {
    "doi": "10.1055/s-2007-1014678",
@@ -185,7 +319,16 @@
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-20",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "Nootropics as Cognitive Enhancers: Types, Dosage and Side Effects of Smart Drugs",
@@ -200,9 +343,15 @@
    "read": "full",
    "kind": "other",
    "at": "10.1007/s12603-022-1741-8",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "Experimental study on Drosophila melanogaster",
+     "quote": "Effects of Atomoxetine Hydrochloride on Regulation of Lifespan in Drosophila Model",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "Establishing Natural Nootropics: Recent Molecular Enhancement Influenced by Natural Nootropic",
@@ -219,52 +368,283 @@
    "at": "10.3390/biology14091244",
    "kept": 1,
    "thrown": []
+  },
+  {
+   "title": "Nootropics",
+   "read": "page",
+   "kind": "official",
+   "at": "https://adf.org.au/drug-facts/cognitive-enhancers/",
+   "kept": 1,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "There is significant uncertainty regarding the side effects of long-term nootropic use because research is currently limited.",
+     "quote": "Research into nootropics is still limited which means there is a lot of uncertainty about the side effects the drugs may cause if used on an ongoing basis.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   }
  ],
  "plan": {
   "short": [
-   "F1"
+   "F4",
+   "F3"
   ],
-  "direct": "It can",
+  "direct": "Sometimes",
   "but": [
-   "L1"
+   "F2"
   ],
   "how": [
    [
-    "DA",
-    "F1"
+    "F4"
+   ],
+   [
+    "DB",
+    "F3"
+   ],
+   [
+    "F1",
+    "F2"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "exact prevalence and which specific nootropics are addictive"
  },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how1",
+   "text": "Some nootropic drugs increase levels of chemicals like dopamine, which are released in the part of the brain linked to dependence.",
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "adf_cognitive-enhancers",
+     "where": "How do they work?",
+     "quote": "Some drugs increase the amount of certain chemicals (neurotransmitters) such as dopamine, which are released in the part of the brain associated with dependence.",
+     "sha": "b7d7478f0d628e83"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 10 words of the short answer (“released in the part of the brain linked to”): each line of How adds something the short answer does not already say"
+  },
+  {
+   "try": 1,
+   "part": "how2",
+   "text": "A narrative overview of nootropics and smart drugs reports that smart drug use can be associated with addictive behavior and with paradoxical short- and long-term cognitive decline.",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "schifano_2025",
+     "where": "Abstract",
+     "quote": "This study reviews the clinical issues around popular nootropics and other substances used for this purpose.",
+     "sha": "005e6eeab2adfea2"
+    },
+    {
+     "label": "F3",
+     "ref": "schifano_2025",
+     "where": "4. Discussion",
+     "quote": "Furthermore, smart drugs’ use can be associated with paradoxical short- and long-term cognitive decline and addictive behavior.",
+     "sha": "17f584df328a9c03"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 9 words of the short answer (“smart drug use can be associated with addictive behavior”): each line of How adds something the short answer does not already say"
+  },
+  {
+   "try": 2,
+   "part": "how1",
+   "text": "Some nootropic drugs increase levels of dopamine, a brain chemical released in the part of the brain linked to dependence.",
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "adf_cognitive-enhancers",
+     "where": "How do they work?",
+     "quote": "Some drugs increase the amount of certain chemicals (neurotransmitters) such as dopamine, which are released in the part of the brain associated with dependence.",
+     "sha": "b7d7478f0d628e83"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 9 words of the short answer (“levels of dopamine a brain chemical released in the”): each line of How adds something "
+  },
+  {
+   "try": 2,
+   "part": "how2",
+   "text": "A review of nootropics and smart drugs found that smart drug use can be associated with addictive behavior and with cognitive decline, both short term and long term.",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "schifano_2025",
+     "where": "Abstract",
+     "quote": "This study reviews the clinical issues around popular nootropics and other substances used for this purpose.",
+     "sha": "005e6eeab2adfea2"
+    },
+    {
+     "label": "F3",
+     "ref": "schifano_2025",
+     "where": "4. Discussion",
+     "quote": "Furthermore, smart drugs’ use can be associated with paradoxical short- and long-term cognitive decline and addictive behavior.",
+     "sha": "17f584df328a9c03"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 9 words of the short answer (“smart drug use can be associated with addictive behavior”): each line of How adds something the short answer does not already say"
+  },
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "Some nootropic drugs raise levels of dopamine, a brain chemical released in the area linked to dependence.",
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "adf_cognitive-enhancers",
+     "where": "How do they work?",
+     "quote": "Some drugs increase the amount of certain chemicals (neurotransmitters) such as dopamine, which are released in the part of the brain associated with dependence.",
+     "sha": "b7d7478f0d628e83"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 17 words of the short answer (“some nootropic drugs raise levels of dopamine a brain”): each line of How adds somethi"
+  },
+  {
+   "try": 3,
+   "part": "but",
+   "text": "The no-addiction description covers only atomoxetine, a non-central nervous system stimulant nootropic, so it does not settle the question for other nootropics.",
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "shen_2022",
+     "where": "Discussion › Highlights",
+     "quote": "Atomoxetine (ATX) is a non-central nervous system stimulant nootropic but with no addiction potential",
+     "sha": "355932dc3781d142"
+    }
+   ],
+   "by": "our own checker",
+   "said": "our own checker does not find it in the words it rests on (0.01): say only what those words say, in their own measure"
+  },
+  {
+   "try": 3,
+   "part": "how3",
+   "text": "In a study using fruit flies, some nootropic stimulants were described as very likely to lead to addiction, while atomoxetine, a non-stimulant, was described as having no addiction potential.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "shen_2022",
+     "where": "Abstract",
+     "quote": "some of the nootropics are central nervous system stimulants which are very likely to lead to addiction or complications such as vomiting and dizziness.",
+     "sha": "1269b3a4dfe7f0b0"
+    },
+    {
+     "label": "F2",
+     "ref": "shen_2022",
+     "where": "Discussion › Highlights",
+     "quote": "Atomoxetine (ATX) is a non-central nervous system stimulant nootropic but with no addiction potential",
+     "sha": "355932dc3781d142"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage describes atomoxetine as a non-central nervous system stimulant, not simply as a non-stimulant."
+  }
+ ],
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.9018,
-   "but": 0.9813,
-   "how1": 0.8093,
-   "how2": 0.9684
+   "short": 0.9467,
+   "but": 0.013,
+   "how2": 0.6232,
+   "how3": 0.7616
   },
   "scores_quotes_alone": {
-   "short": 0.813,
-   "but": 0.6774,
-   "how1": 0.3357,
-   "how2": 0.9758
+   "short": 0.7463,
+   "but": 0.0448,
+   "how2": 0.8642,
+   "how3": 0.0302
   }
  },
  "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Sometimes. Some nootropics are stimulants that raise levels of dopamine, a chemical released in the part of the brain linked to dependence, and smart drug use can be associated with addictive behavior.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "adf_cognitive-enhancers",
+       "where": "How do they work?",
+       "quote": "Some drugs increase the amount of certain chemicals (neurotransmitters) such as dopamine, which are released in the part of the brain associated with dependence.",
+       "sha": "b7d7478f0d628e83"
+      },
+      {
+       "label": "F3",
+       "ref": "schifano_2025",
+       "where": "4. Discussion",
+       "quote": "Furthermore, smart drugs’ use can be associated with paradoxical short- and long-term cognitive decline and addictive behavior.",
+       "sha": "17f584df328a9c03"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages do not say that the nootropics that raise dopamine are stimulants. The review says smart-drug use can be associated with addictive behavior, not that nootropics are sometimes addictive."
+    },
+    {
+     "part": "but",
+     "text": "The only item saying a nootropic has no addiction potential covers one drug, atomoxetine, so it does not speak for nootropics in general.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "shen_2022",
+       "where": "Discussion › Highlights",
+       "quote": "Atomoxetine (ATX) is a non-central nervous system stimulant nootropic but with no addiction potential",
+       "sha": "355932dc3781d142"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says atomoxetine has no addiction potential, but it does not establish that this is the only item making that claim."
+    },
+    {
+     "part": "how3",
+     "text": "Some nootropics are central nervous system stimulants that are very likely to lead to addiction, while atomoxetine, a non-stimulant nootropic, has no addiction potential.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "shen_2022",
+       "where": "Abstract",
+       "quote": "some of the nootropics are central nervous system stimulants which are very likely to lead to addiction or complications such as vomiting and dizziness.",
+       "sha": "1269b3a4dfe7f0b0"
+      },
+      {
+       "label": "F2",
+       "ref": "shen_2022",
+       "where": "Discussion › Highlights",
+       "quote": "Atomoxetine (ATX) is a non-central nervous system stimulant nootropic but with no addiction potential",
+       "sha": "355932dc3781d142"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
   {
    "try": 2,
    "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "It can be. A 2025 review says smart drug use can be linked to addictive behavior.",
+     "text": "Sometimes. Some nootropic drugs raise levels of dopamine, a brain chemical released in the area linked to dependence. Smart drug use can be associated with addictive behavior.",
      "rests_on": [
       {
-       "label": "F1",
+       "label": "F4",
+       "ref": "adf_cognitive-enhancers",
+       "where": "How do they work?",
+       "quote": "Some drugs increase the amount of certain chemicals (neurotransmitters) such as dopamine, which are released in the part of the brain associated with dependence.",
+       "sha": "b7d7478f0d628e83"
+      },
+      {
+       "label": "F3",
        "ref": "schifano_2025",
        "where": "4. Discussion",
        "quote": "Furthermore, smart drugs’ use can be associated with paradoxical short- and long-term cognitive decline and addictive behavior.",
@@ -275,110 +655,37 @@
     },
     {
      "part": "but",
-     "text": "There is a lack of recent, detailed data on how many people use these drugs and what effects they have.",
+     "text": "The only item that calls a nootropic free of addiction potential names one drug, atomoxetine, a non-stimulant nootropic.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "schifano_2025",
-       "where": "Abstract",
-       "quote": "There is also a lack of recent, detailed data on how many people are using these drugs and what effects they’re having.",
-       "sha": "005e6eeab2adfea2"
+       "label": "F2",
+       "ref": "shen_2022",
+       "where": "Discussion › Highlights",
+       "quote": "Atomoxetine (ATX) is a non-central nervous system stimulant nootropic but with no addiction potential",
+       "sha": "355932dc3781d142"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it is about something else than the short answer"
+     "said": "The passage identifies atomoxetine as having no addiction potential, but does not establish that it is the only item to do so."
     },
     {
-     "part": "how1",
-     "text": "A 2025 narrative overview reviewed clinical issues around popular nootropics and other substances used for cognitive enhancement.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "schifano_2025",
-       "where": "Abstract",
-       "quote": "This study reviews the clinical issues around popular nootropics and other substances used for this purpose.",
-       "sha": "005e6eeab2adfea2"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "The review notes that smart drug use can be associated with addictive behavior and cognitive decline.",
+     "part": "how3",
+     "text": "In a fruit fly study, some nootropic stimulants were described as very likely to lead to addiction, and atomoxetine as a non-stimulant with no addiction potential.",
      "rests_on": [
       {
        "label": "F1",
-       "ref": "schifano_2025",
-       "where": "4. Discussion",
-       "quote": "Furthermore, smart drugs’ use can be associated with paradoxical short- and long-term cognitive decline and addictive behavior.",
-       "sha": "17f584df328a9c03"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "It can be. A 2025 review says smart drug use can be linked to addictive behavior.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "schifano_2025",
-       "where": "4. Discussion",
-       "quote": "Furthermore, smart drugs’ use can be associated with paradoxical short- and long-term cognitive decline and addictive behavior.",
-       "sha": "17f584df328a9c03"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The clause \"It can be.\" is not stated in the passage."
-    },
-    {
-     "part": "but",
-     "text": "There is a lack of recent, detailed data on how many people use these drugs and what effects they have.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "schifano_2025",
+       "ref": "shen_2022",
        "where": "Abstract",
-       "quote": "There is also a lack of recent, detailed data on how many people are using these drugs and what effects they’re having.",
-       "sha": "005e6eeab2adfea2"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer"
-    },
-    {
-     "part": "how1",
-     "text": "A 2025 narrative overview reviewed clinical issues around popular nootropics and other substances used for cognitive enhancement.",
-     "rests_on": [
+       "quote": "some of the nootropics are central nervous system stimulants which are very likely to lead to addiction or complications such as vomiting and dizziness.",
+       "sha": "1269b3a4dfe7f0b0"
+      },
       {
-       "label": "DA",
-       "ref": "schifano_2025",
-       "where": "Abstract",
-       "quote": "This study reviews the clinical issues around popular nootropics and other substances used for this purpose.",
-       "sha": "005e6eeab2adfea2"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "The review notes that smart drug use can be associated with addictive behavior and cognitive decline.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "schifano_2025",
-       "where": "4. Discussion",
-       "quote": "Furthermore, smart drugs’ use can be associated with paradoxical short- and long-term cognitive decline and addictive behavior.",
-       "sha": "17f584df328a9c03"
+       "label": "F2",
+       "ref": "shen_2022",
+       "where": "Discussion › Highlights",
+       "quote": "Atomoxetine (ATX) is a non-central nervous system stimulant nootropic but with no addiction potential",
+       "sha": "355932dc3781d142"
       }
      ],
      "ok": true
@@ -386,6 +693,10 @@
    ]
   }
  ],
+ "with_checked": {
+  "differs": [],
+  "same": []
+ },
  "place": {
   "home": "new:Nootropics and supplements",
   "also": [],
