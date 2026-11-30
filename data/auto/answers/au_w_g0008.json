@@ -15,37 +15,39 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-21",
+  "on": "2026-11-30",
   "models": {
-   "reader": "gemini:gemini-3.1-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "gemini:gemini-3.5-flash-lite",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.6-flash",
-   "team": "team L",
-   "reader_2": "groq:openai/gpt-oss-20b",
-   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "openrouter:anthropic/claude-haiku-5.5",
+   "checker": "openrouter:openai/gpt-6-luna",
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "openrouter:openai/gpt-oss-120b",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
    "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "44892722568",
-  "read_seconds": 100,
+  "run": "46427874463",
+  "read_seconds": 20,
   "from": {
-   "papers": 1,
+   "papers": 2,
    "summaries": 0,
-   "official": 0
+   "official": 1
   },
   "neurons": 0.0,
-  "seconds": 145
+  "seconds": 104
  },
- "status": "none",
- "why": "the second reader did not accept the answer",
+ "status": "published",
+ "why": "passed every gate",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
-  "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "3 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 official page(s), 0 paper(s) read in summary only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.76, but 0.98, how1 0.01, how2 0.96",
-  "check": "short: NOT accepted: it does not answer the question itself (Sentence 1 does not answer the question about how long NBOMes stay in the body, and sentence 2 is not a limit or doubt about sentence 1.); but: NOT accepted: it is about something else than the short answer (Sentence 1 does not answer the question about how long NBOMes stay in the body, and sentence 2 is not a limit or doubt about sentence 1.); how1: NOT accepted: The text is an excerpt from a review, but the abstract does not state it is a review of research on detection in biological materials.; how2: accepted"
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
+  "read": "5 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “It can be found in biological materials using sensitive and specific analytical methods.”: it does not answer the question itself (Sentence 1 does not answer the question about how long NBOMes stay in the body, and sentence 2 is not a limit or doubt about sentence 1.) | the But “On",
+  "rules": "broken at try 1: how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how2: it repeats 8 words of the short answer (“are generally higher in urine than in blood”): each line of How adds something the short answer does not already say; short: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself; written again, then nothing against it",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.80, but 0.01, how1 0.56, how2 0.49, how3 0.84",
+  "check": "every sentence kept was accepted by the second reader (openrouter:openai/gpt-6-luna); 1 How-do-we-know line(s) dropped",
+  "but": "the writer's But was not accepted (The passage says 25C-NBOMe is incompletely characterized, but does not establish that this is the same limit described in sentence 1 or that other NBOMe compoun): the code wrote the But itself, from what this answer rests on",
+  "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
   {
@@ -82,10 +84,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-21",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-21"
+      "checked_on": "2026-11-30"
      }
     },
     "volume": "14",
@@ -107,31 +109,31 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "Recently, a new class of psychedelic compounds named NBOMe (or 25X-NBOMe) has appeared on the illegal drug market. NBOMes are analogs of the 2C family of phenethylamine drugs",
-    "text": "A review of research on NBOMe compounds, their pharmacology, and methods for their detection in biological materials."
+    "quote": "Recently, a new class of psychedelic compounds named NBOMe (or 25X-NBOMe) has appeared on the illegal drug market.",
+    "text": "a research paper reviewing NBOMe compounds, their effects, detection methods, and available forms"
    },
    "findings": [
     {
      "passage": 34,
      "where": "Detection and Identification of NBOMes and Their Metabolites in Biological Materials",
-     "quote": "only sensitive and specific analytical methods can be used for the detection, identification, and determination of NBOMes in biological materials.",
-     "text": "Only sensitive and specific analytical methods can be used to detect, identify, and determine NBOMes in biological materials.",
+     "quote": "resulting biological fluid concentrations tend to be very low, ranging from about 0.1 ng/mL to several ng/mL in blood and up to several dozen ng/mL in urine.",
+     "text": "Biological fluid concentrations tend to range from about 0.1 ng/mL to several ng/mL in blood and up to several dozen ng/mL in urine.",
      "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 34,
      "where": "Detection and Identification of NBOMes and Their Metabolites in Biological Materials",
-     "quote": "the resulting biological fluid concentrations tend to be very low, ranging from about 0.1 ng/mL to several ng/mL in blood and up to several dozen ng/mL in urine.",
-     "text": "Biological fluid concentrations of NBOMes are very low, ranging from about 0.1 ng/mL to several ng/mL in blood and up to several dozen ng/mL in urine.",
+     "quote": "Although the compounds are generally present at higher concentrations in urine than in blood, detection methods should be targeted to the metabolites rather than the parent compounds.",
+     "text": "Compounds are generally present at higher concentrations in urine than in blood, and detection methods should be targeted to the metabolites rather than the parent compounds.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 34,
+     "passage": 36,
      "where": "Detection and Identification of NBOMes and Their Metabolites in Biological Materials",
-     "quote": "Although the compounds are generally present at higher concentrations in urine than in blood, detection methods should be targeted to the metabolites rather than the parent compounds.",
-     "text": "NBOMes are generally present at higher concentrations in urine than in blood, and detection methods should target metabolites rather than the parent compounds.",
+     "quote": "The approach allowed the detection of these analytes down to concentrations of 0.1 ng/mL.",
+     "text": "An analytical approach allowed the detection of these analytes down to concentrations of 0.1 ng/mL in blood plasma.",
      "id": "F3",
      "second_hand": ""
     }
@@ -140,18 +142,294 @@
     {
      "passage": 36,
      "where": "Detection and Identification of NBOMes and Their Metabolites in Biological Materials",
-     "quote": "only a few screening methods covering more than one or two NBOMe compounds have been published.",
-     "text": "Only a few screening methods that cover more than one or two NBOMe compounds have been published.",
+     "quote": "Although many methods have been developed for the detection of NBOMe analogs in biological materials, both in metabolic studies and authentic forensic sample analyses, only a few screening methods covering more than one or two NBOMe compounds have been published.",
+     "text": "Only a few screening methods covering more than one or two NBOMe compounds have been published.",
      "id": "L1",
      "second_hand": ""
     }
    ],
    "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "bersani_2014",
+    "type": "article-journal",
+    "title": "25C-NBOMe: Preliminary data on pharmacology, psychoactive effects, and toxicity of a New potent and dangerous hallucinogenic drug",
+    "author": [
+     {
+      "family": "Bersani",
+      "given": "Francesco Saverio"
+     },
+     {
+      "family": "Corazza",
+      "given": "Ornella"
+     },
+     {
+      "family": "Albano",
+      "given": "Gabriella"
+     },
+     {
+      "family": "Valeriani",
+      "given": "Giuseppe"
+     },
+     {
+      "family": "Santacroce",
+      "given": "Rita"
+     },
+     {
+      "family": "Bolzan Mariotti Posocco",
+      "given": "Flaminia"
+     },
+     {
+      "family": "Cinosi",
+      "given": "Eduardo"
+     },
+     {
+      "family": "Simonato",
+      "given": "Pierluigi"
+     },
+     {
+      "family": "Martinotti",
+      "given": "Giovanni"
+     },
+     {
+      "family": "Bersani",
+      "given": "Giuseppe"
+     },
+     {
+      "family": "Schifano",
+      "given": "Fabrizio"
+     }
+    ],
+    "container-title": "BioMed Research International",
+    "issued": {
+     "date-parts": [
+      [
+       2014
+      ]
+     ]
+    },
+    "DOI": "10.1155/2014/734749",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-11-30",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-11-30"
+     }
+    },
+    "volume": "2014",
+    "page": "1-6",
+    "PMCID": "PMC4106087"
+   },
+   "doi": "10.1155/2014/734749",
+   "pmcid": "PMC4106087",
+   "title": "25C-NBOMe: preliminary data on pharmacology, psychoactive effects, and toxicity of a new potent and dangerous hallucinogenic drug",
+   "year": 2014,
+   "journal": "BioMed research international",
+   "kind": "review",
+   "people": false,
+   "near": 0.583,
+   "money": [],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "A systematic analysis of the scientific literature and a qualitative assessment of online and media resources (e.g., e-newsgroups, chat-rooms, and e-newsletters) in 10 languages were carried out.",
+    "text": "systematic analysis of the scientific literature and qualitative assessment of online and media resources"
+   },
+   "findings": [
+    {
+     "passage": 38,
+     "where": "4. Discussion",
+     "quote": "The 25C-NBOMe incompletely characterized profile and the lack of routine toxicological screening tests in many laboratories make the substance hardly identifiable.",
+     "text": "The lack of routine toxicological screening tests in many laboratories makes the substance hardly identifiable.",
+     "id": "F4",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 33,
+     "where": "4. Discussion",
+     "quote": "Scientific literature on pharmacology and effects of 25C-NBOMe is limited.",
+     "text": "Scientific literature on the pharmacology and effects of 25C-NBOMe is limited.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
+   "tag": "B"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "adf_nbomes",
+    "type": "webpage",
+    "title": "NBOMes",
+    "author": [
+     {
+      "literal": "Alcohol and Drug Foundation"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       5,
+       18
+      ]
+     ]
+    },
+    "URL": "https://adf.org.au/drug-facts/nbomes/",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       11,
+       30
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-11-30"
+    }
+   },
+   "title": "NBOMes",
+   "year": 2025,
+   "kind": "official",
+   "people": true,
+   "near": 0.746,
+   "name": "Alcohol and Drug Foundation",
+   "short": "Australia's Alcohol and Drug Foundation",
+   "tier": 2,
+   "address": "https://adf.org.au/drug-facts/nbomes/",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 7,
+     "where": "Effects of NBOMes / Onset and duration of effects",
+     "quote": "If taken by mouth: effects peak after about 2 hours and can last 3 to 13 hours. If snorted: effects peak after about 20 to 45 minutes and can last 3 to 13 hours.",
+     "text": "If taken by mouth, effects can last 3 to 13 hours, and if snorted, effects can also last 3 to 13 hours.",
+     "id": "F5",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "C"
   }
  ],
- "parts": [],
+ "parts": [
+  {
+   "part": "short",
+   "text": "Sometimes a test can find them, but the items do not say how long NBOMes stay in the body. Effects can last 3 to 13 hours, and the compounds are generally found at higher levels in urine than in blood.",
+   "uses": [
+    "F5",
+    "F2"
+   ],
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "adf_nbomes",
+     "where": "Effects of NBOMes / Onset and duration of effects",
+     "quote": "If taken by mouth: effects peak after about 2 hours and can last 3 to 13 hours. If snorted: effects peak after about 20 to 45 minutes and can last 3 to 13 hours.",
+     "sha": "7e72d81e3bbaea3e"
+    },
+    {
+     "label": "F2",
+     "ref": "zawilska_2020",
+     "where": "Detection and Identification of NBOMes and Their Metabolites in Biological Materials",
+     "quote": "Although the compounds are generally present at higher concentrations in urine than in blood, detection methods should be targeted to the metabolites rather than the parent compounds.",
+     "sha": "d1865933298a97ec"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "This rests on 2 reviews and 1 official page.",
+   "uses": [
+    "DA",
+    "DB",
+    "F5"
+   ],
+   "fixed": true,
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "zawilska_2020",
+     "where": "Abstract",
+     "quote": "Recently, a new class of psychedelic compounds named NBOMe (or 25X-NBOMe) has appeared on the illegal drug market.",
+     "sha": "fa3fa31f73c04eda"
+    },
+    {
+     "label": "DB",
+     "ref": "bersani_2014",
+     "where": "Abstract",
+     "quote": "A systematic analysis of the scientific literature and a qualitative assessment of online and media resources (e.g., e-newsgroups, chat-rooms, and e-newsletters) in 10 languages were carried out.",
+     "sha": "970599e87e4741a9"
+    },
+    {
+     "label": "F5",
+     "ref": "adf_nbomes",
+     "where": "Effects of NBOMes / Onset and duration of effects",
+     "quote": "If taken by mouth: effects peak after about 2 hours and can last 3 to 13 hours. If snorted: effects peak after about 20 to 45 minutes and can last 3 to 13 hours.",
+     "sha": "7e72d81e3bbaea3e"
+    }
+   ]
+  },
+  {
+   "part": "how1",
+   "text": "Effects can peak after about 2 hours when taken by mouth, or after 20 to 45 minutes when snorted, and can last 3 to 13 hours.",
+   "uses": [
+    "F5"
+   ],
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "adf_nbomes",
+     "where": "Effects of NBOMes / Onset and duration of effects",
+     "quote": "If taken by mouth: effects peak after about 2 hours and can last 3 to 13 hours. If snorted: effects peak after about 20 to 45 minutes and can last 3 to 13 hours.",
+     "sha": "7e72d81e3bbaea3e"
+    }
+   ],
+   "quote": "effects peak after about 2 hours and can last 3 to 13 hours",
+   "quote_ref": "adf_nbomes"
+  },
+  {
+   "part": "how3",
+   "text": "In a review of scientific papers and online and media sources in 10 languages, many laboratories lacked routine toxicological screening tests, which made 25C-NBOMe hard to identify.",
+   "uses": [
+    "DB",
+    "F4"
+   ],
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "bersani_2014",
+     "where": "Abstract",
+     "quote": "A systematic analysis of the scientific literature and a qualitative assessment of online and media resources (e.g., e-newsgroups, chat-rooms, and e-newsletters) in 10 languages were carried out.",
+     "sha": "970599e87e4741a9"
+    },
+    {
+     "label": "F4",
+     "ref": "bersani_2014",
+     "where": "4. Discussion",
+     "quote": "The 25C-NBOMe incompletely characterized profile and the lack of routine toxicological screening tests in many laboratories make the substance hardly identifiable.",
+     "sha": "e80f529ca07a1b7a"
+    }
+   ],
+   "quote": "25C-NBOMe incompletely characterized profile and the lack of routine toxicological screening tests in many laboratories",
+   "quote_ref": "bersani_2014"
+  }
+ ],
  "complete": false,
- "missing": "how long they stay in the body",
+ "missing": "how long NBOMes stay in the body, and the length of time they can be detected",
  "wanted": [
   {
    "doi": "10.1007/s00414-023-03151-6",
@@ -177,6 +455,14 @@
    "why": "no source that can be read gave a finding for this question (3 source(s) could not be fetched just now, 3 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-21",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -193,104 +479,156 @@
    "read": "full",
    "kind": "review",
    "at": "10.1155/2014/734749",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 1,
+   "thrown": []
   },
   {
-   "title": "Toxicodynamic insights of 2C and NBOMe drugs - Is there abuse potential?",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1016/j.toxrep.2025.101890",
+   "title": "NBOMes",
+   "read": "page",
+   "kind": "official",
+   "at": "https://adf.org.au/drug-facts/nbomes/",
+   "kept": 1,
+   "thrown": []
+  },
+  {
+   "title": "N-BOMes",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.talktofrank.com/drug/n-bomb",
    "kept": 0,
    "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "F1"
+   "F5",
+   "F2"
   ],
-  "direct": "It can",
+  "direct": "Sometimes",
   "but": [
-   "L1"
+   "F4"
   ],
   "how": [
    [
+    "F5"
+   ],
+   [
     "DA",
-    "F1"
+    "F2",
+    "F3"
+   ],
+   [
+    "DB",
+    "F4"
    ]
   ],
-  "unanswered": "how long they stay in the body"
- },
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.7593,
-   "but": 0.9775,
-   "how1": 0.0116,
-   "how2": 0.9642
-  },
-  "scores_quotes_alone": {
-   "short": 0.5703,
-   "but": 0.8196,
-   "how1": 0.0453,
-   "how2": 0.7616
-  }
+  "unanswered": "exact elimination half‑life and detection window"
  },
  "tries": [
   {
    "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "It can be found in biological materials using sensitive and specific analytical methods.",
+     "text": "Sometimes NBOMe effects last 3 to 13 hours, but the sources do not say how long the drug stays in the body. Levels are generally higher in urine than in blood.",
      "rests_on": [
       {
-       "label": "F1",
+       "label": "F5",
+       "ref": "adf_nbomes",
+       "where": "Effects of NBOMes / Onset and duration of effects",
+       "quote": "If taken by mouth: effects peak after about 2 hours and can last 3 to 13 hours. If snorted: effects peak after about 20 to 45 minutes and can last 3 to 13 hours.",
+       "sha": "7e72d81e3bbaea3e"
+      },
+      {
+       "label": "F2",
        "ref": "zawilska_2020",
        "where": "Detection and Identification of NBOMes and Their Metabolites in Biological Materials",
-       "quote": "only sensitive and specific analytical methods can be used for the detection, identification, and determination of NBOMes in biological materials.",
+       "quote": "Although the compounds are generally present at higher concentrations in urine than in blood, detection methods should be targeted to the metabolites rather than the parent compounds.",
        "sha": "d1865933298a97ec"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
+    },
+    {
+     "part": "but",
+     "text": "In many laboratories there are no routine screening tests for this drug, so it is hard to identify.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "bersani_2014",
+       "where": "4. Discussion",
+       "quote": "The 25C-NBOMe incompletely characterized profile and the lack of routine toxicological screening tests in many laboratories make the substance hardly identifiable.",
+       "sha": "e80f529ca07a1b7a"
       }
      ],
      "ok": true
     },
     {
-     "part": "but",
-     "text": "Only a few screening methods cover more than one or two NBOMe compounds.",
+     "part": "how1",
+     "text": "NBOMe effects can last 3 to 13 hours.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "zawilska_2020",
-       "where": "Detection and Identification of NBOMes and Their Metabolites in Biological Materials",
-       "quote": "only a few screening methods covering more than one or two NBOMe compounds have been published.",
-       "sha": "d26e3b2ec215333b"
+       "label": "F5",
+       "ref": "adf_nbomes",
+       "where": "Effects of NBOMes / Onset and duration of effects",
+       "quote": "If taken by mouth: effects peak after about 2 hours and can last 3 to 13 hours. If snorted: effects peak after about 20 to 45 minutes and can last 3 to 13 hours.",
+       "sha": "7e72d81e3bbaea3e"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer"
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
     },
     {
-     "part": "how1",
-     "text": "A 2020 review of research on NBOMe compounds and detection methods says only sensitive and specific analytical methods can detect them in biological materials.",
+     "part": "how2",
+     "text": "A review of NBOMe compounds found their concentrations are generally higher in urine than in blood, so tests should target breakdown products; one method detected them in blood plasma down to 0.1 ng/mL.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "zawilska_2020",
        "where": "Abstract",
-       "quote": "Recently, a new class of psychedelic compounds named NBOMe (or 25X-NBOMe) has appeared on the illegal drug market. NBOMes are analogs of the 2C family of phenethylamine drugs",
+       "quote": "Recently, a new class of psychedelic compounds named NBOMe (or 25X-NBOMe) has appeared on the illegal drug market.",
        "sha": "fa3fa31f73c04eda"
       },
       {
-       "label": "F1",
+       "label": "F2",
        "ref": "zawilska_2020",
        "where": "Detection and Identification of NBOMes and Their Metabolites in Biological Materials",
-       "quote": "only sensitive and specific analytical methods can be used for the detection, identification, and determination of NBOMes in biological materials.",
+       "quote": "Although the compounds are generally present at higher concentrations in urine than in blood, detection methods should be targeted to the metabolites rather than the parent compounds.",
        "sha": "d1865933298a97ec"
+      },
+      {
+       "label": "F3",
+       "ref": "zawilska_2020",
+       "where": "Detection and Identification of NBOMes and Their Metabolites in Biological Materials",
+       "quote": "The approach allowed the detection of these analytes down to concentrations of 0.1 ng/mL.",
+       "sha": "d26e3b2ec215333b"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it repeats 8 words of the short answer (“are generally higher in urine than in blood”): each line of How adds something the short answer does not already say"
+    },
+    {
+     "part": "how3",
+     "text": "In a review of scientific papers and online sources, many laboratories lacked routine screening tests, which made 25C-NBOMe hard to identify.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "bersani_2014",
+       "where": "Abstract",
+       "quote": "A systematic analysis of the scientific literature and a qualitative assessment of online and media resources (e.g., e-newsgroups, chat-rooms, and e-newsletters) in 10 languages were carried out.",
+       "sha": "970599e87e4741a9"
+      },
+      {
+       "label": "F4",
+       "ref": "bersani_2014",
+       "where": "4. Discussion",
+       "quote": "The 25C-NBOMe incompletely characterized profile and the lack of routine toxicological screening tests in many laboratories make the substance hardly identifiable.",
+       "sha": "e80f529ca07a1b7a"
       }
      ],
      "ok": true
@@ -303,121 +641,95 @@
    "parts": [
     {
      "part": "short",
-     "text": "It can be found in biological materials using sensitive and specific analytical methods.",
+     "text": "Sometimes, NBOME effects last 3 to 13 hours, but that is not how long the drug stays in the body. Urine generally holds higher levels than blood.",
      "rests_on": [
       {
-       "label": "F1",
+       "label": "F5",
+       "ref": "adf_nbomes",
+       "where": "Effects of NBOMes / Onset and duration of effects",
+       "quote": "If taken by mouth: effects peak after about 2 hours and can last 3 to 13 hours. If snorted: effects peak after about 20 to 45 minutes and can last 3 to 13 hours.",
+       "sha": "7e72d81e3bbaea3e"
+      },
+      {
+       "label": "F2",
        "ref": "zawilska_2020",
        "where": "Detection and Identification of NBOMes and Their Metabolites in Biological Materials",
-       "quote": "only sensitive and specific analytical methods can be used for the detection, identification, and determination of NBOMes in biological materials.",
+       "quote": "Although the compounds are generally present at higher concentrations in urine than in blood, detection methods should be targeted to the metabolites rather than the parent compounds.",
        "sha": "d1865933298a97ec"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it does not answer the question itself"
+     "said": "The passages give effect durations and relative urine/blood concentrations, but do not state that the effect duration is not how long the drug stays in the body."
     },
     {
      "part": "but",
-     "text": "Only a few screening methods cover more than one or two NBOMe compounds.",
+     "text": "Many laboratories lack routine screening tests, so 25C-NBOMe is hard to identify there.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "zawilska_2020",
-       "where": "Detection and Identification of NBOMes and Their Metabolites in Biological Materials",
-       "quote": "only a few screening methods covering more than one or two NBOMe compounds have been published.",
-       "sha": "d26e3b2ec215333b"
+       "label": "F4",
+       "ref": "bersani_2014",
+       "where": "4. Discussion",
+       "quote": "The 25C-NBOMe incompletely characterized profile and the lack of routine toxicological screening tests in many laboratories make the substance hardly identifiable.",
+       "sha": "e80f529ca07a1b7a"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it is about something else than the short answer"
+     "said": "The passage says both the incompletely characterized profile and the lack of routine screening tests make 25C-NBOMe hard to identify; the sentence attributes this to the lack of tests alone."
     },
     {
      "part": "how1",
-     "text": "A 2020 review of research on NBOMe compounds and detection methods says only sensitive and specific analytical methods can detect them in biological materials.",
+     "text": "If taken by mouth, effects peak after about 2 hours. If snorted, they peak after 20 to 45 minutes.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "zawilska_2020",
-       "where": "Abstract",
-       "quote": "Recently, a new class of psychedelic compounds named NBOMe (or 25X-NBOMe) has appeared on the illegal drug market. NBOMes are analogs of the 2C family of phenethylamine drugs",
-       "sha": "fa3fa31f73c04eda"
-      },
-      {
-       "label": "F1",
-       "ref": "zawilska_2020",
-       "where": "Detection and Identification of NBOMes and Their Metabolites in Biological Materials",
-       "quote": "only sensitive and specific analytical methods can be used for the detection, identification, and determination of NBOMes in biological materials.",
-       "sha": "d1865933298a97ec"
+       "label": "F5",
+       "ref": "adf_nbomes",
+       "where": "Effects of NBOMes / Onset and duration of effects",
+       "quote": "If taken by mouth: effects peak after about 2 hours and can last 3 to 13 hours. If snorted: effects peak after about 20 to 45 minutes and can last 3 to 13 hours.",
+       "sha": "7e72d81e3bbaea3e"
       }
      ],
      "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "It can be found in biological materials using sensitive and specific analytical methods.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "zawilska_2020",
-       "where": "Detection and Identification of NBOMes and Their Metabolites in Biological Materials",
-       "quote": "only sensitive and specific analytical methods can be used for the detection, identification, and determination of NBOMes in biological materials.",
-       "sha": "d1865933298a97ec"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it does not answer the question itself (Sentence 1 does not answer the question about how long NBOMes stay in the body, and sentence 2 is not a limit or doubt about sentence 1.)"
     },
     {
-     "part": "but",
-     "text": "Only a few screening methods cover more than one or two NBOMe compounds.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "zawilska_2020",
-       "where": "Detection and Identification of NBOMes and Their Metabolites in Biological Materials",
-       "quote": "only a few screening methods covering more than one or two NBOMe compounds have been published.",
-       "sha": "d26e3b2ec215333b"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 does not answer the question about how long NBOMes stay in the body, and sentence 2 is not a limit or doubt about sentence 1.)"
-    },
-    {
-     "part": "how1",
-     "text": "A 2020 review of research on NBOMe compounds and their detection in biological materials.",
+     "part": "how2",
+     "text": "A lab method could detect these compounds in blood plasma down to 0.1 ng/mL.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "zawilska_2020",
        "where": "Abstract",
-       "quote": "Recently, a new class of psychedelic compounds named NBOMe (or 25X-NBOMe) has appeared on the illegal drug market. NBOMes are analogs of the 2C family of phenethylamine drugs",
+       "quote": "Recently, a new class of psychedelic compounds named NBOMe (or 25X-NBOMe) has appeared on the illegal drug market.",
        "sha": "fa3fa31f73c04eda"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The text is an excerpt from a review, but the abstract does not state it is a review of research on detection in biological materials."
-    },
-    {
-     "part": "how2",
-     "text": "It says only sensitive and specific analytical methods can detect, identify, and determine NBOMes.",
-     "rests_on": [
+      },
       {
-       "label": "F1",
+       "label": "F3",
        "ref": "zawilska_2020",
        "where": "Detection and Identification of NBOMes and Their Metabolites in Biological Materials",
-       "quote": "only sensitive and specific analytical methods can be used for the detection, identification, and determination of NBOMes in biological materials.",
-       "sha": "d1865933298a97ec"
+       "quote": "The approach allowed the detection of these analytes down to concentrations of 0.1 ng/mL.",
+       "sha": "d26e3b2ec215333b"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "In a 2014 review of scientific papers and online sources in 10 languages, the lack of routine toxicology screening was reported to make 25C-NBOMe hardly identifiable.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "bersani_2014",
+       "where": "Abstract",
+       "quote": "A systematic analysis of the scientific literature and a qualitative assessment of online and media resources (e.g., e-newsgroups, chat-rooms, and e-newsletters) in 10 languages were carried out.",
+       "sha": "970599e87e4741a9"
+      },
+      {
+       "label": "F4",
+       "ref": "bersani_2014",
+       "where": "4. Discussion",
+       "quote": "The 25C-NBOMe incompletely characterized profile and the lack of routine toxicological screening tests in many laboratories make the substance hardly identifiable.",
+       "sha": "e80f529ca07a1b7a"
       }
      ],
      "ok": true
@@ -425,24 +737,77 @@
    ]
   }
  ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.8041,
+   "but": 0.0113,
+   "how1": 0.5563,
+   "how2": 0.4938,
+   "how3": 0.8427
+  },
+  "scores_quotes_alone": {
+   "short": 0.4583,
+   "but": 0.0403,
+   "how1": 0.6238,
+   "how2": 0.4551,
+   "how3": 0.9111
+  }
+ },
  "dropped": [
   {
    "try": 3,
-   "part": "how1",
-   "text": "A 2020 review of research on NBOMe compounds and their detection in biological materials.",
+   "part": "but",
+   "text": "This limit is about 25C-NBOMe, whose profile is incompletely characterized, and the items do not describe other NBOMe compounds in this way.",
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "bersani_2014",
+     "where": "4. Discussion",
+     "quote": "The 25C-NBOMe incompletely characterized profile and the lack of routine toxicological screening tests in many laboratories make the substance hardly identifiable.",
+     "sha": "e80f529ca07a1b7a"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage says 25C-NBOMe is incompletely characterized, but does not establish that this is the same limit described in sentence 1 or that other NBOMe compounds are not described this way."
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "In a review of NBOMe compounds, the compounds were generally present at higher concentrations in urine than in blood, and a method detected them down to 0.1 ng/mL in blood plasma.",
    "rests_on": [
     {
      "label": "DA",
      "ref": "zawilska_2020",
      "where": "Abstract",
-     "quote": "Recently, a new class of psychedelic compounds named NBOMe (or 25X-NBOMe) has appeared on the illegal drug market. NBOMes are analogs of the 2C family of phenethylamine drugs",
+     "quote": "Recently, a new class of psychedelic compounds named NBOMe (or 25X-NBOMe) has appeared on the illegal drug market.",
      "sha": "fa3fa31f73c04eda"
+    },
+    {
+     "label": "F2",
+     "ref": "zawilska_2020",
+     "where": "Detection and Identification of NBOMes and Their Metabolites in Biological Materials",
+     "quote": "Although the compounds are generally present at higher concentrations in urine than in blood, detection methods should be targeted to the metabolites rather than the parent compounds.",
+     "sha": "d1865933298a97ec"
+    },
+    {
+     "label": "F3",
+     "ref": "zawilska_2020",
+     "where": "Detection and Identification of NBOMes and Their Metabolites in Biological Materials",
+     "quote": "The approach allowed the detection of these analytes down to concentrations of 0.1 ng/mL.",
+     "sha": "d26e3b2ec215333b"
     }
    ],
    "by": "the second reader",
-   "said": "The text is an excerpt from a review, but the abstract does not state it is a review of research on detection in biological materials."
+   "said": "The 0.1 ng/mL detection limit is reported for a method covering specified analytes, including five named NBOMe compounds; the passage does not say this applies to NBOMe compounds generally."
   }
  ],
+ "with_checked": {
+  "differs": [],
+  "same": []
+ },
  "place": {
   "home": "new:NBOMes",
   "also": [],
