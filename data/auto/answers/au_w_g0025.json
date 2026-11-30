@@ -17,39 +17,130 @@
  "made": {
   "on": "2026-11-30",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
-   "writer": "gemini:gemma-4-26b-a4b-it",
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
    "checker": "groq:openai/gpt-oss-120b",
-   "planner": "gemini:gemma-4-31b-it",
+   "planner": "groq:openai/gpt-oss-120b",
    "also1": "gemini:gemini-3.5-flash-lite",
    "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
    "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "46491275481",
+  "run": "46493088944",
   "read_by": {
-   "gemini-3.1-flash-lite": 4,
-   "gpt-oss-20b": 1
+   "gemini-3.5-flash-lite": 3,
+   "gemini-3.1-flash-lite": 2
   },
-  "read_seconds": 15,
+  "read_seconds": 42,
   "from": {
-   "papers": 0,
+   "papers": 1,
    "summaries": 0,
    "official": 1
   },
   "neurons": 0.0,
-  "seconds": 294
+  "seconds": 179
  },
  "status": "none",
- "why": "no draft passed: the form was wrong: no JSON",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "read": "2 findings kept from 1 sources (0 papers read in full, 1 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8266) try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8219)"
+  "read": "3 findings kept from 2 sources (1 papers read in full, 1 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.82, but 0.70, how2 0.97",
+  "check": "short: NOT accepted: the word it opens with (“Yes”) is not the answer the passages bear out: The opening word \"Yes\" does not directly answer the asked question, which seeks information about duration and detectability rather than a yes/no response.; but: accepted; how2: accepted",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 4 of 4; gemini-3.6-flash accepted 3 of 4",
+  "rules": "2 How-do-we-know line(s) left out for a rule (how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how1: it repeats 9 words of the short answer (“in a urine sample for 1 to 3 days”): each line of How adds something the short answ)"
  },
  "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "mallaroni_2022",
+    "type": "article-journal",
+    "title": "The use patterns of novel psychedelics: Experiential fingerprints of substituted phenethylamines, tryptamines and lysergamides",
+    "author": [
+     {
+      "family": "Mallaroni",
+      "given": "P."
+     },
+     {
+      "family": "Mason",
+      "given": "N. L."
+     },
+     {
+      "family": "Vinckenbosch",
+      "given": "F. R. J."
+     },
+     {
+      "family": "Ramaekers",
+      "given": "J. G."
+     }
+    ],
+    "container-title": "Psychopharmacology",
+    "issued": {
+     "date-parts": [
+      [
+       2022
+      ]
+     ]
+    },
+    "DOI": "10.1007/s00213-022-06142-4",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-11-30",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-11-30"
+     }
+    },
+    "volume": "239",
+    "issue": "6",
+    "page": "1783-1796",
+    "PMCID": "PMC9166850"
+   },
+   "doi": "10.1007/s00213-022-06142-4",
+   "pmcid": "PMC9166850",
+   "title": "The use patterns of novel psychedelics: experiential fingerprints of substituted phenethylamines, tryptamines and lysergamides",
+   "year": 2022,
+   "journal": "Psychopharmacology",
+   "kind": "other",
+   "people": true,
+   "near": 0.476,
+   "money": [
+    "This study was supported by the Dutch Research Council (NWO, grant number 406.18.GO.019."
+   ],
+   "design": {
+    "passage": 2,
+    "where": "Abstract",
+    "quote": "The purpose of this study was to compile usage patterns and adverse event rates for individual NPs belonging to each of three main psychedelic structural families.",
+    "text": "A study compiling usage patterns and adverse event rates for novel psychedelics"
+   },
+   "findings": [
+    {
+     "passage": 33,
+     "where": "Results › General NPS use › Patterns of use",
+     "quote": "Median effect duration for phenethylamines was found to be 6 h whereas for lysergamides, it was 10 h and tryptamines 4 h.",
+     "text": "Median effect duration was found to be 6 h for phenethylamines, 10 h for lysergamides, and 4 h for tryptamines.",
+     "id": "F1",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Unlike their classical derivatives, little is known regarding their use profiles or their subjective effects.",
+     "text": "Unlike their classical derivatives, little is known regarding their use profiles or their subjective effects.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
+   "tag": "A"
+  },
   {
    "read": "page",
    "ref": {
@@ -100,7 +191,7 @@
      "where": "Mixing LSD with other drugs / How long will it be detectable?",
      "quote": "LSD will typically show up in a urine sample for 1 to 3 days.",
      "text": "LSD is typically detectable in a urine sample for 1 to 3 days.",
-     "id": "F1",
+     "id": "F2",
      "second_hand": ""
     },
     {
@@ -108,7 +199,7 @@
      "where": "Mixing LSD with other drugs / How does it make people behave?",
      "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
      "text": "The duration that LSD stays in the system depends on the amount taken, the person's size, and the use of other drugs.",
-     "id": "F2",
+     "id": "F3",
      "second_hand": ""
     }
    ],
@@ -118,16 +209,16 @@
      "where": "Mixing LSD with other drugs / How long will it be detectable?",
      "quote": "How long a drug can be detected for depends on how much is taken and which testing kit is used. This is only a general guide.",
      "text": "The detection time is only a general guide and varies based on the amount taken and the testing kit used.",
-     "id": "L1",
+     "id": "L2",
      "second_hand": ""
     }
    ],
-   "tag": "A"
+   "tag": "B"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "1P-LSD and other LSD-like drugs",
+ "missing": "specific detection data for 1P‑LSD",
  "wanted": [],
  "person": null,
  "history": [
@@ -138,6 +229,14 @@
    "why": "no source that can be read gave a finding for this question (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-30",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: the form was wrong: no JSON",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -146,27 +245,8 @@
    "read": "full",
    "kind": "other",
    "at": "10.1007/s00213-022-06142-4",
-   "kept": 0,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "The median effect duration for lysergamides such as 1P‑LSD was 10 hours.",
-     "quote": "Median effect duration for phenethylamines was found to be 6 h whereas for lysergamides, it was 10 h and tryptamines 4 h.",
-     "why": "a number of the sentence is not in its quote"
-    },
-    {
-     "kind": "limit",
-     "text": "The reported durations are based on self‑reported data and may not reflect objective pharmacokinetics.",
-     "quote": "Effect duration was stratified across drug families.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "limit",
-     "text": "The study surveyed users’ reported routes of administration and did not directly measure drug presence in biological samples.",
-     "quote": "Oral intake was the most frequently reported mode of administration across all phenethylamines (69.7%), tryptamine (65.8%) and lysergamide users (56.7%).",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "kept": 1,
+   "thrown": []
   },
   {
    "title": "LSD",
@@ -203,22 +283,341 @@
  ],
  "plan": {
   "short": [
-   "F1",
-   "F2"
+   "F2",
+   "F1"
   ],
-  "direct": "It depends",
+  "direct": "Yes",
   "but": [
-   "L1"
+   "L2"
   ],
   "how": [
    [
-    "F1",
-    "F2"
+    "F2",
+    "F3"
+   ],
+   [
+    "DA",
+    "F1"
    ]
   ],
-  "unanswered": "1P-LSD and other LSD-like drugs"
+  "unanswered": "specific detection data for 1P‑LSD"
  },
- "soft": "the writer's reply was not in the form asked for",
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.8231,
+   "but": 0.6985,
+   "how2": 0.9661
+  },
+  "scores_quotes_alone": {
+   "short": 0.5892,
+   "but": 0.9304,
+   "how2": 0.921
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes, a urine test can find LSD for 1 to 3 days. The effects of LSD-like drugs last about 10 hours.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "frank_lsd",
+       "where": "Mixing LSD with other drugs / How long will it be detectable?",
+       "quote": "LSD will typically show up in a urine sample for 1 to 3 days.",
+       "sha": "470d016ef1c58fe6"
+      },
+      {
+       "label": "F1",
+       "ref": "mallaroni_2022",
+       "where": "Results › General NPS use › Patterns of use",
+       "quote": "Median effect duration for phenethylamines was found to be 6 h whereas for lysergamides, it was 10 h and tryptamines 4 h.",
+       "sha": "9b895f87ee476747"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "the word it opens with (“Yes”) is not the answer the passages bear out"
+    },
+    {
+     "part": "but",
+     "text": "Detection time is a general guide that varies by amount taken and the specific testing kit used.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "frank_lsd",
+       "where": "Mixing LSD with other drugs / How long will it be detectable?",
+       "quote": "How long a drug can be detected for depends on how much is taken and which testing kit is used. This is only a general guide.",
+       "sha": "470d016ef1c58fe6"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "LSD stays in the system for 1 to 3 days, depending on the amount taken, body size, and other drugs.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "frank_lsd",
+       "where": "Mixing LSD with other drugs / How long will it be detectable?",
+       "quote": "LSD will typically show up in a urine sample for 1 to 3 days.",
+       "sha": "470d016ef1c58fe6"
+      },
+      {
+       "label": "F3",
+       "ref": "frank_lsd",
+       "where": "Mixing LSD with other drugs / How does it make people behave?",
+       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+       "sha": "811553e2dad38373"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "In a study of usage patterns, the median effect duration for lysergamides was 10 hours.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "mallaroni_2022",
+       "where": "Abstract",
+       "quote": "The purpose of this study was to compile usage patterns and adverse event rates for individual NPs belonging to each of three main psychedelic structural families.",
+       "sha": "0a0e00af504165ba"
+      },
+      {
+       "label": "F1",
+       "ref": "mallaroni_2022",
+       "where": "Results › General NPS use › Patterns of use",
+       "quote": "Median effect duration for phenethylamines was found to be 6 h whereas for lysergamides, it was 10 h and tryptamines 4 h.",
+       "sha": "9b895f87ee476747"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "LSD typically shows up in a urine sample for 1 to 3 days. The effects of LSD-like drugs last about 10 hours.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "frank_lsd",
+       "where": "Mixing LSD with other drugs / How long will it be detectable?",
+       "quote": "LSD will typically show up in a urine sample for 1 to 3 days.",
+       "sha": "470d016ef1c58fe6"
+      },
+      {
+       "label": "F1",
+       "ref": "mallaroni_2022",
+       "where": "Results › General NPS use › Patterns of use",
+       "quote": "Median effect duration for phenethylamines was found to be 6 h whereas for lysergamides, it was 10 h and tryptamines 4 h.",
+       "sha": "9b895f87ee476747"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage specifies 'lysergamides' rather than 'LSD-like drugs', and states that the 'median effect duration' was 10 hours, not that effects generally last about 10 hours."
+    },
+    {
+     "part": "but",
+     "text": "Detection time is a general guide that varies based on the amount taken and the testing kit used.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "frank_lsd",
+       "where": "Mixing LSD with other drugs / How long will it be detectable?",
+       "quote": "How long a drug can be detected for depends on how much is taken and which testing kit is used. This is only a general guide.",
+       "sha": "470d016ef1c58fe6"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "LSD stays in the system for a time that depends on the amount taken, the person's size, and other drugs used.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "frank_lsd",
+       "where": "Mixing LSD with other drugs / How does it make people behave?",
+       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+       "sha": "811553e2dad38373"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "In a study of usage patterns, the median effect duration for lysergamides was found to be 10 hours.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "mallaroni_2022",
+       "where": "Abstract",
+       "quote": "The purpose of this study was to compile usage patterns and adverse event rates for individual NPs belonging to each of three main psychedelic structural families.",
+       "sha": "0a0e00af504165ba"
+      },
+      {
+       "label": "F1",
+       "ref": "mallaroni_2022",
+       "where": "Results › General NPS use › Patterns of use",
+       "quote": "Median effect duration for phenethylamines was found to be 6 h whereas for lysergamides, it was 10 h and tryptamines 4 h.",
+       "sha": "9b895f87ee476747"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. LSD typically shows up in a urine sample for 1 to 3 days. The median effect duration for lysergamides was 10 hours.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "frank_lsd",
+       "where": "Mixing LSD with other drugs / How long will it be detectable?",
+       "quote": "LSD will typically show up in a urine sample for 1 to 3 days.",
+       "sha": "470d016ef1c58fe6"
+      },
+      {
+       "label": "F1",
+       "ref": "mallaroni_2022",
+       "where": "Results › General NPS use › Patterns of use",
+       "quote": "Median effect duration for phenethylamines was found to be 6 h whereas for lysergamides, it was 10 h and tryptamines 4 h.",
+       "sha": "9b895f87ee476747"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The opening word \"Yes\" does not directly answer the asked question, which seeks information about duration and detectability rather than a yes/no response."
+    },
+    {
+     "part": "but",
+     "text": "Detection time is only a general guide and varies based on the amount taken and the testing kit used.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "frank_lsd",
+       "where": "Mixing LSD with other drugs / How long will it be detectable?",
+       "quote": "How long a drug can be detected for depends on how much is taken and which testing kit is used. This is only a general guide.",
+       "sha": "470d016ef1c58fe6"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "How long LSD stays in the system depends on the amount taken, the person's size, and other drugs used.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "frank_lsd",
+       "where": "Mixing LSD with other drugs / How does it make people behave?",
+       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+       "sha": "811553e2dad38373"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    true,
+    ""
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    true,
+    ""
+   ],
+   "how2": [
+    true,
+    ""
+   ]
+  },
+  "gemini:gemini-3.6-flash": {
+   "short": [
+    false,
+    "The passage specifies 'lysergamides' rather than 'LSD-like drugs', and states that the 'median effect duration' was 10 hours, not that effects generally last about 10 hours."
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    true,
+    ""
+   ],
+   "how2": [
+    true,
+    ""
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "LSD is typically detectable in a urine sample for 1 to 3 days.",
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "frank_lsd",
+     "where": "Mixing LSD with other drugs / How long will it be detectable?",
+     "quote": "LSD will typically show up in a urine sample for 1 to 3 days.",
+     "sha": "470d016ef1c58fe6"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 9 words of the short answer (“in a urine sample for 1 to 3 days”): each line of How adds something the short answer d"
+  },
+  {
+   "try": 3,
+   "part": "how3",
+   "text": "In a study of novel psychedelics, the median effect duration for lysergamides was 10 hours.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "mallaroni_2022",
+     "where": "Abstract",
+     "quote": "The purpose of this study was to compile usage patterns and adverse event rates for individual NPs belonging to each of three main psychedelic structural families.",
+     "sha": "0a0e00af504165ba"
+    },
+    {
+     "label": "F1",
+     "ref": "mallaroni_2022",
+     "where": "Results › General NPS use › Patterns of use",
+     "quote": "Median effect duration for phenethylamines was found to be 6 h whereas for lysergamides, it was 10 h and tryptamines 4 h.",
+     "sha": "9b895f87ee476747"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 9 words of the short answer (“the median effect duration for lysergamides was 10 hours”): each line of How adds something the short answer does not already say"
+  }
+ ],
  "place": {
   "home": "new:LSD analogues (1P-LSD, AL-LAD)",
   "also": [
