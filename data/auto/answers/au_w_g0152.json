@@ -15,42 +15,36 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-28",
+  "on": "2026-11-30",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "reader": "gemini:gemini-3.1-flash-lite",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "openrouter:openai/gpt-oss-120b",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "planner": "groq:openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
   },
-  "run": "46137237355",
-  "read_by": {
-   "gemini-3.5-flash-lite": 2,
-   "gpt-oss-20b": 1
-  },
-  "read_seconds": 36,
+  "run": "46330546167",
+  "read_seconds": 40,
   "from": {
    "papers": 2,
    "summaries": 0,
-   "official": 1
+   "official": 0
   },
-  "neurons": 0.0,
-  "seconds": 93
+  "neurons": 342.6,
+  "seconds": 98
  },
- "status": "published",
- "why": "passed every gate",
+ "status": "none",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
-  "read": "7 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Modafinil works primarily through noradrenaline and dopamine transporter inhibition. It prevents dopamine reuptake, boosting extracellular dopamine.”: The transporter-inhibition claim is stated in Drug Science, but the dopamine-reuptake claim is too certain and broad: the review sa",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.72, but 0.98, how1 0.96, how2 0.02, how3 0.53",
-  "check": "every sentence kept was accepted by the second reader (openrouter:openai/gpt-6-luna); 2 How-do-we-know line(s) dropped; it also found that the short answer answers the question and that the But is about that answer",
-  "rules": "nothing against it",
-  "checked": "set beside the checked claims of the same page: nothing against them"
+  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gemini-3.1-flash-lite read from there",
+  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.04, but 0.79, how1 0.87, how2 0.56",
+  "check": "short: NOT accepted: The passages report norepinephrine and glutamate increases in specific brain regions, and say the glutamate increase may be secondary to elevated dopamine. The sentence generalizes these findings to the brain as a whole and does not say in ; but: NOT accepted: The passage says modafinil is “apparently” very selective; the sentence drops that qualification and states selectivity more certainly.; how1: NOT accepted: The passage reports transporter blocking in animals and human brain, but does not establish that extracellular dopamine rises in both humans and animals. The sentence applies that increase to both.; how2: NOT accepted: The passage specifies extracellular glutamate increases in the hippocampus and striatum, while the sentence omits “extracellular” and does not say in whom the findings were made.",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it repeats 10 words of the short answer (“modafinil blocks the dopamine transporter increasing extracellular dopamine levels”): each line of How adds something the short answer does not already say)"
  },
  "sources": [
   {
@@ -83,10 +77,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-28",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-28"
+      "checked_on": "2026-11-30"
      }
     },
     "volume": "9",
@@ -103,35 +97,39 @@
    "people": false,
    "near": 0.873,
    "money": [],
-   "design": null,
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "The aim of the study was to review the novel usage of modafinil for a",
+    "text": "a review of the characteristics, function, and use of modafinil in critical care"
+   },
    "findings": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "binding of modafinil to the dopamine reuptake pump can prevent the reuptake of dopamine, resulting in a boost in extracellular dopamine.",
-     "text": "Modafinil binds the dopamine reuptake pump, preventing dopamine reuptake and increasing extracellular dopamine.",
+     "passage": 28,
+     "where": "Modafinil tolerance",
+     "quote": "it has been reported that modafinil blocks dopamine transporter in animals and human brain resulted in inhibition of dopamine reuptake. Inhibition of dopamine reuptake increases the extracellular levels of dopamine in the brain",
+     "text": "Modafinil blocks the dopamine transporter in the human brain and in animals, which inhibits dopamine reuptake and increases extracellular dopamine levels.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 28,
+     "passage": 29,
      "where": "Modafinil tolerance",
-     "quote": "modafinil blocks dopamine transporter in animals and human brain resulted in inhibition of dopamine reuptake.",
-     "text": "Modafinil blocks the dopamine transporter, inhibiting dopamine reuptake in animals and humans.",
+     "quote": "modafinil can change norepinephrine levels in the brain, but not by adequate to induce addiction or euphoria.",
+     "text": "Modafinil can change the levels of norepinephrine in the brain, though not enough to cause euphoria or addiction.",
      "id": "F2",
      "second_hand": ""
-    }
-   ],
-   "limits": [
+    },
     {
      "passage": 1,
      "where": "Abstract",
-     "quote": "The exact mechanism of action of modafinil is unclear.",
-     "text": "The precise mechanism of action of modafinil remains unclear.",
-     "id": "L1",
+     "quote": "In vitro studies have demonstrated that binding of modafinil to the dopamine reuptake pump can prevent the reuptake of dopamine, resulting in a boost in extracellular dopamine.",
+     "text": "In vitro studies show that modafinil binds to the dopamine reuptake pump to prevent reuptake, which boosts extracellular dopamine.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
+   "limits": [],
    "tag": "A"
   },
   {
@@ -160,10 +158,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-28",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-28"
+      "checked_on": "2026-11-30"
      }
     },
     "volume": "4",
@@ -176,168 +174,49 @@
    "journal": "Frontiers in neurology",
    "kind": "review",
    "people": false,
-   "near": 0.796,
+   "near": 0.797,
    "money": [
     "The author declares that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest."
    ],
-   "design": null,
+   "design": {
+    "passage": 22,
+    "where": "Why Do Modafinil and Other Commonly Used (and Abused) DAT Inhibitors have Distinct Effects on Clinically Relevant Measures?",
+    "quote": "The purpose of this article is not to review exhaustively the addictive potential of modafinil; this topic is covered elsewhere from a clinical perspective. Rather, a brief survey of the pertinent literature serves to illustrate why differences between modafinil and other DAT-binding agents",
+    "text": "A review of empirical evidence regarding the pharmacological mechanism of modafinil."
+   },
    "findings": [
     {
-     "passage": 32,
-     "where": "Conclusion",
-     "quote": "Modafinil elevates extracellular DA concentrations by binding to and disrupting the activity of the cell-membrane DAT. The resulting elevation of extracellular DA, through increased stimulation of dopaminergic and adrenergic receptors, results in wakefulness.",
-     "text": "Modafinil elevates extracellular dopamine concentrations by binding to and disrupting the activity of the cell-membrane dopamine transporter, and the resulting elevation of extracellular dopamine results in wakefulness through increased stimulation of dopaminergic and adrenergic receptors.",
-     "id": "F3",
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Modafinil is an exceptionally weak, but apparently very selective, DA transporter inhibitor.",
+     "text": "Modafinil acts as a very selective but exceptionally weak inhibitor of the dopamine transporter.",
+     "id": "F4",
      "second_hand": ""
     },
     {
      "passage": 13,
      "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
      "quote": "Additionally, modafinil elevates NE concentrations in both the prefrontal cortex and the hypothalamus.",
-     "text": "Modafinil elevates norepinephrine concentrations in both the prefrontal cortex and the hypothalamus.",
-     "id": "F4",
+     "text": "Modafinil increases norepinephrine concentrations in the hypothalamus and the prefrontal cortex.",
+     "id": "F5",
      "second_hand": ""
     },
     {
      "passage": 15,
      "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
      "quote": "Modafinil promotes an increase in extracellular glutamate concentrations in the striatum and the hippocampus.",
-     "text": "Modafinil promotes an increase in extracellular glutamate concentrations in the striatum and the hippocampus.",
-     "id": "F5",
+     "text": "Modafinil increases extracellular glutamate levels in the hippocampus and the striatum.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
    "limits": [],
    "tag": "B"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "drugscience_modafinil",
-    "type": "webpage",
-    "title": "Modafinil",
-    "author": [
-     {
-      "literal": "Drug Science"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      []
-     ]
-    },
-    "URL": "https://www.drugscience.org.uk/drugs/modafinil",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       11,
-       28
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-28"
-    }
-   },
-   "title": "Modafinil",
-   "year": null,
-   "kind": "official",
-   "people": true,
-   "near": 0.788,
-   "name": "Drug Science",
-   "short": "Drug Science, a UK charity of scientists",
-   "tier": 2,
-   "address": "https://www.drugscience.org.uk/drugs/modafinil",
-   "money": [],
-   "label": false,
-   "design": null,
-   "findings": [
-    {
-     "passage": 3,
-     "where": "What is the science of Modafinil?",
-     "quote": "It has been shown that modafinil works primarily through noradrenaline and dopamine transporter inhibition. It also acts on serotonin, histamine, gamma-aminobutyric acid and glutamate.",
-     "text": "Modafinil works primarily through noradrenaline and dopamine transporter inhibition, and also acts on serotonin, histamine, gamma-aminobutyric acid and glutamate.",
-     "id": "F6",
-     "second_hand": ""
-    },
-    {
-     "passage": 3,
-     "where": "What is the science of Modafinil?",
-     "quote": "Increases in the hypothalamic release of histamine also occurs as a result of modafinil’s action on the orexin system.",
-     "text": "Increases in the hypothalamic release of histamine also occurs as a result of modafinil's action on the orexin system.",
-     "id": "F7",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "C"
   }
  ],
- "parts": [
-  {
-   "part": "short",
-   "text": "Modafinil works primarily through noradrenaline and dopamine transporter inhibition, and also acts on serotonin, histamine, gamma-aminobutyric acid and glutamate. It elevates extracellular dopamine concentrations by binding to the dopamine transporter.",
-   "uses": [
-    "F6",
-    "F3"
-   ],
-   "rests_on": [
-    {
-     "label": "F6",
-     "ref": "drugscience_modafinil",
-     "where": "What is the science of Modafinil?",
-     "quote": "It has been shown that modafinil works primarily through noradrenaline and dopamine transporter inhibition. It also acts on serotonin, histamine, gamma-aminobutyric acid and glutamate.",
-     "sha": "38badaa7e2e47768"
-    },
-    {
-     "label": "F3",
-     "ref": "wisor_2013",
-     "where": "Conclusion",
-     "quote": "Modafinil elevates extracellular DA concentrations by binding to and disrupting the activity of the cell-membrane DAT. The resulting elevation of extracellular DA, through increased stimulation of dopaminergic and adrenergic receptors, results in wakefulness.",
-     "sha": "d8e90ed932598cb1"
-    }
-   ]
-  },
-  {
-   "part": "but",
-   "text": "The precise mechanism of action of modafinil remains unclear.",
-   "uses": [
-    "L1"
-   ],
-   "rests_on": [
-    {
-     "label": "L1",
-     "ref": "hashemian_2020",
-     "where": "Abstract",
-     "quote": "The exact mechanism of action of modafinil is unclear.",
-     "sha": "0ae9b24bf7156379"
-    }
-   ]
-  },
-  {
-   "part": "how1",
-   "text": "Drug Science says modafinil works primarily through noradrenaline and dopamine transporter inhibition, and also acts on serotonin, histamine, gamma-aminobutyric acid and glutamate.",
-   "uses": [
-    "F6"
-   ],
-   "rests_on": [
-    {
-     "label": "F6",
-     "ref": "drugscience_modafinil",
-     "where": "What is the science of Modafinil?",
-     "quote": "It has been shown that modafinil works primarily through noradrenaline and dopamine transporter inhibition. It also acts on serotonin, histamine, gamma-aminobutyric acid and glutamate.",
-     "sha": "38badaa7e2e47768"
-    }
-   ],
-   "quote": "It has been shown that modafinil works primarily through noradrenaline and dopamine transporter inhibition",
-   "quote_ref": "drugscience_modafinil"
-  }
- ],
- "complete": true,
- "missing": "",
+ "parts": [],
+ "complete": false,
+ "missing": "precise downstream signaling",
  "wanted": [
   {
    "doi": "10.1021/acschemneuro.7b00374",
@@ -363,14 +242,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-26",
-   "lane": 19,
-   "status": "waiting",
-   "why": "passed every reader that could be asked, but a further reader of its team could not be (gemini-3.6-flash): it is worked on again by itself when that reader can be asked",
-   "short": "Modafinil works primarily through noradrenaline and dopamine transporter inhibition. It also acts on serotonin, histamine, gamma-aminobutyric acid, and glutamate.",
-   "complete": true
-  },
   {
    "on": "2026-11-26",
    "lane": 19,
@@ -410,6 +281,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-28",
+   "lane": 19,
+   "status": "published",
+   "why": "passed every gate",
+   "short": "Modafinil works primarily through noradrenaline and dopamine transporter inhibition, and also acts on serotonin, histamine, gamma-aminobutyric acid and glutamate. It elevates extracellular dopamine concentrations by binding to the dopamine transporter.",
+   "complete": true
   }
  ],
  "looked": [
@@ -418,13 +297,13 @@
    "read": "full",
    "kind": "review",
    "at": "10.1080/21556660.2020.1745209",
-   "kept": 2,
+   "kept": 3,
    "thrown": [
     {
-     "kind": "text",
-     "text": "Review paper on modafinil’s use in critical care",
-     "quote": "In critically ill patients, sleep is generally interrupted. ... The exact mechanism of action of modafinil is unclear.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+     "kind": "limit",
+     "text": "The precise way that modafinil works is not known.",
+     "quote": "The exact mechanism of action of modafinil is unclear.",
+     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   },
@@ -436,86 +315,55 @@
    "kept": 3,
    "thrown": [
     {
-     "kind": "text",
-     "text": "empirical evidence and unanswered questions on modafinil as a catecholaminergic agent",
-     "quote": "Modafinil as a catecholaminergic agent: empirical evidence and unanswered questions (2013), Frontiers in neurology.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
      "kind": "limit",
-     "text": "",
-     "quote": "To do so, one would have to show that each of these hypothesized secondary responses is abolished in DAT-deficient animals and in wild-type animals treated with a panel of DA-receptor antagonists.",
-     "why": "no sentence"
-    },
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "Additional work might clarify the exact basis for these subtle distinctions among wake-promoting agents.",
-     "why": "no sentence"
-    }
-   ]
-  },
-  {
-   "title": "Modafinil",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.drugscience.org.uk/drugs/modafinil",
-   "kept": 2,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "The exact way in which modafinil works in the brain is still relatively unknown as it has a complex mechanism of action.",
-     "why": "no sentence"
+     "text": "It has not yet been confirmed that the effects on other neurotransmitter systems are definitely secondary to elevated dopamine levels, as this would require further testing in DAT-deficient animals an",
+     "quote": "Still, though it is one thing to argue that these responses are secondary to elevated dopaminergic tone, it is another to ascertain that they are. To do so, one would have to show that each of these h",
+     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   }
  ],
  "plan": {
   "short": [
-   "F6",
-   "F3",
+   "F1",
    "F4",
-   "F5"
+   "F5",
+   "F6"
   ],
   "direct": "",
   "but": [
-   "L1"
+   "F4"
   ],
   "how": [
    [
-    "F6",
-    "F7"
-   ],
-   [
+    "DA",
     "F1",
     "F2"
    ],
    [
-    "F3",
+    "DB",
     "F4",
-    "F5"
+    "F5",
+    "F6"
    ]
   ],
-  "unanswered": "precise molecular mechanism linking neurotransmitter changes to wakefulness"
+  "unanswered": "precise downstream signaling"
  },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.7199,
-   "but": 0.9824,
-   "how1": 0.9601,
-   "how2": 0.0244,
-   "how3": 0.5283
+   "short": 0.0372,
+   "but": 0.7865,
+   "how1": 0.8702,
+   "how2": 0.5571
   },
   "scores_quotes_alone": {
-   "short": 0.6502,
-   "but": 0.9628,
-   "how1": 0.6604,
-   "how2": 0.1164,
-   "how3": 0.4222
+   "short": 0.3328,
+   "but": 0.6118,
+   "how1": 0.9078,
+   "how2": 0.544
   }
  },
  "tries": [
@@ -525,107 +373,123 @@
    "parts": [
     {
      "part": "short",
-     "text": "Modafinil works primarily through noradrenaline and dopamine transporter inhibition, and also acts on serotonin, histamine, gamma-aminobutyric acid and glutamate. It can prevent dopamine reuptake, boosting extracellular dopamine.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "drugscience_modafinil",
-       "where": "What is the science of Modafinil?",
-       "quote": "It has been shown that modafinil works primarily through noradrenaline and dopamine transporter inhibition. It also acts on serotonin, histamine, gamma-aminobutyric acid and glutamate.",
-       "sha": "38badaa7e2e47768"
-      },
-      {
-       "label": "F1",
-       "ref": "hashemian_2020",
-       "where": "Abstract",
-       "quote": "binding of modafinil to the dopamine reuptake pump can prevent the reuptake of dopamine, resulting in a boost in extracellular dopamine.",
-       "sha": "0ae9b24bf7156379"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The dopamine reuptake finding is specifically attributed to in vitro studies; the sentence omits that limitation."
-    },
-    {
-     "part": "but",
-     "text": "The precise mechanism of action of modafinil remains unclear.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "hashemian_2020",
-       "where": "Abstract",
-       "quote": "The exact mechanism of action of modafinil is unclear.",
-       "sha": "0ae9b24bf7156379"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Drug Science, a UK charity of scientists says modafinil works through noradrenaline and dopamine transporter inhibition.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "drugscience_modafinil",
-       "where": "What is the science of Modafinil?",
-       "quote": "It has been shown that modafinil works primarily through noradrenaline and dopamine transporter inhibition. It also acts on serotonin, histamine, gamma-aminobutyric acid and glutamate.",
-       "sha": "38badaa7e2e47768"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage supports the transporter-inhibition claim but does not say Drug Science is a UK charity of scientists."
-    },
-    {
-     "part": "how2",
-     "text": "A 2020 review found modafinil binds the dopamine reuptake pump in animals and humans.",
+     "text": "Modafinil blocks the dopamine transporter, increasing dopamine levels, and changes norepinephrine and glutamate levels in the brain.",
      "rests_on": [
       {
        "label": "F1",
-       "ref": "hashemian_2020",
-       "where": "Abstract",
-       "quote": "binding of modafinil to the dopamine reuptake pump can prevent the reuptake of dopamine, resulting in a boost in extracellular dopamine.",
-       "sha": "0ae9b24bf7156379"
-      },
-      {
-       "label": "F2",
        "ref": "hashemian_2020",
        "where": "Modafinil tolerance",
-       "quote": "modafinil blocks dopamine transporter in animals and human brain resulted in inhibition of dopamine reuptake.",
+       "quote": "it has been reported that modafinil blocks dopamine transporter in animals and human brain resulted in inhibition of dopamine reuptake. Inhibition of dopamine reuptake increases the extracellular levels of dopamine in the brain",
        "sha": "4a6599b47480c915"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The sentence merges findings: the review says in vitro studies showed binding, while its tolerance section says transporter blocking was reported in animals and human brain. It changes “human brain” to “humans,” contrary to the editor’s not"
-    },
-    {
-     "part": "how3",
-     "text": "A 2013 review found modafinil elevates extracellular dopamine, norepinephrine, and glutamate concentrations in the brain.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "wisor_2013",
-       "where": "Conclusion",
-       "quote": "Modafinil elevates extracellular DA concentrations by binding to and disrupting the activity of the cell-membrane DAT. The resulting elevation of extracellular DA, through increased stimulation of dopaminergic and adrenergic receptors, results in wakefulness.",
-       "sha": "d8e90ed932598cb1"
       },
       {
        "label": "F4",
+       "ref": "wisor_2013",
+       "where": "Abstract",
+       "quote": "Modafinil is an exceptionally weak, but apparently very selective, DA transporter inhibitor.",
+       "sha": "a2b080dc7aad80bc"
+      },
+      {
+       "label": "F5",
        "ref": "wisor_2013",
        "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
        "quote": "Additionally, modafinil elevates NE concentrations in both the prefrontal cortex and the hypothalamus.",
        "sha": "b5449f55c9fbe9ea"
       },
       {
-       "label": "F5",
+       "label": "F6",
        "ref": "wisor_2013",
        "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
        "quote": "Modafinil promotes an increase in extracellular glutamate concentrations in the striatum and the hippocampus.",
        "sha": "dbe791bb6440ebff"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages describe findings in specific contexts and brain regions, but the sentence presents them broadly without saying in whom they were found. It also omits that the dopamine increase is extracellular."
+    },
+    {
+     "part": "but",
+     "text": "It is a very selective but weak inhibitor of the dopamine transporter.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "wisor_2013",
+       "where": "Abstract",
+       "quote": "Modafinil is an exceptionally weak, but apparently very selective, DA transporter inhibitor.",
+       "sha": "a2b080dc7aad80bc"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says modafinil is “apparently very selective”; the sentence removes that qualification and states selectivity as certain."
+    },
+    {
+     "part": "how1",
+     "text": "In humans and animals, modafinil blocks the dopamine transporter, increasing extracellular dopamine levels.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "hashemian_2020",
+       "where": "Abstract",
+       "quote": "The aim of the study was to review the novel usage of modafinil for a",
+       "sha": "0ae9b24bf7156379"
+      },
+      {
+       "label": "F1",
+       "ref": "hashemian_2020",
+       "where": "Modafinil tolerance",
+       "quote": "it has been reported that modafinil blocks dopamine transporter in animals and human brain resulted in inhibition of dopamine reuptake. Inhibition of dopamine reuptake increases the extracellular levels of dopamine in the brain",
+       "sha": "4a6599b47480c915"
+      },
+      {
+       "label": "F2",
+       "ref": "hashemian_2020",
+       "where": "Modafinil tolerance",
+       "quote": "modafinil can change norepinephrine levels in the brain, but not by adequate to induce addiction or euphoria.",
+       "sha": "5fa7d0983cdd9a25"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages report transporter blocking in animals and human brain, but do not establish that extracellular dopamine increases in both. The sentence joins findings from different contexts."
+    },
+    {
+     "part": "how2",
+     "text": "Modafinil increases norepinephrine concentrations in the hypothalamus and prefrontal cortex, and glutamate levels in the hippocampus and striatum.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "wisor_2013",
+       "where": "Why Do Modafinil and Other Commonly Used (and Abused) DAT Inhibitors have Distinct Effects on Clinically Relevant Measures?",
+       "quote": "The purpose of this article is not to review exhaustively the addictive potential of modafinil; this topic is covered elsewhere from a clinical perspective. Rather, a brief survey of the pertinent literature serves to illustrate why differences between modafinil and other DAT-binding agents",
+       "sha": "7587b922833443fb"
+      },
+      {
+       "label": "F4",
+       "ref": "wisor_2013",
+       "where": "Abstract",
+       "quote": "Modafinil is an exceptionally weak, but apparently very selective, DA transporter inhibitor.",
+       "sha": "a2b080dc7aad80bc"
+      },
+      {
+       "label": "F5",
+       "ref": "wisor_2013",
+       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
+       "quote": "Additionally, modafinil elevates NE concentrations in both the prefrontal cortex and the hypothalamus.",
+       "sha": "b5449f55c9fbe9ea"
+      },
+      {
+       "label": "F6",
+       "ref": "wisor_2013",
+       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
+       "quote": "Modafinil promotes an increase in extracellular glutamate concentrations in the striatum and the hippocampus.",
+       "sha": "dbe791bb6440ebff"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage reports these increases in vivo but the sentence does not say in whom the findings were made, as the editor requires. It also omits that the glutamate concentrations are extracellular."
     }
    ]
   },
@@ -635,98 +499,31 @@
    "parts": [
     {
      "part": "short",
-     "text": "Modafinil works primarily through noradrenaline and dopamine transporter inhibition, and also acts on serotonin, histamine, gamma-aminobutyric acid and glutamate. It can prevent dopamine reuptake, boosting extracellular dopamine.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "drugscience_modafinil",
-       "where": "What is the science of Modafinil?",
-       "quote": "It has been shown that modafinil works primarily through noradrenaline and dopamine transporter inhibition. It also acts on serotonin, histamine, gamma-aminobutyric acid and glutamate.",
-       "sha": "38badaa7e2e47768"
-      },
-      {
-       "label": "F3",
-       "ref": "wisor_2013",
-       "where": "Conclusion",
-       "quote": "Modafinil elevates extracellular DA concentrations by binding to and disrupting the activity of the cell-membrane DAT. The resulting elevation of extracellular DA, through increased stimulation of dopaminergic and adrenergic receptors, results in wakefulness.",
-       "sha": "d8e90ed932598cb1"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages support the transporter-inhibition and neurotransmitter claims, and say modafinil elevates extracellular dopamine by binding to DAT. They do not state that it can prevent dopamine reuptake."
-    },
-    {
-     "part": "but",
-     "text": "The precise mechanism of action of modafinil remains unclear.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "hashemian_2020",
-       "where": "Abstract",
-       "quote": "The exact mechanism of action of modafinil is unclear.",
-       "sha": "0ae9b24bf7156379"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Drug Science says modafinil works primarily through noradrenaline and dopamine transporter inhibition, and also acts on serotonin, histamine, gamma-aminobutyric acid and glutamate.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "drugscience_modafinil",
-       "where": "What is the science of Modafinil?",
-       "quote": "It has been shown that modafinil works primarily through noradrenaline and dopamine transporter inhibition. It also acts on serotonin, histamine, gamma-aminobutyric acid and glutamate.",
-       "sha": "38badaa7e2e47768"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "A 2020 review found modafinil binds the dopamine reuptake pump, preventing dopamine reuptake and increasing extracellular dopamine in animals and humans.",
+     "text": "Modafinil blocks the dopamine transporter, increasing extracellular dopamine levels, and changes norepinephrine and glutamate levels in the brain.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "hashemian_2020",
-       "where": "Abstract",
-       "quote": "binding of modafinil to the dopamine reuptake pump can prevent the reuptake of dopamine, resulting in a boost in extracellular dopamine.",
-       "sha": "0ae9b24bf7156379"
-      },
-      {
-       "label": "F2",
-       "ref": "hashemian_2020",
        "where": "Modafinil tolerance",
-       "quote": "modafinil blocks dopamine transporter in animals and human brain resulted in inhibition of dopamine reuptake.",
+       "quote": "it has been reported that modafinil blocks dopamine transporter in animals and human brain resulted in inhibition of dopamine reuptake. Inhibition of dopamine reuptake increases the extracellular levels of dopamine in the brain",
        "sha": "4a6599b47480c915"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The review says the reuptake-pump finding came from in vitro studies. Its separate passage says DAT blockade was reported in animals and human brain, but does not say that the resulting increase in extracellular dopamine was found in both a"
-    },
-    {
-     "part": "how3",
-     "text": "A 2013 review found modafinil elevates extracellular dopamine concentrations, norepinephrine concentrations, and glutamate concentrations in the brain.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "wisor_2013",
-       "where": "Conclusion",
-       "quote": "Modafinil elevates extracellular DA concentrations by binding to and disrupting the activity of the cell-membrane DAT. The resulting elevation of extracellular DA, through increased stimulation of dopaminergic and adrenergic receptors, results in wakefulness.",
-       "sha": "d8e90ed932598cb1"
       },
       {
        "label": "F4",
+       "ref": "wisor_2013",
+       "where": "Abstract",
+       "quote": "Modafinil is an exceptionally weak, but apparently very selective, DA transporter inhibitor.",
+       "sha": "a2b080dc7aad80bc"
+      },
+      {
+       "label": "F5",
        "ref": "wisor_2013",
        "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
        "quote": "Additionally, modafinil elevates NE concentrations in both the prefrontal cortex and the hypothalamus.",
        "sha": "b5449f55c9fbe9ea"
       },
       {
-       "label": "F5",
+       "label": "F6",
        "ref": "wisor_2013",
        "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
        "quote": "Modafinil promotes an increase in extracellular glutamate concentrations in the striatum and the hippocampus.",
@@ -735,33 +532,275 @@
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage reports NE increases in the prefrontal cortex and hypothalamus, and glutamate increases in the striatum and hippocampus, but the sentence does not say in whom those findings were made. The passage provided does not identify the "
+     "said": "It presents findings without specifying the populations or settings reported in the passages, including dopamine-related findings tied to knockout mice, and omits the specific brain regions given for the norepinephrine and glutamate increas"
+    },
+    {
+     "part": "but",
+     "text": "It is an exceptionally weak inhibitor of the dopamine transporter.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "wisor_2013",
+       "where": "Abstract",
+       "quote": "Modafinil is an exceptionally weak, but apparently very selective, DA transporter inhibitor.",
+       "sha": "a2b080dc7aad80bc"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Modafinil increases norepinephrine concentrations in the hypothalamus and prefrontal cortex, and extracellular glutamate levels in the hippocampus and striatum.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "wisor_2013",
+       "where": "Why Do Modafinil and Other Commonly Used (and Abused) DAT Inhibitors have Distinct Effects on Clinically Relevant Measures?",
+       "quote": "The purpose of this article is not to review exhaustively the addictive potential of modafinil; this topic is covered elsewhere from a clinical perspective. Rather, a brief survey of the pertinent literature serves to illustrate why differences between modafinil and other DAT-binding agents",
+       "sha": "7587b922833443fb"
+      },
+      {
+       "label": "F4",
+       "ref": "wisor_2013",
+       "where": "Abstract",
+       "quote": "Modafinil is an exceptionally weak, but apparently very selective, DA transporter inhibitor.",
+       "sha": "a2b080dc7aad80bc"
+      },
+      {
+       "label": "F5",
+       "ref": "wisor_2013",
+       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
+       "quote": "Additionally, modafinil elevates NE concentrations in both the prefrontal cortex and the hypothalamus.",
+       "sha": "b5449f55c9fbe9ea"
+      },
+      {
+       "label": "F6",
+       "ref": "wisor_2013",
+       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
+       "quote": "Modafinil promotes an increase in extracellular glutamate concentrations in the striatum and the hippocampus.",
+       "sha": "dbe791bb6440ebff"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Modafinil blocks the dopamine transporter, increasing dopamine levels, and increases norepinephrine and glutamate levels in the brain.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "hashemian_2020",
+       "where": "Modafinil tolerance",
+       "quote": "it has been reported that modafinil blocks dopamine transporter in animals and human brain resulted in inhibition of dopamine reuptake. Inhibition of dopamine reuptake increases the extracellular levels of dopamine in the brain",
+       "sha": "4a6599b47480c915"
+      },
+      {
+       "label": "F4",
+       "ref": "wisor_2013",
+       "where": "Abstract",
+       "quote": "Modafinil is an exceptionally weak, but apparently very selective, DA transporter inhibitor.",
+       "sha": "a2b080dc7aad80bc"
+      },
+      {
+       "label": "F5",
+       "ref": "wisor_2013",
+       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
+       "quote": "Additionally, modafinil elevates NE concentrations in both the prefrontal cortex and the hypothalamus.",
+       "sha": "b5449f55c9fbe9ea"
+      },
+      {
+       "label": "F6",
+       "ref": "wisor_2013",
+       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
+       "quote": "Modafinil promotes an increase in extracellular glutamate concentrations in the striatum and the hippocampus.",
+       "sha": "dbe791bb6440ebff"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages report norepinephrine and glutamate increases in specific brain regions, and say the glutamate increase may be secondary to elevated dopamine. The sentence generalizes these findings to the brain as a whole and does not say in "
+    },
+    {
+     "part": "but",
+     "text": "It acts as a very selective but exceptionally weak inhibitor of the dopamine transporter.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "wisor_2013",
+       "where": "Abstract",
+       "quote": "Modafinil is an exceptionally weak, but apparently very selective, DA transporter inhibitor.",
+       "sha": "a2b080dc7aad80bc"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says modafinil is “apparently” very selective; the sentence drops that qualification and states selectivity more certainly."
+    },
+    {
+     "part": "how1",
+     "text": "In humans and animals, modafinil blocks the dopamine transporter, increasing extracellular dopamine levels.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "hashemian_2020",
+       "where": "Abstract",
+       "quote": "The aim of the study was to review the novel usage of modafinil for a",
+       "sha": "0ae9b24bf7156379"
+      },
+      {
+       "label": "F1",
+       "ref": "hashemian_2020",
+       "where": "Modafinil tolerance",
+       "quote": "it has been reported that modafinil blocks dopamine transporter in animals and human brain resulted in inhibition of dopamine reuptake. Inhibition of dopamine reuptake increases the extracellular levels of dopamine in the brain",
+       "sha": "4a6599b47480c915"
+      },
+      {
+       "label": "F2",
+       "ref": "hashemian_2020",
+       "where": "Modafinil tolerance",
+       "quote": "modafinil can change norepinephrine levels in the brain, but not by adequate to induce addiction or euphoria.",
+       "sha": "5fa7d0983cdd9a25"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage reports transporter blocking in animals and human brain, but does not establish that extracellular dopamine rises in both humans and animals. The sentence applies that increase to both."
+    },
+    {
+     "part": "how2",
+     "text": "Modafinil increases norepinephrine concentrations in the hypothalamus and prefrontal cortex, and glutamate levels in the hippocampus and striatum.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "wisor_2013",
+       "where": "Why Do Modafinil and Other Commonly Used (and Abused) DAT Inhibitors have Distinct Effects on Clinically Relevant Measures?",
+       "quote": "The purpose of this article is not to review exhaustively the addictive potential of modafinil; this topic is covered elsewhere from a clinical perspective. Rather, a brief survey of the pertinent literature serves to illustrate why differences between modafinil and other DAT-binding agents",
+       "sha": "7587b922833443fb"
+      },
+      {
+       "label": "F4",
+       "ref": "wisor_2013",
+       "where": "Abstract",
+       "quote": "Modafinil is an exceptionally weak, but apparently very selective, DA transporter inhibitor.",
+       "sha": "a2b080dc7aad80bc"
+      },
+      {
+       "label": "F5",
+       "ref": "wisor_2013",
+       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
+       "quote": "Additionally, modafinil elevates NE concentrations in both the prefrontal cortex and the hypothalamus.",
+       "sha": "b5449f55c9fbe9ea"
+      },
+      {
+       "label": "F6",
+       "ref": "wisor_2013",
+       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
+       "quote": "Modafinil promotes an increase in extracellular glutamate concentrations in the striatum and the hippocampus.",
+       "sha": "dbe791bb6440ebff"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage specifies extracellular glutamate increases in the hippocampus and striatum, while the sentence omits “extracellular” and does not say in whom the findings were made."
     }
    ]
   }
  ],
  "dropped": [
   {
-   "try": 3,
-   "part": "how2",
-   "text": "A 2013 review found modafinil elevates extracellular dopamine concentrations by binding to the dopamine transporter, and also elevates norepinephrine and glutamate concentrations.",
+   "try": 2,
+   "part": "how1",
+   "text": "In humans and animals, modafinil blocks the dopamine transporter, increasing extracellular dopamine levels, and can change norepinephrine levels.",
    "rests_on": [
     {
-     "label": "F3",
+     "label": "DA",
+     "ref": "hashemian_2020",
+     "where": "Abstract",
+     "quote": "The aim of the study was to review the novel usage of modafinil for a",
+     "sha": "0ae9b24bf7156379"
+    },
+    {
+     "label": "F1",
+     "ref": "hashemian_2020",
+     "where": "Modafinil tolerance",
+     "quote": "it has been reported that modafinil blocks dopamine transporter in animals and human brain resulted in inhibition of dopamine reuptake. Inhibition of dopamine reuptake increases the extracellular levels of dopamine in the brain",
+     "sha": "4a6599b47480c915"
+    },
+    {
+     "label": "F2",
+     "ref": "hashemian_2020",
+     "where": "Modafinil tolerance",
+     "quote": "modafinil can change norepinephrine levels in the brain, but not by adequate to induce addiction or euphoria.",
+     "sha": "5fa7d0983cdd9a25"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 10 words of the short answer (“modafinil blocks the dopamine transporter increasing extracellular dopamine levels”): each line of How adds something the short answer does not already say"
+  },
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "In humans and animals, modafinil blocks the dopamine transporter, increasing extracellular dopamine levels.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "hashemian_2020",
+     "where": "Abstract",
+     "quote": "The aim of the study was to review the novel usage of modafinil for a",
+     "sha": "0ae9b24bf7156379"
+    },
+    {
+     "label": "F1",
+     "ref": "hashemian_2020",
+     "where": "Modafinil tolerance",
+     "quote": "it has been reported that modafinil blocks dopamine transporter in animals and human brain resulted in inhibition of dopamine reuptake. Inhibition of dopamine reuptake increases the extracellular levels of dopamine in the brain",
+     "sha": "4a6599b47480c915"
+    },
+    {
+     "label": "F2",
+     "ref": "hashemian_2020",
+     "where": "Modafinil tolerance",
+     "quote": "modafinil can change norepinephrine levels in the brain, but not by adequate to induce addiction or euphoria.",
+     "sha": "5fa7d0983cdd9a25"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage reports transporter blocking in animals and human brain, but does not establish that extracellular dopamine rises in both humans and animals. The sentence applies that increase to both."
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "Modafinil increases norepinephrine concentrations in the hypothalamus and prefrontal cortex, and glutamate levels in the hippocampus and striatum.",
+   "rests_on": [
+    {
+     "label": "DB",
      "ref": "wisor_2013",
-     "where": "Conclusion",
-     "quote": "Modafinil elevates extracellular DA concentrations by binding to and disrupting the activity of the cell-membrane DAT. The resulting elevation of extracellular DA, through increased stimulation of dopaminergic and adrenergic receptors, results in wakefulness.",
-     "sha": "d8e90ed932598cb1"
+     "where": "Why Do Modafinil and Other Commonly Used (and Abused) DAT Inhibitors have Distinct Effects on Clinically Relevant Measures?",
+     "quote": "The purpose of this article is not to review exhaustively the addictive potential of modafinil; this topic is covered elsewhere from a clinical perspective. Rather, a brief survey of the pertinent literature serves to illustrate why differences between modafinil and other DAT-binding agents",
+     "sha": "7587b922833443fb"
     },
     {
      "label": "F4",
+     "ref": "wisor_2013",
+     "where": "Abstract",
+     "quote": "Modafinil is an exceptionally weak, but apparently very selective, DA transporter inhibitor.",
+     "sha": "a2b080dc7aad80bc"
+    },
+    {
+     "label": "F5",
      "ref": "wisor_2013",
      "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
      "quote": "Additionally, modafinil elevates NE concentrations in both the prefrontal cortex and the hypothalamus.",
      "sha": "b5449f55c9fbe9ea"
     },
     {
-     "label": "F5",
+     "label": "F6",
      "ref": "wisor_2013",
      "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
      "quote": "Modafinil promotes an increase in extracellular glutamate concentrations in the striatum and the hippocampus.",
@@ -769,36 +808,9 @@
     }
    ],
    "by": "the second reader",
-   "said": "The passages limit the norepinephrine finding to the prefrontal cortex and hypothalamus, and the glutamate finding to the striatum and hippocampus. The sentence drops those locations and generalizes the findings."
-  },
-  {
-   "try": 3,
-   "part": "how3",
-   "text": "A 2020 review found modafinil binds the dopamine reuptake pump, preventing dopamine reuptake and increasing extracellular dopamine in animals and humans.",
-   "rests_on": [
-    {
-     "label": "F1",
-     "ref": "hashemian_2020",
-     "where": "Abstract",
-     "quote": "binding of modafinil to the dopamine reuptake pump can prevent the reuptake of dopamine, resulting in a boost in extracellular dopamine.",
-     "sha": "0ae9b24bf7156379"
-    },
-    {
-     "label": "F2",
-     "ref": "hashemian_2020",
-     "where": "Modafinil tolerance",
-     "quote": "modafinil blocks dopamine transporter in animals and human brain resulted in inhibition of dopamine reuptake.",
-     "sha": "4a6599b47480c915"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The review says the dopamine reuptake finding was demonstrated in vitro, and separately reports transporter blocking in animals and human brain. It does not plainly say that increased extracellular dopamine was found in both animals and hum"
+   "said": "The passage specifies extracellular glutamate increases in the hippocampus and striatum, while the sentence omits “extracellular” and does not say in whom the findings were made."
   }
  ],
- "with_checked": {
-  "differs": [],
-  "same": []
- },
  "place": {
   "home": "new:Modafinil and armodafinil",
   "also": [],
