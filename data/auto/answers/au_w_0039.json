@@ -19,35 +19,39 @@
  "made": {
   "on": "2026-11-30",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
+   "reader": "gemini:gemini-3.5-flash-lite",
    "writer": "openrouter:anthropic/claude-haiku-5.5",
    "checker": "openrouter:openai/gpt-6-luna",
    "planner": "openrouter:openai/gpt-oss-120b",
    "team": "team R",
    "reader_2": "openrouter:openai/gpt-oss-120b",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "46410735124",
+  "run": "46414321330",
   "read_by": {
    "gemini-3.5-flash-lite": 3,
-   "gpt-oss-20b": 1,
-   "gemini-3.1-flash-lite": 1
+   "gemini-3.1-flash-lite": 2
   },
-  "read_seconds": 15,
+  "read_seconds": 58,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
   "neurons": 0.0,
-  "seconds": 41
+  "seconds": 130
  },
  "status": "none",
- "why": "no draft passed: the form was wrong: no JSON",
+ "why": "the second reader did not accept the answer",
  "gates": {
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
   "read": "8 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 1 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 2155 characters, wrote 0) try 2: no JSON (how the reply ended: length; reasoned 2117 characters, wrote 0)"
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
+  "rules": "2 How-do-we-know line(s) left out for a rule (how1: words that are not person-first (“users”); how2: too long (41 words))",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.85, but 0.57, how3 0.82",
+  "check": "short: accepted; but: NOT accepted: The passage says the weaker support may partly be related to a lack of appropriately designed studies; the sentence states more definitely that the studies have not been well designed.; how3: NOT accepted: It presents the case report’s background statement that meth is a recognized cause as an unqualified general claim, and does not name the paper by authors and year as the editor requires.",
+  "writer": "try 2: no JSON (how the reply ended: length; reasoned 2430 characters, wrote 108)"
  },
  "sources": [
   {
@@ -112,41 +116,41 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "Methamphetamine (meth) is a potent and addictive central nervous system stimulant with increasing use. Stroke is one severe possible complication of meth use.",
-    "text": "Review of case studies and series on methamphetamine use and stroke in young adults"
+    "quote": "The literature reviewed herein is comprised of case studies and series, and it suggests that hemorrhagic stroke (including hypertensive-like intracerebral hemorrhage and aneurysmal subarachnoid hemorrhage), as opposed to ischemic stroke, is the more common type of neurovascular complication of meth use.",
+    "text": "A literature review of case studies and series on methamphetamine use and stroke"
    },
    "findings": [
     {
-     "passage": 11,
-     "where": "Methamphetamine-related hemorrhagic stroke › Epidemiology & characteristics of methamphetamine-related hemorrhagic stroke",
-     "quote": "Meth increases the likelihood of intracerebral hemorrhage (ICH) by as much as 2–5 times.",
-     "text": "Meth use increases the likelihood of intracerebral hemorrhage by as much as 2–5 times.",
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Meth-related strokes are a particular concern for younger patients with stroke and may be a partial explanation for increasing stroke rates in this age group.",
+     "text": "Meth-related strokes are a particular concern for younger patients with stroke and may partly explain increasing stroke rates in this age group.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 11,
-     "where": "Methamphetamine-related hemorrhagic stroke › Epidemiology & characteristics of methamphetamine-related hemorrhagic stroke",
-     "quote": "The incidence of subarachnoid hemorrhage (SAH) among meth users is likely less than ICH.",
-     "text": "The incidence of subarachnoid hemorrhage among meth users is likely less than that of intracerebral hemorrhage.",
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Stroke is one severe possible complication of meth use.",
+     "text": "Stroke is one severe possible complication of meth use.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 8,
-     "where": "Epidemiology of meth use globally and in North America",
-     "quote": "Depending on the patient population evaluated, stroke risk among substance abusers may be as high as 6.5 times that of non-users.",
-     "text": "Stroke risk among meth users may be as high as 6.5 times that of non-users.",
+     "passage": 11,
+     "where": "Methamphetamine-related hemorrhagic stroke › Epidemiology & characteristics of methamphetamine-related hemorrhagic stroke",
+     "quote": "Meth increases the likelihood of intracerebral hemorrhage (ICH) by as much as 2–5 times.",
+     "text": "Meth increases the likelihood of intracerebral hemorrhage by as much as 2 to 5 times.",
      "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 40,
-     "where": "Conclusion",
-     "quote": "Recognition of meth use in young patients with stroke can be challenging as it requires prompt suspicion, urine testing, and a thorough history on substance use habits.",
-     "text": "The paper acknowledges that recognizing meth use in young stroke patients is challenging, which may limit accurate assessment of meth-related stroke incidence.",
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "The increased risk of ischemic stroke related to meth use is less well supported in the literature, but this may, in part, be related to a lack of appropriately designed an",
+     "text": "The increased risk of ischemic stroke related to meth use is less well supported in the literature.",
      "id": "L1",
      "second_hand": ""
     }
@@ -211,17 +215,12 @@
    "people": true,
    "near": 0.783,
    "money": [],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "We present a rare case of moyamoya syndrome in a young Caucasian woman with methamphetamine-associated stroke.",
-    "text": "a case report of a young Caucasian woman"
-   },
+   "design": null,
    "findings": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "Methamphetamine use is a recognised cause of stroke in young people, but its pathophysiology is not fully understood.",
+     "passage": 15,
+     "where": "Discussion and conclusion",
+     "quote": "Methamphetamine use is a recognised cause of stroke in young people and accounts for significant worldwide morbidity.",
      "text": "Methamphetamine use is a recognized cause of stroke in young people.",
      "id": "F4",
      "second_hand": ""
@@ -229,26 +228,26 @@
     {
      "passage": 15,
      "where": "Discussion and conclusion",
-     "quote": "Methamphetamine use is a recognised cause of stroke in young people and accounts for significant worldwide morbidity.",
-     "text": "Methamphetamine use is a recognized cause of stroke in young people and accounts for significant worldwide morbidity.",
+     "quote": "An Australian nation-wide study found that one in five fatal strokes among those aged 15–44 involved psychostimulants, of which methamphetamine was the most common substance implicated.",
+     "text": "In an Australian nation-wide study, one in five fatal strokes among people aged 15–44 involved psychostimulants, with methamphetamine being the most common substance implicated.",
      "id": "F5",
-     "second_hand": ""
+     "second_hand": "An Australian nation-wide study found that one in five fatal strokes among those aged 15-44 involved psychostimulants, of which methamphetamine was the most common substance implic"
     },
     {
-     "passage": 15,
+     "passage": 16,
      "where": "Discussion and conclusion",
-     "quote": "An Australian nation-wide study found that one in five fatal strokes among those aged 15–44 involved psychostimulants, of which methamphetamine was the most common substance implicated.",
-     "text": "An Australian nationwide study found that one in five fatal strokes among those aged 15-44 involved psychostimulants, of which methamphetamine was the most common substance implicated.",
+     "quote": "Other studies propose that direct vascular toxicity, hypertension, vasospasm or atherosclerosis may be the underlying mechanism.",
+     "text": "Other studies suggest that direct vascular toxicity, hypertension, vasospasm, or atherosclerosis may be the underlying mechanism for methamphetamine-associated stroke.",
      "id": "F6",
-     "second_hand": "An Australian nation-wide study found that one in five fatal strokes among those aged 15-44 involved psychostimulants, of which methamphetamine was the most common substance implic"
+     "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 16,
-     "where": "Discussion and conclusion",
-     "quote": "The pathophysiology of methamphetamine-associated stroke is uncertain.",
-     "text": "The pathophysiology of methamphetamine-associated stroke is uncertain.",
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Methamphetamine use is a recognised cause of stroke in young people, but its pathophysiology is not fully understood.",
+     "text": "The pathophysiology of how methamphetamine causes stroke is not fully understood.",
      "id": "L2",
      "second_hand": ""
     }
@@ -304,7 +303,7 @@
      "passage": 9,
      "where": "Mixing methamphetamine with other drugs / Physical health risks",
      "quote": "In cases of overdose: stroke, lung, kidney and gastrointestinal damage can develop, and coma and death can occur.",
-     "text": "In cases of overdose, stroke, lung, kidney and gastrointestinal damage can develop, and coma and death can occur.",
+     "text": "In cases of overdose, a stroke can develop.",
      "id": "F7",
      "second_hand": ""
     }
@@ -366,7 +365,7 @@
      "passage": 10,
      "where": "Long-term effects of methamphetamine / Physical effects",
      "quote": "The most dangerous long-term physical effects are cardiovascular. Even young users can suffer from: heart attack; stroke; sudden cardiac death; reduced heart function and shortness of breath",
-     "text": "The most dangerous long-term physical effects of methamphetamine are cardiovascular, and even young people who use it can suffer from a stroke.",
+     "text": "Methamphetamine can cause a stroke, even in young users, as the most dangerous long-term physical effects are cardiovascular.",
      "id": "F8",
      "second_hand": ""
     }
@@ -377,7 +376,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "exact risk magnitude",
  "wanted": [
   {
    "doi": "10.1136/jnnp-2017-316071",
@@ -434,6 +433,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-30",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: the form was wrong: no JSON",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -445,10 +452,10 @@
    "kept": 3,
    "thrown": [
     {
-     "kind": "limit",
-     "text": "The paper does not provide evidence on the effectiveness of standard stroke therapies specifically for meth-related stroke.",
-     "quote": "Standard stroke therapies, with the addition of support for meth-cessation, should be employed.",
-     "why": "the sentence is not carried by its quote and passage"
+     "kind": "finding",
+     "text": "Meth-related hemorrhagic stroke disproportionately impacts a younger population of patients with better pre-morbid functional status and fewer comorbidities than patients with non-meth-related hemorrh",
+     "quote": "Meth-related hemorrhagic stroke disproportionately impacts a younger population of patients with better pre-morbid functional status and less comorbidities than patients with non-meth-related hemorrha",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
   },
@@ -460,9 +467,9 @@
    "kept": 3,
    "thrown": [
     {
-     "kind": "finding",
-     "text": "An MRI of a 31-year-old woman with escalating methamphetamine use revealed embolic and watershed infarcts in bilateral frontal regions.",
-     "quote": "MRI revealed both embolic and watershed infarcts in bilateral frontal regions and CT angiography showed development of new lenticulostriate collateral vessels.",
+     "kind": "text",
+     "text": "A case report of a 31-year-old woman with methamphetamine-associated stroke.",
+     "quote": "We present a rare case of moyamoya syndrome in a young Caucasian woman with methamphetamine-associated stroke.",
      "why": "a number of the sentence is not in its quote"
     }
    ]
@@ -495,7 +502,7 @@
  "plan": {
   "short": [
    "F8",
-   "F3"
+   "F1"
   ],
   "direct": "Yes",
   "but": [
@@ -506,16 +513,306 @@
     "F8"
    ],
    [
-    "F3",
-    "F1"
+    "DA",
+    "F1",
+    "F2",
+    "F3"
    ],
    [
-    "F4"
+    "F4",
+    "F5",
+    "F6"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "exact risk magnitude"
  },
- "soft": "the writer's reply was not in the form asked for",
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how1",
+   "text": "The most dangerous long-term physical effects are heart and blood vessel problems, including stroke, even in young users.",
+   "rests_on": [
+    {
+     "label": "F8",
+     "ref": "healthcanada_methamphetamine",
+     "where": "Long-term effects of methamphetamine / Physical effects",
+     "quote": "The most dangerous long-term physical effects are cardiovascular. Even young users can suffer from: heart attack; stroke; sudden cardiac death; reduced heart function and shortness of breath",
+     "sha": "e9d08fbae3a9e228"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: words that are not person-first (“users”)"
+  },
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "The most dangerous long-term physical effects of meth are heart-related, and even young users can have a heart attack or a stroke.",
+   "rests_on": [
+    {
+     "label": "F8",
+     "ref": "healthcanada_methamphetamine",
+     "where": "Long-term effects of methamphetamine / Physical effects",
+     "quote": "The most dangerous long-term physical effects are cardiovascular. Even young users can suffer from: heart attack; stroke; sudden cardiac death; reduced heart function and shortness of breath",
+     "sha": "e9d08fbae3a9e228"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: words that are not person-first (“users”)"
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "In a review of case reports and case series, bleeding in the brain was more common than a blocked blood vessel after meth use. Meth raised the chance of bleeding in the brain by as much as 2 to 5 times.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "hemphill_2024",
+     "where": "Abstract",
+     "quote": "The literature reviewed herein is comprised of case studies and series, and it suggests that hemorrhagic stroke (including hypertensive-like intracerebral hemorrhage and aneurysmal subarachnoid hemorrhage), as opposed to ischemic stroke, is the more common type of neurovascular complication of meth use.",
+     "sha": "3d6fea9590804200"
+    },
+    {
+     "label": "F1",
+     "ref": "hemphill_2024",
+     "where": "Abstract",
+     "quote": "Meth-related strokes are a particular concern for younger patients with stroke and may be a partial explanation for increasing stroke rates in this age group.",
+     "sha": "3d6fea9590804200"
+    },
+    {
+     "label": "F2",
+     "ref": "hemphill_2024",
+     "where": "Abstract",
+     "quote": "Stroke is one severe possible complication of meth use.",
+     "sha": "3d6fea9590804200"
+    },
+    {
+     "label": "F3",
+     "ref": "hemphill_2024",
+     "where": "Methamphetamine-related hemorrhagic stroke › Epidemiology & characteristics of methamphetamine-related hemorrhagic stroke",
+     "quote": "Meth increases the likelihood of intracerebral hemorrhage (ICH) by as much as 2–5 times.",
+     "sha": "9e00765746f19d7d"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: too long (41 words)"
+  },
+  {
+   "try": 3,
+   "part": "how3",
+   "text": "Meth use is a recognized cause of stroke in young people. Earlier Australian national work found that one in five fatal strokes in people aged 15 to 44 involved stimulant drugs, with meth the most common.",
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "lin_2020",
+     "where": "Discussion and conclusion",
+     "quote": "Methamphetamine use is a recognised cause of stroke in young people and accounts for significant worldwide morbidity.",
+     "sha": "3035d8c4903d40b5"
+    },
+    {
+     "label": "F5",
+     "ref": "lin_2020",
+     "where": "Discussion and conclusion",
+     "quote": "An Australian nation-wide study found that one in five fatal strokes among those aged 15–44 involved psychostimulants, of which methamphetamine was the most common substance implicated.",
+     "sha": "3035d8c4903d40b5"
+    }
+   ],
+   "by": "the second reader",
+   "said": "It presents the case report’s background statement that meth is a recognized cause as an unqualified general claim, and does not name the paper by authors and year as the editor requires."
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.8549,
+   "but": 0.5729,
+   "how3": 0.8211
+  },
+  "scores_quotes_alone": {
+   "short": 0.5892,
+   "but": 0.4274,
+   "how3": 0.624
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. Methamphetamine can cause a stroke, even in young people. Strokes linked to meth may partly explain rising stroke rates in younger people.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "healthcanada_methamphetamine",
+       "where": "Long-term effects of methamphetamine / Physical effects",
+       "quote": "The most dangerous long-term physical effects are cardiovascular. Even young users can suffer from: heart attack; stroke; sudden cardiac death; reduced heart function and shortness of breath",
+       "sha": "e9d08fbae3a9e228"
+      },
+      {
+       "label": "F1",
+       "ref": "hemphill_2024",
+       "where": "Abstract",
+       "quote": "Meth-related strokes are a particular concern for younger patients with stroke and may be a partial explanation for increasing stroke rates in this age group.",
+       "sha": "3d6fea9590804200"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "The link to a stroke caused by a blocked blood vessel is less well supported, partly because the studies were not well designed.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "hemphill_2024",
+       "where": "Abstract",
+       "quote": "The increased risk of ischemic stroke related to meth use is less well supported in the literature, but this may, in part, be related to a lack of appropriately designed an",
+       "sha": "3d6fea9590804200"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says ischemic-stroke risk is less well supported and may partly be so because of a lack of appropriately designed studies; it does not say that the studies themselves were not well designed."
+    },
+    {
+     "part": "how2",
+     "text": "In case reports and case series, bleeding in the brain was the more common stroke type linked to meth. Meth can raise the chance of it by as much as 2 to 5 times.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "hemphill_2024",
+       "where": "Abstract",
+       "quote": "The literature reviewed herein is comprised of case studies and series, and it suggests that hemorrhagic stroke (including hypertensive-like intracerebral hemorrhage and aneurysmal subarachnoid hemorrhage), as opposed to ischemic stroke, is the more common type of neurovascular complication of meth use.",
+       "sha": "3d6fea9590804200"
+      },
+      {
+       "label": "F1",
+       "ref": "hemphill_2024",
+       "where": "Abstract",
+       "quote": "Meth-related strokes are a particular concern for younger patients with stroke and may be a partial explanation for increasing stroke rates in this age group.",
+       "sha": "3d6fea9590804200"
+      },
+      {
+       "label": "F2",
+       "ref": "hemphill_2024",
+       "where": "Abstract",
+       "quote": "Stroke is one severe possible complication of meth use.",
+       "sha": "3d6fea9590804200"
+      },
+      {
+       "label": "F3",
+       "ref": "hemphill_2024",
+       "where": "Methamphetamine-related hemorrhagic stroke › Epidemiology & characteristics of methamphetamine-related hemorrhagic stroke",
+       "quote": "Meth increases the likelihood of intracerebral hemorrhage (ICH) by as much as 2–5 times.",
+       "sha": "9e00765746f19d7d"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The sentence broadens the finding: the 2–5-fold figure is specifically for intracerebral hemorrhage, and the reported-stroke finding is over 80% in case reports and series reviewed in a 2017 review. It omits that figure and scope, contrary "
+    },
+    {
+     "part": "how3",
+     "text": "Earlier Australian national work found one in five fatal strokes in people aged 15 to 44 involved stimulant drugs, mostly methamphetamine. Other studies suggest blood vessel damage or high blood pressure may be the cause.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "lin_2020",
+       "where": "Discussion and conclusion",
+       "quote": "An Australian nation-wide study found that one in five fatal strokes among those aged 15–44 involved psychostimulants, of which methamphetamine was the most common substance implicated.",
+       "sha": "3035d8c4903d40b5"
+      },
+      {
+       "label": "F6",
+       "ref": "lin_2020",
+       "where": "Discussion and conclusion",
+       "quote": "Other studies propose that direct vascular toxicity, hypertension, vasospasm or atherosclerosis may be the underlying mechanism.",
+       "sha": "c1563f97bfc87500"
+      },
+      {
+       "label": "F4",
+       "ref": "lin_2020",
+       "where": "Discussion and conclusion",
+       "quote": "Methamphetamine use is a recognised cause of stroke in young people and accounts for significant worldwide morbidity.",
+       "sha": "3035d8c4903d40b5"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says the Australian review suggested drug-induced hypertensive events increased the likelihood of vessel-wall damage; it does not say other studies proposed vessel damage itself as a cause. The generic attributions also do not f"
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. Meth can cause a stroke, even in young people. Strokes linked to meth are a particular concern for younger people who have a stroke, and may partly explain rising stroke rates in that age group.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "healthcanada_methamphetamine",
+       "where": "Long-term effects of methamphetamine / Physical effects",
+       "quote": "The most dangerous long-term physical effects are cardiovascular. Even young users can suffer from: heart attack; stroke; sudden cardiac death; reduced heart function and shortness of breath",
+       "sha": "e9d08fbae3a9e228"
+      },
+      {
+       "label": "F1",
+       "ref": "hemphill_2024",
+       "where": "Abstract",
+       "quote": "Meth-related strokes are a particular concern for younger patients with stroke and may be a partial explanation for increasing stroke rates in this age group.",
+       "sha": "3d6fea9590804200"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "The link between meth and a blocked blood vessel (an ischemic stroke) is less well supported, partly because the studies on it have not been well designed.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "hemphill_2024",
+       "where": "Abstract",
+       "quote": "The increased risk of ischemic stroke related to meth use is less well supported in the literature, but this may, in part, be related to a lack of appropriately designed an",
+       "sha": "3d6fea9590804200"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says the weaker support may partly be related to a lack of appropriately designed studies; the sentence states more definitely that the studies have not been well designed."
+    },
+    {
+     "part": "how3",
+     "text": "Meth use is a recognized cause of stroke in young people. Earlier Australian national work found that one in five fatal strokes in people aged 15 to 44 involved stimulant drugs, with meth the most common.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "lin_2020",
+       "where": "Discussion and conclusion",
+       "quote": "Methamphetamine use is a recognised cause of stroke in young people and accounts for significant worldwide morbidity.",
+       "sha": "3035d8c4903d40b5"
+      },
+      {
+       "label": "F5",
+       "ref": "lin_2020",
+       "where": "Discussion and conclusion",
+       "quote": "An Australian nation-wide study found that one in five fatal strokes among those aged 15–44 involved psychostimulants, of which methamphetamine was the most common substance implicated.",
+       "sha": "3035d8c4903d40b5"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "It presents the case report’s background statement that meth is a recognized cause as an unqualified general claim, and does not name the paper by authors and year as the editor requires."
+    }
+   ]
+  }
+ ],
  "place": {
   "home": "methamphetamine",
   "also": [],
