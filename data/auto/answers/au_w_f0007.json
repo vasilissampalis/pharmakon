@@ -15,37 +15,37 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-29",
+  "on": "2026-11-30",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "groq:qwen/qwen3.8-27b",
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "openrouter:anthropic/claude-haiku-5.5",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.6-flash",
-   "team": "team G",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "openrouter:openai/gpt-oss-120b",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
    "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "46217721882",
-  "read_seconds": 100,
+  "run": "46415689820",
+  "read_seconds": 57,
   "from": {
    "papers": 2,
-   "summaries": 0,
+   "summaries": 1,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 164
+  "seconds": 112
  },
  "status": "none",
- "why": "no draft passed: broken at try 3: short: words that are not person-first (“abuse”); how1: words that are not person-first (“abuse”)",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (the checker gave no clear verdict); but (the checker gave no clear verdict). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-120b read from there",
-  "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 2 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "rules": "broken at try 3: short: words that are not person-first (“abuse”); how1: words that are not person-first (“abuse”)"
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
+  "read": "8 findings kept from 3 sources (2 papers read in full, 0 official pages, 1 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 2 other paper(s), 0 official page(s), 1 paper(s) read in summary only",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: a number that is not in the paper's words it rests on (1993))",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.19, but 0.05, how2 0.65",
+  "check": "not accepted at try 2: a second reader did not accept short (the checker gave no clear verdict); but (the checker gave no clear verdict). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+  "writer": "try 3: no JSON (how the reply ended: length; reasoned 2783 characters, wrote 265)"
  },
  "sources": [
   {
@@ -90,10 +90,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-29",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-29"
+      "checked_on": "2026-11-30"
      }
     },
     "volume": "12",
@@ -115,139 +115,228 @@
    "design": {
     "passage": 2,
     "where": "Abstract",
-    "quote": "A retrospective pharmacovigilance study was conducted using FAERS data from Q1 2004 to Q3 2024.",
-    "text": "Retrospective pharmacovigilance study of FAERS reports where cyclobenzaprine was the primary suspect drug"
+    "quote": "A retrospective pharmacovigilance study was conducted using FAERS data from Q1 2004 to Q3 2024. Reports involving cyclobenzaprine as the primary suspect drug were analyzed.",
+    "text": "A retrospective pharmacovigilance study using FAERS data from Q1 2004 to Q3 2024 to analyze adverse events involving cyclobenzaprine as the primary suspect drug."
    },
    "findings": [
     {
-     "passage": 31,
-     "where": "Conclusion",
-     "quote": "Our analysis not only corroborated the previously acknowledged AEs but also revealed additional potential reactions that were not explicitly delineated on the product label, such as toxicity to various agents, completed suicide, drug abuse, overdose, drug interaction, and confusional state.",
-     "text": "Cyclobenzaprine has been reported in association with drug abuse.",
+     "passage": 22,
+     "where": "Discussion",
+     "quote": "Also, we find some AEs not cited on the label, such as toxicity to various agents, completed suicide, drug abuse, overdose, drug interaction, and confusional state.",
+     "text": "The study found some adverse events not cited on the label, such as toxicity to various agents, completed suicide, drug abuse, overdose, drug interaction, and confusional state.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 17,
-     "where": "Results › Preferred term level distribution of AEs",
-     "quote": "cardiac arrest (n = 132, ROR 12.57 [10.58–14.94], PRR 12.37 [1379.4], EBGM 12.35 [10.69], IC 3.63 [1.96]), respiratory arrest (n = 126, ROR 34.7 [29.08–41.39], PRR 34.14 [4035.79], EBGM 33.98 [29.32], IC 5.09 [3.42])",
-     "text": "Cardiac arrest (132 cases, ROR 12.57) and respiratory arrest (126 cases, ROR 34.7) were reported, indicating severe risk.",
+     "passage": 31,
+     "where": "Conclusion",
+     "quote": "Our analysis not only corroborated the previously acknowledged AEs but also revealed additional potential reactions that were not explicitly delineated on the product label, such as toxicity to various agents, completed suicide, drug abuse, overdose, drug interaction, and confusional state.",
+     "text": "The analysis revealed additional potential reactions not explicitly delineated on the product label, such as toxicity to various agents, completed suicide, drug abuse, overdose, drug interaction, and confusional state.",
      "id": "F2",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 30,
-     "where": "Discussion",
-     "quote": "the statistical methods utilized, such as ROR, PRR, EBGM, and BCPNN, indicate potential associations but do not confirm direct causal relationships between the drug and AEs.",
-     "text": "The statistical methods indicate potential associations but do not confirm direct causal relationships between cyclobenzaprine and adverse events.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "A"
   },
   {
    "read": "full",
    "ref": {
-    "id": "abid_2026",
+    "id": "anand_2021",
     "type": "article-journal",
-    "title": "Sublingual cyclobenzaprine approval: Expanding options for fibromyalgia management",
+    "title": "Prevalence of potentially harmful multidrug interactions on medication lists of elderly ambulatory patients",
     "author": [
      {
-      "family": "Abid",
-      "given": "Muhammad Ali"
+      "family": "Anand",
+      "given": "Tara V."
      },
      {
-      "family": "Abid",
-      "given": "Muhammad Hafi"
+      "family": "Wallace",
+      "given": "Brendan K."
      },
      {
-      "family": "Hasan",
-      "given": "Abdul Haseeb"
-     },
-     {
-      "family": "Afzal",
-      "given": "Muhammad Daniyal"
+      "family": "Chase",
+      "given": "Herbert S."
      }
     ],
-    "container-title": "Health Science Reports",
+    "container-title": "BMC Geriatrics",
     "issued": {
      "date-parts": [
       [
-       2026
+       2021
       ]
      ]
     },
-    "DOI": "10.1002/hsr2.72850",
+    "DOI": "10.1186/s12877-021-02594-z",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-29",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-29"
+      "checked_on": "2026-11-30"
      }
     },
-    "volume": "9",
-    "issue": "7",
-    "number": "e72850",
-    "PMCID": "PMC13382367"
+    "volume": "21",
+    "issue": "1",
+    "number": "648",
+    "PMCID": "PMC8603594"
    },
-   "doi": "10.1002/hsr2.72850",
-   "pmcid": "PMC13382367",
-   "title": "Sublingual Cyclobenzaprine Approval: Expanding Options for Fibromyalgia Management",
-   "year": 2026,
-   "journal": "Health science reports",
+   "doi": "10.1186/s12877-021-02594-z",
+   "pmcid": "PMC8603594",
+   "title": "Prevalence of potentially harmful multidrug interactions on medication lists of elderly ambulatory patients",
+   "year": 2021,
+   "journal": "BMC geriatrics",
    "kind": "other",
    "people": true,
-   "near": 0.667,
+   "near": 0.409,
    "money": [
-    "The authors have nothing to report.",
-    "The authors declare no conflicts of interest.",
-    "AcknowledgmentsAll authors have read and approved the final version of the manuscript. Muhammad Ali Abid had full access to all of the data in this study and takes complete responsibility for the integrity of the data. No data analysis was conducted."
+    "Tara V. Anand was chosen as a Clare Booth Luce Scholar and supported by a grant from Barnard College, Columbia University, 2019-2020 when she was in her last year of undergraduate education. She received a stipend for her research with Herbert Chase."
    ],
-   "design": null,
+   "design": {
+    "passage": 2,
+    "where": "Abstract",
+    "quote": "Medication lists stored in the electronic health record (EHR) of 6,545 outpatients ≥60 years old were extracted from the enterprise data warehouse.",
+    "text": "An electronic health record study of medication lists of elderly ambulatory patients"
+   },
    "findings": [
     {
-     "passage": 14,
-     "where": "Results From Trials › Safety Considerations",
-     "quote": "sCBP monotherapy may cause CNS depression, and concurrent use with other alcohol and CNS depressants may fur",
-     "text": "sCBP monotherapy may cause central nervous system depression, and using it together with alcohol or other CNS depressants may increase this risk.",
+     "passage": 30,
+     "where": "Discussion › Strategies to reduce risk",
+     "quote": "Cyclobenzaprine, despite the characterization by the AGS Beers Criteria® for Potentially Inappropriate Medication Use in Older Adults as “questionable,” is contraindicated in patients already taking drugs that prolong the QT, cause serotonin syndrome, or cause seizures.",
+     "text": "Cyclobenzaprine is contraindicated in patients already taking drugs that prolong the QT, cause serotonin syndrome, or cause seizures.",
      "id": "F3",
      "second_hand": ""
     },
     {
-     "passage": 14,
-     "where": "Results From Trials › Safety Considerations",
-     "quote": "Due to similarities in structure to tricyclic antidepressants, sCBP may cause tachycardia or arrhythmia.",
-     "text": "sCBP may cause tachycardia or arrhythmia because of its structural similarity to tricyclic antidepressants.",
+     "passage": 30,
+     "where": "Discussion › Strategies to reduce risk",
+     "quote": "Nevertheless, 1.8 million Medicare beneficiaries were prescribed cyclobenzaprine in 2017, potentially exposing recipients to increased risk of life-threatening ADEs.",
+     "text": "1.8 million Medicare beneficiaries were prescribed cyclobenzaprine in 2017, potentially exposing recipients to increased risk of life-threatening ADEs.",
      "id": "F4",
      "second_hand": ""
     },
     {
-     "passage": 13,
-     "where": "Results From Trials › Safety Considerations",
-     "quote": "Concurrent use with monoamine oxidase inhibitors (MAOI), or within 14 days of their discontinuation, is strictly contraindicated due to the risk of hyperpyretic crisis, seizures, and potentially fatal outcomes.",
-     "text": "Concurrent use of sCBP with MAO inhibitors or within 14 days after stopping them is contraindicated due to risk of hyperpyretic crisis, seizures, and potentially fatal outcomes.",
+     "passage": 17,
+     "where": "Results › Medications involved in multidrug interactions",
+     "quote": "The highest prevalence of MDIs was on medication lists containing amiodarone (27.3 %), followed by methotrexate (23.1 %), bupropion (18.7 %), tramadol (16.3 %), trazadone (14.6 %), and cyclobenzaprine (14.3 %).",
+     "text": "The prevalence of multidrug interactions on medication lists containing cyclobenzaprine was 14.3 %.",
      "id": "F5",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 15,
-     "where": "Results From Trials › Comparison With Current FDA‐Approved Fibromyalgia Treatments",
-     "quote": "Direct head‑to‑head comparisons between sCBP and the previously approved pharmacotherapies remain limited, and additional comparative studies are needed",
-     "text": "Direct head‑to‑head comparisons between sCBP and other approved fibromyalgia drugs are limited, so relative efficacy is not well established.",
-     "id": "L2",
+     "passage": 32,
+     "where": "Discussion › Limitations",
+     "quote": "Second, we cannot say if the medications on the list were intended for daily use or only intermittent use, as needed.",
+     "text": "It cannot be said if the medications on the list were intended for daily use or only intermittent use, as needed.",
+     "id": "L1",
      "second_hand": ""
     }
    ],
    "tag": "B"
+  },
+  {
+   "read": "summary",
+   "ref": {
+    "id": "spiller_1995",
+    "type": "article-journal",
+    "title": "Five-year multicenter retrospective review of cyclobenzaprine toxicity",
+    "author": [
+     {
+      "family": "Spiller",
+      "given": "Henry A."
+     },
+     {
+      "family": "Winter",
+      "given": "Mark L."
+     },
+     {
+      "family": "Mann",
+      "given": "Katherine V."
+     },
+     {
+      "family": "Borys",
+      "given": "Douglas J."
+     },
+     {
+      "family": "Muir",
+      "given": "Scott"
+     },
+     {
+      "family": "Krenzelok",
+      "given": "Edward P."
+     }
+    ],
+    "container-title": "The Journal of Emergency Medicine",
+    "issued": {
+     "date-parts": [
+      [
+       1995
+      ]
+     ]
+    },
+    "DOI": "10.1016/0736-4679(95)02019-5",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-11-30",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-11-30"
+     }
+    },
+    "volume": "13",
+    "issue": "6",
+    "page": "781-785"
+   },
+   "doi": "10.1016/0736-4679(95)02019-5",
+   "title": "Five-year multicenter retrospective review of cyclobenzaprine toxicity",
+   "year": 1995,
+   "journal": "The Journal of emergency medicine",
+   "kind": "review",
+   "people": true,
+   "near": 0.79,
+   "money": [],
+   "design": {
+    "passage": 1,
+    "where": "Summary",
+    "quote": "a retrospective chart review of all cases of CBP exposure reported to five regional poison centers was performed for the years 1989-93",
+    "text": "retrospective chart review of cyclobenzaprine exposure cases reported to five regional poison centers"
+   },
+   "findings": [
+    {
+     "passage": 1,
+     "where": "Summary",
+     "quote": "Common effects were lethargy, sinus tachycardia, and agitation, and both hypertension and hypotension were seen.",
+     "text": "Common effects of cyclobenzaprine exposure were lethargy, sinus tachycardia, and agitation, alongside both hypertension and hypotension.",
+     "id": "F6",
+     "second_hand": ""
+    },
+    {
+     "passage": 2,
+     "where": "Summary",
+     "quote": "Lethargy and anticholinergic effects are prominent, though serious toxicity is infrequent.",
+     "text": "Lethargy and anticholinergic effects are prominent, though serious toxicity is infrequent.",
+     "id": "F7",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "Summary",
+     "quote": "Dysrhythmias beyond sinus tachycardia were infrequent, and none were life-threatening.",
+     "text": "Dysrhythmias beyond sinus tachycardia were infrequent and none were life-threatening.",
+     "id": "F8",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "C"
   }
  ],
  "parts": [],
@@ -310,6 +399,14 @@
    "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-29",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: broken at try 3: short: words that are not person-first (“abuse”); how1: words that are not person-first (“abuse”)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -321,48 +418,81 @@
    "kept": 2,
    "thrown": [
     {
-     "kind": "finding",
-     "text": "Psychiatric disorders were reported in 1,260 cases with a Reporting Odds Ratio of 3.25.",
-     "quote": "psychiatric disorders (n = 1,260, ROR 3.25 [3.06–3.45], PRR 2.88 [1639.47], EBGM 2.88 [2.74], IC 1.53 [−0.14])",
-     "why": "the sentence is not carried by its quote and passage"
+     "kind": "limit",
+     "text": "",
+     "quote": "First, the statistical methods utilized, such as ROR, PRR, EBGM, and BCPNN, indicate potential associations but do not confirm direct causal relationships between the drug and AEs.",
+     "why": "no sentence"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "Second, the FAERS database, which depends on voluntary submissions, is susceptible to reporting biases, including under-reporting and over-reporting.",
+     "why": "no sentence"
     }
    ]
   },
   {
-   "title": "A predictive in vitro model of the impact of drugs with anticholinergic properties on human neuronal and astrocytic systems",
+   "title": "Sublingual cyclobenzaprine for fibromyalgia: a critical evaluation of clinical development and therapeutic positioning",
    "read": "full",
-   "kind": "other",
-   "at": "10.1371/journal.pone.0118786",
+   "kind": "review",
+   "at": "10.1080/07853890.2026.2743411",
    "kept": 0,
-   "thrown": [
-    {
-     "why": "the reader gave no JSON"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Sublingual Cyclobenzaprine Approval: Expanding Options for Fibromyalgia Management",
    "read": "full",
    "kind": "other",
    "at": "10.1002/hsr2.72850",
-   "kept": 3,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "review article reporting results of three randomized placebo-controlled trials of sublingual cyclobenzaprine in fibromyalgia patients",
-     "quote": "This article aims to explore the current understanding of FM and the pharmacological properties, clinical trials, and potential benefits of sCBP in FM management, as well as the risks associated with ",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "kept": 0,
+   "thrown": []
   },
   {
-   "title": "",
+   "title": "Rhabdomyolysis as a manifestation of clomipramine poisoning",
+   "read": "full",
+   "kind": "case",
+   "at": "10.1590/1516-3180.2013.1316541",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Use of multiple anticholinergic medications can predispose patients to severe non-exertional hyperthermia",
+   "read": "full",
+   "kind": "case",
+   "at": "10.1136/bcr-2020-239873",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "\"Feeling the Blues\": A Case of Calcium Channel Blocker Overdose Managed With Methylene Blue",
+   "read": "full",
+   "kind": "case",
+   "at": "10.7759/cureus.19114",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Prevalence of potentially harmful multidrug interactions on medication lists of elderly ambulatory patients",
+   "read": "full",
+   "kind": "other",
+   "at": "10.1186/s12877-021-02594-z",
+   "kept": 3,
+   "thrown": []
+  },
+  {
+   "title": "Five-year multicenter retrospective review of cyclobenzaprine toxicity",
    "read": "summary",
    "kind": "review",
    "at": "10.1016/0736-4679(95)02019-5",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Cyclobenzaprine does not appear to produce the life-threatening cardiovascular or neurologic effects of the cyclic antidepressants in doses less than 1 g.",
+     "quote": "In conclusion, cyclobenzaprine does not appear to produce the life-threatening cardiovascular or neurologic effects of the cyclic antidepressants in doses less than 1 g.",
+     "why": "it holds an amount or a time between uses"
+    }
+   ]
   },
   {
    "title": "2016 Update on Medical Overuse: A Systematic Review",
@@ -376,21 +506,23 @@
  "plan": {
   "short": [
    "F1",
-   "F2"
+   "F6"
   ],
   "direct": "Yes",
   "but": [
-   "L1"
+   "F8"
   ],
   "how": [
+   [
+    "DC",
+    "F6",
+    "F7",
+    "F8"
+   ],
    [
     "DA",
     "F1",
     "F2"
-   ],
-   [
-    "F3",
-    "F4"
    ]
   ],
   "unanswered": ""
@@ -402,21 +534,21 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, cyclobenzaprine has been reported in association with drug abuse. It is also linked to cardiac arrest and respiratory arrest.",
+     "text": "Yes, drug abuse is reported with cyclobenzaprine, along with overdose and suicide, which are not on its label. In poison-center cases, common effects were lethargy, fast heartbeat, agitation, and both high and low blood pressure.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "tu_2025",
-       "where": "Conclusion",
-       "quote": "Our analysis not only corroborated the previously acknowledged AEs but also revealed additional potential reactions that were not explicitly delineated on the product label, such as toxicity to various agents, completed suicide, drug abuse, overdose, drug interaction, and confusional state.",
-       "sha": "1f0d6ba11b94a125"
+       "where": "Discussion",
+       "quote": "Also, we find some AEs not cited on the label, such as toxicity to various agents, completed suicide, drug abuse, overdose, drug interaction, and confusional state.",
+       "sha": "7af78e2a638379ed"
       },
       {
-       "label": "F2",
-       "ref": "tu_2025",
-       "where": "Results › Preferred term level distribution of AEs",
-       "quote": "cardiac arrest (n = 132, ROR 12.57 [10.58–14.94], PRR 12.37 [1379.4], EBGM 12.35 [10.69], IC 3.63 [1.96]), respiratory arrest (n = 126, ROR 34.7 [29.08–41.39], PRR 34.14 [4035.79], EBGM 33.98 [29.32], IC 5.09 [3.42])",
-       "sha": "764c1ebd2a510c6e"
+       "label": "F6",
+       "ref": "spiller_1995",
+       "where": "Summary",
+       "quote": "Common effects were lethargy, sinus tachycardia, and agitation, and both hypertension and hypotension were seen.",
+       "sha": "e8df8247e6fd108d"
       }
      ],
      "ok": false,
@@ -425,262 +557,196 @@
     },
     {
      "part": "but",
-     "text": "The statistical methods indicate potential associations but do not confirm direct causal relationships between the drug and adverse events.",
+     "text": "Among the poison-center cases, heart rhythm problems other than fast heartbeat were infrequent, and none were life-threatening.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "tu_2025",
-       "where": "Discussion",
-       "quote": "the statistical methods utilized, such as ROR, PRR, EBGM, and BCPNN, indicate potential associations but do not confirm direct causal relationships between the drug and AEs.",
-       "sha": "c26a04ccf081702f"
+       "label": "F8",
+       "ref": "spiller_1995",
+       "where": "Summary",
+       "quote": "Dysrhythmias beyond sinus tachycardia were infrequent, and none were life-threatening.",
+       "sha": "e8df8247e6fd108d"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "In a review of cases reported to five regional poison centers from 1989 to 1993, lethargy and anticholinergic effects (effects from blocking a chemical messenger in the nerves) stood out, though serious toxicity was infrequent.",
+     "rests_on": [
+      {
+       "label": "DC",
+       "ref": "spiller_1995",
+       "where": "Summary",
+       "quote": "a retrospective chart review of all cases of CBP exposure reported to five regional poison centers was performed for the years 1989-93",
+       "sha": "e8df8247e6fd108d"
+      },
+      {
+       "label": "F7",
+       "ref": "spiller_1995",
+       "where": "Summary",
+       "quote": "Lethargy and anticholinergic effects are prominent, though serious toxicity is infrequent.",
+       "sha": "e981aa598ba73519"
       }
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: a clinical word where an everyday one exists (“adverse events”): say it plainly"
+     "said": "a rule: a number that is not in the paper's words it rests on (1993)"
     },
     {
-     "part": "how1",
-     "text": "A review of FDA reports from 2004 to 2024 found links to drug abuse, cardiac arrest, and respiratory arrest.",
+     "part": "how2",
+     "text": "In reports collected from 2004 to the third quarter of 2024, drug abuse, overdose, suicide, and confusion were reported, though these are not listed on the product label.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "tu_2025",
        "where": "Abstract",
-       "quote": "A retrospective pharmacovigilance study was conducted using FAERS data from Q1 2004 to Q3 2024.",
+       "quote": "A retrospective pharmacovigilance study was conducted using FAERS data from Q1 2004 to Q3 2024. Reports involving cyclobenzaprine as the primary suspect drug were analyzed.",
        "sha": "72eea922d4f14c76"
       },
       {
        "label": "F1",
        "ref": "tu_2025",
-       "where": "Conclusion",
-       "quote": "Our analysis not only corroborated the previously acknowledged AEs but also revealed additional potential reactions that were not explicitly delineated on the product label, such as toxicity to various agents, completed suicide, drug abuse, overdose, drug interaction, and confusional state.",
-       "sha": "1f0d6ba11b94a125"
+       "where": "Discussion",
+       "quote": "Also, we find some AEs not cited on the label, such as toxicity to various agents, completed suicide, drug abuse, overdose, drug interaction, and confusional state.",
+       "sha": "7af78e2a638379ed"
       },
       {
        "label": "F2",
        "ref": "tu_2025",
-       "where": "Results › Preferred term level distribution of AEs",
-       "quote": "cardiac arrest (n = 132, ROR 12.57 [10.58–14.94], PRR 12.37 [1379.4], EBGM 12.35 [10.69], IC 3.63 [1.96]), respiratory arrest (n = 126, ROR 34.7 [29.08–41.39], PRR 34.14 [4035.79], EBGM 33.98 [29.32], IC 5.09 [3.42])",
-       "sha": "764c1ebd2a510c6e"
+       "where": "Conclusion",
+       "quote": "Our analysis not only corroborated the previously acknowledged AEs but also revealed additional potential reactions that were not explicitly delineated on the product label, such as toxicity to various agents, completed suicide, drug abuse, overdose, drug interaction, and confusional state.",
+       "sha": "1f0d6ba11b94a125"
       }
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: words that are not person-first (“abuse”)"
-    },
-    {
-     "part": "how2",
-     "text": "A 2026 study says it may cause central nervous system depression and heart rhythm problems.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "abid_2026",
-       "where": "Results From Trials › Safety Considerations",
-       "quote": "sCBP monotherapy may cause CNS depression, and concurrent use with other alcohol and CNS depressants may fur",
-       "sha": "7d962071a90f7610"
-      },
-      {
-       "label": "F4",
-       "ref": "abid_2026",
-       "where": "Results From Trials › Safety Considerations",
-       "quote": "Due to similarities in structure to tricyclic antidepressants, sCBP may cause tachycardia or arrhythmia.",
-       "sha": "7d962071a90f7610"
-      }
-     ],
-     "ok": true
+     "said": "a rule: words that are not person-first (“abuse”); a number that is not in the paper's words it rests on (quarter, third)"
     }
    ]
   },
   {
    "try": 2,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Yes. Reports link cyclobenzaprine to drug misuse and serious risks like heart or breathing stopping.",
+     "text": "Yes, it can be risky. An FDA reporting database lists drug use problems, suicide, overdose and confusion that are not on the label. Common effects in poison center cases were sleepiness, fast heartbeat and agitation.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "tu_2025",
-       "where": "Conclusion",
-       "quote": "Our analysis not only corroborated the previously acknowledged AEs but also revealed additional potential reactions that were not explicitly delineated on the product label, such as toxicity to various agents, completed suicide, drug abuse, overdose, drug interaction, and confusional state.",
-       "sha": "1f0d6ba11b94a125"
+       "where": "Discussion",
+       "quote": "Also, we find some AEs not cited on the label, such as toxicity to various agents, completed suicide, drug abuse, overdose, drug interaction, and confusional state.",
+       "sha": "7af78e2a638379ed"
       },
       {
-       "label": "F2",
-       "ref": "tu_2025",
-       "where": "Results › Preferred term level distribution of AEs",
-       "quote": "cardiac arrest (n = 132, ROR 12.57 [10.58–14.94], PRR 12.37 [1379.4], EBGM 12.35 [10.69], IC 3.63 [1.96]), respiratory arrest (n = 126, ROR 34.7 [29.08–41.39], PRR 34.14 [4035.79], EBGM 33.98 [29.32], IC 5.09 [3.42])",
-       "sha": "764c1ebd2a510c6e"
+       "label": "F6",
+       "ref": "spiller_1995",
+       "where": "Summary",
+       "quote": "Common effects were lethargy, sinus tachycardia, and agitation, and both hypertension and hypotension were seen.",
+       "sha": "e8df8247e6fd108d"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“misuse”)"
+     "by": "the second reader",
+     "said": "the checker gave no clear verdict"
     },
     {
      "part": "but",
-     "text": "These reports show a link, not proof that the drug caused the problems.",
+     "text": "Only the summary of the 1995 review could be read, so its full details and numbers are not known here.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "tu_2025",
-       "where": "Discussion",
-       "quote": "the statistical methods utilized, such as ROR, PRR, EBGM, and BCPNN, indicate potential associations but do not confirm direct causal relationships between the drug and AEs.",
-       "sha": "c26a04ccf081702f"
+       "label": "F8",
+       "ref": "spiller_1995",
+       "where": "Summary",
+       "quote": "Dysrhythmias beyond sinus tachycardia were infrequent, and none were life-threatening.",
+       "sha": "e8df8247e6fd108d"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "the checker gave no clear verdict"
     },
     {
-     "part": "how1",
-     "text": "A review of US safety reports from 2004 to 2024 found links to misuse and heart or breathing stopping.",
+     "part": "how2",
+     "text": "In an FDA database of reports from 2004 to 2024 where cyclobenzaprine was the main suspect drug, reports included drug use problems, suicide, overdose and confusion not listed on the label.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "tu_2025",
        "where": "Abstract",
-       "quote": "A retrospective pharmacovigilance study was conducted using FAERS data from Q1 2004 to Q3 2024.",
+       "quote": "A retrospective pharmacovigilance study was conducted using FAERS data from Q1 2004 to Q3 2024. Reports involving cyclobenzaprine as the primary suspect drug were analyzed.",
        "sha": "72eea922d4f14c76"
       },
       {
        "label": "F1",
-       "ref": "tu_2025",
-       "where": "Conclusion",
-       "quote": "Our analysis not only corroborated the previously acknowledged AEs but also revealed additional potential reactions that were not explicitly delineated on the product label, such as toxicity to various agents, completed suicide, drug abuse, overdose, drug interaction, and confusional state.",
-       "sha": "1f0d6ba11b94a125"
-      },
-      {
-       "label": "F2",
-       "ref": "tu_2025",
-       "where": "Results › Preferred term level distribution of AEs",
-       "quote": "cardiac arrest (n = 132, ROR 12.57 [10.58–14.94], PRR 12.37 [1379.4], EBGM 12.35 [10.69], IC 3.63 [1.96]), respiratory arrest (n = 126, ROR 34.7 [29.08–41.39], PRR 34.14 [4035.79], EBGM 33.98 [29.32], IC 5.09 [3.42])",
-       "sha": "764c1ebd2a510c6e"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“misuse”)"
-    },
-    {
-     "part": "how2",
-     "text": "A 2026 page says it may slow the brain and heart, especially with alcohol or other drugs.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "abid_2026",
-       "where": "Results From Trials › Safety Considerations",
-       "quote": "sCBP monotherapy may cause CNS depression, and concurrent use with other alcohol and CNS depressants may fur",
-       "sha": "7d962071a90f7610"
-      },
-      {
-       "label": "F4",
-       "ref": "abid_2026",
-       "where": "Results From Trials › Safety Considerations",
-       "quote": "Due to similarities in structure to tricyclic antidepressants, sCBP may cause tachycardia or arrhythmia.",
-       "sha": "7d962071a90f7610"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes, reports link cyclobenzaprine to drug abuse. It is also linked to cardiac arrest and respiratory arrest.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "tu_2025",
-       "where": "Conclusion",
-       "quote": "Our analysis not only corroborated the previously acknowledged AEs but also revealed additional potential reactions that were not explicitly delineated on the product label, such as toxicity to various agents, completed suicide, drug abuse, overdose, drug interaction, and confusional state.",
-       "sha": "1f0d6ba11b94a125"
-      },
-      {
-       "label": "F2",
-       "ref": "tu_2025",
-       "where": "Results › Preferred term level distribution of AEs",
-       "quote": "cardiac arrest (n = 132, ROR 12.57 [10.58–14.94], PRR 12.37 [1379.4], EBGM 12.35 [10.69], IC 3.63 [1.96]), respiratory arrest (n = 126, ROR 34.7 [29.08–41.39], PRR 34.14 [4035.79], EBGM 33.98 [29.32], IC 5.09 [3.42])",
-       "sha": "764c1ebd2a510c6e"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“abuse”)"
-    },
-    {
-     "part": "but",
-     "text": "The data show possible links, not proof that cyclobenzaprine caused these events.",
-     "rests_on": [
-      {
-       "label": "L1",
        "ref": "tu_2025",
        "where": "Discussion",
-       "quote": "the statistical methods utilized, such as ROR, PRR, EBGM, and BCPNN, indicate potential associations but do not confirm direct causal relationships between the drug and AEs.",
-       "sha": "c26a04ccf081702f"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "A review of FDA reports from 2004 to 2024 found links to drug abuse, cardiac arrest, and respiratory arrest.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "tu_2025",
-       "where": "Abstract",
-       "quote": "A retrospective pharmacovigilance study was conducted using FAERS data from Q1 2004 to Q3 2024.",
-       "sha": "72eea922d4f14c76"
-      },
-      {
-       "label": "F1",
-       "ref": "tu_2025",
-       "where": "Conclusion",
-       "quote": "Our analysis not only corroborated the previously acknowledged AEs but also revealed additional potential reactions that were not explicitly delineated on the product label, such as toxicity to various agents, completed suicide, drug abuse, overdose, drug interaction, and confusional state.",
-       "sha": "1f0d6ba11b94a125"
+       "quote": "Also, we find some AEs not cited on the label, such as toxicity to various agents, completed suicide, drug abuse, overdose, drug interaction, and confusional state.",
+       "sha": "7af78e2a638379ed"
       },
       {
        "label": "F2",
        "ref": "tu_2025",
-       "where": "Results › Preferred term level distribution of AEs",
-       "quote": "cardiac arrest (n = 132, ROR 12.57 [10.58–14.94], PRR 12.37 [1379.4], EBGM 12.35 [10.69], IC 3.63 [1.96]), respiratory arrest (n = 126, ROR 34.7 [29.08–41.39], PRR 34.14 [4035.79], EBGM 33.98 [29.32], IC 5.09 [3.42])",
-       "sha": "764c1ebd2a510c6e"
+       "where": "Conclusion",
+       "quote": "Our analysis not only corroborated the previously acknowledged AEs but also revealed additional potential reactions that were not explicitly delineated on the product label, such as toxicity to various agents, completed suicide, drug abuse, overdose, drug interaction, and confusional state.",
+       "sha": "1f0d6ba11b94a125"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“abuse”)"
-    },
-    {
-     "part": "how2",
-     "text": "A 2026 page says cyclobenzaprine may cause heart rhythm problems and deeper sleep when mixed with alcohol.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "abid_2026",
-       "where": "Results From Trials › Safety Considerations",
-       "quote": "sCBP monotherapy may cause CNS depression, and concurrent use with other alcohol and CNS depressants may fur",
-       "sha": "7d962071a90f7610"
-      },
-      {
-       "label": "F4",
-       "ref": "abid_2026",
-       "where": "Results From Trials › Safety Considerations",
-       "quote": "Due to similarities in structure to tricyclic antidepressants, sCBP may cause tachycardia or arrhythmia.",
-       "sha": "7d962071a90f7610"
-      }
-     ],
-     "ok": true
+     "by": "the second reader",
+     "said": "the checker gave no clear verdict"
     }
    ]
   }
  ],
+ "dropped": [
+  {
+   "try": 2,
+   "part": "how1",
+   "text": "In cases reported to five regional poison centers from 1989 to 1993, lethargy, fast heartbeat and agitation were common, with both high and low blood pressure seen. Serious toxicity was infrequent.",
+   "rests_on": [
+    {
+     "label": "DC",
+     "ref": "spiller_1995",
+     "where": "Summary",
+     "quote": "a retrospective chart review of all cases of CBP exposure reported to five regional poison centers was performed for the years 1989-93",
+     "sha": "e8df8247e6fd108d"
+    },
+    {
+     "label": "F6",
+     "ref": "spiller_1995",
+     "where": "Summary",
+     "quote": "Common effects were lethargy, sinus tachycardia, and agitation, and both hypertension and hypotension were seen.",
+     "sha": "e8df8247e6fd108d"
+    },
+    {
+     "label": "F7",
+     "ref": "spiller_1995",
+     "where": "Summary",
+     "quote": "Lethargy and anticholinergic effects are prominent, though serious toxicity is infrequent.",
+     "sha": "e981aa598ba73519"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: a number that is not in the paper's words it rests on (1993)"
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.1945,
+   "but": 0.0529,
+   "how2": 0.6546
+  },
+  "scores_quotes_alone": {
+   "short": 0.1036,
+   "but": 0.0085,
+   "how2": 0.8573
+  }
+ },
  "place": {
   "home": "new:Muscle relaxants (cyclobenzaprine, methocarbamol)",
   "also": [],

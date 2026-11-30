@@ -15,37 +15,45 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-28",
+  "on": "2026-11-30",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
-   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "openrouter:anthropic/claude-haiku-5.5",
    "checker": "openrouter:openai/gpt-6-luna",
    "planner": "openrouter:openai/gpt-oss-120b",
    "team": "team R",
-   "reader_2": "openrouter:openai/gpt-oss-120b"
+   "reader_2": "openrouter:openai/gpt-oss-120b",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "46170766386",
+  "run": "46415689820",
   "read_by": {
-   "gemini-3.1-flash-lite": 8,
-   "gpt-oss-20b": 1
+   "gemini-3.5-flash-lite": 9,
+   "gemini-3.1-flash-lite": 3,
+   "gpt-oss-20b": 2
   },
-  "read_seconds": 42,
+  "read_seconds": 90,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
   "neurons": 0.0,
-  "seconds": 92
+  "seconds": 167
  },
- "status": "none",
- "why": "the second reader did not accept the answer",
+ "status": "published",
+ "why": "passed every gate",
  "gates": {
-  "read": "10 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.66, but 0.01, how1 0.98, how2 0.98, how3 0.04",
-  "check": "short: NOT accepted: The passages discuss MDMA, not 5-MAPB; they do not establish that 5-MAPB is like MDMA or risky.; but: NOT accepted: The passages do not say whether 5-MAPB has been studied.; how1: accepted; how2: accepted; how3: NOT accepted: The passage describes risks of MDMA but does not identify Drug Science as a UK charity of scientists.",
-  "writer": "try 2: short names no item it rests on (how the reply ended: stop; reasoned 0 characters, wrote 392)"
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
+  "read": "11 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “It can be like MDMA, but risky”: The passages discuss MDMA, not 5-MAPB; they do not establish that 5-MAPB is like MDMA or risky. | the But “Not studied for 5-MAPB”: The passages do not say whether 5-MAPB has been studied.",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: too long (44 words))",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.43, but 0.28, how1 0.31, how2 0.97, how3 0.71, how4 0.96",
+  "check": "every sentence kept was accepted by the second reader (openrouter:openai/gpt-6-luna); 1 How-do-we-know line(s) dropped; it also found that the short answer answers the question and that the But is about that answer",
+  "mended": "the item that holds a number of a sentence was added to what the sentence rests on: how2 + DB (27)",
+  "but": "the writer's But was not accepted (The passage says MDA’s long-term effects are less well understood than MDMA’s, but does not state that the comparison given here is incomplete.): the code wrote the But itself, from what this answer rests on",
+  "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
   {
@@ -82,10 +90,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-28",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-28"
+      "checked_on": "2026-11-30"
      }
     },
     "volume": "10",
@@ -107,24 +115,40 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "This paper provides a brief review of the history, proposed pharmacological mechanisms, safety issues, and clinical applications of the medicine 3,4-methylenedioxymethamphetamine (MDMA).",
-    "text": "a review of the history, pharmacological mechanisms, safety, and clinical applications of MDMA"
+    "text": "A review of the history, pharmacology, safety, and clinical applications of MDMA."
    },
    "findings": [
     {
+     "passage": 12,
+     "where": "The Safety of Clinical MDMA",
+     "quote": "MDMA administration was overall safe in physically and psychiatrically healthy subjects and in a medical setting.",
+     "text": "MDMA administration was found to be safe overall for physically and psychiatrically healthy people in a medical setting.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 12,
+     "where": "The Safety of Clinical MDMA",
+     "quote": "Despite the absence of evidence for chronic adverse effects from clinical MDMA therapy, acutely the MDMA experience may be associated with transient neurocognitive effects",
+     "text": "There is no evidence of chronic adverse effects from clinical MDMA therapy, though it may cause temporary neurocognitive effects during the experience.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
      "passage": 30,
      "where": "Summary and Conclusion",
-     "quote": "Clinical MDMA and recreational ecstasy are incomparable in terms of drug purity, administration and the screening and monitoring of selected participants.",
-     "text": "Clinical MDMA and recreational ecstasy cannot be compared because they differ in drug purity, administration, and the screening and monitoring of participants.",
-     "id": "F1",
+     "quote": "Like everything else, MDMA is not 100% safe. As with all medical interventions—from sticking plasters to cancer chemotherapy—MDMA may be simultaneously both invasive and beneficial",
+     "text": "MDMA is not 100% safe and, like other medical interventions, can be both invasive and beneficial.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 30,
-     "where": "Summary and Conclusion",
-     "quote": "Like everything else, MDMA is not 100% safe.",
-     "text": "MDMA is not considered to be 100% safe.",
+     "passage": 23,
+     "where": "How We Carry Out Mdma-Assisted Psychotherapy",
+     "quote": "Taken on its own, without adequate pre-drug preparation or post-drug support, MDMA is less likely to have a positive beneficial effect",
+     "text": "MDMA is less likely to have a positive effect if taken without proper pre-drug preparation or post-drug support.",
      "id": "L1",
      "second_hand": ""
     }
@@ -134,90 +158,183 @@
   {
    "read": "full",
    "ref": {
-    "id": "meyer_2013",
+    "id": "regan_2021",
     "type": "article-journal",
-    "title": "3,4-methylenedioxymethamphetamine (MDMA): Current perspectives",
+    "title": "Does ±3,4-methylenedioxymethamphetamine (ecstasy) induce subjective feelings of social connection in humans? A multilevel meta-analysis",
     "author": [
      {
-      "family": "Meyer",
-      "given": "Jerry"
+      "family": "Regan",
+      "given": "Annie"
+     },
+     {
+      "family": "Margolis",
+      "given": "Seth"
+     },
+     {
+      "family": "de Wit",
+      "given": "Harriet"
+     },
+     {
+      "family": "Lyubomirsky",
+      "given": "Sonja"
      }
     ],
-    "container-title": "Substance Abuse and Rehabilitation",
+    "container-title": "PLOS ONE",
     "issued": {
      "date-parts": [
       [
-       2013
+       2021
       ]
      ]
     },
-    "DOI": "10.2147/sar.s37258",
+    "DOI": "10.1371/journal.pone.0258849",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-28",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-28"
+      "checked_on": "2026-11-30"
      }
     },
-    "page": "83",
-    "PMCID": "PMC3931692"
+    "volume": "16",
+    "issue": "10",
+    "number": "e0258849",
+    "PMCID": "PMC8544845"
    },
-   "doi": "10.2147/sar.s37258",
-   "pmcid": "PMC3931692",
-   "title": "3,4-methylenedioxymethamphetamine (MDMA): current perspectives",
-   "year": 2013,
-   "journal": "Substance abuse and rehabilitation",
+   "doi": "10.1371/journal.pone.0258849",
+   "pmcid": "PMC8544845",
+   "title": "Does ±3,4-methylenedioxymethamphetamine (ecstasy) induce subjective feelings of social connection in humans? A multilevel meta-analysis",
+   "year": 2021,
+   "journal": "PloS one",
    "kind": "review",
    "people": true,
-   "near": 0.497,
-   "money": [],
+   "near": 0.479,
+   "money": [
+    "Competing Interests: The authors have declared that no competing interests exist.",
+    "The authors received no specific funding for this work."
+   ],
    "design": {
-    "passage": 4,
-    "where": "Introduction",
-    "quote": "Despite over 30 years of intensive research on MDMA both in humans and in animal models, there remain several major controversies that have yet to be resolved.",
-    "text": "A review of research on MDMA in humans and animal models."
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "To this end, we conducted a multilevel meta-analysis based on 27 studies, 54 effect sizes, and a total of 592 participants.",
+    "text": "A multilevel meta-analysis based on 27 studies, 54 effect sizes, and a total of 592 participants."
    },
    "findings": [
     {
-     "passage": 49,
-     "where": "Summary and conclusion",
-     "quote": "MDMA overdose can be dangerous, even fatal. Moreover, long-term use, particularly with dose escalation, can lead to dependence on the drug.",
-     "text": "MDMA overdose can be dangerous or fatal, and long-term use with dose escalation can lead to dependence.",
-     "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "Repeated or high-dose MDMA/ecstasy use has been associated with tolerance, depressive symptomatology, and persisting cognitive deficits, particularly in memory tests.",
-     "text": "Repeated or high-dose use of MDMA or ecstasy is associated with tolerance, depressive symptoms, and persistent cognitive deficits in memory tests.",
-     "id": "F3",
-     "second_hand": ""
-    },
-    {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "The positively rated effects of MDMA consumption include euphoria, arousal, enhanced mood, increased sociability, and heightened perceptions",
-     "text": "The positively rated effects of MDMA consumption include euphoria, arousal, enhanced mood, increased sociability, and heightened perceptions.",
+     "passage": 19,
+     "where": "Results › Overall effect size and variability",
+     "quote": "Results of the multilevel meta-analysis indicate that the average effect of MDMA on sociability is moderate to large (d = 0.86; 95% CI [0.68, 1.04]; r =.39; 95% CI [.32,.46]).",
+     "text": "The average effect of MDMA on sociability is moderate to large (d = 0.86; 95% CI [0.68, 1.04]; r = .39; 95% CI [.32, .46]).",
      "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 30,
+     "where": "Discussion › MDMA as a social catalyst",
+     "quote": "These findings lend support to the idea that MDMA’s effects are dependent on the specific social context, including whether another person is present and whether (and what type of) future interaction is expected.",
+     "text": "MDMA's effects depend on the specific social context, including whether another person is present and whether and what type of future interaction is expected.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 30,
+     "where": "Discussion › MDMA as a social catalyst",
+     "quote": "Indeed, MDMA may act as a social catalyst, amplifying facets of social connection (e.g., feelings of friendliness or talkativeness) in social settings.",
+     "text": "MDMA may act as a social catalyst, amplifying facets of social connection like feelings of friendliness or talkativeness in social settings.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 4,
-     "where": "Introduction",
-     "quote": "Does repeated MDMA exposure cause long-lasting mood changes and/or cognitive deficits? When used recreationally, does MDMA have toxic effects on the human brain?",
-     "text": "It is not yet resolved whether repeated MDMA exposure causes long-lasting mood or cognitive changes, or if recreational use causes brain toxicity.",
+     "passage": 24,
+     "where": "Results › Publication bias",
+     "quote": "However, it is possible that nonsignificant or negative findings for the effects of MDMA on particular measures of sociability are not reported in some studies.",
+     "text": "It is possible that nonsignificant or negative findings for the effects of MDMA on particular measures of sociability are not reported in some studies.",
      "id": "L2",
      "second_hand": ""
     }
    ],
    "tag": "B"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "adf_mda",
+    "type": "webpage",
+    "title": "MDA",
+    "author": [
+     {
+      "literal": "Alcohol and Drug Foundation"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2021
+      ]
+     ]
+    },
+    "URL": "https://adf.org.au/drug-facts/mda/",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       11,
+       30
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-11-30"
+    }
+   },
+   "title": "MDA",
+   "year": 2021,
+   "kind": "official",
+   "people": true,
+   "near": 0.548,
+   "name": "Alcohol and Drug Foundation",
+   "short": "Australia's Alcohol and Drug Foundation",
+   "tier": 2,
+   "address": "https://adf.org.au/drug-facts/mda/",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 4,
+     "where": "What is MDA? / What’s the difference between MDA and MDMA (ecstasy)?",
+     "quote": "MDA tends to last longer, feel stronger, and cause more psychedelic effects compared to MDMA. MDA is also less predictable than MDMA, and its effects can vary widely from person to person.",
+     "text": "Compared to MDMA, MDA tends to last longer, feel stronger, cause more psychedelic effects, and is less predictable with effects that vary widely between people.",
+     "id": "F7",
+     "second_hand": ""
+    },
+    {
+     "passage": 6,
+     "where": "Effects of MDA",
+     "quote": "MDA can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of the drug",
+     "text": "MDA affects people differently based on their size, weight, health, tolerance, use of other drugs, the amount taken, and the strength of the drug.",
+     "id": "F8",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 21,
+     "where": "Long term effects",
+     "quote": "The long-term effects of MDA are not as well understood as MDMA.",
+     "text": "The long-term effects of MDA are not as well understood as those of MDMA.",
+     "id": "L3",
+     "second_hand": ""
+    }
+   ],
+   "tag": "C"
   },
   {
    "read": "page",
@@ -245,14 +362,14 @@
       [
        2026,
        11,
-       28
+       30
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-28"
+     "verified_on": "2026-11-30"
     },
     "publisher": "Government of Canada"
    },
@@ -270,128 +387,173 @@
    "design": null,
    "findings": [
     {
-     "passage": 1,
-     "where": "Top of the page",
-     "quote": "You may believe that MDMA is a ‘safe’ drug, but it can have harmful short- and long-term effects. It is even possible to die from complications that arise from using it.",
-     "text": "MDMA can have harmful short- and long-term effects and it is possible to die from complications arising from its use.",
-     "id": "F5",
+     "passage": 5,
+     "where": "Short-term effects of MDMA / Mental effects",
+     "quote": "MDMA triggers the brain to release ‘feel-good’ chemicals (serotonin and dopamine). You may experience: increased physical energy and confidence; feelings of pleasure and well-being (euphoria); sociability, friendliness and closeness with others (empathy)",
+     "text": "MDMA triggers the brain to release serotonin and dopamine, causing increased physical energy, confidence, euphoria, sociability, friendliness, and empathy.",
+     "id": "F9",
      "second_hand": ""
     },
     {
      "passage": 5,
      "where": "Short-term effects of MDMA / Mental effects",
      "quote": "when the pleasurable effects start to wear off you can experience: fatigue; depression; confusion or paranoia; trouble concentrating; panic attacks or anxiety; delirium or hallucinations",
-     "text": "When the pleasurable effects of MDMA wear off, people who use it can experience fatigue, depression, confusion, paranoia, trouble concentrating, anxiety, panic attacks, delirium, or hallucinations.",
-     "id": "F6",
+     "text": "As the pleasurable effects of MDMA wear off, people can experience fatigue, depression, confusion, paranoia, trouble concentrating, panic attacks, anxiety, delirium, or hallucinations.",
+     "id": "F10",
      "second_hand": ""
     },
     {
      "passage": 8,
      "where": "Long-term effects of MDMA / Physical effects",
-     "quote": "MDMA can increase your: heart rate; blood pressure Repeatedly using MDMA can also lead to: kidney or liver damage; reduced interest in sex; damaged brain cells and memory problems",
-     "text": "MDMA can increase heart rate and blood pressure, and repeated use can lead to kidney or liver damage, reduced interest in sex, and damaged brain cells or memory problems.",
-     "id": "F7",
+     "quote": "MDMA can increase your: heart rate; blood pressure Repeatedly using MDMA can also lead to: kidney or liver damage; reduced interest in sex; damaged brain cells and memory problems; chronic exhaustion, fatigue and muscle aches; decreased appetite and nausea, vomiting and weight loss",
+     "text": "MDMA can increase heart rate and blood pressure, and repeated use can lead to kidney or liver damage, reduced interest in sex, damaged brain cells, memory problems, chronic exhaustion, fatigue, muscle aches, decreased appetite, nausea, vomiting, and weight loss.",
+     "id": "F11",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 12,
-     "where": "Therapeutic uses",
-     "quote": "MDMA is being studied for its potential to treat conditions such as anxiety and post-traumatic stress disorder. These studies use medical-grade MDMA in clinically supervised settings.",
-     "text": "Studies on the potential therapeutic use of MDMA are conducted using medical-grade MDMA in clinically supervised settings.",
-     "id": "L3",
-     "second_hand": ""
-    }
-   ],
-   "tag": "C"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "drugscience_mdma",
-    "type": "webpage",
-    "title": "MDMA",
-    "author": [
-     {
-      "literal": "Drug Science"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      []
-     ]
-    },
-    "URL": "https://www.drugscience.org.uk/drugs/mdma",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       11,
-       28
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-28"
-    }
-   },
-   "title": "MDMA",
-   "year": null,
-   "kind": "official",
-   "people": true,
-   "near": 0.517,
-   "name": "Drug Science",
-   "short": "Drug Science, a UK charity of scientists",
-   "tier": 2,
-   "address": "https://www.drugscience.org.uk/drugs/mdma",
-   "money": [],
-   "label": false,
-   "design": null,
-   "findings": [
-    {
-     "passage": 8,
-     "where": "What are the risks?",
-     "quote": "Anyone with heart, blood pressure, liver or kidney issues should steer clear of MDMA, along with anyone on any medication which affects serotonin or adrenaline levels",
-     "text": "People with heart, blood pressure, liver or kidney issues, or those taking medication affecting serotonin or adrenaline levels, should avoid MDMA.",
-     "id": "F8",
-     "second_hand": ""
-    },
-    {
-     "passage": 18,
-     "where": "Harm Reduction and Drug-Drug Interactions",
-     "quote": "Higher doses tend to increase negative effects like overheating, overstimulation and agitation without adding more of the positive effects, while increasing the risk of physical harm and a rough comedown.",
-     "text": "Higher doses of MDMA increase negative effects like overheating, overstimulation, and agitation, while also increasing the risk of physical harm and a rough comedown.",
-     "id": "F9",
-     "second_hand": ""
-    },
-    {
-     "passage": 21,
-     "where": "Harm Reduction and Drug-Drug Interactions",
-     "quote": "MDMA’s raised blood pressure and heart-rate effects are dose-dependent (the higher the dose the higher the rise in both), and so correct dosage must be ensured to maximise safety.",
-     "text": "The effects of MDMA on blood pressure and heart rate are dose-dependent, meaning higher doses lead to higher increases in both.",
-     "id": "F10",
-     "second_hand": ""
-    }
-   ],
-   "limits": [
-    {
-     "passage": 16,
-     "where": "Is MDMA addictive, and what are the long-term effects?",
-     "quote": "For most people, the honest answer is that it is difficult to be certain about MDMA's long-term effects, and the safest approach is not using it at all.",
-     "text": "It is difficult to be certain about the long-term effects of MDMA for most people.",
-     "id": "L4",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "D"
   }
  ],
- "parts": [],
+ "parts": [
+  {
+   "part": "short",
+   "text": "Not known from these sources, which do not mention 5-MAPB. They describe MDMA, and say MDA tends to last longer, feel stronger and is less predictable than MDMA.",
+   "uses": [
+    "F7"
+   ],
+   "rests_on": [
+    {
+     "label": "F7",
+     "ref": "adf_mda",
+     "where": "What is MDA? / What’s the difference between MDA and MDMA (ecstasy)?",
+     "quote": "MDA tends to last longer, feel stronger, and cause more psychedelic effects compared to MDMA. MDA is also less predictable than MDMA, and its effects can vary widely from person to person.",
+     "sha": "4ebd88f7af7845d5"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "This rests on 2 reviews and 2 official pages.",
+   "uses": [
+    "DA",
+    "DB",
+    "F7",
+    "F9"
+   ],
+   "fixed": true,
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "sessa_2019",
+     "where": "Abstract",
+     "quote": "This paper provides a brief review of the history, proposed pharmacological mechanisms, safety issues, and clinical applications of the medicine 3,4-methylenedioxymethamphetamine (MDMA).",
+     "sha": "de533cc9fab24ee2"
+    },
+    {
+     "label": "DB",
+     "ref": "regan_2021",
+     "where": "Abstract",
+     "quote": "To this end, we conducted a multilevel meta-analysis based on 27 studies, 54 effect sizes, and a total of 592 participants.",
+     "sha": "a3c2778345a32984"
+    },
+    {
+     "label": "F7",
+     "ref": "adf_mda",
+     "where": "What is MDA? / What’s the difference between MDA and MDMA (ecstasy)?",
+     "quote": "MDA tends to last longer, feel stronger, and cause more psychedelic effects compared to MDMA. MDA is also less predictable than MDMA, and its effects can vary widely from person to person.",
+     "sha": "4ebd88f7af7845d5"
+    },
+    {
+     "label": "F9",
+     "ref": "healthcanada_ecstasy",
+     "where": "Short-term effects of MDMA / Mental effects",
+     "quote": "MDMA triggers the brain to release ‘feel-good’ chemicals (serotonin and dopamine). You may experience: increased physical energy and confidence; feelings of pleasure and well-being (euphoria); sociability, friendliness and closeness with others (empathy)",
+     "sha": "86fa2cfdd03d18c7"
+    }
+   ]
+  },
+  {
+   "part": "how1",
+   "text": "In physically and psychiatrically healthy people given MDMA in a medical setting, it was found overall safe, with no evidence of lasting harm from clinical therapy.",
+   "uses": [
+    "F1",
+    "F2"
+   ],
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "sessa_2019",
+     "where": "The Safety of Clinical MDMA",
+     "quote": "MDMA administration was overall safe in physically and psychiatrically healthy subjects and in a medical setting.",
+     "sha": "a8510a5ffeb38a76"
+    },
+    {
+     "label": "F2",
+     "ref": "sessa_2019",
+     "where": "The Safety of Clinical MDMA",
+     "quote": "Despite the absence of evidence for chronic adverse effects from clinical MDMA therapy, acutely the MDMA experience may be associated with transient neurocognitive effects",
+     "sha": "a8510a5ffeb38a76"
+    }
+   ],
+   "quote": "administration was overall safe in physically and psychiatrically healthy subjects and in a medical setting",
+   "quote_ref": "sessa_2019"
+  },
+  {
+   "part": "how2",
+   "text": "Across 27 studies with 592 participants, MDMA's average effect on feeling sociable was moderate to large, and it may act as a social catalyst in social settings.",
+   "uses": [
+    "F4",
+    "F6",
+    "DB"
+   ],
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "regan_2021",
+     "where": "Results › Overall effect size and variability",
+     "quote": "Results of the multilevel meta-analysis indicate that the average effect of MDMA on sociability is moderate to large (d = 0.86; 95% CI [0.68, 1.04]; r =.39; 95% CI [.32,.46]).",
+     "sha": "f34533054885a314"
+    },
+    {
+     "label": "F6",
+     "ref": "regan_2021",
+     "where": "Discussion › MDMA as a social catalyst",
+     "quote": "Indeed, MDMA may act as a social catalyst, amplifying facets of social connection (e.g., feelings of friendliness or talkativeness) in social settings.",
+     "sha": "1e4fbe44f4073e0e"
+    },
+    {
+     "label": "DB",
+     "ref": "regan_2021",
+     "where": "Abstract",
+     "quote": "To this end, we conducted a multilevel meta-analysis based on 27 studies, 54 effect sizes, and a total of 592 participants.",
+     "sha": "a3c2778345a32984"
+    }
+   ],
+   "quote": "moderate to large (d = 0.86; 95% CI [0.68, 1.04]; r =.39; 95% CI [.32,.46])",
+   "quote_ref": "regan_2021"
+  },
+  {
+   "part": "how3",
+   "text": "MDMA can raise heart rate and blood pressure, and repeated use can lead to kidney or liver damage and memory problems.",
+   "uses": [
+    "F11"
+   ],
+   "rests_on": [
+    {
+     "label": "F11",
+     "ref": "healthcanada_ecstasy",
+     "where": "Long-term effects of MDMA / Physical effects",
+     "quote": "MDMA can increase your: heart rate; blood pressure Repeatedly using MDMA can also lead to: kidney or liver damage; reduced interest in sex; damaged brain cells and memory problems; chronic exhaustion, fatigue and muscle aches; decreased appetite and nausea, vomiting and weight loss",
+     "sha": "4a388959abe3b877"
+    }
+   ],
+   "quote": "heart rate; blood pressure Repeatedly using MDMA can also lead to: kidney or liver damage",
+   "quote_ref": "healthcanada_ecstasy"
+  }
+ ],
  "complete": false,
- "missing": "",
+ "missing": "Anything about 5-MAPB: what it is like, how it compares with MDMA, and its risks.",
  "wanted": [
   {
    "doi": "10.1016/j.expneurol.2021.113894",
@@ -448,6 +610,14 @@
    "why": "no draft passed: the form was wrong: short names no item it rests on",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-28",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -472,7 +642,7 @@
    "read": "full",
    "kind": "review",
    "at": "10.3389/fpsyt.2019.00138",
-   "kept": 1,
+   "kept": 3,
    "thrown": []
   },
   {
@@ -496,23 +666,78 @@
    "read": "full",
    "kind": "review",
    "at": "10.2147/sar.s37258",
-   "kept": 3,
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Side-effects of mdma-assisted psychotherapy: a systematic review and meta-analysis",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1038/s41386-024-01865-8",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Methylenedioxymethamphetamine is a connectogen with empathogenic, entactogenic, and still further connective properties: It is time to reconcile \"the great entactogen-empathogen debate\"",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1177/02698811241265352",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "MDMA for the Treatment of Negative Symptoms in Schizophrenia",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3390/jcm11123255",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Entactogens: How the Name for a Novel Class of Psychoactive Agents Originated",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3389/fpsyt.2022.863088",
+   "kept": 0,
    "thrown": [
     {
-     "kind": "finding",
-     "text": "In a laboratory, acute administration of 1 to 2 mg/kg of MDMA causes increased heart rate, blood pressure, and body temperature.",
-     "quote": "Acute MDMA administration at doses ranging from 1 to about 2 mg/kg additionally leads to a constellation of physiological effects, including increased heart rate and blood pressure, increased body tem",
-     "why": "it holds an amount or a time between uses"
+     "kind": "text",
+     "text": "Review paper on entactogens and their pharmacology",
+     "quote": "At first glance, it appears there is little difference between the molecular structures of methylenedioxymethamphetamine (MDMA), which has an N-methyl attached to its amino group, and methylenedioxyam",
+     "why": "the sentence is not carried by its quote and passage"
     }
    ]
+  },
+  {
+   "title": "Rare but relevant: MDMA and hyponatraemia",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1111/add.70255",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Does ±3,4-methylenedioxymethamphetamine (ecstasy) induce subjective feelings of social connection in humans? A multilevel meta-analysis",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1371/journal.pone.0258849",
+   "kept": 3,
+   "thrown": []
   },
   {
    "title": "MDA",
    "read": "page",
    "kind": "official",
    "at": "https://adf.org.au/drug-facts/mda/",
-   "kept": 0,
-   "thrown": []
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "The comedown from MDA can be more difficult than MDMA, potentially causing anxiety, irritability, depressed feelings, appetite suppression, difficulty concentrating, trouble sleeping, and exhaustion.",
+     "quote": "The comedown of MDA can be more difficult compared to MDMA. In the days after using MDA, you may experience: anxiety, irritability, and depressed feelings; appetite suppression; difficulty concentrati",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "MDMA",
@@ -521,34 +746,85 @@
    "at": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/ecstasy.html",
    "kept": 3,
    "thrown": []
-  },
-  {
-   "title": "MDMA",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.drugscience.org.uk/drugs/mdma",
-   "kept": 3,
-   "thrown": []
   }
  ],
  "plan": "the planner gave no plan that could be used: the writer chose the items itself",
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how1",
+   "text": "In a review of MDMA given in a medical setting, it was found to be overall safe in physically and psychiatrically healthy people, with no evidence of lasting harm from clinical therapy, though it may cause short-term thinking and memory effects during the experience.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "sessa_2019",
+     "where": "The Safety of Clinical MDMA",
+     "quote": "MDMA administration was overall safe in physically and psychiatrically healthy subjects and in a medical setting.",
+     "sha": "a8510a5ffeb38a76"
+    },
+    {
+     "label": "F2",
+     "ref": "sessa_2019",
+     "where": "The Safety of Clinical MDMA",
+     "quote": "Despite the absence of evidence for chronic adverse effects from clinical MDMA therapy, acutely the MDMA experience may be associated with transient neurocognitive effects",
+     "sha": "a8510a5ffeb38a76"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: too long (44 words)"
+  },
+  {
+   "try": 3,
+   "part": "but",
+   "text": "Long-term effects of MDA are less well understood than those of MDMA, so the comparison given here is incomplete.",
+   "rests_on": [
+    {
+     "label": "L3",
+     "ref": "adf_mda",
+     "where": "Long term effects",
+     "quote": "The long-term effects of MDA are not as well understood as MDMA.",
+     "sha": "7cbbaabaf2ffb118"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage says MDA’s long-term effects are less well understood than MDMA’s, but does not state that the comparison given here is incomplete."
+  },
+  {
+   "try": 3,
+   "part": "how4",
+   "text": "Compared with MDMA, MDA tends to last longer and feel stronger, and its effects vary widely between people.",
+   "rests_on": [
+    {
+     "label": "F7",
+     "ref": "adf_mda",
+     "where": "What is MDA? / What’s the difference between MDA and MDMA (ecstasy)?",
+     "quote": "MDA tends to last longer, feel stronger, and cause more psychedelic effects compared to MDMA. MDA is also less predictable than MDMA, and its effects can vary widely from person to person.",
+     "sha": "4ebd88f7af7845d5"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage says MDA’s effects can vary widely; the sentence states without qualification that they vary widely."
+  }
+ ],
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.6638,
-   "but": 0.0066,
-   "how1": 0.9763,
-   "how2": 0.9813,
-   "how3": 0.04
+   "short": 0.4278,
+   "but": 0.2786,
+   "how1": 0.3141,
+   "how2": 0.9696,
+   "how3": 0.7089,
+   "how4": 0.9644
   },
   "scores_quotes_alone": {
-   "short": 0.9144,
-   "but": 0.0037,
-   "how1": 0.9241,
-   "how2": 0.9865,
-   "how3": 0.0183
+   "short": 0.2745,
+   "but": 0.1764,
+   "how1": 0.4477,
+   "how2": 0.9583,
+   "how3": 0.6601,
+   "how4": 0.8245
   }
  },
  "tries": [
@@ -558,156 +834,134 @@
    "parts": [
     {
      "part": "short",
-     "text": "It can be like MDMA, with euphoria and increased sociability, but risks include overdose and dependence.",
+     "text": "Not known from these sources. The items do not describe 5-MAPB at all. They describe MDMA and MDA, which are related drugs. Compared with MDMA, MDA tends to last longer, feel stronger, and cause more psychedelic effects, and its effects are less predictable.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "meyer_2013",
-       "where": "Abstract",
-       "quote": "The positively rated effects of MDMA consumption include euphoria, arousal, enhanced mood, increased sociability, and heightened perceptions",
-       "sha": "88fb313ec6f049da"
+       "label": "F7",
+       "ref": "adf_mda",
+       "where": "What is MDA? / What’s the difference between MDA and MDMA (ecstasy)?",
+       "quote": "MDA tends to last longer, feel stronger, and cause more psychedelic effects compared to MDMA. MDA is also less predictable than MDMA, and its effects can vary widely from person to person.",
+       "sha": "4ebd88f7af7845d5"
       },
       {
-       "label": "F2",
-       "ref": "meyer_2013",
-       "where": "Summary and conclusion",
-       "quote": "MDMA overdose can be dangerous, even fatal. Moreover, long-term use, particularly with dose escalation, can lead to dependence on the drug.",
-       "sha": "ee1340b8da49a4c9"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages describe MDMA, not 5-MAPB, so they do not support the comparison or the claims about 5-MAPB’s effects and risks."
-    },
-    {
-     "part": "but",
-     "text": "Comparing clinical and recreational use is difficult.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "sessa_2019",
-       "where": "Summary and Conclusion",
-       "quote": "Clinical MDMA and recreational ecstasy are incomparable in terms of drug purity, administration and the screening and monitoring of selected participants.",
-       "sha": "5a3851df8f5034e9"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 directly addresses comparison with MDMA and risk. Sentence 2 concerns comparing clinical MDMA with recreational ecstasy, not whether 5-MAPB resembles MDMA or carries the listed risks.)"
-    },
-    {
-     "part": "how1",
-     "text": "A 2019 review of MDMA-assisted psychotherapy found it is not 100% safe.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "sessa_2019",
-       "where": "Abstract",
-       "quote": "This paper provides a brief review of the history, proposed pharmacological mechanisms, safety issues, and clinical applications of the medicine 3,4-methylenedioxymethamphetamine (MDMA).",
-       "sha": "de533cc9fab24ee2"
-      },
-      {
-       "label": "L1",
-       "ref": "sessa_2019",
-       "where": "Summary and Conclusion",
-       "quote": "Like everything else, MDMA is not 100% safe.",
-       "sha": "5a3851df8f5034e9"
+       "label": "F8",
+       "ref": "adf_mda",
+       "where": "Effects of MDA",
+       "quote": "MDA can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of the drug",
+       "sha": "68c3353083f1cab8"
       }
      ],
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "Health Canada says MDMA can have harmful effects and increase heart rate and blood pressure.",
+     "part": "but",
+     "text": "The MDMA studies were reviews and a meta-analysis, and one notes that negative results may not always have been reported.",
      "rests_on": [
       {
-       "label": "F5",
-       "ref": "healthcanada_ecstasy",
-       "where": "Top of the page",
-       "quote": "You may believe that MDMA is a ‘safe’ drug, but it can have harmful short- and long-term effects. It is even possible to die from complications that arise from using it.",
-       "sha": "9c79277894ccdf0e"
+       "label": "L2",
+       "ref": "regan_2021",
+       "where": "Results › Publication bias",
+       "quote": "However, it is possible that nonsignificant or negative findings for the effects of MDMA on particular measures of sociability are not reported in some studies.",
+       "sha": "c655421e52d07d11"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages describe a meta-analysis but do not say that the MDMA studies were reviews. They do support the caveat about possible unreported nonsignificant or negative findings."
+    },
+    {
+     "part": "how2",
+     "text": "In a meta-analysis of 592 participants across 27 studies, MDMA's average effect on sociability was moderate to large, and its effects depended on whether another person was present and whether future interaction was expected.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "regan_2021",
+       "where": "Abstract",
+       "quote": "To this end, we conducted a multilevel meta-analysis based on 27 studies, 54 effect sizes, and a total of 592 participants.",
+       "sha": "a3c2778345a32984"
       },
       {
-       "label": "F7",
+       "label": "F4",
+       "ref": "regan_2021",
+       "where": "Results › Overall effect size and variability",
+       "quote": "Results of the multilevel meta-analysis indicate that the average effect of MDMA on sociability is moderate to large (d = 0.86; 95% CI [0.68, 1.04]; r =.39; 95% CI [.32,.46]).",
+       "sha": "f34533054885a314"
+      },
+      {
+       "label": "F5",
+       "ref": "regan_2021",
+       "where": "Discussion › MDMA as a social catalyst",
+       "quote": "These findings lend support to the idea that MDMA’s effects are dependent on the specific social context, including whether another person is present and whether (and what type of) future interaction is expected.",
+       "sha": "1e4fbe44f4073e0e"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "MDA can affect people differently based on their size, weight, health, tolerance, use of other drugs, the amount taken, and the strength of the drug, and its long-term effects are less well understood than MDMA's.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "adf_mda",
+       "where": "Effects of MDA",
+       "quote": "MDA can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of the drug",
+       "sha": "68c3353083f1cab8"
+      },
+      {
+       "label": "L3",
+       "ref": "adf_mda",
+       "where": "Long term effects",
+       "quote": "The long-term effects of MDA are not as well understood as MDMA.",
+       "sha": "7cbbaabaf2ffb118"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "MDMA can raise heart rate and blood pressure, and when its good effects wear off, people can feel fatigue, depression, confusion, paranoia, or anxiety. Repeated use can lead to kidney or liver damage and memory problems.",
+     "rests_on": [
+      {
+       "label": "F10",
+       "ref": "healthcanada_ecstasy",
+       "where": "Short-term effects of MDMA / Mental effects",
+       "quote": "when the pleasurable effects start to wear off you can experience: fatigue; depression; confusion or paranoia; trouble concentrating; panic attacks or anxiety; delirium or hallucinations",
+       "sha": "86fa2cfdd03d18c7"
+      },
+      {
+       "label": "F11",
        "ref": "healthcanada_ecstasy",
        "where": "Long-term effects of MDMA / Physical effects",
-       "quote": "MDMA can increase your: heart rate; blood pressure Repeatedly using MDMA can also lead to: kidney or liver damage; reduced interest in sex; damaged brain cells and memory problems",
+       "quote": "MDMA can increase your: heart rate; blood pressure Repeatedly using MDMA can also lead to: kidney or liver damage; reduced interest in sex; damaged brain cells and memory problems; chronic exhaustion, fatigue and muscle aches; decreased appetite and nausea, vomiting and weight loss",
        "sha": "4a388959abe3b877"
       }
      ],
      "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "Drug Science, a UK charity of scientists, says higher doses increase negative effects.",
-     "rests_on": [
-      {
-       "label": "F9",
-       "ref": "drugscience_mdma",
-       "where": "Harm Reduction and Drug-Drug Interactions",
-       "quote": "Higher doses tend to increase negative effects like overheating, overstimulation and agitation without adding more of the positive effects, while increasing the risk of physical harm and a rough comedown.",
-       "sha": "b958b23709e4d7e5"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says higher doses “tend to increase” negative effects, not that they simply “increase” them. It also does not establish that Drug Science is a UK charity of scientists."
     }
    ]
   },
   {
-   "try": 3,
-   "why": "the last draft: no answer",
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "It can be like MDMA, but risky",
+     "text": "Not known from these sources, which do not describe 5-MAPB at all. They describe MDMA, and MDA, which tends to last longer and feel stronger than MDMA.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "meyer_2013",
-       "where": "Abstract",
-       "quote": "The positively rated effects of MDMA consumption include euphoria, arousal, enhanced mood, increased sociability, and heightened perceptions",
-       "sha": "88fb313ec6f049da"
-      },
-      {
-       "label": "F5",
-       "ref": "healthcanada_ecstasy",
-       "where": "Top of the page",
-       "quote": "You may believe that MDMA is a ‘safe’ drug, but it can have harmful short- and long-term effects. It is even possible to die from complications that arise from using it.",
-       "sha": "9c79277894ccdf0e"
+       "label": "F7",
+       "ref": "adf_mda",
+       "where": "What is MDA? / What’s the difference between MDA and MDMA (ecstasy)?",
+       "quote": "MDA tends to last longer, feel stronger, and cause more psychedelic effects compared to MDMA. MDA is also less predictable than MDMA, and its effects can vary widely from person to person.",
+       "sha": "4ebd88f7af7845d5"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages discuss MDMA, not 5-MAPB; they do not establish that 5-MAPB is like MDMA or risky."
+     "ok": true
     },
     {
      "part": "but",
-     "text": "Not studied for 5-MAPB",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "sessa_2019",
-       "where": "Summary and Conclusion",
-       "quote": "Like everything else, MDMA is not 100% safe.",
-       "sha": "5a3851df8f5034e9"
-      },
-      {
-       "label": "L3",
-       "ref": "healthcanada_ecstasy",
-       "where": "Therapeutic uses",
-       "quote": "MDMA is being studied for its potential to treat conditions such as anxiety and post-traumatic stress disorder. These studies use medical-grade MDMA in clinically supervised settings.",
-       "sha": "388d0d84b73ed007"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not say whether 5-MAPB has been studied."
-    },
-    {
-     "part": "how1",
-     "text": "A 2019 review of MDMA-assisted psychotherapy",
+     "text": "Every finding here is about MDMA or MDA, so none of them can show what 5-MAPB is like or how risky it is.",
      "rests_on": [
       {
        "label": "DA",
@@ -715,61 +969,112 @@
        "where": "Abstract",
        "quote": "This paper provides a brief review of the history, proposed pharmacological mechanisms, safety issues, and clinical applications of the medicine 3,4-methylenedioxymethamphetamine (MDMA).",
        "sha": "de533cc9fab24ee2"
+      },
+      {
+       "label": "DB",
+       "ref": "regan_2021",
+       "where": "Abstract",
+       "quote": "To this end, we conducted a multilevel meta-analysis based on 27 studies, 54 effect sizes, and a total of 592 participants.",
+       "sha": "a3c2778345a32984"
+      }
+     ],
+     "ok": false,
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure"
+    },
+    {
+     "part": "how1",
+     "text": "MDMA given in a medical setting was found overall safe for physically and psychiatrically healthy people. No long-lasting harm was found from clinical therapy, though temporary thinking effects can occur during the experience.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "sessa_2019",
+       "where": "The Safety of Clinical MDMA",
+       "quote": "MDMA administration was overall safe in physically and psychiatrically healthy subjects and in a medical setting.",
+       "sha": "a8510a5ffeb38a76"
+      },
+      {
+       "label": "F2",
+       "ref": "sessa_2019",
+       "where": "The Safety of Clinical MDMA",
+       "quote": "Despite the absence of evidence for chronic adverse effects from clinical MDMA therapy, acutely the MDMA experience may be associated with transient neurocognitive effects",
+       "sha": "a8510a5ffeb38a76"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "Health Canada says MDMA can be harmful",
+     "text": "In a meta-analysis of 27 studies with 592 participants, MDMA's average effect on feeling sociable was moderate to large. The effect depended on whether another person was present.",
      "rests_on": [
       {
+       "label": "DB",
+       "ref": "regan_2021",
+       "where": "Abstract",
+       "quote": "To this end, we conducted a multilevel meta-analysis based on 27 studies, 54 effect sizes, and a total of 592 participants.",
+       "sha": "a3c2778345a32984"
+      },
+      {
+       "label": "F4",
+       "ref": "regan_2021",
+       "where": "Results › Overall effect size and variability",
+       "quote": "Results of the multilevel meta-analysis indicate that the average effect of MDMA on sociability is moderate to large (d = 0.86; 95% CI [0.68, 1.04]; r =.39; 95% CI [.32,.46]).",
+       "sha": "f34533054885a314"
+      },
+      {
        "label": "F5",
-       "ref": "healthcanada_ecstasy",
-       "where": "Top of the page",
-       "quote": "You may believe that MDMA is a ‘safe’ drug, but it can have harmful short- and long-term effects. It is even possible to die from complications that arise from using it.",
-       "sha": "9c79277894ccdf0e"
+       "ref": "regan_2021",
+       "where": "Discussion › MDMA as a social catalyst",
+       "quote": "These findings lend support to the idea that MDMA’s effects are dependent on the specific social context, including whether another person is present and whether (and what type of) future interaction is expected.",
+       "sha": "1e4fbe44f4073e0e"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says the findings lend support to the idea that effects depend on social context; it does not establish that the effect depended on whether another person was present."
+    },
+    {
+     "part": "how3",
+     "text": "MDA tends to last longer than MDMA, feel stronger, cause more psychedelic effects, and is less predictable, with effects that vary widely between people.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "adf_mda",
+       "where": "What is MDA? / What’s the difference between MDA and MDMA (ecstasy)?",
+       "quote": "MDA tends to last longer, feel stronger, and cause more psychedelic effects compared to MDMA. MDA is also less predictable than MDMA, and its effects can vary widely from person to person.",
+       "sha": "4ebd88f7af7845d5"
       }
      ],
      "ok": true
     },
     {
-     "part": "how3",
-     "text": "Drug Science, a UK charity of scientists, warns of risks",
+     "part": "how4",
+     "text": "MDMA can raise heart rate and blood pressure. As its effects wear off, people can get low mood, panic, or confusion, and repeated use can lead to kidney or liver damage.",
      "rests_on": [
       {
-       "label": "F8",
-       "ref": "drugscience_mdma",
-       "where": "What are the risks?",
-       "quote": "Anyone with heart, blood pressure, liver or kidney issues should steer clear of MDMA, along with anyone on any medication which affects serotonin or adrenaline levels",
-       "sha": "42b7733c747b22ab"
+       "label": "F10",
+       "ref": "healthcanada_ecstasy",
+       "where": "Short-term effects of MDMA / Mental effects",
+       "quote": "when the pleasurable effects start to wear off you can experience: fatigue; depression; confusion or paranoia; trouble concentrating; panic attacks or anxiety; delirium or hallucinations",
+       "sha": "86fa2cfdd03d18c7"
+      },
+      {
+       "label": "F11",
+       "ref": "healthcanada_ecstasy",
+       "where": "Long-term effects of MDMA / Physical effects",
+       "quote": "MDMA can increase your: heart rate; blood pressure Repeatedly using MDMA can also lead to: kidney or liver damage; reduced interest in sex; damaged brain cells and memory problems; chronic exhaustion, fatigue and muscle aches; decreased appetite and nausea, vomiting and weight loss",
+       "sha": "4a388959abe3b877"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage describes risks of MDMA but does not identify Drug Science as a UK charity of scientists."
+     "ok": true
     }
    ]
   }
  ],
- "dropped": [
-  {
-   "try": 3,
-   "part": "how3",
-   "text": "Drug Science, a UK charity of scientists, warns of risks",
-   "rests_on": [
-    {
-     "label": "F8",
-     "ref": "drugscience_mdma",
-     "where": "What are the risks?",
-     "quote": "Anyone with heart, blood pressure, liver or kidney issues should steer clear of MDMA, along with anyone on any medication which affects serotonin or adrenaline levels",
-     "sha": "42b7733c747b22ab"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The passage describes risks of MDMA but does not identify Drug Science as a UK charity of scientists."
-  }
- ],
+ "with_checked": {
+  "differs": [],
+  "same": []
+ },
  "place": {
   "home": "new:MDA-like drugs (MDEA, MDAI, benzofurans)",
   "also": [
