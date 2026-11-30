@@ -15,7 +15,7 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-29",
+  "on": "2026-11-30",
   "models": {
    "reader": "openrouter:openai/gpt-oss-120b",
    "writer": "openrouter:anthropic/claude-haiku-5.5",
@@ -23,33 +23,31 @@
    "planner": "openrouter:openai/gpt-oss-120b",
    "team": "team R",
    "reader_2": "gemini:gemma-4-31b-it",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
   },
-  "run": "46278525758",
+  "run": "46326766913",
   "read_by": {
-   "gemini-3.5-flash-lite": 1,
    "gemini-3.1-flash-lite": 1,
+   "gemini-3.5-flash-lite": 1,
    "gpt-oss-120b": 1
   },
-  "read_seconds": 21,
+  "read_seconds": 39,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 41
+  "seconds": 145
  },
- "status": "published",
- "why": "passed every gate",
+ "status": "none",
+ "why": "the second reader did not accept the answer",
  "gates": {
   "read": "4 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes. Ibogaine and noribogaine are psychoactive substances that produce hallucinatory and introspective effects. In Bwiti rituals, it is taken for stimulating effects.”: The passages do not establish that noribogaine produces hallucinatory effects, and describe introspective effects",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how3: it copies 16 words of its source in a row (“ibogaine ingestion can lead to intense visions with …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.85, but 0.16, how1 0.94, how2 0.98",
-  "check": "every sentence kept was accepted by the second reader (openrouter:openai/gpt-6-luna); it also found that the short answer answers the question and that the But is about that answer",
-  "checked": "set beside the checked claims of the same page: nothing against them"
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.70, but 0.94, how1 0.06, how2 0.84",
+  "check": "short: NOT accepted: The passage supports the visions, but the sentence does not say how long they last or in whom, as the editor requires. The passage also does not define “psychoactive” as “changes how the brain works.”; but: NOT accepted: The passage says general-population prevalence of ibogaine use is unknown; it does not say that this is why the number of people having these experiences is unknown.; how1: NOT accepted: The passage supports these mechanism claims, but “psychoactive” repeats a point already made in sentence 1, contrary to the editor’s instruction to say each thing once.; how2: NOT accepted: The passage supports this description, but the sentence repeats the visions claim from sentence 1 and omits how long they last and in whom, contrary to the editor’s instructions."
  },
  "sources": [
   {
@@ -78,10 +76,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-29",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-29"
+      "checked_on": "2026-11-30"
      }
     },
     "volume": "121",
@@ -104,14 +102,14 @@
     "passage": 3,
     "where": "INTRODUCTION",
     "quote": "This short clinical review gives an update on ibogaine, the psychoactive agent in iboga, its therapeutic potential, mechanism of action and its rare (but relevant) side effects on the cardiovascular system.",
-    "text": "a short clinical review updating ibogaine, its therapeutic potential, mechanism of action, and side effects"
+    "text": "a clinical review of ibogaine's therapeutic potential and cardiovascular side effects"
    },
    "findings": [
     {
      "passage": 6,
      "where": "IBOGAINE: MECHANISM OF ACTION",
-     "quote": "First of all, ibogaine and noribogaine act as agonists of the κ opioid receptor, responsible for the hallucinatory states reached by ibogaine.",
-     "text": "Ibogaine and noribogaine act as agonists of the κ opioid receptor, which is responsible for the hallucinatory states reached by ibogaine.",
+     "quote": "Both ibogaine and its metabolite noribogaine are psychoactive, but their mechanism of action is complex and runs through simultaneous action at various neurotransmitter systems and via inducing neurotrophic factors.",
+     "text": "Ibogaine and its metabolite noribogaine are psychoactive substances that act on various neurotransmitter systems.",
      "id": "F1",
      "second_hand": ""
     },
@@ -119,7 +117,7 @@
      "passage": 6,
      "where": "IBOGAINE: MECHANISM OF ACTION",
      "quote": "Ibogaine and noribogaine also interact with serotonin and dopaminergic transporters, which are believed to play a role in the visual and introspective effects.",
-     "text": "Ibogaine and noribogaine interact with serotonin and dopaminergic transporters, which are believed to play a role in the visual and introspective effects.",
+     "text": "Ibogaine interacts with serotonin and dopaminergic transporters, which are believed to contribute to its visual and introspective effects.",
      "id": "F2",
      "second_hand": ""
     },
@@ -127,7 +125,7 @@
      "passage": 6,
      "where": "IBOGAINE: MECHANISM OF ACTION",
      "quote": "Furthermore, ibogaine is a competitive antagonist of N‐methyl‐D‐aspartate (NMDA) receptor at micromolar concentrations, which is mainly responsible for its dissociative and dreamlike effects.",
-     "text": "Ibogaine is a competitive antagonist of N-methyl-D-aspartate (NMDA) receptor at micromolar concentrations, which is mainly responsible for its dissociative and dreamlike effects.",
+     "text": "Ibogaine acts as a competitive antagonist of the NMDA receptor, which is primarily responsible for its dissociative and dreamlike effects.",
      "id": "F3",
      "second_hand": ""
     }
@@ -137,7 +135,7 @@
      "passage": 4,
      "where": "THERAPEUTIC APPLICATIONS: ANTI‐ADDICTIVE PROPERTIES",
      "quote": "However, prevalence of use in the general population is not known.",
-     "text": "The prevalence of use in the general population is not known.",
+     "text": "The prevalence of ibogaine use in the general population is unknown.",
      "id": "L1",
      "second_hand": ""
     }
@@ -174,10 +172,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-29",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-29"
+      "checked_on": "2026-11-30"
      }
     },
     "volume": "20",
@@ -199,15 +197,15 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "The aim of this review is to recapitulate the current knowledge about ibogaine’s effects on the heart and the cardiovascular system",
-    "text": "review article summarizing ibogaine’s cardiac effects"
+    "quote": "The aim of this review is to recapitulate the current knowledge about ibogaine’s effects on the heart and the cardiovascular system, and to assess the cardiac risks associated with the use of this drug in anti- addiction therapy.",
+    "text": "review of ibogaine's cardiac effects"
    },
    "findings": [
     {
      "passage": 3,
      "where": "1. Introduction",
      "quote": "Ibogaine ingestion can lead to intense visions with closed eyes reminding of a waking dream, often accompanied by a vivid recall of autobiographical visual memories.",
-     "text": "Ibogaine can cause intense visions with closed eyes that resemble a waking dream and vivid autobiographical visual memories.",
+     "text": "Ibogaine ingestion can produce intense visions like a waking dream.",
      "id": "F4",
      "second_hand": ""
     }
@@ -217,7 +215,7 @@
      "passage": 3,
      "where": "1. Introduction",
      "quote": "The mechanisms by which ibogaine exerts its psychoactive effects in the brain are only poorly understood, which is attributable to the alkaloid’s complex pharmacology.",
-     "text": "The mechanisms by which ibogaine produces its psychoactive effects in the brain are only poorly understood.",
+     "text": "The mechanisms of ibogaine’s psychoactive effects are only poorly understood.",
      "id": "L2",
      "second_hand": ""
     }
@@ -225,94 +223,9 @@
    "tag": "B"
   }
  ],
- "parts": [
-  {
-   "part": "short",
-   "text": "Yes, it can. Ibogaine can cause intense visions with closed eyes that resemble a waking dream, often with vivid recall of autobiographical visual memories. Its hallucinatory effects are linked to its action on the κ opioid receptor.",
-   "uses": [
-    "F4",
-    "F1"
-   ],
-   "rests_on": [
-    {
-     "label": "F4",
-     "ref": "koenig_2015",
-     "where": "1. Introduction",
-     "quote": "Ibogaine ingestion can lead to intense visions with closed eyes reminding of a waking dream, often accompanied by a vivid recall of autobiographical visual memories.",
-     "sha": "a3fb0baf8779eb8e"
-    },
-    {
-     "label": "F1",
-     "ref": "brunt_2026",
-     "where": "IBOGAINE: MECHANISM OF ACTION",
-     "quote": "First of all, ibogaine and noribogaine act as agonists of the κ opioid receptor, responsible for the hallucinatory states reached by ibogaine.",
-     "sha": "4df293a4da7ca72b"
-    }
-   ]
-  },
-  {
-   "part": "but",
-   "text": "The mechanisms by which ibogaine produces its psychoactive effects in the brain are only poorly understood, so how it produces the high is not fully known.",
-   "uses": [
-    "L2"
-   ],
-   "rests_on": [
-    {
-     "label": "L2",
-     "ref": "koenig_2015",
-     "where": "1. Introduction",
-     "quote": "The mechanisms by which ibogaine exerts its psychoactive effects in the brain are only poorly understood, which is attributable to the alkaloid’s complex pharmacology.",
-     "sha": "a3fb0baf8779eb8e"
-    }
-   ]
-  },
-  {
-   "part": "how1",
-   "text": "In a short clinical review, ibogaine and noribogaine are described as acting on the κ opioid receptor, which is responsible for the hallucinatory states reached by ibogaine.",
-   "uses": [
-    "DA",
-    "F1"
-   ],
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "brunt_2026",
-     "where": "INTRODUCTION",
-     "quote": "This short clinical review gives an update on ibogaine, the psychoactive agent in iboga, its therapeutic potential, mechanism of action and its rare (but relevant) side effects on the cardiovascular system.",
-     "sha": "f90d590b047ba88e"
-    },
-    {
-     "label": "F1",
-     "ref": "brunt_2026",
-     "where": "IBOGAINE: MECHANISM OF ACTION",
-     "quote": "First of all, ibogaine and noribogaine act as agonists of the κ opioid receptor, responsible for the hallucinatory states reached by ibogaine.",
-     "sha": "4df293a4da7ca72b"
-    }
-   ],
-   "quote": "agonists of the κ opioid receptor, responsible for the hallucinatory states reached by ibogaine",
-   "quote_ref": "brunt_2026"
-  },
-  {
-   "part": "how2",
-   "text": "Ibogaine is described as a competitive antagonist of the NMDA receptor at micromolar concentrations, which is mainly responsible for its dissociative and dreamlike effects.",
-   "uses": [
-    "F3"
-   ],
-   "rests_on": [
-    {
-     "label": "F3",
-     "ref": "brunt_2026",
-     "where": "IBOGAINE: MECHANISM OF ACTION",
-     "quote": "Furthermore, ibogaine is a competitive antagonist of N‐methyl‐D‐aspartate (NMDA) receptor at micromolar concentrations, which is mainly responsible for its dissociative and dreamlike effects.",
-     "sha": "4df293a4da7ca72b"
-    }
-   ],
-   "quote": "(NMDA) receptor at micromolar concentrations, which is mainly responsible for its dissociative and dreamlike effects",
-   "quote_ref": "brunt_2026"
-  }
- ],
+ "parts": [],
  "complete": false,
- "missing": "how strong the high is, and how often it occurs in people, is not stated",
+ "missing": "",
  "wanted": [
   {
    "doi": "10.1177/0960327107087802",
@@ -353,6 +266,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-29",
+   "lane": 19,
+   "status": "published",
+   "why": "passed every gate",
+   "short": "Yes, it can. Ibogaine can cause intense visions with closed eyes that resemble a waking dream, often with vivid recall of autobiographical visual memories. Its hallucinatory effects are linked to its action on the κ opioid receptor.",
+   "complete": false
   }
  ],
  "looked": [
@@ -384,18 +305,16 @@
  "plan": {
   "short": [
    "F1",
-   "F4",
-   "F3"
+   "F4"
   ],
   "direct": "Yes",
   "but": [
-   "L2"
+   "L1"
   ],
   "how": [
    [
     "DA",
-    "F1",
-    "F3"
+    "F1"
    ],
    [
     "DB",
@@ -404,17 +323,328 @@
   ],
   "unanswered": ""
  },
- "dropped": [
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.6985,
+   "but": 0.9442,
+   "how1": 0.055,
+   "how2": 0.8392
+  },
+  "scores_quotes_alone": {
+   "short": 0.4957,
+   "but": 0.5866,
+   "how1": 0.0167,
+   "how2": 0.8367
+  }
+ },
+ "tries": [
   {
    "try": 1,
-   "part": "how3",
-   "text": "In a review of ibogaine's effects on the heart, ibogaine ingestion can lead to intense visions with closed eyes reminding of a waking dream, often with vivid recall of autobiographical visual memories.",
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. Ibogaine changes the mind. It can bring intense visions with the eyes closed, like a waking dream, often with vivid memories from the person's own life.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "brunt_2026",
+       "where": "IBOGAINE: MECHANISM OF ACTION",
+       "quote": "Both ibogaine and its metabolite noribogaine are psychoactive, but their mechanism of action is complex and runs through simultaneous action at various neurotransmitter systems and via inducing neurotrophic factors.",
+       "sha": "4df293a4da7ca72b"
+      },
+      {
+       "label": "F4",
+       "ref": "koenig_2015",
+       "where": "1. Introduction",
+       "quote": "Ibogaine ingestion can lead to intense visions with closed eyes reminding of a waking dream, often accompanied by a vivid recall of autobiographical visual memories.",
+       "sha": "a3fb0baf8779eb8e"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "How many people in the general population use ibogaine is not known, so these items cannot show how common these experiences are.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "brunt_2026",
+       "where": "THERAPEUTIC APPLICATIONS: ANTI‐ADDICTIVE PROPERTIES",
+       "quote": "However, prevalence of use in the general population is not known.",
+       "sha": "be3ccda3f25236db"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says general-population prevalence of ibogaine use is unknown; it does not say these items cannot show how common the experiences are. That limit also does not address how often memories accompany visions among people who take i"
+    },
+    {
+     "part": "how1",
+     "text": "Ibogaine and its breakdown product noribogaine both act on several brain chemical messenger systems at once. This is how the drug changes the mind.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "brunt_2026",
+       "where": "INTRODUCTION",
+       "quote": "This short clinical review gives an update on ibogaine, the psychoactive agent in iboga, its therapeutic potential, mechanism of action and its rare (but relevant) side effects on the cardiovascular system.",
+       "sha": "f90d590b047ba88e"
+      },
+      {
+       "label": "F1",
+       "ref": "brunt_2026",
+       "where": "IBOGAINE: MECHANISM OF ACTION",
+       "quote": "Both ibogaine and its metabolite noribogaine are psychoactive, but their mechanism of action is complex and runs through simultaneous action at various neurotransmitter systems and via inducing neurotrophic factors.",
+       "sha": "4df293a4da7ca72b"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage describes complex action on several systems and neurotrophic factors, but does not establish that this alone is how ibogaine changes the mind. It also repeats the mind-changing claim from sentence 1, contrary to the editor’s ins"
+    },
+    {
+     "part": "how2",
+     "text": "Ibogaine can lead to intense visions with closed eyes, like a waking dream, often with vivid recall of the person's own past visual memories.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "koenig_2015",
+       "where": "Abstract",
+       "quote": "The aim of this review is to recapitulate the current knowledge about ibogaine’s effects on the heart and the cardiovascular system, and to assess the cardiac risks associated with the use of this drug in anti- addiction therapy.",
+       "sha": "793bcfb8d083556f"
+      },
+      {
+       "label": "F4",
+       "ref": "koenig_2015",
+       "where": "1. Introduction",
+       "quote": "Ibogaine ingestion can lead to intense visions with closed eyes reminding of a waking dream, often accompanied by a vivid recall of autobiographical visual memories.",
+       "sha": "a3fb0baf8779eb8e"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage supports the description, but it repeats the visions and memory claim already made in sentence 1, contrary to the editor’s instruction to say each thing once."
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. Ibogaine is psychoactive, meaning it changes how the brain works, and it can cause intense visions with the eyes closed that feel like a waking dream.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "brunt_2026",
+       "where": "IBOGAINE: MECHANISM OF ACTION",
+       "quote": "Both ibogaine and its metabolite noribogaine are psychoactive, but their mechanism of action is complex and runs through simultaneous action at various neurotransmitter systems and via inducing neurotrophic factors.",
+       "sha": "4df293a4da7ca72b"
+      },
+      {
+       "label": "F4",
+       "ref": "koenig_2015",
+       "where": "1. Introduction",
+       "quote": "Ibogaine ingestion can lead to intense visions with closed eyes reminding of a waking dream, often accompanied by a vivid recall of autobiographical visual memories.",
+       "sha": "a3fb0baf8779eb8e"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage supports psychoactivity and visions, but this repeats the experience without saying in whom it occurs or how long it lasts, as the editor's note requires. The passage also does not define “psychoactive” as “changes how the brain"
+    },
+    {
+     "part": "but",
+     "text": "The paper says it is not known how many people in the general population use ibogaine, so these items cannot show how common these experiences are.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "brunt_2026",
+       "where": "THERAPEUTIC APPLICATIONS: ANTI‐ADDICTIVE PROPERTIES",
+       "quote": "However, prevalence of use in the general population is not known.",
+       "sha": "be3ccda3f25236db"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says general-population prevalence of ibogaine use is unknown; it does not say these items cannot show how common the experiences are."
+    },
+    {
+     "part": "how1",
+     "text": "Ibogaine and its breakdown product noribogaine act on several chemical messenger systems in the brain at the same time. The review calls this action complex.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "brunt_2026",
+       "where": "INTRODUCTION",
+       "quote": "This short clinical review gives an update on ibogaine, the psychoactive agent in iboga, its therapeutic potential, mechanism of action and its rare (but relevant) side effects on the cardiovascular system.",
+       "sha": "f90d590b047ba88e"
+      },
+      {
+       "label": "F1",
+       "ref": "brunt_2026",
+       "where": "IBOGAINE: MECHANISM OF ACTION",
+       "quote": "Both ibogaine and its metabolite noribogaine are psychoactive, but their mechanism of action is complex and runs through simultaneous action at various neurotransmitter systems and via inducing neurotrophic factors.",
+       "sha": "4df293a4da7ca72b"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Ibogaine can lead to intense visions with the eyes closed, like a waking dream, often with vivid recall of memories from the person's own life.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "koenig_2015",
+       "where": "Abstract",
+       "quote": "The aim of this review is to recapitulate the current knowledge about ibogaine’s effects on the heart and the cardiovascular system, and to assess the cardiac risks associated with the use of this drug in anti- addiction therapy.",
+       "sha": "793bcfb8d083556f"
+      },
+      {
+       "label": "F4",
+       "ref": "koenig_2015",
+       "where": "1. Introduction",
+       "quote": "Ibogaine ingestion can lead to intense visions with closed eyes reminding of a waking dream, often accompanied by a vivid recall of autobiographical visual memories.",
+       "sha": "a3fb0baf8779eb8e"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Although the passage describes these visions, this repeats the experience already stated in sentence 1 and omits who experiences them and how long they last, contrary to the editor's note."
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. Ibogaine is psychoactive, meaning it changes how the brain works. It can cause intense visions with closed eyes, like a waking dream.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "brunt_2026",
+       "where": "IBOGAINE: MECHANISM OF ACTION",
+       "quote": "Both ibogaine and its metabolite noribogaine are psychoactive, but their mechanism of action is complex and runs through simultaneous action at various neurotransmitter systems and via inducing neurotrophic factors.",
+       "sha": "4df293a4da7ca72b"
+      },
+      {
+       "label": "F4",
+       "ref": "koenig_2015",
+       "where": "1. Introduction",
+       "quote": "Ibogaine ingestion can lead to intense visions with closed eyes reminding of a waking dream, often accompanied by a vivid recall of autobiographical visual memories.",
+       "sha": "a3fb0baf8779eb8e"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage supports the visions, but the sentence does not say how long they last or in whom, as the editor requires. The passage also does not define “psychoactive” as “changes how the brain works.”"
+    },
+    {
+     "part": "but",
+     "text": "The items do not say how many people have these experiences, because how often ibogaine is used in the general population is not known.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "brunt_2026",
+       "where": "THERAPEUTIC APPLICATIONS: ANTI‐ADDICTIVE PROPERTIES",
+       "quote": "However, prevalence of use in the general population is not known.",
+       "sha": "be3ccda3f25236db"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says general-population prevalence of ibogaine use is unknown; it does not say that this is why the number of people having these experiences is unknown."
+    },
+    {
+     "part": "how1",
+     "text": "Ibogaine and its breakdown product noribogaine are psychoactive. They act on several brain chemical messaging systems at once and can prompt the brain to make growth-supporting factors.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "brunt_2026",
+       "where": "INTRODUCTION",
+       "quote": "This short clinical review gives an update on ibogaine, the psychoactive agent in iboga, its therapeutic potential, mechanism of action and its rare (but relevant) side effects on the cardiovascular system.",
+       "sha": "f90d590b047ba88e"
+      },
+      {
+       "label": "F1",
+       "ref": "brunt_2026",
+       "where": "IBOGAINE: MECHANISM OF ACTION",
+       "quote": "Both ibogaine and its metabolite noribogaine are psychoactive, but their mechanism of action is complex and runs through simultaneous action at various neurotransmitter systems and via inducing neurotrophic factors.",
+       "sha": "4df293a4da7ca72b"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage supports these mechanism claims, but “psychoactive” repeats a point already made in sentence 1, contrary to the editor’s instruction to say each thing once."
+    },
+    {
+     "part": "how2",
+     "text": "Ibogaine can bring intense visions with eyes closed, like a waking dream, often with vivid memories of one's own past seen again.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "koenig_2015",
+       "where": "Abstract",
+       "quote": "The aim of this review is to recapitulate the current knowledge about ibogaine’s effects on the heart and the cardiovascular system, and to assess the cardiac risks associated with the use of this drug in anti- addiction therapy.",
+       "sha": "793bcfb8d083556f"
+      },
+      {
+       "label": "F4",
+       "ref": "koenig_2015",
+       "where": "1. Introduction",
+       "quote": "Ibogaine ingestion can lead to intense visions with closed eyes reminding of a waking dream, often accompanied by a vivid recall of autobiographical visual memories.",
+       "sha": "a3fb0baf8779eb8e"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage supports this description, but the sentence repeats the visions claim from sentence 1 and omits how long they last and in whom, contrary to the editor’s instructions."
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "Ibogaine and its breakdown product noribogaine are psychoactive. They act on several brain chemical messaging systems at once and can prompt the brain to make growth-supporting factors.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "brunt_2026",
+     "where": "INTRODUCTION",
+     "quote": "This short clinical review gives an update on ibogaine, the psychoactive agent in iboga, its therapeutic potential, mechanism of action and its rare (but relevant) side effects on the cardiovascular system.",
+     "sha": "f90d590b047ba88e"
+    },
+    {
+     "label": "F1",
+     "ref": "brunt_2026",
+     "where": "IBOGAINE: MECHANISM OF ACTION",
+     "quote": "Both ibogaine and its metabolite noribogaine are psychoactive, but their mechanism of action is complex and runs through simultaneous action at various neurotransmitter systems and via inducing neurotrophic factors.",
+     "sha": "4df293a4da7ca72b"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage supports these mechanism claims, but “psychoactive” repeats a point already made in sentence 1, contrary to the editor’s instruction to say each thing once."
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "Ibogaine can bring intense visions with eyes closed, like a waking dream, often with vivid memories of one's own past seen again.",
    "rests_on": [
     {
      "label": "DB",
      "ref": "koenig_2015",
      "where": "Abstract",
-     "quote": "The aim of this review is to recapitulate the current knowledge about ibogaine’s effects on the heart and the cardiovascular system",
+     "quote": "The aim of this review is to recapitulate the current knowledge about ibogaine’s effects on the heart and the cardiovascular system, and to assess the cardiac risks associated with the use of this drug in anti- addiction therapy.",
      "sha": "793bcfb8d083556f"
     },
     {
@@ -425,31 +655,10 @@
      "sha": "a3fb0baf8779eb8e"
     }
    ],
-   "by": "a rule",
-   "said": "a rule: it copies 16 words of its source in a row (“ibogaine ingestion can lead to intense visions with …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+   "by": "the second reader",
+   "said": "The passage supports this description, but the sentence repeats the visions claim from sentence 1 and omits how long they last and in whom, contrary to the editor’s instructions."
   }
  ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.8474,
-   "but": 0.1597,
-   "how1": 0.9428,
-   "how2": 0.9773
-  },
-  "scores_quotes_alone": {
-   "short": 0.7725,
-   "but": 0.0956,
-   "how1": 0.6484,
-   "how2": 0.8461
-  }
- },
- "with_checked": {
-  "differs": [],
-  "same": []
- },
  "place": {
   "home": "new:Ibogaine",
   "also": [],
