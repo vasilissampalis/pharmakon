@@ -17,152 +17,44 @@
   "cannabis"
  ],
  "made": {
-  "on": "2026-11-28",
+  "on": "2026-11-30",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "reader": "gemini:gemini-3.1-flash-lite",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "openrouter:openai/gpt-oss-120b",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "planner": "groq:openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
   },
-  "run": "46139335630",
+  "run": "46332395083",
   "read_by": {
-   "gemini-3.5-flash-lite": 6,
-   "gpt-oss-20b": 2,
-   "gemini-3.1-flash-lite": 1
+   "gemini-3.1-flash-lite": 8,
+   "llama-4-scout-17b-16e-instruct": 1
   },
-  "read_seconds": 52,
+  "read_seconds": 86,
   "from": {
-   "papers": 2,
+   "papers": 1,
    "summaries": 0,
    "official": 1
   },
-  "neurons": 0.0,
-  "seconds": 91
+  "neurons": 358.1,
+  "seconds": 128
  },
- "status": "none",
- "why": "no draft passed: not accepted at try 2: a second reader did not accept short (“It can” claims cannabis causes cancer. The passages report cancer-causing chemicals and a potential lung-cancer association, not that cannabis is proven to cause cancer; the evidence supports saying it is not proven either way.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "status": "published",
+ "why": "passed every gate",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
-  "read": "7 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “It can cause DNA damage and is linked to lung cancer.”: The DNA-damage passage says that some suggest CBD may induce damage; it does not establish that cannabis generally can cause it. Also, this opens with evidence about mechanisms and a link rather than stating what the evidence ",
-  "rules": "broken at try 3: short: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.94, but 0.98, how1 0.98, how2 0.98, how3 0.94",
-  "check": "not accepted at try 2: a second reader did not accept short (“It can” claims cannabis causes cancer. The passages report cancer-causing chemicals and a potential lung-cancer association, not that cannabis is proven to cause cancer; the evidence supports saying it is not proven either way.). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
+  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gemini-3.1-flash-lite read from there",
+  "read": "5 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.39, but 0.99, how2 0.98, how3 0.97",
+  "check": "every sentence kept was accepted by the second reader (openrouter:openai/gpt-6-luna); 1 How-do-we-know line(s) dropped; it also found that the short answer answers the question and that the But is about that answer",
+  "but": "the writer's But was not accepted (The passage calls for more research on the specific effects of cannabis smoking on lung cancer and other respiratory diseases; “its effects” is broader.): the code wrote the But itself, from what this answer rests on",
+  "checked": "set beside the checked claims of the same page: nothing against them; 2 sentence(s) say what a checked claim says"
  },
  "sources": [
-  {
-   "read": "full",
-   "ref": {
-    "id": "russo_2026",
-    "type": "article-journal",
-    "title": "Medical cannabis and the hallmarks of cancer: A critical narrative review",
-    "author": [
-     {
-      "family": "Russo",
-      "given": "Diana"
-     },
-     {
-      "family": "Fernandes",
-      "given": "Rute"
-     },
-     {
-      "family": "Tavares",
-      "given": "Valéria"
-     },
-     {
-      "family": "Agrelo",
-      "given": "Ana"
-     },
-     {
-      "family": "Medeiros",
-      "given": "Rui"
-     }
-    ],
-    "container-title": "International Journal of Molecular Sciences",
-    "issued": {
-     "date-parts": [
-      [
-       2026
-      ]
-     ]
-    },
-    "DOI": "10.3390/ijms27177549",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-28",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-11-28"
-     }
-    },
-    "volume": "27",
-    "issue": "17",
-    "number": "7549",
-    "PMCID": "PMC13565641"
-   },
-   "doi": "10.3390/ijms27177549",
-   "pmcid": "PMC13565641",
-   "title": "Medical Cannabis and the Hallmarks of Cancer: A Critical Narrative Review",
-   "year": 2026,
-   "journal": "International journal of molecular sciences",
-   "kind": "review",
-   "people": false,
-   "near": 0.818,
-   "money": [
-    "The authors declare no conflicts of interest.",
-    "This research received no external funding."
-   ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "Medical cannabis has mostly been used in oncology for supportive care, but increasing preclinical evidence suggests interference with cancer-related signalling pathways.",
-    "text": "Narrative review of preclinical evidence on cannabinoids and cancer"
-   },
-   "findings": [
-    {
-     "passage": 55,
-     "where": "11. Hallmark Enabling Characteristics › 11.1. Loss of Genomic Integrity—Gene Mutations and CIN",
-     "quote": "CBD may induce DNA damage and THC-related cell cycle block contributing to DNA damage accumulation and apoptosis.",
-     "text": "Cannabis components may induce DNA damage and cell cycle block, leading to DNA damage accumulation and apoptosis.",
-     "id": "F1",
-     "second_hand": ""
-    },
-    {
-     "passage": 30,
-     "where": "5. Activation of Invasion and Metastasis",
-     "quote": "Studies have reported that deregulation of endocannabinoids during carcinogenesis results in increased cancer aggression.",
-     "text": "Deregulation of endocannabinoids during carcinogenesis may increase cancer aggression.",
-     "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 30,
-     "where": "5. Activation of Invasion and Metastasis",
-     "quote": "Evidence suggests that cannabis may influence invasion and metastasis via multiple, complementary mechanisms, namely EMT inhibition, modulation of Wnt/β-catenin and IL-1β/AKT signalling, MMP-related extracellular matrix degradation and suppression of pro-metastatic mediators.",
-     "text": "Cannabis may influence invasion and metastasis through multiple mechanisms such as EMT inhibition and modulation of signalling pathways.",
-     "id": "F3",
-     "second_hand": "Evidence suggests that cannabis may influence invasion and metastasis via multiple, complementary mechanisms, namely EMT inhibition, modulation of Wnt/β-catenin and IL-1β/AKT signa"
-    }
-   ],
-   "limits": [
-    {
-     "passage": 55,
-     "where": "11. Hallmark Enabling Characteristics › 11.1. Loss of Genomic Integrity—Gene Mutations and CIN",
-     "quote": "The relation between cannabis and genomic integrity is still poorly defined with some suggesting CBD may induce DNA damage and THC-related cell cycle block contributing to DNA damage accumulation and apoptosis.",
-     "text": "The relationship between cannabis and genomic integrity is still poorly defined.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
-   "tag": "A"
-  },
   {
    "read": "full",
    "ref": {
@@ -205,10 +97,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-28",
+     "verified_on": "2026-11-30",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-28"
+      "checked_on": "2026-11-30"
      }
     },
     "volume": "18",
@@ -226,41 +118,46 @@
    "money": [
     "This study was self-funded by the authors and received no external financial support from any funding organization."
    ],
-   "design": null,
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "This systematic review and meta-analysis of existing observational studies aimed to evaluate the potential relationship between marijuana use and the risk ofdeveloping lung cancer.",
+    "text": "a systematic review and meta-analysis of existing observational studies"
+   },
    "findings": [
     {
      "passage": 32,
      "where": "Conclusion",
      "quote": "This systematic review and meta-analysis highlight a potential association between marijuana smoking and an increased risk of lung cancer, particularly as evidenced by cohort studies showing a statistically significant relationship.",
-     "text": "The systematic review and meta-analysis highlight a potential association between marijuana smoking and an increased risk of lung cancer, particularly as evidenced by cohort studies showing a statistically significant relationship.",
-     "id": "F4",
+     "text": "This systematic review and meta-analysis highlight a potential association between marijuana smoking and an increased risk of lung cancer, particularly as evidenced by cohort studies showing a statistically significant relationship.",
+     "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 28,
+     "passage": 27,
      "where": "Discussion",
-     "quote": "A meta-analysis in 2019 evaluated the association between marijuana use and risk of cancer and found no significant association between ever using marijuana and the risk of head and neck or oral cancers.",
-     "text": "A meta-analysis in 2019 evaluated the association between marijuana use and risk of cancer and found no significant association between ever using marijuana and the risk of head and neck or oral cancers.",
-     "id": "F5",
-     "second_hand": "A meta-analysis in 2019 evaluated the association between marijuana use and risk of cancer and found no significant association between ever using marijuana and the risk of head an"
+     "quote": "Aldington et al. (2008) reported that each joint-year of cannabis smoking was associated with an increased risk of lung cancer after adjusting for tobacco use.",
+     "text": "Aldington et al. (2008) reported that each joint-year of cannabis smoking was associated with an increased risk of lung cancer after adjusting for tobacco use.",
+     "id": "F3",
+     "second_hand": "For example, Aldington et al (2008) reported that each joint-year of cannabis smoking was associated with an increased risk of lung cancer after adjusting for tobacco use."
     },
-    {
-     "passage": 28,
-     "where": "Discussion",
-     "quote": "However, long-term marijuana use (over 10 years) was associated with an increased risk of testicular germ cell tumors (TGCT), particularly nonseminoma TGCT.",
-     "text": "Long-term marijuana use over 10 years was associated with an increased risk of testicular germ cell tumors, particularly nonseminoma testicular germ cell tumors.",
-     "id": "F6",
-     "second_hand": "A meta-analysis in 2019 evaluated the association between marijuana use and risk of cancer and found no significant association between ever using marijuana and the risk of head an"
-    }
-   ],
-   "limits": [
     {
      "passage": 28,
      "where": "Discussion",
      "quote": "Evidence for other cancers, including lung cancer, was inconclusive due to low exposure levels, poor exposure assessment, and limited data on marijuana-only users.",
      "text": "Evidence for other cancers, including lung cancer, was inconclusive due to low exposure levels, poor exposure assessment, and limited data on marijuana-only users.",
-     "id": "L2",
+     "id": "F4",
      "second_hand": "A meta-analysis in 2019 evaluated the association between marijuana use and risk of cancer and found no significant association between ever using marijuana and the risk of head an"
+    }
+   ],
+   "limits": [
+    {
+     "passage": 7,
+     "where": "Introduction",
+     "quote": "These discrepancies may be attributable to variations in usage patterns, such as inhalation depth, frequency of use, and concurrent tobacco use, as well as to methodological limitations, including small sample sizes, reliance on self-reported data, and inadequate control for key confounders, particularly tobacco use.",
+     "text": "Discrepancies in results may be caused by variations in usage patterns and methodological limitations such as small sample sizes, reliance on self-reported data, and inadequate control for tobacco use.",
+     "id": "L2",
+     "second_hand": ""
     }
    ],
    "tag": "B"
@@ -291,14 +188,14 @@
       [
        2026,
        11,
-       28
+       30
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-28"
+     "verified_on": "2026-11-30"
     }
    },
    "title": "Cannabis and Lung Health",
@@ -318,8 +215,8 @@
      "passage": 2,
      "where": "Lung health and smoking cannabis",
      "quote": "Smoke from cannabis has many of the same toxins, irritants, and carcinogens (cancer-causing chemicals) as tobacco smoke.",
-     "text": "Smoke from cannabis contains many of the same toxins, irritants, and carcinogens (cancer-causing chemicals) as tobacco smoke.",
-     "id": "F7",
+     "text": "Cannabis smoke contains many of the same toxins, irritants, and cancer-causing chemicals as tobacco smoke.",
+     "id": "F5",
      "second_hand": ""
     }
    ],
@@ -328,7 +225,7 @@
      "passage": 1,
      "where": "Key points",
      "quote": "More research is needed to understand the specific effects cannabis smoking may have on lung cancer and other respiratory diseases.",
-     "text": "More research is needed to understand the specific effects cannabis smoking may have on lung cancer and other respiratory diseases.",
+     "text": "It is not yet known what specific effects cannabis smoking has on lung cancer and other respiratory diseases because more research is required.",
      "id": "L3",
      "second_hand": ""
     }
@@ -336,9 +233,77 @@
    "tag": "C"
   }
  ],
- "parts": [],
+ "parts": [
+  {
+   "part": "short",
+   "text": "Not known, as cannabis smoke has cancer-causing chemicals and may be linked to lung cancer",
+   "uses": [
+    "F5",
+    "F2"
+   ],
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "cdc_lung-health",
+     "where": "Lung health and smoking cannabis",
+     "quote": "Smoke from cannabis has many of the same toxins, irritants, and carcinogens (cancer-causing chemicals) as tobacco smoke.",
+     "sha": "d36eceaa23a4f945"
+    },
+    {
+     "label": "F2",
+     "ref": "karimi_2026",
+     "where": "Conclusion",
+     "quote": "This systematic review and meta-analysis highlight a potential association between marijuana smoking and an increased risk of lung cancer, particularly as evidenced by cohort studies showing a statistically significant relationship.",
+     "sha": "0ed301c100ec9084"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "This rests on 1 review and 1 official page.",
+   "uses": [
+    "DB",
+    "F5"
+   ],
+   "fixed": true,
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "karimi_2026",
+     "where": "Abstract",
+     "quote": "This systematic review and meta-analysis of existing observational studies aimed to evaluate the potential relationship between marijuana use and the risk ofdeveloping lung cancer.",
+     "sha": "df36da7fb4c229df"
+    },
+    {
+     "label": "F5",
+     "ref": "cdc_lung-health",
+     "where": "Lung health and smoking cannabis",
+     "quote": "Smoke from cannabis has many of the same toxins, irritants, and carcinogens (cancer-causing chemicals) as tobacco smoke.",
+     "sha": "d36eceaa23a4f945"
+    }
+   ]
+  },
+  {
+   "part": "how2",
+   "text": "A review found a possible link between marijuana smoking and lung cancer",
+   "uses": [
+    "F2"
+   ],
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "karimi_2026",
+     "where": "Conclusion",
+     "quote": "This systematic review and meta-analysis highlight a potential association between marijuana smoking and an increased risk of lung cancer, particularly as evidenced by cohort studies showing a statistically significant relationship.",
+     "sha": "0ed301c100ec9084"
+    }
+   ],
+   "quote": "meta-analysis highlight a potential association between marijuana smoking and an increased risk of lung cancer",
+   "quote_ref": "karimi_2026"
+  }
+ ],
  "complete": false,
- "missing": "overall causal link between cannabis use and all cancer types",
+ "missing": "whether cannabis causes cancer",
  "wanted": [
   {
    "doi": "10.1007/s12272-026-01631-y",
@@ -364,14 +329,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-17",
-   "lane": 15,
-   "status": "none",
-   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The sentence includes the phrase \"It depends.\" which is not stated in any passage.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
-   "short": "",
-   "complete": false
-  },
   {
    "on": "2026-11-17",
    "lane": 16,
@@ -411,6 +368,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-28",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (“It can” claims cannabis causes cancer. The passages report cancer-causing chemicals and a potential lung-cancer association, not that cannabis is proven to cause cancer; the evidence supports saying it is not proven either way.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -419,7 +384,7 @@
    "read": "full",
    "kind": "review",
    "at": "10.3390/ijms27177549",
-   "kept": 3,
+   "kept": 1,
    "thrown": []
   },
   {
@@ -428,14 +393,7 @@
    "kind": "review",
    "at": "10.34172/ahj.1710",
    "kept": 3,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "systematic review and meta-analysis of observational studies evaluating marijuana use and lung cancer risk",
-     "quote": "This systematic review and meta-analysis of existing observational studies aimed to evaluate the potential relationship between marijuana use and the risk of developing lung cancer.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Cannabis and Lung Health",
@@ -459,7 +417,14 @@
    "kind": "official",
    "at": "https://www.ccsa.ca/en/guidance-tools-resources/substance-use-and-addiction/cannabis/research-cannabis",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "There are aspects of the health effects of cannabis use that are currently unknown and require further investigation.",
+     "quote": "this series addresses what we know about the health effects of cannabis use, what we don’t know and what needs further investigation.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Cannabis (Marijuana) and Cannabinoids: What You Need To Know",
@@ -496,46 +461,128 @@
  ],
  "plan": {
   "short": [
-   "F7",
-   "F4"
+   "F5",
+   "F2"
   ],
   "direct": "It depends",
   "but": [
-   "L2"
+   "L3"
   ],
   "how": [
    [
-    "F7"
-   ],
-   [
-    "F4",
     "F5"
    ],
    [
-    "DA",
+    "F2",
+    "F3"
+   ],
+   [
     "F1"
    ]
   ],
-  "unanswered": "overall causal link between cannabis use and all cancer types"
+  "unanswered": "risk for non‑lung cancers"
+ },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how1",
+   "text": "Cannabis smoke contains many cancer-causing chemicals.",
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "cdc_lung-health",
+     "where": "Lung health and smoking cannabis",
+     "quote": "Smoke from cannabis has many of the same toxins, irritants, and carcinogens (cancer-causing chemicals) as tobacco smoke.",
+     "sha": "d36eceaa23a4f945"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  },
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "Cannabis smoke contains many cancer-causing chemicals",
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "cdc_lung-health",
+     "where": "Lung health and smoking cannabis",
+     "quote": "Smoke from cannabis has many of the same toxins, irritants, and carcinogens (cancer-causing chemicals) as tobacco smoke.",
+     "sha": "d36eceaa23a4f945"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  },
+  {
+   "try": 3,
+   "part": "but",
+   "text": "More research is required to understand its effects",
+   "rests_on": [
+    {
+     "label": "L3",
+     "ref": "cdc_lung-health",
+     "where": "Key points",
+     "quote": "More research is needed to understand the specific effects cannabis smoking may have on lung cancer and other respiratory diseases.",
+     "sha": "350ce7e90a4a30b9"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage calls for more research on the specific effects of cannabis smoking on lung cancer and other respiratory diseases; “its effects” is broader."
+  },
+  {
+   "try": 3,
+   "part": "how3",
+   "text": "CBD and THC may cause DNA damage",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "russo_2026",
+     "where": "11. Hallmark Enabling Characteristics › 11.1. Loss of Genomic Integrity—Gene Mutations and CIN",
+     "quote": "The relation between cannabis and genomic integrity is still poorly defined with some suggesting CBD may induce DNA damage and THC-related cell cycle block contributing to DNA damage accumulation and apoptosis.",
+     "sha": "0500e9adbd2a9a8d"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage says some suggest CBD may induce DNA damage and that a THC-related cell-cycle block may contribute to DNA-damage accumulation; it does not simply say CBD and THC may cause DNA damage."
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.3912,
+   "but": 0.9852,
+   "how2": 0.9806,
+   "how3": 0.966
+  },
+  "scores_quotes_alone": {
+   "short": 0.1738,
+   "but": 0.9808,
+   "how2": 0.9858,
+   "how3": 0.9684
+  }
  },
  "tries": [
   {
    "try": 1,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "It is not proven whether cannabis causes cancer, but cannabis smoke has many cancer-causing chemicals and may be linked to lung cancer.",
+     "text": "It depends, cannabis smoke has cancer-causing chemicals and may be linked to lung cancer.",
      "rests_on": [
       {
-       "label": "F7",
+       "label": "F5",
        "ref": "cdc_lung-health",
        "where": "Lung health and smoking cannabis",
        "quote": "Smoke from cannabis has many of the same toxins, irritants, and carcinogens (cancer-causing chemicals) as tobacco smoke.",
        "sha": "d36eceaa23a4f945"
       },
       {
-       "label": "F4",
+       "label": "F2",
        "ref": "karimi_2026",
        "where": "Conclusion",
        "quote": "This systematic review and meta-analysis highlight a potential association between marijuana smoking and an increased risk of lung cancer, particularly as evidenced by cohort studies showing a statistically significant relationship.",
@@ -543,43 +590,29 @@
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words"
+     "by": "the second reader",
+     "said": "The passages support the claims about cancer-causing chemicals and a possible link to lung cancer, but “It depends” does not say what it depends on. The editor’s note specifically warns against opening this way; the sentence should state th"
     },
     {
      "part": "but",
-     "text": "Evidence for other cancers, including lung cancer, is inconclusive due to low exposure levels and limited data.",
+     "text": "More research is needed to understand its effects on lung cancer.",
      "rests_on": [
       {
-       "label": "L2",
-       "ref": "karimi_2026",
-       "where": "Discussion",
-       "quote": "Evidence for other cancers, including lung cancer, was inconclusive due to low exposure levels, poor exposure assessment, and limited data on marijuana-only users.",
-       "sha": "05981e70b9f244d2"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "The US Centers for Disease Control and Prevention says cannabis smoke has many cancer-causing chemicals.",
-     "rests_on": [
-      {
-       "label": "F7",
+       "label": "L3",
        "ref": "cdc_lung-health",
-       "where": "Lung health and smoking cannabis",
-       "quote": "Smoke from cannabis has many of the same toxins, irritants, and carcinogens (cancer-causing chemicals) as tobacco smoke.",
-       "sha": "d36eceaa23a4f945"
+       "where": "Key points",
+       "quote": "More research is needed to understand the specific effects cannabis smoking may have on lung cancer and other respiratory diseases.",
+       "sha": "350ce7e90a4a30b9"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "A 2026 systematic review and meta-analysis found a possible link between marijuana smoking and lung cancer.",
+     "text": "A review found a possible link between marijuana smoking and lung cancer.",
      "rests_on": [
       {
-       "label": "F4",
+       "label": "F2",
        "ref": "karimi_2026",
        "where": "Conclusion",
        "quote": "This systematic review and meta-analysis highlight a potential association between marijuana smoking and an increased risk of lung cancer, particularly as evidenced by cohort studies showing a statistically significant relationship.",
@@ -590,20 +623,29 @@
     },
     {
      "part": "how3",
-     "text": "A narrative review of preclinical evidence on cannabinoids and cancer found that cannabis components may induce DNA damage.",
+     "text": "Earlier work found each joint-year of cannabis smoking increased lung cancer risk.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "russo_2026",
-       "where": "Abstract",
-       "quote": "Medical cannabis has mostly been used in oncology for supportive care, but increasing preclinical evidence suggests interference with cancer-related signalling pathways.",
-       "sha": "d038ed95ab7076db"
-      },
+       "label": "F3",
+       "ref": "karimi_2026",
+       "where": "Discussion",
+       "quote": "Aldington et al. (2008) reported that each joint-year of cannabis smoking was associated with an increased risk of lung cancer after adjusting for tobacco use.",
+       "sha": "b2f219a2b1b53489"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says each joint-year was associated with an increased risk, not that it increased the risk. The sentence makes the finding sound causal."
+    },
+    {
+     "part": "how4",
+     "text": "CBD and THC may cause DNA damage.",
+     "rests_on": [
       {
        "label": "F1",
        "ref": "russo_2026",
        "where": "11. Hallmark Enabling Characteristics › 11.1. Loss of Genomic Integrity—Gene Mutations and CIN",
-       "quote": "CBD may induce DNA damage and THC-related cell cycle block contributing to DNA damage accumulation and apoptosis.",
+       "quote": "The relation between cannabis and genomic integrity is still poorly defined with some suggesting CBD may induce DNA damage and THC-related cell cycle block contributing to DNA damage accumulation and apoptosis.",
        "sha": "0500e9adbd2a9a8d"
       }
      ],
@@ -613,113 +655,21 @@
   },
   {
    "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "It can, as cannabis smoke has cancer-causing chemicals and may be linked to lung cancer",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "cdc_lung-health",
-       "where": "Lung health and smoking cannabis",
-       "quote": "Smoke from cannabis has many of the same toxins, irritants, and carcinogens (cancer-causing chemicals) as tobacco smoke.",
-       "sha": "d36eceaa23a4f945"
-      },
-      {
-       "label": "F4",
-       "ref": "karimi_2026",
-       "where": "Conclusion",
-       "quote": "This systematic review and meta-analysis highlight a potential association between marijuana smoking and an increased risk of lung cancer, particularly as evidenced by cohort studies showing a statistically significant relationship.",
-       "sha": "0ed301c100ec9084"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "“It can” claims cannabis causes cancer. The passages report cancer-causing chemicals and a potential lung-cancer association, not that cannabis is proven to cause cancer; the evidence supports saying it is not proven either way."
-    },
-    {
-     "part": "but",
-     "text": "Evidence for other cancers is inconclusive due to low exposure levels",
-     "rests_on": [
-      {
-       "label": "L2",
-       "ref": "karimi_2026",
-       "where": "Discussion",
-       "quote": "Evidence for other cancers, including lung cancer, was inconclusive due to low exposure levels, poor exposure assessment, and limited data on marijuana-only users.",
-       "sha": "05981e70b9f244d2"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "The US Centers for Disease Control and Prevention says cannabis smoke has cancer-causing chemicals",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "cdc_lung-health",
-       "where": "Lung health and smoking cannabis",
-       "quote": "Smoke from cannabis has many of the same toxins, irritants, and carcinogens (cancer-causing chemicals) as tobacco smoke.",
-       "sha": "d36eceaa23a4f945"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "A 2026 review found a possible link with lung cancer",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "karimi_2026",
-       "where": "Conclusion",
-       "quote": "This systematic review and meta-analysis highlight a potential association between marijuana smoking and an increased risk of lung cancer, particularly as evidenced by cohort studies showing a statistically significant relationship.",
-       "sha": "0ed301c100ec9084"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "A review of preclinical evidence suggests cannabis components may induce DNA damage",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "russo_2026",
-       "where": "Abstract",
-       "quote": "Medical cannabis has mostly been used in oncology for supportive care, but increasing preclinical evidence suggests interference with cancer-related signalling pathways.",
-       "sha": "d038ed95ab7076db"
-      },
-      {
-       "label": "F1",
-       "ref": "russo_2026",
-       "where": "11. Hallmark Enabling Characteristics › 11.1. Loss of Genomic Integrity—Gene Mutations and CIN",
-       "quote": "CBD may induce DNA damage and THC-related cell cycle block contributing to DNA damage accumulation and apoptosis.",
-       "sha": "0500e9adbd2a9a8d"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
    "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "It is not proven whether cannabis causes cancer, but cannabis smoke has many cancer-causing chemicals and may be linked to lung cancer.",
+     "text": "Cannabis smoke has cancer-causing chemicals and may be linked to lung cancer.",
      "rests_on": [
       {
-       "label": "F7",
+       "label": "F5",
        "ref": "cdc_lung-health",
        "where": "Lung health and smoking cannabis",
        "quote": "Smoke from cannabis has many of the same toxins, irritants, and carcinogens (cancer-causing chemicals) as tobacco smoke.",
        "sha": "d36eceaa23a4f945"
       },
       {
-       "label": "F4",
+       "label": "F2",
        "ref": "karimi_2026",
        "where": "Conclusion",
        "quote": "This systematic review and meta-analysis highlight a potential association between marijuana smoking and an increased risk of lung cancer, particularly as evidenced by cohort studies showing a statistically significant relationship.",
@@ -732,38 +682,40 @@
     },
     {
      "part": "but",
-     "text": "Evidence for other cancers, including lung cancer, was inconclusive due to low exposure levels and limited data.",
+     "text": "More research is needed to understand its effects on lung cancer.",
      "rests_on": [
       {
-       "label": "L2",
-       "ref": "karimi_2026",
-       "where": "Discussion",
-       "quote": "Evidence for other cancers, including lung cancer, was inconclusive due to low exposure levels, poor exposure assessment, and limited data on marijuana-only users.",
-       "sha": "05981e70b9f244d2"
+       "label": "L3",
+       "ref": "cdc_lung-health",
+       "where": "Key points",
+       "quote": "More research is needed to understand the specific effects cannabis smoking may have on lung cancer and other respiratory diseases.",
+       "sha": "350ce7e90a4a30b9"
       }
      ],
      "ok": true
     },
     {
      "part": "how1",
-     "text": "The US Centers for Disease Control and Prevention says cannabis smoke has many cancer-causing chemicals.",
+     "text": "Cannabis smoke contains many cancer-causing chemicals.",
      "rests_on": [
       {
-       "label": "F7",
+       "label": "F5",
        "ref": "cdc_lung-health",
        "where": "Lung health and smoking cannabis",
        "quote": "Smoke from cannabis has many of the same toxins, irritants, and carcinogens (cancer-causing chemicals) as tobacco smoke.",
        "sha": "d36eceaa23a4f945"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
     },
     {
      "part": "how2",
-     "text": "A 2026 review of studies found a possible link between marijuana smoking and lung cancer.",
+     "text": "A review found a possible link between marijuana smoking and lung cancer.",
      "rests_on": [
       {
-       "label": "F4",
+       "label": "F2",
        "ref": "karimi_2026",
        "where": "Conclusion",
        "quote": "This systematic review and meta-analysis highlight a potential association between marijuana smoking and an increased risk of lung cancer, particularly as evidenced by cohort studies showing a statistically significant relationship.",
@@ -774,20 +726,27 @@
     },
     {
      "part": "how3",
-     "text": "A narrative review of preclinical evidence suggests cannabis components may induce DNA damage.",
+     "text": "Earlier work found each joint-year of cannabis smoking increased lung cancer risk.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "russo_2026",
-       "where": "Abstract",
-       "quote": "Medical cannabis has mostly been used in oncology for supportive care, but increasing preclinical evidence suggests interference with cancer-related signalling pathways.",
-       "sha": "d038ed95ab7076db"
-      },
+       "label": "F3",
+       "ref": "karimi_2026",
+       "where": "Discussion",
+       "quote": "Aldington et al. (2008) reported that each joint-year of cannabis smoking was associated with an increased risk of lung cancer after adjusting for tobacco use.",
+       "sha": "b2f219a2b1b53489"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "CBD and THC may cause DNA damage.",
+     "rests_on": [
       {
        "label": "F1",
        "ref": "russo_2026",
        "where": "11. Hallmark Enabling Characteristics › 11.1. Loss of Genomic Integrity—Gene Mutations and CIN",
-       "quote": "CBD may induce DNA damage and THC-related cell cycle block contributing to DNA damage accumulation and apoptosis.",
+       "quote": "The relation between cannabis and genomic integrity is still poorly defined with some suggesting CBD may induce DNA damage and THC-related cell cycle block contributing to DNA damage accumulation and apoptosis.",
        "sha": "0500e9adbd2a9a8d"
       }
      ],
@@ -796,24 +755,18 @@
    ]
   }
  ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.9393,
-   "but": 0.9833,
-   "how1": 0.9825,
-   "how2": 0.9751,
-   "how3": 0.9446
-  },
-  "scores_quotes_alone": {
-   "short": 0.7805,
-   "but": 0.9698,
-   "how1": 0.7948,
-   "how2": 0.984,
-   "how3": 0.9755
-  }
+ "with_checked": {
+  "differs": [],
+  "same": [
+   {
+    "part": "how2",
+    "claim": "cl_can_smoked_cancer"
+   },
+   {
+    "part": "short",
+    "claim": "cl_can_smoked_cancer"
+   }
+  ]
  },
  "place": {
   "home": "cannabis",
