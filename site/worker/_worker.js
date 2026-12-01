@@ -772,9 +772,9 @@ export function anKind(q, find) {
   const said = ns.filter(n => t.includes(" " + n + " ")); if (!said.length) return null;
   let rest = t; for (const n of ns) rest = rest.split(" " + n + " ").join(" ");
   rest = rest.replace(/\s+/g, " ").trim();
-  if (AN_COMPARE.test(t)) {      // two things side by side: the second is a key word the page sent, and nothing else is asked
-    const left = rest.split(" ").filter(w => w && !AN_FILL.has(w)), keys = new Set(f.words || []);
-    return left.length >= 1 && left.length <= 2 && left.every(w => keys.has(w)) && !AN_NARROW.test(left.join(" ")) ? { kind: "two", names: [said[0], left.join(" ")] } : null; }
+  if (AN_COMPARE.test(t)) {      // two things side by side: the second is what is left of the question (one or two words; the page sent a key word for it, perhaps under another name: "pcp", "phencyclidine"), and nothing else is asked
+    const left = rest.split(" ").filter(w => w && !AN_FILL.has(w));
+    return left.length >= 1 && left.length <= 2 && (f.words || []).length && !AN_NARROW.test(left.join(" ")) ? { kind: "two", names: [said[0], left.join(" ")] } : null; }
   if (AN_NARROW.test(rest)) return null;
   if (/^(?:what|wat)(?: (?:is|are)|'s|s)(?: (?:an?|the))?$|^(?:tell me about|what do you know about|what kind of (?:drug|substance) is)$/.test(rest)) return { kind: "what", names: [said[0]] };
   if (/^what (?:does|do) do(?: to (?:you|people|the body|your body))?$|^(?:what (?:are )?)?(?:the )?effects? of$|^what happens (?:when|if) (?:you|people|someone) (?:take|takes|use|uses)$/.test(rest)) return { kind: "effects", names: [said[0]] };
