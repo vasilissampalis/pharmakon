@@ -2740,13 +2740,35 @@ def runs_waiting(run=None):
     except Exception: return 0
 
 
+def urgent(w, by_id=None):
+    """(1 December 2026, 19:35 Athens; the senior author, of a question he had sent: "4-5 minutes have passed! and still 'Reading your question now.'")
+    A question a person is waiting for: one people sent, or a part of one (decision 57) whose big question was listed today or yesterday and has no answer
+    shown. The parts of older questions (split the same day) had taken the first pass of every run, and his new question waited behind them. They are
+    worked on in the second pass, which gives way to a run that waits."""
+    if w.get("from") != "a question visitors sent": return False
+    if not w.get("of"): return True
+    big = (by_id or {}).get(w["of"]) or {}
+    if (OUT / ("au_" + str(w["of"]) + ".json")).exists():
+        try:
+            if json.load(open(OUT / ("au_" + str(w["of"]) + ".json"), encoding="utf-8")).get("status") == "published": return False
+        except (OSError, ValueError): pass
+    return str(big.get("added") or "") >= (datetime.date.fromisoformat(TODAY) - datetime.timedelta(days=1)).isoformat()
+
+
+def newest(w):
+    """The number of a question people sent (w_a0036: 36), of its big question for a part: the newest is the one a person is most likely waiting for."""
+    m = re.match(r"w_a(\d+)", str(w.get("of") or w.get("id") or ""))
+    return int(m.group(1)) if m else 0
+
+
 def next_up(limit=3):
     """(19 November 2026) The questions people sent that the next pass of a run works on, in the order run() takes them (for scripts/auto/live.py: the page
     of a person who waits says that their question is being written now)."""
     items = P.listed(); st = load_state(); rep = ROOT / "data" / "auto" / "report.json"
     asked = {w["id"]: w.get("asked", 0) + w.get("sent_too", 0) for w in (json.load(open(rep, encoding="utf-8")).get("wanted") or [])} if rep.exists() else {}
-    order = [w for w in sorted(items, key=lambda w: (-(asked.get(w["id"], 0) + int(w.get("asked") or 0)), w["id"])) if w.get("from") == "a question visitors sent" and turn_of(w, st["items"]) is not None]
-    order.sort(key=lambda w: turn_of(w, st["items"]))
+    by_id = {w["id"]: w for w in items}
+    order = [w for w in sorted(items, key=lambda w: (-(asked.get(w["id"], 0) + int(w.get("asked") or 0)), w["id"])) if urgent(w, by_id) and turn_of(w, st["items"]) is not None]
+    order.sort(key=lambda w: (turn_of(w, st["items"]), -newest(w)))
     return [w["id"] for w in order[:limit]]
 
 
@@ -2762,16 +2784,19 @@ def run(ids=None, limit=3, again=False, chat=None, enc=None, only_team=None, tri
         parts_of = {w["id"]: list(w.get("parts") or []) for w in items if w.get("parts")}
         ids = list(dict.fromkeys(x for i in ids for x in (parts_of.get(i) or [i])))
     # a question a visitor sent comes first (it was promised), then what the most people wait for
-    # (the parts of a big question stand together, in their own order: how it feels first)
-    for w in sorted(items, key=lambda w: (0 if w.get("from") == "a question visitors sent" else 1, -(asked.get(w["id"], 0) + int(w.get("asked") or 0)), str(w.get("of") or w["id"]), FACETS.rank(w), w["id"])):
+    # (the parts of a big question stand together, in their own order: how it feels first). (19:35) A question a person is waiting for first (urgent), then the
+    # other questions people sent, then the system's own
+    by_id = {w["id"]: w for w in items}
+    pri = lambda w: 0 if urgent(w, by_id) else 1 if w.get("from") == "a question visitors sent" else 2
+    for w in sorted(items, key=lambda w: (pri(w), -(asked.get(w["id"], 0) + int(w.get("asked") or 0)), str(w.get("of") or w["id"]), FACETS.rank(w), w["id"])):
         if w.get("parts"): continue
         if ids:
             if w["id"] in ids: order.append(w)
         elif again or turn(w) is not None: order.append(w)
     # (a stable sort: within one turn, the most asked first. 17 November 2026: a question a person sent comes before every question of the system's
     # own, whatever its turn: kanna, sent and waiting for its second look, would have stood behind 46 of the system's own that were never tried)
-    if not ids and not again: order.sort(key=lambda w: (0 if w.get("from") == "a question visitors sent" else 1, turn(w)))
-    if only_sent: order = [w for w in order if w.get("from") == "a question visitors sent"]      # (lane 19) the first pass of a run: the questions people sent, alone, so that what is written for them is published before the system's own are begun
+    if not ids and not again: order.sort(key=lambda w: (pri(w), turn(w), -newest(w) if pri(w) == 0 else 0))      # (19:35: the newest question a person waits for first)
+    if only_sent: order = [w for w in order if urgent(w, by_id)]      # (lane 19) the first pass of a run: the questions people sent, alone, so that what is written for them is published before the system's own are begun
     if trial: order = list(trial); limit = max(limit, len(order))                  # (trial questions only: nothing of the site's list is worked on in such a run)
     enc = enc or P.General(); import build_index as bi; names = bi.names_table(); made = []; out_of_room = 0; begun = 0
     pool = reading_pool() if real else None
@@ -2807,7 +2832,7 @@ def run(ids=None, limit=3, again=False, chat=None, enc=None, only_team=None, tri
         if minutes and begun and 60 * minutes - gone_by < BEGIN_WITH: print(f"lane: {minutes} minutes are nearly over: the rest waits for the next run"); break      # (lane 19) a run is short, so that what it wrote is published soon
         # the clock for this question: what one question may take, and never much past the end of the pass
         if real: llm.STOP_AT = P.STOP_AT = time.time() + (min(QUESTION_SECONDS, max(BEGIN_WITH, 60 * minutes - gone_by + 30)) if minutes else QUESTION_SECONDS)
-        if real: llm.GIVE_WAY = give_way if (give_way and w.get("from") != "a question visitors sent") else None; llm._gave[:] = [time.time(), False]      # one of the system's own gives way in the middle too (asked every 25 seconds)
+        if real: llm.GIVE_WAY = give_way if (give_way and not urgent(w, by_id)) else None; llm._gave[:] = [time.time(), False]      # one of the system's own gives way in the middle too (asked every 25 seconds)
         begun += 1
         llm.FOR = "visitor" if w.get("from") == "a question visitors sent" else "list"      # (21 November 2026) whose money at Groq it may spend, before its team is chosen (data/auto/lane/pay.json)
         if give_way and made and give_way(): print("lane: a run is waiting behind this one (a new question came): the rest is left to it"); break      # (between two of the system's own questions; never in the pass for the questions people sent)
