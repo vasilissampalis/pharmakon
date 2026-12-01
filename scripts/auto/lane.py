@@ -2054,7 +2054,10 @@ def make(item, found, chat, enc, models, fulltext=None, crossref=None, ex=None, 
             n += taken(got, said_of["paper"](c))
     later += [(c, None) for c in cands[i:]]
     n = 0; i = 0
-    while i < len(pages) and n < most_pages and len(sources) < len(tags) - 1 and in_time():
+    # (1 December 2026, 20:35 Athens, decision 58) the pages read AHEAD are taken even where the papers used up the time: they were read beside the papers, and
+    # all() waits no longer than the reading's own time. The senior author's question had eight official pages found; its first try spent its 150 seconds on
+    # papers whose full texts Europe PMC did not give (HTTPError), and threw away the pages it had already read
+    while i < len(pages) and n < most_pages and len(sources) < len(tags) - 1 and (in_time() or (i == 0 and ahead is not None)):
         some = pages[i:i + wave_o]; got_all = (ahead if (i == 0 and ahead is not None) else begin(a_page, some)).all(); i += len(some)
         for o, got in zip(some, got_all):
             if n >= most_pages or len(sources) >= len(tags) - 1: break
