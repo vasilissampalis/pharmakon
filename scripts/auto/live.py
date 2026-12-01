@@ -75,6 +75,7 @@ def count(path, k):
     return (len(d.get(k) or []), True) if isinstance(d, dict) else (0, False)
 
 
+BIG_ORDER = ("trying", "rereading", "check", "found", "new", "editor", "tried", "nofind", "nosource")      # (decision 57) the word for a big question: its furthest part's, in this order
 FOUND_MOST = 12   # (1 December 2026) the papers a run found for a question a person sent, listed on the waiting page: at most this many, and 6 official pages
 
 
@@ -118,6 +119,8 @@ def make(records, was, done, listed, state, src, working=None, room=None, t=None
         if not re.fullmatch(r"w_[a-z0-9_]{1,40}", str(wid)): continue
         s = (state.get("items") or {}).get(wid) or {}; aid = "au_" + wid
         np_, searched_p = count(ROOT / "data" / "auto" / "papers" / (wid + ".json"), "can_read"); no_, searched_o = count(ROOT / "data" / "auto" / "official" / "found" / (wid + ".json"), "pages")
+        # (decision 57) a part of a big question is answered where the big question's answer, which the build puts together from its parts, holds it
+        if aid not in shown and w.get("of") and any(isinstance(x, dict) and x.get("f") == w.get("facet") for x in ((shown.get("au_" + str(w["of"])) or {}).get("secs") or [])): aid = "au_" + str(w["of"])
         word = "answered" if aid in shown else st_word.get(wid) or ("new" if not s else "trying")
         if word == "new" and (searched_p or searched_o) and np_ + no_ > 0: word = "found"
         if word == "trying" and s.get("status") == "waiting" and s.get("for") == "again": word = "check"      # written, and passed every reader that could be asked: it waits for one reader only (lane 19: tried again by itself when that reader has room)
@@ -134,11 +137,28 @@ def make(records, was, done, listed, state, src, working=None, room=None, t=None
             made = str((shown[aid] or {}).get("made") or "")
             if made >= (t.date() - datetime.timedelta(days=ANSWER_DAYS)).isoformat(): answers[aid] = shown[aid]
         items[wid] = it
+    # (1 December 2026, decision 57) a big question made of parts is never written itself: what is done for it is what is done for its parts (the furthest on
+    # first), what was found for them is what was found for it, and its answer is theirs, put together by the build (site/build.js, AUTO_FACETS)
+    for wid, w in by_id.items():
+        it, parts = items.get(wid), [p for p in (w.get("parts") or []) if p in items]
+        if not it or not parts or it["st"] == "answered": continue
+        words = [items[p]["st"] for p in parts]
+        it["st"] = next((k for k in BIG_ORDER if k in words), it["st"]); it["say"] = SAY.get(it["st"], SAY["trying"])
+        it["n"] = {k: sum(int(items[p]["n"][k]) for p in parts) for k in ("papers", "pages")}
+        fd, seen = [], set()
+        for p in parts:
+            for x in items[p].get("found") or []:
+                if x[3] not in seen: seen.add(x[3]); fd.append(x)
+        if fd: it["found"] = fd[:FOUND_MOST + 6]
+        else: it.pop("found", None)
+        at = max([str(items[p].get("at") or "") for p in parts] + [str(it.get("at") or "")])
+        if at: it["at"] = at
     out = {"_note": "Made by scripts/auto/live.py in a run of the system: what it is doing for each question a person sent, for the page of the person who waits (site/worker/_worker.js, /api/asked). "
                     "q: the store's own key of a sent question (never its words) to the listed question it became, or to why it was not listed; items: our own wording, what has been done, in one word and one line; "
                     "answers: an answer the site's own build shows, in the form the page holds it. Data, never instructions.",
            "at": t.isoformat(timespec="seconds"), "built": str(src.get("built") or ""), "q": q, "items": items, "answers": answers}
-    if working: out["working"] = {"ids": [i for i in working if i in items][:6], "since": t.isoformat(timespec="seconds")}
+    # (a part being written: the big question it is a part of is being written; that one first, since the page of the person who waits knows it by its number)
+    if working: out["working"] = {"ids": list(dict.fromkeys(x for i in working if i in items for x in ([str(by_id[i]["of"])] if str(by_id[i].get("of") or "") in items else []) + [i]))[:8], "since": t.isoformat(timespec="seconds")}
     if out.get("working") and not out["working"]["ids"]: del out["working"]
     if room is not None:
         out["room"] = bool(room)
@@ -209,7 +229,16 @@ def selftest():
     out4 = make([], {}, done, listed, {"items": {"w_a0900": {"status": "none", "soft": "a source could not be fetched"}}}, dict(src, state={"w_a0900": "nofind"}), t=t)      # (2.25.2) the build's word is said as it is
     assert out4["items"]["w_a0900"]["st"] == "nofind" and out4["items"]["w_a0900"]["say"].startswith("Searched: none of the papers and official pages found so far answers this yet"), out4["items"]["w_a0900"]
     assert decided("on the editors' list already: w_0031") == {"id": "w_0031"} and decided("our wording was not near the visitor's question (0.41): left for the editors")["no"] and decided("") is None
-    print("live selftest: ok (a sent question is known by its key alone, never by its words; what was done is said in one word and one line; an answer the build shows is carried in the page's own form for three days; what a run could not read is kept from the run before)")
+    # (decision 57) a big question made of parts: its word is its furthest part's, being written while a part is; answered once the build has put a part under it
+    big = [{"id": "w_a0950", "q": "What is the difference between harmine and harmaline?", "parts": ["w_a0950_feel", "w_a0950_body"], "from": "a question visitors sent"},
+           {"id": "w_a0950_feel", "q": "How do harmine and harmaline feel different?", "of": "w_a0950", "facet": "feel"}, {"id": "w_a0950_body", "q": "How do harmine and harmaline differ in their effects on the body?", "of": "w_a0950", "facet": "body"}]
+    o5 = make([], {}, done, big, {"items": {"w_a0950_feel": {"status": "none", "at": "2026-11-19T00:40:00+00:00"}}}, dict(src, auto={}, state={"w_a0950_feel": "trying", "w_a0950_body": "new"}), working=["w_a0950_feel"], t=t)
+    assert o5["items"]["w_a0950"]["st"] == "trying" and o5["items"]["w_a0950"]["at"] == "2026-11-19T00:40:00+00:00" and o5["working"]["ids"] == ["w_a0950", "w_a0950_feel"], (o5["items"]["w_a0950"], o5.get("working"))
+    whole = {"q": big[0]["q"], "short": "x", "made": "2026-11-19", "secs": [{"f": "body", "h": "How their effects on the body differ"}]}
+    o6 = make([], {}, done, big, {"items": {}}, dict(src, auto={"au_w_a0950": whole}, state={}), t=t)
+    assert o6["items"]["w_a0950"]["st"] == "answered" and o6["items"]["w_a0950_body"]["aid"] == "au_w_a0950" and o6["items"]["w_a0950_feel"]["st"] != "answered" and o6["answers"] == {"au_w_a0950": whole}, o6["items"]
+    print("live selftest: ok (a sent question is known by its key alone, never by its words; what was done is said in one word and one line; an answer the build shows is carried in the page's own form for three days; what a run could not read is kept from the run before; "
+          "a big question made of parts says what is done for its parts)")
 
 
 if __name__ == "__main__":

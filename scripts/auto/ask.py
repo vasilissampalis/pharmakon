@@ -28,7 +28,7 @@ import sys, os, re, json, hashlib, pathlib, datetime
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 for _p in ("scripts/auto", "scripts/insight", "scripts"):
     if str(ROOT / _p) not in sys.path: sys.path.insert(0, str(ROOT / _p))
-import papers as P, llm
+import papers as P, llm, facets as FACETS
 
 REPORT = ROOT / "data" / "auto" / "report.json"
 AUTO = ROOT / "data" / "auto" / "wanted-auto.json"
@@ -163,7 +163,7 @@ def run(limit=A_RUN, chat=None, enc=None, R=None, names=None, report=None, save=
     listed = json.load(open(ROOT / "data" / "site" / "wanted.json", encoding="utf-8"))["items"] + auto["items"]
     texts, owner = [], []
     for w in listed:
-        for t in [w["q"]] + list(w.get("ways") or []): texts.append(t); owner.append(w["id"])
+        for t in [w["q"]] + list(w.get("ways") or []): texts.append(t); owner.append(w.get("of") or w["id"])      # (decision 57) a part of a big question stands for the big one: the same question is the big one
     L = enc(texts) if texts else None
     out, made = [], 0
     # (18 November 2026) the items listed before the rule above: where this run can still read what the visitors typed, a wording that is theirs is taken out
@@ -203,7 +203,7 @@ def run(limit=A_RUN, chat=None, enc=None, R=None, names=None, report=None, save=
             sim = (L @ qv.T)[:, 0]; k = int(sim.argmax())
             if float(sim[k]) >= SAME:
                 for w in auto["items"]:
-                    if w["id"] == owner[k]: w["asked"] = int(w.get("asked") or 0) + int(g.get("asked") or 0)
+                    if w["id"] == owner[k] or w.get("of") == owner[k]: w["asked"] = int(w.get("asked") or 0) + int(g.get("asked") or 0)      # (its parts are asked for with it)
                 decide("the same question as " + owner[k]); continue
         if made >= limit: continue                                     # left for the next run (not marked as done)
         drugs = [d for d in (g.get("drugs") or []) if isinstance(d, str)]
@@ -219,7 +219,11 @@ def run(limit=A_RUN, chat=None, enc=None, R=None, names=None, report=None, save=
         if not item.get("drugs"):                                      # (17 November 2026) a drug without a page: the names the finders must search by come with the question, as they do with the system's own
             nm = P.page_names(item) or names_of_words(item["q"], R)    # (1 December 2026) else the words of our wording the model does not know: "harmine", "harmaline"
             if nm: item["names"] = nm
-        st["next"] += 1; auto["items"].append(item); made += 1
+        # (1 December 2026, decision 57) a broad question (what a drug is, what it does, how two differ) is split by fixed rules into its parts, how it feels
+        # first; each part is listed after it and answered by the lane, and the site puts them together under it (scripts/auto/facets.py)
+        parts = FACETS.items_of(item, TODAY, FACETS.known_names(item, names))
+        if parts: item["parts"] = [x["id"] for x in parts]
+        st["next"] += 1; auto["items"].append(item); auto["items"].extend(parts); made += 1
         v = enc([item["q"]] + item["ways"]); L = v if L is None else __import__("numpy").vstack([L, v]); owner += [item["id"]] * len(v)
         decide("listed as " + item["id"], item)
     if save and (out or cleaned or shared):
@@ -287,8 +291,18 @@ def selftest():
     # (19 November 2026) every wording of a group has the group's decision under its own fingerprint, so that each person's page finds what became of their question
     assert also and all(st["done"][finger(a)]["what"] == st["done"][finger(g["question"])]["what"] and st["done"][finger(a)]["with"] == finger(g["question"]) for g in report["groups"] for a in g["also"]) and not any(a.lower() in json.dumps(st).lower() for a in also)
     assert run(chat=chat, enc=Enc(), R=R(), names=names, report=report) == [] and len(seen) == 2                       # nothing is asked twice
+    # (decision 57) a broad question is listed with its parts after it, how it feels first; the same question asked again is counted on the big one and its parts
+    broad = dict(good, question="What are the effects of cocaine?", ways=["cocaine effects", "what cocaine does to people", "is cocaine like weed in its effects"])
+    rep2 = {"groups": [{"question": "what does cocaine even do to u, is it like weed", "asked": 2, "also": [], "drugs": ["cocaine"], "listed": None, "about_drugs": True}]}
+    run(chat=lambda m, msgs, room=0: json.dumps(broad), enc=Enc(), R=R(), names=names, report=rep2)
+    auto = json.load(open(AUTO)); big = next(w for w in auto["items"] if w["q"] == broad["question"])
+    assert big["parts"] == [big["id"] + "_feel", big["id"] + "_body", big["id"] + "_risk"] and [w["id"] for w in auto["items"]][-3:] == big["parts"] and auto["items"][-3]["q"] == "How does cocaine feel?", auto["items"]
+    rep3 = {"groups": [{"question": "so what does cocaine do, like weed or not??", "asked": 4, "also": [], "drugs": ["cocaine"], "listed": None, "about_drugs": True}]}
+    assert run(chat=lambda m, msgs, room=0: json.dumps(broad), enc=Enc(), R=R(), names=names, report=rep3)[0][0].startswith("the same question as " + big["id"])
+    auto = json.load(open(AUTO)); assert all(w["asked"] == 6 for w in auto["items"] if w["id"] == big["id"] or w.get("of") == big["id"]), auto["items"]
     print("ask selftest: ok (a visitor's question becomes OUR wording on the system's list; the visitor's words are kept nowhere; a wording in the first person, with a number or a sign, "
-          "about another drug or about nothing the site answers is refused; a question already listed is counted there; getting, making and hiding drugs and cheating a test are not listed; nothing is asked twice)")
+          "about another drug or about nothing the site answers is refused; a question already listed is counted there; getting, making and hiding drugs and cheating a test are not listed; nothing is asked twice; "
+          "a broad question is listed with its parts, how it feels first)")
 
 
 if __name__ == "__main__":

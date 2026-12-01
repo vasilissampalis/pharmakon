@@ -882,7 +882,7 @@ def main():
     ids = [x for x in ids if x.startswith("w_")]
     import build_index as bi
     names, enc, web, t0, minutes = bi.names_table(), P.General(), Web(), time.time(), float(opt("--minutes", "0") or 0)
-    items = P.listed()
+    items = [w for w in P.listed() if not w.get("parts")]                       # (decision 57) a big question made of parts is not searched itself: its parts are
     def old(w):   # not searched yet, or by an older finder, or searched without the name of its drug (a drug without a page)
         try: rec = json.load(open(FOUND / (w["id"] + ".json"), encoding="utf-8"))
         except (OSError, ValueError): return True

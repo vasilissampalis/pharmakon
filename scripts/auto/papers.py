@@ -429,7 +429,7 @@ def places_named(question):
     return out[:2]
 
 
-COMPARE = re.compile(r"\b(?:differen\w*|vs\.?|versus|compared?\s+(?:with|to)|comparison|the same as|same thing|similar to)\b", re.I)      # (never "like": "what does it feel like")
+COMPARE = re.compile(r"\b(?:differ\w*|vs\.?|versus|compared?\s+(?:with|to)|comparison|the same as|same thing|similar to)\b", re.I)      # (never "like": "what does it feel like"; "differ" too: "How do the risks of harmine and harmaline differ?", decision 57)
 
 
 def searches(question, ways, names, drugs=None, terms=None, extra=None):
@@ -722,7 +722,7 @@ def main():
     if not arg or arg[0] != "find": sys.exit(__doc__)
     opt = lambda k, d=None: arg[arg.index(k) + 1] if k in arg else d
     out = ROOT / opt("--out", "data/auto/papers"); out.mkdir(parents=True, exist_ok=True)
-    items = listed()
+    items = [w for w in listed() if not w.get("parts")]                      # (decision 57) a big question made of parts is not searched itself: its parts are
     import build_index as bi
     names = bi.names_table()                                                   # (before old(), which asks what the finder would search today)
     ids = [x for x in (opt("--ids") or "").split(",") if x]; limit = int(opt("--max", "50")); t0 = time.time(); minutes = float(opt("--minutes", "0") or 0)

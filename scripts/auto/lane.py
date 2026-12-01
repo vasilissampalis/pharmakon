@@ -76,7 +76,7 @@ import sys, os, re, json, time, hashlib, pathlib, datetime, unicodedata, threadi
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent)); sys.path.insert(0, str(ROOT / "scripts" / "insight"))
-import papers as P, llm, official as O
+import papers as P, llm, official as O, facets as FACETS
 
 OUT = ROOT / "data" / "auto" / "answers"
 STATE = ROOT / "data" / "auto" / "lane" / "state.json"
@@ -832,14 +832,14 @@ PLANNER_SYS = ("You plan an answer for Pharmakon, a drug encyclopedia in plain w
                "as a careful editor does before writing: what answers the question itself, and what honestly limits that answer. JSON only.")
 
 
-def plan_prompt(question, sources):
+def plan_prompt(question, sources, focus=""):
     lines = []
     for s in sources:
         lines.append(f"SOURCE {s['tag']}: " + (f"a page of {s['name']}, an official body" if s["read"] == "page" else ("the summary of " if s["read"] == "summary" else "") + ("a review" if s["kind"] == "review" else "a case report" if s["kind"] == "case" else "a single study") + f" ({s.get('year') or 'n.d.'})") + f": {s['title'][:120]}")
         if s.get("design"): lines.append(f"  [D{s['tag']}] what it is: {s['design']['text']}")
         for f in s["findings"]: lines.append(f"  [{f['id']}] {f['text']}")
         for l in s["limits"]: lines.append(f"  [{l['id']}] a limit it states: {l['text']}")
-    return (f"QUESTION that people ask: {question}\n\nITEMS (each has a label in square brackets):\n" + "\n".join(lines) + "\n\nChoose, by label:\n"
+    return (f"QUESTION that people ask: {question}\n" + (f"{focus}\n" if focus else "") + "\nITEMS (each has a label in square brackets):\n" + "\n".join(lines) + "\n\nChoose, by label:\n"
             '"short": the 1 to 4 items that together answer the QUESTION itself, the most direct first. A plain statement of an official body and a review\'s finding are the best. Leave out items about a neighbouring question.\n'
             '"direct": if the QUESTION can be answered with yes or no, the words the answer should begin with, as those items show: "Yes", "No", "It can", "Sometimes", "It depends" or "Not known". Otherwise "".\n'
             '"but": the ONE item that best limits that answer: a finding or a limit that says for whom, how often or under what conditions it holds (for example: reported after frequent use over a long time), '
@@ -850,11 +850,11 @@ def plan_prompt(question, sources):
             'JSON only, in this form: {"short": ["F5", "F1"], "direct": "Yes", "but": ["F8"], "how": [["F5", "F6"], ["DA", "F1"]], "unanswered": ""}')
 
 
-def make_plan(chat, model, question, sources, labels):
+def make_plan(chat, model, question, sources, labels, focus=""):
     """The plan of an answer, or None where the planner gave none that can be used: {"short": [labels], "direct": words or
     "", "but": [one label] or [], "how": [[labels of one source], ...], "unanswered": words}. Only labels that exist; a
-    How group holds the items of one source."""
-    out = ask_json(chat, model, PLANNER_SYS, plan_prompt(question, sources), room_for(model, 500))
+    How group holds the items of one source. focus: (decision 57) what a part of a big question is about (facets.SAY)."""
+    out = ask_json(chat, model, PLANNER_SYS, plan_prompt(question, sources, focus), room_for(model, 500))
     if not isinstance(out, dict): return None
     known = lambda xs: [x for x in (xs if isinstance(xs, list) else []) if isinstance(x, str) and x in labels]
     short = known(out.get("short"))[:4]; but = known(out.get("but"))[:1]; how = []
@@ -869,7 +869,7 @@ def make_plan(chat, model, question, sources, labels):
     return {"short": short, "direct": direct if DIRECT.search(direct) else "", "but": but, "how": how[:4], "unanswered": re.sub(r"\s+", " ", str(out.get("unanswered") or ""))[:160]}
 
 
-def writer_prompt(question, sources, examples, fix="", plan=None, note="", last=""):
+def writer_prompt(question, sources, examples, fix="", plan=None, note="", last="", focus=""):
     lines = []; chosen = set(plan["short"] + plan["but"] + [x for g in plan["how"] for x in g]) if plan else None
     if plan: sources = [dict(s, design=s.get("design") if "D" + s["tag"] in chosen else None, findings=[f for f in s["findings"] if f["id"] in chosen], limits=[l for l in s["limits"] if l["id"] in chosen]) for s in sources]
     if plan: sources = [s for s in sources if s.get("design") or s["findings"] or s["limits"]]
@@ -882,7 +882,7 @@ def writer_prompt(question, sources, examples, fix="", plan=None, note="", last=
         for f in s["findings"]: lines.append(f"  [{f['id']}] {f['text']} (the paper's words: {f['quote']})" + other(f))
         for l in s["limits"]: lines.append(f"  [{l['id']}] a limit the paper states: {l['text']} (the paper's words: {l['quote']})" + other(l))
     ex = "\n\n".join(f"Question: {e['q']}\nshort: {e['short']}\nbut: {e['but']}\nhow: " + " | ".join(e["how"][:3]) for e in examples)
-    return (f"QUESTION that people ask: {question}\n\nWHAT THE SOURCES SAY (each item has a label in square brackets):\n" + "\n".join(lines) + "\n\n"
+    return (f"QUESTION that people ask: {question}\n" + (f"{focus}\n" if focus else "") + "\nWHAT THE SOURCES SAY (each item has a label in square brackets):\n" + "\n".join(lines) + "\n\n"
             "HOW THE SITE WRITES (three answers from the site, for the form only, not for their facts):\n" + ex + "\n\n"
             + ("THE PLAN (an editor chose the items; follow it exactly):\n"
                f'- "short": write it from {", ".join(plan["short"])}' + (f', and begin it with "{plan["direct"]}"' if plan["direct"] else "") + ".\n"
@@ -1591,7 +1591,9 @@ def vague(text, quotes):
 TAXON = re.compile(r"\b(?:phylum|subphylum|kingdom)\b|\b[A-Z][a-z]+(?:aceae|mycota|mycetes|phyta|opsida)\b|\border\s+[A-Z][a-z]+ales\b")
 # (1 December 2026) a question that sets two things side by side: the short answer names both, and says whether they are the same and how they differ
 TWO = [re.compile(r"\bdifferen\w*\s+between\s+([\w -]{3,40}?)\s+and\s+([\w -]{3,40}?)\s*\?*$", re.I), re.compile(r"\b(?:is|are)\s+([\w -]{3,40}?)\s+the\s+same\s+(?:as|thing\s+as)\s+([\w -]{3,40}?)\s*\?*$", re.I),
-       re.compile(r"^(?:how\s+(?:is|are|does|do)\s+|(?:is|are)\s+)?([\w -]{3,40}?)\s+(?:(?:really|that|so|very|much)\s+)*(?:vs\.?|versus|compared\s+(?:with|to)|different\s+from)\s+([\w -]{3,40}?)\s*\?*$", re.I)]
+       re.compile(r"^(?:how\s+(?:is|are|does|do)\s+|(?:is|are)\s+)?([\w -]{3,40}?)\s+(?:(?:really|that|so|very|much)\s+)*(?:vs\.?|versus|compared\s+(?:with|to)|different\s+from)\s+([\w -]{3,40}?)\s*\?*$", re.I),
+       # (decision 57) the parts of a big question about two things, in our wording (scripts/auto/facets.py): "How do harmine and harmaline feel different?"
+       re.compile(r"^(?:how\s+do\s+(?:the\s+risks\s+of\s+)?|what\s+are\s+)([\w -]{3,40}?)\s+and\s+([\w -]{3,40}?)(?:\s+feel\s+different|\s+differ\b[^?]*|,\s+and\s+how\s+are\s+they\s+related)\s*\?*$", re.I)]
 def two_things(question):
     """The two things a question sets side by side ("What is the difference between harmine and harmaline?": harmine, harmaline), or ()."""
     q = str(question or "").strip()
@@ -1888,6 +1890,10 @@ def make(item, found, chat, enc, models, fulltext=None, crossref=None, ex=None, 
            "id": "au_" + item["id"], "lane": LANE, "kind": "amounts" if amounts else "answer", "from": item["id"], "question": item["q"], "ways": list(item.get("ways") or []), "drugs": list(item.get("drugs") or []),
            "made": {"on": TODAY, "models": dict(models), "run": os.environ.get("GITHUB_RUN_ID", "")},
            "status": "none", "why": "", "gates": {}, "sources": [], "parts": [], "complete": False, "missing": "", "wanted": list(found.get("wanted") or []), "person": None, "history": []}
+    # (1 December 2026, decision 57) a part of a big question (scripts/auto/facets.py): which part, of which question, and what the part is about, for the
+    # planner and the writer. The site puts the parts together under the big question, in their fixed order (site/build.js, AUTO_FACETS)
+    focus = FACETS.focus(item) if item.get("facet") else ""
+    if focus: rec["facet"] = {"of": str(item.get("of") or ""), "part": str(item["facet"])}
     if before and before.get("made"):
         was = next((p.get("text") for p in before.get("parts") or [] if p.get("part") == "short"), "")
         rec["history"] = (list(before.get("history") or []) + [{"on": before["made"].get("on"), "lane": before.get("lane"), "status": before.get("status"), "why": before.get("why"), "short": was, "complete": before.get("complete")}])[-6:]
@@ -2119,7 +2125,7 @@ def make(item, found, chat, enc, models, fulltext=None, crossref=None, ex=None, 
     # 2b the plan (lane 9): where a team names a planner, the model that reasons best chooses the items before a sentence is written
     plan = None
     if models.get("planner"):
-        plan = make_plan(chat, models["planner"], item["q"], sources, labels)
+        plan = make_plan(chat, models["planner"], item["q"], sources, labels, focus)
         rec["plan"] = plan or "the planner gave no plan that could be used: the writer chose the items itself"
         if plan and plan["unanswered"]: rec["missing"] = rec.get("missing") or plan["unanswered"]
     if last: rec["gates"]["told"] = "the writer was told what the readers said of the last draft that was not accepted: " + last[:300]
@@ -2135,7 +2141,7 @@ def make(item, found, chat, enc, models, fulltext=None, crossref=None, ex=None, 
         rec["made"]["models"].update(writer=alt, writer_first=models["writer"]); models["writer"], models["writer_2"] = alt, ""
         return True
     for attempt in range(3):
-        ask = lambda: chat(models["writer"], [{"role": "system", "content": WRITER_SYS}, {"role": "user", "content": writer_prompt(item["q"], sources, ex, fix, plan, note, last)}], room_for(models["writer"], 900))
+        ask = lambda: chat(models["writer"], [{"role": "system", "content": WRITER_SYS}, {"role": "user", "content": writer_prompt(item["q"], sources, ex, fix, plan, note, last, focus)}], room_for(models["writer"], 900))
         try: reply = ask()
         except (llm.Unavailable, llm.Budget) as e:
             if "larger than Groq's free plan allows" in str(e) or not other_writer("could not be asked (" + re.sub(r"\s+", " ", str(e))[:120] + ")"): raise
@@ -2485,6 +2491,7 @@ def turn_of(w, done):
       3    no answer, and the days of wait_days have passed since the last try
       4    (lane 19) shown, and written by an older lane: its second look comes last (the answer that is shown stays shown if the second look does not pass)
     An answer that waits for an editor (an amount; suicide; what to do in an emergency; one that disagrees with a checked claim) is not tried again."""
+    if w.get("parts"): return None                                      # (1 December 2026, decision 57) a big question made of parts is not written itself: its parts are (scripts/auto/facets.py)
     s = done.get(w["id"]) or {}
     if not s: return 0
     if resting(w, s):                                                    # (1 December 2026) at rest: only new sources bring it back before the rest ends
@@ -2751,8 +2758,13 @@ def run(ids=None, limit=3, again=False, chat=None, enc=None, only_team=None, tri
     rep = ROOT / "data" / "auto" / "report.json"
     asked = {w["id"]: w.get("asked", 0) + w.get("sent_too", 0) for w in (json.load(open(rep, encoding="utf-8")).get("wanted") or [])} if rep.exists() else {}
     turn = lambda w: turn_of(w, st["items"])
+    if ids:                                                             # (1 December 2026, decision 57) a big question asked for by its number: its parts are written, never itself
+        parts_of = {w["id"]: list(w.get("parts") or []) for w in items if w.get("parts")}
+        ids = list(dict.fromkeys(x for i in ids for x in (parts_of.get(i) or [i])))
     # a question a visitor sent comes first (it was promised), then what the most people wait for
-    for w in sorted(items, key=lambda w: (0 if w.get("from") == "a question visitors sent" else 1, -(asked.get(w["id"], 0) + int(w.get("asked") or 0)), w["id"])):
+    # (the parts of a big question stand together, in their own order: how it feels first)
+    for w in sorted(items, key=lambda w: (0 if w.get("from") == "a question visitors sent" else 1, -(asked.get(w["id"], 0) + int(w.get("asked") or 0)), str(w.get("of") or w["id"]), FACETS.rank(w), w["id"])):
+        if w.get("parts"): continue
         if ids:
             if w["id"] in ids: order.append(w)
         elif again or turn(w) is not None: order.append(w)
@@ -3802,6 +3814,10 @@ def selftest():
     assert adds_nothing("Earlier work found harmine relaxes blood vessels more than harmaline.", ["Harmaline is two times more toxic than harmine. Harmine relaxes blood vessels more strongly, while harmaline blocks calcium movement in heart cells."])
     assert not adds_nothing("A 2017 study of healthy adults found the half-life of LSD is 2.6 hours.", ["No. LSD is quickly broken down into inactive parts."])
     assert two_things("What is the difference between harmine and harmaline?") == ("harmine", "harmaline") and two_things("Is harmine the same as harmaline?") == ("harmine", "harmaline") and two_things("Is meth really that different from Adderall?") == ("meth", "Adderall") and two_things("Does LSD stay in your body?") == ()
+    # (decision 57) each part of a question about two things names both; a big question made of parts is never written itself; the planner and the writer are told what the part is about
+    assert [two_things(f["q"]) for f in FACETS.items_of({"id": "w_a0035", "q": "What is the difference between harmine and harmaline?", "names": ["harmine", "harmaline"]})] == [("harmine", "harmaline")] * 4
+    assert turn_of({"id": "w_a0035", "q": "x", "parts": ["w_a0035_feel"]}, {}) is None and turn_of({"id": "w_a0035_feel", "q": "x", "of": "w_a0035", "facet": "feel"}, {}) == 0
+    fc = FACETS.focus({"facet": "feel", "split": "two"}); assert fc in writer_prompt("Q?", [], [], focus=fc) and fc in plan_prompt("Q?", [], fc) and fc not in writer_prompt("Q?", [], [])
     assert any("sets two things side by side (harmine and harmaline)" in w for _, w in lead("What is the difference between harmine and harmaline?", [{"part": "short", "text": "Harmine is a beta-carboline found in Syrian rue."}]))
     assert not [w for _, w in lead("What is the difference between harmine and harmaline?", [{"part": "short", "text": "They are close relatives: harmaline is harmine with two more hydrogen atoms."}]) if "side by side" in w]
     got = rules([{"part": "short", "text": "Yes. Kanna can change how the brain reacts to threat, though general subjective mood effects were not observed.", "uses": ["F1"]},
