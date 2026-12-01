@@ -2103,10 +2103,10 @@ function liveHtml(it) {
       steps.push(["done", lv.found && lv.found.length ? '<details class="lv-found"><summary>' + esc(said) + '</summary><ol class="lv-fl">' + lv.found.map(f => '<li><a href="' + esc(f[3]) + '" target="_blank" rel="noopener">' + esc(f[0]) + '</a><span class="lv-fm">' + esc([f[1], f[2]].filter(Boolean).join(" \u00b7 ")) + "</span></li>").join("") + "</ol></details>" : esc(said)]); }
     else if (lv.st === "new") steps.push(["now", "Looking for papers and official pages"]);
     if (lv.st === "nosource") steps.push(["end", "Searched: nothing that can be read is published on this yet. It is looked for again as new papers come out."]);
-    else if (lv.st === "nofind" && !lv.working) steps.push(["end", "Searched: none of the papers and official pages found so far answers this yet. It is looked at again as new ones come out, and tried again another day."]);
+    else if (lv.st === "nofind" && !lv.working) steps.push(["end", "Searched: none of the papers and official pages found so far answers this yet. It is looked at again as new ones come out."]);
     else if (lv.st === "rereading" && !lv.working) steps.push(["now", "Some sources could not be read in time. Reading them again."]);
     else if (lv.st === "editor") steps.push(["end", "An answer is written. It is one of the few kinds that a person reads before it is shown."]);
-    else if (lv.st === "tried") steps.push(["end", "No answer has passed the checks yet. It is tried again another day."]);
+    else if (lv.st === "tried") steps.push(["end", "No answer has passed the checks yet. It is tried again when new research or an official page on it comes out."]);   // (2.34: tried again only where something changed, scripts/auto/lane.py changed_since)
     else if (lv.st === "check" && !lv.working) steps.push(["now", "Written and checked. One last check is waiting for its turn today."]);
     else if (lv.working) steps.push(["now", (lv.st === "trying" ? "Writing again now. " : "Writing the answer now. ") + "Every sentence is tied to a source’s own words and checked. A few minutes."]);
     else if (lv.st === "trying") steps.push(["now", "A first try did not pass the checks. Writing again."]);
@@ -2133,7 +2133,7 @@ function youHtml(list, hist) {
     if (it.lv && it.lv.working) return "Being written now";
     if (s === "found") return "Sources found. Writing is next";
     if (s === "check") return "Written. One more check to pass";
-    return s === "editor" || s === "person" ? "Written. An editor reads this kind first" : s === "nosource" ? "Searched. Nothing we can read is published on it yet" : s === "nofind" ? "Searched. Nothing found answers it yet" : s === "trying" || s === "rereading" ? "Being answered" : s === "tried" ? "No answer passed the checks yet. Trying again" : s === "new" ? "In line. Not tried yet" : ""; };
+    return s === "editor" || s === "person" ? "Written. An editor reads this kind first" : s === "nosource" ? "Searched. Nothing we can read is published on it yet" : s === "nofind" ? "Searched. Nothing found answers it yet" : s === "trying" || s === "rereading" ? "Being answered" : s === "tried" ? "No answer passed the checks yet" : s === "new" ? "In line. Not tried yet" : ""; };
   // (2.9; the senior author, 17 November, of his two sent questions: "i cannot click on them to see the answer") a question that waits can be opened too:
   // it is asked again in the box, which shows what the site has on it so far
   // (2.32) a short answer written at once for it, kept on this device until the full answer is written: folded under the question

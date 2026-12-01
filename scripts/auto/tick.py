@@ -264,7 +264,8 @@ def selftest():
     st["items"]["w_2"]["n"] = 2                                                                                           # (lane 19) w_2 has had its two tries of today
     assert lane_has_work(st, items, 5000, t, False, kept=lambda w: False) == (True, "1 listed questions are to be worked on")                    # w_3 was never tried
     st["items"]["w_3"] = {"status": "waiting", "last": new, "lane": L.LANE, "for": "editor"}; assert lane_has_work(st, items, 5000, t, False, kept=lambda w: False)[0] is False      # tried twice today, or waiting for an editor
-    st["items"]["w_2"]["n"] = 1; assert lane_has_work(st, items, 5000, t, False, kept=lambda w: False)[0] is True                               # (lane 19) one try today gave no answer: once more the same day, by another team
+    st["items"]["w_2"]["n"] = 1; assert lane_has_work(st, items, 5000, t, False, kept=lambda w: False)[0] is False                              # (decision 59) the system's own question: one try a day where its answer did not pass (a question a person sent: two)
+    assert lane_has_work(st, [{"id": "w_2", "from": "a question visitors sent"}], 5000, t, False, kept=lambda w: False)[0] is True
     st["items"]["w_3"]["for"] = "again"; st["items"]["w_2"]["n"] = 2; assert lane_has_work(st, items, 5000, t, False, kept=lambda w: False)[0] is True      # (lane 19) an answer that waits for a reader that could not be asked is worked on again by itself
     st["items"]["w_3"]["for"] = "editor"; st["items"]["w_2"]["last"] = old; assert lane_has_work(st, items, 5000, t, False, kept=lambda w: False)[0] is True                              # no answer a day or more ago: tried again
     assert lane_has_work(st, items, 800, t, False, kept=lambda w: False)[0] is False and lane_has_work(st, items, 5000, dict(t, lane=LANE_A_DAY), False, kept=lambda w: False)[0] is False  # no room in the allowance; the day's runs are used

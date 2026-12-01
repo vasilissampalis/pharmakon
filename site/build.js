@@ -296,7 +296,7 @@ const AUTO_AMOUNTS = process.env.PK_AUTO_FIXTURE ? true : AUTO_POLICY.amounts ==
 const startedPages = {};   // (2.8) {slug: name} of the pages the system started that have an answer to show
 // (2.15.2) what our system has done so far with each listed question, in one word, for the reader's own list of sent questions: "new"
 // (not tried yet), "trying" (2.21, lane 19: a try gave no answer, or one that a reader could not yet read, and the system is trying again by itself today),
-// "tried" (no answer has passed the checks today; it is tried again another day), "nosource" (nothing that can be read is published on it),
+// "tried" (no answer has passed the checks; since 2.34 it is tried again only where something changed: new sources, other models, people asking again), "nosource" (nothing that can be read is published on it),
 // "editor" (written; one of the few kinds an editor reads before it shows: an amount, suicide, what to do in an emergency, an answer that differs from a checked one)
 const AUTO_STATE = (() => {
   const out = {}; let st = {}, held = {};

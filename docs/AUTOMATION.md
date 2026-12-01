@@ -2432,6 +2432,34 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
       that only repeat the short answer stay in the record marked and are never shown (the build hides a marked line); a But with
       no item in an answer from pages alone is read beside the short answer's items (where it is not accepted, the code writes the
       But). None of these lets a sentence through that a reader did not accept.
+59. **No tokens on a question that gets no answer; the short answer offered under unsure matches too (1 December 2026, 22:24 to
+    22:54 Athens; site 2.34).** His words, 22:24: "this is terrible. instant accurate and complete responses: how. you keep failing.
+    we waste our ai tokens and fail and give no answers. we can't stay like this"; 22:54: "no tokens at all should be wasted on a
+    non answered question every question should be answered".
+    - **Where the tokens went (counted from the lane's own state, 1 December).** 345 questions, 2,698 tries, 52 answers published;
+      2,284 tries (85%) were spent on questions that still have no answer. Of the 51 questions people sent (with parts): 494 tries,
+      6 published, most questions tried 10 to 22 times. A question came back every few days whatever had changed (`wait_days`), up
+      to six times a day after a fault of the moment and three times after an answer that did not pass. In money, the week before:
+      $0.61 for people's questions and 3 answers ($0.20 each); the short answer at once costs about $0.0005 a try.
+    - **What was tried first, and did not work: the short answer written from our own checked answers.** The idea: the 393 checked
+      answers (`data/checked.json`, made by the build) as passages read at once from the site's own file, those Insight found nearest
+      in meaning sent by their ids. Its exam (`instant-ans-0009`, the same 78 questions as `instant-ans-0008` and our wording of
+      the 15 questions people sent that were not among them; 4 cents): **22 answers of the 78 against 33 then**; 2 of the 35
+      sentences given came from a checked answer; "not the question" rose from 1 to 9. The reason is in the selection: the short
+      answer is asked for only where Insight found no checked answer that answers the question, so the checked answers nearest to
+      such a question are, nearly always, answers to a neighbouring one, and the writer was drawn to them (the difference between
+      heroin and fentanyl was answered from the brands of fentanyl test strips). It stays in the code, off (`AN_CHECKED`); the
+      editor's correction of what he had told the senior author: 393 checked answers, not 1,400.
+    - **Done.** (1) The lane tries a question with no answer again on another day ONLY where something changed that could change the
+      outcome: the teams' models, or people asked it again (`changed_since`); new sources, a newer lane and the editor's word bring
+      it back at once, as before. A day holds at most two tries after a fault of the moment (was six), two for a question a person
+      sent whose answer did not pass (was three), one for the system's own (was two). (2) The short answer asks no model where code
+      finds that no passage can answer: every passage is a paper's summary and none holds a key word of the question (an official
+      page's passage was chosen by the question's words or by a heading of what it asks, and a question with no key word is about
+      the drug itself; `AN_SPARE`). (3) The short answer is also asked for under a best match the judge is not sure of (two in five
+      of those do not answer in full), right under that match; nothing is sent for such a question, so it promises no fuller answer.
+      (4) The page says what the lane will do: "tried again when new research or an official page on it comes out", no longer
+      "another day". No gate was loosened.
 
 ## The machine lane: what must be true before a machine-written claim is shown
 

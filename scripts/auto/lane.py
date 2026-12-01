@@ -2417,7 +2417,7 @@ def kept_for_sent(w):
 
 
 SOFT_FETCH_A_DAY, SOFT_FETCH_TRIES = 3, 6               # a source that could not be fetched: three tries a day; from the seventh try in all it is no fault of the moment, and the question waits as any other without an answer
-SOFT_A_DAY, HARD_A_DAY, HARD_SENT_A_DAY = 6, 2, 3       # tries of one question in one day: after a fault that was not the answer's; after an answer that did not pass (the system's own question; one a person sent)
+SOFT_A_DAY, HARD_A_DAY, HARD_SENT_A_DAY = 2, 1, 2       # tries of one question in one day: after a fault that was not the answer's; after an answer that did not pass (the system's own question; one a person sent). (1 December 2026, 22:54, the senior author: "no tokens at all should be wasted on a non answered question": 6, 2, 3 until then; of 2,698 tries, 2,284 were spent on questions that still have no answer)
 
 
 ROOM_FILE = ROOT / "data" / "auto" / "lane" / "room.json"
@@ -2537,8 +2537,19 @@ def turn_of(w, done):
     if s.get("had_key") is not None and found and sources_key(w) != s.get("had_key"): return 2      # (1 December 2026) as many sources as before, but other ones
     nothing = "no source that can be read" in str(s.get("why") or "") or "not enough sources" in str(s.get("why") or "")      # nothing to write from: another try the same day would find the same (new sources bring it back at once, above)
     if n and not nothing and n < (HARD_SENT_A_DAY if w.get("from") == "a question visitors sent" else HARD_A_DAY): return 2.5
-    if last <= (datetime.date.today() - datetime.timedelta(days=wait_days(int(s.get("tries") or 1)))).isoformat(): return 3
+    # (1 December 2026, 22:54; the senior author: "no tokens at all should be wasted on a non answered question every question should be answered") a question
+    # with no answer is tried again on another day ONLY where something has changed that could change the outcome: the teams' models (models_mark), or people
+    # asked it again since the last try. New sources (turn 2), a newer lane (turn 1) and the editor's word bring it back above, at once. Until now it came back
+    # every few days whatever had changed (wait_days): 2,284 of the lane's 2,698 tries were spent on questions that still have no answer.
+    if changed_since(w, s) and last <= (datetime.date.today() - datetime.timedelta(days=wait_days(int(s.get("tries") or 1)))).isoformat(): return 3
     return None
+
+
+def changed_since(w, s):
+    """(1 December 2026) Has anything changed since the question's last try that could change its outcome: the teams' models, or people asking it again? A try
+    recorded before this rule (no "tried_models") counts as changed once."""
+    if s.get("tried_models") is None: return True
+    return s.get("tried_models") != models_mark() or int(w.get("asked") or 0) > int(s.get("tried_asked") or 0)
 
 
 def load_state():
@@ -2825,7 +2836,7 @@ def run(ids=None, limit=3, again=False, chat=None, enc=None, only_team=None, tri
         was = st["items"].get(w["id"]) or {}; same_day = was.get("last") == TODAY
         more = dict(rest_of(was, status, why, more.get("soft"), w), **more)                    # (1 December 2026) the rest rule's own fields
         st["items"][w["id"]] = dict({"status": status, "why": why, "last": TODAY, "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "lane": LANE, "kind": "", "complete": False,
-                                     "tries": int(was.get("tries") or 0) + 1, "n": (int(was.get("n") or 1) if same_day else 0) + 1, "teams": ((was.get("teams") or []) if same_day else []) + ([models.get("team")] if models.get("team") else []), "had": found_now(w), "had_key": sources_key(w)}, **more)
+                                     "tries": int(was.get("tries") or 0) + 1, "n": (int(was.get("n") or 1) if same_day else 0) + 1, "teams": ((was.get("teams") or []) if same_day else []) + ([models.get("team")] if models.get("team") else []), "had": found_now(w), "had_key": sources_key(w), "tried_models": models_mark(), "tried_asked": int(w.get("asked") or 0)}, **more)
         json.dump(st, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     cut = 0
     for w in order[:limit]:
@@ -3744,13 +3755,17 @@ def selftest():
     yday = (datetime.date.today() - datetime.timedelta(days=1)).isoformat(); wk = (datetime.date.today() - datetime.timedelta(days=9)).isoformat()
     sent, own_q = {"id": "w_a1", "from": "a question visitors sent"}, {"id": "w_1"}
     S = lambda **k: {"w_a1": dict({"lane": LANE, "last": TODAY, "tries": 1, "n": 1, "had": 0}, **k), "w_1": dict({"lane": LANE, "last": TODAY, "tries": 1, "n": 1, "had": 0}, **k)}
-    assert turn_of(sent, {}) == 0 and turn_of(sent, S(status="none", why="x", soft="a fault of the network")) == 0.5 and turn_of(sent, S(status="none", why="x", soft="y", n=SOFT_A_DAY)) is None     # a fault that was not the answer's: again in the next run, six times a day at most
+    assert turn_of(sent, {}) == 0 and turn_of(sent, S(status="none", why="x", soft="a fault of the network")) == 0.5 and turn_of(sent, S(status="none", why="x", soft="y", n=SOFT_A_DAY)) is None     # a fault that was not the answer's: again in the next run, twice a day at most
     fs = "a source could not be fetched"; nf = "no source that can be read gave a finding for this question (1 source(s) could not be fetched just now: tried again in the next run)"
     assert turn_of(sent, S(status="none", why=nf, soft=fs)) == 0.5 and turn_of(sent, S(status="none", why=nf, soft=fs, n=SOFT_FETCH_A_DAY)) is None                   # the index did not answer: the next run, three times a day
     assert turn_of(sent, S(status="none", why=nf, soft=fs, tries=SOFT_FETCH_TRIES + 1)) is None and turn_of(sent, S(status="none", why=nf, soft=fs, tries=SOFT_FETCH_TRIES + 1, last=wk)) == 3   # try after try: no fault of the moment any more
     assert turn_of(sent, S(status="waiting", **{"for": "again"})) == 0.5 and turn_of(sent, S(status="waiting", **{"for": "editor"})) is None and turn_of(sent, S(status="waiting", **{"for": "editor"}, lane=LANE - 1)) is None
-    assert turn_of(sent, S(status="none", why="the second reader did not accept the answer")) == 2.5 and turn_of(sent, S(status="none", why="x", n=2)) == 2.5 and turn_of(sent, S(status="none", why="x", n=3)) is None      # the same day, by another team: three tries for a question a person sent
-    assert turn_of(own_q, S(status="none", why="x")) == 2.5 and turn_of(own_q, S(status="none", why="x", n=2)) is None                                                                                  # two for the system's own
+    assert turn_of(sent, S(status="none", why="the second reader did not accept the answer")) == 2.5 and turn_of(sent, S(status="none", why="x", n=2)) is None      # the same day, by another team: two tries for a question a person sent
+    assert turn_of(own_q, S(status="none", why="x")) is None                                                                                                                                              # one for the system's own
+    # (1 December 2026, 22:54) on another day only where something changed: the teams' models, or people asked it again since the last try
+    same = dict(tried_models=models_mark(), tried_asked=0)
+    assert turn_of(sent, S(status="none", why="x", last=yday, tries=3, **same)) is None and turn_of(dict(sent, asked=1), S(status="none", why="x", last=yday, tries=3, **same)) == 3 \
+        and turn_of(sent, S(status="none", why="x", last=yday, tries=3, tried_models="0000000000", tried_asked=0)) == 3, "nothing changed: not tried; asked again, or other models: tried"
     assert turn_of(sent, S(status="none", why="no source that can be read gave a finding for this question")) is None and turn_of(sent, S(status="none", why="no source that can be read gave a finding", last=yday)) == 3
     assert turn_of(sent, S(status="none", why="x", last=yday, tries=3)) == 3 and turn_of(sent, S(status="none", why="x", last=yday, tries=6)) is None and turn_of(sent, S(status="none", why="x", last=wk, tries=20)) == 3   # every day at first, then further apart
     assert turn_of(sent, S(status="none", why="x", lane=LANE - 1)) == 1 and turn_of(sent, S(status="waiting", lane=LANE - 1)) == 1 and turn_of(sent, S(status="published", lane=LANE - 1)) == 4 and turn_of(sent, S(status="published", complete=True)) is None
