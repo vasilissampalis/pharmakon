@@ -1082,7 +1082,7 @@ async function insRank(query, ctx) {
     const drug = ctx && ctx.drug, tx = insTexts(core, drug), v = await insEmbed(tx.full), mv = tx.masked === tx.full ? v : await insEmbed(tx.masked);
     if (core !== res.core && !tx.groups.length && res.groups.length) tx.groups = res.groups;   // (the drugs of the whole, where the question part names none)
     const sc = insScore(v, mv, core), tiers = insTiers(sc, tx.groups, null, core);
-    Object.defineProperty(res, "sc", { value: { bw: sc.bw, topic: sc.topic }, enumerable: false });   // (2.13) how near every answer is in meaning: for the word search's rows (insInject)
+    Object.defineProperty(res, "sc", { value: { bw: sc.bw, topic: sc.topic, plain: sc.plain }, enumerable: false });   // (2.34: plain, for the checked answers nearest in meaning: insNearIds)   // (2.13) how near every answer is in meaning: for the word search's rows (insInject)
     const row = c => ({ id: INS.ids[c.i], page: insPageOf(INS.ids[c.i], tx.groups, drug), plain: +c.plain.toFixed(4), topic: +c.topic.toFixed(4), off: !c.on });
     res.best = tiers.best.map(row); res.related = res.emergency ? [] : tiers.related.map(row);   // an emergency gets its route and the answers that fit, nothing nearby
     res.judge = { id: INS.ids[tiers.first.i], p: tiers.first.p, f: tiers.first.f };              // (for the checks: the first candidate and the judge's number for it)
@@ -2702,17 +2702,29 @@ function insQuickOff(res) {
   const part = all.map((r, n) => ({ r, n, h: hits(r) })).filter(x => x.h > 0).sort((a, b) => b.h - a.h || a.n - b.n).slice(0, 2).map(x => x.r[1]), main = all.filter(r => r[3]).map(r => r[1]);
   return [...new Set(part.concat(main))].filter(u => /^https:\/\/[^\s"'<>]+$/.test(u)).slice(0, 6);
 }
+/* (2.34, decision 59) the checked answers nearest the question in meaning, by Insight's own first look (the order insTiers reads them in), about a drug the question
+   names: their ids go to the server with the question, which may write the short answer from them (site/worker/_worker.js, anChecked). Ids of our own answers only. */
+function insNearIds(res, n) {
+  const sc = res && res.sc; if (!sc || !sc.plain || !INS || !INS.ids || !INS.about) return [];
+  const want = new Set((res.groups || []).flat()), wt = (INS.wt && INS.wt.topic) || 0, at = [];
+  for (let i = 0; i < INS.ids.length; i++) if (/^cl_/.test(INS.ids[i]) && (!want.size || [...want].some(s => INS.about[i] && INS.about[i].has(s)))) at.push(i);
+  return at.sort((x, y) => (sc.plain[y] + wt * sc.topic[y]) - (sc.plain[x] + wt * sc.topic[x])).slice(0, n).map(i => INS.ids[i]);
+}
 // what the page may show of the server's reply: sentences, each with a source of the reply's own list; a source is an official page or a paper, with an https address
 function quickOk(a) {
   const str = x => typeof x === "string" && x.length > 0 && x.length < 600;
   if (!a || typeof a !== "object" || !Array.isArray(a.lines) || !a.lines.length || a.lines.length > 4 || !Array.isArray(a.refs) || !a.refs.length || a.refs.length > 6) return false;
-  if (!a.refs.every(r => r && typeof r === "object" && (r.k === "page" ? str(r.chip) && /^https:\/\/[^\s"'<>]+$/.test(String(r.u || "")) : r.k === "paper" && str(r.t) && (/^10\.\d{4,9}\/[^\s"<>]{1,200}$/.test(String(r.doi || "")) || /^\d{1,9}$/.test(String(r.pmid || ""))) && (r.kind === undefined || typeof r.kind === "string")))) return false;
+  // (2.34, decision 59) a checked answer of ours as the source: its id, its question, and the papers (or official pages) under the part of it a sentence rests on
+  const okSrc = x => x && typeof x === "object" && str(x.a) && /^https:\/\/[^\s"'<>]+$/.test(String(x.u || "")) && (x.y === undefined || Number.isInteger(x.y)) && (x.t === undefined || str(x.t));
+  if (!a.refs.every(r => r && typeof r === "object" && (r.k === "page" ? str(r.chip) && /^https:\/\/[^\s"'<>]+$/.test(String(r.u || "")) : r.k === "checked" ? /^cl_[a-z0-9_]{1,60}$/.test(String(r.id || "")) && str(r.q) && Array.isArray(r.s) && r.s.length >= 1 && r.s.length <= 3 && r.s.every(okSrc)
+    : r.k === "paper" && str(r.t) && (/^10\.\d{4,9}\/[^\s"<>]{1,200}$/.test(String(r.doi || "")) || /^\d{1,9}$/.test(String(r.pmid || ""))) && (r.kind === undefined || typeof r.kind === "string")))) return false;
   // (2.32) its fingerprint, where the server gave one; an answer the editor held (QUICK_HELD, from the build) is never shown, wherever it was kept
   if (a.fp !== undefined && !(typeof a.fp === "string" && /^[0-9a-f]{20}$/.test(a.fp))) return false;
   if (a.fp && typeof QUICK_HELD !== "undefined" && Array.isArray(QUICK_HELD) && QUICK_HELD.includes(a.fp)) return false;
   return a.lines.every(l => l && str(l.t) && Number.isInteger(l.r) && l.r >= 0 && l.r < a.refs.length && (l.q === undefined || typeof l.q === "string") && (l.f === undefined || /^(?:feel|what|body|risk)$/.test(l.f)));   // (2.33) f: the part a line is about
 }
 function quickChip(r) {
+  if (r.k === "checked") return r.s.map(x => { const lab = x.a + (x.y ? " " + x.y : ""); return '<a class="evcite" href="' + esc(x.u) + '" target="_blank" rel="noopener" title="' + esc(x.t || lab) + '" aria-label="Source: ' + esc(lab) + '">' + esc(lab) + "</a>"; }).join(" ");
   if (r.k === "page") return '<a class="evcite' + (String(r.chip).length > 26 ? " long" : "") + '" href="' + esc(r.u) + '" target="_blank" rel="noopener" title="' + esc((r.t ? r.t + ", " : "") + r.chip) + '" aria-label="Source: ' + esc(r.chip) + '">' + esc(r.chip) + "</a>";
   const who = String(r.a || "").split(/[ ,]/)[0] || "Paper", lab = who + (r.y ? " " + r.y : "");
   return '<a class="evcite" href="' + esc(r.doi ? "https://doi.org/" + r.doi : "https://europepmc.org/abstract/MED/" + r.pmid) + '" target="_blank" rel="noopener" title="' + esc(r.t) + '" aria-label="Source: ' + esc(lab) + ', summary only">' + esc(lab) + '<span class="src-m"> \u00b7 summary only</span></a>';
@@ -2731,7 +2743,7 @@ const QUICK_LIMITED = /\b(?:limited|little|insufficient|scarce|sparse|weak)\s+(?
 const QUICK_ANIMAL = /\b(?:in|on)\s+(?:rats?|mice|rodents?|animals?|cells?|vitro|zebrafish)\b|\banimal\s+(?:studies|research|models?|experiments?)\b|\bpreclinical\b/i;
 const QUICK_TENTATIVE = /\bsuggest(?:s|ed|ing)?\b|\b(?:appear|seem)(?:s|ed)?\s+to\b|\bpossibly\b|\b(?:may|might|could)\s+(?:help|improve|reduce|ease|relieve|lower|raise|increase|protect|prevent|treat|benefit|work)\b/i;
 function quickSure(a) {
-  const pages = a.refs.filter(r => r.k === "page").length, reviews = a.refs.filter(r => r.k === "paper" && /^Review/.test(String(r.kind || ""))).length, studies = a.refs.length - pages - reviews;
+  const pages = a.refs.filter(r => r.k === "page" || r.k === "checked").length, reviews = a.refs.filter(r => r.k === "paper" && /^Review/.test(String(r.kind || ""))).length, studies = a.refs.length - pages - reviews;   // (2.34: a checked answer of ours stands with an official page)
   const words = a.lines.map(l => l.t + " " + (l.q || "")).join(" "), one = a.refs.length === 1, why = [];
   if (!pages && !reviews) why.push(studies === 1 ? "It rests on one study" : "It rests on " + studies + " studies, with no review of studies or official page behind them");
   if (QUICK_ANIMAL.test(words)) why.push("some of it comes from studies in animals or cells, not in people");
@@ -2741,7 +2753,9 @@ function quickSure(a) {
   return null;
 }
 function insQuickHtml(a, on) {
-  const chip = l => '<span class="howsrc">' + quickChip(a.refs[l.r]) + "</span>", pages = a.refs.filter(r => r.k === "page").length, papers = a.refs.length - pages, bits = [];
+  const chip = l => '<span class="howsrc">' + quickChip(a.refs[l.r]) + "</span>", pages = a.refs.filter(r => r.k === "page").length, papers = a.refs.filter(r => r.k === "paper").length, bits = [];
+  const checked = [...new Map(a.refs.filter(r => r.k === "checked").map(r => [r.id, r.q])).entries()];   // (2.34, decision 59) the checked answers of ours it was written from
+  if (checked.length) bits.push(checked.length === 1 ? "1 of our checked answers" : checked.length + " of our checked answers");
   if (pages) bits.push(pages + (pages === 1 ? " official page" : " official pages")); if (papers) bits.push(papers === 1 ? "the summary of 1 paper" : "the summaries of " + papers + " papers");
   const own = a.lines.filter(l => l.q).map(l => "<li><q>" + esc(l.q) + '</q> <span class="how-src">' + esc(a.refs[l.r].k === "page" ? a.refs[l.r].chip : (String(a.refs[l.r].a || "").split(/[ ,]/)[0] || "Paper") + (a.refs[l.r].y ? ", " + a.refs[l.r].y : "")) + "</span></li>").join("");
   // (2.33, decision 57) a broad question written by its parts: each part under its heading (FACET_HEADS, from the build), how it feels first; else as before
@@ -2750,6 +2764,7 @@ function insQuickHtml(a, on) {
   const body = groups.length >= 2 ? groups.map(g => '<section class="auto-part"><h3 class="auto-ph">' + esc(heads[g.f]) + "</h3>" + g.lines.map((l, j) => (j ? "<p>" : '<p class="ask-short">') + esc(l.t) + chip(l) + "</p>").join("") + "</section>").join("")
     : '<p class="ask-short">' + esc(a.lines[0].t) + chip(a.lines[0]) + "</p>" + (a.lines.length > 1 ? '<ul class="ask-howl">' + a.lines.slice(1).map(l => "<li>" + esc(l.t) + chip(l) + "</li>").join("") + "</ul>" : "");
   return body +
+    (checked.length ? '<p class="ins-quick-ck">' + (checked.length === 1 ? "The checked answer, with all its evidence: " : "The checked answers, with all their evidence: ") + checked.map(([id, q]) => '<a href="#' + esc(id) + '">' + esc(q) + "</a>").join("; ") + "</p>" : "") +
     (own ? '<details class="how-own"><summary>The sources\u2019 own words</summary><ul class="how-ownl">' + own + "</ul></details>" : "") +
     ((sure => (sure ? '<p class="ask-sure ask-sure-' + sure.k + '"><strong>' + (sure.k === "limited" ? "Limited evidence." : "Not certain.") + "</strong> " + esc(sure.t) + ".</p>" : ""))(quickSure(a))) +
     '<p class="auto-l">Drafted automatically ' + (on && quickDay(on) ? "on " + esc(quickDay(on)) : "just now") + " from " + bits.join(" and ") + "." + (a.complete === false ? ' <span class="auto-inc">It answers a part of the question.</span>' : "") + " A fuller answer follows when it is written.</p>";
@@ -2778,7 +2793,7 @@ function insQuick(after, res) {
   { const it = quickItem(res); if (it && quickOkKept(it.qa)) { if (after.nextElementSibling && after.nextElementSibling.classList.contains("ins-quick")) return;   // kept on this device under the reader's own question: shown at once, nothing is asked
       const box = document.createElement("div"); box.className = "ins-quick"; box.innerHTML = insQuickHtml(it.qa.a, it.qa.on); box.addEventListener("click", e => e.stopPropagation()); after.insertAdjacentElement("afterend", box); return; } }
   const terms = insFindTerms(res); if (!terms || terms.t) return;                      // nothing is looked up for it, or by title only: nothing is written at once either
-  const off = insQuickOff(res), q = String(res.focus || res.q || "").slice(0, 200), body = JSON.stringify(Object.assign({ q }, terms, { off }));
+  const off = insQuickOff(res), q = String(res.focus || res.q || "").slice(0, 200), c = insNearIds(res, 6), body = JSON.stringify(Object.assign({ q }, terms, { off }, c.length ? { c } : {}));
   const box = document.createElement("div"); box.className = "ins-quick"; box.setAttribute("aria-live", "polite");
   const show = a => { if (!after.isConnected || !quickOk(a)) { box.remove(); return; } box.innerHTML = insQuickHtml(a); if (!box.isConnected) after.insertAdjacentElement("afterend", box); if (typeof insJump === "function") insJump(box.closest(".sr-fit, .ins")); };
   box.addEventListener("click", e => e.stopPropagation());                               // a source opens in its own tab: the question and its results stay as they are

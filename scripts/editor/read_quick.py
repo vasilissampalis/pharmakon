@@ -24,6 +24,8 @@ if "--quiet" not in a:
         print("=" * 110); print(f"{k} | {e.get('q')} | {'complete' if A.get('complete') else 'a part of the question'} | made {e.get('on')}" + (f" | read {e['read']}" if e.get("read") else "") + (f" | HELD: {e['hold']}" if e.get("hold") else ""))
         for l in A.get("lines") or []:
             r = refs[l.get("r") or 0] if refs else {}
+            if r.get("k") == "checked":   # (2.34) a checked answer of ours, with the papers under the part the sentence rests on: read the sentence against that answer
+                print("  -", l.get("t")); print("      [checked answer " + str(r.get("id")) + ": " + str(r.get("q")) + " | " + "; ".join(f"{x.get('a')} {x.get('y') or ''} {x.get('u')}" for x in r.get("s") or []) + "]"); continue
             print("  -", l.get("t")); print("      [" + (r.get("chip") or " ".join(str(x) for x in (r.get("a"), r.get("y"), r.get("kind")) if x)) + " | " + (r.get("u") or ("https://doi.org/" + r["doi"] if r.get("doi") else "PMID " + str(r.get("pmid")))) + "]", l.get("q"))
 if "--read" in a:
     i = a.index("--read"); day, ids = a[i + 1], [x for x in a[i + 2:] if not x.startswith("--")]

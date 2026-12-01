@@ -240,6 +240,42 @@ const data = [
     const left = site("photos.json").photos.filter(p => !sizes[p.id]).map(p => p.id); if (left.length) console.error("WARNING: photos without web copies (run scripts/build_photos.py): " + left.join(", "));
     return out; })()) + ";"
 ].join("\n");
+/* (2.34, decision 59; the senior author, 1 December 2026, 22:24: "instant accurate and complete responses: how ... we waste our ai tokens and fail and give no
+   answers") The checked answers the site's server may write a short answer from at once (site/worker/_worker.js, anChecked): every answer shown with its plain
+   lines (simpleShown: the same answers Insight indexes), each with its question in people's words, its short answer, its But line and its How-we-know points,
+   every point with the papers or official pages it rests on (only sources with an address: a DOI, a PubMed number or an official page). dist/data/checked.json.
+   The names that lead to a drug's answers: its page's own name and the names the site reads as that drug (data/site/aliases.json), less those that name another
+   compound or no drug at all: a question on MDA is never answered from MDMA's checked answers. "node site/build.js --checked DIR" writes only this file (the
+   exam on GitHub's machines: scripts/auto/instant_trial.mjs). */
+function checkedData() {
+  const NOT_SAME = new Set(["mda", "4-aco-dmt", "1p-lsd", "3-meo-pcp", "2-fdck", "7-oh", "xylazine", "nitazenes", "esketamine", "microdosing", "pills", "tabs", "brown", "lean", "oat", "opioid agonist treatment", "balloons", "cough syrup", "solvents", "glue", "toluene", "butane", "eutylone", "1,4-butanediol", "drink"]);
+  const ali = site("aliases.json"), byId = Object.fromEntries(shownClaims.map(c => [c.id, c])), refOf = Object.fromEntries(refs.map(r => [r.id, r]));
+  const asked = {}; { const qs = site("questions.json"); delete qs._note; for (const groups of Object.values(qs)) for (const g of groups || []) for (const [id, q] of g.items || []) if (!asked[id]) asked[id] = q; }   // (an answer's question as its page asks it, where its plain lines carry none)
+  const lab = r => { const a = (r.author || [])[0] || {}; return String(a.family || a.short || a.literal || "Source").slice(0, 40); };
+  const yearOf = r => { const y = +((((r.issued || {})["date-parts"] || [[]])[0] || [])[0]); return Number.isInteger(y) && y > 1800 ? y : 0; };
+  const urlOf = r => (r.DOI ? "https://doi.org/" + r.DOI : r.PMID ? "https://pubmed.ncbi.nlm.nih.gov/" + r.PMID + "/" : /^https:\/\/[^\s"'<>]+$/.test(String(r.URL || "")) ? String(r.URL) : "");
+  const usable = k => !!(refOf[k] && urlOf(refOf[k]));
+  const out = { _note: "The checked answers the site's server may write a short answer from at once (site/build.js, checkedData; site/worker/_worker.js, anChecked). by: each drug's answers: [id, question, short answer, But, How-we-know points [text, sources], every source]; refs: [first author, year, title, address]; names: the names that lead to a drug's answers; v: a fingerprint of the answers (the server's kept answers change with it).", v: "", names: {}, refs: {}, by: {} };
+  for (const [id, sp] of Object.entries((simpleShown || {}).claims || {})) {
+    const c = byId[id], q = (sp && sp.q) || asked[id]; if (!c || !sp || !q || !sp.short) continue;
+    const how = (sp.how || []).map((t, i) => [String(t), (((sp.how_src || [])[i]) || []).filter(usable)]);
+    // every source the answer rests on: its points' own, or, where its points name none, the claim's evidence
+    const all = [...new Set(how.some(h => h[1].length) ? how.flatMap(h => h[1]) : c.evidence.map(e => e.reference).filter(usable))];
+    if (!all.length) continue;
+    for (const k of all) if (!out.refs[k]) out.refs[k] = [lab(refOf[k]), yearOf(refOf[k]), String(refOf[k].title || "").replace(/\s+/g, " ").slice(0, 200), urlOf(refOf[k])];
+    (out.by[c.substance] = out.by[c.substance] || []).push([id, String(q), String(sp.short), String(sp.but || ""), how, all]);
+  }
+  for (const slug of Object.keys(out.by).sort()) for (const n of [slug, slug.replace(/-/g, " ")].concat((ali[slug] || []).map(x => String(x).toLowerCase().trim())))
+    if (n.length >= 3 && !NOT_SAME.has(n) && !out.names[n]) out.names[n] = slug;
+  out.v = require("crypto").createHash("sha1").update(JSON.stringify([out.by, out.refs, out.names])).digest("hex").slice(0, 12);
+  return out;
+}
+if (process.argv[2] === "--checked") {
+  const dir = path.resolve(process.argv[3] || path.join(__dirname, "dist", "data")), d = checkedData(); fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "checked.json"), JSON.stringify(d));
+  console.log("checked.json: " + Object.values(d.by).reduce((n, l) => n + l.length, 0) + " checked answers of " + Object.keys(d.by).length + " drugs, " + Object.keys(d.refs).length + " sources, in " + dir);
+  process.exit(0);
+}
 const VERSION = site("version.json");
 // (site 2.6) the build's own stamp: the site now publishes itself, so the version number no longer tells one publishing from the
 // next; the page asks its kept questions again once per stamp, and a small file beside the page (data/build.json) lets an open
@@ -583,11 +619,13 @@ const AUTO_QUICK = {};
     if (e.hold) { held++; continue; } if (!day.test(e.read || "")) { waits++; continue; }
     if (!listed.has(id) || shownIds.has("au_" + id) || AUTO_FACETS.parts.has(id) || !day.test(e.on || "")) { left++; continue; }   // (2.33: a part of a big question is answered within it)
     const a = e.a, refs = Array.isArray(a.refs) ? a.refs : [], lines = Array.isArray(a.lines) ? a.lines : [];
-    const okRef = r => r && (r.k === "page" ? str(r.chip, 40) && officialUrl(r.u) && /^https:\/\/[^\s"'<>]+$/.test(String(r.u)) : r.k === "paper" && str(r.t, 400) && (/^10\.\d{4,9}\/[^\s"<>]{1,200}$/.test(String(r.doi || "")) || /^\d{1,9}$/.test(String(r.pmid || ""))));
+    // (2.34, decision 59) a checked answer of ours as the source: only one the site shows now, with the papers (or official pages) under it by their addresses
+    const okRef = r => r && (r.k === "page" ? str(r.chip, 40) && officialUrl(r.u) && /^https:\/\/[^\s"'<>]+$/.test(String(r.u)) : r.k === "checked" ? /^cl_[a-z0-9_]{1,60}$/.test(String(r.id || "")) && !!((simpleShown || {}).claims || {})[r.id] && str(r.q, 300) && Array.isArray(r.s) && r.s.length >= 1 && r.s.length <= 3 && r.s.every(x => x && str(x.a, 60) && /^https:\/\/[^\s"'<>]+$/.test(String(x.u || "")))
+      : r.k === "paper" && str(r.t, 400) && (/^10\.\d{4,9}\/[^\s"<>]{1,200}$/.test(String(r.doi || "")) || /^\d{1,9}$/.test(String(r.pmid || ""))));
     const okLine = l => l && str(l.t, 400) && Number.isInteger(l.r) && l.r >= 0 && l.r < refs.length && !never.test(l.t) && (l.q === undefined || (typeof l.q === "string" && l.q.replace(/…$/, "").split(/\s+/).filter(Boolean).length <= 15));
     if (!lines.length || lines.length > 4 || !refs.length || refs.length > 6 || !refs.every(okRef) || !lines.every(okLine)) { left++; console.warn("a short answer written ahead is not shown (its shape, a source that is not official, or a word the site never says): " + id); continue; }
     AUTO_QUICK[id] = { on: e.on, a: { lines: lines.map(l => Object.assign({ t: l.t, r: l.r }, l.q ? { q: l.q } : {}, /^(?:feel|what|body|risk)$/.test(String(l.f || "")) ? { f: l.f } : {})), complete: a.complete === true, two: a.two === 1 || a.two === true ? 1 : undefined,
-      refs: refs.map(r => (r.k === "page" ? { k: "page", chip: r.chip, u: r.u, t: String(r.t || "").slice(0, 200) } : Object.assign({ k: "paper", a: String(r.a || "").slice(0, 80), y: String(r.y || "").slice(0, 4), t: r.t }, r.doi ? { doi: r.doi } : {}, r.pmid ? { pmid: String(r.pmid) } : {}, /^(?:Review of studies|Review|Trial)$/.test(String(r.kind || "")) ? { kind: r.kind } : {}))) } }; }
+      refs: refs.map(r => (r.k === "page" ? { k: "page", chip: r.chip, u: r.u, t: String(r.t || "").slice(0, 200) } : r.k === "checked" ? { k: "checked", id: r.id, q: String(r.q).slice(0, 300), s: r.s.map(x => Object.assign({ a: String(x.a).slice(0, 60), u: String(x.u) }, Number.isInteger(x.y) ? { y: x.y } : {}, x.t ? { t: String(x.t).slice(0, 200) } : {})) } : Object.assign({ k: "paper", a: String(r.a || "").slice(0, 80), y: String(r.y || "").slice(0, 4), t: r.t }, r.doi ? { doi: r.doi } : {}, r.pmid ? { pmid: String(r.pmid) } : {}, /^(?:Review of studies|Review|Trial)$/.test(String(r.kind || "")) ? { kind: r.kind } : {}))) } }; }
   console.log("short answers written ahead: " + Object.keys(AUTO_QUICK).length + " shown (read by the editor); " + waits + " wait for the editor's reading; " + held + " held; " + left + " left out (answered since, off the list, or not in the form the site takes)");
 }
 /* QUICK_HELD (2.32, 1 December 2026; docs/AUTOMATION.md, decision 55): the answers written at once that the editor read and held (data/auto/instant/shown.json,
@@ -642,6 +680,8 @@ const photoDir = path.join(__dirname, "photos"), imgDir = path.join(__dirname, "
   fs.writeFileSync(path.join(dataDir, "decisions.json"), JSON.stringify(site("decisions.json")));
   fs.writeFileSync(path.join(dataDir, "build.json"), JSON.stringify({ build: SITE_BUILD, site: VERSION.site }));
   fs.writeFileSync(path.join(dataDir, "quick-held.json"), JSON.stringify({ held: QUICK_HELD }));   // (2.32) the server's list of the answers the editor held (QUICK_HELD, above)
+  { const ck = checkedData(); fs.writeFileSync(path.join(dataDir, "checked.json"), JSON.stringify(ck));   // (2.34, decision 59) the checked answers the server may write a short answer from at once
+    console.log("checked answers for the server's short answers: " + Object.values(ck.by).reduce((n, l) => n + l.length, 0) + " of " + Object.keys(ck.by).length + " drugs, " + Object.keys(ck.refs).length + " sources"); }
   /* Insight (site 2.2.0, 14 November 2026): the search that understands a question, on the reader's own phone. The model
      and its runtime (site/insight/vendor: the model named in site/insight/model.json and ONNX Runtime Web, unmodified;
      where they came from and their hashes: scripts/insight/MODELS.md) are published next to the page in dist/insight/,

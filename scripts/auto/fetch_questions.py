@@ -114,11 +114,20 @@ def clean_shown(key, v):
     text = lambda x, n: re.sub(r"\s+", " ", str(x if x is not None else "")).strip()[:n]
     lines = [{"t": text(l.get("t"), 300), "q": text(l.get("q"), 200), "r": l.get("r") if isinstance(l.get("r"), int) and 0 <= l.get("r") < 6 else 0}
              for l in (v.get("lines") if isinstance(v.get("lines"), list) else [])[:5] if isinstance(l, dict) and text(l.get("t"), 300)]
-    refs = []
+    refs, url = [], lambda x: re.fullmatch(r"https://[^\s\"'<>]{4,300}", str(x or ""))
     for r in (v.get("refs") if isinstance(v.get("refs"), list) else [])[:6]:
-        if not isinstance(r, dict): continue
-        if r.get("k") == "page" and re.fullmatch(r"https://[^\s\"'<>]{4,300}", str(r.get("u") or "")): refs.append({"k": "page", "chip": text(r.get("chip"), 40), "u": str(r["u"]), "t": text(r.get("t"), 160)})
+        if not isinstance(r, dict): refs.append(None); continue
+        if r.get("k") == "page" and url(r.get("u")): refs.append({"k": "page", "chip": text(r.get("chip"), 40), "u": str(r["u"]), "t": text(r.get("t"), 160)})
         elif r.get("k") == "paper": refs.append({"k": "paper", "a": text(r.get("a"), 60), "y": text(r.get("y"), 4), "t": text(r.get("t"), 200), "doi": text(r.get("doi"), 80), "pmid": text(r.get("pmid"), 12), "kind": text(r.get("kind"), 30)})
+        # (2.34, decision 59) a checked answer of ours as the source, with the papers under the part of it the sentence rests on
+        elif r.get("k") == "checked" and re.fullmatch(r"cl_[a-z0-9_]{1,60}", str(r.get("id") or "")):
+            src = [{"a": text(x.get("a"), 40), "y": text(x.get("y"), 4), "t": text(x.get("t"), 200), "u": str(x["u"])} for x in (r.get("s") if isinstance(r.get("s"), list) else [])[:3] if isinstance(x, dict) and url(x.get("u"))]
+            refs.append({"k": "checked", "id": str(r["id"]), "q": text(r.get("q"), 200), "s": src} if src else None)
+        else: refs.append(None)
+    # a line keeps its own source: a source not in the form above takes its lines with it, and the others' numbers follow
+    keep = [i for i, r in enumerate(refs) if r is not None]
+    lines = [dict(l, r=keep.index(l["r"])) for l in lines if l["r"] < len(refs) and refs[l["r"]] is not None]
+    refs = [refs[i] for i in keep]
     if not lines or not refs: return None
     return {"day": m.group(1), "lines": lines, "refs": refs, "complete": v.get("complete") is True, "by": [text(x, 60) for x in (v.get("by") if isinstance(v.get("by"), list) else [])[:2]]}
 
@@ -227,6 +236,9 @@ def selftest():
     assert list(sh) == [K] and sorted(sh[K]) == ["by", "complete", "day", "lines", "refs"] and sh[K]["lines"] == [{"t": "No. There is no evidence that LSD is addictive.", "q": "There is no evidence to suggest that LSD is addictive", "r": 0}], sh
     assert [r["k"] for r in sh[K]["refs"]] == ["page", "paper"] and sh[K]["refs"][0] == {"k": "page", "chip": "FRANK", "u": "https://www.talktofrank.com/drug/lsd", "t": "LSD | FRANK"} and sh[K]["by"] == ["openai/gpt-6-luna", "anthropic/claude-haiku-5.5"], sh
     assert "question" not in json.dumps(sh), sh
+    # (2.34) a checked answer as the source: kept with its papers; a line whose source is not in a known form goes, and the other lines keep their own source
+    ck = clean_shown("an:2026-12-01:" + "c" * 20, {"lines": [{"t": "Not clear.", "r": 1}, {"t": "Gone.", "r": 0}], "refs": [{"k": "page", "u": "javascript:alert(1)"}, {"k": "checked", "id": "cl_can_x", "q": "Q?", "s": [{"a": "Scott", "y": 2018, "t": "T", "u": "https://doi.org/10.1/x"}, {"a": "Bad", "u": "javascript:x"}]}]})
+    assert ck and ck["refs"] == [{"k": "checked", "id": "cl_can_x", "q": "Q?", "s": [{"a": "Scott", "y": "2018", "t": "T", "u": "https://doi.org/10.1/x"}]}] and ck["lines"] == [{"t": "Not clear.", "q": "", "r": 0}], ck
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
         f = os.path.join(tmp, "instant", "shown.json")

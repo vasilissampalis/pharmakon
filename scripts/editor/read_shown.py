@@ -20,6 +20,8 @@ for k, r in shown.items():
     print("=" * 100); print(k, "| complete" if r.get("complete") else "| a part of the question", "|", " + ".join(r.get("by") or []), "| read " + r["read"] if r.get("read") else "", "| WRONG: " + r["wrong"] if r.get("wrong") else "")
     for l in r.get("lines") or []:
         ref = (r.get("refs") or [{}])[l.get("r") or 0] if (r.get("refs") or []) else {}
+        if ref.get("k") == "checked":   # (2.34) a checked answer of ours, with the papers under the part the sentence rests on: read the sentence against that answer
+            print("  -", l.get("t")); print("      [checked answer " + str(ref.get("id")) + ": " + str(ref.get("q")) + " | " + "; ".join(f"{x.get('a')} {x.get('y') or ''} {x.get('u')}" for x in ref.get("s") or []) + "]"); continue
         print("  -", l.get("t")); print("      [" + (ref.get("chip") or " ".join(x for x in (ref.get("a"), ref.get("y")) if x)) + " | " + (ref.get("u") or ("https://doi.org/" + ref["doi"] if ref.get("doi") else "")) + "]", l.get("q"))
 if "--read" in a:
     day = a[a.index("--read") + 1]

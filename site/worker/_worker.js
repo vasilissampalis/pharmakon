@@ -931,6 +931,38 @@ async function anHeld(env, url) {
     const set = new Set(list.filter(x => typeof x === "string" && /^[0-9a-f]{20}$/.test(x))); AN_HELD_MEM.set(A, { at: Date.now(), set }); return set;
   } catch (e) { return null; }
 }
+/* (2.34, decision 59; the senior author, 1 December 2026, 22:24: "instant accurate and complete responses: how ... we waste our ai tokens and fail and give no
+   answers") The site's own checked answers as passages, read from the site's own file (data/checked.json, site/build.js checkedData) and not from the web: no
+   wait, no robots, no search that hangs. Each checked answer is its question in people's words, its short answer, its But line and its How-we-know points, every
+   point with the papers it rests on; its sentences were checked against those papers by readers who wrote none of them. Which answers: the ones the reader's
+   page found nearest in meaning (Insight's own candidates, sent by their ids: nothing of the reader), and the drug's own answers that hold the question's key
+   words. The gates and the second reader are the same as for an official page; the page shows each sentence with the papers under the point it rests on, and
+   the checked answer itself one tap away. On only where AN_CHECKED is (its exam first). */
+export const AN_CHECKED = { on: false };
+const AN_CHECKED_MEM = new WeakMap();
+async function anCheckedData(env, url) {
+  const A = env && env.ASSETS; if (!A || typeof A.fetch !== "function") return null;
+  const had = AN_CHECKED_MEM.get(A); if (had && Date.now() - had.at < 600000) return had.d;
+  try {
+    const r = await A.fetch(new Request(new URL("/data/checked.json", url).href)); if (!r || r.status !== 200) return null;
+    const d = await r.json(); if (!d || typeof d.by !== "object" || typeof d.names !== "object" || typeof d.refs !== "object") return null;
+    d.ids = new Map(); for (const [slug, list] of Object.entries(d.by)) for (const e of Array.isArray(list) ? list : []) if (Array.isArray(e) && /^cl_[a-z0-9_]{1,60}$/.test(String(e[0]))) d.ids.set(e[0], { slug, e });
+    AN_CHECKED_MEM.set(A, { at: Date.now(), d }); return d;
+  } catch (e) { return null; }
+}
+// one checked answer as passages of 110 words at most: the first holds its short answer and its But line; each part keeps which papers each of its sentences rests on
+export function anCheckedParts(e) {
+  const [id, q, short, but, how, all] = e, segs = [{ t: String(short), src: all }].concat(but ? [{ t: String(but), src: all }] : [], (Array.isArray(how) ? how : []).map(h => ({ t: String(h[0]), src: Array.isArray(h[1]) && h[1].length ? h[1] : all })));
+  const out = []; let cur = [];
+  for (const s of segs) { if (cur.length && anWords(cur.concat(s).map(x => x.t).join(" ")).length > 110) { out.push(cur); cur = []; } cur.push(s); }
+  if (cur.length) out.push(cur);
+  return out.map(p => ({ id, q: String(q), text: p.map(x => x.t).join(" "), segs: p, all }));
+}
+// the papers a sentence rests on: those under the part of the checked answer its quote stands in (the whole answer's, where it stands in none alone)
+export function anCheckedSrc(segs, quote, all) {
+  const q = anFlat(quote).toLowerCase(), hit = (segs || []).filter(s => anFlat(s.t).toLowerCase().includes(q));
+  return [...new Set((hit.length ? hit.flatMap(s => s.src) : all) || [])];
+}
 // (2.32, decision 55) the day's counts of the answers written at once, for the senior author's measures (scripts/editor/metrics.py): how many were asked
 // for, given (and of those, given from the edge), why none was, the time each took and the money. Numbers only, under "am:<day>": never a question or
 // anything of a reader. A day of very many askings is counted no further than AN_COUNT_MAX, so that the store's writes are not spent on counting.
@@ -998,7 +1030,9 @@ export function readAnswer(body) {
   // answered here from official pages, which say how long a drug can be found; the others get nothing written
   const tests = /^(?:urine|test|tests|tested|testing|screen\w*|detect\w*|excretion|clearance)$/i, all = rf.names.concat(rf.also || [], rf.words);
   const onlyTests = rf.noq && !(body && (body.t === 1 || body.t === true)) && !rf.gen && !all.some(t => FIND_TITLES.test(t) || FIND_DEATH.test(t)) && rf.words.filter(w => FIND_NOT_RESEARCH.test(w)).every(w => tests.test(w));
-  return { q: rq.q, find: rf, off: off.slice(0, 4), held: rf.held || AN_STAKES.test(rq.q) || AN_MIX.test(rq.q) || /\b(?:how much|how many|dose|dosage|mg|milligrams?|grams?)\b/i.test(rq.q), noq: rf.noq && !onlyTests, tests: onlyTests };
+  // (2.34) c: the checked answers the reader's page found nearest in meaning, by their ids (never anything of the reader)
+  const c = [...new Set((Array.isArray(body && body.c) ? body.c : []).slice(0, 8).map(String).filter(x => /^cl_[a-z0-9_]{1,60}$/.test(x)))].slice(0, 6);
+  return { q: rq.q, find: rf, off: off.slice(0, 4), c, held: rf.held || AN_STAKES.test(rq.q) || AN_MIX.test(rq.q) || /\b(?:how much|how many|dose|dosage|mg|milligrams?|grams?)\b/i.test(rq.q), noq: rf.noq && !onlyTests, tests: onlyTests };
 }
 async function answer(request, url, env, ctx) {
   if (request.method !== "POST") return json({ ok: true, off: !String((env && env.OPENROUTER_API_KEY) || "").trim() });
@@ -1017,7 +1051,8 @@ async function answer(request, url, env, ctx) {
   // the same question, asked again within the week: what was written (or, within the day, that nothing could be) is given again, and no model is asked
   const later = p => { try { if (ctx && typeof ctx.waitUntil === "function") { ctx.waitUntil(p); return null; } } catch (e) { /* no context: waited for below */ } return p; };
   const broad = AN_FACETS.on || env.AN_FACETS === "1" ? anKind(r.q, r.find) : null, kind = broad ? broad.kind : "";   // (2.33) a broad question, written by its parts (anKind)
-  const hk = cache && !trial ? AN_KEPT + await keyOf("an|" + (env.AN_WRITER || AN.writer) + "|" + (env.AN_CHECKER || AN.checker) + "|" + r.q.toLowerCase() + "|" + r.find.names.join(",") + "|" + r.off.join(",") + (kind ? "|parts" : "")) : "";
+  const ckOn = AN_CHECKED.on || env.AN_CHECKED === "1";   // (2.34, decision 59) the site's own checked answers as passages
+  const hk = cache && !trial ? AN_KEPT + await keyOf("an|" + (env.AN_WRITER || AN.writer) + "|" + (env.AN_CHECKER || AN.checker) + "|" + r.q.toLowerCase() + "|" + r.find.names.join(",") + "|" + r.off.join(",") + (kind ? "|parts" : "") + (ckOn ? "|checked|" + r.c.join(",") : "")) : "";
   const keep = async (o, seconds) => { if (hk && seconds) { try { const w = later(cache.put(hk, new Response(JSON.stringify(o), { headers: { "content-type": "application/json", "cache-control": "max-age=" + seconds } }))); if (w) await w; } catch (e) { /* not kept: written anew next time */ } } return json(o); };
   // (2.32) every reply from here on is counted (anCount): given or not, why not, how long it took, what it cost
   let spent = 0;
@@ -1033,6 +1068,7 @@ async function answer(request, url, env, ctx) {
   const left = () => AN.SRC_MS - 600 - (Date.now() - began);
   const pstop = typeof AbortController === "function" ? new AbortController() : null;
   const papersP = findPapers(env, Object.assign({}, r.find, { ab: true }), 4, ctx, pstop ? pstop.signal : undefined).catch(() => null);
+  const ckP = ckOn ? anCheckedData(env, url).catch(() => null) : null;
   const pages = await Promise.all(r.off.slice(0, AN.PAGES + 2).map(a => anPage(env, cache, a, left)));
   const stems = [...new Set(r.find.groups.flat().flatMap(iaNearStems))], names = r.find.names.concat(r.find.also || []).flatMap(n => nameForms(n.split(" ")[0]));
   const score = (head, text) => { const w = anWords((head + " " + text).toLowerCase()), hw = anWords(String(head).toLowerCase());
@@ -1043,6 +1079,16 @@ async function answer(request, url, env, ctx) {
   const cands = [], refs = [];
   for (const pg of pages.filter(Boolean)) { const ri = refs.push({ k: "page", chip: pg.chip, u: pg.u, t: pg.title, tier: pg.tier }) - 1;
     pg.parts.map(x => ({ ri, head: x.head, text: x.text, s: score(x.head, x.text) + under(x.head) + (pg.tier === 1 ? 0.3 : 0) })).filter(x => x.s >= 2).sort((a, b) => b.s - a.s).slice(0, 4).forEach(x => cands.push(x)); }
+  // (2.34, decision 59) the checked answers: those the reader's page found nearest in meaning (a step ahead: Insight read the whole question), and the named
+  // drug's own answers whose words hold a key word of the question; four passages at most, a checked answer's sentences before an official page's of the same score
+  const ck = ckP ? await ckP : null;
+  if (ck) {
+    const near = new Set(r.c.filter(id => ck.ids.has(id))), slugs = [...new Set(r.find.names.concat(r.find.also || []).map(n => ck.names[String(n).toLowerCase()]).filter(Boolean))].slice(0, 2);
+    const pool = new Map(); for (const id of near) pool.set(id, ck.ids.get(id).e); for (const slug of slugs) for (const e of ck.by[slug] || []) if (!pool.has(e[0])) pool.set(e[0], e);
+    const parts = [...pool.values()].flatMap(anCheckedParts).map(x => ({ x, s: score(x.q, x.text) + 1 + (near.has(x.id) ? 1.5 : 0) })).filter(y => y.s >= 3).sort((a, b) => b.s - a.s).slice(0, 4);
+    for (const { x, s } of parts) { const ri = refs.push({ k: "checked", id: x.id, q: x.q, segs: x.segs, all: x.all }) - 1; cands.push({ ri, head: x.q, text: x.text, s }); }
+    say("checked answers: " + near.size + " sent by the page, " + (slugs.length ? slugs.join(", ") : "no drug of ours") + "; " + parts.length + " passage(s) near the question");
+  } else if (ckOn) say("checked answers: the site's file could not be read");
   // the papers: waited for until SRC_MS, or only until SOON_MS where the official pages already hold three passages near the question
   const wait = Math.max(0, (cands.filter(x => x.s >= 3).length >= 3 ? AN.SOON_MS : AN.SRC_MS) - (Date.now() - began));
   const found = await Promise.race([papersP, new Promise(res => setTimeout(() => res(null), wait))]);
@@ -1056,13 +1102,13 @@ async function answer(request, url, env, ctx) {
   cands.sort((a, b) => b.s - a.s); const use = cands.slice(0, AN.PASSAGES);
   say("sources: " + pages.filter(Boolean).length + " official page(s) of " + r.off.length + " asked for, " + ((found && found.papers) || []).length + " paper(s); " + use.length + " passage(s) chosen, in " + (Date.now() - began) + " ms");
   const more = found ? {} : { more: 1 };   // the papers were not back in time: the page may ask once more, a moment later (the search is kept by then)
-  if (!use.length || !use.some(x => refs[x.ri].k === "page" || /^Review/.test(refs[x.ri].kind || ""))) return fin(Object.assign({ ok: true, none: "sources" }, more, trial ? { notes } : {}));
+  if (!use.length || !use.some(x => refs[x.ri].k === "page" || refs[x.ri].k === "checked" || /^Review/.test(refs[x.ri].kind || ""))) return fin(Object.assign({ ok: true, none: "sources" }, more, trial ? { notes } : {}));
   // 2. the writer, 3. the second reader, of another family. (2.33.2, decision 58; the senior author, 1 December 2026, 19:31: "generating answers in a matter of a
   // few seconds is very important too") Where the first sentence fell (by code, or by the reader, or it did not answer the question), the writer is asked ONCE more,
   // told which sentences fell and why, while the answer is still within REPAIR_BY. Every sentence of the second answer goes through every gate and the reader again:
   // no gate changes. In the exam of 1 December, 12 of the 15 questions that got nothing fell so (a sentence that copied 16 words; "cause" where the page said "can
   // lead to"; a warning for young people said of people). On only where AN_TRY2 is (a trial's arm says so) until its exam has been read.
-  const shown = use.map((x, i) => "[P" + (i + 1) + "] (" + (refs[x.ri].k === "page" ? "an official page of " + refs[x.ri].chip + (x.head ? ", under the heading: " + x.head : "") : x.head) + ")\n" + x.text).join("\n\n");
+  const shown = use.map((x, i) => "[P" + (i + 1) + "] (" + (refs[x.ri].k === "page" ? "an official page of " + refs[x.ri].chip + (x.head ? ", under the heading: " + x.head : "") : refs[x.ri].k === "checked" ? "a checked answer of this encyclopedia, to the question: " + x.head : x.head) + ")\n" + x.text).join("\n\n");
   let usd = 0, wms = 0, cms = 0; const dropped = [];
   const attempt = async (fix, wcap, ccap) => {
     const w = await anAsk(env, env.AN_WRITER || AN.writer, AN_WRITER, "QUESTION: " + r.q + (kind ? "\n" + anFacetAsk(kind, broad.names) : "") + (fix ? "\n\nYOUR LAST ANSWER WAS NOT GIVEN. " + fix : "") + "\n\nPASSAGES:\n" + shown, 2200, wcap || AN.WRITE_MS);
@@ -1072,7 +1118,7 @@ async function answer(request, url, env, ctx) {
     const kept = [], fell = [], drafts = all.filter(s => { if (!AN_META.test(s.text)) return true; dropped.push({ text: s.text, why: "it speaks of the passages, not of the drug", by: "code" }); return false; }).slice(0, 4);
     for (const s of drafts) { const why = anGate(s.text, s.quote, use[s.p].text, refs[use[s.p].ri].k) || (kept.length && anAgain(s.text, kept.map(k => k.text)) ? "it says again what a sentence before it says" : ""); if (why) { dropped.push({ text: s.text, why, by: "code" }); fell.push([s.text, why]); } else kept.push(s); }
     if (!kept.length || (drafts.length && kept[0] !== drafts[0])) return { none: drafts.length ? "gates" : "nothing written", fell, w };
-    const c = await anAsk(env, env.AN_CHECKER || AN.checker, AN_CHECKER, "QUESTION: " + r.q + "\n\n" + kept.map((s, i) => "SENTENCE " + (i + 1) + ": " + s.text + "\nPASSAGE " + (i + 1) + " (" + (refs[use[s.p].ri].k === "page" ? "an official page" : use[s.p].head) + "): " + use[s.p].text).join("\n\n"), 1600, ccap || AN.CHECK_MS);
+    const c = await anAsk(env, env.AN_CHECKER || AN.checker, AN_CHECKER, "QUESTION: " + r.q + "\n\n" + kept.map((s, i) => "SENTENCE " + (i + 1) + ": " + s.text + "\nPASSAGE " + (i + 1) + " (" + (refs[use[s.p].ri].k === "page" ? "an official page" : refs[use[s.p].ri].k === "checked" ? "a checked answer, to the question: " + use[s.p].head : use[s.p].head) + "): " + use[s.p].text).join("\n\n"), 1600, ccap || AN.CHECK_MS);
     usd += c.usd || 0; spent = usd; cms += c.ms || 0; if (c.error) return { none: "reader", error: c.error, ms: c.ms, w };
     const verdict = new Map((Array.isArray(c.out.v) ? c.out.v : []).map(v => [parseInt(v && v.i, 10), v])), good = [];
     kept.forEach((s, i) => { const v = verdict.get(i + 1); if (v && v.ok === true) good.push(s); else { const why = clean(v && v.why).slice(0, 160) || "the second reader gave no verdict"; dropped.push({ text: s.text, why, by: "reader" }); fell.push([s.text, why]); } });
@@ -1093,10 +1139,17 @@ async function answer(request, url, env, ctx) {
   // (2.33) a broad question: the sentences that passed, in the order of the parts (how it feels first), each with its part; only where every one names its part and there are two parts or more
   const parted = !!kind && good.every(s => s.f) && new Set(good.map(s => s.f)).size >= 2;
   if (parted) good.sort((x, y) => AN_FACETS.order.indexOf(x.f) - AN_FACETS.order.indexOf(y.f));
-  const usedRefs = [...new Set(good.map(s => use[s.p].ri))], lines = good.map(s => Object.assign({ t: s.text, r: usedRefs.indexOf(use[s.p].ri), q: anWords(s.quote).length <= 15 ? s.quote : s.quote.split(/\s+/).slice(0, 15).join(" ") + "…" }, parted ? { f: s.f } : {}));
+  // (2.34) a sentence from a checked answer: its source is that answer, with the papers under the part of it the sentence rests on (at most three); its words
+  // are ours, checked, not a source's own, so no "own words" go with it
+  const outRefs = [], keys = [];
+  const refOf = s => { const R = refs[use[s.p].ri]; let k = "r" + use[s.p].ri, o = R;
+    if (R.k === "checked") { const src = anCheckedSrc(R.segs, s.quote, R.all).filter(x => ck && Array.isArray(ck.refs[x])).slice(0, 3); k = R.id + "|" + src.join(",");
+      o = { k: "checked", id: R.id, q: R.q, s: src.map(x => { const [a, y, t, u] = ck.refs[x]; return Object.assign({ a: String(a), u: String(u) }, y ? { y: +y } : {}, t ? { t: String(t) } : {}); }) }; }
+    let i = keys.indexOf(k); if (i < 0) { i = outRefs.push(o) - 1; keys.push(k); } return i; };
+  const lines = good.map(s => Object.assign({ t: s.text, r: refOf(s) }, refs[use[s.p].ri].k === "checked" ? {} : { q: anWords(s.quote).length <= 15 ? s.quote : s.quote.split(/\s+/).slice(0, 15).join(" ") + "…" }, parted ? { f: s.f } : {}));
   // (2.32) its fingerprint: the key the editor reads it under (an:<day>:<fp>), and what the editor's hold names. An answer the editor holds is not given
   // again, even where it is written again word for word; that nothing was given is kept for a day, so that it is not paid for twice
-  const fp = await keyOf(JSON.stringify(lines)), a = Object.assign({ lines, refs: usedRefs.map(i => refs[i]), complete: w.out.complete === true && good.length === drafts.length, fp }, parted && kind === "two" ? { two: 1 } : {});
+  const fp = await keyOf(JSON.stringify(lines)), a = Object.assign({ lines, refs: outRefs, complete: w.out.complete === true && good.length === drafts.length, fp }, parted && kind === "two" ? { two: 1 } : {});
   if (held.has(fp)) return fin(Object.assign({ ok: true, none: "held by the editor", hfp: fp }, trial ? { notes, dropped, usd } : {}), AN_KEEP_S.none);
   // what was shown, for the editor's reading: our sentences and their sources, never the question (a fingerprint of the sentences is the key: the same answer is kept once)
   if (!trial && env.QUESTIONS) { try { const day = new Date().toISOString().slice(0, 10), put = later(env.QUESTIONS.put("an:" + day + ":" + fp, JSON.stringify({ day, lines, refs: a.refs, complete: a.complete, by: [env.AN_WRITER || AN.writer, env.AN_CHECKER || AN.checker] }), { expirationTtl: AN_SHOWN_S })); if (put) await put; } catch (e) { /* the answer is given all the same */ } }
