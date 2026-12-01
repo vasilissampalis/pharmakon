@@ -144,6 +144,11 @@ co-editor decides and he reviews. Site version and protocol version: `data/site/
   (`lane.py`, `turn_of`). The build puts the parts together in that order under the big question (`site/build.js`, `AUTO_FACETS`); never a part alone; an answer
   people read gives way only once two parts can stand in its place. The short answer at once does the same (`_worker.js`, `anKind`) only once `AN_FACETS.on` is
   set after its exam has been read (`scripts/editor/parts_exam_request.js`). A line of How that repeats the short answer is hidden even when it is the only one.
+- Seconds first, and nobody waits in line (decision 58, his words of 1 December 2026, 19:31: "generating answers in a matter of a few seconds is very important
+  too"). A question a person waits for comes first, newest first, in the finders and the lane (`facets.urgent`: one people sent, or a part of one listed today or
+  yesterday with no answer shown); everything else is in the pass that gives way; no request is made past a run's clock. The same question needs nearness AND two
+  thirds of the question's own words (`ask.py`, `covers`). A slip in a search word is read by `insFixWord` (measured: `scripts/editor/fixword_eval.js`). The short
+  answer's one more try (`AN_TRY2`) is on only after its exam has been read; the parts of decision 57 for it stay off (their exam: no more answers, slower).
 - What Insight takes for THE answer (site 2.22, his words of 18 November 2026, 22:15: "it think it knows but it does not ... we have
   to make this function as accurate as it gets"; `docs/AUTOMATION.md`, decision 33). A program on the reader's device judges it and is
   often wrong (measured: 24 of 40 best matches answer in full): so a part of the Big questions page is never the answer, only a place

@@ -2379,6 +2379,45 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
       questions in our own wording, each with what the page would send, two arms (as on the site, and by its parts), every sentence
       read by a third model and by the editor (`scripts/editor/parts_exam_request.js`, `data/auto/requests/instant-ans-0007.json`).
     - No gate was loosened; nothing is written that the gates did not pass.
+    - **The first parts (lane-0202, 19:17 to 19:48).** Of the eight parts of the harmine and Amanita questions, one passed every
+      gate: what the two do to the body (harmaline is two times more toxic than harmine; at high doses tremor, convulsions,
+      breathing paralysis ... from the 2020 review of the ayahuasca alkaloids). How they feel found no source that could be read in
+      time; the others fell to the readers or to our own checker, and are tried again by another team. The harmine answer people
+      read stays until a second part passes.
+    - **The short answer at once by its parts (exam instant-ans-0007, 20 broad questions, two arms).** Given for 5 of 20 either
+      way. By its parts it said how cannabis and cocaine feel where the site's answer gave nothing, gave a fuller answer on MDMA and
+      MDA, but nothing for "What is LSD?" and "What is 2C-B?" (the site's answer did), left out what GHB is, and took two seconds
+      longer (8.3 against 6.0, the middle). Not more answers, not better read: NOT turned on (`AN_FACETS.on` stays false).
+58. **Answers in seconds, and the full answer without waiting in line (1 December 2026, 19:31 to 19:55 Athens).** His words: "how
+    much time does it take to load an answer? i have been waiting for two minutes. nobody will sit to wait that long only us...
+    this is a bad user experience although we want perfect accuracy and completeness generating answers in a matter of a few
+    seconds is very important too"; 19:35: "4-5 minutes have passed! and still 'Reading your question now.'"
+    - **What happened to his question.** The short answer at once gave nothing in four seconds ("nothing written"); the research
+      list showed the drug's oldest most cited papers, because a slip in the question ("damaeg") was searched as a word. Then it
+      waited: the 15 parts made at 19:10 (decision 57) all counted as questions a person waits for, so the finders' and the lane's
+      first pass took them, and a run of fifteen minutes stood in front of his (its finders took seven minutes of a three-minute
+      clock, which was looked at only between two questions). And when it was read, the listing step took it for "How does
+      cannabis work in the brain?" (0.81 in meaning; the same question spelt right, 0.88): it would have been answered with
+      something else. The editor's fault, all of it but the slip.
+    - **Done the same evening.** A question a person waits for comes first, the newest first: one people sent, or a part of one
+      listed today or yesterday with no answer shown (`facets.urgent`, used by the lane and both finders); the parts of older
+      questions go to the second pass, which gives way to a waiting run. The finders' first pass takes only those, newest first,
+      and no request is made past its clock (`STOP_AT`). A visitor's question is the same as a listed one only where that one also
+      holds two thirds of the words it is about (`ask.py`, `covers`): on the 400 forum questions, 54 were matched by nearness, 16 no
+      longer are, nine of them wrongly matched before (does ketamine help depression, with an amounts question; how long an
+      oxycodone high lasts, with detection), five are duplicates now listed again. A word with one slip is read as the one word of
+      the questions' everyday words or of the site's own answers it is a slip from, never a drug's name, never a word the page knows
+      in any form (`insFixWord`; on the 400 forum questions two searches change, both for the better; `scripts/editor/fixword_eval.js`).
+      His question's decision was taken off so that it is read again.
+    - **Where the seconds are.** The short answer at once is given for one question in four (15 of 60 in the exam of 1 December;
+      median 5.3 seconds). Of the 45 others, 19 had no passage near enough, 14 got nothing from the writer, 12 fell at the first
+      sentence: a sentence that copied 16 words in a row, "cause" where the page said "can lead to", a warning for young people said
+      of people. So: one more try where the first sentence fell (the writer told which sentences fell and why, while the answer is
+      within nine seconds; every gate and the reader again), and a broad question's passages chosen by the headings of what it asks
+      ("What does ketamine do?" got no passage of three official pages). Off (`AN_TRY2.on`) until its exam has been read: 78 of our
+      own questions, two arms (`data/auto/requests/instant-ans-0008.json`).
+    - **What a full answer takes** when no run is in its way: four to eight minutes (GitHub's machine starts, the question is
+      worded, the sources found and read at once, written, checked, and the page of the person told). No gate was loosened.
 
 ## The machine lane: what must be true before a machine-written claim is shown
 
