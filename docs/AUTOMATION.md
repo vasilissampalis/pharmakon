@@ -2250,8 +2250,11 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
       fields the kept record does not hold, now given); every first draft of all three broke at least one of the lane's
       rules (Sonnet's: over 40 words, unexplained words, repeating the short answer, "users"), which the lane mends by asking
       again with what was wrong. First drafts alone say little, so the trial now writes as the lane does (up to three tries,
-      each told what was wrong; Haiku and Sonnet on 8 of the questions: `writers-rounds-1201`). Until it shows more answers
-      passing and reading better, team R's writer stays.
+      each told what was wrong; Haiku and Sonnet on 8 of the questions: `writers-rounds-1201`). Its result: neither passed
+      one of the eight (Haiku $0.036 in all, Sonnet $0.31): Sonnet's drafts kept running past 40 words and repeating the short
+      answer, and the second reader refused its "Yes" where the sources say "maybe". These are the questions people sent that
+      had failed many times; what holds them back is what the sources can carry, not the writer, and the gates stay as they
+      are. Team R's writer stays; resting such questions (point 1) is what saves the money.
     - **3. What already works is used.** An answer written at once is kept at the edge for a week (until now 6 hours), by a
       fingerprint of the question and of the two models; that nothing could be written, for a day (until now an hour). For a
       question a reader sent, the short answer stays with it on the reader's device until the fuller answer is written (60
@@ -2284,7 +2287,8 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
       the writer's call waited behind them until its own twelve seconds were up. It had been so since 2.30, whenever Europe
       PMC hung. Site 2.32.1: the searches still out are stopped the moment the answer goes on to its writer (`findPapers`,
       `stop`; the page's own search is its own), with a test that fails without it; and the server tells its own check why
-      nothing was written.
+      nothing was written. Published at 11:25 UTC, its check: "does cannabis cause cancer": given in 8.0 s, written now, one
+      sentence from one official page (FRANK): "Smoking cannabis can raise the risk of lung cancer."
     - **And the start page** (12:59; his words: "It's not 30 drugs now they update all the time cut the number"): "All drugs",
       with no number, there, on the page that is not found, and in the line of a search with no match.
 
