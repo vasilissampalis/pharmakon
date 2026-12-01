@@ -154,7 +154,8 @@ co-editor decides and he reviews. Site version and protocol version: `data/site/
   every question should be answered"; METHODS §12.2 point 26). The lane tries a question with no answer again on another day only where something changed
   (`lane.py`, `changed_since`: other models, people asking again; new sources, a newer lane and the editor's word as before), at most twice a day. The short
   answer at once asks no model where no passage can answer (`AN_SPARE`), and is offered under an unsure best match too (`QUICK_UNSURE`). Writing it from our
-  checked answers (`AN_CHECKED`) gave fewer answers in its exam (22 of 78 against 33) and stays off; measure before turning it on.
+  checked answers (`AN_CHECKED`) gave fewer answers in its exam (22 of 78 against 33) and stays off; measure before turning it on. Change `AN_GEN` with every
+  change of the gates or of what the models are asked: the edge's kept answers (and kept "nothing could be written") follow it.
 - What Insight takes for THE answer (site 2.22, his words of 18 November 2026, 22:15: "it think it knows but it does not ... we have
   to make this function as accurate as it gets"; `docs/AUTOMATION.md`, decision 33). A program on the reader's device judges it and is
   often wrong (measured: 24 of 40 best matches answer in full): so a part of the Big questions page is never the answer, only a place

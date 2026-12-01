@@ -946,6 +946,8 @@ export const AN_CHECKED = { on: false };   // (its exam, instant-ans-0009, 1 Dec
 // (2.34) no model asked where no passage can answer (above, in answer): on where AN_SPARE is. (On from 1 December 2026, 23:40 Athens, the senior author's words of
 // 22:54. It can only spare a call where no official page passage was chosen and no summary holds a key word: such a call gave nothing in every exam read.)
 export const AN_SPARE = { on: true };
+// (2.34.1) the generation of the gates and of what the server asks of the models: changed with every change of either, so that the edge's kept answers follow
+export const AN_GEN = "2.34.1";
 const AN_CHECKED_MEM = new WeakMap();
 async function anCheckedData(env, url) {
   const A = env && env.ASSETS; if (!A || typeof A.fetch !== "function") return null;
@@ -1059,7 +1061,8 @@ async function answer(request, url, env, ctx) {
   const later = p => { try { if (ctx && typeof ctx.waitUntil === "function") { ctx.waitUntil(p); return null; } } catch (e) { /* no context: waited for below */ } return p; };
   const broad = AN_FACETS.on || env.AN_FACETS === "1" ? anKind(r.q, r.find) : null, kind = broad ? broad.kind : "";   // (2.33) a broad question, written by its parts (anKind)
   const ckOn = AN_CHECKED.on || env.AN_CHECKED === "1";   // (2.34, decision 59) the site's own checked answers as passages
-  const hk = cache && !trial ? AN_KEPT + await keyOf("an|" + (env.AN_WRITER || AN.writer) + "|" + (env.AN_CHECKER || AN.checker) + "|" + r.q.toLowerCase() + "|" + r.find.names.join(",") + "|" + r.off.join(",") + (kind ? "|parts" : "") + (ckOn ? "|checked|" + r.c.join(",") : "")) : "";
+  // (2.34.1) the gates' own generation is part of the key: after a change of the gates, what was kept under the old ones (above all "nothing could be written") is not given again
+  const hk = cache && !trial ? AN_KEPT + await keyOf("an|" + AN_GEN + "|" + (env.AN_WRITER || AN.writer) + "|" + (env.AN_CHECKER || AN.checker) + "|" + r.q.toLowerCase() + "|" + r.find.names.join(",") + "|" + r.off.join(",") + (kind ? "|parts" : "") + (ckOn ? "|checked|" + r.c.join(",") : "")) : "";
   const keep = async (o, seconds) => { if (hk && seconds) { try { const w = later(cache.put(hk, new Response(JSON.stringify(o), { headers: { "content-type": "application/json", "cache-control": "max-age=" + seconds } }))); if (w) await w; } catch (e) { /* not kept: written anew next time */ } } return json(o); };
   // (2.32) every reply from here on is counted (anCount): given or not, why not, how long it took, what it cost
   let spent = 0;
