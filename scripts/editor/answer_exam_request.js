@@ -13,16 +13,27 @@ const pending = Object.keys(state).filter(k => state[k].status === "none" && W[k
 (async () => {
   const b = await chromium.launch({ args: ["--no-proxy-server"] }), p = await b.newPage();
   await p.goto(base, { waitUntil: "load" }); await p.evaluate(() => pkInsight.load()); await p.waitForFunction(() => pkInsight.state() === "ready", null, { timeout: 120000 });
-  const askQ = async q => p.evaluate(async q => { const res = await insRank(q, {}), terms = insFindTerms(res); return { terms, off: terms ? insQuickOff(res) : [], note: res.note, open: insOpen(res), groups: res.groups || [] }; }, q);
+  // (2.34, decision 59) c: the checked answers the page would send as the nearest in meaning (insNearIds), where the built page has that function
+  const askQ = async q => p.evaluate(async q => { const res = await insRank(q, {}), terms = insFindTerms(res); return { terms, off: terms ? insQuickOff(res) : [], c: terms && typeof insNearIds === "function" ? insNearIds(res, 6) : [], note: res.note, open: insOpen(res), unsure: !!res.unsure, groups: res.groups || [] }; }, q);
   const qs = [], left = []; let held = 0;
   const take = async (id, q) => { const r = await askQ(q);
     if (!r.terms) { left.push(id + ": nothing is looked up for it"); return; }
     if (r.terms.t) { if (held < 4) { held++; qs.push({ id, q, names: r.terms.names, words: r.terms.words, also: r.terms.also || [], off: r.off, t: 1 }); } return; }   // (by title only: the server must give nothing; four of them, to see that it does)
-    qs.push({ id, q, names: r.terms.names, words: r.terms.words, also: r.terms.also || [], off: r.off }); };
+    qs.push(Object.assign({ id, q, names: r.terms.names, words: r.terms.words, also: r.terms.also || [], off: r.off }, r.c && r.c.length ? { c: r.c } : {}, r.unsure ? { unsure: 1 } : {})); };
+  // (2.34) "from:FILE[,FILE]": the questions of earlier requests (their id and our wording), asked again of the built page, so that an exam can be sat again on the
+  // very questions of an earlier one, with what the page sends now
+  if (String(many || "").startsWith("from:")) {
+    for (const f of many.slice(5).split(",")) { const d = JSON.parse(fs.readFileSync(f, "utf8")); for (const x of d.questions || d.items || []) if (x && x.id && typeof x.q === "string" && !qs.some(y => y.id === x.id)) await take(x.id, x.q); }
+    await b.close();
+    fs.writeFileSync(out, JSON.stringify({ mode: "answer", _note: "The exam of the answer written at once (docs/AUTOMATION.md, decisions 50 and 59), sat again on the questions of earlier requests, with what a reader's page would send for each now.", arms: [{ writer: "openai/gpt-6-luna", checker: "anthropic/claude-haiku-5.5", try2: true, checked: true }], judge: "openai/gpt-oss-120b", max_usd: 0.07, questions: qs }, null, 1));
+    console.log(qs.length + " questions written to " + out + " (" + qs.filter(q => q.c).length + " with checked answers the page found near; " + qs.filter(q => q.off.length).length + " with official pages); left out: " + left.length + (left.length ? " (" + left.slice(0, 8).join("; ") + ")" : ""));
+    return;
+  }
   // (decision 52) "ahead": every question on our list that the built page shows no answer for, in the list's own wording: for the short answers written ahead
   if (many === "ahead") {
     const have = new Set(await p.evaluate(() => (typeof AUTO === "object" && AUTO ? Object.keys(AUTO) : [])));
-    for (const id of Object.keys(W)) { if (have.has("au_" + id) || have.has(id) || W[id].of) continue;   // (decision 57: a part of a big question is answered within it) const r = await askQ(W[id].q); if (!r.terms || r.terms.t || !r.open) { left.push(id); continue; } qs.push({ id, q: W[id].q, names: r.terms.names, words: r.terms.words, also: r.terms.also || [], off: r.off }); }
+    // (decision 57: a part of a big question is answered within it)
+    for (const id of Object.keys(W)) { if (have.has("au_" + id) || have.has(id) || W[id].of) continue; const r = await askQ(W[id].q); if (!r.terms || r.terms.t || !r.open) { left.push(id); continue; } qs.push(Object.assign({ id, q: W[id].q, names: r.terms.names, words: r.terms.words, also: r.terms.also || [], off: r.off }, r.c && r.c.length ? { c: r.c } : {})); }
     await b.close();
     fs.writeFileSync(out, JSON.stringify({ mode: "ahead", _note: "Short answers written ahead for the questions on our own list that have no answer shown (docs/AUTOMATION.md, decision 52): our own wording, with what a reader's page would send for each. What is written is read by the editor before any of it is shown.", max_usd: 0.25, questions: qs }, null, 1));
     console.log(qs.length + " listed questions with no answer shown written to " + out + " (" + qs.filter(q => q.off.length).length + " with official pages); left out (nothing is looked up for them, by title only, or not open): " + left.length);

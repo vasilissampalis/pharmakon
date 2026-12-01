@@ -1083,11 +1083,15 @@ async function answer(request, url, env, ctx) {
   // drug's own answers whose words hold a key word of the question; four passages at most, a checked answer's sentences before an official page's of the same score
   const ck = ckP ? await ckP : null;
   if (ck) {
-    const near = new Set(r.c.filter(id => ck.ids.has(id))), slugs = [...new Set(r.find.names.concat(r.find.also || []).map(n => ck.names[String(n).toLowerCase()]).filter(Boolean))].slice(0, 2);
+    // the page's own order counts most (its model read the whole question; a word in common can mislead: "brain" in an answer on sudden deaths): the nearest it
+    // sent stands first, the sixth a little under a drug's answer that holds a key word; a passage of each answer first, a second of the same answer only after them
+    const near = r.c.filter(id => ck.ids.has(id)), slugs = [...new Set(r.find.names.concat(r.find.also || []).map(n => ck.names[String(n).toLowerCase()]).filter(Boolean))].slice(0, 2);
     const pool = new Map(); for (const id of near) pool.set(id, ck.ids.get(id).e); for (const slug of slugs) for (const e of ck.by[slug] || []) if (!pool.has(e[0])) pool.set(e[0], e);
-    const parts = [...pool.values()].flatMap(anCheckedParts).map(x => ({ x, s: score(x.q, x.text) + 1 + (near.has(x.id) ? 1.5 : 0) })).filter(y => y.s >= 3).sort((a, b) => b.s - a.s).slice(0, 4);
+    const rank = id => near.indexOf(id), all = [...pool.values()].flatMap(anCheckedParts).map(x => ({ x, s: score(x.q, x.text) + 1 + (rank(x.id) >= 0 ? 2.5 - 0.3 * rank(x.id) : 0) })).filter(y => y.s >= 3 || rank(y.x.id) >= 0).sort((a, b) => b.s - a.s);
+    const firsts = [], seen = new Set(); for (const y of all) if (!seen.has(y.x.id)) { seen.add(y.x.id); firsts.push(y); }
+    const parts = firsts.slice(0, 5).concat(all.filter(y => !firsts.slice(0, 5).includes(y) && firsts.slice(0, 5).some(f => f.x.id === y.x.id))).slice(0, 5);
     for (const { x, s } of parts) { const ri = refs.push({ k: "checked", id: x.id, q: x.q, segs: x.segs, all: x.all }) - 1; cands.push({ ri, head: x.q, text: x.text, s }); }
-    say("checked answers: " + near.size + " sent by the page, " + (slugs.length ? slugs.join(", ") : "no drug of ours") + "; " + parts.length + " passage(s) near the question");
+    say("checked answers: " + near.length + " sent by the page, " + (slugs.length ? slugs.join(", ") : "no drug of ours") + "; " + parts.length + " passage(s) near the question" + (parts.length ? " (" + parts.map(y => y.x.id + " " + y.s.toFixed(1)).join(", ") + ")" : ""));
   } else if (ckOn) say("checked answers: the site's file could not be read");
   // the papers: waited for until SRC_MS, or only until SOON_MS where the official pages already hold three passages near the question
   const wait = Math.max(0, (cands.filter(x => x.s >= 3).length >= 3 ? AN.SOON_MS : AN.SRC_MS) - (Date.now() - began));

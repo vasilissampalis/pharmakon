@@ -2706,8 +2706,8 @@ function insQuickOff(res) {
    names: their ids go to the server with the question, which may write the short answer from them (site/worker/_worker.js, anChecked). Ids of our own answers only. */
 function insNearIds(res, n) {
   const sc = res && res.sc; if (!sc || !sc.plain || !INS || !INS.ids || !INS.about) return [];
-  const want = new Set((res.groups || []).flat()), wt = (INS.wt && INS.wt.topic) || 0, at = [];
-  for (let i = 0; i < INS.ids.length; i++) if (/^cl_/.test(INS.ids[i]) && (!want.size || [...want].some(s => INS.about[i] && INS.about[i].has(s)))) at.push(i);
+  const want = new Set((res.groups || []).flat()), wt = (INS.wt && INS.wt.topic) || 0, at = []; if (!want.size) return [];   // (a question that names no drug of ours: none; another drug's answers are not its answer)
+  for (let i = 0; i < INS.ids.length; i++) if (/^cl_/.test(INS.ids[i]) && [...want].some(s => INS.about[i] && INS.about[i].has(s))) at.push(i);
   return at.sort((x, y) => (sc.plain[y] + wt * sc.topic[y]) - (sc.plain[x] + wt * sc.topic[x])).slice(0, n).map(i => INS.ids[i]);
 }
 // what the page may show of the server's reply: sentences, each with a source of the reply's own list; a source is an official page or a paper, with an https address
