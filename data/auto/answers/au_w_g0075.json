@@ -17,36 +17,41 @@
   "methadone-buprenorphine"
  ],
  "made": {
-  "on": "2026-11-27",
+  "on": "2026-12-01",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "openrouter:openai/gpt-oss-120b",
+   "reader": "gemini:gemini-3.1-flash-lite",
+   "writer": "gemini:gemma-4-26b-a4b-it",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "gemini:gemma-4-31b-it",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team K",
+   "reader_2": "gemini:gemini-3.5-flash-lite",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
    "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "45956915073",
-  "read_seconds": 100,
+  "run": "46772158386",
+  "read_seconds": 29,
   "from": {
    "papers": 2,
    "summaries": 0,
-   "official": 1
+   "official": 2
   },
   "neurons": 0.0,
-  "seconds": 149
+  "seconds": 317
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The passages give methadone’s plasma elimination half-life as 8 to 59 hours; they do not say it stays in the body for that duration. The urine-detection statement is supported in the case-series definition.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "no draft passed: not accepted at try 1: a second reader did not accept short (a further reader (gemini-3.5-flash-lite) did not accept it: The sentence copies verbatim or with minimal changes the source's sentence or phrase 'It can stay in the body for 2 to 5 days in a urine test' from FRANK.); but (a further reader (gemini-3.5-flash-lite) did not accept it: The sentence copies verbatim or with minimal changes phrases from the FRANK source such as 'How long it stays depends on the amount taken and the specific testing kit used'.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-120b read from there",
-  "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "6 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
-  "rules": "broken at try 3: but: a clinical word where an everyday one exists (“pharmacokinetics”): say it plainly",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.47, but 0.07, how1 0.02, how2 0.98",
-  "check": "not accepted at try 2: a second reader did not accept short (The passages give methadone’s plasma elimination half-life as 8 to 59 hours; they do not say it stays in the body for that duration. The urine-detection statement is supported in the case-series definition.). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
+  "read": "7 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how2: it repeats 9 words of the short answer (“to leave the blood is 8 to 59 hours”): each line of How adds something the short answer does not already say)",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 0 of 4",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.79, but 0.82, how1 0.61, how3 0.95",
+  "check": "not accepted at try 1: a second reader did not accept short (a further reader (gemini-3.5-flash-lite) did not accept it: The sentence copies verbatim or with minimal changes the source's sentence or phrase 'It can stay in the body for 2 to 5 days in a urine test' from FRANK.); but (a further reader (gemini-3.5-flash-lite) did not accept it: The sentence copies verbatim or with minimal changes phrases from the FRANK source such as 'How long it stays depends on the amount taken and the specific testing kit used'.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+  "writer": "try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 7937) try 3: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8212)"
  },
  "sources": [
   {
@@ -95,10 +100,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-27",
+     "verified_on": "2026-12-01",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-27"
+      "checked_on": "2026-12-01"
      }
     },
     "volume": "20",
@@ -122,19 +127,28 @@
     "passage": 10,
     "where": "Methods",
     "quote": "In this retrospective file audit, the clinical records of all patients admitted to our referral poisoning hospital with the diagnosis of methadone intoxication between May 2016 and March 2018 were reviewed.",
-    "text": "retrospective case series of methadone‑intoxicated patients"
+    "text": "a retrospective file audit of patients admitted to a referral poisoning hospital with methadone intoxication"
    },
    "findings": [
     {
      "passage": 11,
      "where": "Methods › Definitions",
      "quote": "Methadone intoxication was defined based on history, clinical presentations of respiratory depression (opioid toxidrome) or loss of consciousness (LOC) responsive to administration of naloxone, as well as detection of methadone in urine analysis.",
-     "text": "Methadone can be detected in urine analysis of intoxicated patients.",
+     "text": "Methadone intoxication is identified through clinical history, specific physical symptoms, and the detection of methadone in a urine analysis.",
      "id": "F1",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 24,
+     "where": "Conclusion",
+     "quote": "Future studies on larger sample sizes are required to elucidate this association with its possible imaging findings.",
+     "text": "Larger sample sizes are needed in future research to better understand the association between methadone intoxication and imaging findings.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "A"
   },
   {
@@ -191,10 +205,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-27",
+     "verified_on": "2026-12-01",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-27"
+      "checked_on": "2026-12-01"
      },
      "online_first_year": 2025
     },
@@ -217,23 +231,23 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "A systematic literature review was conducted to retrieve and analyze publications on methadone-related deaths that included post-mortem toxicological analyses.",
-    "text": "Systematic literature review and forensic case series of methadone‑related deaths"
+    "quote": "A systematic literature review was conducted to retrieve and analyze publications on methadone-related deaths that included post-mortem toxicological analyses. The data were integrated with methadone-related death cases examined at the Institute of Forensic Medicine in Bologna.",
+    "text": "A systematic literature review of methadone-related deaths integrated with forensic case data."
    },
    "findings": [
     {
      "passage": 24,
      "where": "Discussion",
      "quote": "We observed that the average blood concentration of methadone found in adult cases is 503 ng/mL, higher than observed in children, and overlapping with the range of concentration normally reported in living patients undergoing MMT (400–1000 ng/ml).",
-     "text": "Methadone can be detected in blood at concentrations that overlap with therapeutic levels in living patients.",
+     "text": "The average blood concentration of methadone in adult cases is 503 ng/mL, which overlaps with the range of concentration reported in living patients undergoing methadone maintenance therapy (400–1000 ng/ml).",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 5,
-     "where": "Introduction",
-     "quote": "Post-mortem methadone concentrations detected in cases of fatal methadone intoxication can overlap with those found in living intoxicated individuals or in patients undergoing maintenance therapy.",
-     "text": "Post‑mortem blood tests can detect methadone at levels similar to those in living patients.",
+     "passage": 28,
+     "where": "Discussion",
+     "quote": "our study highlights a great heterogeneity in the reports of methadone-related deaths and deaths involving methadone, making it difficult to identify demographic susceptibilities or a concentration cut-off beyond which death from methadone is considered likely.",
+     "text": "There is great heterogeneity in reports of methadone-related deaths, making it difficult to identify a concentration cut-off beyond which death from methadone is considered likely.",
      "id": "F3",
      "second_hand": ""
     }
@@ -242,13 +256,87 @@
     {
      "passage": 28,
      "where": "Discussion",
-     "quote": "great heterogeneity in the reports of methadone-related deaths and deaths involving methadone, making it difficult to identify demographic susceptibilities or a concentration cut‑off beyond which death from methadone is considered likely.",
-     "text": "The heterogeneity makes it difficult to define a concentration cut‑off for lethal methadone levels.",
-     "id": "L1",
+     "quote": "This is because a range of individual factors are probably involved, making it extremely challenging to define an exhaustive model that allows to predict fatality of methadone intoxication based on blood concentration and risk factors.",
+     "text": "It is extremely challenging to define a model that predicts the fatality of methadone intoxication based on blood concentration and risk factors because a range of individual factors are likely involved.",
+     "id": "L2",
      "second_hand": ""
     }
    ],
    "tag": "B"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "frank_methadone",
+    "type": "webpage",
+    "title": "Methadone",
+    "author": [
+     {
+      "literal": "FRANK"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      []
+     ]
+    },
+    "URL": "https://www.talktofrank.com/drug/methadone",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       1
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-01"
+    }
+   },
+   "title": "Methadone",
+   "year": null,
+   "kind": "official",
+   "people": true,
+   "near": 0.752,
+   "name": "FRANK",
+   "short": "FRANK",
+   "tier": 1,
+   "address": "https://www.talktofrank.com/drug/methadone",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 5,
+     "where": "Mixing methadone with other drugs / How long will it be detectable?",
+     "quote": "Methadone can show up in a urine test for 2 to 5 days after using.",
+     "text": "Methadone can be detected in a urine test for 2 to 5 days after use.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 4,
+     "where": "Mixing methadone with other drugs / How does it make you feel?",
+     "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+     "text": "The duration that methadone stays in the system depends on the amount taken, the person's size, and the use of other drugs.",
+     "id": "F5",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 5,
+     "where": "Mixing methadone with other drugs / How long will it be detectable?",
+     "quote": "How long a drug can be detected for depends on how much is taken and which testing kit is used. This is only a general guide.",
+     "text": "The detection time for methadone is only a general guide and depends on the amount taken and the specific testing kit used.",
+     "id": "L3",
+     "second_hand": ""
+    }
+   ],
+   "tag": "C"
   },
   {
    "read": "page",
@@ -275,15 +363,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       27
+       12,
+       1
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-27"
+     "verified_on": "2026-12-01"
     },
     "publisher": "DailyMed",
     "genre": "Drug label"
@@ -304,44 +392,36 @@
     {
      "passage": 20,
      "where": "Dosage and administration",
-     "quote": "the plasma elimination half-life is 8 to 59 hours.",
+     "quote": "The duration of analgesic action of methadone is 4 to 8 hours (based on single-dose studies) but the plasma elimination half-life is 8 to 59 hours.",
      "text": "The plasma elimination half-life of methadone is 8 to 59 hours.",
-     "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 35,
-     "where": "Dosage and administration",
-     "quote": "Instruct patients that the dose will “hold” for a longer period of time as tissue stores of methadone accumulate.",
-     "text": "Methadone tissue stores accumulate, so the dose can “hold” for a longer period of time.",
-     "id": "F5",
+     "id": "F6",
      "second_hand": ""
     },
     {
      "passage": 75,
      "where": "Warnings and precautions",
      "quote": "False positive urine drug screens for methadone have been reported for several drugs including diphenhydramine, doxylamine, clomipramine, chlorpromazine, thioridazine, quetiapine, and verapamil.",
-     "text": "Urine drug screens can detect methadone, but false positives have been reported for several other drugs.",
-     "id": "F6",
+     "text": "False positive urine drug screens for methadone have been reported for several drugs including diphenhydramine, doxylamine, clomipramine, chlorpromazine, thioridazine, quetiapine, and verapamil.",
+     "id": "F7",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 105,
-     "where": "Use in specific populations",
-     "quote": "Methadone pharmacokinetics have not been extensively evaluated in patients with renal insufficiency.",
-     "text": "Methadone pharmacokinetics have not been extensively evaluated in patients with renal insufficiency.",
-     "id": "L2",
+     "passage": 20,
+     "where": "Dosage and administration",
+     "quote": "There is high interpatient variability in absorption, metabolism, and relative analgesic potency of methadone.",
+     "text": "There is high interpatient variability in the absorption, metabolism, and relative analgesic potency of methadone.",
+     "id": "L4",
      "second_hand": ""
     }
    ],
-   "tag": "C"
+   "tag": "D"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "buprenorphine pharmacokinetics and detection",
+ "missing": "buprenorphine (Suboxone)",
  "wanted": [
   {
    "doi": "10.2165/00003088-200241140-00003",
@@ -382,6 +462,14 @@
    "why": "passed every gate",
    "short": "Yes, buprenorphine and methadone can be found in the human organism after use. They can be measured in urine, blood, hair, and other specimens, and methadone's half-life averages 24 hours.",
    "complete": false
+  },
+  {
+   "on": "2026-11-27",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The passages give methadone’s plasma elimination half-life as 8 to 59 hours; they do not say it stays in the body for that duration. The urine-detection statement is supported in the case-series definition.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -391,20 +479,7 @@
    "kind": "review",
    "at": "10.1186/s12880-020-0410-9",
    "kept": 1,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "Only ten patients were included, limiting the study’s generalizability.",
-     "quote": "A total of 2930 cases were identified, of whom only 10 fulfilled the inclusion criteria.",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "Confirmatory testing for heroin metabolites was not available, limiting ability to rule out heroin use.",
-     "quote": "Additional confirmatory testing for supplementary heroin metabolites would have been useful in these two individuals. However, this was not available in our center.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Characterizing post-mortem blood concentrations in methadone-related deaths",
@@ -419,24 +494,15 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.talktofrank.com/drug/methadone",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 2,
+   "thrown": []
   },
   {
    "title": "Methadone Hydrochloride",
    "read": "page",
    "kind": "official",
    "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=540edd43-165d-4257-b989-3bccc8f54afb",
-   "kept": 3,
-   "thrown": []
-  },
-  {
-   "title": "How and when to take methadone Brand name: Physeptone",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.nhs.uk/medicines/methadone/how-and-when-to-take-methadone/",
-   "kept": 0,
+   "kept": 2,
    "thrown": []
   }
  ],
@@ -447,357 +513,196 @@
    "F6",
    "F1"
   ],
-  "direct": "It depends",
+  "direct": "It can",
   "but": [
-   "L2"
+   "L3"
   ],
   "how": [
    [
     "F4",
-    "F5",
-    "F6"
+    "F5"
+   ],
+   [
+    "F6",
+    "F7"
    ],
    [
     "DA",
     "F1"
    ]
   ],
-  "unanswered": "buprenorphine pharmacokinetics and detection"
+  "unanswered": "buprenorphine (Suboxone)"
  },
- "tries": [
+ "dropped": [
   {
    "try": 1,
-   "why": "a rule was broken: written again",
-   "parts": [
+   "part": "how2",
+   "text": "The time it takes for the drug to leave the blood is 8 to 59 hours, but some drugs like quetiapine can cause false positive urine tests.",
+   "rests_on": [
     {
-     "part": "short",
-     "text": "It depends, methadone can be detected in urine and stays in the body for 8 to 59 hours",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "haghighimorad_2020",
-       "where": "Methods › Definitions",
-       "quote": "Methadone intoxication was defined based on history, clinical presentations of respiratory depression (opioid toxidrome) or loss of consciousness (LOC) responsive to administration of naloxone, as well as detection of methadone in urine analysis.",
-       "sha": "96d8abde080342f0"
-      },
-      {
-       "label": "F4",
-       "ref": "label_methadone-hydrochloride",
-       "where": "Dosage and administration",
-       "quote": "the plasma elimination half-life is 8 to 59 hours.",
-       "sha": "ea788bf7c792ad4b"
-      },
-      {
-       "label": "F5",
-       "ref": "label_methadone-hydrochloride",
-       "where": "Dosage and administration",
-       "quote": "Instruct patients that the dose will “hold” for a longer period of time as tissue stores of methadone accumulate.",
-       "sha": "56760d41d51a3692"
-      },
-      {
-       "label": "F6",
-       "ref": "label_methadone-hydrochloride",
-       "where": "Warnings and precautions",
-       "quote": "False positive urine drug screens for methadone have been reported for several drugs including diphenhydramine, doxylamine, clomipramine, chlorpromazine, thioridazine, quetiapine, and verapamil.",
-       "sha": "ff7cce619d257d62"
-      }
-     ],
-     "ok": true
+     "label": "F6",
+     "ref": "label_methadone-hydrochloride",
+     "where": "Dosage and administration",
+     "quote": "The duration of analgesic action of methadone is 4 to 8 hours (based on single-dose studies) but the plasma elimination half-life is 8 to 59 hours.",
+     "sha": "ea788bf7c792ad4b"
     },
     {
-     "part": "but",
-     "text": "Methadone pharmacokinetics have not been extensively evaluated in patients with renal insufficiency",
-     "rests_on": [
-      {
-       "label": "L2",
-       "ref": "label_methadone-hydrochloride",
-       "where": "Use in specific populations",
-       "quote": "Methadone pharmacokinetics have not been extensively evaluated in patients with renal insufficiency.",
-       "sha": "cfb018beb932c195"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: a clinical word where an everyday one exists (“pharmacokinetics”): say it plainly"
-    },
-    {
-     "part": "how1",
-     "text": "The US label for methadone says methadone stays in the body for 8 to 59 hours and can be detected in urine",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "label_methadone-hydrochloride",
-       "where": "Dosage and administration",
-       "quote": "the plasma elimination half-life is 8 to 59 hours.",
-       "sha": "ea788bf7c792ad4b"
-      },
-      {
-       "label": "F5",
-       "ref": "label_methadone-hydrochloride",
-       "where": "Dosage and administration",
-       "quote": "Instruct patients that the dose will “hold” for a longer period of time as tissue stores of methadone accumulate.",
-       "sha": "56760d41d51a3692"
-      },
-      {
-       "label": "F6",
-       "ref": "label_methadone-hydrochloride",
-       "where": "Warnings and precautions",
-       "quote": "False positive urine drug screens for methadone have been reported for several drugs including diphenhydramine, doxylamine, clomipramine, chlorpromazine, thioridazine, quetiapine, and verapamil.",
-       "sha": "ff7cce619d257d62"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "A review of methadone-intoxicated patients found methadone in urine analysis",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "haghighimorad_2020",
-       "where": "Methods",
-       "quote": "In this retrospective file audit, the clinical records of all patients admitted to our referral poisoning hospital with the diagnosis of methadone intoxication between May 2016 and March 2018 were reviewed.",
-       "sha": "da0237a8763c3887"
-      },
-      {
-       "label": "F1",
-       "ref": "haghighimorad_2020",
-       "where": "Methods › Definitions",
-       "quote": "Methadone intoxication was defined based on history, clinical presentations of respiratory depression (opioid toxidrome) or loss of consciousness (LOC) responsive to administration of naloxone, as well as detection of methadone in urine analysis.",
-       "sha": "96d8abde080342f0"
-      }
-     ],
-     "ok": true
+     "label": "F7",
+     "ref": "label_methadone-hydrochloride",
+     "where": "Warnings and precautions",
+     "quote": "False positive urine drug screens for methadone have been reported for several drugs including diphenhydramine, doxylamine, clomipramine, chlorpromazine, thioridazine, quetiapine, and verapamil.",
+     "sha": "ff7cce619d257d62"
     }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "It depends, methadone can be detected in urine and stays in the body for 8 to 59 hours",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "haghighimorad_2020",
-       "where": "Methods › Definitions",
-       "quote": "Methadone intoxication was defined based on history, clinical presentations of respiratory depression (opioid toxidrome) or loss of consciousness (LOC) responsive to administration of naloxone, as well as detection of methadone in urine analysis.",
-       "sha": "96d8abde080342f0"
-      },
-      {
-       "label": "F4",
-       "ref": "label_methadone-hydrochloride",
-       "where": "Dosage and administration",
-       "quote": "the plasma elimination half-life is 8 to 59 hours.",
-       "sha": "ea788bf7c792ad4b"
-      },
-      {
-       "label": "F5",
-       "ref": "label_methadone-hydrochloride",
-       "where": "Dosage and administration",
-       "quote": "Instruct patients that the dose will “hold” for a longer period of time as tissue stores of methadone accumulate.",
-       "sha": "56760d41d51a3692"
-      },
-      {
-       "label": "F6",
-       "ref": "label_methadone-hydrochloride",
-       "where": "Warnings and precautions",
-       "quote": "False positive urine drug screens for methadone have been reported for several drugs including diphenhydramine, doxylamine, clomipramine, chlorpromazine, thioridazine, quetiapine, and verapamil.",
-       "sha": "ff7cce619d257d62"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages give methadone’s plasma elimination half-life as 8 to 59 hours; they do not say it stays in the body for that duration. The urine-detection statement is supported in the case-series definition."
-    },
-    {
-     "part": "but",
-     "text": "This may not hold for people with kidney problems",
-     "rests_on": [
-      {
-       "label": "L2",
-       "ref": "label_methadone-hydrochloride",
-       "where": "Use in specific populations",
-       "quote": "Methadone pharmacokinetics have not been extensively evaluated in patients with renal insufficiency.",
-       "sha": "cfb018beb932c195"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "The US label for methadone says it stays in the body for 8 to 59 hours and can be detected in urine",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "label_methadone-hydrochloride",
-       "where": "Dosage and administration",
-       "quote": "the plasma elimination half-life is 8 to 59 hours.",
-       "sha": "ea788bf7c792ad4b"
-      },
-      {
-       "label": "F5",
-       "ref": "label_methadone-hydrochloride",
-       "where": "Dosage and administration",
-       "quote": "Instruct patients that the dose will “hold” for a longer period of time as tissue stores of methadone accumulate.",
-       "sha": "56760d41d51a3692"
-      },
-      {
-       "label": "F6",
-       "ref": "label_methadone-hydrochloride",
-       "where": "Warnings and precautions",
-       "quote": "False positive urine drug screens for methadone have been reported for several drugs including diphenhydramine, doxylamine, clomipramine, chlorpromazine, thioridazine, quetiapine, and verapamil.",
-       "sha": "ff7cce619d257d62"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The label gives a plasma elimination half-life, not how long methadone stays in the body. Its urine-screen passage reports false positives, not that a test can detect methadone itself."
-    },
-    {
-     "part": "how2",
-     "text": "A review of methadone-intoxicated patients found methadone in urine analysis",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "haghighimorad_2020",
-       "where": "Methods",
-       "quote": "In this retrospective file audit, the clinical records of all patients admitted to our referral poisoning hospital with the diagnosis of methadone intoxication between May 2016 and March 2018 were reviewed.",
-       "sha": "da0237a8763c3887"
-      },
-      {
-       "label": "F1",
-       "ref": "haghighimorad_2020",
-       "where": "Methods › Definitions",
-       "quote": "Methadone intoxication was defined based on history, clinical presentations of respiratory depression (opioid toxidrome) or loss of consciousness (LOC) responsive to administration of naloxone, as well as detection of methadone in urine analysis.",
-       "sha": "96d8abde080342f0"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The methods say urine detection was part of the definition of methadone intoxication; they do not report that the review found methadone in urine."
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "It depends, methadone can be detected in urine and has a plasma elimination half-life of 8 to 59 hours",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "haghighimorad_2020",
-       "where": "Methods › Definitions",
-       "quote": "Methadone intoxication was defined based on history, clinical presentations of respiratory depression (opioid toxidrome) or loss of consciousness (LOC) responsive to administration of naloxone, as well as detection of methadone in urine analysis.",
-       "sha": "96d8abde080342f0"
-      },
-      {
-       "label": "F4",
-       "ref": "label_methadone-hydrochloride",
-       "where": "Dosage and administration",
-       "quote": "the plasma elimination half-life is 8 to 59 hours.",
-       "sha": "ea788bf7c792ad4b"
-      },
-      {
-       "label": "F6",
-       "ref": "label_methadone-hydrochloride",
-       "where": "Warnings and precautions",
-       "quote": "False positive urine drug screens for methadone have been reported for several drugs including diphenhydramine, doxylamine, clomipramine, chlorpromazine, thioridazine, quetiapine, and verapamil.",
-       "sha": "ff7cce619d257d62"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "Methadone pharmacokinetics have not been extensively evaluated in patients with renal insufficiency",
-     "rests_on": [
-      {
-       "label": "L2",
-       "ref": "label_methadone-hydrochloride",
-       "where": "Use in specific populations",
-       "quote": "Methadone pharmacokinetics have not been extensively evaluated in patients with renal insufficiency.",
-       "sha": "cfb018beb932c195"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: a clinical word where an everyday one exists (“pharmacokinetics”): say it plainly"
-    },
-    {
-     "part": "how1",
-     "text": "The US label for methadone says it has a plasma elimination half-life of 8 to 59 hours and can be detected in urine",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "label_methadone-hydrochloride",
-       "where": "Dosage and administration",
-       "quote": "the plasma elimination half-life is 8 to 59 hours.",
-       "sha": "ea788bf7c792ad4b"
-      },
-      {
-       "label": "F5",
-       "ref": "label_methadone-hydrochloride",
-       "where": "Dosage and administration",
-       "quote": "Instruct patients that the dose will “hold” for a longer period of time as tissue stores of methadone accumulate.",
-       "sha": "56760d41d51a3692"
-      },
-      {
-       "label": "F6",
-       "ref": "label_methadone-hydrochloride",
-       "where": "Warnings and precautions",
-       "quote": "False positive urine drug screens for methadone have been reported for several drugs including diphenhydramine, doxylamine, clomipramine, chlorpromazine, thioridazine, quetiapine, and verapamil.",
-       "sha": "ff7cce619d257d62"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "A case series of methadone-intoxicated patients found methadone in urine analysis",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "haghighimorad_2020",
-       "where": "Methods",
-       "quote": "In this retrospective file audit, the clinical records of all patients admitted to our referral poisoning hospital with the diagnosis of methadone intoxication between May 2016 and March 2018 were reviewed.",
-       "sha": "da0237a8763c3887"
-      },
-      {
-       "label": "F1",
-       "ref": "haghighimorad_2020",
-       "where": "Methods › Definitions",
-       "quote": "Methadone intoxication was defined based on history, clinical presentations of respiratory depression (opioid toxidrome) or loss of consciousness (LOC) responsive to administration of naloxone, as well as detection of methadone in urine analysis.",
-       "sha": "96d8abde080342f0"
-      }
-     ],
-     "ok": true
-    }
-   ]
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 9 words of the short answer (“to leave the blood is 8 to 59 hours”): each line of How adds something the short answer does not already say"
   }
  ],
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    false,
+    "The sentence copies verbatim or with minimal changes the source's sentence or phrase 'It can stay in the body for 2 to 5 days in a urine test' from FRANK."
+   ],
+   "but": [
+    false,
+    "The sentence copies verbatim or with minimal changes phrases from the FRANK source such as 'How long it stays depends on the amount taken and the specific testing kit used'."
+   ],
+   "how1": [
+    false,
+    "The sentence copies verbatim or with minimal changes phrases from the FRANK sources such as 'Methadone can show up in a urine test for 2 to 5 days after use'."
+   ],
+   "how3": [
+    false,
+    "The sentence copies verbatim or with minimal changes phrases from the study passages such as 'methadone intoxication was identified through clinical history'."
+   ]
+  }
+ },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.4674,
-   "but": 0.0661,
-   "how1": 0.0224,
-   "how2": 0.9825
+   "short": 0.7853,
+   "but": 0.8218,
+   "how1": 0.6132,
+   "how3": 0.9543
   },
   "scores_quotes_alone": {
-   "short": 0.4726,
-   "but": 0.0541,
-   "how1": 0.1968,
-   "how2": 0.9722
+   "short": 0.8016,
+   "but": 0.8569,
+   "how1": 0.4675,
+   "how3": 0.9637
   }
  },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "It can stay in the body for 2 to 5 days in a urine test, though the time it takes to leave the blood is 8 to 59 hours. Methadone can be found in urine through testing.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "haghighimorad_2020",
+       "where": "Methods › Definitions",
+       "quote": "Methadone intoxication was defined based on history, clinical presentations of respiratory depression (opioid toxidrome) or loss of consciousness (LOC) responsive to administration of naloxone, as well as detection of methadone in urine analysis.",
+       "sha": "96d8abde080342f0"
+      },
+      {
+       "label": "F4",
+       "ref": "frank_methadone",
+       "where": "Mixing methadone with other drugs / How long will it be detectable?",
+       "quote": "Methadone can show up in a urine test for 2 to 5 days after using.",
+       "sha": "9981c8d65f9169e9"
+      },
+      {
+       "label": "F5",
+       "ref": "frank_methadone",
+       "where": "Mixing methadone with other drugs / How does it make you feel?",
+       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+       "sha": "24cc8e71a9abee20"
+      },
+      {
+       "label": "F6",
+       "ref": "label_methadone-hydrochloride",
+       "where": "Dosage and administration",
+       "quote": "The duration of analgesic action of methadone is 4 to 8 hours (based on single-dose studies) but the plasma elimination half-life is 8 to 59 hours.",
+       "sha": "ea788bf7c792ad4b"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The sentence copies verbatim or with minimal changes the source's sentence or phrase 'It can stay in the body for 2 to 5 days in a urine test' from FRANK."
+    },
+    {
+     "part": "but",
+     "text": "How long it stays depends on the amount taken and the specific testing kit used, so detection times are only a general guide.",
+     "rests_on": [
+      {
+       "label": "L3",
+       "ref": "frank_methadone",
+       "where": "Mixing methadone with other drugs / How long will it be detectable?",
+       "quote": "How long a drug can be detected for depends on how much is taken and which testing kit is used. This is only a general guide.",
+       "sha": "9981c8d65f9169e9"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The sentence copies verbatim or with minimal changes phrases from the FRANK source such as 'How long it stays depends on the amount taken and the specific testing kit used'."
+    },
+    {
+     "part": "how1",
+     "text": "Methadone can show up in a urine test for 2 to 5 days after use, depending on the person's size and other drugs taken.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "frank_methadone",
+       "where": "Mixing methadone with other drugs / How long will it be detectable?",
+       "quote": "Methadone can show up in a urine test for 2 to 5 days after using.",
+       "sha": "9981c8d65f9169e9"
+      },
+      {
+       "label": "F5",
+       "ref": "frank_methadone",
+       "where": "Mixing methadone with other drugs / How does it make you feel?",
+       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+       "sha": "24cc8e71a9abee20"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "adds condition (person's size and other drugs) to detection time that is not stated in the detection passage; size and other drugs are only linked to effects, not to urine‑test detection."
+    },
+    {
+     "part": "how3",
+     "text": "In a review of patients at a poisoning hospital, methadone intoxication was identified through clinical history, physical symptoms, and urine analysis.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "haghighimorad_2020",
+       "where": "Methods",
+       "quote": "In this retrospective file audit, the clinical records of all patients admitted to our referral poisoning hospital with the diagnosis of methadone intoxication between May 2016 and March 2018 were reviewed.",
+       "sha": "da0237a8763c3887"
+      },
+      {
+       "label": "F1",
+       "ref": "haghighimorad_2020",
+       "where": "Methods › Definitions",
+       "quote": "Methadone intoxication was defined based on history, clinical presentations of respiratory depression (opioid toxidrome) or loss of consciousness (LOC) responsive to administration of naloxone, as well as detection of methadone in urine analysis.",
+       "sha": "96d8abde080342f0"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The sentence copies verbatim or with minimal changes phrases from the study passages such as 'methadone intoxication was identified through clinical history'."
+    }
+   ]
+  }
+ ],
+ "soft": "the writer's reply was not in the form asked for",
  "place": {
   "home": "methadone-buprenorphine",
   "also": [],
