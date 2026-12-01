@@ -373,10 +373,10 @@ ok("readQuestion keeps Greek", readQuestion({ q: "είναι ασφαλές το
   // the whole way, with stand-ins
   const EPMC = JSON.stringify({ resultList: { result: [{ title: "The pharmacology of lysergic acid diethylamide: a review", authorString: "Passie T, Halpern JH.", journalTitle: "CNS Neurosci Ther", pubYear: "2008", doi: "10.1111/j.1755-5949.2008.00059.x", pmid: "19040555", source: "MED", pubType: "review; journal article", isOpenAccess: "Y",
     abstractText: "Lysergic acid diethylamide (LSD) was synthesized in 1938. This review covers its pharmacology. LSD is physiologically well tolerated and psychological reactions are variable. There is no evidence for long-lasting effects on the brain. LSD does not appear to cause physical dependence." }] } });
-  const asked = []; let writerOut = null, checkerOut = null, robots = "User-agent: *\nAllow: /", keyData = { limit: 3, usage_monthly: 0.1, limit_remaining: 2.9 };
+  const asked = []; let writerOut = null, checkerOut = null, writerSeq = null, robots = "User-agent: *\nAllow: /", keyData = { limit: 3, usage_monthly: 0.1, limit_remaining: 2.9 };
   const FETCH = async (u, o) => { const url = String(u); asked.push([url, o]);
     if (/openrouter\.ai\/api\/v1\/key$/.test(url)) return new Response(JSON.stringify({ data: keyData }), { status: 200 });
-    if (/openrouter\.ai\/api\/v1\/chat\/completions$/.test(url)) { const b = JSON.parse(o.body), out = /check sentences/.test(b.messages[0].content) ? checkerOut : writerOut; return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(out) } }], usage: { cost: 0.0004, prompt_tokens: 900, completion_tokens: 120 } }), { status: 200 }); }
+    if (/openrouter\.ai\/api\/v1\/chat\/completions$/.test(url)) { const b = JSON.parse(o.body), out = /check sentences/.test(b.messages[0].content) ? checkerOut : (writerSeq && writerSeq.length ? writerSeq.shift() : writerOut); return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(out) } }], usage: { cost: 0.0004, prompt_tokens: 900, completion_tokens: 120 } }), { status: 200 }); }
     if (/\/robots\.txt$/.test(url)) return new Response(robots, { status: 200 });
     if (/talktofrank\.com\/drug\/lsd$/.test(url)) return new Response(HTML, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
     if (/europepmc/.test(url)) return new Response(EPMC, { status: 200, headers: { "content-type": "application/json" } });
@@ -434,6 +434,19 @@ ok("readQuestion keeps Greek", readQuestion({ q: "είναι ασφαλές το
     x = await post(Object.assign(env(), { AN_FACETS: "1" }), QB);
     ok("parts: where a sentence names no part, nothing is put in order and no line carries a part", !!x.j.a && x.j.a.lines.every(l => l.f === undefined) && /^There is no evidence/.test(x.j.a.lines[0].t), JSON.stringify(x.j).slice(0, 400));
     ok("parts: off on the site until its exam has been read (decision 57)", W.AN_FACETS.on === false); }
+  // (2.33.2, decision 58) once more where the first sentence fell: the writer is told which sentence fell and why; the second answer goes through every gate again
+  { const bad = { sentences: [{ text: "LSD is very addictive.", p: 1, quote: "There is no evidence to suggest that LSD is addictive" }, { text: "People can become tolerant to its effects.", p: 1, quote: "you can become tolerant to its effects" }], complete: true };
+    const good = { sentences: [{ text: "No. There is no evidence that LSD is addictive.", p: 1, quote: "There is no evidence to suggest that LSD is addictive" }, { text: "People can become tolerant to its effects.", p: 1, quote: "you can become tolerant to its effects" }], complete: true };
+    checkerOut = { v: [{ i: 1, ok: true }, { i: 2, ok: true }], answers: true };
+    writerSeq = [bad, good]; asked.length = 0; x = await post(Object.assign(env(), { AN_TRY2: "1" }), Q);
+    const writes = asked.filter(a => /chat\/completions/.test(a[0])).map(a => JSON.parse(a[1].body)).filter(b => !/check sentences/.test(b.messages[0].content)).map(b => b.messages[1].content);
+    ok("once more: where the code refuses the first sentence, the writer is asked again, told what fell and why, and the second answer is given where it passes every gate",
+      !!x.j.a && x.j.tries === 2 && x.j.a.lines[0].t === "No. There is no evidence that LSD is addictive." && writes.length === 2 && /YOUR LAST ANSWER WAS NOT GIVEN/.test(writes[1]) && /LSD is very addictive/.test(writes[1]) && !/YOUR LAST ANSWER/.test(writes[0]), JSON.stringify(x.j).slice(0, 500));
+    writerSeq = [bad, bad]; x = await post(Object.assign(env(), { AN_TRY2: "1" }), Q);
+    ok("once more: a second answer that falls too gives nothing; never a third try", !x.j.a && x.j.none === "gates" && x.j.tries === 2 && writerSeq.length === 0);
+    writerSeq = [bad, good]; x = await post(env(), Q);
+    ok("once more: off where the switch is off (the first answer's fall stands)", !x.j.a && x.j.none === "gates" && writerSeq.length === 1);
+    writerSeq = null; ok("once more: off on the site until its exam has been read (decision 58)", W.AN_TRY2.on === false); }
   x = await post(env(), Object.assign({}, Q, { q: "how much lsd is too much", words: ["much"] })); ok("answer: a question about amounts gets nothing written", x.j.none === "held" && !x.j.a);
   x = await post(env(), Object.assign({}, Q, { q: "can lsd kill you", words: ["kill"] })); ok("answer: a question about dying gets nothing written at once", x.j.none === "held" && !x.j.a);
   x = await post(env(), Object.assign({}, Q, { q: "can you mix lsd and alcohol", words: ["alcohol"] })); ok("answer: a question about taking drugs together gets nothing written at once", x.j.none === "held" && !x.j.a);
