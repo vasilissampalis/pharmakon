@@ -40,7 +40,27 @@ MODEL = "@cf/meta/llama-4-scout-17b-16e-instruct"
 # program alone: each of a run's programs is started by itself.)
 ASK_LIMIT = 9800
 NEAR_OWN = 0.50          # our wording must be this near the visitor's question in meaning
-SAME = 0.80              # as near as this to a listed question (or one of its wordings): the same question
+SAME = 0.80              # as near as this to a listed question (or one of its wordings): the same question, where it also holds the words the visitor's question is about (covers)
+# (1 December 2026, 19:45 Athens) "can weed cause permanent brain damage" was taken for "How does cannabis work in the brain?" (0.81 to its wording "how does weed affect the
+# brain"; with the words spelt right, 0.88): nearness in meaning alone does not tell damage from working. The same question must also hold two thirds of the words the
+# visitor's question is about (what is left of it without the drug's names and the little words): here "permanent" and "damage" are in none of its wordings.
+LITTLE = set("what whats when where which while with without would could should does doing done have having from that this these those there their them they your yours "
+             "about into than then also just very much many more most some such only over under after before being been were will shall might must cant dont wont isnt "
+             "people person someone anyone something thing things really actually ever still even know want need tell like does make makes made can the and for are was "
+             "you yourself myself how why who whom whose its it's get gets getting got".split())
+def content(text, drug_words=frozenset()):
+    """The words a question is about: of four letters or more, not a little word, not a drug's name; each without its plain ending."""
+    out = set()
+    for w in re.findall(r"[a-z]+", str(text or "").lower()):
+        if len(w) < 4 or w in LITTLE or w in drug_words: continue
+        out.add(re.sub(r"(?:ies|es|s|ing|ed|ly)$", "", w) if len(w) > 5 else w)
+    return out
+def covers(question, texts, drug_words=frozenset(), part=2 / 3):
+    """Do these texts (a listed question and its wordings) hold the words the question is about (two thirds of them; any, where it is about one word or none)?"""
+    mine = content(question, drug_words)
+    if len(mine) <= 1: return True
+    have = set().union(*[content(t, drug_words) for t in texts]) if texts else set()
+    return sum(1 for w in mine if w in have or any(h.startswith(w[:5]) and len(w) >= 6 for h in have)) >= part * len(mine)
 A_RUN = 6
 TODAY = datetime.date.today().isoformat()
 
@@ -161,9 +181,10 @@ def run(limit=A_RUN, chat=None, enc=None, R=None, names=None, report=None, save=
     try: st = json.load(open(STATE, encoding="utf-8"))
     except (OSError, ValueError): st = {"_note": "What scripts/auto/ask.py decided for each group of questions visitors sent, kept by a fingerprint of the words (never the words).", "done": {}, "next": 1}
     listed = json.load(open(ROOT / "data" / "site" / "wanted.json", encoding="utf-8"))["items"] + auto["items"]
-    texts, owner = [], []
+    texts, owner, said = [], [], {}
     for w in listed:
-        for t in [w["q"]] + list(w.get("ways") or []): texts.append(t); owner.append(w.get("of") or w["id"])      # (decision 57) a part of a big question stands for the big one: the same question is the big one
+        for t in [w["q"]] + list(w.get("ways") or []): texts.append(t); owner.append(w.get("of") or w["id"]); said.setdefault(w.get("of") or w["id"], []).append(t)      # (decision 57) a part of a big question stands for the big one: the same question is the big one
+    drug_words = frozenset(x for nm, _ in names for x in str(nm).lower().split())
     L = enc(texts) if texts else None
     out, made = [], 0
     # (18 November 2026) the items listed before the rule above: where this run can still read what the visitors typed, a wording that is theirs is taken out
@@ -200,8 +221,10 @@ def run(limit=A_RUN, chat=None, enc=None, R=None, names=None, report=None, save=
         if getattr(R, "unfinished", None) and R.unfinished(lead, bool(g.get("drugs")) and not R.named(lead)): decide("not a finished question by the site's rule: left for the editors"); continue
         qv = enc([lead])
         if L is not None:
-            sim = (L @ qv.T)[:, 0]; k = int(sim.argmax())
-            if float(sim[k]) >= SAME:
+            sim = (L @ qv.T)[:, 0]
+            # the nearest listed question that is as near as SAME and holds the words this one is about (covers); else none: it is listed anew
+            k = next((int(i) for i in sim.argsort()[::-1] if float(sim[int(i)]) >= SAME and covers(lead, said.get(owner[int(i)]) or [], drug_words)), None)
+            if k is not None:
                 for w in auto["items"]:
                     if w["id"] == owner[k] or w.get("of") == owner[k]: w["asked"] = int(w.get("asked") or 0) + int(g.get("asked") or 0)      # (its parts are asked for with it)
                 decide("the same question as " + owner[k]); continue
@@ -224,7 +247,7 @@ def run(limit=A_RUN, chat=None, enc=None, R=None, names=None, report=None, save=
         parts = FACETS.items_of(item, TODAY, FACETS.known_names(item, names))
         if parts: item["parts"] = [x["id"] for x in parts]
         st["next"] += 1; auto["items"].append(item); auto["items"].extend(parts); made += 1
-        v = enc([item["q"]] + item["ways"]); L = v if L is None else __import__("numpy").vstack([L, v]); owner += [item["id"]] * len(v)
+        v = enc([item["q"]] + item["ways"]); L = v if L is None else __import__("numpy").vstack([L, v]); owner += [item["id"]] * len(v); said[item["id"]] = [item["q"]] + list(item["ways"])
         decide("listed as " + item["id"], item)
     if save and (out or cleaned or shared):
         AUTO.parent.mkdir(parents=True, exist_ok=True)
@@ -300,6 +323,11 @@ def selftest():
     rep3 = {"groups": [{"question": "so what does cocaine do, like weed or not??", "asked": 4, "also": [], "drugs": ["cocaine"], "listed": None, "about_drugs": True}]}
     assert run(chat=lambda m, msgs, room=0: json.dumps(broad), enc=Enc(), R=R(), names=names, report=rep3)[0][0].startswith("the same question as " + big["id"])
     auto = json.load(open(AUTO)); assert all(w["asked"] == 6 for w in auto["items"] if w["id"] == big["id"] or w.get("of") == big["id"]), auto["items"]
+    # (19:45) near in meaning is not enough to be the same question: it must hold the words this one is about
+    W67 = ["How does cannabis work in the brain?", "how does weed work", "what does weed do in the brain", "how does weed affect the brain", "what receptors does weed act on"]
+    dw = frozenset(["cannabis", "weed", "marijuana"])
+    assert not covers("can weed cause you permanent brain damaeg?", W67, dw) and not covers("does weed damage your brain permanently", W67, dw) and covers("how does weed affect your brain", W67, dw) and covers("what does weed do to the brain??", W67, dw)
+    assert covers("is kratom addictive", ["Is kratom addictive?"], frozenset(["kratom"])) and not covers("can weed cause anxiety", ["Does cannabis help with anxiety?", "can weed help anxiety"], dw)
     print("ask selftest: ok (a visitor's question becomes OUR wording on the system's list; the visitor's words are kept nowhere; a wording in the first person, with a number or a sign, "
           "about another drug or about nothing the site answers is refused; a question already listed is counted there; getting, making and hiding drugs and cheating a test are not listed; nothing is asked twice; "
           "a broad question is listed with its parts, how it feels first)")

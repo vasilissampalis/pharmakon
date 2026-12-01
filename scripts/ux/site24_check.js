@@ -926,6 +926,9 @@ const ok = (name, cond, extra) => { if (cond) { pass++; console.log("PASS " + na
       const termsOf = q => p.evaluate(async q => insFindTerms(await insRank(q, {})), q), same = async (q, want) => { const got = await termsOf(q); return JSON.stringify(got) === JSON.stringify(want) ? "" : q + " -> " + JSON.stringify(got); };
       const wrong = (await Promise.all([
         same("why do people take drugs", { names: ["drug use", "substance use"], words: ["motives|reasons"], t: 1 }),
+        // (2.33.1) a slip in a word is read as the word it is one slip from, never towards a drug's name; a real word is never changed (scripts/editor/fixword_eval.js)
+        same("can cannabis cause permanent brain damaeg", { names: ["cannabis"], words: ["permanent", "brain"] }), same("does mdma cause memroy loss", { names: ["mdma"], words: ["memory"] }),
+        same("How do methylone and MDMA differ?", { names: ["mdma"], words: ["methylone", "differ"] }),
         same("why do some people get addicted and others don't", null),
         same("does trauma lead to addiction", { names: ["addiction", "substance use disorder"], words: ["trauma"], t: 1 }),
         same("does smoking weed while pregnant harm the baby", { names: ["cannabis", "thc", "cbd"], words: ["pregnancy|pregnant", "infants|baby"], t: 1 }),

@@ -2337,6 +2337,42 @@ const FIND_SAY = { twice: "repeated|frequent|frequency of use",
   // (2.26.4, trial 16) nerves as papers say it
   nerve: "neuropathy|neurological|nerve", nerves: "neuropathy|neurological|nerve", numb: "numbness|paresthesia|neuropathy", numbness: "numbness|paresthesia|neuropathy", tingling: "paresthesia|tingling|neuropathy",
   legs: "limbs|legs", arms: "limbs|arms", feet: "feet|limbs", contain: "contaminants|contents|impurities", contains: "contaminants|contents|impurities" };
+/* (2.33.1, 1 December 2026; the senior author typed "damaeg" for "damage": the page looked the slip up as a word, no paper holds it, and the list showed the
+   drug's oldest most cited papers.) A word of five letters or more that the page does not know (after insSpell, which reads a misspelt name, and the words questions are most often about, for the whole question), one slip from one it does (a
+   letter swapped with the next, left out, added or changed), is read as the word it knows, where exactly one is that near with the same first letter: the
+   everyday words questions use (FIND_STOP, FIND_SAY) and the words of the site's own answers. A word the page knows in any form is never changed. Never a name
+   the page knows; for a drug's name it does not know, one slip from a name it knows ("kratum"), that name. Measured on the gold set's 400 forum questions
+   (scripts/editor/fixword_eval.js). */
+const INS_FIX = { words: null, names: null };
+function insSlips(a, b, most) {
+  if (Math.abs(a.length - b.length) > most) return most + 1;
+  let p2 = null, p1 = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) { const c = [i]; let low = i;
+    for (let j = 1; j <= b.length; j++) { let v = Math.min(p1[j] + 1, c[j - 1] + 1, p1[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (p2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, p2[j - 2] + 1); c.push(v); if (v < low) low = v; }
+    if (low > most) return most + 1; p2 = p1; p1 = c; }
+  return p1[b.length];
+}
+function insNearest(w, list, most) { let best = null, d0 = most + 1, n = 0;
+  for (const c of list) { if (c === w || Math.abs(c.length - w.length) > most) continue; const d = insSlips(w, c, most); if (d < d0) { d0 = d; best = c; n = 1; } else if (d === d0) n++; }
+  return d0 <= most && n === 1 ? best : null; }
+// a word as the page knows it, with its ending taken off ("quitting": quit; "damaged": damage)
+const insForms = w => { const out = [w]; for (const [end, put] of INS_UNK_ENDS) if (w.length > end.length + 2 && w.endsWith(end)) { const b = w.slice(0, -end.length) + put; out.push(b); if (!put && /([b-df-hj-np-tv-z])\1$/.test(b)) out.push(b.slice(0, -1)); } return out; };
+function insFixWord(w) {
+  if (!w || w.length < 5 || !/^[a-z]+$/.test(w) || (INS.nameOf && INS.nameOf.has(w))) return w;
+  // a word the page knows (the everyday words of questions, its model's words, the words of its own answers), with or without its ending, is never changed
+  const known = f => FIND_STOP.has(f) || !!FIND_SAY[f] || !!(INS.vocab && INS.vocab.has(f)) || !!(INS.idf && INS.idf.has(f));
+  if (insForms(w).some(known)) return w;
+  // what it may be read as: only the everyday words of questions and the words of the site's own answers (the model's 30,000 words read "insomnia" as "insignia")
+  // (never a drug's name: "methylone" is no slip for "methadone"; one slip only: two read "microdose" as "microdots")
+  if (!INS_FIX.words) INS_FIX.words = [...new Set([...FIND_STOP].concat(Object.keys(FIND_SAY), INS.idf ? [...INS.idf.keys()] : []))].filter(x => /^[a-z]{4,}$/.test(x) && !(INS.nameOf && INS.nameOf.has(x)));
+  return insNearest(w, INS_FIX.words.filter(x => x[0] === w[0]), 1) || w;
+}
+function insFixName(w) {
+  if (!w || w.length < 5 || !INS.nameOf || INS.nameOf.has(w)) return "";
+  if (!INS_FIX.names) INS_FIX.names = [...INS.nameOf.keys()].filter(x => /^[a-z][a-z0-9-]{3,}$/.test(x));
+  return insNearest(w, INS_FIX.names.filter(x => x[0] === w[0]), 1) || "";
+}
 // never looked up: suicide and self-harm, amounts (until 2.21.3 also every question with a word about dying or overdose: see FIND_DEATH)
 const FIND_HELD = /\b(suicid\w*|self-?harm\w*|lethal|ld50|dos(e|es|age|ing)|mg|mcg|milligrams?|grams?|micrograms?)\b/i;
 /* (2.22, 18 November 2026, 22:15 Athens. The senior author asked how many people die from heroin in one country, got "No answer yet" with a figure for the EU and
@@ -2442,7 +2478,7 @@ function insFindTerms(res) {
   if (!names.length && unPaper) unPaper.split("|").forEach(x => add(names, x));
   if (!names.length && res.note !== "other") { const known = w => INS.vocab.has(w) || FIND_STOP.has(w) || !!FIND_SAY[w],
       plain = w => known(w) || ["ies", "es", "s", "ed", "d", "ing", "ly", "ive", "al", "er", "est", "y", "ness", "ful"].some(suf => w.length > suf.length + 2 && w.endsWith(suf) && (known(w.slice(0, -suf.length)) || known(w.slice(0, -suf.length) + "e") || (suf === "ies" && known(w.slice(0, -3) + "y")) || (suf === "ive" && known(w.slice(0, -3) + "ion"))));
-    const cand = (text.match(/[a-z]{4,}/g) || []).filter(w => !plain(w)); if (cand.length) add(names, cand[0]); }
+    const cand = (text.match(/[a-z]{4,}/g) || []).filter(w => !plain(w)); if (cand.length) add(names, insFixName(cand[0]) || cand[0]); }   // (2.33.1) a name one slip from a name the page knows is that name
   if (!names.length) return null;
   // (2.28.18) the words of a name the scope rule knows, as typed, are part of the name too: "station" of "gas station heroin" is no key word
   const inName = new Set(names.concat(also, unName ? [unName] : [], typed ? [typed] : []).join(" ").split(/[^a-z0-9]+/)), words = extra.filter(w => !inName.has(w)).slice(0, 2), masked = (typeof insMask === "function" ? String(insMask(text)) : text).toLowerCase();
@@ -2473,7 +2509,7 @@ function insFindTerms(res) {
   if (bodyq) words.push("effects|physiological");
   const metals = /\bheavy\s+metals?\b/.test(masked);   // (2.28.0, trial 18: "heavy" and "metals" were two key words, and every search with both found nothing) one thing, as papers name it
   if (metals) words.push("heavy metals|arsenic|cadmium|mercury|nickel");   // (not "lead": "can lead to" stands in every summary)
-  for (const w0 of masked.match(/[a-z]{3,}/g) || []) { let say = FIND_SAY[w0];
+  for (const w1 of masked.match(/[a-z]{3,}/g) || []) { const w0 = inName.has(w1) ? w1 : insFixWord(w1); let say = FIND_SAY[w0];   // (2.33.1) a slip is read as the word it is one slip from (insFixWord)
     if (/^kill/.test(w0)) { if (!death) continue; say = FIND_SAY.die; }                        // (2.22) "kill" said of people: asked as papers say it; said of a thing: no key word
     if (/^lasts?$/.test(w0)) { if (!/\bhow\s+long\b/.test(masked)) continue; say = "duration"; }   // (2.26.4, trial 16) "how long does it last": papers say duration; "the last year" is no key word
     if (od && /^overdos/.test(w0)) continue;                                                   // (2.22) the subject itself is no key word
