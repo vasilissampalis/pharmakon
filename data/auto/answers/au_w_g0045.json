@@ -15,33 +15,112 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-27",
+  "on": "2026-12-01",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "openrouter:openai/gpt-oss-120b",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "45952530046",
-  "read_seconds": 27,
+  "run": "46652799053",
+  "read_by": {
+   "gemini-3.5-flash-lite": 10,
+   "gpt-oss-20b": 4
+  },
+  "read_seconds": 100,
   "from": {
    "papers": 0,
    "summaries": 0,
-   "official": 0
+   "official": 1
   },
   "neurons": 0.0,
-  "seconds": 27
+  "seconds": 100
  },
  "status": "none",
- "why": "no source that can be read gave a finding for this question",
+ "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (2 source(s) could not be fetched just now, 2 of them for want of time: tried again in the next run)",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-120b read from there",
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 10 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "time": "2 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
+  "read": "2 findings kept from 1 sources (0 papers read in full, 1 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only"
  },
- "sources": [],
+ "sources": [
+  {
+   "read": "page",
+   "ref": {
+    "id": "adf_opium",
+    "type": "webpage",
+    "title": "Opium",
+    "author": [
+     {
+      "literal": "Alcohol and Drug Foundation"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       3,
+       6
+      ]
+     ]
+    },
+    "URL": "https://adf.org.au/drug-facts/opium/",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       1
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-01"
+    }
+   },
+   "title": "Opium",
+   "year": 2025,
+   "kind": "official",
+   "people": true,
+   "near": 0.843,
+   "name": "Alcohol and Drug Foundation",
+   "short": "Australia's Alcohol and Drug Foundation",
+   "tier": 2,
+   "address": "https://adf.org.au/drug-facts/opium/",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 7,
+     "where": "Effects of opium / Onset and duration",
+     "quote": "In general, the effects of opium can be felt within 1 hour and can last up to 12 hours.",
+     "text": "People who use opium can feel its effects within 1 hour and the effects can last up to 12 hours.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 7,
+     "where": "Effects of opium / Onset and duration",
+     "quote": "When drunk in tea, it can take up to 2 hours for the full effects of opium to be felt.",
+     "text": "When opium is consumed in tea, it can take up to 2 hours for the full effects to be felt.",
+     "id": "F2",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "A"
+  }
+ ],
  "parts": [],
  "complete": false,
  "missing": "",
@@ -56,7 +135,7 @@
   {
    "doi": "10.1093/ajhp/47.8_suppl_1.s7",
    "apa": "Lipman, A. G. (1990). Clinically relevant differences among the opioid analgesics. American Journal of Health-System Pharmacy, 47(8_suppl), S7–S13. https://doi.org/10.1093/ajhp/47.8_suppl_1.s7",
-   "near": 0.499,
+   "near": 0.5,
    "why": "a review or meta-analysis in people; nearness to the question 0.50; cited 8 times; its full text is not open",
    "file": "lipman_1990_47_8_suppl_1_s7.pdf"
   },
@@ -85,6 +164,14 @@
    "why": "no source that can be read gave a finding for this question (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-27",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -94,20 +181,7 @@
    "kind": "review",
    "at": "10.3389/fphys.2016.00436",
    "kept": 0,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "Smoking opium produces a fast, intense onset and a short duration, while oral opium has a delayed onset and a long duration.",
-     "quote": "after smoking opium, the onset of action is fast and intense, and the duration of the action is shorter. ... the action of oral opium consumption starts after a delay, and the duration of this action ",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "limit",
-     "text": "Cross‑sectional studies cannot determine the timing of effects because risk factors and outcomes are measured at the same time.",
-     "quote": "Limitations of the cross-sectional studies are simultaneous data collection concerning risk factors and outcomes which prevents an exact examination of the temporal transposition between them.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Opium abuse and stroke in Iran: A systematic review and meta-analysis",
@@ -117,9 +191,9 @@
    "kept": 0,
    "thrown": [
     {
-     "kind": "limit",
-     "text": "The review only examined cerebrovascular effects of opium abuse and did not address other effects such as subjective experience.",
-     "quote": "this study and included records are all focused on the cerebrovascular effects of opium abuse, rather than the effects of prescribed opium, as a component of a medical treatment plan",
+     "kind": "text",
+     "text": "Systematic review and meta-analysis on opium dependence and stroke risk",
+     "quote": "Opium dependence is a significant health concern in low and middle-income countries, leading to a considerable number of deaths annually.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -130,14 +204,7 @@
    "kind": "review",
    "at": "10.1186/s13011-020-00272-8",
    "kept": 0,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "The paper notes that the available studies on the issue are very limited and give contradictory results.",
-     "quote": "the results obtained from the very limited studies on the issue are contradictory.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Comparing cardiovascular factors in opium abusers and non-users candidate for coronary artery bypass graft surgery",
@@ -172,18 +239,18 @@
    "thrown": []
   },
   {
-   "title": "Opium and cardiovascular health: A devil or an angel?",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1016/j.ihj.2020.10.003",
-   "kept": 0,
-   "thrown": []
-  },
-  {
    "title": "Examining the Frequency of Clinical and Paraclinical Symptoms in Opium Addicts Hospitalized Due to Lead Poisoning in Isfahan Province",
    "read": "full",
    "kind": "other",
    "at": "10.4103/abr.abr_460_23",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Opium and cardiovascular health: A devil or an angel?",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1016/j.ihj.2020.10.003",
    "kept": 0,
    "thrown": []
   },
@@ -193,14 +260,7 @@
    "kind": "other",
    "at": "10.5005/jp-journals-10071-23596",
    "kept": 0,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "The authors state that further multicentric studies with heterogeneous participants are needed.",
-     "quote": "Further similar study is required to be conducted at multicentric level involving heterogeneous proportion of participants with different opium supplies.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "The carcinogenicity of opium consumption: a systematic review and meta-analysis",
@@ -208,14 +268,7 @@
    "kind": "review",
    "at": "10.1007/s10654-023-00969-7",
    "kept": 0,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "Data on how much and how long people used opium were rarely reported in the studies.",
-     "quote": "numbers for the intensity and duration of opium consumption and the cumulative exposure distribution were seldom available in the reviewed studies.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Cardiovascular Complications of Chronic Opium Consumption: A Narrative Review Article",
@@ -230,30 +283,18 @@
    "read": "page",
    "kind": "official",
    "at": "https://adf.org.au/drug-facts/opium/",
-   "kept": 0,
+   "kept": 2,
    "thrown": [
     {
-     "kind": "finding",
-     "text": "Opium can affect everyone differently depending on personal and situational factors.",
-     "quote": "Opium can affect everyone differently, based on size, weight and health; whether the person is used to taking it; other drugs taken; amount taken; strength of the drug; and the environment.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "finding",
-     "text": "Opium effects can be felt within 1 hour and may last up to 12 hours, with tea consumption taking up to 2 hours for full effects.",
-     "quote": "In general, the effects of opium can be felt within 1 hour and can last up to 12 hours. When drunk in tea, it can take up to 2 hours for the full effects of opium to be felt.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
      "kind": "limit",
-     "text": "The onset and duration of opium effects vary depending on the method of administration.",
-     "quote": "How fast a drug takes effect and how long it lasts can vary depending on how it's taken - for example, whether it's swallowed or injected.",
+     "text": "The onset and duration of opium effects can vary depending on the person’s size, weight, health, prior use, concurrent drugs, dose, drug strength, and environment.",
+     "quote": "Opium can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of",
      "why": "the sentence is not carried by its quote and passage"
     },
     {
      "kind": "limit",
-     "text": "The subjective effects of opium vary widely between people due to many personal and situational factors.",
-     "quote": "Opium can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of",
+     "text": "The speed and duration of opium effects can differ based on the route of administration, such as swallowing or injection.",
+     "quote": "How fast a drug takes effect and how long it lasts can vary depending on how it's taken - for example, whether it's swallowed or injected.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -264,25 +305,35 @@
    "kind": "review",
    "at": "10.1002/14651858.cd007522.pub2",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "Cochrane systematic review of pharmacologic therapies for opium withdrawal",
+     "quote": "Pharmacologic therapies for management of opium withdrawal have been studied and reviewed widely.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
-   "title": "Clinically relevant differences among the opioid analgesics",
+   "title": "",
    "read": "summary",
    "kind": "review",
    "at": "10.1093/ajhp/47.8_suppl_1.s7",
    "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   },
   {
-   "title": "Sleep hygiene in Iranian traditional medicine: A narrative review",
+   "title": "",
    "read": "summary",
    "kind": "review",
    "at": "10.1016/j.sleep.2025.106889",
    "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   }
  ],
+ "soft": "a source could not be fetched",
  "place": {
   "home": "new:Opium",
   "also": [],
