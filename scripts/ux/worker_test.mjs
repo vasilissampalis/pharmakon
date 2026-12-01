@@ -463,6 +463,17 @@ ok("readQuestion keeps Greek", readQuestion({ q: "είναι ασφαλές το
         was.asked >= 8 && was.answered >= 3 && was.kept >= 2 && was.none && was.none["held by the editor"] >= 1 && was.none["hold list"] === 1 && was.none.reader >= 1 && was.ms > 0 && was.ms_a > 0 && was.usd > 0 && now.held === (was.held || 0) + 1, JSON.stringify([was, now]));
       ok("answer: (2.32) the counts hold no words of any question, and the publishing's own check is not among them", now.asked === was.asked && !/lsd|addictive|much/i.test(raw) && Object.keys(now).every(k => ["asked", "answered", "kept", "none", "ms", "ms_a", "usd", "held"].includes(k)), raw); }
   }
+  // (2.32.1) Cloudflare lets one request hold six connections at once and queues the rest. Europe PMC hangs (every asking stays out until it is stopped):
+  // the searches still out are stopped when the answer goes on to its writer, so that the writer's call is not queued behind them until its time is up
+  { let open = 0, most = 0; const queue = [], hung = [];
+    const six = async (u, o) => { while (open >= 6) await new Promise(r => queue.push(r)); open++; most = Math.max(most, open);
+      try { if (/europepmc/.test(String(u))) return await new Promise((res, rej) => { hung.push(1); const sig = o && o.signal; if (sig) { if (sig.aborted) rej(new Error("aborted")); sig.addEventListener("abort", () => rej(new Error("aborted")), { once: true }); } });
+        return await FETCH(u, o); }
+      finally { open--; const w = queue.shift(); if (w) w(); } };
+    writerOut = { sentences: [{ text: "No. There is no evidence that LSD is addictive.", p: 1, quote: "There is no evidence to suggest that LSD is addictive" }], complete: true }; checkerOut = { v: [{ i: 1, ok: true }], answers: true };
+    asked.length = 0; const t0 = Date.now(), h = await post({ ASSETS: assetsQ, FETCH: six, CACHE: mem(), OPENROUTER_API_KEY: "sk-test", TRIAL: 1 }, Q), took = Date.now() - t0;
+    ok("answer: (2.32.1) with Europe PMC hanging and six connections at most, the searches still out are stopped and the writer is reached: the answer is given from the official page, in seconds",
+      !!h.j.a && h.j.a.lines[0].t === "No. There is no evidence that LSD is addictive." && took < 9000 && hung.length >= 3 && most <= 6, JSON.stringify([took, hung.length, most, h.j.none, (h.j.notes || []).slice(-2)])); }
   const g = await call({ ASSETS: assets, QUESTIONS: kv(), OPENROUTER_API_KEY: "sk-test" }, "GET"), g0 = await call({ ASSETS: assets, QUESTIONS: kv() }, "GET");
   ok("the server says whether it can write an answer at once (never the key itself)", g.j.quick === true && g0.j.quick === false && !JSON.stringify(g.j).includes("sk-test"));
 }

@@ -465,8 +465,12 @@ const FIND_A = [600, 1300], FIND_B = [900, 1700], FIND_GRACE = 300, FIND_SOON = 
 // (2.21.1) a search is left to finish for FIND_KILL ms behind the reply (Cloudflare lets a request work for 30 seconds after its reply); FIND_OUT: the end of the
 // address under which the cache holds the note that a search is out; FIND_STILL: what such a search gives a later request that waited for it in vain
 const FIND_KILL = 28000, FIND_OUT = "&out=1", FIND_STILL = { still: true };
-async function findPapers(env, r, most, ctx) {
+async function findPapers(env, r, most, ctx, stop) {
   const get = env.FETCH || fetch, began = Date.now(), left = () => FIND_ALL - (Date.now() - began);
+  // (2.32.1) stop: where the short answer at once goes on to its writer, every search still out is stopped. Cloudflare lets one request hold six connections
+  // at once and queues the rest; searches that hang at Europe PMC (two or three askings each) held them all, and the writer's call waited behind them until its
+  // own time was up (1 December 2026, the publishing's check on the live site: "NOTHING WRITTEN in 15.3 s (writer)", twice). The page's own search is its own.
+  const stopped = () => !!(stop && stop.aborted);
   // Europe PMC's replies are kept for a day where the site runs (Cloudflare's cache, by the search's address), so that the same search is not made twice:
   // for the next reader with that question, and for this page when it asks again. (env.CACHE: a stand-in, in the tests and trials.)
   let cache = env.CACHE || null; if (!cache) { try { cache = (typeof caches !== "undefined" && caches.default) || null; } catch (e) { cache = null; } }
@@ -488,6 +492,7 @@ async function findPapers(env, r, most, ctx) {
     const s = { done: !q, v: q ? null : [], ms: null, again: 0, won: null, own: null, kept: 0, p: null, wait: false, failed: false };
     if (!q) { s.p = Promise.resolve(s.v); return s; }
     const t0 = Date.now(), ctl = new AbortController(), tries = [], marks = [], qq = "query=" + encodeURIComponent(q);
+    if (stop) { if (stop.aborted) ctl.abort(); else stop.addEventListener("abort", () => ctl.abort(), { once: true }); }
     const read = text => { const d = JSON.parse(text); return ((d && d.resultList && d.resultList.result) || []).map(x => { const p = findPaper(x); return p ? Object.assign(p, { ab: String((x && x.abstractText) || "") }) : null; }).filter(Boolean); };
     const once = async (order, k) => { const tail = "&pageSize=" + size + (order ? "&sort=" + order : ""), key = EPMC + "?" + qq + "&format=json&resultType=core" + tail, t1 = Date.now();
       /* (also before a later asking: the first may have come in meanwhile, in this request or in the page's one before) */
@@ -512,7 +517,7 @@ async function findPapers(env, r, most, ctx) {
         if (v === FIND_STILL) { if (!fin) { fin = true; later.forEach(t => clearTimeout(t)); done(null); } return; }   // still out, asked by an earlier request: not done, not refused (the reply says more)
         if (v === null) refused = true; if (fin || (v === null && open > 0)) return; end(v); };
       open++; run(0).then(got);
-      (again || []).forEach((ms, k) => later.push(setTimeout(() => { if (fin || !live.on || s.wait) return; if (refused) { if (open === 0) end(null); return; } open++; s.again++; run(k + 1).then(got); }, ms)));
+      (again || []).forEach((ms, k) => later.push(setTimeout(() => { if (fin || !live.on || s.wait || stopped()) return; if (refused) { if (open === 0) end(null); return; } open++; s.again++; run(k + 1).then(got); }, ms)));
     });
     // (behind the reply: every asking is left to finish)
     const after = s.p.then(() => Promise.all(tries)).then(vs => Promise.all(marks.map(([m, put]) => (s.failed && cache && typeof cache.delete === "function" ? put.then(() => cache.delete(m)).catch(() => {}) : null))).then(() => vs));   // (a search that FAILED must not leave its note behind: the next request may ask it again at once. One that came back is kept, and its note is never read again; it goes by itself)
@@ -969,13 +974,14 @@ async function answer(request, url, env, ctx) {
   const held = await anHeld(env, url); if (!held) return fin(Object.assign({ ok: true, none: "hold list" }, trial ? { why: "the editor's list of held answers could not be read" } : {}));
   // (a kept answer the editor has since held is not given; that nothing was given because the editor held an answer stands only while that answer is still held)
   if (hk) { try { const had = await cache.match(hk); if (had) { const o = await had.json(); if (o && o.ok === true && !(o.a && held.has(o.a.fp)) && !(o.hfp && !held.has(o.hfp))) return fin(Object.assign(o, { kept: 1 })); } } catch (e) { /* no kept copy: written anew */ } }
-  const money = await anMoney(env, cache); if (!money.ok) return fin(Object.assign({ ok: true, none: "money" }, trial ? { why: money.why } : {}));
+  const money = await anMoney(env, cache); if (!money.ok) return fin(Object.assign({ ok: true, none: "money" }, trial || check ? { why: money.why } : {}));
   // 1. the sources, side by side: official pages about the drug and the summaries of the papers on the question
   // a medicine: the NHS's own pages about it, by its name ("about", "side effects", "common questions"). Asked for where the list gave fewer than two
   // pages; a name the NHS has no page for answers "not found", and nothing is read
   if (r.off.length < 2) { const n = (r.find.names.find(x => /^[a-z]{5,24}$/.test(x)) || ""); if (n) for (const a of ["about-" + n, "side-effects-of-" + n, "common-questions-about-" + n]) r.off.push("https://www.nhs.uk/medicines/" + n + "/" + a + "/"); }
   const left = () => AN.SRC_MS - 600 - (Date.now() - began);
-  const papersP = findPapers(env, Object.assign({}, r.find, { ab: true }), 4, ctx).catch(() => null);
+  const pstop = typeof AbortController === "function" ? new AbortController() : null;
+  const papersP = findPapers(env, Object.assign({}, r.find, { ab: true }), 4, ctx, pstop ? pstop.signal : undefined).catch(() => null);
   const pages = await Promise.all(r.off.slice(0, AN.PAGES + 2).map(a => anPage(env, cache, a, left)));
   const stems = [...new Set(r.find.groups.flat().flatMap(iaNearStems))], names = r.find.names.concat(r.find.also || []).flatMap(n => nameForms(n.split(" ")[0]));
   const score = (head, text) => { const w = anWords((head + " " + text).toLowerCase()), hw = anWords(String(head).toLowerCase());
@@ -988,6 +994,7 @@ async function answer(request, url, env, ctx) {
   // the papers: waited for until SRC_MS, or only until SOON_MS where the official pages already hold three passages near the question
   const wait = Math.max(0, (cands.filter(x => x.s >= 3).length >= 3 ? AN.SOON_MS : AN.SRC_MS) - (Date.now() - began));
   const found = await Promise.race([papersP, new Promise(res => setTimeout(() => res(null), wait))]);
+  if (pstop) pstop.abort();   // (2.32.1) what is still out at Europe PMC is stopped now: its connections are the writer's (findPapers, stop)
   for (const p of ((found && found.papers) || []).filter(p => p.ab && !p.n && (p.kind === "Review of studies" || p.kind === "Review" || p.kind === "Trial")).slice(0, 3)) {
     const parts = iaParts(p.ab), tail = (r.find.def ? parts.slice(0, 2) : parts.slice(Math.max(0, parts.length - 3))).map(x => x.s).join(" "); if (anWords(tail).length < 12) continue;   // (what a drug is stands at the start of a summary; what was found, at its end)
     const ri = refs.push({ k: "paper", a: p.a, y: p.y, t: p.t, j: p.j, doi: p.doi, pmid: p.pmid, kind: p.kind }) - 1;
@@ -999,7 +1006,7 @@ async function answer(request, url, env, ctx) {
   // 2. the writer
   const shown = use.map((x, i) => "[P" + (i + 1) + "] (" + (refs[x.ri].k === "page" ? "an official page of " + refs[x.ri].chip + (x.head ? ", under the heading: " + x.head : "") : x.head) + ")\n" + x.text).join("\n\n");
   const w = await anAsk(env, env.AN_WRITER || AN.writer, AN_WRITER, "QUESTION: " + r.q + "\n\nPASSAGES:\n" + shown, 2200, AN.WRITE_MS);
-  let usd = w.usd || 0; spent = usd; if (w.error) return fin(Object.assign({ ok: true, none: "writer" }, trial ? { notes: notes.concat(w.error), usd } : {}));
+  let usd = w.usd || 0; spent = usd; if (w.error) return fin(Object.assign({ ok: true, none: "writer" }, trial ? { notes: notes.concat(w.error), usd } : check ? { why: String(w.error).slice(0, 120), ms: Date.now() - began, write_ms: w.ms } : {}));
   const all = (Array.isArray(w.out.sentences) ? w.out.sentences : []).slice(0, 5).map(s => ({ text: anPlain(clean(s && s.text)), p: (parseInt(s && s.p, 10) || 0) - 1, quote: clean(s && s.quote) })).filter(s => s.text && use[s.p]);
   // a sentence about the passages themselves ("the passages do not say whether ...") is no answer: it is left out before anything else, and the next sentence leads
   const kept = [], dropped = [], drafts = all.filter(s => { if (!AN_META.test(s.text)) return true; dropped.push({ text: s.text, why: "it speaks of the passages, not of the drug", by: "code" }); return false; }).slice(0, 4);
@@ -1007,7 +1014,7 @@ async function answer(request, url, env, ctx) {
   if (!kept.length || (drafts.length && kept[0] !== drafts[0])) { const o = Object.assign({ ok: true, none: drafts.length ? "gates" : "nothing written" }, drafts.length ? {} : more, trial ? { notes, dropped, usd, ms: Date.now() - began, write_ms: w.ms } : {}); return fin(o, found ? AN_KEEP_S.none : 0); }   // (kept only where the papers were back: a late source may change what can be written)
   // 3. the second reader, of another family
   const c = await anAsk(env, env.AN_CHECKER || AN.checker, AN_CHECKER, "QUESTION: " + r.q + "\n\n" + kept.map((s, i) => "SENTENCE " + (i + 1) + ": " + s.text + "\nPASSAGE " + (i + 1) + " (" + (refs[use[s.p].ri].k === "page" ? "an official page" : use[s.p].head) + "): " + use[s.p].text).join("\n\n"), 1600, AN.CHECK_MS);
-  usd += c.usd || 0; spent = usd; if (c.error) return fin(Object.assign({ ok: true, none: "reader" }, trial ? { notes: notes.concat(c.error), usd } : {}));
+  usd += c.usd || 0; spent = usd; if (c.error) return fin(Object.assign({ ok: true, none: "reader" }, trial ? { notes: notes.concat(c.error), usd } : check ? { why: String(c.error).slice(0, 120), ms: Date.now() - began, check_ms: c.ms } : {}));
   const verdict = new Map((Array.isArray(c.out.v) ? c.out.v : []).map(v => [parseInt(v && v.i, 10), v])), good = [];
   kept.forEach((s, i) => { const v = verdict.get(i + 1); if (v && v.ok === true) good.push(s); else dropped.push({ text: s.text, why: clean(v && v.why).slice(0, 160) || "the second reader gave no verdict", by: "reader" }); });
   if (!good.length || good[0] !== kept[0] || c.out.answers !== true) return fin(Object.assign({ ok: true, none: c.out.answers !== true && good[0] === kept[0] ? "not the question" : "reader" }, trial ? { notes, dropped, usd, ms: Date.now() - began, write_ms: w.ms, check_ms: c.ms } : {}), found ? AN_KEEP_S.none : 0);

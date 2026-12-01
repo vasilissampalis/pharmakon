@@ -122,7 +122,8 @@ def one_answer(opener, base, item, again=False):
         return (head + f"given in {took:.1f} s" + (" (from what was kept)" if j.get("kept") else " (written now)") + f"; {len(a['lines'])} sentence" + ("s" if len(a["lines"]) != 1 else "") + f" from {src}"
                 + ("; it answers a part of the question" if a.get("complete") is False else "") + ": \u201C" + str(a["lines"][0].get("t"))[:200] + "\u201D")
     why = str(((j.get("none") or j.get("error")) if isinstance(j, dict) else "") or "")[:40] or "no reason given"
-    return head + f"NOTHING WRITTEN in {took:.1f} s ({why}" + ("; the key's own limit, or this month's even share so far, is spent" if why == "money" else "") + ")"
+    told = str(j.get("why") or "")[:120] if isinstance(j, dict) else ""      # (2.32.1) the server tells its own check why: the model's fault, or the money's
+    return head + f"NOTHING WRITTEN in {took:.1f} s ({why}" + ("; the key's own limit, or this month's even share so far, is spent" if why == "money" and not told else "") + (": " + told if told else "") + ")"
 
 class Out(list):
     """The lines, each printed the moment it is there where emit is given (a check cut off by its time limit still leaves what it saw)."""

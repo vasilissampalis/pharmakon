@@ -2277,7 +2277,14 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
     - **Seen working on the live site.** The publishing's check (`scripts/auto/live_check.py`) now asks the live server for a
       real short answer to one question of ours a day, in turn, and writes what came back. Its first run with the key in
       place (1 December, 10:57 UTC, "can kava damage the liver"): the key, the money check, the official page, the writer and
-      the gates all worked, and the gates refused the first sentence, so nothing was shown: the strict way, as built.
+      the gates all worked, and the gates refused the first sentence, so nothing was shown: the strict way, as built. After
+      2.32.0 was published (11:20 UTC) the check found the writer's call itself failing: "NOTHING WRITTEN in 15.3 s
+      (writer)", for both questions. The cause, reproduced in the tests: Cloudflare lets one request hold six connections at
+      once and queues the rest; the searches at Europe PMC, which was hanging (two or three askings each), held them all, and
+      the writer's call waited behind them until its own twelve seconds were up. It had been so since 2.30, whenever Europe
+      PMC hung. Site 2.32.1: the searches still out are stopped the moment the answer goes on to its writer (`findPapers`,
+      `stop`; the page's own search is its own), with a test that fails without it; and the server tells its own check why
+      nothing was written.
     - **And the start page** (12:59; his words: "It's not 30 drugs now they update all the time cut the number"): "All drugs",
       with no number, there, on the page that is not found, and in the line of a search with no match.
 
