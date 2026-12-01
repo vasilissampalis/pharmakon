@@ -2168,6 +2168,13 @@ def make(item, found, chat, enc, models, fulltext=None, crossref=None, ex=None, 
                 if p["part"] in lines_bad: keep_dropped(attempt + 1, p, "a rule: " + "; ".join(w for q, w in bad if q == p["part"]))
             draft["parts"] = [p for p in draft["parts"] if p["part"] not in lines_bad]          # (lane 4) the line goes, the answer stays
             rec["gates"]["rules"] = f"{len(lines_bad)} How-do-we-know line(s) left out for a rule (" + "; ".join(f"{p}: {w}" for p, w in bad)[:300] + ")"; bad = []
+        # (1 December 2026, 21:00 Athens, decision 58) every line of How only says again what the short answer says (an answer from one or two official pages, whose
+        # findings the short answer has used up: the senior author's question on cannabis and the brain fell three times so). The lines stay in the record, marked,
+        # and are never shown (site/build.js hides a line so marked, as it hides any line that repeats the short answer); the answer is not thrown away for them
+        if bad and all(q.startswith("how") and (w.startswith("it repeats") or w.startswith("it adds nothing")) for q, w in bad):
+            for p in draft["parts"]:
+                if p["part"] in lines_bad: p["hidden"] = "it says again what the short answer says"
+            rec["gates"]["rules"] = f"{len(lines_bad)} How-do-we-know line(s) say only what the short answer says: kept in the record, never shown"; bad = []
         if bad:
             rec["gates"]["rules"] = "broken at try " + str(attempt + 1) + ": " + "; ".join(f"{p}: {w}" for p, w in bad); fix = "; ".join(f"in {p}: {w}" + (" (write “people who use it”, with the drug's name where it helps, even where the source says “users”)" if "not person-first" in w else "") for p, w in bad)
             keep_try(attempt + 1, draft["parts"], {q: "a rule: " + "; ".join(w for q2, w in bad if q2 == q) for q, _ in bad}, "a rule was broken: written again"); draft = None; continue

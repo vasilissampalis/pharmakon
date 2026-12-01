@@ -338,7 +338,8 @@ const AUTO_SHOWN = (() => {
       const nm = (a.sources || []).map(x => ({ short: x.short, name: x.name })), pl = t => { const w = String(t || "").trim(); try { return PLAIN.plainText(w, nm, null) || w; } catch (e) { return w; } };
       const sh = pl(((a.parts || []).find(p => p.part === "short") || {}).text || "");
       // (and a line that rests on nothing but what kind of source it is, a D item: "A review of ... research examined its properties" taught nothing)
-      const again = (a.parts || []).filter(p => /^how\d+$/.test(p.part) && ((sh && run(pl(p.text), sh) >= 8) || ((p.uses || []).length && p.uses.every(u => /^D[A-Z]$/.test(String(u))))));
+      // (2.33.2) and a line the lane marked as saying only what the short answer says (scripts/auto/lane.py, "hidden"): never shown
+      const again = (a.parts || []).filter(p => /^how\d+$/.test(p.part) && (!!p.hidden || (sh && run(pl(p.text), sh) >= 8) || ((p.uses || []).length && p.uses.every(u => /^D[A-Z]$/.test(String(u))))));
       // (the same evening, after his "never be repeated again") the lane's own rules for what it writes now (scripts/auto/lane.py: JARGON, adds_nothing), applied to
       // what it wrote before: a line with a technical word not explained in brackets, or whose words are four fifths the short answer's or an earlier line's
       const JARGON = /\b(?:attenuat\w*|circuitry|subjective(?:ly)?|statistically\s+significant\w*|placebo-controlled|efficac\w*|anxiolytic\w*|anticonvuls\w*|lipophilic\w*|pharmacokinetic\w*|pharmacodynamic\w*|non-?competitive|agonis\w*|antagonis\w*|metabolites?|neurophysiolog\w*|sympathetic\s+activity|vasoconstrict\w*|hepatotox\w*|nephrotox\w*|cardiotox\w*|dopaminergic|serotonergic|noradrenergic|glutamatergic|gabaergic|mesolimbic|catecholamin\w*|reuptake|hyperactivation|autobiographical|micromolar|in\s+vitro|in\s+vivo|comorbid\w*|a?etiolog\w*|sequelae|incentive\s+motivation|hedonic|psychotomimetic|sympathomimetic|analgesic\w*)\b/gi;
