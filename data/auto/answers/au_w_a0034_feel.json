@@ -17,30 +17,41 @@
  "made": {
   "on": "2026-12-01",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "openrouter:anthropic/claude-haiku-5.5",
-   "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "gemini:gemma-4-31b-it",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "46701455174",
-  "read_seconds": 13,
+  "run": "46742823900",
+  "read_by": {
+   "gemini-3.5-flash-lite": 1,
+   "gpt-oss-20b": 1
+  },
+  "read_seconds": 7,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 42
+  "seconds": 139
  },
- "status": "none",
- "why": "no draft passed: broken at try 3: but: words that are not person-first (“users”); how1: it repeats 8 words of the short answer (“unsteady walking loss of consciousness hallucinations and seizures”): each line of How adds something the short answer does not already say",
+ "status": "published",
+ "why": "passed every gate",
  "gates": {
-  "read": "4 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 1 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "rules": "broken at try 3: but: words that are not person-first (“users”); how1: it repeats 8 words of the short answer (“unsteady walking loss of consciousness hallucinations and seizures”): each line of How adds something the short answer does not already say"
+  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 1 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.47, but 0.98, how1 0.98, how2 0.98, how3 0.75",
+  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash; 2 How-do-we-know line(s) dropped",
+  "rules": "broken at try 2: but: a vague phrase (“different compounds”): name what the items name (they say: however central nervous system remain insufficiently), or leave the line out; written again, then nothing against it",
+  "but": "the writer's But was not accepted (it is about something else than the short answer): the code wrote the But itself, from what this answer rests on",
+  "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
   {
@@ -95,40 +106,40 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "This narrative review synthesizes available clinical and toxicological evidence on A. muscaria and its reported adverse health outcomes.",
-    "text": "a narrative review of clinical and toxicological evidence on Amanita muscaria"
+    "text": "a narrative review on Amanita muscaria synthesizing clinical and toxicological evidence and reported adverse health outcomes"
    },
    "findings": [
     {
-     "passage": 14,
+     "passage": 13,
      "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
-     "quote": "symptoms appeared within 30–180 min and mainly involved disorders of the central nervous system, such as ataxia, disturbances of consciousness, hallucinations, and seizures.",
-     "text": "Symptoms appear within 30 to 180 minutes and mainly involve central nervous system disorders such as ataxia, disturbances of consciousness, hallucinations, and seizures.",
+     "quote": "symptoms typically appeared within 30 min to 2 h after ingestion and included, among others, vomiting, hallucinations, psychomotor agitation, and depression of the central nervous system.",
+     "text": "Symptoms typically appeared within 30 min to 2 h after ingestion and included vomiting, hallucinations, psychomotor agitation, and depression of the central nervous system.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 11,
-     "where": "Chemical composition and pharmacological mechanisms of Amanita muscaria",
-     "quote": "muscimol primarily exerts inhibitory GABAergic effects associated with sedation, alter",
-     "text": "Muscimol primarily exerts inhibitory GABAergic effects associated with sedation.",
+     "passage": 14,
+     "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
+     "quote": "Visual and auditory hallucinations occurred in four of them, and one person lost consciousness.",
+     "text": "Visual and auditory hallucinations occurred in four individuals who consumed dried fruiting bodies, and one person lost consciousness.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 11,
-     "where": "Chemical composition and pharmacological mechanisms of Amanita muscaria",
-     "quote": "ibotenic acid acts predominantly as an excitatory glutamatergic agonist contributing to neuroexcitation, agitation, perceptual disturbances, and toxic effects",
-     "text": "Ibotenic acid acts as an excitatory glutamatergic agonist contributing to neuroexcitation, agitation, perceptual disturbances, and toxic effects.",
+     "passage": 16,
+     "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
+     "quote": "The most commonly reported adverse effects among women were headaches, whereas among men they included nausea, vomiting, headaches, and somnolence.",
+     "text": "The most commonly reported adverse effects among women were headaches, whereas among men they included nausea, vomiting, headaches, and somnolence.",
      "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 16,
-     "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
-     "quote": "These findings should be interpreted cautiously, as they were based on self-reported data derived from social media users and were not validated in controlled clinical settings.",
-     "text": "Findings based on self-reported data from social media users have not been validated in controlled clinical settings.",
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "despite limited clinical evidence and established toxicity risks.",
+     "text": "There is limited clinical evidence and established toxicity risks.",
      "id": "L1",
      "second_hand": ""
     }
@@ -188,16 +199,32 @@
    "design": {
     "passage": 2,
     "where": "Abstract",
-    "quote": "Four cases of Amanita muscaria consumption and subsequent intoxication have been documented in Lithuania in 2023. To further investigate this topic, a systematic search was conducted using the PubMed database",
-    "text": "a research paper analyzing documented cases and literature regarding Amanita muscaria consumption"
+    "quote": "Four cases of Amanita muscaria consumption and subsequent intoxication have been documented in Lithuania in 2023.",
+    "text": "Case report study of Amanita muscaria intoxication"
    },
    "findings": [
     {
      "passage": 11,
      "where": "Discussion",
-     "quote": "muscimol mimics the inhibitory effects of GABAA, resulting in euphoria, dizziness, heightened sensory perception, coordination impairment, and visual hallucinations.",
-     "text": "Muscimol mimics the inhibitory effects of GABAA, which results in euphoria, dizziness, heightened sensory perception, coordination impairment, and visual hallucinations.",
+     "quote": "By acting on the cerebral cortex, thalamus, hippocampus, and cerebellum, muscimol mimics the inhibitory effects of GABAA, resulting in euphoria, dizziness, heightened sensory perception, coordination impairment, and visual hallucinations.",
+     "text": "People who use Amanita muscaria experience euphoria, dizziness, heightened sensory perception, coordination impairment, and visual hallucinations.",
      "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 11,
+     "where": "Discussion",
+     "quote": "Proper preparation methods, such as drying or heating, facilitate the decarboxylation of ibotenic acid into muscimol, thereby reducing toxicity while preserving psychoactive effects.",
+     "text": "Drying or heating Amanita muscaria reduces toxicity by converting ibotenic acid into muscimol while preserving its psychoactive effects.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 11,
+     "where": "Discussion",
+     "quote": "The psychoactive effects of Amanita muscaria are primarily attributed to muscimol, a highly selective agonist of ionotropic GABAA receptors.",
+     "text": "The primary psychoactive effect of Amanita muscaria is due to muscimol acting as a selective agonist of ionotropic GABAA receptors.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
@@ -205,8 +232,8 @@
     {
      "passage": 11,
      "where": "Discussion",
-     "quote": "Several bioactive compounds have been identified in Amanita muscaria, including muscarone, choline, acetylcholine, betaine, muscarine, hyoscyamine, atropine, scopolamine, and bufotenine. However, their combined effects on the central nervous system remain insufficiently understood.",
-     "text": "The combined effects of several identified bioactive compounds in Amanita muscaria on the central nervous system are not sufficiently understood.",
+     "quote": "However, their combined effects on the central nervous system remain insufficiently understood.",
+     "text": "The combined effects of the various bioactive compounds in Amanita muscaria on the central nervous system are not yet fully understood.",
      "id": "L2",
      "second_hand": ""
     }
@@ -214,12 +241,89 @@
    "tag": "B"
   }
  ],
- "parts": [],
- "complete": false,
- "missing": "duration of effects",
+ "parts": [
+  {
+   "part": "short",
+   "text": "People report euphoria, dizziness, and heightened senses. Some see or hear things that are not there, and one person lost consciousness.",
+   "uses": [
+    "F4",
+    "F2"
+   ],
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "savickait_2025",
+     "where": "Discussion",
+     "quote": "By acting on the cerebral cortex, thalamus, hippocampus, and cerebellum, muscimol mimics the inhibitory effects of GABAA, resulting in euphoria, dizziness, heightened sensory perception, coordination impairment, and visual hallucinations.",
+     "sha": "0f916a019dff4410"
+    },
+    {
+     "label": "F2",
+     "ref": "ordak_2026",
+     "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
+     "quote": "Visual and auditory hallucinations occurred in four of them, and one person lost consciousness.",
+     "sha": "03641aa053e04803"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "This rests on 1 review and 1 case report.",
+   "uses": [
+    "DA",
+    "DB"
+   ],
+   "fixed": true,
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "ordak_2026",
+     "where": "Abstract",
+     "quote": "This narrative review synthesizes available clinical and toxicological evidence on A. muscaria and its reported adverse health outcomes.",
+     "sha": "2866adbdd4ef80a7"
+    },
+    {
+     "label": "DB",
+     "ref": "savickait_2025",
+     "where": "Abstract",
+     "quote": "Four cases of Amanita muscaria consumption and subsequent intoxication have been documented in Lithuania in 2023.",
+     "sha": "70979a68a8da48e8"
+    }
+   ]
+  },
+  {
+   "part": "how1",
+   "text": "Symptoms typically appeared within 30 minutes to 2 hours after eating the mushroom.",
+   "uses": [
+    "F1"
+   ],
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "ordak_2026",
+     "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
+     "quote": "symptoms typically appeared within 30 min to 2 h after ingestion and included, among others, vomiting, hallucinations, psychomotor agitation, and depression of the central nervous system.",
+     "sha": "63f7c7d84e8a2436"
+    }
+   ],
+   "quote": "symptoms typically appeared within 30 min to 2 h after ingestion and included",
+   "quote_ref": "ordak_2026"
+  }
+ ],
+ "complete": true,
+ "missing": "",
  "wanted": [],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-12-01",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: broken at try 3: but: words that are not person-first (“users”); how1: it repeats 8 words of the short answer (“unsteady walking loss of consciousness hallucinations and seizures”): each line of How adds something the short answer does not already say",
+   "short": "",
+   "complete": false
+  }
+ ],
  "facet": {
   "of": "w_a0034",
   "part": "feel"
@@ -231,101 +335,111 @@
    "kind": "review",
    "at": "10.3389/fphar.2026.1838212",
    "kept": 3,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "There is limited clinical evidence regarding the effects of Amanita muscaria.",
-     "quote": "despite limited clinical evidence and established toxicity risks.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Emerging Risks of Amanita Muscaria: Case Reports on Increasing Consumption and Health Risks",
    "read": "full",
    "kind": "other",
    "at": "10.15388/amed.2025.32.1.23",
-   "kept": 1,
+   "kept": 3,
    "thrown": []
   }
  ],
  "plan": {
   "short": [
    "F4",
-   "F1",
    "F2",
-   "F3"
+   "F1"
   ],
   "direct": "",
   "but": [
-   "L1"
+   "L2"
   ],
   "how": [
    [
     "DA",
     "F1",
-    "F2",
-    "F3"
+    "F2"
    ],
    [
     "DB",
     "F4"
    ]
   ],
-  "unanswered": "duration of effects"
+  "unanswered": "duration and intensity of effects"
+ },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.4725,
+   "but": 0.982,
+   "how1": 0.9753,
+   "how2": 0.9843,
+   "how3": 0.7483
+  },
+  "scores_quotes_alone": {
+   "short": 0.4015,
+   "but": 0.8681,
+   "how1": 0.7538,
+   "how2": 0.127,
+   "how3": 0.6975
+  }
  },
  "tries": [
   {
    "try": 1,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "It can bring a sense of euphoria, dizziness, sharper senses, and seeing things that are not there. Symptoms appear within 30 to 180 minutes, and the substance muscimol can cause sleepiness.",
+     "text": "People report feeling euphoric, dizzy, and more sensitive to their senses. They may see or hear things that are not there, and feel unsteady on their feet.",
      "rests_on": [
       {
        "label": "F4",
        "ref": "savickait_2025",
        "where": "Discussion",
-       "quote": "muscimol mimics the inhibitory effects of GABAA, resulting in euphoria, dizziness, heightened sensory perception, coordination impairment, and visual hallucinations.",
+       "quote": "By acting on the cerebral cortex, thalamus, hippocampus, and cerebellum, muscimol mimics the inhibitory effects of GABAA, resulting in euphoria, dizziness, heightened sensory perception, coordination impairment, and visual hallucinations.",
        "sha": "0f916a019dff4410"
+      },
+      {
+       "label": "F2",
+       "ref": "ordak_2026",
+       "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
+       "quote": "Visual and auditory hallucinations occurred in four of them, and one person lost consciousness.",
+       "sha": "03641aa053e04803"
       },
       {
        "label": "F1",
        "ref": "ordak_2026",
        "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
-       "quote": "symptoms appeared within 30–180 min and mainly involved disorders of the central nervous system, such as ataxia, disturbances of consciousness, hallucinations, and seizures.",
-       "sha": "03641aa053e04803"
-      },
-      {
-       "label": "F2",
-       "ref": "ordak_2026",
-       "where": "Chemical composition and pharmacological mechanisms of Amanita muscaria",
-       "quote": "muscimol primarily exerts inhibitory GABAergic effects associated with sedation, alter",
-       "sha": "b6e3f80f0b286158"
+       "quote": "symptoms typically appeared within 30 min to 2 h after ingestion and included, among others, vomiting, hallucinations, psychomotor agitation, and depression of the central nervous system.",
+       "sha": "63f7c7d84e8a2436"
       }
      ],
      "ok": true
     },
     {
      "part": "but",
-     "text": "These reports come from social media users describing their own experiences, and they have not been checked in controlled clinical settings.",
+     "text": "The combined effects of the mushroom's compounds on the brain are not yet fully understood.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "ordak_2026",
-       "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
-       "quote": "These findings should be interpreted cautiously, as they were based on self-reported data derived from social media users and were not validated in controlled clinical settings.",
-       "sha": "702922ed9d4a72d7"
+       "label": "L2",
+       "ref": "savickait_2025",
+       "where": "Discussion",
+       "quote": "However, their combined effects on the central nervous system remain insufficiently understood.",
+       "sha": "0f916a019dff4410"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“users”)"
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (Sentence 1 directly describes the subjective effects asked for, so it answers the question. Sentence 2 discusses uncertainty about combined compound effects, which does not limit or qualify the specific experiential description in sentence )"
     },
     {
      "part": "how1",
-     "text": "Symptoms appeared within 30 to 180 minutes and mainly involved unsteady walking, a clouded or lost state of consciousness, hallucinations, and seizures. Muscimol mainly causes sleepiness, while ibotenic acid causes agitation and changed perceptions.",
+     "text": "In reported cases, symptoms like vomiting, hallucinations, and agitation typically appeared within 30 minutes to 2 hours after eating the mushroom.",
      "rests_on": [
       {
        "label": "DA",
@@ -338,46 +452,55 @@
        "label": "F1",
        "ref": "ordak_2026",
        "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
-       "quote": "symptoms appeared within 30–180 min and mainly involved disorders of the central nervous system, such as ataxia, disturbances of consciousness, hallucinations, and seizures.",
-       "sha": "03641aa053e04803"
-      },
-      {
-       "label": "F2",
-       "ref": "ordak_2026",
-       "where": "Chemical composition and pharmacological mechanisms of Amanita muscaria",
-       "quote": "muscimol primarily exerts inhibitory GABAergic effects associated with sedation, alter",
-       "sha": "b6e3f80f0b286158"
-      },
-      {
-       "label": "F3",
-       "ref": "ordak_2026",
-       "where": "Chemical composition and pharmacological mechanisms of Amanita muscaria",
-       "quote": "ibotenic acid acts predominantly as an excitatory glutamatergic agonist contributing to neuroexcitation, agitation, perceptual disturbances, and toxic effects",
-       "sha": "b6e3f80f0b286158"
+       "quote": "symptoms typically appeared within 30 min to 2 h after ingestion and included, among others, vomiting, hallucinations, psychomotor agitation, and depression of the central nervous system.",
+       "sha": "63f7c7d84e8a2436"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "Case reports describe euphoria, dizziness, heightened sensory perception, poor coordination, and visual hallucinations from muscimol.",
+     "text": "Four people who ate dried mushrooms saw and heard things that were not there, and one person lost consciousness.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "ordak_2026",
+       "where": "Abstract",
+       "quote": "This narrative review synthesizes available clinical and toxicological evidence on A. muscaria and its reported adverse health outcomes.",
+       "sha": "2866adbdd4ef80a7"
+      },
+      {
+       "label": "F2",
+       "ref": "ordak_2026",
+       "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
+       "quote": "Visual and auditory hallucinations occurred in four of them, and one person lost consciousness.",
+       "sha": "03641aa053e04803"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "In four cases in Lithuania, people felt euphoric, dizzy, and had heightened senses, poor coordination, and visual hallucinations.",
      "rests_on": [
       {
        "label": "DB",
        "ref": "savickait_2025",
        "where": "Abstract",
-       "quote": "Four cases of Amanita muscaria consumption and subsequent intoxication have been documented in Lithuania in 2023. To further investigate this topic, a systematic search was conducted using the PubMed database",
+       "quote": "Four cases of Amanita muscaria consumption and subsequent intoxication have been documented in Lithuania in 2023.",
        "sha": "70979a68a8da48e8"
       },
       {
        "label": "F4",
        "ref": "savickait_2025",
        "where": "Discussion",
-       "quote": "muscimol mimics the inhibitory effects of GABAA, resulting in euphoria, dizziness, heightened sensory perception, coordination impairment, and visual hallucinations.",
+       "quote": "By acting on the cerebral cortex, thalamus, hippocampus, and cerebellum, muscimol mimics the inhibitory effects of GABAA, resulting in euphoria, dizziness, heightened sensory perception, coordination impairment, and visual hallucinations.",
        "sha": "0f916a019dff4410"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "Passages describe general psychoactive effects but do not state that the four Lithuanian cases specifically experienced euphoria, dizziness, heightened senses, coordination impairment, and visual hallucinations."
     }
    ]
   },
@@ -387,58 +510,44 @@
    "parts": [
     {
      "part": "short",
-     "text": "Amanita muscaria can cause euphoria, dizziness, sharper senses, seeing things that are not there, and poor coordination. Symptoms can start 30 to 180 minutes after taking it and can include sleepiness and agitation.",
+     "text": "People report feeling euphoric, dizzy, and more sensitive to their senses. They may see or hear things that are not there, and feel unsteady on their feet.",
      "rests_on": [
       {
        "label": "F4",
        "ref": "savickait_2025",
        "where": "Discussion",
-       "quote": "muscimol mimics the inhibitory effects of GABAA, resulting in euphoria, dizziness, heightened sensory perception, coordination impairment, and visual hallucinations.",
+       "quote": "By acting on the cerebral cortex, thalamus, hippocampus, and cerebellum, muscimol mimics the inhibitory effects of GABAA, resulting in euphoria, dizziness, heightened sensory perception, coordination impairment, and visual hallucinations.",
        "sha": "0f916a019dff4410"
-      },
-      {
-       "label": "F1",
-       "ref": "ordak_2026",
-       "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
-       "quote": "symptoms appeared within 30–180 min and mainly involved disorders of the central nervous system, such as ataxia, disturbances of consciousness, hallucinations, and seizures.",
-       "sha": "03641aa053e04803"
       },
       {
        "label": "F2",
        "ref": "ordak_2026",
-       "where": "Chemical composition and pharmacological mechanisms of Amanita muscaria",
-       "quote": "muscimol primarily exerts inhibitory GABAergic effects associated with sedation, alter",
-       "sha": "b6e3f80f0b286158"
-      },
-      {
-       "label": "F3",
-       "ref": "ordak_2026",
-       "where": "Chemical composition and pharmacological mechanisms of Amanita muscaria",
-       "quote": "ibotenic acid acts predominantly as an excitatory glutamatergic agonist contributing to neuroexcitation, agitation, perceptual disturbances, and toxic effects",
-       "sha": "b6e3f80f0b286158"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: timing between uses (“180 minutes after taking”)"
-    },
-    {
-     "part": "but",
-     "text": "These descriptions come from self-reported accounts by people who use it on social media, which were not checked in controlled clinical settings.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "ordak_2026",
        "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
-       "quote": "These findings should be interpreted cautiously, as they were based on self-reported data derived from social media users and were not validated in controlled clinical settings.",
-       "sha": "702922ed9d4a72d7"
+       "quote": "Visual and auditory hallucinations occurred in four of them, and one person lost consciousness.",
+       "sha": "03641aa053e04803"
       }
      ],
      "ok": true
     },
     {
+     "part": "but",
+     "text": "The combined effects of the mushroom's different compounds on the brain are not yet fully understood.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "savickait_2025",
+       "where": "Discussion",
+       "quote": "However, their combined effects on the central nervous system remain insufficiently understood.",
+       "sha": "0f916a019dff4410"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a vague phrase (“different compounds”): name what the items name (they say: however central nervous system remain insufficiently), or leave the line out"
+    },
+    {
      "part": "how1",
-     "text": "The review's clinical evidence says the main effects are on the brain and nerves: loss of balance, disturbed consciousness, hallucinations and seizures.",
+     "text": "In reported cases, symptoms like vomiting, hallucinations, and agitation typically appeared within 30 minutes to 2 hours after eating the mushroom.",
      "rests_on": [
       {
        "label": "DA",
@@ -451,171 +560,42 @@
        "label": "F1",
        "ref": "ordak_2026",
        "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
-       "quote": "symptoms appeared within 30–180 min and mainly involved disorders of the central nervous system, such as ataxia, disturbances of consciousness, hallucinations, and seizures.",
-       "sha": "03641aa053e04803"
+       "quote": "symptoms typically appeared within 30 min to 2 h after ingestion and included, among others, vomiting, hallucinations, psychomotor agitation, and depression of the central nervous system.",
+       "sha": "63f7c7d84e8a2436"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "Muscimol, one of its chemicals, calms the brain and is linked to sleepiness, while ibotenic acid excites nerve cells, causing agitation and changes in perception.",
+     "text": "Four people who ate dried mushrooms saw and heard things that were not there, and one person lost consciousness.",
      "rests_on": [
-      {
-       "label": "DA",
-       "ref": "ordak_2026",
-       "where": "Abstract",
-       "quote": "This narrative review synthesizes available clinical and toxicological evidence on A. muscaria and its reported adverse health outcomes.",
-       "sha": "2866adbdd4ef80a7"
-      },
       {
        "label": "F2",
        "ref": "ordak_2026",
-       "where": "Chemical composition and pharmacological mechanisms of Amanita muscaria",
-       "quote": "muscimol primarily exerts inhibitory GABAergic effects associated with sedation, alter",
-       "sha": "b6e3f80f0b286158"
-      },
-      {
-       "label": "F3",
-       "ref": "ordak_2026",
-       "where": "Chemical composition and pharmacological mechanisms of Amanita muscaria",
-       "quote": "ibotenic acid acts predominantly as an excitatory glutamatergic agonist contributing to neuroexcitation, agitation, perceptual disturbances, and toxic effects",
-       "sha": "b6e3f80f0b286158"
+       "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
+       "quote": "Visual and auditory hallucinations occurred in four of them, and one person lost consciousness.",
+       "sha": "03641aa053e04803"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "Muscimol is reported to cause euphoria, dizziness, heightened senses, poor coordination and visual hallucinations, in the four documented cases from Lithuania in 2023 and the literature reviewed.",
+     "text": "In four cases in Lithuania, people who used the mushroom felt euphoric, dizzy, and had trouble coordinating their movements.",
      "rests_on": [
       {
        "label": "DB",
        "ref": "savickait_2025",
        "where": "Abstract",
-       "quote": "Four cases of Amanita muscaria consumption and subsequent intoxication have been documented in Lithuania in 2023. To further investigate this topic, a systematic search was conducted using the PubMed database",
+       "quote": "Four cases of Amanita muscaria consumption and subsequent intoxication have been documented in Lithuania in 2023.",
        "sha": "70979a68a8da48e8"
       },
       {
        "label": "F4",
        "ref": "savickait_2025",
        "where": "Discussion",
-       "quote": "muscimol mimics the inhibitory effects of GABAA, resulting in euphoria, dizziness, heightened sensory perception, coordination impairment, and visual hallucinations.",
-       "sha": "0f916a019dff4410"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Amanita muscaria can bring a sense of euphoria, dizziness, sharper senses, poor coordination and seeing things that are not there. In poisoning cases, the main effects were unsteady walking, loss of consciousness, hallucinations and seizures.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "savickait_2025",
-       "where": "Discussion",
-       "quote": "muscimol mimics the inhibitory effects of GABAA, resulting in euphoria, dizziness, heightened sensory perception, coordination impairment, and visual hallucinations.",
-       "sha": "0f916a019dff4410"
-      },
-      {
-       "label": "F1",
-       "ref": "ordak_2026",
-       "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
-       "quote": "symptoms appeared within 30–180 min and mainly involved disorders of the central nervous system, such as ataxia, disturbances of consciousness, hallucinations, and seizures.",
-       "sha": "03641aa053e04803"
-      },
-      {
-       "label": "F2",
-       "ref": "ordak_2026",
-       "where": "Chemical composition and pharmacological mechanisms of Amanita muscaria",
-       "quote": "muscimol primarily exerts inhibitory GABAergic effects associated with sedation, alter",
-       "sha": "b6e3f80f0b286158"
-      },
-      {
-       "label": "F3",
-       "ref": "ordak_2026",
-       "where": "Chemical composition and pharmacological mechanisms of Amanita muscaria",
-       "quote": "ibotenic acid acts predominantly as an excitatory glutamatergic agonist contributing to neuroexcitation, agitation, perceptual disturbances, and toxic effects",
-       "sha": "b6e3f80f0b286158"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "Much of this comes from self-reports by social media users, which have not been checked in controlled clinical settings.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "ordak_2026",
-       "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
-       "quote": "These findings should be interpreted cautiously, as they were based on self-reported data derived from social media users and were not validated in controlled clinical settings.",
-       "sha": "702922ed9d4a72d7"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“users”)"
-    },
-    {
-     "part": "how1",
-     "text": "In a review of clinical and poisoning reports, the main effects were on the brain: unsteady walking, loss of consciousness, hallucinations and seizures. Muscimol calms the brain and causes sedation, while ibotenic acid over-excites it, causing agitation and distorted perception.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "ordak_2026",
-       "where": "Abstract",
-       "quote": "This narrative review synthesizes available clinical and toxicological evidence on A. muscaria and its reported adverse health outcomes.",
-       "sha": "2866adbdd4ef80a7"
-      },
-      {
-       "label": "F1",
-       "ref": "ordak_2026",
-       "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
-       "quote": "symptoms appeared within 30–180 min and mainly involved disorders of the central nervous system, such as ataxia, disturbances of consciousness, hallucinations, and seizures.",
-       "sha": "03641aa053e04803"
-      },
-      {
-       "label": "F2",
-       "ref": "ordak_2026",
-       "where": "Chemical composition and pharmacological mechanisms of Amanita muscaria",
-       "quote": "muscimol primarily exerts inhibitory GABAergic effects associated with sedation, alter",
-       "sha": "b6e3f80f0b286158"
-      },
-      {
-       "label": "F3",
-       "ref": "ordak_2026",
-       "where": "Chemical composition and pharmacological mechanisms of Amanita muscaria",
-       "quote": "ibotenic acid acts predominantly as an excitatory glutamatergic agonist contributing to neuroexcitation, agitation, perceptual disturbances, and toxic effects",
-       "sha": "b6e3f80f0b286158"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it repeats 8 words of the short answer (“unsteady walking loss of consciousness hallucinations and seizures”): each line of How adds something the short answer does not already say"
-    },
-    {
-     "part": "how2",
-     "text": "In documented cases and published literature, muscimol was reported to cause euphoria, dizziness, heightened sensory perception, poor coordination and visual hallucinations.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "savickait_2025",
-       "where": "Abstract",
-       "quote": "Four cases of Amanita muscaria consumption and subsequent intoxication have been documented in Lithuania in 2023. To further investigate this topic, a systematic search was conducted using the PubMed database",
-       "sha": "70979a68a8da48e8"
-      },
-      {
-       "label": "F4",
-       "ref": "savickait_2025",
-       "where": "Discussion",
-       "quote": "muscimol mimics the inhibitory effects of GABAA, resulting in euphoria, dizziness, heightened sensory perception, coordination impairment, and visual hallucinations.",
+       "quote": "By acting on the cerebral cortex, thalamus, hippocampus, and cerebellum, muscimol mimics the inhibitory effects of GABAA, resulting in euphoria, dizziness, heightened sensory perception, coordination impairment, and visual hallucinations.",
        "sha": "0f916a019dff4410"
       }
      ],
@@ -624,6 +604,67 @@
    ]
   }
  ],
+ "dropped": [
+  {
+   "try": 3,
+   "part": "but",
+   "text": "The combined effects of the mushroom's compounds on the central nervous system are not yet fully understood.",
+   "rests_on": [
+    {
+     "label": "L2",
+     "ref": "savickait_2025",
+     "where": "Discussion",
+     "quote": "However, their combined effects on the central nervous system remain insufficiently understood.",
+     "sha": "0f916a019dff4410"
+    }
+   ],
+   "by": "the second reader",
+   "said": "it is about something else than the short answer"
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "Four people who ate dried mushrooms had visual and auditory hallucinations; one lost consciousness.",
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "ordak_2026",
+     "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
+     "quote": "Visual and auditory hallucinations occurred in four of them, and one person lost consciousness.",
+     "sha": "03641aa053e04803"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage reports five individuals consumed dried mushrooms, with four experiencing hallucinations; the sentence states four people ate dried mushrooms and had hallucinations, creating a mismatch in numbers."
+  },
+  {
+   "try": 3,
+   "part": "how3",
+   "text": "In four cases in Lithuania, people felt euphoria, dizziness, and had visual hallucinations.",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "savickait_2025",
+     "where": "Abstract",
+     "quote": "Four cases of Amanita muscaria consumption and subsequent intoxication have been documented in Lithuania in 2023.",
+     "sha": "70979a68a8da48e8"
+    },
+    {
+     "label": "F4",
+     "ref": "savickait_2025",
+     "where": "Discussion",
+     "quote": "By acting on the cerebral cortex, thalamus, hippocampus, and cerebellum, muscimol mimics the inhibitory effects of GABAA, resulting in euphoria, dizziness, heightened sensory perception, coordination impairment, and visual hallucinations.",
+     "sha": "0f916a019dff4410"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passages do not state that the four Lithuanian cases experienced euphoria, dizziness, or visual hallucinations; they only note the cases exist."
+  }
+ ],
+ "with_checked": {
+  "differs": [],
+  "same": []
+ },
  "place": {
   "home": "new:Amanita muscaria (fly agaric)",
   "also": [],
