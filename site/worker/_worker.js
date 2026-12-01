@@ -730,7 +730,7 @@ async function want(request, url, store) {
 // (the second exam: with this pair, the one writes and the other reads, 11 answers were given where the other way round gave 4, in 6 seconds against 9)
 export const AN = { writer: "openai/gpt-6-luna", checker: "anthropic/claude-haiku-5.5", max: { "anthropic/claude-haiku-5.5": [0.1, 0.5], "openai/gpt-6-luna": [0.1, 0.5], "openai/gpt-oss-120b": [0.1, 0.5],
     "anthropic/claude-sonnet-5.5": [2.0, 10.0], "openai/gpt-6-luna-pro": [0.1, 0.5] },   // (1 December 2026) the last two only for trials, until a trial shows them better
-  SRC_MS: 3200, SOON_MS: 1600, WRITE_MS: 12000, CHECK_MS: 10000, REPAIR_BY: 9000, PAGES: 5, PASSAGES: 12, UA: "Pharmakon/2.5 (https://pharmakon.world; mailto:contact@pharmakon.world) site/worker (an answer at once)" };
+  SRC_MS: 3200, SOON_MS: 1600, WRITE_MS: 12000, CHECK_MS: 10000, REPAIR_BY: 7000, WRITE_MS2: 6000, CHECK_MS2: 5000, PAGES: 5, PASSAGES: 12, UA: "Pharmakon/2.5 (https://pharmakon.world; mailto:contact@pharmakon.world) site/worker (an answer at once)" };
 // the official bodies whose pages may be read at once: host -> [the body's short name on a link, tier]. data/auto/official/sources.json without the bodies
 // that refused our reader (scripts/ux/worker_test.mjs holds the two lists together)
 export const AN_HOSTS = { "www.nhs.uk": ["NHS", 1], "www.talktofrank.com": ["FRANK", 1], "www.gov.uk": ["GOV.UK", 1], "www2.hse.ie": ["HSE (Ireland)", 1], "www.cdc.gov": ["CDC (US)", 1], "www.samhsa.gov": ["SAMHSA (US)", 1],
@@ -1064,15 +1064,15 @@ async function answer(request, url, env, ctx) {
   // lead to"; a warning for young people said of people). On only where AN_TRY2 is (a trial's arm says so) until its exam has been read.
   const shown = use.map((x, i) => "[P" + (i + 1) + "] (" + (refs[x.ri].k === "page" ? "an official page of " + refs[x.ri].chip + (x.head ? ", under the heading: " + x.head : "") : x.head) + ")\n" + x.text).join("\n\n");
   let usd = 0, wms = 0, cms = 0; const dropped = [];
-  const attempt = async fix => {
-    const w = await anAsk(env, env.AN_WRITER || AN.writer, AN_WRITER, "QUESTION: " + r.q + (kind ? "\n" + anFacetAsk(kind, broad.names) : "") + (fix ? "\n\nYOUR LAST ANSWER WAS NOT GIVEN. " + fix : "") + "\n\nPASSAGES:\n" + shown, 2200, AN.WRITE_MS);
+  const attempt = async (fix, wcap, ccap) => {
+    const w = await anAsk(env, env.AN_WRITER || AN.writer, AN_WRITER, "QUESTION: " + r.q + (kind ? "\n" + anFacetAsk(kind, broad.names) : "") + (fix ? "\n\nYOUR LAST ANSWER WAS NOT GIVEN. " + fix : "") + "\n\nPASSAGES:\n" + shown, 2200, wcap || AN.WRITE_MS);
     usd += w.usd || 0; spent = usd; wms += w.ms || 0; if (w.error) return { none: "writer", error: w.error, ms: w.ms };
     const all = (Array.isArray(w.out.sentences) ? w.out.sentences : []).slice(0, 5).map(s => ({ text: anPlain(clean(s && s.text)), p: (parseInt(s && s.p, 10) || 0) - 1, quote: clean(s && s.quote), f: kind && AN_FACETS.order.includes(String(s && s.f)) ? String(s.f) : "" })).filter(s => s.text && use[s.p]);
     // a sentence about the passages themselves ("the passages do not say whether ...") is no answer: it is left out before anything else, and the next sentence leads
     const kept = [], fell = [], drafts = all.filter(s => { if (!AN_META.test(s.text)) return true; dropped.push({ text: s.text, why: "it speaks of the passages, not of the drug", by: "code" }); return false; }).slice(0, 4);
     for (const s of drafts) { const why = anGate(s.text, s.quote, use[s.p].text, refs[use[s.p].ri].k) || (kept.length && anAgain(s.text, kept.map(k => k.text)) ? "it says again what a sentence before it says" : ""); if (why) { dropped.push({ text: s.text, why, by: "code" }); fell.push([s.text, why]); } else kept.push(s); }
     if (!kept.length || (drafts.length && kept[0] !== drafts[0])) return { none: drafts.length ? "gates" : "nothing written", fell, w };
-    const c = await anAsk(env, env.AN_CHECKER || AN.checker, AN_CHECKER, "QUESTION: " + r.q + "\n\n" + kept.map((s, i) => "SENTENCE " + (i + 1) + ": " + s.text + "\nPASSAGE " + (i + 1) + " (" + (refs[use[s.p].ri].k === "page" ? "an official page" : use[s.p].head) + "): " + use[s.p].text).join("\n\n"), 1600, AN.CHECK_MS);
+    const c = await anAsk(env, env.AN_CHECKER || AN.checker, AN_CHECKER, "QUESTION: " + r.q + "\n\n" + kept.map((s, i) => "SENTENCE " + (i + 1) + ": " + s.text + "\nPASSAGE " + (i + 1) + " (" + (refs[use[s.p].ri].k === "page" ? "an official page" : use[s.p].head) + "): " + use[s.p].text).join("\n\n"), 1600, ccap || AN.CHECK_MS);
     usd += c.usd || 0; spent = usd; cms += c.ms || 0; if (c.error) return { none: "reader", error: c.error, ms: c.ms, w };
     const verdict = new Map((Array.isArray(c.out.v) ? c.out.v : []).map(v => [parseInt(v && v.i, 10), v])), good = [];
     kept.forEach((s, i) => { const v = verdict.get(i + 1); if (v && v.ok === true) good.push(s); else { const why = clean(v && v.why).slice(0, 160) || "the second reader gave no verdict"; dropped.push({ text: s.text, why, by: "reader" }); fell.push([s.text, why]); } });
@@ -1083,7 +1083,8 @@ async function answer(request, url, env, ctx) {
   if (at.none && !at.error && (AN_TRY2.on || env.AN_TRY2 === "1") && at.none !== "nothing written" && (at.fell || []).length + (at.none === "not the question" ? 1 : 0) > 0 && Date.now() - began < AN.REPAIR_BY) {
     const fix = (at.fell.length ? "These sentences were refused: " + at.fell.slice(0, 3).map(([t, why]) => "“" + t + "” (" + why + ")").join("; ") + ". " : "") + (at.none === "not the question" ? "Your first sentence did not answer the QUESTION itself. " : "") +
       "Write the answer again: the first sentence answers the QUESTION itself; each sentence keeps its passage's own words for how often, how much and how sure, and for whom (young people, people who use it often); never copy more than 12 words in a row; the quote is copied exactly, letter for letter, from the passage.";
-    const second = await attempt(fix); tries = 2; if (!second.none || !second.error) at = second;
+    // (the second try has less time: the whole answer stays near fifteen seconds at the most; the live check of 19:04 gave one in 18.6)
+    const second = await attempt(fix, AN.WRITE_MS2, AN.CHECK_MS2); tries = 2; if (!second.none || !second.error) at = second;
   }
   if (at.error) return fin(Object.assign({ ok: true, none: at.none }, trial ? { notes: notes.concat(at.error), usd, tries } : check ? { why: String(at.error).slice(0, 120), ms: Date.now() - began, write_ms: wms, check_ms: cms } : {}));
   if (at.none) { const o = Object.assign({ ok: true, none: at.none }, at.none === "nothing written" ? more : {}, trial ? { notes, dropped, usd, ms: Date.now() - began, write_ms: wms, check_ms: cms, tries } : {}); return fin(o, found ? AN_KEEP_S.none : 0); }   // (kept only where the papers were back: a late source may change what can be written)
