@@ -919,6 +919,10 @@ def draft_of(out, labels):
     if not b["uses"]:
         refs = {labels[u].get("ref") for x in parts if x["part"] != "but" for u in x["uses"]} - {None}
         b["uses"] = [u for u in labels if u.startswith("D") and labels[u].get("ref") in refs]
+        # (1 December 2026, 21:15 Athens, decision 58) an answer from official pages alone has no D items (a page is not a study with a design): the But is set
+        # beside the items the short answer rests on, and read as every But is; where the readers do not accept it, the code writes the But itself. Until now the
+        # draft was thrown away: the senior author's question on cannabis and the brain fell so, three times in one run
+        if not b["uses"]: b["uses"] = list(dict.fromkeys(u for x in parts if x["part"] == "short" for u in x["uses"]))
         if not b["uses"]: return None, "but names no item it rests on"
         b["mended"] = "named no item: set beside what kind of study each source was"
     return {"parts": parts, "complete": out.get("complete") is True, "missing": re.sub(r"\s+", " ", str(out.get("missing") or "")).strip()[:160]}, ""
