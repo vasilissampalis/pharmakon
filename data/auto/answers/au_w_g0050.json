@@ -15,17 +15,22 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-23",
+  "on": "2026-12-01",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
+   "reader": "groq:openai/gpt-oss-20b",
    "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
    "checker": "@cf/openai/gpt-oss-120b",
-   "planner": "@cf/openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
    "team": "team B",
-   "reader_2": "groq:openai/gpt-oss-20b",
-   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "45089884083",
+  "run": "46656546092",
+  "read_by": {
+   "gemini-3.5-flash-lite": 4,
+   "gpt-oss-20b": 3,
+   "gemini-3.1-flash-lite": 1
+  },
   "read_seconds": 100,
   "from": {
    "papers": 2,
@@ -36,12 +41,11 @@
   "seconds": 100
  },
  "status": "none",
- "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (2 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
+ "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
  "gates": {
-  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gemini-3.5-flash-lite read from there",
   "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "4 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 1 single studies in people, 1 case report(s) (which do not count), 0 official page(s), 0 paper(s) read in summary only"
+  "read": "4 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 1 case report(s) (which do not count), 1 other paper(s), 0 official page(s), 0 paper(s) read in summary only"
  },
  "sources": [
   {
@@ -90,10 +94,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-23",
+     "verified_on": "2026-12-01",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-23"
+      "checked_on": "2026-12-01"
      }
     },
     "volume": "12",
@@ -107,7 +111,7 @@
    "journal": "Toxicology reports",
    "kind": "case",
    "people": false,
-   "near": 0.77,
+   "near": 0.774,
    "money": [
     "None",
     "The authors have no relevant conflicts of interest to disclose.",
@@ -116,41 +120,41 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "We present a fourteen-year-old female who was treated with urinary alkalinization alone following an intentional ingestion of 3800 mg (84.4 mg/kg) of phenobarbital tablets.",
-    "text": "Pharmacokinetic analysis of a phenobarbital overdose treated with urinary alkalinization alone in a fourteen-year-old female"
+    "quote": "Phenobarbital is a long-acting barbiturate used to treat alcohol withdrawal and epilepsy.",
+    "text": "Case report of a phenobarbital overdose treated with urinary alkalinization"
    },
    "findings": [
     {
      "passage": 7,
      "where": "Case description",
-     "quote": "Urine drugs of abuse screening performed approximately 10 h post ingestion using an enzyme-linked immunosorbent assay-based platform was preliminary positive for barbiturates",
-     "text": "Urine drugs of abuse screening performed approximately 10 h post ingestion was preliminary positive for barbiturates.",
+     "quote": "Urine drugs of abuse screening performed approximately 10 h post ingestion using an enzyme-linked immunosorbent assay-based platform was preliminary positive for barbiturates and negative for opiates, fentanyl, methadone, oxycodone, benzodiazepines, and cannabinoids.",
+     "text": "A drug test performed 10 hours after ingestion was positive for barbiturates.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 7,
-     "where": "Case description",
-     "quote": "Confirmatory testing using liquid chromatography/tandem mass spectrometry was positive for phenobarbital and negative for amobarbital, butabarbital, butalbital, pentobarbital, and secobarbital",
-     "text": "Confirmatory testing using liquid chromatography/tandem mass spectrometry was positive for phenobarbital and negative for amobarbital, butabarbital, butalbital, pentobarbital, and secobarbital.",
+     "passage": 10,
+     "where": "Pharmacokinetic analysis",
+     "quote": "The elimination half-life while undergoing urinary alkalinization was then derived. From these results, we calculated an elimination constant (k) of 0.008521/hour. Using the formula 0.693/k, we determined the elimination half-life during urinary alkalinization to be 81.3 h.",
+     "text": "The elimination half-life of phenobarbital during urinary alkalinization was 81.3 hours.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "The elimination half-life while undergoing urinary alkalinization was 81.3 h.",
-     "text": "The elimination half-life while undergoing urinary alkalinization was 81.3 h.",
+     "passage": 13,
+     "where": "Discussion",
+     "quote": "This value is nearly identical to the reported elimination half-life of 81.1 ± 14.6 h observed from the study of ten severely phenobarbital poisoned patients treated with urinary alkalinization alone.",
+     "text": "The elimination half-life of phenobarbital during urinary alkalinization is within the normal range of 81.1 ± 14.6 hours.",
      "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "Limited human data exist regarding use of urine alkalinization for the treatment of phenobarbital overdose.",
-     "text": "Limited human data exist regarding use of urine alkalinization for the treatment of phenobarbital overdose.",
+     "passage": 16,
+     "where": "Conclusion",
+     "quote": "However, our data do not show a clear relationship between increased excretion and decreased serum levels and elimination half-life.",
+     "text": "The study could not demonstrate that increased urinary excretion reduced serum phenobarbital levels or elimination half-life.",
      "id": "L1",
      "second_hand": ""
     }
@@ -212,10 +216,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-23",
+     "verified_on": "2026-12-01",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-23"
+      "checked_on": "2026-12-01"
      }
     },
     "volume": "37",
@@ -229,37 +233,23 @@
    "journal": "Journal of mass spectrometry and advances in the clinical lab",
    "kind": "other",
    "people": true,
-   "near": 0.584,
+   "near": 0.588,
    "money": [
     "The authors report there is no funding associated with the work featured in the article.",
     "The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper."
    ],
-   "design": {
-    "passage": 2,
-    "where": "Abstract",
-    "quote": "Definitive testing for 116 drugs and metabolites was performed on urine from 400 ED patients, with comparison to immunoassay drug screening.",
-    "text": "retrospective analysis of urine drug testing in emergency department patients"
-   },
+   "design": null,
    "findings": [
     {
      "passage": 29,
      "where": "Results and Discussion › Performance of drug detection by immunoassay",
      "quote": "Barbiturate and phencyclidine immunoassays had the lowest yield of true positive findings with the only phencyclidine positive case determined by definitive re-testing to be a false positive.",
-     "text": "Barbiturate and phencyclidine immunoassays had the lowest yield of true positive findings.",
+     "text": "Barbiturate and phencyclidine immunoassays had the lowest yield of true positive findings in the study.",
      "id": "F4",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 12,
-     "where": "Methods › Patient samples",
-     "quote": "The study protocol was reviewed and authorized by the Institutional Review Board of the Albany Medical College and did not include access to the study patients’ medical record.",
-     "text": "The study protocol did not include access to the study patients' medical record.",
-     "id": "L2",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "B"
   }
  ],
@@ -271,7 +261,7 @@
    "doi": "10.2174/1381612821666150331131009",
    "apa": "Ernst, B., Clark, G., & Grundmann, O. (2015). The physicochemical and pharmacokinetic relationships of barbiturates – from the past to the future. Current Pharmaceutical Design, 21(25), 3681–3691. https://doi.org/10.2174/1381612821666150331131009",
    "near": 0.726,
-   "why": "a review or meta-analysis; nearness to the question 0.73; cited 6 times; its full text is not open",
+   "why": "a review or meta-analysis; nearness to the question 0.73; cited 7 times; its full text is not open",
    "file": "ernst_2015_1381612821666150331131009.pdf"
   },
   {
@@ -285,7 +275,7 @@
    "doi": "10.3109/15563650.2010.550582",
    "apa": "Roberts, D. M., & Buckley, N. A. (2011). Enhanced elimination in acute barbiturate poisoning – a systematic review. Clinical Toxicology, 49(1), 2–12. https://doi.org/10.3109/15563650.2010.550582",
    "near": 0.606,
-   "why": "a review or meta-analysis in people; nearness to the question 0.61; cited 32 times; its full text is not open",
+   "why": "a review or meta-analysis in people; nearness to the question 0.61; cited 34 times; its full text is not open",
    "file": "roberts_2011_15563650_2010_550582.pdf"
   }
  ],
@@ -314,6 +304,14 @@
    "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-23",
+   "lane": 19,
+   "status": "none",
+   "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (2 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -323,6 +321,21 @@
    "kind": "case",
    "at": "10.1016/j.toxrep.2024.05.007",
    "kept": 3,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Urinary phenobarbital concentrations increased to 120 mcg/ml within 27 minutes of starting urinary alkalinization.",
+     "quote": "At 27 min after initiation, the urine phenobarbital concentration was 120 mcg/ml with a urine pH of 6.5 and a venous blood pH of 7.404.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
+  },
+  {
+   "title": "Assessment of Prenatal Psychoactive Drug Exposure Using the ASSIST Questionnaire, Immunochromatographic Screening, and GC-MS Confirmation in Meconium Samples",
+   "read": "full",
+   "kind": "other",
+   "at": "10.1002/bmc.70683",
+   "kept": 0,
    "thrown": []
   },
   {
@@ -331,15 +344,14 @@
    "kind": "other",
    "at": "10.1016/j.jmsacl.2025.04.008",
    "kept": 1,
-   "thrown": []
-  },
-  {
-   "title": "Pharmacokinetic Interactions of Clinical Interest Between Direct Oral Anticoagulants and Antiepileptic Drugs",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3389/fneur.2018.01067",
-   "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "a retrospective analysis of urine samples from 400 emergency department patients",
+     "quote": "This retrospective analysis of drug prevalence and polydrug use by ED patients demonstrates the applicability and clinical value of definitive drug testing.",
+     "why": "a number of the sentence is not in its quote"
+    }
+   ]
   },
   {
    "title": "Gamma-hydroxybutyrate abuse: pharmacology and poisoning and withdrawal management",
@@ -358,6 +370,14 @@
    "thrown": []
   },
   {
+   "title": "Pharmacokinetic Interactions of Clinical Interest Between Direct Oral Anticoagulants and Antiepileptic Drugs",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3389/fneur.2018.01067",
+   "kept": 0,
+   "thrown": []
+  },
+  {
    "title": "Comparing the effect of intermittent diazepam and continuous phenobarbital in preventing recurrent febrile seizures among children under 6 years old: A systematic review and meta-analysis",
    "read": "full",
    "kind": "review",
@@ -371,29 +391,13 @@
    "kind": "review",
    "at": "10.1186/s12883-019-1281-y",
    "kept": 0,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "Systematic review and meta-analysis of propofol versus barbiturates for controlling refractory status epilepticus",
-     "quote": "Systematic review and meta-analysis of propofol versus barbiturates for controlling refractory status epilepticus (2019), BMC neurology.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Pharmacokinetics during therapeutic hypothermia for neonatal hypoxic ischaemic encephalopathy: a literature review",
    "read": "full",
    "kind": "review",
    "at": "10.1136/bmjpo-2020-000685",
-   "kept": 0,
-   "thrown": [],
-   "fault": "its full text could not be fetched (HTTPError)"
-  },
-  {
-   "title": "Phenobarbital and Alcohol Withdrawal Syndrome: A Systematic Review and Meta-Analysis",
-   "read": "full",
-   "kind": "review",
-   "at": "10.7759/cureus.33695",
    "kept": 0,
    "thrown": [],
    "fault": "it was not read: the time this run has for reading was over"

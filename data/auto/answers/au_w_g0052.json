@@ -17,44 +17,39 @@
   "alcohol"
  ],
  "made": {
-  "on": "2026-11-22",
+  "on": "2026-12-01",
   "models": {
-   "reader": "gemini:gemini-3.1-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "groq:openai/gpt-oss-120b",
+   "reader": "groq:openai/gpt-oss-20b",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "@cf/openai/gpt-oss-120b",
    "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
+   "team": "team B",
    "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "gemini:gemini-3.5-flash-lite"
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "45036846679",
+  "run": "46656546092",
   "read_by": {
-   "gemini-3.1-flash-lite": 2,
-   "gemini-3.5-flash-lite": 1,
-   "gemma-4-31b-it": 1
+   "gemini-3.5-flash-lite": 2,
+   "gpt-oss-20b": 1,
+   "gemini-3.1-flash-lite": 1
   },
   "read_seconds": 100,
   "from": {
-   "papers": 2,
+   "papers": 1,
    "summaries": 0,
    "official": 1
   },
-  "neurons": 33.9,
-  "seconds": 288
+  "neurons": 528.3,
+  "seconds": 135
  },
  "status": "published",
  "why": "passed every gate",
  "gates": {
-  "reader": "gemini-3.5-flash-lite could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
   "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "8 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.46, but 0.98, how1 0.29, how2 0.72, how3 0.57",
-  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash",
-  "but": "the writer's But was not accepted (it is about something else than the short answer (Sentence 2 discusses uncertainty about molecular mechanisms, which does not limit or qualify the claim in sent): the code wrote the But itself, from what this answer rests on",
+  "read": "8 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.95, but 0.96, how1 0.80, how2 0.97",
+  "check": "every sentence kept was accepted by the second reader (@cf/openai/gpt-oss-120b); it also found that the short answer answers the question and that the But is about that answer",
   "rules": "nothing against it",
   "checked": "set beside the checked claims of the same page: nothing against them"
  },
@@ -93,10 +88,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-22",
+     "verified_on": "2026-12-01",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-22"
+      "checked_on": "2026-12-01"
      }
     },
     "volume": "25",
@@ -111,7 +106,7 @@
    "journal": "International journal of molecular sciences",
    "kind": "review",
    "people": false,
-   "near": 0.738,
+   "near": 0.741,
    "money": [
     "This research was supported by the Huntsman Mental Health Institute, the University of Utah Molecular Medicine Program, and NIH: the National Institute on Drug Abuse (Grants R21DA056241 to A.R.), as well as the National Institute on Alcohol Abuse and Alcoholism (Grants R01AA026818, R01AA019536 and R01AA030881 to A.R.).",
     "AcknowledgmentsWe thank the members of the Rothenfluh and Rodan labs for continued discussion."
@@ -120,142 +115,45 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "This review explores the molecular basis of alcohol tolerance in invertebrate models, Drosophila and C. elegans, focusing on synaptic transmission.",
-    "text": "A literature review exploring the molecular basis of alcohol tolerance in invertebrate models."
+    "text": "Review paper on alcohol tolerance in invertebrate models"
    },
    "findings": [
     {
      "passage": 3,
      "where": "1. Introduction",
-     "quote": "As individuals build tolerance to alcohol, they tend to consume larger amounts to achieve the desired level of intoxication (or the same level of drunkenness they previously experienced with lower amounts).",
-     "text": "As individuals build tolerance to alcohol, they tend to consume larger amounts to achieve the desired level of intoxication or the same level of drunkenness previously experienced with lower amounts.",
+     "quote": "As individuals build tolerance to alcohol, they tend to consume larger amounts to achieve the desired level of intoxication",
+     "text": "People who build tolerance to alcohol tend to consume larger amounts to achieve the same level of intoxication.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 7,
-     "where": "3. Alcohol Tolerance—A Critical Endophenotype of AUD",
-     "quote": "Tolerance may result from more efficient removal of alcohol from the body, referred to as metabolic tolerance, or can also result from neural adaptations, referred to as functional tolerance.",
-     "text": "Tolerance may result from more efficient removal of alcohol from the body, known as metabolic tolerance, or from neural adaptations, known as functional tolerance.",
+     "passage": 5,
+     "where": "2. AUD and Neuroplasticity",
+     "quote": "Tolerance of prolonged alcohol use increases neuronal excitability as a compensatory mechanism to alcohol-induced CNS depression",
+     "text": "Prolonged alcohol use increases neuronal excitability as a compensatory mechanism to alcohol-induced CNS depression.",
      "id": "F2",
      "second_hand": ""
     },
     {
      "passage": 7,
      "where": "3. Alcohol Tolerance—A Critical Endophenotype of AUD",
-     "quote": "Functional tolerance can develop shortly after a single exposure to alcohol, known as acute tolerance, which can manifest within minutes of exposure.",
-     "text": "Functional tolerance can develop shortly after a single exposure to alcohol, known as acute tolerance, which can manifest within minutes of exposure.",
+     "quote": "Tolerance is a form of neuroadaptive response in which an organism repeatedly exposed to alcohol develops resistance to its intoxicating effects.",
+     "text": "Tolerance is a neuroadaptive response where repeated alcohol exposure develops resistance to its intoxicating effects.",
      "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 31,
+     "passage": 33,
      "where": "6. Conclusions",
-     "quote": "However, the molecular mechanisms underlying this process are still unclear.",
-     "text": "The molecular mechanisms underlying hedonic tolerance are still unclear.",
+     "quote": "Further research is needed to fully understand these mechanisms and develop effective treatments for alcohol addiction.",
+     "text": "The mechanisms underlying alcohol tolerance are not yet fully understood, and effective treatments for alcohol addiction remain to be developed.",
      "id": "L1",
      "second_hand": ""
     }
    ],
    "tag": "A"
-  },
-  {
-   "read": "full",
-   "ref": {
-    "id": "peterson_2024",
-    "type": "article-journal",
-    "title": "A brief overview of ethanol tolerance and its potential association with circadian rhythm in drosophila",
-    "author": [
-     {
-      "family": "Peterson",
-      "given": "Sophie K."
-     },
-     {
-      "family": "Ahmad",
-      "given": "S. Tariq"
-     }
-    ],
-    "container-title": "International Journal of Molecular Sciences",
-    "issued": {
-     "date-parts": [
-      [
-       2024
-      ]
-     ]
-    },
-    "DOI": "10.3390/ijms252312605",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-22",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-11-22"
-     }
-    },
-    "volume": "25",
-    "issue": "23",
-    "number": "12605",
-    "PMCID": "PMC11641815"
-   },
-   "doi": "10.3390/ijms252312605",
-   "pmcid": "PMC11641815",
-   "title": "A Brief Overview of Ethanol Tolerance and Its Potential Association with Circadian Rhythm in Drosophila",
-   "year": 2024,
-   "journal": "International journal of molecular sciences",
-   "kind": "review",
-   "people": false,
-   "near": 0.681,
-   "money": [
-    "This work was supported by the Institutional Development Award (IDeA) from the National Institute of General Medical Sciences of the National Institutes of Health under grant number P20GM0103423 to Colby College/STA, Natural Science Division Grant, Colby College (STA).",
-    "AcknowledgmentsWe would like to thank Joshua Kavaler for the discussion and suggestions on the manuscript. The authors have no conflicts of interest with the publication of this manuscript."
-   ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "This narrative review focuses on studies in the Drosophila model system suggesting an association between circadian rhythm genes as modulators of ethanol tolerance.",
-    "text": "a narrative review of studies on ethanol tolerance in Drosophila melanogaster"
-   },
-   "findings": [
-    {
-     "passage": 5,
-     "where": "2. Ethanol-Induced Behaviors in Drosophila",
-     "quote": "Tolerance is the development of an exposure-mediated endurance to the sedating effects of ethanol that extends the alert period and decreases recovery time.",
-     "text": "Tolerance is the development of an exposure-mediated endurance to the sedating effects of ethanol that extends the alert period and decreases recovery time.",
-     "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 5,
-     "where": "2. Ethanol-Induced Behaviors in Drosophila",
-     "quote": "Pharmacodynamic or functional tolerance refers to the tolerance due to neurophysiological changes and can be divided into acute, rapid, and chronic categories.",
-     "text": "Pharmacodynamic or functional tolerance refers to the tolerance due to neurophysiological changes and can be divided into acute, rapid, and chronic categories.",
-     "id": "F5",
-     "second_hand": ""
-    },
-    {
-     "passage": 5,
-     "where": "2. Ethanol-Induced Behaviors in Drosophila",
-     "quote": "Acute tolerance develops during an initial exposure itself, rapid tolerance develops after a single, short-term ethanol exposure, and chronic tolerance develops after a prolonged exposure or multiple exposures.",
-     "text": "Acute tolerance develops during an initial exposure itself, rapid tolerance develops after a single, short-term ethanol exposure, and chronic tolerance develops after a prolonged exposure or multiple exposures.",
-     "id": "F6",
-     "second_hand": ""
-    }
-   ],
-   "limits": [
-    {
-     "passage": 22,
-     "where": "6. Future Perspectives",
-     "quote": "Most of the current research provides descriptions of the genetic function, and some studies have indicated a connection between this function and modulation of tolerance, but very few studies are able to explain the mechanism of modulation for these genes.",
-     "text": "Very few studies are able to explain the mechanism of modulation for the genes connected to tolerance.",
-     "id": "L2",
-     "second_hand": "Most of the current research provides descriptions of the genetic function, and some studies have indicated a connection between this function and modulation of tolerance, but very"
-    }
-   ],
-   "tag": "B"
   },
   {
    "read": "page",
@@ -278,15 +176,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       22
+       12,
+       1
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-22"
+     "verified_on": "2026-12-01"
     }
    },
    "title": "Tips to avoid alcohol tolerance",
@@ -314,7 +212,7 @@
      "passage": 2,
      "where": "How alcohol tolerance develops",
      "quote": "If you drink a lot of alcohol regularly, you may find it takes an increasing amount of alcohol to get you drunk. This means you are developing a tolerance to alcohol.",
-     "text": "If you drink a lot of alcohol regularly, it may take an increasing amount of alcohol to get you drunk, which means you are developing a tolerance to alcohol.",
+     "text": "If you drink a lot of alcohol regularly, it may take an increasing amount of alcohol to get you drunk, which means you are developing a tolerance.",
      "id": "F8",
      "second_hand": ""
     }
@@ -326,7 +224,7 @@
  "parts": [
   {
    "part": "short",
-   "text": "Yes. Ireland's health service (HSE) says your body becomes used to alcohol. People may need more to get the same effects.",
+   "text": "Yes, people build up a tolerance to alcohol and need more to get the same effects.",
    "uses": [
     "F7",
     "F1"
@@ -343,47 +241,30 @@
      "label": "F1",
      "ref": "bhandari_2024",
      "where": "1. Introduction",
-     "quote": "As individuals build tolerance to alcohol, they tend to consume larger amounts to achieve the desired level of intoxication (or the same level of drunkenness they previously experienced with lower amounts).",
+     "quote": "As individuals build tolerance to alcohol, they tend to consume larger amounts to achieve the desired level of intoxication",
      "sha": "21e512c0788905ef"
     }
    ]
   },
   {
    "part": "but",
-   "text": "This rests on 2 reviews and 1 official page.",
+   "text": "This happens if you drink a lot of alcohol regularly.",
    "uses": [
-    "DA",
-    "DB",
-    "F7"
+    "F8"
    ],
-   "fixed": true,
    "rests_on": [
     {
-     "label": "DA",
-     "ref": "bhandari_2024",
-     "where": "Abstract",
-     "quote": "This review explores the molecular basis of alcohol tolerance in invertebrate models, Drosophila and C. elegans, focusing on synaptic transmission.",
-     "sha": "d18e483021ae58a8"
-    },
-    {
-     "label": "DB",
-     "ref": "peterson_2024",
-     "where": "Abstract",
-     "quote": "This narrative review focuses on studies in the Drosophila model system suggesting an association between circadian rhythm genes as modulators of ethanol tolerance.",
-     "sha": "e0e75a5993904fd2"
-    },
-    {
-     "label": "F7",
+     "label": "F8",
      "ref": "hse_tips-to-avoid-alcohol-tolerance",
-     "where": "Top of the page",
-     "quote": "Alcohol tolerance means your body becomes used to the effects of alcohol. You may start to need more to get the same effects.",
-     "sha": "878ad3cb38607210"
+     "where": "How alcohol tolerance develops",
+     "quote": "If you drink a lot of alcohol regularly, you may find it takes an increasing amount of alcohol to get you drunk. This means you are developing a tolerance to alcohol.",
+     "sha": "f7e9d49f9b1a4696"
     }
    ]
   },
   {
    "part": "how1",
-   "text": "Ireland's health service (HSE) says alcohol tolerance means your body becomes used to the effects of alcohol.",
+   "text": "Alcohol tolerance means your body becomes used to the effects of alcohol.",
    "uses": [
     "F7"
    ],
@@ -401,10 +282,10 @@
   },
   {
    "part": "how2",
-   "text": "A 2024 review of invertebrate models says people tend to consume larger amounts to achieve the same level of drunkenness.",
+   "text": "In invertebrate models, repeated alcohol exposure develops resistance to its intoxicating effects.",
    "uses": [
     "DA",
-    "F1"
+    "F3"
    ],
    "rests_on": [
     {
@@ -415,41 +296,15 @@
      "sha": "d18e483021ae58a8"
     },
     {
-     "label": "F1",
+     "label": "F3",
      "ref": "bhandari_2024",
-     "where": "1. Introduction",
-     "quote": "As individuals build tolerance to alcohol, they tend to consume larger amounts to achieve the desired level of intoxication (or the same level of drunkenness they previously experienced with lower amounts).",
-     "sha": "21e512c0788905ef"
+     "where": "3. Alcohol Tolerance—A Critical Endophenotype of AUD",
+     "quote": "Tolerance is a form of neuroadaptive response in which an organism repeatedly exposed to alcohol develops resistance to its intoxicating effects.",
+     "sha": "c688cdd412f2e7cc"
     }
    ],
-   "quote": "they tend to consume larger amounts to achieve the desired level of intoxication",
+   "quote": "response in which an organism repeatedly exposed to alcohol develops resistance to its intoxicating effects",
    "quote_ref": "bhandari_2024"
-  },
-  {
-   "part": "how3",
-   "text": "A 2024 review of fruit fly studies says functional tolerance comes from neurophysiological changes and can be acute, rapid, or chronic.",
-   "uses": [
-    "DB",
-    "F5"
-   ],
-   "rests_on": [
-    {
-     "label": "DB",
-     "ref": "peterson_2024",
-     "where": "Abstract",
-     "quote": "This narrative review focuses on studies in the Drosophila model system suggesting an association between circadian rhythm genes as modulators of ethanol tolerance.",
-     "sha": "e0e75a5993904fd2"
-    },
-    {
-     "label": "F5",
-     "ref": "peterson_2024",
-     "where": "2. Ethanol-Induced Behaviors in Drosophila",
-     "quote": "Pharmacodynamic or functional tolerance refers to the tolerance due to neurophysiological changes and can be divided into acute, rapid, and chronic categories.",
-     "sha": "9768ebc2f586239c"
-    }
-   ],
-   "quote": "tolerance due to neurophysiological changes and can be divided into acute, rapid, and chronic categories",
-   "quote_ref": "peterson_2024"
   }
  ],
  "complete": false,
@@ -478,7 +333,16 @@
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-22",
+   "lane": 19,
+   "status": "published",
+   "why": "passed every gate",
+   "short": "Yes. Ireland's health service (HSE) says your body becomes used to alcohol. People may need more to get the same effects.",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "Synaptic Mechanisms of Ethanol Tolerance and Neuroplasticity: Insights from Invertebrate Models",
@@ -494,7 +358,14 @@
    "kind": "review",
    "at": "10.3390/ijms252312605",
    "kept": 3,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The exact mechanisms of the interplay between circadian rhythm and ethanol processing remain largely unknown.",
+     "quote": "underlining the interplay between circadian rhythm and ethanol processing although the exact mechanisms remain largely unknown.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "Tips to avoid alcohol tolerance",
@@ -529,7 +400,7 @@
   ],
   "direct": "Yes",
   "but": [
-   "L1"
+   "F8"
   ],
   "how": [
    [
@@ -537,11 +408,8 @@
    ],
    [
     "DA",
-    "F1"
-   ],
-   [
-    "DB",
-    "F5"
+    "F1",
+    "F3"
    ]
   ],
   "unanswered": ""
@@ -551,18 +419,16 @@
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.4619,
-   "but": 0.9843,
-   "how1": 0.2928,
-   "how2": 0.7221,
-   "how3": 0.5717
+   "short": 0.9507,
+   "but": 0.9597,
+   "how1": 0.7998,
+   "how2": 0.9718
   },
   "scores_quotes_alone": {
-   "short": 0.1901,
-   "but": 0.9694,
-   "how1": 0.3195,
-   "how2": 0.6176,
-   "how3": 0.2936
+   "short": 0.7167,
+   "but": 0.8147,
+   "how1": 0.8375,
+   "how2": 0.9485
   }
  },
  "tries": [
@@ -572,7 +438,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes. Ireland's health service (HSE) says your body becomes used to alcohol, so you may need more to get the same effects.",
+     "text": "Yes, people build up a tolerance to alcohol and need more to get the same effects.",
      "rests_on": [
       {
        "label": "F7",
@@ -580,31 +446,36 @@
        "where": "Top of the page",
        "quote": "Alcohol tolerance means your body becomes used to the effects of alcohol. You may start to need more to get the same effects.",
        "sha": "878ad3cb38607210"
+      },
+      {
+       "label": "F1",
+       "ref": "bhandari_2024",
+       "where": "1. Introduction",
+       "quote": "As individuals build tolerance to alcohol, they tend to consume larger amounts to achieve the desired level of intoxication",
+       "sha": "21e512c0788905ef"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "Passage says 'used to the effects of alcohol' not 'used to alcohol'"
+     "ok": true
     },
     {
      "part": "but",
-     "text": "The molecular mechanisms behind this process are still unclear.",
+     "text": "This happens if you drink a lot of alcohol regularly.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "bhandari_2024",
-       "where": "6. Conclusions",
-       "quote": "However, the molecular mechanisms underlying this process are still unclear.",
-       "sha": "a2d11440a9fde5c4"
+       "label": "F8",
+       "ref": "hse_tips-to-avoid-alcohol-tolerance",
+       "where": "How alcohol tolerance develops",
+       "quote": "If you drink a lot of alcohol regularly, you may find it takes an increasing amount of alcohol to get you drunk. This means you are developing a tolerance to alcohol.",
+       "sha": "f7e9d49f9b1a4696"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it is about something else than the short answer"
+     "said": "Passage says tolerance may develop with regular heavy drinking, but sentence states it definitively"
     },
     {
      "part": "how1",
-     "text": "Ireland's health service (HSE) says alcohol tolerance means your body becomes used to the effects of alcohol.",
+     "text": "Alcohol tolerance means your body becomes used to the effects of alcohol.",
      "rests_on": [
       {
        "label": "F7",
@@ -618,7 +489,7 @@
     },
     {
      "part": "how2",
-     "text": "A 2024 review of invertebrate models says people tend to consume larger amounts to achieve the same level of drunkenness.",
+     "text": "In invertebrate models, repeated alcohol exposure develops resistance to its intoxicating effects.",
      "rests_on": [
       {
        "label": "DA",
@@ -628,154 +499,16 @@
        "sha": "d18e483021ae58a8"
       },
       {
-       "label": "F1",
+       "label": "F3",
        "ref": "bhandari_2024",
-       "where": "1. Introduction",
-       "quote": "As individuals build tolerance to alcohol, they tend to consume larger amounts to achieve the desired level of intoxication (or the same level of drunkenness they previously experienced with lower amounts).",
-       "sha": "21e512c0788905ef"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "A 2024 review of fruit fly studies says functional tolerance comes from neurophysiological changes and can be acute, rapid, or chronic.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "peterson_2024",
-       "where": "Abstract",
-       "quote": "This narrative review focuses on studies in the Drosophila model system suggesting an association between circadian rhythm genes as modulators of ethanol tolerance.",
-       "sha": "e0e75a5993904fd2"
-      },
-      {
-       "label": "F5",
-       "ref": "peterson_2024",
-       "where": "2. Ethanol-Induced Behaviors in Drosophila",
-       "quote": "Pharmacodynamic or functional tolerance refers to the tolerance due to neurophysiological changes and can be divided into acute, rapid, and chronic categories.",
-       "sha": "9768ebc2f586239c"
+       "where": "3. Alcohol Tolerance—A Critical Endophenotype of AUD",
+       "quote": "Tolerance is a form of neuroadaptive response in which an organism repeatedly exposed to alcohol develops resistance to its intoxicating effects.",
+       "sha": "c688cdd412f2e7cc"
       }
      ],
      "ok": true
     }
    ]
-  },
-  {
-   "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes. Ireland's health service (HSE) says your body becomes used to the effects of alcohol. People may need more to get the same effects.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "hse_tips-to-avoid-alcohol-tolerance",
-       "where": "Top of the page",
-       "quote": "Alcohol tolerance means your body becomes used to the effects of alcohol. You may start to need more to get the same effects.",
-       "sha": "878ad3cb38607210"
-      },
-      {
-       "label": "F1",
-       "ref": "bhandari_2024",
-       "where": "1. Introduction",
-       "quote": "As individuals build tolerance to alcohol, they tend to consume larger amounts to achieve the desired level of intoxication (or the same level of drunkenness they previously experienced with lower amounts).",
-       "sha": "21e512c0788905ef"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "The molecular mechanisms behind this process are still unclear.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "bhandari_2024",
-       "where": "6. Conclusions",
-       "quote": "However, the molecular mechanisms underlying this process are still unclear.",
-       "sha": "a2d11440a9fde5c4"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 2 discusses uncertainty about molecular mechanisms, which does not limit or qualify the claim in sentence 1 about the existence of alcohol tolerance.)"
-    },
-    {
-     "part": "how1",
-     "text": "Ireland's health service (HSE) says alcohol tolerance means your body becomes used to the effects of alcohol.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "hse_tips-to-avoid-alcohol-tolerance",
-       "where": "Top of the page",
-       "quote": "Alcohol tolerance means your body becomes used to the effects of alcohol. You may start to need more to get the same effects.",
-       "sha": "878ad3cb38607210"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "A 2024 review of invertebrate models says people tend to consume larger amounts to achieve the same level of drunkenness.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "bhandari_2024",
-       "where": "Abstract",
-       "quote": "This review explores the molecular basis of alcohol tolerance in invertebrate models, Drosophila and C. elegans, focusing on synaptic transmission.",
-       "sha": "d18e483021ae58a8"
-      },
-      {
-       "label": "F1",
-       "ref": "bhandari_2024",
-       "where": "1. Introduction",
-       "quote": "As individuals build tolerance to alcohol, they tend to consume larger amounts to achieve the desired level of intoxication (or the same level of drunkenness they previously experienced with lower amounts).",
-       "sha": "21e512c0788905ef"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "A 2024 review of fruit fly studies says functional tolerance comes from neurophysiological changes and can be acute, rapid, or chronic.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "peterson_2024",
-       "where": "Abstract",
-       "quote": "This narrative review focuses on studies in the Drosophila model system suggesting an association between circadian rhythm genes as modulators of ethanol tolerance.",
-       "sha": "e0e75a5993904fd2"
-      },
-      {
-       "label": "F5",
-       "ref": "peterson_2024",
-       "where": "2. Ethanol-Induced Behaviors in Drosophila",
-       "quote": "Pharmacodynamic or functional tolerance refers to the tolerance due to neurophysiological changes and can be divided into acute, rapid, and chronic categories.",
-       "sha": "9768ebc2f586239c"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  }
- ],
- "dropped": [
-  {
-   "try": 3,
-   "part": "but",
-   "text": "The molecular mechanisms behind this process are still unclear.",
-   "rests_on": [
-    {
-     "label": "L1",
-     "ref": "bhandari_2024",
-     "where": "6. Conclusions",
-     "quote": "However, the molecular mechanisms underlying this process are still unclear.",
-     "sha": "a2d11440a9fde5c4"
-    }
-   ],
-   "by": "the second reader",
-   "said": "it is about something else than the short answer (Sentence 2 discusses uncertainty about molecular mechanisms, which does not limit or qualify the claim in sentence 1 that people develop tolerance.)"
   }
  ],
  "with_checked": {
