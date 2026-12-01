@@ -2332,8 +2332,8 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
       relaxes blood vessels more than harmaline") and passed, because "earlier", "work" and "found" counted as news. The words
       that only say who reported something no longer count (`ADDS_FILLER`, in the lane and the build); a number not said before
       still does. On the 89 lines of How shown it finds three more, all three repetitions, and hides them. What the two
-      compounds ARE (harmaline is harmine with one double bond less) stood in none of the findings read: the next try reads
-      the 2023 study.
+      compounds ARE (harmaline is harmine with one double bond less) stood in none of the findings read; the 2023 study that
+      says it is among the twelve found, not among the two read.
 
 ## The machine lane: what must be true before a machine-written claim is shown
 
