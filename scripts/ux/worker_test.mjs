@@ -413,6 +413,26 @@ ok("readQuestion keeps Greek", readQuestion({ q: "είναι ασφαλές το
   robots = "User-agent: *\nDisallow: /"; asked.length = 0; x = await post(env(), Object.assign({}, Q, { names: ["zzzunknowndrug"], words: ["addictive"] }));
   ok("answer: a site whose robots.txt refuses is not read: its page is never asked for", !asked.some(a => /talktofrank\.com\/drug/.test(a[0])), JSON.stringify(asked.map(a => a[0])));
   robots = "User-agent: *\nAllow: /";
+  // (2.33, decision 57) a broad question (what a drug is, what it does, how two differ) is written by its parts, how it feels first: read by fixed rules from the
+  // question and what the page sent; the writer is asked for one sentence on each part; code puts the sentences that passed in the order of the parts
+  { const rf = b => W.readFind(b), k = (q, b) => JSON.stringify(W.anKind(q, rf(b)));
+    ok("parts: a broad question is read by fixed rules; a question about one thing a drug does is not",
+      k("What is the difference between harmine and harmaline?", { names: ["harmine"], words: ["harmaline"] }) === JSON.stringify({ kind: "two", names: ["harmine", "harmaline"] }) && k("ketamine vs pcp", { names: ["ketamine"], words: ["pcp|phencyclidine"] }) === JSON.stringify({ kind: "two", names: ["ketamine", "pcp"] })
+      && k("whats weed", { names: ["weed", "cannabis"] }) === JSON.stringify({ kind: "what", names: ["weed"] }) && k("what does ketamine do", { names: ["ketamine"] }) === JSON.stringify({ kind: "effects", names: ["ketamine"] }) && k("tell me about kanna", { names: ["kanna"] }) === JSON.stringify({ kind: "what", names: ["kanna"] })
+      && k("is kratom addictive", { names: ["kratom"], words: ["addictive"] }) === "null" && k("what does ketamine feel like", { names: ["ketamine"] }) === "null" && k("weed vs alcohol for anxiety", { names: ["weed"], words: ["alcohol", "anxiety"] }) === "null" && k("what is the half-life of lsd", { names: ["lsd"] }) === "null");
+    const QB = { q: "what does lsd do", names: ["lsd"], words: [], off: ["https://www.talktofrank.com/drug/lsd"] };
+    writerOut = { sentences: [{ text: "There is no evidence that LSD has long-lasting effects on the brain.", p: 1, quote: "There is no evidence for long-lasting effects on the brain", f: "risk" }, { text: "In reviewed studies, psychological reactions to LSD are variable.", p: 1, quote: "LSD is physiologically well tolerated and psychological reactions are variable", f: "feel" }], complete: true };
+    checkerOut = { v: [{ i: 1, ok: true }, { i: 2, ok: true }], answers: true };
+    asked.length = 0; x = await post(Object.assign(env(), { AN_FACETS: "1" }), QB);
+    const told = asked.filter(a => /chat\/completions/.test(a[0])).map(a => JSON.parse(a[1].body).messages[1].content)[0] || "";
+    ok("parts: the writer is asked for one sentence on each part, how it feels first; the sentences that passed come in the order of the parts, each with its part",
+      /THIS QUESTION ASKS WHAT lsd DOES/.test(told) && /1\. how it feels to people/.test(told) && !/what it is: a plant/.test(told) && !!x.j.a && x.j.a.lines.length === 2 && x.j.a.lines[0].f === "feel" && x.j.a.lines[1].f === "risk" && /^In reviewed studies/.test(x.j.a.lines[0].t) && !x.j.a.two, JSON.stringify(x.j).slice(0, 700) + told.slice(0, 300));
+    asked.length = 0; x = await post(env(), QB); const told2 = asked.filter(a => /chat\/completions/.test(a[0])).map(a => JSON.parse(a[1].body).messages[1].content)[0] || "";
+    ok("parts: where the switch is off, the writer is asked as before and nothing is put in order", !/THIS QUESTION ASKS/.test(told2) && !!x.j.a && x.j.a.lines[0].f === undefined && /^There is no evidence/.test(x.j.a.lines[0].t), JSON.stringify(x.j).slice(0, 500));
+    writerOut = { sentences: [{ text: "There is no evidence that LSD has long-lasting effects on the brain.", p: 1, quote: "There is no evidence for long-lasting effects on the brain", f: "risk" }, { text: "In reviewed studies, psychological reactions to LSD are variable.", p: 1, quote: "LSD is physiologically well tolerated and psychological reactions are variable" }], complete: true };
+    x = await post(Object.assign(env(), { AN_FACETS: "1" }), QB);
+    ok("parts: where a sentence names no part, nothing is put in order and no line carries a part", !!x.j.a && x.j.a.lines.every(l => l.f === undefined) && /^There is no evidence/.test(x.j.a.lines[0].t), JSON.stringify(x.j).slice(0, 400));
+    ok("parts: off on the site until its exam has been read (decision 57)", W.AN_FACETS.on === false); }
   x = await post(env(), Object.assign({}, Q, { q: "how much lsd is too much", words: ["much"] })); ok("answer: a question about amounts gets nothing written", x.j.none === "held" && !x.j.a);
   x = await post(env(), Object.assign({}, Q, { q: "can lsd kill you", words: ["kill"] })); ok("answer: a question about dying gets nothing written at once", x.j.none === "held" && !x.j.a);
   x = await post(env(), Object.assign({}, Q, { q: "can you mix lsd and alcohol", words: ["alcohol"] })); ok("answer: a question about taking drugs together gets nothing written at once", x.j.none === "held" && !x.j.a);

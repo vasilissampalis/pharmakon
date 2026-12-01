@@ -2674,7 +2674,7 @@ function quickOk(a) {
   // (2.32) its fingerprint, where the server gave one; an answer the editor held (QUICK_HELD, from the build) is never shown, wherever it was kept
   if (a.fp !== undefined && !(typeof a.fp === "string" && /^[0-9a-f]{20}$/.test(a.fp))) return false;
   if (a.fp && typeof QUICK_HELD !== "undefined" && Array.isArray(QUICK_HELD) && QUICK_HELD.includes(a.fp)) return false;
-  return a.lines.every(l => l && str(l.t) && Number.isInteger(l.r) && l.r >= 0 && l.r < a.refs.length && (l.q === undefined || typeof l.q === "string"));
+  return a.lines.every(l => l && str(l.t) && Number.isInteger(l.r) && l.r >= 0 && l.r < a.refs.length && (l.q === undefined || typeof l.q === "string") && (l.f === undefined || /^(?:feel|what|body|risk)$/.test(l.f)));   // (2.33) f: the part a line is about
 }
 function quickChip(r) {
   if (r.k === "page") return '<a class="evcite' + (String(r.chip).length > 26 ? " long" : "") + '" href="' + esc(r.u) + '" target="_blank" rel="noopener" title="' + esc((r.t ? r.t + ", " : "") + r.chip) + '" aria-label="Source: ' + esc(r.chip) + '">' + esc(r.chip) + "</a>";
@@ -2708,7 +2708,12 @@ function insQuickHtml(a, on) {
   const chip = l => '<span class="howsrc">' + quickChip(a.refs[l.r]) + "</span>", pages = a.refs.filter(r => r.k === "page").length, papers = a.refs.length - pages, bits = [];
   if (pages) bits.push(pages + (pages === 1 ? " official page" : " official pages")); if (papers) bits.push(papers === 1 ? "the summary of 1 paper" : "the summaries of " + papers + " papers");
   const own = a.lines.filter(l => l.q).map(l => "<li><q>" + esc(l.q) + '</q> <span class="how-src">' + esc(a.refs[l.r].k === "page" ? a.refs[l.r].chip : (String(a.refs[l.r].a || "").split(/[ ,]/)[0] || "Paper") + (a.refs[l.r].y ? ", " + a.refs[l.r].y : "")) + "</span></li>").join("");
-  return '<p class="ask-short">' + esc(a.lines[0].t) + chip(a.lines[0]) + "</p>" + (a.lines.length > 1 ? '<ul class="ask-howl">' + a.lines.slice(1).map(l => "<li>" + esc(l.t) + chip(l) + "</li>").join("") + "</ul>" : "") +
+  // (2.33, decision 57) a broad question written by its parts: each part under its heading (FACET_HEADS, from the build), how it feels first; else as before
+  const heads = typeof FACET_HEADS === "object" && FACET_HEADS ? FACET_HEADS[a.two ? "two" : "one"] : null, groups = [];
+  if (heads && a.lines.every(l => heads[l.f])) a.lines.forEach(l => { const g = groups[groups.length - 1]; if (g && g.f === l.f) g.lines.push(l); else groups.push({ f: l.f, lines: [l] }); });
+  const body = groups.length >= 2 ? groups.map(g => '<section class="auto-part"><h3 class="auto-ph">' + esc(heads[g.f]) + "</h3>" + g.lines.map((l, j) => (j ? "<p>" : '<p class="ask-short">') + esc(l.t) + chip(l) + "</p>").join("") + "</section>").join("")
+    : '<p class="ask-short">' + esc(a.lines[0].t) + chip(a.lines[0]) + "</p>" + (a.lines.length > 1 ? '<ul class="ask-howl">' + a.lines.slice(1).map(l => "<li>" + esc(l.t) + chip(l) + "</li>").join("") + "</ul>" : "");
+  return body +
     (own ? '<details class="how-own"><summary>The sources\u2019 own words</summary><ul class="how-ownl">' + own + "</ul></details>" : "") +
     ((sure => (sure ? '<p class="ask-sure ask-sure-' + sure.k + '"><strong>' + (sure.k === "limited" ? "Limited evidence." : "Not certain.") + "</strong> " + esc(sure.t) + ".</p>" : ""))(quickSure(a))) +
     '<p class="auto-l">Drafted automatically ' + (on && quickDay(on) ? "on " + esc(quickDay(on)) : "just now") + " from " + bits.join(" and ") + "." + (a.complete === false ? ' <span class="auto-inc">It answers a part of the question.</span>' : "") + " A fuller answer follows when it is written.</p>";

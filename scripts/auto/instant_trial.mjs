@@ -98,19 +98,19 @@ async function runAnswers(req, f) {
     const row = { id: q.id || "", q: q.q, names: q.names, words: q.words, off: q.off || [], arms: [] };
     for (const arm of arms) {
       if (usd >= maxUsd) { row.arms.push({ stopped: "the trial's money was spent" }); continue; }
-      const env = { ASSETS: SITE_FILES, FETCH: fetch, CACHE: cache, OPENROUTER_API_KEY: key, TRIAL: 1, AN_MONEY: { ok: true }, AN_WRITER: arm.writer || AN.writer, AN_CHECKER: arm.checker || AN.checker };
+      const env = Object.assign({ ASSETS: SITE_FILES, FETCH: fetch, CACHE: cache, OPENROUTER_API_KEY: key, TRIAL: 1, AN_MONEY: { ok: true }, AN_WRITER: arm.writer || AN.writer, AN_CHECKER: arm.checker || AN.checker }, arm.parts === true ? { AN_FACETS: "1" } : {});   // (2.33, decision 57) "parts": true: a broad question written by its parts
       const t0 = Date.now(); let reply = null;
       try { const r = await worker.fetch(new Request("https://pharmakon.world/api/answer", { method: "POST", headers: { "content-type": "application/json", origin: "https://pharmakon.world" }, body: JSON.stringify(Object.assign({ q: q.q, names: q.names, words: q.words, off: q.off || [] }, Array.isArray(q.also) && q.also.length ? { also: q.also } : {})) }), env, {}); reply = await r.json(); }
       catch (e) { reply = { error: String(e && e.message).slice(0, 200) }; }
       usd += +(reply && reply.usd) || 0;
       // as the page does: where the papers were not back in time and nothing could be written, it asks once more, a moment later
       if (reply && !reply.a && reply.more) { await new Promise(r => setTimeout(r, 2500)); try { const r2 = await worker.fetch(new Request("https://pharmakon.world/api/answer", { method: "POST", headers: { "content-type": "application/json", origin: "https://pharmakon.world" }, body: JSON.stringify(Object.assign({ q: q.q, names: q.names, words: q.words, off: q.off || [] }, Array.isArray(q.also) && q.also.length ? { also: q.also } : {})) }), env, {}); const j2 = await r2.json(); usd += +(j2 && j2.usd) || 0; j2.asked_twice = true; reply = j2; } catch (e) { /* the first reply stands */ } }
-      const given = reply && reply.a ? reply.a.lines.map((l, i) => ({ t: l.t, source: label(reply.a.refs[l.r]), its_words: first15((reply.quotes || [])[i] || l.q) })) : null;
+      const given = reply && reply.a ? reply.a.lines.map((l, i) => Object.assign({ t: l.t }, l.f ? { part: l.f } : {}, { source: label(reply.a.refs[l.r]), its_words: first15((reply.quotes || [])[i] || l.q) })) : null;
       // a third model, of neither arm, reads each given sentence beside its whole passage (in memory only)
       if (given && judge && usd < maxUsd) { const j = await anAsk(env, judge, AN_CHECKER, "QUESTION: " + q.q + "\n\n" + given.map((g, i) => "SENTENCE " + (i + 1) + ": " + g.t + "\nPASSAGE " + (i + 1) + ": " + ((reply.pass || [])[i] || "")).join("\n\n"), 2400, 25000);
         usd += +(j && j.usd) || 0; const v = new Map((j && j.out && Array.isArray(j.out.v) ? j.out.v : []).map(x => [parseInt(x && x.i, 10), x]));
         given.forEach((g, i) => { const x = v.get(i + 1); g.third = j && j.error ? "not asked: " + j.error : x ? (x.ok === true ? "ok" : "NOT OK: " + String(x.why || "").slice(0, 160)) : "no verdict"; }); if (j && j.out) row.third_says_it_answers = j.out.answers === true; }
-      row.arms.push(Object.assign({ writer: env.AN_WRITER, checker: env.AN_CHECKER, ms: Date.now() - t0 }, given ? { given, complete: !!reply.a.complete } : { none: (reply && (reply.none || reply.error)) || "no reply" }, reply && reply.why ? { why: reply.why } : {},
+      row.arms.push(Object.assign({ writer: env.AN_WRITER, checker: env.AN_CHECKER, ms: Date.now() - t0 }, env.AN_FACETS ? { parts: true } : {}, given ? { given, complete: !!reply.a.complete } : { none: (reply && (reply.none || reply.error)) || "no reply" }, reply && reply.why ? { why: reply.why } : {},
         reply && reply.dropped && reply.dropped.length ? { fell: reply.dropped.map(d => ({ t: String(d.text).slice(0, 240), why: d.why, by: d.by })) } : {}, reply && reply.notes ? { notes: reply.notes } : {}, reply && reply.usd != null ? { usd: Math.round(reply.usd * 1e6) / 1e6, write_ms: reply.write_ms, check_ms: reply.check_ms } : {}));
       console.log("instant trial (answers): " + JSON.stringify(q.q) + " [" + env.AN_WRITER + "]: " + (given ? given.length + " sentence(s) given" : "none (" + ((reply && reply.none) || "") + ")") + ", " + (Date.now() - t0) + " ms");
       await new Promise(r => setTimeout(r, 300));
@@ -167,7 +167,7 @@ async function runAhead(req, f) {
     const a = reply && reply.a;
     if (a && Array.isArray(a.lines) && a.lines.length && Array.isArray(a.refs)) {
       const same = made[q.id] && JSON.stringify(made[q.id].a) === JSON.stringify(a);
-      made[q.id] = Object.assign(same ? made[q.id] : {}, { q: q.q, on: day, a: { lines: a.lines.map(l => ({ t: l.t, r: l.r, q: l.q })), refs: a.refs, complete: a.complete === true }, by: [AN.writer, AN.checker], run: String(process.env.GITHUB_RUN_ID || "") });
+      made[q.id] = Object.assign(same ? made[q.id] : {}, { q: q.q, on: day, a: Object.assign({ lines: a.lines.map(l => Object.assign({ t: l.t, r: l.r, q: l.q }, l.f ? { f: l.f } : {})), refs: a.refs, complete: a.complete === true }, a.two ? { two: 1 } : {}), by: [AN.writer, AN.checker], run: String(process.env.GITHUB_RUN_ID || "") });
       delete tried[q.id]; wrote++;
     } else { const none = (reply && (reply.none || reply.error)) || "no reply"; tried[q.id] = { on: day, none: String(none).slice(0, 40) }; why[none] = (why[none] || 0) + 1; }
   };

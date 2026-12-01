@@ -755,6 +755,39 @@ export function robotsAllows(text, url, agent) {
     if (rx.test(path) && (pat.length > best || (pat.length === best && kind === "allow"))) { best = pat.length; ok = kind === "allow"; } }
   return ok;
 }
+/* (2.33, decision 57; the senior author, 1 December 2026, 18:48: "people also want to first know how the drugs feel/what their effects are in such cases, what the
+   drugs are and of course some info about their physiological effects ... it's like all these are sub-answers into a big answer") A broad question (what a drug is,
+   what it does, how two differ) is read by fixed rules, as the lane reads our wording of one (scripts/auto/facets.py): the writer is asked for one sentence on each
+   part the passages speak of (how it feels, what it is, what it does to the body, its risks), and code puts the sentences that pass in that order, each with its
+   part, so that the page shows them under their headings. No gate changes: each sentence is gated and read as before. On where AN_FACETS is (a trial says so). */
+export const AN_FACETS = { on: false, order: ["feel", "what", "body", "risk"] };
+const AN_COMPARE = /\b(?:differ\w*|vs\.?|versus|compared?\s+(?:with|to)|comparison|the same as|same thing|similar to)\b/i;
+const AN_NARROW = /\b(?:half-?life|doses?|dosage|amounts?|tolerance|trips?|comedown|overdos\w*|withdraw\w*|side|risks?|danger\w*|bad|good|best|worst|safe\w*|legal|tests?|favou?rite|most|popular|long|last|lasts|stay|detect\w*|feel|feels|like|addict\w*|mix\w*|combin\w*|with|pregnan\w*|sleep|anxiety|depress\w*|pain|brain|heart|liver)\b/i;
+// what the question is about, read from the question and from what the page sent with it (readFind: names, the first drug's; words: the key words, where a second
+// drug named in the question stands): { kind: "two" | "what" | "effects", names: [one or two names as the question writes them] }, or null for any other question
+const AN_FILL = new Set("what whats what's wat is are was the a an difference differences different differ differs between and or vs versus compared comparison with to same thing as similar how do does they from really that so".split(" "));
+export function anKind(q, find) {
+  const t = " " + String(q || "").toLowerCase().replace(/[’']/g, "'").replace(/[?.!,;:]+/g, " ").replace(/\s+/g, " ").trim() + " ", f = find || {};
+  const ns = [...new Set((f.names || []).concat(f.also || []).map(n => String(n).toLowerCase()).filter(n => n.length >= 3))].sort((a, b) => b.length - a.length);
+  const said = ns.filter(n => t.includes(" " + n + " ")); if (!said.length) return null;
+  let rest = t; for (const n of ns) rest = rest.split(" " + n + " ").join(" ");
+  rest = rest.replace(/\s+/g, " ").trim();
+  if (AN_COMPARE.test(t)) {      // two things side by side: the second is a key word the page sent, and nothing else is asked
+    const left = rest.split(" ").filter(w => w && !AN_FILL.has(w)), keys = new Set(f.words || []);
+    return left.length >= 1 && left.length <= 2 && left.every(w => keys.has(w)) && !AN_NARROW.test(left.join(" ")) ? { kind: "two", names: [said[0], left.join(" ")] } : null; }
+  if (AN_NARROW.test(rest)) return null;
+  if (/^(?:what|wat)(?: (?:is|are)|'s|s)(?: (?:an?|the))?$|^(?:tell me about|what do you know about|what kind of (?:drug|substance) is)$/.test(rest)) return { kind: "what", names: [said[0]] };
+  if (/^what (?:does|do) do(?: to (?:you|people|the body|your body))?$|^(?:what (?:are )?)?(?:the )?effects? of$|^what happens (?:when|if) (?:you|people|someone) (?:take|takes|use|uses)$/.test(rest)) return { kind: "effects", names: [said[0]] };
+  return null;
+}
+function anFacetAsk(kind, names) {
+  const two = kind === "two", [x, y] = names;
+  const parts = ["how it feels to people: what people experience on it (mood, what they see or hear, thoughts, how the body feels to them)"].concat(kind === "effects" ? [] : ["what it is: a plant, a mushroom, a medicine or a chemical, and where it comes from"], ["what it does to the body (the heart, breathing, temperature, the gut)", "its risks"]);
+  const keys = ["feel"].concat(kind === "effects" ? [] : ["what"], ["body", "risk"]);
+  return "THIS QUESTION ASKS " + (two ? "HOW " + x + " AND " + y + " DIFFER" : kind === "what" ? "WHAT " + x + " IS" : "WHAT " + x + " DOES") + ". People want first to know how it feels. Where the passages say it, write ONE sentence for each of these parts, in this order: " +
+    parts.map((p, i) => (i + 1) + ". " + p).join("; ") + ". Leave out a part that no passage speaks of." + (two ? " Each sentence names both and says how they differ in that part, as its passage does." : "") +
+    " Give each sentence \"f\", the part it is about: " + keys.map(k => '"' + k + '"').join(", ") + ". Form of each sentence: {\"text\": \"...\", \"p\": 2, \"quote\": \"...\", \"f\": \"" + keys[0] + "\"}.";
+}
 const AN_ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", ldquo: "“", rdquo: "”", ndash: "–", mdash: "—", hellip: "…", micro: "µ", deg: "°", eacute: "é", pound: "£" };
 const anText = h => String(h).replace(/<[^>]+>/g, " ").replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (m, e) => { if (e[0] === "#") { const n = /^#x/i.test(e) ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10); return n > 31 && n < 0x10ffff ? String.fromCodePoint(n) : " "; } return AN_ENT[e.toLowerCase()] || " "; }).replace(/\s+/g, " ").trim();
 const AN_JUNK = /\b(?:cookies?|javascript|skip to|sign in|log in|subscribe|newsletter|share this|print this|feedback|was this (?:page|article) helpful|page last reviewed|next review due|©|all rights reserved|privacy|terms of use|accessibility|follow us|contact us)\b/i;
@@ -978,7 +1011,8 @@ async function answer(request, url, env, ctx) {
   let cache = env.CACHE || null; if (!cache) { try { cache = (typeof caches !== "undefined" && caches.default) || null; } catch (e) { cache = null; } }
   // the same question, asked again within the week: what was written (or, within the day, that nothing could be) is given again, and no model is asked
   const later = p => { try { if (ctx && typeof ctx.waitUntil === "function") { ctx.waitUntil(p); return null; } } catch (e) { /* no context: waited for below */ } return p; };
-  const hk = cache && !trial ? AN_KEPT + await keyOf("an|" + (env.AN_WRITER || AN.writer) + "|" + (env.AN_CHECKER || AN.checker) + "|" + r.q.toLowerCase() + "|" + r.find.names.join(",") + "|" + r.off.join(",")) : "";
+  const broad = AN_FACETS.on || env.AN_FACETS === "1" ? anKind(r.q, r.find) : null, kind = broad ? broad.kind : "";   // (2.33) a broad question, written by its parts (anKind)
+  const hk = cache && !trial ? AN_KEPT + await keyOf("an|" + (env.AN_WRITER || AN.writer) + "|" + (env.AN_CHECKER || AN.checker) + "|" + r.q.toLowerCase() + "|" + r.find.names.join(",") + "|" + r.off.join(",") + (kind ? "|parts" : "")) : "";
   const keep = async (o, seconds) => { if (hk && seconds) { try { const w = later(cache.put(hk, new Response(JSON.stringify(o), { headers: { "content-type": "application/json", "cache-control": "max-age=" + seconds } }))); if (w) await w; } catch (e) { /* not kept: written anew next time */ } } return json(o); };
   // (2.32) every reply from here on is counted (anCount): given or not, why not, how long it took, what it cost
   let spent = 0;
@@ -999,7 +1033,7 @@ async function answer(request, url, env, ctx) {
   const score = (head, text) => { const w = anWords((head + " " + text).toLowerCase()), hw = anWords(String(head).toLowerCase());
     let s = 0; for (const st of stems) { if (w.some(x => x.startsWith(st))) s += 2; if (hw.some(x => x.startsWith(st))) s += 1; } if (names.some(n => w.includes(n))) s += 0.5; return s; };
   // what kind of thing the question asks for, and the headings official pages put that under: a passage under such a heading is nearer the question
-  const hint = AN_HEADS.filter(h => h[0].test(r.q)).map(h => h[1]), under = head => (hint.some(h => h.test(String(head))) ? 2 : 0);
+  const hint = AN_HEADS.filter((h, i) => h[0].test(r.q) || (kind && (i === 0 || i === 1 || i === 5))).map(h => h[1]), under = head => (hint.some(h => h.test(String(head))) ? 2 : 0);   // (2.33: a broad question: what it feels like, its risks, what it is)
   const cands = [], refs = [];
   for (const pg of pages.filter(Boolean)) { const ri = refs.push({ k: "page", chip: pg.chip, u: pg.u, t: pg.title, tier: pg.tier }) - 1;
     pg.parts.map(x => ({ ri, head: x.head, text: x.text, s: score(x.head, x.text) + under(x.head) + (pg.tier === 1 ? 0.3 : 0) })).filter(x => x.s >= 2).sort((a, b) => b.s - a.s).slice(0, 4).forEach(x => cands.push(x)); }
@@ -1017,9 +1051,9 @@ async function answer(request, url, env, ctx) {
   if (!use.length || !use.some(x => refs[x.ri].k === "page" || /^Review/.test(refs[x.ri].kind || ""))) return fin(Object.assign({ ok: true, none: "sources" }, more, trial ? { notes } : {}));
   // 2. the writer
   const shown = use.map((x, i) => "[P" + (i + 1) + "] (" + (refs[x.ri].k === "page" ? "an official page of " + refs[x.ri].chip + (x.head ? ", under the heading: " + x.head : "") : x.head) + ")\n" + x.text).join("\n\n");
-  const w = await anAsk(env, env.AN_WRITER || AN.writer, AN_WRITER, "QUESTION: " + r.q + "\n\nPASSAGES:\n" + shown, 2200, AN.WRITE_MS);
+  const w = await anAsk(env, env.AN_WRITER || AN.writer, AN_WRITER, "QUESTION: " + r.q + (kind ? "\n" + anFacetAsk(kind, broad.names) : "") + "\n\nPASSAGES:\n" + shown, 2200, AN.WRITE_MS);
   let usd = w.usd || 0; spent = usd; if (w.error) return fin(Object.assign({ ok: true, none: "writer" }, trial ? { notes: notes.concat(w.error), usd } : check ? { why: String(w.error).slice(0, 120), ms: Date.now() - began, write_ms: w.ms } : {}));
-  const all = (Array.isArray(w.out.sentences) ? w.out.sentences : []).slice(0, 5).map(s => ({ text: anPlain(clean(s && s.text)), p: (parseInt(s && s.p, 10) || 0) - 1, quote: clean(s && s.quote) })).filter(s => s.text && use[s.p]);
+  const all = (Array.isArray(w.out.sentences) ? w.out.sentences : []).slice(0, 5).map(s => ({ text: anPlain(clean(s && s.text)), p: (parseInt(s && s.p, 10) || 0) - 1, quote: clean(s && s.quote), f: kind && AN_FACETS.order.includes(String(s && s.f)) ? String(s.f) : "" })).filter(s => s.text && use[s.p]);
   // a sentence about the passages themselves ("the passages do not say whether ...") is no answer: it is left out before anything else, and the next sentence leads
   const kept = [], dropped = [], drafts = all.filter(s => { if (!AN_META.test(s.text)) return true; dropped.push({ text: s.text, why: "it speaks of the passages, not of the drug", by: "code" }); return false; }).slice(0, 4);
   for (const s of drafts) { const why = anGate(s.text, s.quote, use[s.p].text, refs[use[s.p].ri].k) || (kept.length && anAgain(s.text, kept.map(k => k.text)) ? "it says again what a sentence before it says" : ""); if (why) dropped.push({ text: s.text, why, by: "code" }); else kept.push(s); }
@@ -1031,10 +1065,13 @@ async function answer(request, url, env, ctx) {
   kept.forEach((s, i) => { const v = verdict.get(i + 1); if (v && v.ok === true) good.push(s); else dropped.push({ text: s.text, why: clean(v && v.why).slice(0, 160) || "the second reader gave no verdict", by: "reader" }); });
   if (!good.length || good[0] !== kept[0] || c.out.answers !== true) return fin(Object.assign({ ok: true, none: c.out.answers !== true && good[0] === kept[0] ? "not the question" : "reader" }, trial ? { notes, dropped, usd, ms: Date.now() - began, write_ms: w.ms, check_ms: c.ms } : {}), found ? AN_KEEP_S.none : 0);
   // 4. what the page gets: each sentence with its source and, at most 15 of them, the source's own words
-  const usedRefs = [...new Set(good.map(s => use[s.p].ri))], lines = good.map(s => ({ t: s.text, r: usedRefs.indexOf(use[s.p].ri), q: anWords(s.quote).length <= 15 ? s.quote : s.quote.split(/\s+/).slice(0, 15).join(" ") + "…" }));
+  // (2.33) a broad question: the sentences that passed, in the order of the parts (how it feels first), each with its part; only where every one names its part and there are two parts or more
+  const parted = !!kind && good.every(s => s.f) && new Set(good.map(s => s.f)).size >= 2;
+  if (parted) good.sort((x, y) => AN_FACETS.order.indexOf(x.f) - AN_FACETS.order.indexOf(y.f));
+  const usedRefs = [...new Set(good.map(s => use[s.p].ri))], lines = good.map(s => Object.assign({ t: s.text, r: usedRefs.indexOf(use[s.p].ri), q: anWords(s.quote).length <= 15 ? s.quote : s.quote.split(/\s+/).slice(0, 15).join(" ") + "…" }, parted ? { f: s.f } : {}));
   // (2.32) its fingerprint: the key the editor reads it under (an:<day>:<fp>), and what the editor's hold names. An answer the editor holds is not given
   // again, even where it is written again word for word; that nothing was given is kept for a day, so that it is not paid for twice
-  const fp = await keyOf(JSON.stringify(lines)), a = { lines, refs: usedRefs.map(i => refs[i]), complete: w.out.complete === true && good.length === drafts.length, fp };
+  const fp = await keyOf(JSON.stringify(lines)), a = Object.assign({ lines, refs: usedRefs.map(i => refs[i]), complete: w.out.complete === true && good.length === drafts.length, fp }, parted && kind === "two" ? { two: 1 } : {});
   if (held.has(fp)) return fin(Object.assign({ ok: true, none: "held by the editor", hfp: fp }, trial ? { notes, dropped, usd } : {}), AN_KEEP_S.none);
   // what was shown, for the editor's reading: our sentences and their sources, never the question (a fingerprint of the sentences is the key: the same answer is kept once)
   if (!trial && env.QUESTIONS) { try { const day = new Date().toISOString().slice(0, 10), put = later(env.QUESTIONS.put("an:" + day + ":" + fp, JSON.stringify({ day, lines, refs: a.refs, complete: a.complete, by: [env.AN_WRITER || AN.writer, env.AN_CHECKER || AN.checker] }), { expirationTtl: AN_SHOWN_S })); if (put) await put; } catch (e) { /* the answer is given all the same */ } }
