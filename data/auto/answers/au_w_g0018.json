@@ -15,39 +15,37 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-30",
+  "on": "2026-12-01",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
-   "writer": "gemini:gemma-4-26b-a4b-it",
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "writer": "groq:qwen/qwen3.8-27b",
    "checker": "groq:openai/gpt-oss-120b",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.6-flash",
+   "team": "team H2",
+   "reader_2": "groq:openai/gpt-oss-20b",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "46449927052",
-  "read_by": {
-   "gemini-3.1-flash-lite": 7,
-   "gpt-oss-20b": 1
-  },
-  "read_seconds": 37,
+  "run": "46544574117",
+  "read_seconds": 30,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
-  "neurons": 0.0,
-  "seconds": 393
+  "neurons": 537.2,
+  "seconds": 101
  },
  "status": "none",
- "why": "no draft passed: the form was wrong: no JSON",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "read": "6 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "6 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 11 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8634) try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8669)"
+  "rules": "2 How-do-we-know line(s) left out for a rule (how2: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how3: it repeats 10 words of the short answer (“gabapentin and pregabalin have half-lives of 5 to 7”): each line of How adds somet)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.76, but 0.97, how1 0.93",
+  "check": "short: NOT accepted: it does not answer the question itself; but: NOT accepted: it is about something else than the short answer; how1: accepted"
  },
  "sources": [
   {
@@ -96,10 +94,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
+     "verified_on": "2026-12-01",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-01"
      }
     },
     "volume": "13",
@@ -123,32 +121,24 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "This review aimed to clarify gabapentin use and pharmacokinetic aspects to promote conscious use in dogs, cats, and horses.",
-    "text": "A review of gabapentin use and pharmacokinetics in dogs, cats, and horses."
+    "text": "A review of gabapentin use and pharmacokinetics in dogs, cats, and horses"
    },
    "findings": [
     {
      "passage": 50,
      "where": "4. Pharmacokinetics (PK)",
      "quote": "With the reported exception of dogs, gabapentin is not metabolized by the liver, and it is normally excreted in its unchanged form in urine.",
-     "text": "Except in dogs, gabapentin is not metabolized by the liver and is normally excreted in its unchanged form in urine.",
+     "text": "Except in dogs, gabapentin is not metabolized by the liver and is excreted unchanged in urine.",
      "id": "F1",
-     "second_hand": ""
-    },
-    {
-     "passage": 52,
-     "where": "4. Pharmacokinetics (PK) › 4.1. Pharmacokinetics in Dogs",
-     "quote": "the mean terminal half-lives were 3.25 and 3.41 h.",
-     "text": "In one study of healthy greyhound dogs, the mean terminal half-lives of gabapentin were 3.25 and 3.41 hours.",
-     "id": "F2",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 52,
-     "where": "4. Pharmacokinetics (PK) › 4.1. Pharmacokinetics in Dogs",
-     "quote": "It has to be highlighted that the effective concentration of gabapentin in animals is unknown.",
-     "text": "The effective concentration of gabapentin in animals is not known.",
+     "passage": 53,
+     "where": "4. Pharmacokinetics (PK) › 4.2. Pharmacokinetics in Cats",
+     "quote": "Nowadays, gabapentin PKs in cats are still poorly investigated, and the literature reported quite different results, even though similar doses were evaluated.",
+     "text": "The pharmacokinetics of gabapentin in cats are still poorly investigated, with different results reported even for similar doses.",
      "id": "L1",
      "second_hand": ""
     }
@@ -185,10 +175,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
+     "verified_on": "2026-12-01",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-01"
      }
     },
     "volume": "46",
@@ -211,36 +201,27 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "The Australian Therapeutic Goods Administration’s approved indications for prescription of gabapentinoids are refractory focal epilepsy and neuropathic pain.",
-    "text": "Therapeutic review of gabapentinoids"
+    "text": "A therapeutic review"
    },
    "findings": [
     {
      "passage": 9,
      "where": "Pharmacology of gabapentinoids",
-     "quote": "Gabapentinoids are given orally. Gabapentin has saturable absorption and maximal effects occur within 2 to 3 hours. Pregabalin is rapidly absorbed and maximal effects occur within one hour. Both drugs are mostly eliminated unchanged in the urine. Their half-lives are 5 to 7 hours, and increase with declining kidney function.",
-     "text": "Gabapentin and pregabalin are mostly eliminated unchanged in the urine and have half‑lives of 5 to 7 hours.",
-     "id": "F3",
+     "quote": "Their half-lives are 5 to 7 hours, and increase with declining kidney function.",
+     "text": "Gabapentin and pregabalin have half-lives of 5 to 7 hours.",
+     "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 9,
-     "where": "Pharmacology of gabapentinoids",
-     "quote": "Both drugs are mostly eliminated unchanged in the urine.",
-     "text": "Both drugs are mostly eliminated unchanged in the urine.",
-     "id": "F4",
+     "passage": 44,
+     "where": "Withdrawal from gabapentinoids",
+     "quote": "Gabapentinoid withdrawal symptoms can occur from 12 hours to 7 days after drug cessation.",
+     "text": "Withdrawal symptoms from gabapentinoids can occur from 12 hours to 7 days after cessation.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 34,
-     "where": "Gabapentinoid use in high-risk populations › People with kidney disease",
-     "quote": "As gabapentinoids are predominantly excreted by the kidney, cautious starting doses and careful dose adjustments are required for people with acute or chronic kidney disease.",
-     "text": "Cautious starting doses and careful dose adjustments are required for people with acute or chronic kidney disease.",
-     "id": "L2",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "B"
   },
   {
@@ -264,15 +245,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       30
+       12,
+       1
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-30"
+     "verified_on": "2026-12-01"
     }
    },
    "title": "Gabapentin",
@@ -291,8 +272,16 @@
     {
      "passage": 4,
      "where": "Mixing gabapentin with other drugs / How does it make you feel?",
+     "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+     "text": "How long gabapentin stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 4,
+     "where": "Mixing gabapentin with other drugs / How does it make you feel?",
      "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size, whether you’ve eaten and what other drugs you may have also taken.",
-     "text": "The duration of the effects and the time the drug remains in the system depend on the amount taken, the person's size, whether they have eaten, and the presence of other drugs.",
+     "text": "How long gabapentin stays in your system depends on how much you’ve taken, your size, whether you’ve eaten and what other drugs you may have also taken.",
      "id": "F5",
      "second_hand": ""
     }
@@ -321,15 +310,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       30
+       12,
+       1
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-30"
+     "verified_on": "2026-12-01"
     }
    },
    "title": "Pregabalin",
@@ -348,8 +337,8 @@
     {
      "passage": 4,
      "where": "Mixing pregabalin with other drugs / How does it make you feel?",
-     "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size, whether you’ve eaten and what other drugs you may have also taken.",
-     "text": "The duration that pregabalin remains in the system depends on the amount taken, the person's size, whether they have eaten, and the presence of other drugs.",
+     "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+     "text": "How long pregabalin stays in your system depends on how much you’ve taken, your size, and what other drugs you may have also taken.",
      "id": "F6",
      "second_hand": ""
     }
@@ -360,7 +349,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "whether a drug test can find them",
+ "missing": "whether a drug test can detect them",
  "wanted": [
   {
    "doi": "10.2165/11536200-000000000-00000",
@@ -401,6 +390,14 @@
    "why": "no draft passed: the form was wrong: no JSON",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-30",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: the form was wrong: no JSON",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -410,15 +407,41 @@
    "kind": "review",
    "at": "10.1016/j.aprim.2021.102144",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The follow-up period was limited to 8 weeks for gabapentin, which may not be enough to fully understand its effects.",
+     "quote": "the maximum time of follow-up was 52 and 8 weeks for pregabalin and gabapentin, respectively.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Gabapentin: Clinical Use and Pharmacokinetics in Dogs, Cats, and Horses",
    "read": "full",
    "kind": "review",
    "at": "10.3390/ani13122045",
-   "kept": 2,
-   "thrown": []
+   "kept": 1,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "In dogs, gabapentin is rapidly absorbed, metabolized, and eliminated, with an oral bioavailability of 80% at a dose of 50 mg/kg.",
+     "quote": "In this species, gabapentin is rapidly absorbed, metabolized to N-methyl-gabapentin, and eliminated in its unchanged form in urine, and the oral bioavailability at a dose of 50 mg/kg was reported to b",
+     "why": "it holds an amount or a time between uses"
+    },
+    {
+     "kind": "finding",
+     "text": "In dogs, the mean maximum concentrations of gabapentin were 8.54 and 13.22 µg/mL, attained at 1.31 and 1.51 h, with mean terminal half-lives of 3.25 and 3.41 h, for 10 mg/kg and 20 mg/kg doses, respec",
+     "quote": "For the 10 mg/kg and 20 mg/kg doses, the mean maximum concentrations (Cmax) were 8.54 and 13.22 µg/mL, respectively, attained at mean times to maximum concentration (Tmax) of 1.31 and 1.51 h, and the ",
+     "why": "it holds an amount or a time between uses"
+    },
+    {
+     "kind": "finding",
+     "text": "In cats, the effective dose of gabapentin could be approximately 8 mg/kg four times a day, based on effective concentrations in humans or rats.",
+     "quote": "To date, there are no data in cats describing the optimum plasma concentration for gabapentin, but, considering the effective concentration in humans or rats, it has been hypothesized that the effecti",
+     "why": "it holds an amount or a time between uses"
+    }
+   ]
   },
   {
    "title": "Gabapentinoids: a therapeutic review",
@@ -428,10 +451,22 @@
    "kept": 2,
    "thrown": [
     {
-     "kind": "limit",
-     "text": "The half‑lives of gabapentin and pregabalin are prolonged when creatinine clearance is below 30 mL/minute.",
-     "quote": "When creatinine clearance is below 30 mL/minute, the half‑lives of both gabapentin and pregabalin are prolonged.",
+     "kind": "finding",
+     "text": "The half-lives of gabapentin and pregabalin are prolonged when creatinine clearance is below 30 mL/minute.",
+     "quote": "When creatinine clearance is below 30 mL/minute, the half-lives of both gabapentin and pregabalin are prolonged.",
      "why": "it holds an amount or a time between uses"
+    },
+    {
+     "kind": "limit",
+     "text": "The study was small and had a limited duration of 16 weeks.",
+     "quote": "In a 2020 small double-blind, placebo-controlled RCT over 16 weeks, gabapentin 1200 mg daily effectively promoted abstinence and prevented return to heavy alcohol use, particularly for people with sev",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The optimal duration and strategy for dose tapering may vary depending on individual circumstances.",
+     "quote": "Depending on the amount and duration of use, gradual dose tapering may be the most effective strategy and can be undertaken in either an inpatient setting over 5 to 7 days, or as an outpatient with a ",
+     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   },
@@ -448,8 +483,21 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.talktofrank.com/drug/gabapentin",
-   "kept": 1,
-   "thrown": []
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The passage does not specify the exact duration gabapentin stays in the system.",
+     "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The passage does not provide a specific timeframe for how long gabapentin stays in the system.",
+     "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size, whether you’ve eaten and what other drugs you may have also taken.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "About gabapentin",
@@ -475,9 +523,15 @@
    "kept": 1,
    "thrown": [
     {
-     "kind": "finding",
-     "text": "The duration that pregabalin remains in the system depends on the amount taken, the person's size, and the presence of other drugs.",
-     "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+     "kind": "limit",
+     "text": "The effect of food on how long pregabalin stays in the system is not detailed beyond that it is a factor.",
+     "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size, whether you’ve eaten and what other drugs you may have also taken.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The extent to which pregabalin misuse affects its detection in the body is not specified.",
+     "quote": "Substantial misuse of pregabalin has been reported.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -485,29 +539,340 @@
  ],
  "plan": {
   "short": [
-   "F3",
-   "F5",
+   "F2",
+   "F4",
    "F6"
   ],
-  "direct": "It depends",
+  "direct": "",
   "but": [
-   "L2"
+   "F4"
   ],
   "how": [
    [
-    "F5"
+    "F4"
    ],
    [
     "F6"
    ],
    [
-    "DB",
-    "F3"
+    "F2"
    ]
   ],
-  "unanswered": "whether a drug test can find them"
+  "unanswered": "whether a drug test can detect them"
  },
- "soft": "the writer's reply was not in the form asked for",
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how2",
+   "text": "How long pregabalin stays in your system depends on how much you’ve taken, your size, and other drugs.",
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "frank_pregabalin",
+     "where": "Mixing pregabalin with other drugs / How does it make you feel?",
+     "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+     "sha": "3530d31295760474"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  },
+  {
+   "try": 1,
+   "part": "how3",
+   "text": "Gabapentin and pregabalin have half-lives of 5 to 7 hours, which increase with declining kidney function.",
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "athavale_2023",
+     "where": "Pharmacology of gabapentinoids",
+     "quote": "Their half-lives are 5 to 7 hours, and increase with declining kidney function.",
+     "sha": "b2a8978dd1592603"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 10 words of the short answer (“gabapentin and pregabalin have half-lives of 5 to 7”): each line of How adds something the short answer does not already say"
+  },
+  {
+   "try": 2,
+   "part": "how2",
+   "text": "How long pregabalin stays in your system depends on how much you’ve taken, your size, and other drugs.",
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "frank_pregabalin",
+     "where": "Mixing pregabalin with other drugs / How does it make you feel?",
+     "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+     "sha": "3530d31295760474"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  },
+  {
+   "try": 2,
+   "part": "how3",
+   "text": "Gabapentin and pregabalin have half-lives of 5 to 7 hours, which increase with declining kidney function.",
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "athavale_2023",
+     "where": "Pharmacology of gabapentinoids",
+     "quote": "Their half-lives are 5 to 7 hours, and increase with declining kidney function.",
+     "sha": "b2a8978dd1592603"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 10 words of the short answer (“gabapentin and pregabalin have half-lives of 5 to 7”): each line of How adds something the short answer does not already say"
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "For pregabalin, how long it stays in your system depends on how much you’ve taken, your size, and other drugs.",
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "frank_pregabalin",
+     "where": "Mixing pregabalin with other drugs / How does it make you feel?",
+     "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+     "sha": "3530d31295760474"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  },
+  {
+   "try": 3,
+   "part": "how3",
+   "text": "Gabapentin and pregabalin have half-lives of 5 to 7 hours, which increase with declining kidney function.",
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "athavale_2023",
+     "where": "Pharmacology of gabapentinoids",
+     "quote": "Their half-lives are 5 to 7 hours, and increase with declining kidney function.",
+     "sha": "b2a8978dd1592603"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 10 words of the short answer (“gabapentin and pregabalin have half-lives of 5 to 7”): each line of How adds something the short answer does not already say"
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.7612,
+   "but": 0.9734,
+   "how1": 0.9254
+  },
+  "scores_quotes_alone": {
+   "short": 0.3147,
+   "but": 0.9716,
+   "how1": 0.8473
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Gabapentin and pregabalin have half-lives of 5 to 7 hours. How long they stay in your body depends on dose, size, and other drugs.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "athavale_2023",
+       "where": "Pharmacology of gabapentinoids",
+       "quote": "Their half-lives are 5 to 7 hours, and increase with declining kidney function.",
+       "sha": "b2a8978dd1592603"
+      },
+      {
+       "label": "F4",
+       "ref": "frank_gabapentin",
+       "where": "Mixing gabapentin with other drugs / How does it make you feel?",
+       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+       "sha": "78fd527b2c7d2e01"
+      },
+      {
+       "label": "F6",
+       "ref": "frank_pregabalin",
+       "where": "Mixing pregabalin with other drugs / How does it make you feel?",
+       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+       "sha": "3530d31295760474"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it does not answer the question itself"
+    },
+    {
+     "part": "but",
+     "text": "The time the drug stays in your system varies based on how much you took, your size, and other drugs.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "frank_gabapentin",
+       "where": "Mixing gabapentin with other drugs / How does it make you feel?",
+       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+       "sha": "78fd527b2c7d2e01"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer"
+    },
+    {
+     "part": "how1",
+     "text": "How long gabapentin stays in your system depends on how much you’ve taken, your size, and other drugs.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "frank_gabapentin",
+       "where": "Mixing gabapentin with other drugs / How does it make you feel?",
+       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+       "sha": "78fd527b2c7d2e01"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Gabapentin and pregabalin have half-lives of 5 to 7 hours. How long they stay in your body depends on dose, size, and other drugs.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "athavale_2023",
+       "where": "Pharmacology of gabapentinoids",
+       "quote": "Their half-lives are 5 to 7 hours, and increase with declining kidney function.",
+       "sha": "b2a8978dd1592603"
+      },
+      {
+       "label": "F4",
+       "ref": "frank_gabapentin",
+       "where": "Mixing gabapentin with other drugs / How does it make you feel?",
+       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+       "sha": "78fd527b2c7d2e01"
+      },
+      {
+       "label": "F6",
+       "ref": "frank_pregabalin",
+       "where": "Mixing pregabalin with other drugs / How does it make you feel?",
+       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+       "sha": "3530d31295760474"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it does not answer the question itself (All three sentences are fully supported by the provided passages. However, sentence 1 does not address the drug‑test part of the original question, so it does not fully answer the question. Sentence 2 does not serve as a limiting or doubtfu)"
+    },
+    {
+     "part": "but",
+     "text": "The time the drug stays in your system changes based on how much you took, your size, and other drugs.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "frank_gabapentin",
+       "where": "Mixing gabapentin with other drugs / How does it make you feel?",
+       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+       "sha": "78fd527b2c7d2e01"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (All three sentences are fully supported by the provided passages. However, sentence 1 does not address the drug‑test part of the original question, so it does not fully answer the question. Sentence 2 does not serve as a limiting or doubtfu)"
+    },
+    {
+     "part": "how1",
+     "text": "How long gabapentin stays in your system depends on how much you’ve taken, your size, and other drugs.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "frank_gabapentin",
+       "where": "Mixing gabapentin with other drugs / How does it make you feel?",
+       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+       "sha": "78fd527b2c7d2e01"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Gabapentin and pregabalin have half-lives of 5 to 7 hours. How long they stay in your body depends on dose, size, and other drugs.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "athavale_2023",
+       "where": "Pharmacology of gabapentinoids",
+       "quote": "Their half-lives are 5 to 7 hours, and increase with declining kidney function.",
+       "sha": "b2a8978dd1592603"
+      },
+      {
+       "label": "F4",
+       "ref": "frank_gabapentin",
+       "where": "Mixing gabapentin with other drugs / How does it make you feel?",
+       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+       "sha": "78fd527b2c7d2e01"
+      },
+      {
+       "label": "F6",
+       "ref": "frank_pregabalin",
+       "where": "Mixing pregabalin with other drugs / How does it make you feel?",
+       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+       "sha": "3530d31295760474"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it does not answer the question itself"
+    },
+    {
+     "part": "but",
+     "text": "The time the drug stays in your system changes based on how much you took, your size, and other drugs.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "frank_gabapentin",
+       "where": "Mixing gabapentin with other drugs / How does it make you feel?",
+       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+       "sha": "78fd527b2c7d2e01"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer"
+    },
+    {
+     "part": "how1",
+     "text": "For gabapentin, how long it stays in your system depends on how much you’ve taken, your size, and other drugs.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "frank_gabapentin",
+       "where": "Mixing gabapentin with other drugs / How does it make you feel?",
+       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+       "sha": "78fd527b2c7d2e01"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
  "place": {
   "home": "new:Gabapentinoids (gabapentin, pregabalin)",
   "also": [],
