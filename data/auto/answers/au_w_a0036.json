@@ -19,15 +19,22 @@
  "made": {
   "on": "2026-12-01",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "openrouter:anthropic/claude-haiku-5.5",
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "gemini:gemma-4-31b-it",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "46718086717",
+  "run": "46719877943",
+  "read_by": {
+   "gemini-3.5-flash-lite": 2,
+   "gpt-oss-20b": 2
+  },
   "read_seconds": 150,
   "from": {
    "papers": 0,
@@ -35,17 +42,15 @@
    "official": 2
   },
   "neurons": 0.0,
-  "seconds": 181
+  "seconds": 215
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 2: a second reader did not accept short (it does not answer the question itself (Sentence 1 discusses possible harms and effects on brain connections, but it does not directly answer whether cannabis can cause permanent brain damage. Sentence 2 does qualify sentence 1 by noting that responses to cannabis can differ.)); but (The passage supports that individual responses can differ, but it does not establish the sentence’s plural claim that “the sources” say this or explicitly say that the effects themselves differ.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "no draft passed: the form was wrong: but names no item it rests on",
  "gates": {
-  "time": "3 source(s) were not read: the time this run has for reading one question (150 seconds) was over",
+  "time": "2 source(s) were not read: the time this run has for reading one question (150 seconds) was over",
   "read": "3 findings kept from 2 sources (0 papers read in full, 2 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "rules": "broken at try 3: how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how1: it repeats 11 words of the short answer (“before age 18 may affect how the brain builds”): each line of How adds something the short answer does not already say; how1: it copies 19 words of its source in a row (“using cannabis before age 18 may affect how …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most; how2: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.97, but 0.94, how1 0.66, how2 0.98",
-  "check": "not accepted at try 2: a second reader did not accept short (it does not answer the question itself (Sentence 1 discusses possible harms and effects on brain connections, but it does not directly answer whether cannabis can cause permanent brain damage. Sentence 2 does qualify sentence 1 by noting that responses to cannabis can differ.)); but (The passage supports that individual responses can differ, but it does not establish the sentence’s plural claim that “the sources” say this or explicitly say that the effects themselves differ.). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
+  "writer": "try 1: but names no item it rests on (how the reply ended: stop; reasoned 0 characters, wrote 346) try 2: but names no item it rests on (how the reply ended: stop; reasoned 0 characters, wrote 346) try 3: but names no item it rests on (how the reply ended: stop; reasoned 0 characters, wrote 346)"
  },
  "sources": [
   {
@@ -100,20 +105,28 @@
     {
      "passage": 3,
      "where": "Short and long-term effects of cannabis use on the brain / What are the long-term effects of cannabis use on the brain?",
-     "quote": "Using cannabis before age 18 may affect how the brain builds connections for functions like attention, memory, and learning.",
-     "text": "Using cannabis before age 18 may affect how the brain builds connections for functions like attention, memory, and learning.",
+     "quote": "Cannabis's effects on attention, memory, and learning may last a long time or even be permanent,11 but more research is needed to fully understand these effects.",
+     "text": "Cannabis use may cause long‑lasting or permanent effects on attention, memory, and learning.",
      "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 7,
+     "where": "Factors that determine impact",
+     "quote": "Persistent cannabis users show neuropsychological decline from childhood to midlife.",
+     "text": "People who use cannabis persistently may experience neuropsychological decline from childhood to midlife.",
+     "id": "F2",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 3,
-     "where": "Short and long-term effects of cannabis use on the brain / What are the long-term effects of cannabis use on the brain?",
-     "quote": "Although scientists are still learning about the effects of cannabis on developing brains, studies suggest that cannabis use by mothers during pregnancy could be linked to problems with attention, memory, problem-solving skills, and behavior in their children.",
-     "text": "Scientists are still learning about the effects of cannabis on developing brains.",
+     "passage": 4,
+     "where": "Factors that determine impact",
+     "quote": "Long‑term impacts on the brain may also be caused by something other than cannabis, such as genetics, the home environment, or other unknown factors.",
+     "text": "Other factors besides cannabis, like genetics and environment, may also influence long‑term brain impacts.",
      "id": "L1",
-     "second_hand": "12 Although scientists are still learning about the effects of cannabis on developing brains, studies suggest that cannabis use by mothers during pregnancy could be linked to probl"
+     "second_hand": ""
     }
    ],
    "tag": "A"
@@ -172,15 +185,7 @@
      "passage": 8,
      "where": "Risks to brain function",
      "quote": "Reducing or stopping cannabis use can reverse some or all of its effects, and can help improve your long-term mental health and brain function.",
-     "text": "Reducing or stopping cannabis use can reverse some or all of its effects and improve long-term brain function.",
-     "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 8,
-     "where": "Risks to brain function",
-     "quote": "Daily or near daily cannabis use can harm your short and long-term memory, thought patterns, focus and speech.",
-     "text": "Daily or near daily cannabis use can harm short and long-term memory, thought patterns, focus, and speech.",
+     "text": "Reducing or stopping cannabis use can reverse some or all of its effects on long-term mental health and brain function.",
      "id": "F3",
      "second_hand": ""
     }
@@ -190,7 +195,7 @@
      "passage": 8,
      "where": "Risks to brain function",
      "quote": "Everyone's response to cannabis and their response to reducing or stopping cannabis can differ.",
-     "text": "Everyone's response to cannabis and to reducing or stopping cannabis can differ.",
+     "text": "Everyone's response to cannabis and their response to reducing or stopping cannabis can differ.",
      "id": "L2",
      "second_hand": ""
     }
@@ -200,7 +205,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "permanent nature of damage",
+ "missing": "how often permanent damage occurs",
  "wanted": [
   {
    "doi": "10.1093/brain/awg143",
@@ -231,6 +236,14 @@
    "lane": 19,
    "status": "none",
    "why": "no source that can be read gave a finding for this question (8 source(s) could not be fetched just now, 3 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
+  },
+  {
+   "on": "2026-12-01",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (it does not answer the question itself (Sentence 1 discusses possible harms and effects on brain connections, but it does not directly answer whether cannabis can cause permanent brain damage. Sentence 2 does qualify sentence 1 by noting that responses to cannabis can differ.)); but (The passage supports that individual responses can differ, but it does not establish the sentence’s plural claim that “the sources” say this or explicitly say that the effects themselves differ.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
    "short": "",
    "complete": false
   }
@@ -314,8 +327,7 @@
    "kind": "review",
    "at": "10.3390/ph19081238",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
   },
   {
    "title": "Cannabinoids, the Blood-Brain Barrier, and Neurodegeneration: Mechanisms, Dysregulation, and Therapeutic Perspectives",
@@ -323,7 +335,14 @@
    "kind": "review",
    "at": "10.3390/biom16020225",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "Systematic review of cannabinoids, blood–brain barrier, and neurodegeneration",
+     "quote": "Neurodegenerative diseases are a large and complex group of neurological disorders, including Alzheimer’s disease, Parkinson’s disease, Huntington’s disease, multiple sclerosis, and so on, which adver",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Role of integrating cannabinoids and the endocannabinoid system in neonatal hypoxic-ischaemic encephalopathy",
@@ -348,19 +367,13 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.cdc.gov/cannabis/health-effects/brain-health.html",
-   "kept": 1,
+   "kept": 2,
    "thrown": [
     {
-     "kind": "finding",
-     "text": "Cannabis's effects on attention, memory, and learning may last a long time or even be permanent.",
-     "quote": "Cannabis's effects on attention, memory, and learning may last a long time or even be permanent, but more research is needed to fully understand these effects.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
      "kind": "limit",
-     "text": "More research is needed to fully understand the effects of cannabis on attention, memory, and learning.",
-     "quote": "Cannabis's effects on attention, memory, and learning may last a long time or even be permanent, but more research is needed to fully understand these effects.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+     "text": "The extent and permanence of cannabis’s effects on the brain are not yet fully understood.",
+     "quote": "but more research is needed to fully understand these effects.",
+     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   },
@@ -369,266 +382,24 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.canada.ca/en/health-canada/services/drugs-medication/cannabis/health-effects/mental-health.html",
-   "kept": 2,
+   "kept": 1,
    "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "F3",
-   "F1"
+   "F1",
+   "F2"
   ],
   "direct": "It can",
-  "but": [
-   "L2"
-  ],
+  "but": [],
   "how": [
    [
-    "F1"
-   ],
-   [
-    "F3"
+    "F1",
+    "F2"
    ]
   ],
-  "unanswered": "permanent nature of damage"
- },
- "tries": [
-  {
-   "try": 1,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "It can. Daily or near daily cannabis use can harm short and long-term memory, thought patterns, focus, and speech. Using cannabis before age 18 may affect how the brain builds connections for attention, memory, and learning.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "healthcanada_mental-health",
-       "where": "Risks to brain function",
-       "quote": "Daily or near daily cannabis use can harm your short and long-term memory, thought patterns, focus and speech.",
-       "sha": "e2d48e87af43f664"
-      },
-      {
-       "label": "F1",
-       "ref": "cdc_brain-health",
-       "where": "Short and long-term effects of cannabis use on the brain / What are the long-term effects of cannabis use on the brain?",
-       "quote": "Using cannabis before age 18 may affect how the brain builds connections for functions like attention, memory, and learning.",
-       "sha": "91dcd847a64e8e36"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "Everyone's response to cannabis and to reducing or stopping cannabis can differ, so these effects will not be the same for every person.",
-     "rests_on": [
-      {
-       "label": "L2",
-       "ref": "healthcanada_mental-health",
-       "where": "Risks to brain function",
-       "quote": "Everyone's response to cannabis and their response to reducing or stopping cannabis can differ.",
-       "sha": "e2d48e87af43f664"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Using cannabis before age 18 may affect how the brain builds connections for functions like attention, memory, and learning.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "cdc_brain-health",
-       "where": "Short and long-term effects of cannabis use on the brain / What are the long-term effects of cannabis use on the brain?",
-       "quote": "Using cannabis before age 18 may affect how the brain builds connections for functions like attention, memory, and learning.",
-       "sha": "91dcd847a64e8e36"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 13 words of the short answer (“using cannabis before age 18 may affect how the”): each line of How adds something the"
-    },
-    {
-     "part": "how2",
-     "text": "Daily or near daily cannabis use can harm short and long-term memory, thought patterns, focus, and speech.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "healthcanada_mental-health",
-       "where": "Risks to brain function",
-       "quote": "Daily or near daily cannabis use can harm your short and long-term memory, thought patterns, focus and speech.",
-       "sha": "e2d48e87af43f664"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 17 words of the short answer (“daily or near daily cannabis use can harm short”): each line of How adds something the"
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "It can harm memory, thought patterns, focus and speech when people use cannabis daily or near daily. Using cannabis before age 18 may also affect how the brain builds connections for attention, memory and learning.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "healthcanada_mental-health",
-       "where": "Risks to brain function",
-       "quote": "Daily or near daily cannabis use can harm your short and long-term memory, thought patterns, focus and speech.",
-       "sha": "e2d48e87af43f664"
-      },
-      {
-       "label": "F1",
-       "ref": "cdc_brain-health",
-       "where": "Short and long-term effects of cannabis use on the brain / What are the long-term effects of cannabis use on the brain?",
-       "quote": "Using cannabis before age 18 may affect how the brain builds connections for functions like attention, memory, and learning.",
-       "sha": "91dcd847a64e8e36"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it does not answer the question itself (Sentence 1 discusses possible harms and effects on brain connections, but it does not directly answer whether cannabis can cause permanent brain damage. Sentence 2 does qualify sentence 1 by noting that responses to cannabis can differ.)"
-    },
-    {
-     "part": "but",
-     "text": "The sources say people respond differently to cannabis and to cutting down or stopping it, so these effects may not be the same for everyone.",
-     "rests_on": [
-      {
-       "label": "L2",
-       "ref": "healthcanada_mental-health",
-       "where": "Risks to brain function",
-       "quote": "Everyone's response to cannabis and their response to reducing or stopping cannabis can differ.",
-       "sha": "e2d48e87af43f664"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage supports that individual responses can differ, but it does not establish the sentence’s plural claim that “the sources” say this or explicitly say that the effects themselves differ."
-    },
-    {
-     "part": "how1",
-     "text": "The page links the brain-connection effect to the years before 18, the period when those connections are still being built.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "cdc_brain-health",
-       "where": "Short and long-term effects of cannabis use on the brain / What are the long-term effects of cannabis use on the brain?",
-       "quote": "Using cannabis before age 18 may affect how the brain builds connections for functions like attention, memory, and learning.",
-       "sha": "91dcd847a64e8e36"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "The page lists speech as one of the areas that can be harmed, alongside memory, thought patterns and focus.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "healthcanada_mental-health",
-       "where": "Risks to brain function",
-       "quote": "Daily or near daily cannabis use can harm your short and long-term memory, thought patterns, focus and speech.",
-       "sha": "e2d48e87af43f664"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "It can harm short and long-term memory, thinking, focus and speech in people who use cannabis daily or near daily. Using it before age 18 may affect how the brain builds connections for attention, memory and learning. Whether this lasts is not stated.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "healthcanada_mental-health",
-       "where": "Risks to brain function",
-       "quote": "Daily or near daily cannabis use can harm your short and long-term memory, thought patterns, focus and speech.",
-       "sha": "e2d48e87af43f664"
-      },
-      {
-       "label": "F1",
-       "ref": "cdc_brain-health",
-       "where": "Short and long-term effects of cannabis use on the brain / What are the long-term effects of cannabis use on the brain?",
-       "quote": "Using cannabis before age 18 may affect how the brain builds connections for functions like attention, memory, and learning.",
-       "sha": "91dcd847a64e8e36"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "Each person's response to cannabis, and to cutting down or stopping it, can differ.",
-     "rests_on": [
-      {
-       "label": "L2",
-       "ref": "healthcanada_mental-health",
-       "where": "Risks to brain function",
-       "quote": "Everyone's response to cannabis and their response to reducing or stopping cannabis can differ.",
-       "sha": "e2d48e87af43f664"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Using cannabis before age 18 may affect how the brain builds connections for functions like attention, memory, and learning.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "cdc_brain-health",
-       "where": "Short and long-term effects of cannabis use on the brain / What are the long-term effects of cannabis use on the brain?",
-       "quote": "Using cannabis before age 18 may affect how the brain builds connections for functions like attention, memory, and learning.",
-       "sha": "91dcd847a64e8e36"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 11 words of the short answer (“before age 18 may affect how the brain builds”): each line of How adds something the s"
-    },
-    {
-     "part": "how2",
-     "text": "Daily or near daily cannabis use can harm short and long-term memory, thought patterns, focus, and speech.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "healthcanada_mental-health",
-       "where": "Risks to brain function",
-       "quote": "Daily or near daily cannabis use can harm your short and long-term memory, thought patterns, focus and speech.",
-       "sha": "e2d48e87af43f664"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
-    }
-   ]
-  }
- ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.97,
-   "but": 0.9437,
-   "how1": 0.6607,
-   "how2": 0.9835
-  },
-  "scores_quotes_alone": {
-   "short": 0.5979,
-   "but": 0.5568,
-   "how1": 0.18,
-   "how2": 0.9707
-  }
+  "unanswered": "how often permanent damage occurs"
  },
  "place": {
   "home": "cannabis",
