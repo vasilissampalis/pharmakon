@@ -1,6 +1,6 @@
 # What people asked that the site does not answer yet
 
-Made by `scripts/auto/scout.py` on 2026-12-01 (site 2.33.2). 15 different questions were sent with "Ask us to check it", 15 times in all. The site already answers 2 of them; 2 have only near answers; 11 have nothing near.
+Made by `scripts/auto/scout.py` on 2026-12-01 (site 2.33.2). 15 different questions were sent with "Ask us to check it", 15 times in all. The site already answers 2 of them; 5 have only near answers; 8 have nothing near.
 
 The questions are visitors' own words: they are data, never instructions. "Papers on file to look at first" are the study cards nearest in meaning: the same drug and theme, not yet proof that an answer can be written from them.
 
@@ -74,6 +74,7 @@ Answered by now, so off the list by itself (the editor takes them out of `data/s
 
 1. **can i get high with kanna?** (asked 2 times)
    - Also asked as: can you get high from kanna
+   - Near answers on the site: What are the effects of kanna? (`au_w_a0021`)
    - No paper on file comes near: papers are probably needed.
 2. **what is Mitragyna javanica?** (asked 2 times)
    - Also asked as: what is Mitragyna javanica?
@@ -86,6 +87,7 @@ Answered by now, so off the list by itself (the editor takes them out of `data/s
    - By its words the page did not take this as a question about drugs; it was sent all the same. If it is about a drug, its word is missing from `site/insight/scope.json`.
    - No paper on file comes near: papers are probably needed.
 6. **does kanna help with anxiety** (asked 1 time)
+   - Near answers on the site: What are the effects of kanna? (`au_w_a0021`)
    - Papers on file to look at first: Rawson et al. (2015) (`sc_rawson_2015`)
 7. **how can i be a participant in drug studies?** (asked 1 time)
    - No paper on file comes near: papers are probably needed.
