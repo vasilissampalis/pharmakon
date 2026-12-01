@@ -15,42 +15,43 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-21",
+  "on": "2026-12-01",
   "models": {
    "reader": "gemini:gemini-3.5-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
    "checker": "groq:openai/gpt-oss-120b",
-   "planner": "gemini:gemma-4-31b-it",
+   "planner": "groq:openai/gpt-oss-120b",
    "also1": "gemini:gemini-3.5-flash-lite",
    "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
-   "writer_2": "groq:qwen/qwen3.8-27b",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "gemini:gemma-4-31b-it",
-   "writer_first": "gemini:gemma-4-26b-a4b-it"
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "44945254439",
-  "read_seconds": 100,
+  "run": "46646523479",
+  "read_by": {
+   "gemini-3.5-flash-lite": 11,
+   "gpt-oss-20b": 2
+  },
+  "read_seconds": 64,
   "from": {
    "papers": 1,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 405
+  "seconds": 128
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The sentence adds a causal claim ('This can lead to severe...') that is not stated in the passages; the passages report severe effects of misuse but do not say the anxiety‑reduction/sleep‑improvement causes them.); but (it is about something else than the short answer (The opening word 'Yes' attempts to answer whether antidepressants can get you high, but Sentence 1 does not mention a high or psychoactive effect, only reduced anxiety and better sleep, so the answer does not directly address the question. )). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
-  "time": "2 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
   "read": "3 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 official page(s), 0 paper(s) read in summary only",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9131) gemma-4-26b-a4b-it gave no answer in the form asked for: qwen3.8-27b wrote from there.",
-  "rules": "broken at try 2: but: words that are not person-first (“misuse”); how2: words that are not person-first (“misused”)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.71, but 0.88, how1 0.92, how2 0.61, how3 0.13",
-  "check": "short: NOT accepted: it does not answer the question itself; but: NOT accepted: the passage does not explicitly state that rules are still forming; how1: accepted; how2: accepted; how3: accepted"
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “It can cause confusion, seizures, and heart problems. Tricyclic antidepressants can be lethal in overdose, with heart rhythm issues as the main cause of death.”: it does not answer the question itself | the But “The review notes that using antidepressants for cognitive effects is a",
+  "rules": "broken at try 3: short: words that are not person-first (“Misusing”); but: words that are not person-first (“misuse”); how1: words that are not person-first (“Misusing”); how2: words that are not person-first (“Misusing”); short: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.24, but 0.92, how2 0.83",
+  "check": "not accepted at try 2: a second reader did not accept short (The sentence adds a causal claim ('This can lead to severe...') that is not stated in the passages; the passages report severe effects of misuse but do not say the anxiety‑reduction/sleep‑improvement causes them.); but (it is about something else than the short answer (The opening word 'Yes' attempts to answer whether antidepressants can get you high, but Sentence 1 does not mention a high or psychoactive effect, only reduced anxiety and better sleep, so the answer does not directly address the question. )). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
  },
  "sources": [
   {
@@ -95,10 +96,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-21",
+     "verified_on": "2026-12-01",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-21"
+      "checked_on": "2026-12-01"
      }
     },
     "volume": "18",
@@ -118,29 +119,34 @@
     "This research was made possible by funding from the National Science and Technology Council, Taiwan (NSTC 114‐2410‐H‐037‐022‐MY3), and the Chi Mei Medical Center and Kaohsiung Medical University Research Foundation (114CM‐KMU‐001). The financial sources had no role in the design or execution of the study, data analysis, manuscript preparation or decision to publish.",
     "The authors declare no conflicts of interest."
    ],
-   "design": null,
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Esports has undergone rapid expansion over the past two decades, bringing with it challenges analogous to those observed in traditional athletic domains, particularly the misuse of performance‐enhancing drugs (PEDs).",
+    "text": "Review of antidepressant misuse in esports"
+   },
    "findings": [
     {
      "passage": 20,
      "where": "Results and Discussion › Side Effects and Health Risks of Misusing Antidepressants",
-     "quote": "The resulting adverse outcomes vary according to antidepressant class and pharmacological profile but have been reported to include seizures, cognitive impairment, confusion and psychotic-like symptoms.",
-     "text": "The resulting adverse outcomes vary according to antidepressant class and pharmacological profile but have been reported to include seizures, cognitive impairment, confusion and psychotic-like symptoms.",
+     "quote": "Misuse of antidepressants, including consumption at supratherapeutic doses, use without a prescription or co‐administration with other substances, can result in severe, potentially life‐threatening and long‐term adverse health effects.",
+     "text": "Misusing antidepressants at high doses or without prescription can cause severe, potentially life‑threatening adverse health effects.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 20,
-     "where": "Results and Discussion › Side Effects and Health Risks of Misusing Antidepressants",
-     "quote": "TCAs are associated with particularly severe consequences when misused. Their anticholinergic and antihistaminergic properties can induce confusion and delirium, while seizures represent a dose-dependent risk.",
-     "text": "Tricyclic antidepressants are associated with particularly severe consequences when misused, as their anticholinergic and antihistaminergic properties can induce confusion and delirium, while seizures represent a dose-dependent risk.",
+     "passage": 27,
+     "where": "Results and Discussion › Implications for Esports",
+     "quote": "The misuse of antidepressants in Esports poses ethical, health and competitive concerns.",
+     "text": "Misusing antidepressants in esports raises ethical, health and competitive concerns.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 20,
-     "where": "Results and Discussion › Side Effects and Health Risks of Misusing Antidepressants",
-     "quote": "TCAs have a narrow therapeutic index and can be lethal in overdose, with cardiac arrhythmias representing the principal cause of mortality.",
-     "text": "Tricyclic antidepressants have a narrow therapeutic index and can be lethal in overdose, with cardiac arrhythmias representing the principal cause of mortality.",
+     "passage": 33,
+     "where": "Conclusions",
+     "quote": "While antidepressants are legitimately prescribed for the treatment of psychiatric disorders, their misuse in Esports may confer performance‐relevant effects, including enhanced emotional regulation, reduced competition‐related anxiety and improved sleep quality.",
+     "text": "Misusing antidepressants in esports may confer performance‑relevant effects such as enhanced emotional regulation, reduced competition‑related anxiety and improved sleep quality.",
      "id": "F3",
      "second_hand": ""
     }
@@ -149,8 +155,8 @@
     {
      "passage": 13,
      "where": "Results and Discussion › Statistics of Antidepressant Misuse in Esports",
-     "quote": "Consequently, the misuse of antidepressants with potential cognitive-enhancing effects remains an emerging regulatory challenge.",
-     "text": "The misuse of antidepressants with potential cognitive-enhancing effects remains an emerging regulatory challenge.",
+     "quote": "regulatory oversight of antidepressant misuse remains fragmented and insufficiently developed.",
+     "text": "Regulatory oversight of antidepressant misuse is fragmented and insufficiently developed.",
      "id": "L1",
      "second_hand": ""
     }
@@ -160,7 +166,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "the specific nature of the 'high'",
+ "missing": "whether antidepressants can produce a high",
  "wanted": [
   {
    "doi": "10.1016/j.ejphar.2026.179414",
@@ -170,18 +176,18 @@
    "file": "liu_2026_j_ejphar_2026_179414.pdf"
   },
   {
+   "doi": "10.1080/17581869.2024.2408215",
+   "apa": "Leão Nunes Filho, M. J., Barreto, E. S. R., Antunes Júnior, C. R., Alencar, V. B., Falcão Lins-Kusterer, L. E., Azi, L. M. T. d. A., & Kraychete, D. C. (2024). Efficacy of antidepressants in the treatment of chronic nonspecific low back pain: A systematic review and meta-analysis. Pain Management, 14(8), 437–451. https://doi.org/10.1080/17581869.2024.2408215",
+   "near": 0.604,
+   "why": "a review or meta-analysis in people; nearness to the question 0.60; cited 6 times; its full text is not open",
+   "file": "leonunesfilho_2024_17581869_2024_2408215.pdf"
+  },
+  {
    "doi": "10.1001/jama.291.15.1887",
    "apa": "Nunes, E. V., & Levin, F. R. (2004). Treatment of depression in patients with alcohol or other drug dependence: A meta-analysis. JAMA, 291(15), 1887. https://doi.org/10.1001/jama.291.15.1887",
    "near": 0.565,
    "why": "a review or meta-analysis in people; nearness to the question 0.56; cited 354 times; its full text is not open",
    "file": "nunes_2004_jama_291_15_1887.pdf"
-  },
-  {
-   "doi": "10.1080/17581869.2024.2408215",
-   "apa": "Leão Nunes Filho, M. J., Barreto, E. S. R., Antunes Júnior, C. R., Alencar, V. B., Falcão Lins-Kusterer, L. E., Azi, L. M. T. d. A., & Kraychete, D. C. (2024). Efficacy of antidepressants in the treatment of chronic nonspecific low back pain: A systematic review and meta-analysis. Pain Management, 14(8), 437–451. https://doi.org/10.1080/17581869.2024.2408215",
-   "near": 0.604,
-   "why": "a review or meta-analysis in people; nearness to the question 0.60; cited 3 times; its full text is not open",
-   "file": "leonunesfilho_2024_17581869_2024_2408215.pdf"
   }
  ],
  "person": null,
@@ -191,6 +197,14 @@
    "lane": 19,
    "status": "none",
    "why": "no source that can be read gave a finding for this question (4 source(s) could not be fetched just now, 4 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
+  },
+  {
+   "on": "2026-11-21",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
   }
@@ -226,7 +240,14 @@
    "kind": "review",
    "at": "10.3390/ph18091360",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "A literature review analyzing findings from over 50 relevant studies on genetic associations with antidepressant efficacy and adverse effects.",
+     "quote": "This review synthesizes findings from a comprehensive literature search conducted between 2000 and 2025. It utilized databases such as PubMed, Scopus, and Web of Science, using search terms including ",
+     "why": "a number of the sentence is not in its quote"
+    }
+   ]
   },
   {
    "title": "Effects of modified Soyo-san (Xiao-yao-san, Shoyo-san) combined with antidepressants on post-stroke depression and functional recovery: a systematic review and meta-analysis",
@@ -260,16 +281,10 @@
    "kept": 3,
    "thrown": [
     {
-     "kind": "text",
-     "text": "a review of antidepressant misuse in esports focusing on pharmacology, adverse effects, pharmacokinetics and detection",
-     "quote": "Antidepressant Misuse in Esports: A Review of Pharmacology, Adverse Effects, Pharmacokinetics and Biomatrix-Based Detection for Anti-Doping Applications",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
      "kind": "finding",
-     "text": "A commonly reported motivation for antidepressant misuse is the pursuit of psychostimulant-like effects, and they may be used at high doses and through various routes including intranasal and intraven",
-     "quote": "A commonly reported motivation for such misuse is the pursuit of psychostimulant-like effects. Antidepressant may be abused at high doses and through various routes of administration, including intran",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+     "text": "Antidepressants share neurochemical mechanisms with prohibited psychostimulants, potentially conferring cognitive advantages relevant to esports performance.",
+     "quote": "Collectively, these pharmacological similarities provide a mechanistic basis for considering certain antidepressants within the context of anti‐doping in Esports.",
+     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   },
@@ -287,8 +302,7 @@
    "kind": "review",
    "at": "10.62641/aep.v52i3.1560",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
   },
   {
    "title": "Adverse effects of 21 antidepressants on sleep during acute-phase treatment in major depressive disorder: a systemic review and dose-effect network meta-analysis",
@@ -296,8 +310,7 @@
    "kind": "review",
    "at": "10.1093/sleep/zsad177",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
   },
   {
    "title": "Antidepressants and Lung Toxicity: A Narrative Review",
@@ -306,69 +319,70 @@
    "at": "10.7759/cureus.89263",
    "kept": 0,
    "thrown": []
+  },
+  {
+   "title": "Antidepressants",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.nhs.uk/medicines/antidepressants/",
+   "kept": 0,
+   "thrown": []
   }
  ],
  "plan": {
   "short": [
    "F1",
-   "F2",
    "F3"
   ],
-  "direct": "It can",
+  "direct": "",
   "but": [
    "L1"
   ],
   "how": [
    [
     "F1",
-    "F2",
     "F3"
    ]
   ],
-  "unanswered": "the specific nature of the 'high'"
+  "unanswered": "whether antidepressants can produce a high"
  },
  "tries": [
   {
-   "try": 2,
+   "try": 1,
    "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "It can cause confusion, seizures, and heart problems. Tricyclic antidepressants are especially risky and can be lethal in overdose.",
+     "text": "Taking antidepressants without a prescription or at high doses can cause severe, potentially life-threatening health effects. Some people report better sleep and less anxiety.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "salum_2026",
        "where": "Results and Discussion › Side Effects and Health Risks of Misusing Antidepressants",
-       "quote": "The resulting adverse outcomes vary according to antidepressant class and pharmacological profile but have been reported to include seizures, cognitive impairment, confusion and psychotic-like symptoms.",
-       "sha": "818da8008bff4e9a"
-      },
-      {
-       "label": "F2",
-       "ref": "salum_2026",
-       "where": "Results and Discussion › Side Effects and Health Risks of Misusing Antidepressants",
-       "quote": "TCAs are associated with particularly severe consequences when misused. Their anticholinergic and antihistaminergic properties can induce confusion and delirium, while seizures represent a dose-dependent risk.",
+       "quote": "Misuse of antidepressants, including consumption at supratherapeutic doses, use without a prescription or co‐administration with other substances, can result in severe, potentially life‐threatening and long‐term adverse health effects.",
        "sha": "818da8008bff4e9a"
       },
       {
        "label": "F3",
        "ref": "salum_2026",
-       "where": "Results and Discussion › Side Effects and Health Risks of Misusing Antidepressants",
-       "quote": "TCAs have a narrow therapeutic index and can be lethal in overdose, with cardiac arrhythmias representing the principal cause of mortality.",
-       "sha": "818da8008bff4e9a"
+       "where": "Conclusions",
+       "quote": "While antidepressants are legitimately prescribed for the treatment of psychiatric disorders, their misuse in Esports may confer performance‐relevant effects, including enhanced emotional regulation, reduced competition‐related anxiety and improved sleep quality.",
+       "sha": "f770abdcaa570893"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words"
     },
     {
      "part": "but",
-     "text": "The misuse of antidepressants for cognitive effects remains an emerging regulatory challenge.",
+     "text": "Regulatory oversight of antidepressant misuse is fragmented and insufficiently developed.",
      "rests_on": [
       {
        "label": "L1",
        "ref": "salum_2026",
        "where": "Results and Discussion › Statistics of Antidepressant Misuse in Esports",
-       "quote": "Consequently, the misuse of antidepressants with potential cognitive-enhancing effects remains an emerging regulatory challenge.",
+       "quote": "regulatory oversight of antidepressant misuse remains fragmented and insufficiently developed.",
        "sha": "fcadeb9d6bd2bb7a"
       }
      ],
@@ -378,13 +392,13 @@
     },
     {
      "part": "how1",
-     "text": "A 2026 review says adverse outcomes vary by drug type but include seizures, confusion, and psychotic-like symptoms.",
+     "text": "Using antidepressants at high doses or without a prescription can result in severe, potentially life-threatening and long-term adverse health effects.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "salum_2026",
        "where": "Results and Discussion › Side Effects and Health Risks of Misusing Antidepressants",
-       "quote": "The resulting adverse outcomes vary according to antidepressant class and pharmacological profile but have been reported to include seizures, cognitive impairment, confusion and psychotic-like symptoms.",
+       "quote": "Misuse of antidepressants, including consumption at supratherapeutic doses, use without a prescription or co‐administration with other substances, can result in severe, potentially life‐threatening and long‐term adverse health effects.",
        "sha": "818da8008bff4e9a"
       }
      ],
@@ -392,30 +406,75 @@
     },
     {
      "part": "how2",
-     "text": "The review notes tricyclic antidepressants can cause confusion, delirium, and dose-dependent seizures when misused.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "salum_2026",
-       "where": "Results and Discussion › Side Effects and Health Risks of Misusing Antidepressants",
-       "quote": "TCAs are associated with particularly severe consequences when misused. Their anticholinergic and antihistaminergic properties can induce confusion and delirium, while seizures represent a dose-dependent risk.",
-       "sha": "818da8008bff4e9a"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“misused”)"
-    },
-    {
-     "part": "how3",
-     "text": "The review states tricyclic antidepressants can be lethal in overdose, with heart rhythm problems as the main cause of death.",
+     "text": "Misusing antidepressants may lead to enhanced emotional regulation, reduced competition-related anxiety, and improved sleep quality.",
      "rests_on": [
       {
        "label": "F3",
        "ref": "salum_2026",
+       "where": "Conclusions",
+       "quote": "While antidepressants are legitimately prescribed for the treatment of psychiatric disorders, their misuse in Esports may confer performance‐relevant effects, including enhanced emotional regulation, reduced competition‐related anxiety and improved sleep quality.",
+       "sha": "f770abdcaa570893"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“Misusing”)"
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes, people who take antidepressants at high doses or without a prescription can feel less anxious and sleep better. This can lead to severe, potentially life-threatening health effects.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "salum_2026",
        "where": "Results and Discussion › Side Effects and Health Risks of Misusing Antidepressants",
-       "quote": "TCAs have a narrow therapeutic index and can be lethal in overdose, with cardiac arrhythmias representing the principal cause of mortality.",
+       "quote": "Misuse of antidepressants, including consumption at supratherapeutic doses, use without a prescription or co‐administration with other substances, can result in severe, potentially life‐threatening and long‐term adverse health effects.",
        "sha": "818da8008bff4e9a"
+      },
+      {
+       "label": "F3",
+       "ref": "salum_2026",
+       "where": "Conclusions",
+       "quote": "While antidepressants are legitimately prescribed for the treatment of psychiatric disorders, their misuse in Esports may confer performance‐relevant effects, including enhanced emotional regulation, reduced competition‐related anxiety and improved sleep quality.",
+       "sha": "f770abdcaa570893"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The sentence adds a causal claim ('This can lead to severe...') that is not stated in the passages; the passages report severe effects of misuse but do not say the anxiety‑reduction/sleep‑improvement causes them."
+    },
+    {
+     "part": "but",
+     "text": "Rules for watching people who use antidepressants this way are fragmented and not fully developed.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "salum_2026",
+       "where": "Results and Discussion › Statistics of Antidepressant Misuse in Esports",
+       "quote": "regulatory oversight of antidepressant misuse remains fragmented and insufficiently developed.",
+       "sha": "fcadeb9d6bd2bb7a"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (The opening word 'Yes' attempts to answer whether antidepressants can get you high, but Sentence 1 does not mention a high or psychoactive effect, only reduced anxiety and better sleep, so the answer does not directly address the question. )"
+    },
+    {
+     "part": "how2",
+     "text": "People who use antidepressants for performance may feel better emotional control, less competition anxiety, and improved sleep.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "salum_2026",
+       "where": "Conclusions",
+       "quote": "While antidepressants are legitimately prescribed for the treatment of psychiatric disorders, their misuse in Esports may confer performance‐relevant effects, including enhanced emotional regulation, reduced competition‐related anxiety and improved sleep quality.",
+       "sha": "f770abdcaa570893"
       }
      ],
      "ok": true
@@ -424,97 +483,98 @@
   },
   {
    "try": 3,
-   "why": "the last draft: no answer",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "It can cause confusion, seizures, and heart problems. Tricyclic antidepressants can be lethal in overdose, with heart rhythm issues as the main cause of death.",
+     "text": "Antidepressants can reduce anxiety and improve sleep. Misusing them at high doses can cause severe, potentially life-threatening health effects.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "salum_2026",
        "where": "Results and Discussion › Side Effects and Health Risks of Misusing Antidepressants",
-       "quote": "The resulting adverse outcomes vary according to antidepressant class and pharmacological profile but have been reported to include seizures, cognitive impairment, confusion and psychotic-like symptoms.",
-       "sha": "818da8008bff4e9a"
-      },
-      {
-       "label": "F2",
-       "ref": "salum_2026",
-       "where": "Results and Discussion › Side Effects and Health Risks of Misusing Antidepressants",
-       "quote": "TCAs are associated with particularly severe consequences when misused. Their anticholinergic and antihistaminergic properties can induce confusion and delirium, while seizures represent a dose-dependent risk.",
+       "quote": "Misuse of antidepressants, including consumption at supratherapeutic doses, use without a prescription or co‐administration with other substances, can result in severe, potentially life‐threatening and long‐term adverse health effects.",
        "sha": "818da8008bff4e9a"
       },
       {
        "label": "F3",
        "ref": "salum_2026",
-       "where": "Results and Discussion › Side Effects and Health Risks of Misusing Antidepressants",
-       "quote": "TCAs have a narrow therapeutic index and can be lethal in overdose, with cardiac arrhythmias representing the principal cause of mortality.",
-       "sha": "818da8008bff4e9a"
+       "where": "Conclusions",
+       "quote": "While antidepressants are legitimately prescribed for the treatment of psychiatric disorders, their misuse in Esports may confer performance‐relevant effects, including enhanced emotional regulation, reduced competition‐related anxiety and improved sleep quality.",
+       "sha": "f770abdcaa570893"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "it does not answer the question itself"
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“Misusing”); the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words"
     },
     {
      "part": "but",
-     "text": "The review notes that using antidepressants for cognitive effects is an emerging regulatory challenge, so rules are still forming.",
+     "text": "Regulatory oversight of antidepressant misuse is fragmented and insufficiently developed.",
      "rests_on": [
       {
        "label": "L1",
        "ref": "salum_2026",
        "where": "Results and Discussion › Statistics of Antidepressant Misuse in Esports",
-       "quote": "Consequently, the misuse of antidepressants with potential cognitive-enhancing effects remains an emerging regulatory challenge.",
+       "quote": "regulatory oversight of antidepressant misuse remains fragmented and insufficiently developed.",
        "sha": "fcadeb9d6bd2bb7a"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "the passage does not explicitly state that rules are still forming"
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“misuse”)"
     },
     {
      "part": "how1",
-     "text": "A 2026 review says adverse outcomes vary by drug type but include seizures, confusion, and psychotic-like symptoms.",
+     "text": "Misusing antidepressants at high doses or without a prescription can cause severe, potentially life-threatening adverse health effects.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "salum_2026",
        "where": "Results and Discussion › Side Effects and Health Risks of Misusing Antidepressants",
-       "quote": "The resulting adverse outcomes vary according to antidepressant class and pharmacological profile but have been reported to include seizures, cognitive impairment, confusion and psychotic-like symptoms.",
+       "quote": "Misuse of antidepressants, including consumption at supratherapeutic doses, use without a prescription or co‐administration with other substances, can result in severe, potentially life‐threatening and long‐term adverse health effects.",
        "sha": "818da8008bff4e9a"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“Misusing”)"
     },
     {
      "part": "how2",
-     "text": "The review says tricyclic antidepressants can cause confusion and delirium, with seizures as a dose-dependent risk for people who use them.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "salum_2026",
-       "where": "Results and Discussion › Side Effects and Health Risks of Misusing Antidepressants",
-       "quote": "TCAs are associated with particularly severe consequences when misused. Their anticholinergic and antihistaminergic properties can induce confusion and delirium, while seizures represent a dose-dependent risk.",
-       "sha": "818da8008bff4e9a"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "The review states tricyclic antidepressants have a narrow therapeutic index and can be lethal in overdose, mainly from heart rhythm problems.",
+     "text": "Misusing antidepressants may enhance emotional regulation, reduce competition-related anxiety, and improve sleep quality.",
      "rests_on": [
       {
        "label": "F3",
        "ref": "salum_2026",
-       "where": "Results and Discussion › Side Effects and Health Risks of Misusing Antidepressants",
-       "quote": "TCAs have a narrow therapeutic index and can be lethal in overdose, with cardiac arrhythmias representing the principal cause of mortality.",
-       "sha": "818da8008bff4e9a"
+       "where": "Conclusions",
+       "quote": "While antidepressants are legitimately prescribed for the treatment of psychiatric disorders, their misuse in Esports may confer performance‐relevant effects, including enhanced emotional regulation, reduced competition‐related anxiety and improved sleep quality.",
+       "sha": "f770abdcaa570893"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“Misusing”)"
     }
    ]
+  }
+ ],
+ "dropped": [
+  {
+   "try": 2,
+   "part": "how1",
+   "text": "Taking antidepressants at high doses or without a prescription can cause severe, potentially life-threatening and long-term health problems.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "salum_2026",
+     "where": "Results and Discussion › Side Effects and Health Risks of Misusing Antidepressants",
+     "quote": "Misuse of antidepressants, including consumption at supratherapeutic doses, use without a prescription or co‐administration with other substances, can result in severe, potentially life‐threatening and long‐term adverse health effects.",
+     "sha": "818da8008bff4e9a"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 9 words of the short answer (“antidepressants at high doses or without a prescription can”): each line of How adds something the short answer does not already say"
   }
  ],
  "panel_gap": [],
@@ -522,18 +582,14 @@
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.7058,
-   "but": 0.8805,
-   "how1": 0.9202,
-   "how2": 0.612,
-   "how3": 0.1335
+   "short": 0.2429,
+   "but": 0.921,
+   "how2": 0.8303
   },
   "scores_quotes_alone": {
-   "short": 0.666,
-   "but": 0.5155,
-   "how1": 0.9602,
-   "how2": 0.1476,
-   "how3": 0.158
+   "short": 0.245,
+   "but": 0.7954,
+   "how2": 0.721
   }
  },
  "place": {
