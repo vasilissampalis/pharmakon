@@ -17,41 +17,48 @@
   "amphetamine"
  ],
  "made": {
-  "on": "2026-11-21",
+  "on": "2026-12-01",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
+   "reader": "gemini:gemini-3.1-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
    "checker": "groq:openai/gpt-oss-120b",
-   "planner": "gemini:gemma-4-31b-it",
+   "planner": "groq:openai/gpt-oss-120b",
    "also1": "gemini:gemini-3.5-flash-lite",
    "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
-   "writer_2": "groq:qwen/qwen3.8-27b",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
    "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "gemini:gemma-4-31b-it",
-   "writer_first": "gemini:gemma-4-26b-a4b-it"
+   "reader_first": "gemini:gemini-3.5-flash-lite"
   },
-  "run": "44929542352",
-  "read_seconds": 100,
+  "run": "46641318815",
+  "read_by": {
+   "gemini-3.1-flash-lite": 7,
+   "gemini-3.5-flash-lite": 3,
+   "gpt-oss-20b": 1
+  },
+  "read_seconds": 39,
   "from": {
    "papers": 1,
    "summaries": 0,
-   "official": 0
+   "official": 2
   },
   "neurons": 0.0,
-  "seconds": 301
+  "seconds": 266
  },
- "status": "none",
- "why": "the second reader did not accept the answer",
+ "status": "published",
+ "why": "passed every gate",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
-  "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "1 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 official page(s), 0 paper(s) read in summary only",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8983) gemma-4-26b-a4b-it gave no answer in the form asked for: qwen3.8-27b wrote from there.",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.98, but 0.51, how1 0.88",
-  "check": "short: NOT accepted: the word it opens with (“Yes”) is not the answer the passages bear out: The passages say tolerance often develops only when an addiction takes hold, not that it develops for all users; therefore a blanket \"Yes\" is stronger than the evidence; but: NOT accepted: adds a limitation that the passages do not state; how1: accepted"
+  "reader": "gemini-3.5-flash-lite could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
+  "read": "6 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes, people who use amphetamines often develop a tolerance when an addiction takes hold.”: the word it opens with (“Yes”) is not the answer the passages bear out: The passages say tolerance often develops only when an addiction takes hold, not that it develops for all users; theref",
+  "rules": "2 How-do-we-know line(s) left out for a rule (how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how1: it repeats 28 words of the short answer (“people who take a lot of speed on a”): each line of How adds something the short a)",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 3 of 3; gemini-3.6-flash could not be asked: gemini could not be reached: The read operation timed out; gemini-3-flash-preview accepted 3 of 3",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.88, but 0.96, how2 0.66",
+  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash; it also found that the short answer answers the question and that the But is about that answer",
+  "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
   {
@@ -104,10 +111,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-21",
+     "verified_on": "2026-12-01",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-21"
+      "checked_on": "2026-12-01"
      }
     },
     "volume": "14",
@@ -130,33 +137,243 @@
     "passage": 10,
     "where": "1 Introduction",
     "quote": "To address this gap, this review offers a comprehensive review of clinical trials from on amphetamines.",
-    "text": "a review of clinical trials on amphetamines in pediatric medicine"
+    "text": "A review of clinical trials of amphetamines in children"
    },
    "findings": [
     {
      "passage": 17,
      "where": "3 Results › 3.5 Side effects, concerns, and legal implications",
      "quote": "When an addiction takes hold, users often find themselves developing a tolerance.",
-     "text": "When an addiction takes hold, people who use amphetamines often find themselves developing a tolerance.",
+     "text": "When an addiction takes hold, users often find themselves developing a tolerance.",
      "id": "F1",
      "second_hand": ""
     }
    ],
    "limits": [],
    "tag": "A"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "frank_speed",
+    "type": "webpage",
+    "title": "Amphetamine",
+    "author": [
+     {
+      "literal": "FRANK"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      []
+     ]
+    },
+    "URL": "https://www.talktofrank.com/drug/speed",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       1
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-01"
+    }
+   },
+   "title": "Amphetamine",
+   "year": null,
+   "kind": "official",
+   "people": true,
+   "near": 0.696,
+   "name": "FRANK",
+   "short": "FRANK",
+   "tier": 1,
+   "address": "https://www.talktofrank.com/drug/speed",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 16,
+     "where": "Mixing amphetamine with other drugs / Can you get addicted?",
+     "quote": "If you take a lot on a regular basis you can build up a tolerance to the drug so that you need higher doses just to get the same buzz or feel 'normal'.",
+     "text": "People who take a lot of speed on a regular basis can build up a tolerance, requiring higher doses to achieve the same buzz or to feel normal.",
+     "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "C"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "adf_amphetamines",
+    "type": "webpage",
+    "title": "Amphetamines",
+    "author": [
+     {
+      "literal": "Alcohol and Drug Foundation"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       5,
+       18
+      ]
+     ]
+    },
+    "URL": "https://adf.org.au/drug-facts/amphetamines/",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       1
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-01"
+    }
+   },
+   "title": "Amphetamines",
+   "year": 2025,
+   "kind": "official",
+   "people": true,
+   "near": 0.701,
+   "name": "Alcohol and Drug Foundation",
+   "short": "Australia's Alcohol and Drug Foundation",
+   "tier": 2,
+   "address": "https://adf.org.au/drug-facts/amphetamines/",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 17,
+     "where": "Long-term effects / Tolerance",
+     "quote": "Regularly taking amphetamines can lead to developing a tolerance, which means you need to take larger amounts to get the same effects.",
+     "text": "Regularly taking amphetamines can lead to developing a tolerance, which means people need to take larger amounts to get the same effects.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 15,
+     "where": "Long-term effects",
+     "quote": "Regular use may eventually contribute to: reduced appetite and weight loss; restless sleep; dry mouth; dental problems; regular colds and flu; anxiety and paranoia; depression; increased risk of heart attack or other heart problems; increased risk of stroke; tolerance and dependence on amphetamines.",
+     "text": "Regular use of amphetamines may eventually contribute to tolerance and dependence.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 21,
+     "where": "Withdrawal / Reduced tolerance and overdose risk",
+     "quote": "After withdrawing from illegal amphetamines, your body is no longer used to it and your tolerance drops.",
+     "text": "After withdrawing from illegal amphetamines, the body is no longer used to it and tolerance drops.",
+     "id": "F6",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "D"
   }
  ],
- "parts": [],
- "complete": false,
- "missing": "",
- "wanted": [
+ "parts": [
   {
-   "doi": "10.1007/bf00432109",
-   "apa": "Demellweek, C., & Goudie, A. J. (1983). Behavioural tolerance to amphetamine and other psychostimulants: The case for considering behavioural mechanisms. Psychopharmacology, 80(4), 287–307. https://doi.org/10.1007/bf00432109",
-   "near": 0.81,
-   "why": "a review or meta-analysis; nearness to the question 0.81; cited 70 times; its full text is not open",
-   "file": "demellweek_1983_bf00432109.pdf"
+   "part": "short",
+   "text": "Yes, people who take a lot of speed on a regular basis can build up a tolerance, requiring higher doses to achieve the same buzz or to feel normal.",
+   "uses": [
+    "F3",
+    "F4",
+    "F1"
+   ],
+   "rests_on": [
+    {
+     "label": "F3",
+     "ref": "frank_speed",
+     "where": "Mixing amphetamine with other drugs / Can you get addicted?",
+     "quote": "If you take a lot on a regular basis you can build up a tolerance to the drug so that you need higher doses just to get the same buzz or feel 'normal'.",
+     "sha": "08e969048732b6c6"
+    },
+    {
+     "label": "F4",
+     "ref": "adf_amphetamines",
+     "where": "Long-term effects / Tolerance",
+     "quote": "Regularly taking amphetamines can lead to developing a tolerance, which means you need to take larger amounts to get the same effects.",
+     "sha": "120cebfcbf095770"
+    },
+    {
+     "label": "F1",
+     "ref": "alalalmeh_2023",
+     "where": "3 Results › 3.5 Side effects, concerns, and legal implications",
+     "quote": "When an addiction takes hold, users often find themselves developing a tolerance.",
+     "sha": "ad81382f146d66bf"
+    }
+   ]
   },
+  {
+   "part": "but",
+   "text": "Regular use of amphetamines may eventually contribute to tolerance and dependence.",
+   "uses": [
+    "F5"
+   ],
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "adf_amphetamines",
+     "where": "Long-term effects",
+     "quote": "Regular use may eventually contribute to: reduced appetite and weight loss; restless sleep; dry mouth; dental problems; regular colds and flu; anxiety and paranoia; depression; increased risk of heart attack or other heart problems; increased risk of stroke; tolerance and dependence on amphetamines.",
+     "sha": "4c120db45b533ad5"
+    }
+   ]
+  },
+  {
+   "part": "how2",
+   "text": "Regularly taking amphetamines can lead to developing a tolerance, which means people need to take larger amounts to get the same effects.",
+   "uses": [
+    "F4",
+    "F5",
+    "F6"
+   ],
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "adf_amphetamines",
+     "where": "Long-term effects / Tolerance",
+     "quote": "Regularly taking amphetamines can lead to developing a tolerance, which means you need to take larger amounts to get the same effects.",
+     "sha": "120cebfcbf095770"
+    },
+    {
+     "label": "F5",
+     "ref": "adf_amphetamines",
+     "where": "Long-term effects",
+     "quote": "Regular use may eventually contribute to: reduced appetite and weight loss; restless sleep; dry mouth; dental problems; regular colds and flu; anxiety and paranoia; depression; increased risk of heart attack or other heart problems; increased risk of stroke; tolerance and dependence on amphetamines.",
+     "sha": "4c120db45b533ad5"
+    },
+    {
+     "label": "F6",
+     "ref": "adf_amphetamines",
+     "where": "Withdrawal / Reduced tolerance and overdose risk",
+     "quote": "After withdrawing from illegal amphetamines, your body is no longer used to it and your tolerance drops.",
+     "sha": "53d9dac6ffc6abe7"
+    }
+   ],
+   "quote": "Regularly taking amphetamines can lead to developing a tolerance, which means you need to take",
+   "quote_ref": "adf_amphetamines"
+  }
+ ],
+ "complete": false,
+ "missing": "a paper that stands nearer the question could not be read",
+ "wanted": [
   {
    "doi": "10.1037/e496472006-004",
    "apa": "Miczek, K. A., US Department of Health and Human Services; National Institute on Drug Abuse, & Tidey, J. W. (1989). Amphetamines: Aggressive and social behavior: (496472006-004). PsycEXTRA Dataset. Advance online publication. https://doi.org/10.1037/e496472006-004",
@@ -170,10 +387,26 @@
    "near": 0.729,
    "why": "a review or meta-analysis; nearness to the question 0.73; cited 23 times; its full text is not open",
    "file": "wolgin_2000_s0149_7634_99_00070_6.pdf"
+  },
+  {
+   "doi": "10.1007/s40263-025-01263-8",
+   "apa": "Smith, C., Walker, H., Parlatini, V., & Cortese, S. (2026). Tolerance and tachyphylaxis to medications for attention-deficit/hyperactivity disorder (ADHD): A systematic review of empirical studies. CNS Drugs, 40(4), 549–563. https://doi.org/10.1007/s40263-025-01263-8",
+   "near": 0.712,
+   "why": "a review or meta-analysis in people; nearness to the question 0.71; cited 0 times; its full text is not open",
+   "file": "smith_2026_s40263_025_01263_8.pdf"
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-21",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "Amphetamines in child medicine: a review of ClinicalTrials.gov",
@@ -197,86 +430,254 @@
    "kind": "review",
    "at": "10.3389/fpsyt.2021.512076",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
+  },
+  {
+   "title": "Antipsychotics for Amphetamine Psychosis. A Systematic Review",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3389/fpsyt.2019.00740",
+   "kept": 0,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "It is not clear if gradual titration of haloperidol and risperidone helped participants develop a better tolerance.",
+     "quote": "It was unclear whether the gradual titration facilitated a better tolerance among the two groups.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
+  },
+  {
+   "title": "Challenges in amphetamine medication availability for individuals with ADHD: a narrative review of the current state of evidence",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3389/fpsyt.2025.1624590",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Behavioral manifestations and underlying mechanisms of amphetamine in constructing animal models of mania: a comprehensive review",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3389/fnins.2025.1544311",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Amphetamine Derivatives as Monoamine Oxidase Inhibitors",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3389/fphar.2019.01590",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Which individual, social and environmental influences shape key phases in the amphetamine type stimulant use trajectory? A systematic narrative review and thematic synthesis of the qualitative literature",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1111/add.14434",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Efficacy and safety of psychostimulants for amphetamine and methamphetamine use disorders: a systematic review and meta-analysis",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1186/s13643-016-0370-x",
+   "kept": 1,
+   "thrown": []
+  },
+  {
+   "title": "Amphetamine",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.talktofrank.com/drug/speed",
+   "kept": 1,
+   "thrown": []
+  },
+  {
+   "title": "Amphetamines",
+   "read": "page",
+   "kind": "official",
+   "at": "https://adf.org.au/drug-facts/amphetamines/",
+   "kept": 3,
+   "thrown": []
   }
  ],
  "plan": {
   "short": [
+   "F3",
+   "F4",
    "F1"
   ],
   "direct": "Yes",
   "but": [
-   "F1"
+   "F5"
   ],
   "how": [
+   [
+    "F3"
+   ],
+   [
+    "F4",
+    "F5",
+    "F6"
+   ],
    [
     "DA",
     "F1"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "specific data on Adderall tolerance"
+ },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how1",
+   "text": "People who take a lot of speed on a regular basis can build up a tolerance, requiring higher doses to achieve the same buzz or to feel normal.",
+   "rests_on": [
+    {
+     "label": "F3",
+     "ref": "frank_speed",
+     "where": "Mixing amphetamine with other drugs / Can you get addicted?",
+     "quote": "If you take a lot on a regular basis you can build up a tolerance to the drug so that you need higher doses just to get the same buzz or feel 'normal'.",
+     "sha": "08e969048732b6c6"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 28 words of the short answer (“people who take a lot of speed on a”): each line of How adds something the short answe"
+  },
+  {
+   "try": 1,
+   "part": "how3",
+   "text": "When an addiction takes hold, users often find themselves developing a tolerance.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "alalalmeh_2023",
+     "where": "1 Introduction",
+     "quote": "To address this gap, this review offers a comprehensive review of clinical trials from on amphetamines.",
+     "sha": "370ce3b6e3ea060f"
+    },
+    {
+     "label": "F1",
+     "ref": "alalalmeh_2023",
+     "where": "3 Results › 3.5 Side effects, concerns, and legal implications",
+     "quote": "When an addiction takes hold, users often find themselves developing a tolerance.",
+     "sha": "ad81382f146d66bf"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: words that are not person-first (“users”)"
+  },
+  {
+   "try": 2,
+   "part": "how1",
+   "text": "People who take a lot of speed on a regular basis can build up a tolerance, requiring higher doses to achieve the same buzz or to feel normal.",
+   "rests_on": [
+    {
+     "label": "F3",
+     "ref": "frank_speed",
+     "where": "Mixing amphetamine with other drugs / Can you get addicted?",
+     "quote": "If you take a lot on a regular basis you can build up a tolerance to the drug so that you need higher doses just to get the same buzz or feel 'normal'.",
+     "sha": "08e969048732b6c6"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 28 words of the short answer (“people who take a lot of speed on a”): each line of How adds something the short answe"
+  },
+  {
+   "try": 2,
+   "part": "how3",
+   "text": "When an addiction takes hold, users often find themselves developing a tolerance.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "alalalmeh_2023",
+     "where": "1 Introduction",
+     "quote": "To address this gap, this review offers a comprehensive review of clinical trials from on amphetamines.",
+     "sha": "370ce3b6e3ea060f"
+    },
+    {
+     "label": "F1",
+     "ref": "alalalmeh_2023",
+     "where": "3 Results › 3.5 Side effects, concerns, and legal implications",
+     "quote": "When an addiction takes hold, users often find themselves developing a tolerance.",
+     "sha": "ad81382f146d66bf"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: words that are not person-first (“users”)"
+  }
+ ],
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    true,
+    ""
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how2": [
+    true,
+    ""
+   ]
+  },
+  "gemini:gemini-3.6-flash": "could not be asked: gemini could not be reached: The read operation timed out",
+  "gemini:gemini-3-flash-preview": {
+   "short": [
+    true,
+    ""
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how2": [
+    true,
+    ""
+   ]
+  }
  },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.9823,
-   "but": 0.5109,
-   "how1": 0.8763
+   "short": 0.8768,
+   "but": 0.9641,
+   "how2": 0.6617
   },
   "scores_quotes_alone": {
-   "short": 0.8525,
-   "but": 0.0916,
-   "how1": 0.6444
+   "short": 0.1347,
+   "but": 0.7877,
+   "how2": 0.8732
   }
  },
  "tries": [
   {
-   "try": 2,
+   "try": 1,
    "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Yes. When an addiction takes hold, people who use amphetamines often find themselves developing a tolerance.",
+     "text": "Yes, people who take a lot of speed on a regular basis can build up a tolerance, requiring higher doses to achieve the same buzz or to feel normal.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "alalalmeh_2023",
-       "where": "3 Results › 3.5 Side effects, concerns, and legal implications",
-       "quote": "When an addiction takes hold, users often find themselves developing a tolerance.",
-       "sha": "ad81382f146d66bf"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The passages state that tolerance develops when an addiction takes hold, not that it inevitably develops for all amphetamine users; therefore the opening \"Yes\" overstat"
-    },
-    {
-     "part": "but",
-     "text": "This is described for people who have developed an addiction to amphetamines.",
-     "rests_on": [
+       "label": "F3",
+       "ref": "frank_speed",
+       "where": "Mixing amphetamine with other drugs / Can you get addicted?",
+       "quote": "If you take a lot on a regular basis you can build up a tolerance to the drug so that you need higher doses just to get the same buzz or feel 'normal'.",
+       "sha": "08e969048732b6c6"
+      },
       {
-       "label": "F1",
-       "ref": "alalalmeh_2023",
-       "where": "3 Results › 3.5 Side effects, concerns, and legal implications",
-       "quote": "When an addiction takes hold, users often find themselves developing a tolerance.",
-       "sha": "ad81382f146d66bf"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "A 2023 review of clinical trials on amphetamines in child medicine says that when an addiction takes hold, people who use amphetamines often develop a tolerance.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "alalalmeh_2023",
-       "where": "1 Introduction",
-       "quote": "To address this gap, this review offers a comprehensive review of clinical trials from on amphetamines.",
-       "sha": "370ce3b6e3ea060f"
+       "label": "F4",
+       "ref": "adf_amphetamines",
+       "where": "Long-term effects / Tolerance",
+       "quote": "Regularly taking amphetamines can lead to developing a tolerance, which means you need to take larger amounts to get the same effects.",
+       "sha": "120cebfcbf095770"
       },
       {
        "label": "F1",
@@ -287,69 +688,60 @@
       }
      ],
      "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes, people who use amphetamines often develop a tolerance when an addiction takes hold.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "alalalmeh_2023",
-       "where": "3 Results › 3.5 Side effects, concerns, and legal implications",
-       "quote": "When an addiction takes hold, users often find themselves developing a tolerance.",
-       "sha": "ad81382f146d66bf"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The passages say tolerance often develops only when an addiction takes hold, not that it develops for all users; therefore a blanket \"Yes\" is stronger than the evidence"
     },
     {
      "part": "but",
-     "text": "This is reported for people who have an addiction, not for everyone who uses amphetamines.",
+     "text": "Regular use may eventually contribute to tolerance and dependence.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "alalalmeh_2023",
-       "where": "3 Results › 3.5 Side effects, concerns, and legal implications",
-       "quote": "When an addiction takes hold, users often find themselves developing a tolerance.",
-       "sha": "ad81382f146d66bf"
+       "label": "F5",
+       "ref": "adf_amphetamines",
+       "where": "Long-term effects",
+       "quote": "Regular use may eventually contribute to: reduced appetite and weight loss; restless sleep; dry mouth; dental problems; regular colds and flu; anxiety and paranoia; depression; increased risk of heart attack or other heart problems; increased risk of stroke; tolerance and dependence on amphetamines.",
+       "sha": "4c120db45b533ad5"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "adds a limitation that the passages do not state"
+     "by": "a further reader",
+     "said": "a further reader (gemini-3-flash-preview) did not accept it: The sentence makes a general claim about 'regular use' without specifying that it refers to amphetamines, whereas the passage specifically links these effects to the regular use of amphetamines."
     },
     {
-     "part": "how1",
-     "text": "A 2023 review of clinical trials on amphetamines in children says tolerance often develops when addiction takes hold.",
+     "part": "how2",
+     "text": "Regularly taking amphetamines can lead to developing a tolerance, which means people need to take larger amounts to get the same effects. After withdrawing, the body is no longer used to it and tolerance drops.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "alalalmeh_2023",
-       "where": "1 Introduction",
-       "quote": "To address this gap, this review offers a comprehensive review of clinical trials from on amphetamines.",
-       "sha": "370ce3b6e3ea060f"
+       "label": "F4",
+       "ref": "adf_amphetamines",
+       "where": "Long-term effects / Tolerance",
+       "quote": "Regularly taking amphetamines can lead to developing a tolerance, which means you need to take larger amounts to get the same effects.",
+       "sha": "120cebfcbf095770"
       },
       {
-       "label": "F1",
-       "ref": "alalalmeh_2023",
-       "where": "3 Results › 3.5 Side effects, concerns, and legal implications",
-       "quote": "When an addiction takes hold, users often find themselves developing a tolerance.",
-       "sha": "ad81382f146d66bf"
+       "label": "F5",
+       "ref": "adf_amphetamines",
+       "where": "Long-term effects",
+       "quote": "Regular use may eventually contribute to: reduced appetite and weight loss; restless sleep; dry mouth; dental problems; regular colds and flu; anxiety and paranoia; depression; increased risk of heart attack or other heart problems; increased risk of stroke; tolerance and dependence on amphetamines.",
+       "sha": "4c120db45b533ad5"
+      },
+      {
+       "label": "F6",
+       "ref": "adf_amphetamines",
+       "where": "Withdrawal / Reduced tolerance and overdose risk",
+       "quote": "After withdrawing from illegal amphetamines, your body is no longer used to it and your tolerance drops.",
+       "sha": "53d9dac6ffc6abe7"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3-flash-preview) did not accept it: The passage specifies that tolerance drops after withdrawing from 'illegal amphetamines', but the sentence omits the word 'illegal', making the claim broader than the passage."
     }
    ]
   }
  ],
+ "with_checked": {
+  "differs": [],
+  "same": []
+ },
  "place": {
   "home": "amphetamine",
   "also": [],
