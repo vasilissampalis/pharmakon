@@ -444,9 +444,12 @@ ok("readQuestion keeps Greek", readQuestion({ q: "είναι ασφαλές το
       !!x.j.a && x.j.tries === 2 && x.j.a.lines[0].t === "No. There is no evidence that LSD is addictive." && writes.length === 2 && /YOUR LAST ANSWER WAS NOT GIVEN/.test(writes[1]) && /LSD is very addictive/.test(writes[1]) && !/YOUR LAST ANSWER/.test(writes[0]), JSON.stringify(x.j).slice(0, 500));
     writerSeq = [bad, bad]; x = await post(Object.assign(env(), { AN_TRY2: "1" }), Q);
     ok("once more: a second answer that falls too gives nothing; never a third try", !x.j.a && x.j.none === "gates" && x.j.tries === 2 && writerSeq.length === 0);
-    writerSeq = [bad, good]; x = await post(env(), Q);
-    ok("once more: off where the switch is off (the first answer's fall stands)", !x.j.a && x.j.none === "gates" && writerSeq.length === 1);
-    writerSeq = null; ok("once more: off on the site until its exam has been read (decision 58)", W.AN_TRY2.on === false); }
+    W.AN_TRY2.on = false; writerSeq = [bad, good]; x = await post(env(), Q);
+    ok("once more: off where the switch is off (the first answer's fall stands)", !x.j.a && x.j.none === "gates" && writerSeq.length === 1); W.AN_TRY2.on = true;
+    writerSeq = null; ok("once more: on on the site, its exam read (decision 58)", W.AN_TRY2.on === true);
+    ok("gate: (2.33.2) a sentence that says there are risks and names none, and the word users, are refused", /names none/.test(W.anGate("DXM can have risks.", "Using any drug can have risks", "Using any drug can have risks. DXM is a dissociative.")) && /names none/.test(W.anGate("Using any drug can have risks.", "Using any drug can have risks", "Using any drug can have risks."))
+      && /does not use/.test(W.anGate("Regular kratom users may have withdrawal symptoms if they stop.", "Regular kratom users may have withdrawal symptoms if they stop using it", "Regular kratom users may have withdrawal symptoms if they stop using it."))
+      && W.anGate("Kratom can carry risks of seizures and liver problems.", "Rare but serious effects include seizures and liver problems", "Rare but serious effects include seizures and liver problems.") !== "it says there are risks and names none"); }
   x = await post(env(), Object.assign({}, Q, { q: "how much lsd is too much", words: ["much"] })); ok("answer: a question about amounts gets nothing written", x.j.none === "held" && !x.j.a);
   x = await post(env(), Object.assign({}, Q, { q: "can lsd kill you", words: ["kill"] })); ok("answer: a question about dying gets nothing written at once", x.j.none === "held" && !x.j.a);
   x = await post(env(), Object.assign({}, Q, { q: "can you mix lsd and alcohol", words: ["alcohol"] })); ok("answer: a question about taking drugs together gets nothing written at once", x.j.none === "held" && !x.j.a);
@@ -492,7 +495,7 @@ ok("readQuestion keeps Greek", readQuestion({ q: "είναι ασφαλές το
     { asked.length = 0; const o1 = await post(Object.assign({}, live, { AN_WRITER: "openai/gpt-oss-120b" }), Q);
       ok("answer: (2.32) what was kept is kept by the two models too: with another writer the question is written anew", !!o1.j.a && !o1.j.kept && models() === 2, JSON.stringify([o1.j.kept, models()])); }
     m.clear(); C.age.clear(); checkerOut = { v: [{ i: 1, ok: false, why: "no" }], answers: true }; asked.length = 0; const before = [...store.m.keys()].filter(k => k.startsWith("an:")).length, y1 = await post(live, Q), y2 = await post(live, Q);
-    ok("answer: that nothing could be written is kept too, now for a day (until 2.31: an hour), so the same question does not cost twice; nothing is kept for the editor then", y1.j.none === "reader" && y2.j.none === "reader" && y2.j.kept === 1 && models() === 2 && [...store.m.keys()].filter(k => k.startsWith("an:")).length === before && [...C.age.entries()].filter(e => /__answer-kept/.test(e[0])).length === 1 && [...C.age.entries()].filter(e => /__answer-kept/.test(e[0])).every(e => e[1] === "max-age=86400"), JSON.stringify([...C.age.entries()]));
+    ok("answer: that nothing could be written is kept too, now for a day (until 2.31: an hour), so the same question does not cost twice (two tries the first time, since 2.33.2; none the second); nothing is kept for the editor then", y1.j.none === "reader" && y2.j.none === "reader" && y2.j.kept === 1 && models() === (W.AN_TRY2.on ? 4 : 2) && [...store.m.keys()].filter(k => k.startsWith("an:")).length === before && [...C.age.entries()].filter(e => /__answer-kept/.test(e[0])).length === 1 && [...C.age.entries()].filter(e => /__answer-kept/.test(e[0])).every(e => e[1] === "max-age=86400"), JSON.stringify([...C.age.entries()]));
     checkerOut = { v: [{ i: 1, ok: true }], answers: true };
     // (2.32) the day's counts: numbers only, never a question; the publishing's own check is not counted
     { const day = new Date().toISOString().slice(0, 10), cnt = () => JSON.parse(store.m.get("am:" + day) || "{}"), was = cnt();

@@ -2414,8 +2414,12 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
       sentence: a sentence that copied 16 words in a row, "cause" where the page said "can lead to", a warning for young people said
       of people. So: one more try where the first sentence fell (the writer told which sentences fell and why, while the answer is
       within nine seconds; every gate and the reader again), and a broad question's passages chosen by the headings of what it asks
-      ("What does ketamine do?" got no passage of three official pages). Off (`AN_TRY2.on`) until its exam has been read: 78 of our
-      own questions, two arms (`data/auto/requests/instant-ans-0008.json`).
+      ("What does ketamine do?" got no passage of three official pages). Its exam (78 of our own questions, two arms,
+      `instant-ans-0008`, 5 cents): **33 answers of 78 against 18** (nine after a second try), the middle 7.5 seconds against 7.2,
+      the slowest 15.6. Every sentence of the 33 was read. Three kinds were wrong and are now refused by code for every answer at
+      once: a sentence that says there are risks and names none ("DXM can have risks", "Using any drug can have risks": `AN_EMPTY`);
+      the word "users" (`AN_PERSON`); and the summary of a paper more than twenty years old (a review of 1996 said tramadol's
+      "potential for abuse or addiction seemed minimal"). Turned on at 20:35 (`AN_TRY2.on`).
     - **What a full answer takes** when no run is in its way: four to eight minutes (GitHub's machine starts, the question is
       worded, the sources found and read at once, written, checked, and the page of the person told). No gate was loosened.
 

@@ -148,7 +148,8 @@ co-editor decides and he reviews. Site version and protocol version: `data/site/
   too"). A question a person waits for comes first, newest first, in the finders and the lane (`facets.urgent`: one people sent, or a part of one listed today or
   yesterday with no answer shown); everything else is in the pass that gives way; no request is made past a run's clock. The same question needs nearness AND two
   thirds of the question's own words (`ask.py`, `covers`). A slip in a search word is read by `insFixWord` (measured: `scripts/editor/fixword_eval.js`). The short
-  answer's one more try (`AN_TRY2`) is on only after its exam has been read; the parts of decision 57 for it stay off (their exam: no more answers, slower).
+  answer's one more try where its first sentence fell (`AN_TRY2`) is on since its exam was read (33 answers of 78 against 18); it refuses a sentence that names no
+  risk (`AN_EMPTY`), "users", and papers older than twenty years. The parts of decision 57 for it stay off (their exam: no more answers, slower).
 - What Insight takes for THE answer (site 2.22, his words of 18 November 2026, 22:15: "it think it knows but it does not ... we have
   to make this function as accurate as it gets"; `docs/AUTOMATION.md`, decision 33). A program on the reader's device judges it and is
   often wrong (measured: 24 of 40 best matches answer in full): so a part of the Big questions page is never the answer, only a place

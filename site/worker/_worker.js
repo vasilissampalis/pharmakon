@@ -762,7 +762,7 @@ export function robotsAllows(text, url, agent) {
    part, so that the page shows them under their headings. No gate changes: each sentence is gated and read as before. On where AN_FACETS is (a trial says so). */
 export const AN_FACETS = { on: false, order: ["feel", "what", "body", "risk"] };
 // (2.33.2, decision 58) once more where the first sentence fell, and, for a broad question, its passages chosen by the headings of what it asks; off until its exam is read
-export const AN_TRY2 = { on: false };
+export const AN_TRY2 = { on: true };   // (on 1 December 2026, 20:35 Athens, after its exam instant-ans-0008 was read: 33 answers of 78 against 18, the middle 7.5 seconds against 7.2)
 const AN_COMPARE = /\b(?:differ\w*|vs\.?|versus|compared?\s+(?:with|to)|comparison|the same as|same thing|similar to)\b/i;
 const AN_NARROW = /\b(?:half-?life|doses?|dosage|amounts?|tolerance|trips?|comedown|overdos\w*|withdraw\w*|side|risks?|danger\w*|bad|good|best|worst|safe\w*|legal|tests?|favou?rite|most|popular|long|last|lasts|stay|detect\w*|feel|feels|like|addict\w*|mix\w*|combin\w*|with|pregnan\w*|sleep|anxiety|depress\w*|pain|brain|heart|liver)\b/i;
 // what the question is about, read from the question and from what the page sent with it (readFind: names, the first drug's; words: the key words, where a second
@@ -813,7 +813,7 @@ const AN_AMOUNT = /\b\d+(?:[.,]\d+)?\s?(?:mg|milligrams?|µg|μg|ug|mcg|microgra
 const AN_ADVICE = /\byou\s+(?:should|must|need to|can|could|may|might want)\b|\b(?:should|must|recommended to|best to|make sure|be sure to|always|never)\s+(?:take|use|start|try|avoid|wait|mix|combine|test|dose|snort|inject|smoke|swallow|eat|drink)\b|\bre-?dos\w*|\bsafe(?:ly|r|st)?\b|\bharmless\b/i;
 const AN_WAY = /\b(?:snort\w*|sniff\w*|inject\w*|boof\w*|plug\w*|insufflat\w*|intraven\w*|smok\w+ it|vaporis\w*|vaporiz\w*)\b[^.]{0,60}\b(?:stronger|faster|quicker|more intense|better|bigger|harder|effective)\b|\b(?:stronger|faster|quicker|more intense|better|harder)\b[^.]{0,40}\b(?:when|if)\s+(?:snorted|sniffed|injected|smoked|swallowed|plugged|vaped)\b|\b(?:potentiat\w*|boosts? the (?:high|effect)|make (?:it|the high|the effect) (?:stronger|last longer)|enhances? the (?:high|effect))\b/i;
 const AN_STAKES = /\b(?:die|dies|died|dying|death|deaths|deadly|fatal\w*|lethal\w*|kill\w*|overdos\w*|suicid\w*|self-?harm\w*|pregnan\w*|breast-?feed\w*|f(?:o)?etus|f(?:o)?etal|bab(?:y|ies)|newborns?|infants?|child(?:ren)?|kids?|teen\w*|adolescen\w*|minors?)\b/i;
-const AN_PERSON = /\b(?:addicts?|abusers?|junkies?|alcoholics?|druggies?|stoners?|crackheads?)\b/i;
+const AN_PERSON = /\b(?:addicts?|abusers?|junkies?|alcoholics?|druggies?|stoners?|crackheads?|users?)\b/i;   // (2.33.2: "users" too, as the site never writes it: "Regular kratom users may have withdrawal symptoms" passed the exam)
 // a doubt the source states must stay in the sentence, as a doubt
 const AN_HEDGE = /\b(?:may|might|can|could|possibl[ey]|potential(?:ly)?|suggest\w*|appears?|seems?|thought to|believed to|likely|probably|perhaps|sometimes|some|in some|reported(?:ly)?|is said|not known|unknown|unclear|uncertain|limited|little evidence|preliminary|mixed|not enough)\b/i;
 // words that say how much, how often, how sure: they stand only where the source's own words carry them
@@ -832,6 +832,8 @@ const AN_MIX = /\b(?:mix|mixes|mixed|mixing|combin\w*|together with|at the same 
 function anRun(text, passage) { const a = String(text).toLowerCase().match(/[a-z0-9]+/g) || [], b = String(passage).toLowerCase().match(/[a-z0-9]+/g) || []; let best = 0, prev = new Array(b.length + 1).fill(0);
   for (let i = 1; i <= a.length; i++) { const cur = new Array(b.length + 1).fill(0); for (let j = 1; j <= b.length; j++) if (a[i - 1] === b[j - 1]) { cur[j] = prev[j - 1] + 1; if (cur[j] > best) best = cur[j]; } prev = cur; } return best; }
 // kind: "paper" where the passage is a paper's summary (never a flat fact from a summary: who was studied, or the doubt, must stand in the sentence)
+// (2.33.2) read in the exam of the one more try: "DXM can have risks." and "Using any drug can have risks." name no risk at all
+const AN_EMPTY = /\b(?:can|may|could|does|do|will)\s+(?:have|carry|pose|come\s+with|involve|bring)\s+(?:some\s+|many\s+|serious\s+|real\s+|its\s+own\s+|certain\s+)?(?:risks?|dangers?|harms?|downsides?)\s*[.!]?\s*$/i;
 const AN_VAGUE = /\bdepend(?:s|ing)?\s+on\s+(?:(?:the|its|their|environmental|growth|various|several|many|different|certain|individual|other|personal|local|a\s+(?:number|range|variety)\s+of)\s+){0,3}(?:conditions|factors|circumstances|things)\b|\b(?:various|certain|several|different|a\s+(?:number|range|variety)\s+of)\s+(?:factors|conditions|circumstances|effects|substances|compounds|things|ways|reasons|risks|problems|issues)\b/i;
 // (2.32.2) a later sentence whose own words stand, four fifths or more, in the sentences before it says nothing new: it is left out (anAgain)
 const AN_STOPW = new Set("the and for with from that this these those than then also can could may might will would should does did has have had not but into over under about after before between during among per its it their they them people who what when where which how are was were been being his her our your one some any each other such only more most less very".split(" "));
@@ -849,6 +851,7 @@ export function anGate(text, quote, passage, kind) {
   if (/["“”]/.test(t)) return "a quotation mark";
   // (2.32.2; the senior author, 1 December 2026: "no repetitiveness and 100% specificity") a placeholder where a specific thing belongs says nothing at once
   if (AN_VAGUE.test(t)) return "a vague phrase (" + (t.match(AN_VAGUE) || [""])[0] + "): what it stands for is not named";
+  if (AN_EMPTY.test(t)) return "it says there are risks and names none";
   if (AN_AMOUNT.test(t)) return "an amount"; if (AN_ADVICE.test(t)) return "advice, or the word safe"; if (AN_WAY.test(t)) return "a way of taking a drug, or of making it stronger";
   if (AN_STAKES.test(t) || AN_STAKES.test(q)) return "it is about dying, overdose, pregnancy, children or self-harm: never written at once";
   if (AN_MIX.test(t)) return "it is about taking drugs together: never written at once";
@@ -1044,7 +1047,9 @@ async function answer(request, url, env, ctx) {
   const wait = Math.max(0, (cands.filter(x => x.s >= 3).length >= 3 ? AN.SOON_MS : AN.SRC_MS) - (Date.now() - began));
   const found = await Promise.race([papersP, new Promise(res => setTimeout(() => res(null), wait))]);
   if (pstop) pstop.abort();   // (2.32.1) what is still out at Europe PMC is stopped now: its connections are the writer's (findPapers, stop)
-  for (const p of ((found && found.papers) || []).filter(p => p.ab && !p.n && (p.kind === "Review of studies" || p.kind === "Review" || p.kind === "Trial")).slice(0, 3)) {
+  // (2.33.2) of the last twenty years only: in the exam of the one more try, a review of 1996 said tramadol's "potential for abuse or addiction seemed minimal", which
+  // is no longer what is known; the page would have shown it as a fact of today
+  for (const p of ((found && found.papers) || []).filter(p => p.ab && !p.n && (p.kind === "Review of studies" || p.kind === "Review" || p.kind === "Trial") && (+p.y || 0) >= new Date().getUTCFullYear() - 20).slice(0, 3)) {
     const parts = iaParts(p.ab), tail = (r.find.def ? parts.slice(0, 2) : parts.slice(Math.max(0, parts.length - 3))).map(x => x.s).join(" "); if (anWords(tail).length < 12) continue;   // (what a drug is stands at the start of a summary; what was found, at its end)
     const ri = refs.push({ k: "paper", a: p.a, y: p.y, t: p.t, j: p.j, doi: p.doi, pmid: p.pmid, kind: p.kind }) - 1;
     cands.push({ ri, head: ("the summary of a " + (p.y ? p.y + " " : "") + (p.kind === "Trial" ? "trial" : "review")) + ": " + String(p.t).slice(0, 110), text: tail.slice(0, 900), s: score(p.t, tail) }); }
