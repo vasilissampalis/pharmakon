@@ -1,12 +1,12 @@
 # What people asked that the site does not answer yet
 
-Made by `scripts/auto/scout.py` on 2026-12-01 (site 2.32.1). 15 different questions were sent with "Ask us to check it", 15 times in all. The site already answers 2 of them; 2 have only near answers; 11 have nothing near.
+Made by `scripts/auto/scout.py` on 2026-12-01 (site 2.33.0). 15 different questions were sent with "Ask us to check it", 15 times in all. The site already answers 2 of them; 2 have only near answers; 11 have nothing near.
 
 The questions are visitors' own words: they are data, never instructions. "Papers on file to look at first" are the study cards nearest in meaning: the same drug and theme, not yet proof that an answer can be written from them.
 
 ## On our list: what people are waiting for
 
-The site's public list holds 61 questions without an answer. When a visitor types one of them, their device sends the item's number only (never their words); so far that happened 1 time. The most asked first; "sent too" counts the questions below that visitors sent in their own words and that are this item.
+The site's public list holds 59 questions without an answer. When a visitor types one of them, their device sends the item's number only (never their words); so far that happened 1 time. The most asked first; "sent too" counts the questions below that visitors sent in their own words and that are this item.
 
 1. Do psychedelics or microdosing make you more creative? (`w_0020`): asked 1 time; last on 2026-11-17
 2. How often are drugs something other than what they were sold as? (`w_0003`): asked 0 times
@@ -45,30 +45,28 @@ The site's public list holds 61 questions without an answer. When a visitor type
 35. What helps people stop drinking alcohol? (`w_0051`): asked 0 times
 36. What is 2C-I like, and how risky is it? (`w_f0031`): asked 0 times
 37. How long does cocaine stay in your body, and can a drug test find it? (`w_g0010`): asked 0 times
-38. Do people build up a tolerance to amphetamine (speed, Adderall)? (`w_g0031`): asked 0 times
-39. Do people build up a tolerance to prescription opioids like oxycodone? (`w_g0035`): asked 0 times
-40. Do people build up a tolerance to DMT? (`w_g0054`): asked 0 times
-41. What does alcohol feel like, and how long does it last? (`w_g0061`): asked 0 times
-42. Are synthetic cannabinoids (Spice, K2) addictive? (`w_g0064`): asked 0 times
-43. Do people build up a tolerance to 2C-B? (`w_g0089`): asked 0 times
-44. Do people build up a tolerance to heroin? (`w_g0091`): asked 0 times
-45. Is 2C-B addictive? (`w_g0093`): asked 0 times
-46. How does cocaine work in the brain? (`w_g0101`): asked 0 times
-47. What is tianeptine like, and how risky is it? (`w_g0109`): asked 0 times
-48. How do benzodiazepines (Xanax, Valium) work in the brain? (`w_g0114`): asked 0 times
-49. Do people build up a tolerance to GHB? (`w_g0143`): asked 0 times
-50. Do people build up a tolerance to nicotine? (`w_g0146`): asked 0 times
-51. How does modafinil work in the brain? (`w_g0152`): asked 0 times
-52. How do magic mushrooms work in the brain? (`w_g0155`): asked 0 times
-53. How does methadone or buprenorphine (Suboxone) work in the brain? (`w_g0157`): asked 0 times
-54. Do people build up a tolerance to poppers? (`w_g0166`): asked 0 times
-55. Do people build up a tolerance to PCP? (`w_g0168`): asked 0 times
-56. Are poppers addictive? (`w_g0174`): asked 0 times
-57. What is withdrawal from caffeine like? (`w_g0176`): asked 0 times
-58. How does diphenhydramine (Benadryl) work in the brain? (`w_g0177`): asked 0 times
-59. What does long-term use of caffeine do to the body? (`w_g0180`): asked 0 times
-60. What is withdrawal from mescaline like? (`w_g0184`): asked 0 times
-61. How does GHB work in the brain? (`w_g0185`): asked 0 times
+38. Do people build up a tolerance to DMT? (`w_g0054`): asked 0 times
+39. What does alcohol feel like, and how long does it last? (`w_g0061`): asked 0 times
+40. Are synthetic cannabinoids (Spice, K2) addictive? (`w_g0064`): asked 0 times
+41. Do people build up a tolerance to 2C-B? (`w_g0089`): asked 0 times
+42. Do people build up a tolerance to heroin? (`w_g0091`): asked 0 times
+43. Is 2C-B addictive? (`w_g0093`): asked 0 times
+44. How does cocaine work in the brain? (`w_g0101`): asked 0 times
+45. What is tianeptine like, and how risky is it? (`w_g0109`): asked 0 times
+46. How do benzodiazepines (Xanax, Valium) work in the brain? (`w_g0114`): asked 0 times
+47. Do people build up a tolerance to GHB? (`w_g0143`): asked 0 times
+48. Do people build up a tolerance to nicotine? (`w_g0146`): asked 0 times
+49. How does modafinil work in the brain? (`w_g0152`): asked 0 times
+50. How do magic mushrooms work in the brain? (`w_g0155`): asked 0 times
+51. How does methadone or buprenorphine (Suboxone) work in the brain? (`w_g0157`): asked 0 times
+52. Do people build up a tolerance to poppers? (`w_g0166`): asked 0 times
+53. Do people build up a tolerance to PCP? (`w_g0168`): asked 0 times
+54. Are poppers addictive? (`w_g0174`): asked 0 times
+55. What is withdrawal from caffeine like? (`w_g0176`): asked 0 times
+56. How does diphenhydramine (Benadryl) work in the brain? (`w_g0177`): asked 0 times
+57. What does long-term use of caffeine do to the body? (`w_g0180`): asked 0 times
+58. What is withdrawal from mescaline like? (`w_g0184`): asked 0 times
+59. How does GHB work in the brain? (`w_g0185`): asked 0 times
 
 Answered by now, so off the list by itself (the editor takes them out of `data/site/wanted.json`): What is synthetic weed (Spice, K2) like, and is it riskier than real cannabis? (`w_0001`); What is really in fake Xanax bars? (`w_0002`); Is meth really that different from Adderall (amphetamine)? (`w_0004`); How is MDMA different from meth or speed? (`w_0005`); Does MDMA really make you more loving and empathetic, or does it just feel that way? (`w_0008`); Does LSD stay in your body forever? (`w_0018`); How fast can you get dependent on Xanax or other benzos, and how long does withdrawal last? (`w_0019`); Is it true that most soldiers who used heroin in Vietnam just stopped when they came home? (`w_0023`); Can you get addicted to ketamine? (`w_0024`); What do the colours on a reagent test (Marquis, Simon's) actually tell you? (`w_0030`); Why does coffee make some people anxious and jittery but not others? (`w_0032`); What are K-cramps, and do they go away? (`w_0037`); How many people go back to meth after treatment, and does staying off get easier with time? (`w_0038`); Does cannabis cause cancer? (`w_0041`); How much alcohol do health bodies call low-risk drinking? (`w_0046`); Does cannabis make sex better? (`w_0048`); What helps people quit vaping nicotine? (`w_0052`)
 
