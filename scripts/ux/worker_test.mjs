@@ -490,7 +490,11 @@ ok("readQuestion keeps Greek", readQuestion({ q: "είναι ασφαλές το
     ok("spare: a checked answer the page found nearest in meaning may answer: the model is asked", models() >= 1, JSON.stringify(x.j).slice(0, 300));
     asked.length = 0; x = await post(Object.assign(env(), { ASSETS: ckFiles, AN_CHECKED: "1", AN_SPARE: "1" }), QC);
     ok("spare: a passage that holds a key word may answer: the model is asked", models() >= 1 && !!x.j.a, JSON.stringify(x.j).slice(0, 300));
-    ok("spare: on on the site (decision 59)", W.AN_SPARE.on === true); }
+    ok("spare: on on the site (decision 59)", W.AN_SPARE.on === true);
+    // (2.34) asked again by the page because the papers were late, and they are still out: no model is asked again for what was there before
+    const slow = async (u, o) => (/europepmc/.test(String(u)) ? new Promise(() => {}) : FETCH(u, o));
+    asked.length = 0; x = await post(Object.assign(env(), { FETCH: slow }), Object.assign({}, Q, { again: 1 }));
+    ok("again: a second asking while the papers are still out asks no model and says so", !asked.some(a => /chat\/completions/.test(a[0])) && x.j.none === "papers not back" && x.j.more === 1, JSON.stringify(x.j).slice(0, 300)); }
   x = await post(env(), Object.assign({}, Q, { q: "how much lsd is too much", words: ["much"] })); ok("answer: a question about amounts gets nothing written", x.j.none === "held" && !x.j.a);
   x = await post(env(), Object.assign({}, Q, { q: "can lsd kill you", words: ["kill"] })); ok("answer: a question about dying gets nothing written at once", x.j.none === "held" && !x.j.a);
   x = await post(env(), Object.assign({}, Q, { q: "can you mix lsd and alcohol", words: ["alcohol"] })); ok("answer: a question about taking drugs together gets nothing written at once", x.j.none === "held" && !x.j.a);

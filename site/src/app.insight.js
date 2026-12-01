@@ -2806,8 +2806,12 @@ function insQuick(after, res, unsure) {
   box.innerHTML = '<p class="ins-found-n">Writing a short answer from our checked answers, official pages and published research\u2026</p>'; put(box);
   const ask = () => fetch(QUICK_API, { method: "POST", headers: { "content-type": "application/json" }, body }).then(r => (r.ok ? r.json() : null)).catch(() => null);
   const done = d => { const a = d && d.ok && d.a && quickOk(d.a) ? d.a : null; QUICK_MEM.set(body, a); if (QUICK_MEM.size > 40) QUICK_MEM.delete(QUICK_MEM.keys().next().value); if (a) { show(a); quickKeep(res, a); } else box.remove(); };
-  // where the papers were not back in time and nothing could be written, the page asks once more, a moment later (the search is kept by then)
-  ask().then(d => { if (d && d.ok && !d.a && d.more && after.isConnected) setTimeout(() => ask().then(done), 2500); else done(d); });
+  // where the papers were not back in time and nothing could be written, the page asks again a little later, up to three times over about twenty seconds (the
+  // search is kept by then); (2.34) saying so ("again"), so that the server asks no model while the papers are still out: nothing is spent on what was there before
+  const again = JSON.stringify(Object.assign(JSON.parse(body), { again: 1 })), later = [2500, 6000, 12000];
+  const askAgain = () => fetch(QUICK_API, { method: "POST", headers: { "content-type": "application/json" }, body: again }).then(r => (r.ok ? r.json() : null)).catch(() => null);
+  const step = (d, i) => { if (d && d.ok && !d.a && d.more && after.isConnected && i < later.length) setTimeout(() => askAgain().then(x => step(x, i + 1)), later[i]); else done(d); };
+  ask().then(d => step(d, 0));
 }
 /* (2.22, 18 November 2026; the senior author: "the site should include all valid drug websites worldwide for every site ... to give instant answers when it
    does not have the answer ready".) The pages of official bodies about the drug a question names: health services, agencies and information services, from

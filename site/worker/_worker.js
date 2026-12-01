@@ -1039,7 +1039,7 @@ export function readAnswer(body) {
   const onlyTests = rf.noq && !(body && (body.t === 1 || body.t === true)) && !rf.gen && !all.some(t => FIND_TITLES.test(t) || FIND_DEATH.test(t)) && rf.words.filter(w => FIND_NOT_RESEARCH.test(w)).every(w => tests.test(w));
   // (2.34) c: the checked answers the reader's page found nearest in meaning, by their ids (never anything of the reader)
   const c = [...new Set((Array.isArray(body && body.c) ? body.c : []).slice(0, 8).map(String).filter(x => /^cl_[a-z0-9_]{1,60}$/.test(x)))].slice(0, 6);
-  return { q: rq.q, find: rf, off: off.slice(0, 4), c, held: rf.held || AN_STAKES.test(rq.q) || AN_MIX.test(rq.q) || /\b(?:how much|how many|dose|dosage|mg|milligrams?|grams?)\b/i.test(rq.q), noq: rf.noq && !onlyTests, tests: onlyTests };
+  return { q: rq.q, find: rf, off: off.slice(0, 4), c, again: !!(body && (body.again === 1 || body.again === true)), held: rf.held || AN_STAKES.test(rq.q) || AN_MIX.test(rq.q) || /\b(?:how much|how many|dose|dosage|mg|milligrams?|grams?)\b/i.test(rq.q), noq: rf.noq && !onlyTests, tests: onlyTests };
 }
 async function answer(request, url, env, ctx) {
   if (request.method !== "POST") return json({ ok: true, off: !String((env && env.OPENROUTER_API_KEY) || "").trim() });
@@ -1112,7 +1112,11 @@ async function answer(request, url, env, ctx) {
     cands.push({ ri, head: ("the summary of a " + (p.y ? p.y + " " : "") + (p.kind === "Trial" ? "trial" : "review")) + ": " + String(p.t).slice(0, 110), text: tail.slice(0, 900), s: score(p.t, tail) }); }
   cands.sort((a, b) => b.s - a.s); const use = cands.slice(0, AN.PASSAGES);
   say("sources: " + pages.filter(Boolean).length + " official page(s) of " + r.off.length + " asked for, " + ((found && found.papers) || []).length + " paper(s); " + use.length + " passage(s) chosen, in " + (Date.now() - began) + " ms");
-  const more = found ? {} : { more: 1 };   // the papers were not back in time: the page may ask once more, a moment later (the search is kept by then)
+  // the papers were not back in time (no reply, or searches still out and no paper among the passages): the page may ask again a little later (the search is kept by then)
+  const paperIn = use.some(x => refs[x.ri].k === "paper"), late = !found || (!!found.more && !paperIn), more = late ? { more: 1 } : {};
+  // (2.34, decision 59) asked again by the page because the papers were late, and no paper is among the passages now either: what is there was there the first time,
+  // and was written from (or found wanting) then, so no model is asked again
+  if (r.again && !paperIn) return fin(Object.assign({ ok: true, none: late ? "papers not back" : "nothing new" }, more, trial ? { notes: notes.concat("asked again: no paper among the passages yet, so nothing new to write from") } : {}));
   // (2.34, decision 59; the senior author, 1 December 2026, 22:54: "no tokens at all should be wasted on a non answered question") no model is asked where code
   // finds that no passage can answer: every passage is a paper's summary (an official page's passage was chosen by the question's words or by a heading of what
   // it asks: "show up in a urine sample" under "How long does LSD last" answers a question searched as "excretion"), and none holds a key word of the question.
