@@ -939,6 +939,8 @@ async function anHeld(env, url) {
    words. The gates and the second reader are the same as for an official page; the page shows each sentence with the papers under the point it rests on, and
    the checked answer itself one tap away. On only where AN_CHECKED is (its exam first). */
 export const AN_CHECKED = { on: false };
+// (2.34) no model asked where no passage can answer (above, in answer): on where AN_SPARE is
+export const AN_SPARE = { on: false };
 const AN_CHECKED_MEM = new WeakMap();
 async function anCheckedData(env, url) {
   const A = env && env.ASSETS; if (!A || typeof A.fetch !== "function") return null;
@@ -1106,6 +1108,13 @@ async function answer(request, url, env, ctx) {
   cands.sort((a, b) => b.s - a.s); const use = cands.slice(0, AN.PASSAGES);
   say("sources: " + pages.filter(Boolean).length + " official page(s) of " + r.off.length + " asked for, " + ((found && found.papers) || []).length + " paper(s); " + use.length + " passage(s) chosen, in " + (Date.now() - began) + " ms");
   const more = found ? {} : { more: 1 };   // the papers were not back in time: the page may ask once more, a moment later (the search is kept by then)
+  // (2.34, decision 59; the senior author, 1 December 2026, 22:54: "no tokens at all should be wasted on a non answered question") no model is asked where code
+  // finds that no passage can answer: none holds a key word of the question, none is a checked answer the reader's page found nearest in meaning, and (for a
+  // question with no key word, as "what is kratom") none is an official page or a checked answer. Nothing is spent then; the page shows what was found.
+  const holds = x => anWords((x.head + " " + x.text).toLowerCase()).some(w => stems.some(st => w.startsWith(st)));
+  const can = use.some(x => (stems.length && holds(x)) || (refs[x.ri].k === "checked" && r.c.includes(refs[x.ri].id)) || (!stems.length && (refs[x.ri].k === "page" || refs[x.ri].k === "checked")));
+  say("key words: " + (stems.length ? use.filter(holds).length + " of " + use.length + " passage(s) hold one" : "none in the question") + (can ? "" : "; no passage can answer"));
+  if (use.length && !can && (AN_SPARE.on || env.AN_SPARE === "1")) { say("no model asked: no passage holds a key word of the question"); return fin(Object.assign({ ok: true, none: "no source holds it" }, more, trial ? { notes } : {})); }
   if (!use.length || !use.some(x => refs[x.ri].k === "page" || refs[x.ri].k === "checked" || /^Review/.test(refs[x.ri].kind || ""))) return fin(Object.assign({ ok: true, none: "sources" }, more, trial ? { notes } : {}));
   // 2. the writer, 3. the second reader, of another family. (2.33.2, decision 58; the senior author, 1 December 2026, 19:31: "generating answers in a matter of a
   // few seconds is very important too") Where the first sentence fell (by code, or by the reader, or it did not answer the question), the writer is asked ONCE more,

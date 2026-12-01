@@ -478,7 +478,16 @@ ok("readQuestion keeps Greek", readQuestion({ q: "είναι ασφαλές το
     ok("checked: where the switch is off, no checked answer is read and nothing is written from one", !/checked answer/.test(toldC3) && !(x.j.a && x.j.a.refs.some(r => r.k === "checked")) && !x.j.a, JSON.stringify(x.j).slice(0, 300));
     asked.length = 0; x = await post(Object.assign(env(), { ASSETS: ckFiles, AN_CHECKED: "1" }), Object.assign({}, QC, { names: ["mda"], words: ["memory"] }));
     ok("checked: a drug the file names none of gets no checked answer", !asked.some(a => /chat\/completions/.test(a[0]) && /checked answer/.test(JSON.parse(a[1].body).messages[1].content)));
-    ok("checked: off on the site until its exam has been read (decision 59)", W.AN_CHECKED.on === false); }
+    ok("checked: off on the site until its exam has been read (decision 59)", W.AN_CHECKED.on === false);
+    // (2.34) no model asked where code finds no passage that can answer
+    const models = () => asked.filter(a => /chat\/completions/.test(a[0])).length;
+    asked.length = 0; x = await post(Object.assign(env(), { ASSETS: ckFiles, AN_CHECKED: "1", AN_SPARE: "1" }), Object.assign({}, QC, { q: "does weed make you sneeze", words: ["sneeze|sneezing"] }));
+    ok("spare: where no passage holds a key word of the question and none is a checked answer the page sent, no model is asked and nothing is spent", models() === 0 && x.j.none === "no source holds it" && !x.j.a, JSON.stringify(x.j).slice(0, 300));
+    asked.length = 0; x = await post(Object.assign(env(), { ASSETS: ckFiles, AN_CHECKED: "1", AN_SPARE: "1" }), Object.assign({}, QC, { q: "does weed make you sneeze", words: ["sneeze|sneezing"], c: ["cl_can_sleep_lab"] }));
+    ok("spare: a checked answer the page found nearest in meaning may answer: the model is asked", models() >= 1, JSON.stringify(x.j).slice(0, 300));
+    asked.length = 0; x = await post(Object.assign(env(), { ASSETS: ckFiles, AN_CHECKED: "1", AN_SPARE: "1" }), QC);
+    ok("spare: a passage that holds a key word may answer: the model is asked", models() >= 1 && !!x.j.a, JSON.stringify(x.j).slice(0, 300));
+    ok("spare: off on the site until it has been measured", W.AN_SPARE.on === false); }
   x = await post(env(), Object.assign({}, Q, { q: "how much lsd is too much", words: ["much"] })); ok("answer: a question about amounts gets nothing written", x.j.none === "held" && !x.j.a);
   x = await post(env(), Object.assign({}, Q, { q: "can lsd kill you", words: ["kill"] })); ok("answer: a question about dying gets nothing written at once", x.j.none === "held" && !x.j.a);
   x = await post(env(), Object.assign({}, Q, { q: "can you mix lsd and alcohol", words: ["alcohol"] })); ok("answer: a question about taking drugs together gets nothing written at once", x.j.none === "held" && !x.j.a);

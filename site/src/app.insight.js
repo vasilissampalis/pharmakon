@@ -2677,7 +2677,7 @@ function insAuto(root, res, now) {
   if (after) liveMount(after, res);   // (2.23) a question this reader sent: what our system is doing for it, as it happens
   const ahead = after ? insAhead(after, res) : false;   // (2.31) a short answer written ahead for this listed question stands at once: nothing is written at once then
   insOfficial(root, res);   // (2.22) the pages of official bodies about the drug: they are on the page already, so they stand there at once
-  askProbe().then(() => { if (!at.isConnected) return; if (after && !ahead) insQuick(after, res); const found = insAutoFind(at, res, now, slot); if (after) insAutoSend(after, res, now, found); });
+  askProbe().then(() => { if (!at.isConnected) return; if (after && !ahead) insQuick(after, res); else if (!after && res.unsure && slot) insQuick(slot, res, true); const found = insAutoFind(at, res, now, slot); if (after) insAutoSend(after, res, now, found); });
 }
 /* (2.30, 29 November 2026; the senior author, 13:06: "our website still gives answers very slowly if it already does not have the answers and we have to make it
    instant ... in the instant answers we just want to give the answers with their sources easy to click on, like how the rest of the website's format works ...
@@ -2752,7 +2752,7 @@ function quickSure(a) {
   if (QUICK_TENTATIVE.test(words)) return { k: "unsure", t: (one ? "Its source says" : "Its sources say") + " this only tentatively" };
   return null;
 }
-function insQuickHtml(a, on) {
+function insQuickHtml(a, on, sent) {
   const chip = l => '<span class="howsrc">' + quickChip(a.refs[l.r]) + "</span>", pages = a.refs.filter(r => r.k === "page").length, papers = a.refs.filter(r => r.k === "paper").length, bits = [];
   const checked = [...new Map(a.refs.filter(r => r.k === "checked").map(r => [r.id, r.q])).entries()];   // (2.34, decision 59) the checked answers of ours it was written from
   if (checked.length) bits.push(checked.length === 1 ? "1 of our checked answers" : checked.length + " of our checked answers");
@@ -2767,7 +2767,7 @@ function insQuickHtml(a, on) {
     (checked.length ? '<p class="ins-quick-ck">' + (checked.length === 1 ? "The checked answer, with all its evidence: " : "The checked answers, with all their evidence: ") + checked.map(([id, q]) => '<a href="#' + esc(id) + '">' + esc(q) + "</a>").join("; ") + "</p>" : "") +
     (own ? '<details class="how-own"><summary>The sources\u2019 own words</summary><ul class="how-ownl">' + own + "</ul></details>" : "") +
     ((sure => (sure ? '<p class="ask-sure ask-sure-' + sure.k + '"><strong>' + (sure.k === "limited" ? "Limited evidence." : "Not certain.") + "</strong> " + esc(sure.t) + ".</p>" : ""))(quickSure(a))) +
-    '<p class="auto-l">Drafted automatically ' + (on && quickDay(on) ? "on " + esc(quickDay(on)) : "just now") + " from " + bits.join(" and ") + "." + (a.complete === false ? ' <span class="auto-inc">It answers a part of the question.</span>' : "") + " A fuller answer follows when it is written.</p>";
+    '<p class="auto-l">Drafted automatically ' + (on && quickDay(on) ? "on " + esc(quickDay(on)) : "just now") + " from " + bits.join(" and ") + "." + (a.complete === false ? ' <span class="auto-inc">It answers a part of the question.</span>' : "") + (sent === false ? "" : " A fuller answer follows when it is written.") + "</p>";
 }
 function insAhead(after, res) {
   const e = res && res.note === "want" && res.want && !res.emergency ? autoQuick(res.want.id) : null; if (!e || !after) return false;
@@ -2788,17 +2788,22 @@ function quickKeep(res, a) {
   quickKeys(res).forEach(k => QUICK_BY_Q.set(k, qa)); if (QUICK_BY_Q.size > 40) QUICK_BY_Q.delete(QUICK_BY_Q.keys().next().value);
   const it = quickItem(res); if (it && !(it.qa && it.qa.a && it.qa.a.fp && it.qa.a.fp === a.fp)) { askedSet(it.k, { qa }); if (typeof askedBox === "function") askedBox(); }
 }
-function insQuick(after, res) {
-  if (!QUICK_ON || !autoOn() || !insOpen(res) || res.unsure || res.emergency || res.note === "other") return;
-  { const it = quickItem(res); if (it && quickOkKept(it.qa)) { if (after.nextElementSibling && after.nextElementSibling.classList.contains("ins-quick")) return;   // kept on this device under the reader's own question: shown at once, nothing is asked
-      const box = document.createElement("div"); box.className = "ins-quick"; box.innerHTML = insQuickHtml(it.qa.a, it.qa.on); box.addEventListener("click", e => e.stopPropagation()); after.insertAdjacentElement("afterend", box); return; } }
+/* (2.34, decision 59; the senior author, 1 December 2026, 22:54: "every question should be answered") also under a best match the judge is not sure of (about two
+   in five of those do not answer in full): the short answer stands right under that match, before what was found in case it is not what was asked. Nothing is
+   sent to our system for such a question (the reader says so with "Search wider"), so its last line promises no fuller answer. */
+const QUICK_UNSURE = true;
+function insQuick(after, res, unsure) {
+  if (!QUICK_ON || !autoOn() || res.emergency || res.note === "other" || (unsure ? !(QUICK_UNSURE && res.unsure && !res.note) : (!insOpen(res) || res.unsure))) return;
+  const where = unsure ? "beforebegin" : "afterend", next = () => (unsure ? after.previousElementSibling : after.nextElementSibling), put = box => after.insertAdjacentElement(where, box);
+  { const it = quickItem(res); if (it && quickOkKept(it.qa)) { if (next() && next().classList.contains("ins-quick")) return;   // kept on this device under the reader's own question: shown at once, nothing is asked
+      const box = document.createElement("div"); box.className = "ins-quick"; box.innerHTML = insQuickHtml(it.qa.a, it.qa.on, !unsure); box.addEventListener("click", e => e.stopPropagation()); put(box); return; } }
   const terms = insFindTerms(res); if (!terms || terms.t) return;                      // nothing is looked up for it, or by title only: nothing is written at once either
   const off = insQuickOff(res), q = String(res.focus || res.q || "").slice(0, 200), c = insNearIds(res, 6), body = JSON.stringify(Object.assign({ q }, terms, { off }, c.length ? { c } : {}));
   const box = document.createElement("div"); box.className = "ins-quick"; box.setAttribute("aria-live", "polite");
-  const show = a => { if (!after.isConnected || !quickOk(a)) { box.remove(); return; } box.innerHTML = insQuickHtml(a); if (!box.isConnected) after.insertAdjacentElement("afterend", box); if (typeof insJump === "function") insJump(box.closest(".sr-fit, .ins")); };
+  const show = a => { if (!after.isConnected || !quickOk(a)) { box.remove(); return; } box.innerHTML = insQuickHtml(a, undefined, !unsure); if (!box.isConnected) put(box); if (typeof insJump === "function") insJump(box.closest(".sr-fit, .ins")); };
   box.addEventListener("click", e => e.stopPropagation());                               // a source opens in its own tab: the question and its results stay as they are
   if (QUICK_MEM.has(body)) { const a = QUICK_MEM.get(body); if (a) show(a); return; }
-  box.innerHTML = '<p class="ins-found-n">Writing a short answer from official pages and published research\u2026</p>'; after.insertAdjacentElement("afterend", box);
+  box.innerHTML = '<p class="ins-found-n">Writing a short answer from our checked answers, official pages and published research\u2026</p>'; put(box);
   const ask = () => fetch(QUICK_API, { method: "POST", headers: { "content-type": "application/json" }, body }).then(r => (r.ok ? r.json() : null)).catch(() => null);
   const done = d => { const a = d && d.ok && d.a && quickOk(d.a) ? d.a : null; QUICK_MEM.set(body, a); if (QUICK_MEM.size > 40) QUICK_MEM.delete(QUICK_MEM.keys().next().value); if (a) { show(a); quickKeep(res, a); } else box.remove(); };
   // where the papers were not back in time and nothing could be written, the page asks once more, a moment later (the search is kept by then)
