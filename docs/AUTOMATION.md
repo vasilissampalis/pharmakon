@@ -2460,6 +2460,15 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
       of those do not answer in full), right under that match; nothing is sent for such a question, so it promises no fuller answer.
       (4) The page says what the lane will do: "tried again when new research or an official page on it comes out", no longer
       "another day". No gate was loosened.
+    - **Later the same night (site 2.34.1).** In `instant-ans-0009` his own question fell only because "though more research is
+      needed" was read as a word of more or less ("Cannabis may have permanent effects on attention, memory, and learning, though more
+      research is needed": the CDC's page says both). "More or further research, studies, evidence, data, work, trials" is no longer
+      read so; every other such word is read as before (tested both ways; in all earlier exams that phrase had stopped this one
+      sentence only). Its small exam (`instant-ans-0010`, half a cent): 5 of 10 answered, all 7 sentences read and sound; his question
+      fell again, rightly: the writer said "It can affect brain functions permanently" where the page says "may", and the reader
+      refused it. Also: where the papers were late the page asks again up to three times over about twenty seconds, saying so, and the
+      server asks no model again unless a paper is among the passages now (what was there before was written from, or found wanting,
+      the first time).
 
 ## The machine lane: what must be true before a machine-written claim is shown
 
