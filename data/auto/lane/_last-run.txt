@@ -4,22 +4,14 @@ llm selftest: ok (one call counted in neurons by the service's own token counts;
 papers selftest: ok (the editor's Crossref lookup; a full text as passages without its reference marks, tables and reference list; a Crossref record as an APA 7 reference; the searches; a pretend search with a retracted paper left out and a paper that cannot be read listed as wanted)
 == the lane's own check
 lane selftest: ok (a technical word not explained, and a line of How that adds nothing, break a rule; a finding that is only a paper's aim thrown away; a line about what a source did, or resting only on what kind of source it is, and a But that repeats the short answer, break a rule; published with every sentence tied to the paper's own words; a retracted paper never read; quotes that are not in the paper and numbers that are not in the quote thrown away; a broken rule written again; a refused line dropped; a refused short answer means no answer; a question about dying waits for a person; one study alone is not enough; a nearer paper that cannot be read means not complete; an official body's page is a source and is named; a review behind a paywall is read in summary and the answer says so; an answer about amounts holds only the sources' own words, 15 at most, under the lines the code writes, with the line about tolerance first for an opioid, and nothing from animals, harm or timing; the answer it replaces is kept in its history; sources read at once give the same answer from the same sources in the same order; a source not read in time is written down and the answer is written from the rest; past its clock a question is put down for the next run)
-== writers tried on a real prompt
-trial: au_w_a0002 openrouter:anthropic/claude-haiku-5.5 2400  a draft | rules broken: 1 | second reader: None | passed: False in 3 | $ 0.003737
-trial: au_w_a0002 openrouter:anthropic/claude-sonnet-5.5 2400  a draft | rules broken: 2 | second reader: None | passed: False in 3 | $ 0.034011
-trial: au_w_a0004 openrouter:anthropic/claude-haiku-5.5 2400  a draft | rules broken: 2 | second reader: None | passed: False in 3 | $ 0.006094
-trial: au_w_a0004 openrouter:anthropic/claude-sonnet-5.5 2400  a draft | rules broken: 1 | second reader: None | passed: False in 3 | $ 0.037418
-trial: au_w_a0005 openrouter:anthropic/claude-haiku-5.5 2400  a draft | rules broken: 1 | second reader: None | passed: False in 3 | $ 0.004077
-trial: au_w_a0005 openrouter:anthropic/claude-sonnet-5.5 2400  a draft | rules broken: 1 | second reader: None | passed: False in 3 | $ 0.032196
-trial: au_w_a0006 openrouter:anthropic/claude-haiku-5.5 2400  a draft | rules broken: 1 | second reader: None | passed: False in 3 | $ 0.002585
-trial: au_w_a0006 openrouter:anthropic/claude-sonnet-5.5 2400  a draft | rules broken: 0 | second reader: False | passed: False in 3 | $ 0.042372
-trial: au_w_a0011 openrouter:anthropic/claude-haiku-5.5 2400  a draft | rules broken: 0 | second reader: False | passed: False in 3 | $ 0.007384
-trial: au_w_a0011 openrouter:anthropic/claude-sonnet-5.5 2400  a draft | rules broken: 0 | second reader: False | passed: False in 3 | $ 0.044323
-trial: au_w_a0012 openrouter:anthropic/claude-haiku-5.5 2400  a draft | rules broken: 0 | second reader: False | passed: False in 3 | $ 0.004427
-trial: au_w_a0012 openrouter:anthropic/claude-sonnet-5.5 2400  a draft | rules broken: 1 | second reader: None | passed: False in 3 | $ 0.039159
-trial: au_w_a0014 openrouter:anthropic/claude-haiku-5.5 2400  NO draft (no JSON) | rules broken: 2 | second reader: None | passed: False in 3 | $ 0.004963
-trial: au_w_a0014 openrouter:anthropic/claude-sonnet-5.5 2400  a draft | rules broken: 2 | second reader: None | passed: False in 3 | $ 0.038168
-trial: au_w_a0018 openrouter:anthropic/claude-haiku-5.5 2400  a draft | rules broken: 1 | second reader: None | passed: False in 3 | $ 0.00267
-trial: au_w_a0018 openrouter:anthropic/claude-sonnet-5.5 2400  a draft | rules broken: 0 | second reader: False | passed: False in 3 | $ 0.039779
 == write
-lane: no request waiting
+[0;93m2026-12-01 12:57:02.855130716 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+lane: sources are read at once, by gemini-3.5-flash-lite, gemini-3.1-flash-lite, llama-4-scout-17b-16e-instruct, gpt-oss-20b, gemma-4-31b-it beside the team's own reader
+lane: our own checker is pharmakon-check-0 (from lytang/MiniCheck-RoBERTa-Large), at least 0.05
+lane: team I: gemini:gemini-3.5-flash-lite reads, groq:qwen/qwen3.8-27b writes, openrouter:openai/gpt-6-luna is the second reader
+lane: w_a0031 'What are the effects of combining kanna with harmaline?': none (no source that can be read gave a finding for this question); 0 papers, 0 official pages, 0 summaries; 0.0 neurons; 7 seconds, 7 of them reading (gemini-3.5-flash-lite 2, gpt-oss-20b 1)
+lane: team I: gemini:gemini-3.5-flash-lite reads, groq:qwen/qwen3.8-27b writes, openrouter:openai/gpt-6-luna is the second reader
+lane: w_a0032 'Is harmaline beneficial for the heart?': none (no source that can be read gave a finding for this question (the search for papers did not all come back: tried again in the next run)); 0 papers, 0 official pages, 0 summaries; 0.0 neurons; 0 seconds, 0 of them reading
+lane: team I: gemini:gemini-3.5-flash-lite reads, groq:qwen/qwen3.8-27b writes, openrouter:openai/gpt-6-luna is the second reader
+lane: w_a0035 'What is the difference between harmine and harmaline?': published (passed every gate); 2 papers, 0 official pages, 0 summaries; 0.0 neurons; 93 seconds, 23 of them reading (gpt-oss-20b 1, gemini-3.5-flash-lite 1)
+lane: 3 questions worked on: published 1, waiting 0, none 2; today 7390 of 9000 neurons used
