@@ -17,37 +17,40 @@
  "made": {
   "on": "2026-12-01",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "openrouter:anthropic/claude-haiku-5.5",
-   "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "gemini:gemma-4-31b-it",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
+   "reader": "groq:openai/gpt-oss-20b",
+   "writer": "gemini:gemma-4-26b-a4b-it",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "gemini:gemma-4-31b-it",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team K",
+   "reader_2": "gemini:gemini-3.5-flash-lite",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "46701455174",
+  "run": "46747198779",
   "read_by": {
-   "gemini-3.1-flash-lite": 1,
-   "gemini-3.5-flash-lite": 1
+   "gpt-oss-20b": 1,
+   "gemini-3.1-flash-lite": 1
   },
-  "read_seconds": 49,
+  "read_seconds": 31,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 93
+  "seconds": 418
  },
  "status": "none",
- "why": "the answer was not accepted: our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure",
+ "why": "no draft passed: the form was wrong: no JSON",
  "gates": {
-  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-20b read from there",
+  "read": "4 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 7 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "rules": "broken at try 1: but: words that are not person-first (“user”)",
-  "writer": "try 2: no JSON (how the reply ended: length; reasoned 2669 characters, wrote 0)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.43, but 0.04, how1 0.23, how2 0.02, how3 0.01, how4 0.98",
-  "check": "short: NOT accepted: The passages do not report a fast heart rate. They describe gastrointestinal symptoms and neurological or cholinergic features, but do not support the stated heart effect or the specific claim about fast heart rate in one case.; but: NOT accepted: The passage says controlled clinical studies are lacking, but does not say that effects were not tested in a “fair comparison.” It also includes user-reported experiences among the evidence sources.; how1: NOT accepted: The 30–180 minute onset refers to a study of children, including one A. muscaria case, not the 48-year-old man. His later psychosis developed approximately 18 hours after ingestion.; how2: NOT accepted: our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure; how3: NOT accepted: our own checker does not find it in the words it rests on (0.01): say only what those words say, in their own measure; how4: NOT accepted: The adverse effects were reported by 250 participants in social media communities promoting A. muscaria consumption, a scope the sentence omits. The passage says lethargy, not specifically drowsiness."
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “It can cause the heart and nerves to act up, and the gut to be upset. Sickness, belly pain and nausea are reported. In one case of a person who ate it, the body showed fast heart rate and nerve signs.”: The passages do not report a fast heart rate. They describe gastrointestinal sy",
+  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8996) try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8773)"
  },
  "sources": [
   {
@@ -98,44 +101,23 @@
     "The author(s) declared that financial support was not received for this work and/or its publication.",
     "The author(s) declared that this work was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest."
    ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "This narrative review synthesizes available clinical and toxicological evidence on A. muscaria and its reported adverse health outcomes.",
-    "text": "A narrative review of clinical, toxicological, and public health evidence regarding Amanita muscaria."
-   },
+   "design": null,
    "findings": [
     {
-     "passage": 26,
-     "where": "Conclusion",
-     "quote": "the mushroom contains neuroactive compounds, primarily ibotenic acid and muscimol, which are responsible for a wide spectrum of neurological and psychiatric manifestations ranging from mild perceptual disturbances to severe intoxication",
-     "text": "Amanita muscaria contains neuroactive compounds, mainly ibotenic acid and muscimol, which cause a range of neurological and psychiatric effects from mild perceptual changes to severe intoxication.",
+     "passage": 14,
+     "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
+     "quote": "A rapid and complete recovery was observed in all patients.",
+     "text": "All patients recovered rapidly and completely after Amanita muscaria intoxication.",
      "id": "F1",
-     "second_hand": "Available evidence indicates that the mushroom contains neuroactive compounds, primarily ibotenic acid and muscimol, which are responsible for a wide spectrum of neurological and p"
-    },
-    {
-     "passage": 14,
-     "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
-     "quote": "symptoms appeared within 30–180 min and mainly involved disorders of the central nervous system, such as ataxia, disturbances of consciousness, hallucinations, and seizures.",
-     "text": "Symptoms of poisoning can appear within 30–180 minutes and primarily involve central nervous system disorders including ataxia, consciousness disturbances, hallucinations, and seizures.",
-     "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 14,
-     "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
-     "quote": "a 48-year-old man who, after consuming mushrooms mistakenly identified as Amanita caesarea but in fact A. muscaria, initially experienced vomiting and loss of consciousness.",
-     "text": "A 48-year-old man experienced vomiting and loss of consciousness after consuming Amanita muscaria.",
-     "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 26,
-     "where": "Conclusion",
-     "quote": "current evidence remains limited predominantly to case reports, observational studies, and user-reported experiences, while controlled clinical studies are lacking.",
-     "text": "Current evidence is mostly based on case reports, observational studies, and user experiences, as there is a lack of controlled clinical studies.",
+     "passage": 15,
+     "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
+     "quote": "Current claims regarding the therapeutic benefits of Amanita muscaria are based predominantly on anecdotal reports, self-reported experiences, and observational social media data, while controlled clinical studies confirming efficacy and safety are currently lacking.",
+     "text": "Therapeutic claims are supported only by anecdotal and observational data, with no controlled clinical studies confirming efficacy or safety.",
      "id": "L1",
      "second_hand": ""
     }
@@ -206,52 +188,65 @@
    "journal": "Toxins",
    "kind": "review",
    "people": true,
-   "near": 0.661,
+   "near": 0.662,
    "money": [
     "This work was supported by the European Union–NextGenerationEU through the National Recovery and Resilience Plan of the Republic of Bulgaria [project No. BG-RRP-2.004-0009-C02, Research Group 3.1.1. Natura4Health, which is part of the MUVE-TEAM project No. BG-RRP-2.004-0009-C02]."
    ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "This work provides an integrative review of the biochemical composition, toxicodynamics, and clinical manifestations associated with A. muscaria exposure, with particular emphasis on the pharmacological actions of its principal constituents, ibotenic acid and muscimol. The review is complemented by two contemporaneous cases of severe intoxication in elderly individuals",
-    "text": "A literature review and two case reports of acute intoxication"
-   },
+   "design": null,
    "findings": [
     {
      "passage": 1,
      "where": "Abstract",
      "quote": "Both cases presented with rapid-onset gastrointestinal symptoms, profound central nervous system depression, and cholinergic features, requiring intensive supportive therapy, atropine infusion, and continuous monitoring.",
-     "text": "Ingestion can lead to rapid-onset gastrointestinal symptoms, profound central nervous system depression, and cholinergic features.",
-     "id": "F4",
+     "text": "Amanita muscaria can cause rapid-onset gastrointestinal symptoms, profound central nervous system depression, and cholinergic features.",
+     "id": "F2",
      "second_hand": ""
     },
     {
      "passage": 32,
      "where": "5. Discussion",
      "quote": "Persistent coma, accompanied by hypersalivation, miosis, and fibrillar limb fasciculations, has been documented in A. muscaria intoxications.",
-     "text": "Intoxications have been documented to feature persistent coma accompanied by hypersalivation, miosis, and fibrillar limb fasciculations.",
-     "id": "F5",
+     "text": "Persistent coma, hypersalivation, miosis, and fibrillar limb fasciculations have been documented in Amanita muscaria intoxications.",
+     "id": "F3",
      "second_hand": ""
     },
     {
      "passage": 29,
      "where": "5. Discussion",
      "quote": "Reported adverse effects were primarily lethargy, abdominal pain, and nausea.",
-     "text": "Reported adverse effects from consumption primarily include lethargy, abdominal pain, and nausea.",
-     "id": "F6",
+     "text": "In one survey of people who use Amanita muscaria, reported adverse effects were primarily lethargy, abdominal pain, and nausea.",
+     "id": "F4",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 29,
+     "where": "5. Discussion",
+     "quote": "Given that processing affects bioactive compound content, further study is needed to determine its impact on clinical outcomes.",
+     "text": "Further study is needed to determine how the processing of Amanita muscaria affects clinical outcomes.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
    "tag": "B"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "heart and blood pressure, breathing, temperature, sleep regulation",
+ "missing": "effects on the heart, blood pressure, breathing, and temperature",
  "wanted": [],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-12-01",
+   "lane": 19,
+   "status": "none",
+   "why": "the answer was not accepted: our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure",
+   "short": "",
+   "complete": false
+  }
+ ],
  "facet": {
   "of": "w_a0034",
   "part": "body"
@@ -262,19 +257,37 @@
    "read": "full",
    "kind": "review",
    "at": "10.3389/fphar.2026.1838212",
-   "kept": 3,
+   "kept": 1,
    "thrown": [
     {
+     "kind": "text",
+     "text": "Narrative review of clinical and toxicological evidence on Amanita muscaria",
+     "quote": "The rapid evolution of the novel psychoactive substances market has blurred the boundaries between synthetic “designer drugs” and other emerging psychoactive products distributed outside traditional r",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
      "kind": "finding",
-     "text": "In one report, four out of five individuals aged 18–21 experienced visual and auditory hallucinations after consuming dried Amanita muscaria, and one person lost consciousness.",
-     "quote": "In one report, five individuals aged 18–21 consumed dried fruiting bodies of A. muscaria in order to induce hallucinations. Visual and auditory hallucinations occurred in four of them, and one person ",
-     "why": "a number of the sentence is not in its quote"
+     "text": "Symptoms of Amanita muscaria intoxication appear within 30–180 minutes and mainly involve central nervous system disorders such as ataxia, hallucinations, and seizures.",
+     "quote": "Symptoms appeared within 30–180 min and mainly involved disorders of the central nervous system, such as ataxia, disturbances of consciousness, hallucinations, and seizures.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "finding",
+     "text": "Amanita muscaria consumption can cause serious complications that may require hospitalization.",
+     "quote": "The consumption of A. muscaria may lead to a wide spectrum of clinical symptoms, including both neurological and psychiatric disturbances as well as serious complications requiring hospitalization.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "finding",
+     "text": "The neuropharmacological profile of Amanita muscaria intoxication is driven by ibotenic acid and muscimol.",
+     "quote": "The combined activity of ibotenic acid and muscimol, along with the minor contribution of muscarine, underlies the characteristic neuropharmacological profile and clinical manifestations associated wi",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     },
     {
      "kind": "limit",
-     "text": "The effects of the mushroom vary depending on the amount consumed, how it is administered, and individual biological differences.",
-     "quote": "Various pharmacologically active constituents present in Amanita muscaria may elicit a broad spectrum of neuropsychiatric and physiological manifestations, with outcomes varying according to the quant",
-     "why": "the sentence is not carried by its quote and passage"
+     "text": "The findings are based mainly on case reports and observational studies; controlled clinical studies are lacking.",
+     "quote": "Current evidence remains limited predominantly to case reports, observational studies, and user-reported experiences, while controlled clinical studies are lacking.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
   },
@@ -286,420 +299,40 @@
    "kept": 3,
    "thrown": [
     {
+     "kind": "text",
+     "text": "A literature review and two case reports of acute mushroom intoxication in elderly individuals.",
+     "quote": "This work provides an integrative review of the biochemical composition, toxicodynamics, and clinical manifestations associated with A. muscaria exposure, with particular emphasis on the pharmacologic",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
      "kind": "limit",
-     "text": "",
-     "quote": "Given that processing affects bioactive compound content, further study is needed to determine its impact on clinical outcomes.",
-     "why": "no sentence"
+     "text": "The use of atropine in Amanita muscaria intoxications is limited and must be carefully considered because it may complicate the clinical course or mask critical symptoms.",
+     "quote": "Moreover, inappropriate administration of atropine may complicate the clinical course or mask critical symptoms; therefore, its use should be individualized based on clear clinical indication and unde",
+     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   }
  ],
  "plan": {
   "short": [
-   "F4",
-   "F5",
-   "F6"
+   "F2",
+   "F3",
+   "F4"
   ],
   "direct": "",
   "but": [
-   "L1"
+   "L2"
   ],
   "how": [
    [
-    "DA",
     "F2",
-    "F3"
-   ],
-   [
-    "DB",
-    "F4",
-    "F5",
-    "F6"
+    "F3",
+    "F4"
    ]
   ],
-  "unanswered": "heart and blood pressure, breathing, temperature, sleep regulation"
+  "unanswered": "effects on the heart, blood pressure, breathing, and temperature"
  },
- "tries": [
-  {
-   "try": 1,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "In reported poisonings, it can cause nausea, stomach pain and deep tiredness. In serious cases it can lead to a long coma with drooling, small pupils and twitching muscles.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "stoevagrigorova_2025",
-       "where": "Abstract",
-       "quote": "Both cases presented with rapid-onset gastrointestinal symptoms, profound central nervous system depression, and cholinergic features, requiring intensive supportive therapy, atropine infusion, and continuous monitoring.",
-       "sha": "dbfb7cad8c375612"
-      },
-      {
-       "label": "F5",
-       "ref": "stoevagrigorova_2025",
-       "where": "5. Discussion",
-       "quote": "Persistent coma, accompanied by hypersalivation, miosis, and fibrillar limb fasciculations, has been documented in A. muscaria intoxications.",
-       "sha": "e39f74b5c061bcda"
-      },
-      {
-       "label": "F6",
-       "ref": "stoevagrigorova_2025",
-       "where": "5. Discussion",
-       "quote": "Reported adverse effects were primarily lethargy, abdominal pain, and nausea.",
-       "sha": "4134c09da63c009a"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "The evidence is mostly case reports, observational studies and user experiences. There are no controlled clinical studies.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "ordak_2026",
-       "where": "Conclusion",
-       "quote": "current evidence remains limited predominantly to case reports, observational studies, and user-reported experiences, while controlled clinical studies are lacking.",
-       "sha": "9e4af5e2f498e314"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“user”)"
-    },
-    {
-     "part": "how1",
-     "text": "Symptoms can start 30 to 180 minutes after eating it, mainly affecting the brain: loss of balance, reduced consciousness, hallucinations and seizures. In one reported case, a 48-year-old man vomited and lost consciousness.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "ordak_2026",
-       "where": "Abstract",
-       "quote": "This narrative review synthesizes available clinical and toxicological evidence on A. muscaria and its reported adverse health outcomes.",
-       "sha": "2866adbdd4ef80a7"
-      },
-      {
-       "label": "F2",
-       "ref": "ordak_2026",
-       "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
-       "quote": "symptoms appeared within 30–180 min and mainly involved disorders of the central nervous system, such as ataxia, disturbances of consciousness, hallucinations, and seizures.",
-       "sha": "03641aa053e04803"
-      },
-      {
-       "label": "F3",
-       "ref": "ordak_2026",
-       "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
-       "quote": "a 48-year-old man who, after consuming mushrooms mistakenly identified as Amanita caesarea but in fact A. muscaria, initially experienced vomiting and loss of consciousness.",
-       "sha": "03641aa053e04803"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "In two elderly spouses who prepared it at home, stomach symptoms came on fast, with deep depression of brain activity. Persistent coma, drooling, small pupils and twitching limbs have been documented in intoxications.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "stoevagrigorova_2025",
-       "where": "Abstract",
-       "quote": "This work provides an integrative review of the biochemical composition, toxicodynamics, and clinical manifestations associated with A. muscaria exposure, with particular emphasis on the pharmacological actions of its principal constituents, ibotenic acid and muscimol. The review is complemented by two contemporaneous cases of severe intoxication in elderly individuals",
-       "sha": "dbfb7cad8c375612"
-      },
-      {
-       "label": "F4",
-       "ref": "stoevagrigorova_2025",
-       "where": "Abstract",
-       "quote": "Both cases presented with rapid-onset gastrointestinal symptoms, profound central nervous system depression, and cholinergic features, requiring intensive supportive therapy, atropine infusion, and continuous monitoring.",
-       "sha": "dbfb7cad8c375612"
-      },
-      {
-       "label": "F5",
-       "ref": "stoevagrigorova_2025",
-       "where": "5. Discussion",
-       "quote": "Persistent coma, accompanied by hypersalivation, miosis, and fibrillar limb fasciculations, has been documented in A. muscaria intoxications.",
-       "sha": "e39f74b5c061bcda"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "It can cause the heart and nerves to act up, and the gut to be upset. Sickness, belly pain and nausea are reported. In one case of a person who ate it, the body showed fast heart rate and nerve signs.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "stoevagrigorova_2025",
-       "where": "Abstract",
-       "quote": "Both cases presented with rapid-onset gastrointestinal symptoms, profound central nervous system depression, and cholinergic features, requiring intensive supportive therapy, atropine infusion, and continuous monitoring.",
-       "sha": "dbfb7cad8c375612"
-      },
-      {
-       "label": "F5",
-       "ref": "stoevagrigorova_2025",
-       "where": "5. Discussion",
-       "quote": "Persistent coma, accompanied by hypersalivation, miosis, and fibrillar limb fasciculations, has been documented in A. muscaria intoxications.",
-       "sha": "e39f74b5c061bcda"
-      },
-      {
-       "label": "F6",
-       "ref": "stoevagrigorova_2025",
-       "where": "5. Discussion",
-       "quote": "Reported adverse effects were primarily lethargy, abdominal pain, and nausea.",
-       "sha": "4134c09da63c009a"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not report a fast heart rate. They describe gastrointestinal symptoms and neurological or cholinergic features, but do not support the stated heart effect or the specific claim about fast heart rate in one case."
-    },
-    {
-     "part": "but",
-     "text": "Most of the evidence comes from case reports and observational studies, and controlled clinical studies are lacking, so the effects are not tested in a fair comparison.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "ordak_2026",
-       "where": "Conclusion",
-       "quote": "current evidence remains limited predominantly to case reports, observational studies, and user-reported experiences, while controlled clinical studies are lacking.",
-       "sha": "9e4af5e2f498e314"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says controlled clinical studies are lacking, but does not say that effects were not tested in a “fair comparison.” It also includes user-reported experiences among the evidence sources."
-    },
-    {
-     "part": "how1",
-     "text": "In one 48-year-old man who ate mushrooms he took for a different species, vomiting and loss of consciousness came first, and symptoms appeared within 30 to 180 minutes.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "ordak_2026",
-       "where": "Abstract",
-       "quote": "This narrative review synthesizes available clinical and toxicological evidence on A. muscaria and its reported adverse health outcomes.",
-       "sha": "2866adbdd4ef80a7"
-      },
-      {
-       "label": "F2",
-       "ref": "ordak_2026",
-       "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
-       "quote": "symptoms appeared within 30–180 min and mainly involved disorders of the central nervous system, such as ataxia, disturbances of consciousness, hallucinations, and seizures.",
-       "sha": "03641aa053e04803"
-      },
-      {
-       "label": "F3",
-       "ref": "ordak_2026",
-       "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
-       "quote": "a 48-year-old man who, after consuming mushrooms mistakenly identified as Amanita caesarea but in fact A. muscaria, initially experienced vomiting and loss of consciousness.",
-       "sha": "03641aa053e04803"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The 30–180 minute onset refers to a study of children, including one A. muscaria case, not the 48-year-old man. His later psychosis developed approximately 18 hours after ingestion."
-    },
-    {
-     "part": "how2",
-     "text": "In two elderly spouses who prepared the mushroom at home, rapid stomach symptoms, deep drowsiness, and signs of nerve overstimulation appeared, needing atropine and close monitoring.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "stoevagrigorova_2025",
-       "where": "Abstract",
-       "quote": "This work provides an integrative review of the biochemical composition, toxicodynamics, and clinical manifestations associated with A. muscaria exposure, with particular emphasis on the pharmacological actions of its principal constituents, ibotenic acid and muscimol. The review is complemented by two contemporaneous cases of severe intoxication in elderly individuals",
-       "sha": "dbfb7cad8c375612"
-      },
-      {
-       "label": "F4",
-       "ref": "stoevagrigorova_2025",
-       "where": "Abstract",
-       "quote": "Both cases presented with rapid-onset gastrointestinal symptoms, profound central nervous system depression, and cholinergic features, requiring intensive supportive therapy, atropine infusion, and continuous monitoring.",
-       "sha": "dbfb7cad8c375612"
-      }
-     ],
-     "ok": false,
-     "by": "our own checker",
-     "said": "our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure"
-    },
-    {
-     "part": "how3",
-     "text": "Past intoxications have been reported with long coma, heavy drooling, pinpoint pupils, and twitching in the limbs.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "stoevagrigorova_2025",
-       "where": "Abstract",
-       "quote": "This work provides an integrative review of the biochemical composition, toxicodynamics, and clinical manifestations associated with A. muscaria exposure, with particular emphasis on the pharmacological actions of its principal constituents, ibotenic acid and muscimol. The review is complemented by two contemporaneous cases of severe intoxication in elderly individuals",
-       "sha": "dbfb7cad8c375612"
-      },
-      {
-       "label": "F5",
-       "ref": "stoevagrigorova_2025",
-       "where": "5. Discussion",
-       "quote": "Persistent coma, accompanied by hypersalivation, miosis, and fibrillar limb fasciculations, has been documented in A. muscaria intoxications.",
-       "sha": "e39f74b5c061bcda"
-      }
-     ],
-     "ok": false,
-     "by": "our own checker",
-     "said": "our own checker does not find it in the words it rests on (0.01): say only what those words say, in their own measure"
-    },
-    {
-     "part": "how4",
-     "text": "Reported side effects were mainly drowsiness, belly pain, and nausea.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "stoevagrigorova_2025",
-       "where": "Abstract",
-       "quote": "This work provides an integrative review of the biochemical composition, toxicodynamics, and clinical manifestations associated with A. muscaria exposure, with particular emphasis on the pharmacological actions of its principal constituents, ibotenic acid and muscimol. The review is complemented by two contemporaneous cases of severe intoxication in elderly individuals",
-       "sha": "dbfb7cad8c375612"
-      },
-      {
-       "label": "F6",
-       "ref": "stoevagrigorova_2025",
-       "where": "5. Discussion",
-       "quote": "Reported adverse effects were primarily lethargy, abdominal pain, and nausea.",
-       "sha": "4134c09da63c009a"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The adverse effects were reported by 250 participants in social media communities promoting A. muscaria consumption, a scope the sentence omits. The passage says lethargy, not specifically drowsiness."
-    }
-   ]
-  }
- ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.4317,
-   "but": 0.042,
-   "how1": 0.2333,
-   "how2": 0.0212,
-   "how3": 0.009,
-   "how4": 0.981
-  },
-  "scores_quotes_alone": {
-   "short": 0.1432,
-   "but": 0.0317,
-   "how1": 0.4253,
-   "how2": 0.232,
-   "how3": 0.0101,
-   "how4": 0.9624
-  }
- },
- "dropped": [
-  {
-   "try": 3,
-   "part": "how1",
-   "text": "In one 48-year-old man who ate mushrooms he took for a different species, vomiting and loss of consciousness came first, and symptoms appeared within 30 to 180 minutes.",
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "ordak_2026",
-     "where": "Abstract",
-     "quote": "This narrative review synthesizes available clinical and toxicological evidence on A. muscaria and its reported adverse health outcomes.",
-     "sha": "2866adbdd4ef80a7"
-    },
-    {
-     "label": "F2",
-     "ref": "ordak_2026",
-     "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
-     "quote": "symptoms appeared within 30–180 min and mainly involved disorders of the central nervous system, such as ataxia, disturbances of consciousness, hallucinations, and seizures.",
-     "sha": "03641aa053e04803"
-    },
-    {
-     "label": "F3",
-     "ref": "ordak_2026",
-     "where": "Patterns of use and reported adverse health outcomes associated with Amanita muscaria consumption",
-     "quote": "a 48-year-old man who, after consuming mushrooms mistakenly identified as Amanita caesarea but in fact A. muscaria, initially experienced vomiting and loss of consciousness.",
-     "sha": "03641aa053e04803"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The 30–180 minute onset refers to a study of children, including one A. muscaria case, not the 48-year-old man. His later psychosis developed approximately 18 hours after ingestion."
-  },
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "In two elderly spouses who prepared the mushroom at home, rapid stomach symptoms, deep drowsiness, and signs of nerve overstimulation appeared, needing atropine and close monitoring.",
-   "rests_on": [
-    {
-     "label": "DB",
-     "ref": "stoevagrigorova_2025",
-     "where": "Abstract",
-     "quote": "This work provides an integrative review of the biochemical composition, toxicodynamics, and clinical manifestations associated with A. muscaria exposure, with particular emphasis on the pharmacological actions of its principal constituents, ibotenic acid and muscimol. The review is complemented by two contemporaneous cases of severe intoxication in elderly individuals",
-     "sha": "dbfb7cad8c375612"
-    },
-    {
-     "label": "F4",
-     "ref": "stoevagrigorova_2025",
-     "where": "Abstract",
-     "quote": "Both cases presented with rapid-onset gastrointestinal symptoms, profound central nervous system depression, and cholinergic features, requiring intensive supportive therapy, atropine infusion, and continuous monitoring.",
-     "sha": "dbfb7cad8c375612"
-    }
-   ],
-   "by": "our own checker",
-   "said": "our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure"
-  },
-  {
-   "try": 3,
-   "part": "how3",
-   "text": "Past intoxications have been reported with long coma, heavy drooling, pinpoint pupils, and twitching in the limbs.",
-   "rests_on": [
-    {
-     "label": "DB",
-     "ref": "stoevagrigorova_2025",
-     "where": "Abstract",
-     "quote": "This work provides an integrative review of the biochemical composition, toxicodynamics, and clinical manifestations associated with A. muscaria exposure, with particular emphasis on the pharmacological actions of its principal constituents, ibotenic acid and muscimol. The review is complemented by two contemporaneous cases of severe intoxication in elderly individuals",
-     "sha": "dbfb7cad8c375612"
-    },
-    {
-     "label": "F5",
-     "ref": "stoevagrigorova_2025",
-     "where": "5. Discussion",
-     "quote": "Persistent coma, accompanied by hypersalivation, miosis, and fibrillar limb fasciculations, has been documented in A. muscaria intoxications.",
-     "sha": "e39f74b5c061bcda"
-    }
-   ],
-   "by": "our own checker",
-   "said": "our own checker does not find it in the words it rests on (0.01): say only what those words say, in their own measure"
-  },
-  {
-   "try": 3,
-   "part": "how4",
-   "text": "Reported side effects were mainly drowsiness, belly pain, and nausea.",
-   "rests_on": [
-    {
-     "label": "DB",
-     "ref": "stoevagrigorova_2025",
-     "where": "Abstract",
-     "quote": "This work provides an integrative review of the biochemical composition, toxicodynamics, and clinical manifestations associated with A. muscaria exposure, with particular emphasis on the pharmacological actions of its principal constituents, ibotenic acid and muscimol. The review is complemented by two contemporaneous cases of severe intoxication in elderly individuals",
-     "sha": "dbfb7cad8c375612"
-    },
-    {
-     "label": "F6",
-     "ref": "stoevagrigorova_2025",
-     "where": "5. Discussion",
-     "quote": "Reported adverse effects were primarily lethargy, abdominal pain, and nausea.",
-     "sha": "4134c09da63c009a"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The adverse effects were reported by 250 participants in social media communities promoting A. muscaria consumption, a scope the sentence omits. The passage says lethargy, not specifically drowsiness."
-  }
- ],
+ "soft": "the writer's reply was not in the form asked for",
  "place": {
   "home": "new:Amanita muscaria (fly agaric)",
   "also": [],
