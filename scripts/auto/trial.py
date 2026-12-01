@@ -52,9 +52,10 @@ def main(aid, trials=None, out_name="writer-trial.json"):
                     except (llm.Budget, llm.Unavailable, llm.Late) as e: row["checked"] = {"error": str(e)[:200]}
             else: row["starts"] = raw[:160]
         except (llm.Budget, llm.Unavailable) as e: row.update({"ok": False, "why": str(e)[:300]})
+        except Exception as e: row.update({"ok": False, "why": "the trial itself failed: " + type(e).__name__ + ": " + str(e)[:240]})     # (1 December 2026: one failure lost a whole trial; now it is a row)
         row["usd"] = round(paid() - usd0, 6)
-        out["trials"].append(row); print("trial:", model, room, extra or "", "a draft" if row.get("ok") else "NO draft (" + str(row.get("why"))[:80] + ")", "| rules broken:", len(row.get("rules") or []), "| second reader:", (row.get("checked") or {}).get("all"), "| $", row["usd"])
-    json.dump(out, open(ROOT / "data" / "auto" / "exam" / out_name, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        out["trials"].append(row); print("trial:", aid, model, room, extra or "", "a draft" if row.get("ok") else "NO draft (" + str(row.get("why"))[:80] + ")", "| rules broken:", len(row.get("rules") or []), "| second reader:", (row.get("checked") or {}).get("all"), "| $", row["usd"], flush=True)
+        json.dump(out, open(ROOT / "data" / "auto" / "exam" / out_name, "w", encoding="utf-8"), ensure_ascii=False, indent=1)      # written after every writer, so that what was paid for is kept
 
 
 def from_requests():
@@ -69,7 +70,8 @@ def from_requests():
         except ValueError: continue
         trials = [tuple(x) for x in r.get("models") or [] if isinstance(x, list) and len(x) in (4, 5)] or None      # (a fifth: the second reader, 1 December 2026)
         for aid in r.get("answers") or ["au_w_0001"]:
-            main(aid, trials, f"writer-trial-{r.get('name') or f.stem}-{aid}.json")
+            try: main(aid, trials, f"writer-trial-{r.get('name') or f.stem}-{aid}.json")
+            except Exception as e: print("trial:", aid, "could not be tried:", type(e).__name__, str(e)[:200], flush=True)      # the next answer is tried all the same
 
 
 if __name__ == "__main__":
