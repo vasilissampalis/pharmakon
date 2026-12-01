@@ -15,7 +15,14 @@ words:
                         given with a search still out; then the first question once more (Europe PMC's replies are kept for a
                         day: it should be quicker), and the middle and the slowest of them all.
 
-Nothing here can fail a publishing: a server that does not answer is a line in the notes.
+  4. POST /api/answer   (site 2.32, decision 55) where the server holds its own key ("quick"), a short answer written at once on the live
+                        site, for one question of ours (one of seven, by the day of the week, so that the writing itself is tried
+                        every day and not only what was kept): given or not, why not, the time, the sentences and their sources,
+                        and the first sentence. The server is told it is this check (x-pharmakon-check), so that it is not counted
+                        among the readers' askings. It costs the website key a fraction of a cent a day.
+
+Nothing here can fail a publishing: a server that does not answer is a line in the notes. Lines are printed as they come, so that a
+check cut off by its time limit still leaves what it saw.
 """
 import sys, re, json, time, pathlib, urllib.request, urllib.error
 
@@ -27,9 +34,19 @@ MORE = [("modafinil and memory", {"names": ["modafinil"], "words": ["memory"]}),
         ("psilocybin and depression", {"names": ["psilocybin"], "words": ["depression"]}), ("cocaine and the heart", {"names": ["cocaine"], "words": ["cardiac|heart"]}), ("kratom and addiction", {"names": ["kratom"], "words": ["addiction|addictive"]})]
 
 
-def ask(opener, base, path, body=None):
+# (site 2.32) the questions of ours for a short answer at once: none of a kind the server never writes at once, each with an official page of the list
+ANSWER_QS = [("is kratom addictive", ["kratom"], ["addiction|addictive"], "https://www.nccih.nih.gov/health/kratom"),
+             ("can kava damage the liver", ["kava"], ["liver|hepatotoxicity"], "https://www.nccih.nih.gov/health/kava"),
+             ("does cannabis cause psychosis", ["cannabis"], ["psychosis"], "https://www.talktofrank.com/drug/cannabis"),
+             ("is ketamine addictive", ["ketamine"], ["addiction|addictive"], "https://www.talktofrank.com/drug/ketamine"),
+             ("is lsd addictive", ["lsd"], ["addiction|addictive"], "https://www.talktofrank.com/drug/lsd"),
+             ("can nitrous oxide cause nerve damage", ["nitrous oxide"], ["nerve|neuropathy"], "https://www.talktofrank.com/drug/nitrous-oxide"),
+             ("do magic mushrooms cause flashbacks", ["psilocybin", "magic mushrooms"], ["flashbacks|hppd"], "https://www.talktofrank.com/drug/magic-mushrooms")]
+
+
+def ask(opener, base, path, body=None, extra=None):
     req = urllib.request.Request(base + path, method="POST" if body is not None else "GET", data=None if body is None else json.dumps(body).encode("utf-8"),
-                                 headers={"content-type": "application/json", "accept": "application/json", "origin": base, "user-agent": "pharmakon.world publishing run (contact@pharmakon.world)"})
+                                 headers=dict({"content-type": "application/json", "accept": "application/json", "origin": base, "user-agent": "pharmakon.world publishing run (contact@pharmakon.world)"}, **(extra or {})))
     with opener(req, timeout=40) as r:
         return json.loads(r.read().decode("utf-8"))
 
@@ -78,14 +95,43 @@ def live_line(opener, base, d, wid=None):
     return head + f"yes (the state file of {str(j.get('at') or '')[:19].replace('T', ' ')} UTC; {wid}: " + (str(it.get("st"))[:12] + (", with its answer" if it.get("ans") else "") if isinstance(it, dict) else "not in it") + ")"
 
 
-def lines(opener=urllib.request.urlopen, base=BASE):
-    out, yes = [], lambda d, k: "yes" if d.get(k) is True else "no"
+def answer_line(opener, base, d, day=None):
+    """(site 2.32) A short answer at once on the live site, for today's question of ours; None where the server holds no key of its own."""
+    if d.get("quick") is not True: return None
+    q, names, words, off = ANSWER_QS[(day if day is not None else time.gmtime().tm_wday) % len(ANSWER_QS)]
+    head = "server: a short answer at once, for a question of ours (" + q + "): "
+    t0 = time.time()
+    try: j = ask(opener, base, "/api/answer", {"q": q, "names": names, "words": words, "off": [off]}, {"x-pharmakon-check": "publishing"})
+    except Exception as e: return head + "/api/answer did not answer (" + type(e).__name__ + ")"
+    took, a = time.time() - t0, (j.get("a") if isinstance(j, dict) else None)
+    if isinstance(a, dict) and isinstance(a.get("lines"), list) and a["lines"] and isinstance(a["lines"][0], dict):
+        refs = [r for r in (a.get("refs") if isinstance(a.get("refs"), list) else []) if isinstance(r, dict)]
+        pages = sum(1 for r in refs if r.get("k") == "page"); papers = len(refs) - pages
+        src = " and ".join(x for x in ((f"{pages} official page" + ("s" if pages != 1 else "")) if pages else "", (f"the summar{'ies' if papers != 1 else 'y'} of {papers} paper" + ("s" if papers != 1 else "")) if papers else "") if x) or "no source"
+        return (head + f"given in {took:.1f} s" + (" (from what was kept)" if j.get("kept") else " (written now)") + f"; {len(a['lines'])} sentence" + ("s" if len(a["lines"]) != 1 else "") + f" from {src}"
+                + ("; it answers a part of the question" if a.get("complete") is False else "") + ": \u201C" + str(a["lines"][0].get("t"))[:200] + "\u201D")
+    why = str(((j.get("none") or j.get("error")) if isinstance(j, dict) else "") or "")[:40] or "no reason given"
+    return head + f"NOTHING WRITTEN in {took:.1f} s ({why}" + ("; the key's own limit, or this month's even share so far, is spent" if why == "money" else "") + ")"
+
+
+class Out(list):
+    """The lines, each printed the moment it is there where emit is given (a check cut off by its time limit still leaves what it saw)."""
+    def __init__(self, emit=None): super().__init__(); self.emit = emit
+    def append(self, s):
+        super().append(s)
+        if self.emit: self.emit(s)
+
+
+def lines(opener=urllib.request.urlopen, base=BASE, emit=None):
+    out, yes = Out(emit), lambda d, k: "yes" if d.get(k) is True else "no"
     try:
         d = ask(opener, base, "/api/ask?run=1")
         out.append(f"server: takes questions {yes(d, 'ok')}; looks research up {yes(d, 'find')}; takes questions the page sends by itself {yes(d, 'auto')}; writes a short answer at once {yes(d, 'quick')}"
                    + ("" if d.get("quick") is True else " (no key of its own on the server: docs/AUTOMATION.md, decision 50)"))
     except Exception as e:
         out.append("server: /api/ask did not answer (" + type(e).__name__ + ")"); return out
+    al = answer_line(opener, base, d)
+    if al: out.append(al)
     starts = start_line(d)
     times, still = [], 0
     try:
@@ -142,7 +188,18 @@ def selftest():
     assert live_line(opener, "https://x.test", {}, "w_a0001").endswith("no (this server does not have that yet)") and "COULD NOT READ THE STATE FILE" in live_line(lambda req, timeout=0: R({"ok": True, "off": True}), "https://x.test", {"live": True}, "w_a0001")
     assert live_line(lambda req, timeout=0: R({"ok": True, "at": "x", "w": {}}), "https://x.test", {"live": True}, "w_a0001").endswith("w_a0001: not in it)")
     old = lines(lambda req, timeout=0: R({"ok": True, "find": True, "auto": True, "quick": True, "papers": []}), "https://x.test")
-    assert old[0].endswith("; writes a short answer at once yes") and "0 papers" in old[1], old      # (since site 2.30, decision 50: the server's own key switches it on)
+    assert old[0].endswith("; writes a short answer at once yes"), old      # (since site 2.30, decision 50: the server's own key switches it on)
+    assert old[1].startswith("server: a short answer at once, for a question of ours (") and "NOTHING WRITTEN" in old[1] and "(no reason given)" in old[1] and "0 papers" in old[2], old
+    sent = []
+    def an(req, timeout=0):
+        sent.append((req.full_url, req.get_header("X-pharmakon-check"), json.loads(req.data) if req.data else None))
+        return R({"ok": True, "kept": 1, "a": {"lines": [{"t": "Kratom can lead to dependence.", "r": 0, "q": "x"}, {"t": "Two.", "r": 1}], "refs": [{"k": "page", "chip": "NCCIH (US)", "u": "https://www.nccih.nih.gov/health/kratom"}, {"k": "paper", "t": "A review"}], "complete": False, "fp": "0" * 20}})
+    got = answer_line(an, "https://x.test", {"quick": True}, day=0)
+    assert got == "server: a short answer at once, for a question of ours (is kratom addictive): given in 0.0 s (from what was kept); 2 sentences from 1 official page and the summary of 1 paper; it answers a part of the question: \u201CKratom can lead to dependence.\u201D", got
+    assert sent[0][0] == "https://x.test/api/answer" and sent[0][1] == "publishing" and sent[0][2] == {"q": "is kratom addictive", "names": ["kratom"], "words": ["addiction|addictive"], "off": ["https://www.nccih.nih.gov/health/kratom"]}, sent
+    assert "(can kava damage the liver)" in answer_line(an, "https://x.test", {"quick": True}, day=8) and answer_line(an, "https://x.test", {"quick": False}) is None
+    assert answer_line(lambda req, timeout=0: R({"ok": True, "none": "money"}), "https://x.test", {"quick": True}, day=0).endswith("NOTHING WRITTEN in 0.0 s (money; the key's own limit, or this month's even share so far, is spent)")
+    printed = []; lines(an, "https://x.test", emit=printed.append); assert printed and printed[0].startswith("server: takes questions"), printed
     def down(req, timeout=0): raise urllib.error.URLError("no route")
     assert lines(down, "https://x.test") == ["server: /api/ask did not answer (URLError)"]
     print("live_check selftest: ok (what the server can do; the research found with each paper's own words; the time of twelve questions with each search's time, askings repeated and searches still out; a server that says it asks a model is named; a server that does not answer is one line)")
@@ -151,4 +208,4 @@ def selftest():
 if __name__ == "__main__":
     if "--selftest" in sys.argv: selftest()
     else:
-        for l in lines(base=(sys.argv[1] if len(sys.argv) > 1 else BASE)): print(l)
+        lines(base=(sys.argv[1] if len(sys.argv) > 1 else BASE), emit=lambda l: print(l, flush=True))
