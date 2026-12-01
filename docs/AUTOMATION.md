@@ -2422,6 +2422,16 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
       "potential for abuse or addiction seemed minimal"). Turned on at 20:35 (`AN_TRY2.on`).
     - **What a full answer takes** when no run is in its way: four to eight minutes (GitHub's machine starts, the question is
       worded, the sources found and read at once, written, checked, and the page of the person told). No gate was loosened.
+    - **His question, read again (20:28): five tries that evening, none passed.** Listed as w_a0036 ("Can cannabis cause permanent
+      brain damage?"); 12 papers and 8 official pages found in 90 seconds. Then: Europe PMC gave none of the twelve full texts
+      (HTTPError, every try from 20:30 on), and the reading's 150 seconds went on them while the official pages already read beside
+      them were thrown away; Google's models answered 503 and timed out; from the two pages the readers took, the short answer used
+      up their findings, so every line of How repeated it and the rule threw the whole answer away; one writer gave a But that names
+      no item, which for a page cannot be mended; and the day's allowance for the second reader of team R was spent (the evening's
+      parts and exams). Mended in the lane: the pages read ahead are taken even where the papers used up the time; lines of How
+      that only repeat the short answer stay in the record marked and are never shown (the build hides a marked line); a But with
+      no item in an answer from pages alone is read beside the short answer's items (where it is not accepted, the code writes the
+      But). None of these lets a sentence through that a reader did not accept.
 
 ## The machine lane: what must be true before a machine-written claim is shown
 
