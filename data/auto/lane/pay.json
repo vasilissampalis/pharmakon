@@ -88,8 +88,11 @@
   "busiest_day": 2.0,
   "exam_usd_a_month": 0.5,
   "exam_usd_by_month": {
-   "2026-12": 1.5
-  }
+   "2026-12": 1.0
+  },
+  "site_usd_a_month": 3.0,
+  "_note_1_december_site": "1 December 2026, 12:50: the senior author made the website's own key (pharmakon-site-instant, a $3 monthly limit kept by OpenRouter itself) and gave it to the server. Both keys draw on the same prepaid credit (auto top-up off), so this lane never plans on the website's share: site_usd_a_month, less what the server's own day counts say it spent this month (data/auto/instant/counts.json), is kept out of the credit it may spend (llm.site_left). With $7.30 of credit left on 1 December, the background may spend at most about $4.30 more in December unless more credit is bought; from the month the credit holds $10, it has its full $7.",
+  "_note_1_december_tests": "1 December 2026: the tests' pot is $0.50 a month (exam_usd_a_month); for December $1.00 (exam_usd_by_month), because the trials of stronger writers the senior author asked for (\"Please test stronger models before adopting them\") cost about $0.65 this week. It stays inside the $7."
  },
  "_note_29_november_money": "(29 November 2026, 20:35 Athens; docs/AUTOMATION.md, decision 50) The site's server gets a key of its own at OpenRouter for the short answer written at once, with a limit of $1 that renews every month (measured: about $0.0002 a question, so some 5,000 questions a month; it spends along a straight line through the month). The lane's share goes from 9.5 to 9.0, so that the two together stay within his $10. If he raises that key's limit at OpenRouter (no code change is needed), this share comes down by as much.",
  "_note_29_november_days": "(29 November 2026, 20:55 Athens; the senior author: \"is there a daily limit the key uses so as to not run out of monthly tokens?\"; scripts/auto/llm.py, pay_share) Every paid call, a person's question and an exam too, is held to TODAY'S share: what is left of the month's money (never more than the account holds: follow_credit) divided by the days left, today included, and never more than busiest_day times an even day (2 x $9.00 / 30 = $0.60). The lane's own list keeps its even share and leaves a reserve for people's questions, as before. The credit does not renew by itself: what a month leaves stays in the account for the next.",

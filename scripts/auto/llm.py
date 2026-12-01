@@ -564,6 +564,21 @@ def credit_left(svc="openrouter"):
     return float(v) if v is not None else None
 
 
+SITE_COUNTS = ROOT / "data" / "auto" / "instant" / "counts.json"   # (1 December 2026) the site's own server: what its answers at once cost each day (am:<day>)
+
+
+def site_left(P):
+    """(1 December 2026, decision 55) The website's own key draws on the same credit at OpenRouter as this lane: what it may still spend this month
+    ("site_usd_a_month", $3, less what the server's own day counts say it spent: data/auto/instant/counts.json) is never this lane's. Where the counts
+    are not known, the whole $3 is left to it."""
+    cap = float(P.get("site_usd_a_month") or 0)
+    if cap <= 0: return 0.0
+    try: days = (json.load(open(SITE_COUNTS, encoding="utf-8")).get("days") or {})
+    except (OSError, ValueError, AttributeError): days = {}
+    ym = today()[:7]; spent = sum(float((v or {}).get("usd") or 0) for k, v in days.items() if str(k).startswith(ym) and isinstance(v, dict))
+    return max(0.0, cap - spent)
+
+
 def pay_share(est=0.0, visitor=False, L=None, svc="groq"):
     """(May a call of about est dollars be paid for at Groq, why not). A person's question: while the month's pot holds it. The list: only within today's share of
     what is above the floor kept for visitors (the busiest of the last seven days' visitor spending, at least visitors_least_a_day, times margin, times the days left
@@ -571,7 +586,8 @@ def pay_share(est=0.0, visitor=False, L=None, svc="groq"):
     P = pay(svc); g = _pay_ledger(L if L is not None else ledger(), svc); who = SVC_NAME.get(svc, svc)
     month, spent = float(P.get("usd_a_month") or 0), float(g.get("usd") or 0)
     cl = credit_left(svc)
-    if cl is not None and est > cl: return False, f"the credit at {who} is used up (${cl:.2f} left)"
+    if cl is not None: cl = max(0.0, cl - site_left(P))      # (1 December 2026) what the website's own key may still spend this month is not this lane's
+    if cl is not None and est > cl: return False, f"the credit at {who} is used up for this lane (${cl:.2f} left once the website's own share is kept)"
     d = datetime.date.fromisoformat(today()); days = g.get("days") or {}; td = days.get(today()) or {}
     # (1 December 2026; the senior author: "Prioritize user-submitted questions over automated forum questions ... Avoid wasting tokens and credits") Tests and
     # trials have a pot of their own inside the month's money ("exam_usd_a_month", or "exam_usd_by_month" for one month), so that they never take what the
@@ -826,6 +842,19 @@ def or_selftest():
         FOR = "exam"; assert pay_share(0.04, svc="openrouter")[0] and not pay_share(0.1, svc="openrouter")[0], "tests have a pot of their own ($0.50 a month)"
         FOR = "visitor"; assert pay_share(0.25, True, svc="openrouter")[0], "and it takes nothing of what people's questions may spend today ($9.00 over 31 days)"
         setp(paid=True, lane=True, exam_usd_a_month=0.5, exam_usd_by_month={"2026-12": 1.5}); FOR = "exam"; assert pay_share(0.5, svc="openrouter")[0], "one month's trials may have a pot of their own"
+        # (1 December 2026) the website's own key: its $3 for the month, less what it spent, is kept out of the credit this lane plans on
+        global SITE_COUNTS
+        was_counts = SITE_COUNTS; SITE_COUNTS = pathlib.Path(tempfile.mkdtemp()) / "counts.json"
+        try:
+            L = ledger(); g = _pay_ledger(L, "openrouter"); g["usd"] = 0.0; g["days"] = {"2026-12-01": {"visitors": 0.0, "list": 0.0}}; L["openrouter_pay"] = g; L["openrouter_credit"] = {"t": time.time(), "left": 3.4, "read": True}; json.dump(L, open(LEDGER, "w"))
+            setp(paid=True, lane=True, follow_credit=True, site_usd_a_month=3.0); FOR = "visitor"
+            assert not pay_share(0.5, True, svc="openrouter")[0] and pay_share(0.01, True, svc="openrouter")[0], "credit $3.40, of which the website's $3 is kept: $0.40 is this lane's, over the month"
+            json.dump({"days": {"2026-12-01": {"usd": 2.5}, "2026-11-30": {"usd": 9.0}}}, open(SITE_COUNTS, "w"))
+            assert abs(site_left(pay("openrouter")) - 0.5) < 1e-9, "what the website spent this month is taken off its share; last month's is not"
+            assert pay_share(0.05, True, svc="openrouter")[0], "with the website's share mostly spent, more of the credit is this lane's"
+            setp(paid=True, lane=True, follow_credit=True); assert site_left(pay("openrouter")) == 0.0, "no share named: nothing kept"
+        finally:
+            SITE_COUNTS = was_counts; L = ledger(); L.pop("openrouter_credit", None); json.dump(L, open(LEDGER, "w"))
         setp(paid=False, lane=True); assert never_paid(M) and not has(M), "the switch back off stops it at once"
     finally:
         PAY, LEDGER, today, TRYING, FOR = keep

@@ -25,6 +25,10 @@ import { performance } from "node:perf_hooks";
 import worker, { iaParts, iaPick, readFind, iaNearStems, nameForms, AN, anAsk, AN_CHECKER } from "../../site/worker/_worker.js";
 
 const [dir, outDir, usageFile] = process.argv.slice(2);
+// (2.32) the site's own files, as the server reads them: only the editor's list of held answers (data/quick-held.json, which site/build.js makes from
+// data/auto/instant/shown.json), so that a trial meets the same holds as a reader; every other file is not there
+const HELD = (() => { try { const d = JSON.parse(fs.readFileSync("data/auto/instant/shown.json", "utf8")); return Object.entries(d.shown || {}).filter(([k, v]) => v && v.wrong && /:[0-9a-f]{20}$/.test(k)).map(([k]) => k.slice(-20)); } catch (e) { return []; } })();
+const SITE_FILES = { fetch: async u => (/\/data\/quick-held\.json$/.test(String((u && u.url) || u)) ? new Response(JSON.stringify({ held: HELD }), { status: 200, headers: { "content-type": "application/json" } }) : new Response("", { status: 404 })) };
 // (2.28.20) a question with "worker": "next" is asked of a trial copy of the server (scripts/auto/trial/worker-next.mjs: the site's server with one proposed
 // change), so that a change to how the server searches is read in a trial before the site's server has it; every other question, of the site's own server
 const NEXT = path.join(path.dirname(new URL(import.meta.url).pathname), "trial", "worker-next.mjs");
@@ -94,7 +98,7 @@ async function runAnswers(req, f) {
     const row = { id: q.id || "", q: q.q, names: q.names, words: q.words, off: q.off || [], arms: [] };
     for (const arm of arms) {
       if (usd >= maxUsd) { row.arms.push({ stopped: "the trial's money was spent" }); continue; }
-      const env = { ASSETS: { fetch: async () => new Response("", { status: 404 }) }, FETCH: fetch, CACHE: cache, OPENROUTER_API_KEY: key, TRIAL: 1, AN_MONEY: { ok: true }, AN_WRITER: arm.writer || AN.writer, AN_CHECKER: arm.checker || AN.checker };
+      const env = { ASSETS: SITE_FILES, FETCH: fetch, CACHE: cache, OPENROUTER_API_KEY: key, TRIAL: 1, AN_MONEY: { ok: true }, AN_WRITER: arm.writer || AN.writer, AN_CHECKER: arm.checker || AN.checker };
       const t0 = Date.now(); let reply = null;
       try { const r = await worker.fetch(new Request("https://pharmakon.world/api/answer", { method: "POST", headers: { "content-type": "application/json", origin: "https://pharmakon.world" }, body: JSON.stringify(Object.assign({ q: q.q, names: q.names, words: q.words, off: q.off || [] }, Array.isArray(q.also) && q.also.length ? { also: q.also } : {})) }), env, {}); reply = await r.json(); }
       catch (e) { reply = { error: String(e && e.message).slice(0, 200) }; }
@@ -156,7 +160,7 @@ async function runAhead(req, f) {
   let usd = 0, wrote = 0; const why = {};
   const one = async q => {
     if (usd >= maxUsd) return;
-    const env = { ASSETS: { fetch: async () => new Response("", { status: 404 }) }, FETCH: fetch, CACHE: cache, OPENROUTER_API_KEY: key, TRIAL: 1, AN_MONEY: { ok: true } };
+    const env = { ASSETS: SITE_FILES, FETCH: fetch, CACHE: cache, OPENROUTER_API_KEY: key, TRIAL: 1, AN_MONEY: { ok: true } };
     const ask = async () => { try { const r = await worker.fetch(new Request("https://pharmakon.world/api/answer", { method: "POST", headers: { "content-type": "application/json", origin: "https://pharmakon.world" }, body: JSON.stringify(Object.assign({ q: q.q, names: q.names, words: q.words, off: q.off || [] }, Array.isArray(q.also) && q.also.length ? { also: q.also } : {})) }), env, {}); return await r.json(); } catch (e) { return { error: String(e && e.message).slice(0, 200) }; } };
     let reply = await ask(); usd += +(reply && reply.usd) || 0;
     if (reply && !reply.a && reply.more) { await new Promise(r => setTimeout(r, 2500)); const j2 = await ask(); usd += +(j2 && j2.usd) || 0; reply = j2; }

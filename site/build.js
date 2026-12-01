@@ -537,12 +537,20 @@ const AUTO_QUICK = {};
     const okLine = l => l && str(l.t, 400) && Number.isInteger(l.r) && l.r >= 0 && l.r < refs.length && !never.test(l.t) && (l.q === undefined || (typeof l.q === "string" && l.q.replace(/…$/, "").split(/\s+/).filter(Boolean).length <= 15));
     if (!lines.length || lines.length > 4 || !refs.length || refs.length > 6 || !refs.every(okRef) || !lines.every(okLine)) { left++; console.warn("a short answer written ahead is not shown (its shape, a source that is not official, or a word the site never says): " + id); continue; }
     AUTO_QUICK[id] = { on: e.on, a: { lines: lines.map(l => Object.assign({ t: l.t, r: l.r }, l.q ? { q: l.q } : {})), complete: a.complete === true,
-      refs: refs.map(r => (r.k === "page" ? { k: "page", chip: r.chip, u: r.u, t: String(r.t || "").slice(0, 200) } : Object.assign({ k: "paper", a: String(r.a || "").slice(0, 80), y: String(r.y || "").slice(0, 4), t: r.t }, r.doi ? { doi: r.doi } : {}, r.pmid ? { pmid: String(r.pmid) } : {}))) } }; }
+      refs: refs.map(r => (r.k === "page" ? { k: "page", chip: r.chip, u: r.u, t: String(r.t || "").slice(0, 200) } : Object.assign({ k: "paper", a: String(r.a || "").slice(0, 80), y: String(r.y || "").slice(0, 4), t: r.t }, r.doi ? { doi: r.doi } : {}, r.pmid ? { pmid: String(r.pmid) } : {}, /^(?:Review of studies|Review|Trial)$/.test(String(r.kind || "")) ? { kind: r.kind } : {}))) } }; }
   console.log("short answers written ahead: " + Object.keys(AUTO_QUICK).length + " shown (read by the editor); " + waits + " wait for the editor's reading; " + held + " held; " + left + " left out (answered since, off the list, or not in the form the site takes)");
 }
+/* QUICK_HELD (2.32, 1 December 2026; docs/AUTOMATION.md, decision 55): the answers written at once that the editor read and held (data/auto/instant/shown.json,
+   "wrong", by scripts/editor/read_shown.py --wrong). Their fingerprints only (the key each was read under: an:<day>:<fingerprint>). The site's server reads
+   them from data/quick-held.json and never gives such an answer again, kept or new; the page drops such an answer where a reader's device kept it under a
+   question that waits (askedBox). The file is written even when no answer is held: a server that cannot read it writes nothing at once. */
+const QUICK_HELD = [];
+{ let d = null; try { d = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "auto", "instant", "shown.json"), "utf8")); } catch (e) { d = null; }
+  for (const [k, v] of Object.entries((d && d.shown) || {})) { const m = /^an:\d{4}-\d{2}-\d{2}:([0-9a-f]{20})$/.exec(k); if (m && v && typeof v.wrong === "string" && v.wrong.trim()) QUICK_HELD.push(m[1]); }
+  QUICK_HELD.sort(); console.log("answers written at once: " + Object.keys((d && d.shown) || {}).length + " kept for the editor's reading, " + QUICK_HELD.length + " held (never given again)"); }
 const AUTO_OBJ = Object.fromEntries(AUTO_SHOWN.map(a => [a.id, Object.assign({ q: a.q, short: a.short, but: a.but, how: a.how, howq: a.howq.some(Boolean) ? a.howq : undefined, src: a.src || undefined, refs: a.refs, from: a.from, made: a.made, complete: a.complete, wanted: a.wanted, drugs: a.drugs, page: a.page }, a.risk ? { risk: a.risk } : {}, a.kind ? { kind: a.kind, first: a.first, rows: a.rows } : {}, a.topic ? { topic: a.topic } : {})]));
 const data2 = data + "\nconst OFFICIAL = " + JSON.stringify(OFFICIAL) + ";\nconst AUTO = " + JSON.stringify(AUTO_OBJ) +
-  ";\nconst AUTO_STATE = " + JSON.stringify(AUTO_STATE) + ";\nconst AUTO_PAGES = " + JSON.stringify(startedPages) + ";\nconst AUTO_SHELL = " + JSON.stringify(AUTO_SHELL) + ";\nconst AUTO_QUICK = " + JSON.stringify(AUTO_QUICK) + ";\nconst AUTO_PICS = " + JSON.stringify(AUTO_PICS) + ";\nconst AUTO_FORMS = " + JSON.stringify(AUTO_FORMS) + ";\nconst AUTO_NAMES = " + JSON.stringify(AUTO_NAMES) + ";\nconst AUTO_LOOP = " + JSON.stringify(AUTO_LOOP) + ";\nconst SITE_BUILD = " + JSON.stringify(SITE_BUILD) + ";\nconst SITE_VERSION = " + JSON.stringify(VERSION.site) + ";\nconst PROTOCOL_VERSION = " + JSON.stringify(VERSION.protocol) + ";";
+  ";\nconst AUTO_STATE = " + JSON.stringify(AUTO_STATE) + ";\nconst AUTO_PAGES = " + JSON.stringify(startedPages) + ";\nconst AUTO_SHELL = " + JSON.stringify(AUTO_SHELL) + ";\nconst AUTO_QUICK = " + JSON.stringify(AUTO_QUICK) + ";\nconst QUICK_HELD = " + JSON.stringify(QUICK_HELD) + ";\nconst AUTO_PICS = " + JSON.stringify(AUTO_PICS) + ";\nconst AUTO_FORMS = " + JSON.stringify(AUTO_FORMS) + ";\nconst AUTO_NAMES = " + JSON.stringify(AUTO_NAMES) + ";\nconst AUTO_LOOP = " + JSON.stringify(AUTO_LOOP) + ";\nconst SITE_BUILD = " + JSON.stringify(SITE_BUILD) + ";\nconst SITE_VERSION = " + JSON.stringify(VERSION.site) + ";\nconst PROTOCOL_VERSION = " + JSON.stringify(VERSION.protocol) + ";";
 const js = [data2, src("app.core.js"), src("app.simple.js"), src("app.views.js"), src("app.insight.js")].join("\n\n");
 // Refuse to build a page whose script does not parse (a syntax error would blank the site at runtime).
 try { new Function(js); } catch (e) { console.error("SYNTAX ERROR in the page script: " + e.message); process.exit(1); }
@@ -583,6 +591,7 @@ const photoDir = path.join(__dirname, "photos"), imgDir = path.join(__dirname, "
   fs.writeFileSync(path.join(dataDir, "figures.json"), JSON.stringify(epiRows));
   fs.writeFileSync(path.join(dataDir, "decisions.json"), JSON.stringify(site("decisions.json")));
   fs.writeFileSync(path.join(dataDir, "build.json"), JSON.stringify({ build: SITE_BUILD, site: VERSION.site }));
+  fs.writeFileSync(path.join(dataDir, "quick-held.json"), JSON.stringify({ held: QUICK_HELD }));   // (2.32) the server's list of the answers the editor held (QUICK_HELD, above)
   /* Insight (site 2.2.0, 14 November 2026): the search that understands a question, on the reader's own phone. The model
      and its runtime (site/insight/vendor: the model named in site/insight/model.json and ONNX Runtime Web, unmodified;
      where they came from and their hashes: scripts/insight/MODELS.md) are published next to the page in dist/insight/,

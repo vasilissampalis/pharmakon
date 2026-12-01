@@ -94,7 +94,7 @@ const ok = (name, cond, extra) => { if (cond) { pass++; console.log("PASS " + na
   {
     const p = await open(ON, 390);
     const n = await p.evaluate(() => ({ tiles: document.querySelectorAll("#dgrid .dcard").length, all: (document.querySelector("#home-all a") || {}).textContent || "", more: [...document.querySelectorAll("#home-more a .sm-n")].map(e => e.textContent), crumb: document.getElementById("crumb").hidden, asked: document.getElementById("home-asked").hidden }));
-    ok("start page: twelve drugs, then a row to all of them", n.tiles === 12 && /^All \d+ drugs/.test(n.all), JSON.stringify(n));
+    ok("start page: twelve drugs, then a row to all of them, with no number of drugs (2.32: the system starts new drug pages by itself)", n.tiles === 12 && /^All drugs/.test(n.all) && !/\d/.test(n.all.split("Search")[0]), JSON.stringify(n));
     ok("start page: what is not about one drug is three rows (mixing, big questions, statistics)", n.more.length === 3 && /mix/i.test(n.more[0]) && /Big questions/.test(n.more[1]) && /Statistics/.test(n.more[2]), n.more.join(" | "));
     ok("start page: no Back line, and no list of questions while none was asked", n.crumb && n.asked);
     await shot(p, "390-home");

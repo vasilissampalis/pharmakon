@@ -376,10 +376,13 @@ ok("readQuestion keeps Greek", readQuestion({ q: "είναι ασφαλές το
     if (/europepmc/.test(url)) return new Response(EPMC, { status: 200, headers: { "content-type": "application/json" } });
     return new Response("", { status: 404 }); };
   const mem = () => { const m = new Map(); return { match: async u => (m.has(String(u)) ? new Response(m.get(String(u))) : undefined), put: async (u, r) => { m.set(String(u), await r.text()); }, delete: async u => m.delete(String(u)) }; };
-  const post = async (env, body) => { const r = await worker.fetch(new Request("https://pharmakon.world/api/answer", { method: "POST", headers: { "content-type": "application/json", origin: "https://pharmakon.world" }, body: JSON.stringify(body) }), env, {}); return { status: r.status, j: await r.json() }; };
+  const post = async (env, body, hdr) => { const r = await worker.fetch(new Request("https://pharmakon.world/api/answer", { method: "POST", headers: Object.assign({ "content-type": "application/json", origin: "https://pharmakon.world" }, hdr || {}), body: JSON.stringify(body) }), env, {}); return { status: r.status, j: await r.json() }; };
+  // (2.32) the site's own files as the server reads them: the editor's list of held answers (site/build.js writes data/quick-held.json); a new object for each list
+  const siteFiles = held => ({ fetch: async u => (/\/data\/quick-held\.json$/.test(String((u && u.url) || u)) ? new Response(JSON.stringify({ held: held || [] }), { status: 200 }) : new Response("the page", { status: 200 })) });
+  const assetsQ = siteFiles([]);
   const Q = { q: "is lsd addictive", names: ["lsd"], words: ["addictive"], off: ["https://www.talktofrank.com/drug/lsd", "https://evil.example/drug/lsd", "http://www.nhs.uk/x"] };
   let x = await post({ ASSETS: assets, FETCH, CACHE: mem() }, Q); ok("answer: without a key of its own this server writes nothing, and asks nobody", x.j.ok === true && x.j.off === true && asked.length === 0);
-  const env = () => ({ ASSETS: assets, FETCH, CACHE: mem(), OPENROUTER_API_KEY: "sk-test", TRIAL: 1 });
+  const env = () => ({ ASSETS: assetsQ, FETCH, CACHE: mem(), OPENROUTER_API_KEY: "sk-test", TRIAL: 1 });
   writerOut = { sentences: [{ text: "No. There is no evidence that LSD is addictive.", p: 1, quote: "There is no evidence to suggest that LSD is addictive" }, { text: "FRANK says people can become tolerant to its effects.", p: 1, quote: "you can become tolerant to its effects" },
     { text: "LSD often causes lasting brain damage.", p: 2, quote: "There is no evidence for long-lasting effects on the brain" }, { text: "LSD is the most popular psychedelic.", p: 1, quote: "LSD is the most popular psychedelic drug in the world today" }], complete: true };
   checkerOut = { v: [{ i: 1, ok: true }, { i: 2, ok: true }], answers: true };
@@ -421,8 +424,8 @@ ok("readQuestion keeps Greek", readQuestion({ q: "είναι ασφαλές το
   ok("answer: a medicine with no official page on the list: the NHS's own pages about it are asked for, by its name, and nothing else is guessed", asked.filter(a => /^https:\/\/www\.nhs\.uk\/medicines\/gabapentin\/(?:about-gabapentin|side-effects-of-gabapentin|common-questions-about-gabapentin)\/$/.test(a[0])).length === 3 && asked.filter(a => !/openrouter|europepmc|nhs\.uk/.test(a[0])).length === 0, JSON.stringify(asked.map(a => a[0].slice(0, 90))));
   x = await post(env(), Object.assign({}, Q, { q: "see http://x.example about lsd" })); ok("answer: a question with a link is refused, as everywhere", x.status === 422);
   // an answer once written is kept by a fingerprint of the question, and what was shown is kept for the editor: our sentences, never the question
-  { const m = new Map(), C = { m, match: async u => (m.has(String(u)) ? new Response(m.get(String(u))) : undefined), put: async (u, r) => { m.set(String(u), await r.text()); }, delete: async u => m.delete(String(u)) };
-    const store = kv(), live = { ASSETS: assets, FETCH, CACHE: C, OPENROUTER_API_KEY: "sk-test", QUESTIONS: store };
+  { const m = new Map(), age = new Map(), C = { m, age, match: async u => (m.has(String(u)) ? new Response(m.get(String(u))) : undefined), put: async (u, r) => { m.set(String(u), await r.text()); age.set(String(u), r.headers.get("cache-control")); }, delete: async u => m.delete(String(u)) };
+    const store = kv(), live = { ASSETS: assetsQ, FETCH, CACHE: C, OPENROUTER_API_KEY: "sk-test", QUESTIONS: store };
     const models = () => asked.filter(a => /chat\/completions/.test(a[0])).length;
     writerOut = { sentences: [{ text: "No. There is no evidence that LSD is addictive.", p: 1, quote: "There is no evidence to suggest that LSD is addictive" }], complete: true }; checkerOut = { v: [{ i: 1, ok: true }], answers: true };
     asked.length = 0; const x1 = await post(live, Q), n1 = models(), x2 = await post(live, Q), n2 = models();
@@ -433,9 +436,33 @@ ok("readQuestion keeps Greek", readQuestion({ q: "είναι ασφαλές το
     ok("answer: what was shown is kept for the editor's reading: our sentences, their sources, the day and the two models; never the question or anything of the reader",
       shown.length === 1 && /^an:\d{4}-\d{2}-\d{2}:[0-9a-f]{20}$/.test(shown[0][0]) && rec.lines.length === 1 && rec.lines[0].t === "No. There is no evidence that LSD is addictive." && rec.refs[0].u === "https://www.talktofrank.com/drug/lsd" && rec.by.length === 2
       && Object.keys(rec).sort().join() === "by,complete,day,lines,refs" && !shown[0][1].includes("is lsd addictive"), JSON.stringify(shown).slice(0, 400));
-    m.clear(); checkerOut = { v: [{ i: 1, ok: false, why: "no" }], answers: true }; asked.length = 0; const y1 = await post(live, Q), y2 = await post(live, Q);
-    ok("answer: that nothing could be written is kept too, for an hour, so the same question does not cost twice; nothing is kept for the editor then", y1.j.none === "reader" && y2.j.none === "reader" && y2.j.kept === 1 && models() === 2 && [...store.m.keys()].filter(k => k.startsWith("an:")).length === 1);
-    checkerOut = { v: [{ i: 1, ok: true }], answers: true }; }
+    ok("answer: (2.32) the reply carries its fingerprint, the very key the editor reads it under", /^[0-9a-f]{20}$/.test(x1.j.a.fp || "") && shown[0][0].endsWith(":" + x1.j.a.fp), JSON.stringify([x1.j.a.fp, shown[0][0]]));
+    ok("answer: (2.32) a written answer is kept at the edge for a week", C.age.get(keys[0]) === "max-age=604800", JSON.stringify([...C.age.values()]));
+    // the editor holds it: it is not given again from the edge, and a new writing that comes out the same is not given either; that nothing was given is kept for a day
+    { const liveHeld = Object.assign({}, live, { ASSETS: siteFiles([x1.j.a.fp]) }); asked.length = 0; const h1 = await post(liveHeld, Q), n3 = models(), h2 = await post(liveHeld, Q);
+      ok("answer: (2.32) an answer the editor holds is not given from the edge: it is written anew, and where it comes out word for word the same, nothing is given (and that is kept for a day, so it is not paid for twice)",
+        !h1.j.a && h1.j.none === "held by the editor" && n3 === 2 && !h2.j.a && h2.j.kept === 1 && models() === 2 && C.age.get(keys[0]) === "max-age=86400", JSON.stringify([h1.j, n3, h2.j, models()]));
+      const other = Object.assign({}, live, { ASSETS: siteFiles(["f".repeat(20)]) }); asked.length = 0; writerOut = { sentences: [{ text: "There is no evidence that LSD is addictive.", p: 1, quote: "There is no evidence to suggest that LSD is addictive" }], complete: true };
+      const h3 = await post(other, Q); ok("answer: (2.32) once the hold names another answer, the question is written again and the new answer is given", !!h3.j.a && h3.j.a.fp !== x1.j.a.fp && models() === 2, JSON.stringify(h3.j).slice(0, 300));
+      writerOut = { sentences: [{ text: "No. There is no evidence that LSD is addictive.", p: 1, quote: "There is no evidence to suggest that LSD is addictive" }], complete: true }; }
+    // the list cannot be read: nothing is written, and no money is spent
+    { asked.length = 0; const z = await post(Object.assign({}, live, { ASSETS: assets, CACHE: mem() }), Q);
+      ok("answer: (2.32) where the editor's list of held answers cannot be read, nothing is written at once and no model is asked", !z.j.a && z.j.none === "hold list" && models() === 0, JSON.stringify(z.j)); }
+    // another writer or second reader: what the others wrote is not given in its place
+    { asked.length = 0; const o1 = await post(Object.assign({}, live, { AN_WRITER: "openai/gpt-oss-120b" }), Q);
+      ok("answer: (2.32) what was kept is kept by the two models too: with another writer the question is written anew", !!o1.j.a && !o1.j.kept && models() === 2, JSON.stringify([o1.j.kept, models()])); }
+    m.clear(); C.age.clear(); checkerOut = { v: [{ i: 1, ok: false, why: "no" }], answers: true }; asked.length = 0; const before = [...store.m.keys()].filter(k => k.startsWith("an:")).length, y1 = await post(live, Q), y2 = await post(live, Q);
+    ok("answer: that nothing could be written is kept too, now for a day (until 2.31: an hour), so the same question does not cost twice; nothing is kept for the editor then", y1.j.none === "reader" && y2.j.none === "reader" && y2.j.kept === 1 && models() === 2 && [...store.m.keys()].filter(k => k.startsWith("an:")).length === before && [...C.age.entries()].filter(e => /__answer-kept/.test(e[0])).length === 1 && [...C.age.entries()].filter(e => /__answer-kept/.test(e[0])).every(e => e[1] === "max-age=86400"), JSON.stringify([...C.age.entries()]));
+    checkerOut = { v: [{ i: 1, ok: true }], answers: true };
+    // (2.32) the day's counts: numbers only, never a question; the publishing's own check is not counted
+    { const day = new Date().toISOString().slice(0, 10), cnt = () => JSON.parse(store.m.get("am:" + day) || "{}"), was = cnt();
+      await post(live, Object.assign({}, Q, { q: "how much lsd is too much", words: ["much"] }));
+      await post(live, Q, { "x-pharmakon-check": "publishing" });
+      const now = cnt(), raw = store.m.get("am:" + day) || "";
+      ok("answer: (2.32) each day's counts are kept: asked, given, given from the edge, why not, the time and the money; a question about amounts is counted as held, apart",
+        was.asked >= 8 && was.answered >= 3 && was.kept >= 2 && was.none && was.none["held by the editor"] >= 1 && was.none["hold list"] === 1 && was.none.reader >= 1 && was.ms > 0 && was.ms_a > 0 && was.usd > 0 && now.held === (was.held || 0) + 1, JSON.stringify([was, now]));
+      ok("answer: (2.32) the counts hold no words of any question, and the publishing's own check is not among them", now.asked === was.asked && !/lsd|addictive|much/i.test(raw) && Object.keys(now).every(k => ["asked", "answered", "kept", "none", "ms", "ms_a", "usd", "held"].includes(k)), raw); }
+  }
   const g = await call({ ASSETS: assets, QUESTIONS: kv(), OPENROUTER_API_KEY: "sk-test" }, "GET"), g0 = await call({ ASSETS: assets, QUESTIONS: kv() }, "GET");
   ok("the server says whether it can write an answer at once (never the key itself)", g.j.quick === true && g0.j.quick === false && !JSON.stringify(g.j).includes("sk-test"));
 }

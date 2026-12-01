@@ -1022,7 +1022,9 @@ function renderHome2() {
   // belongs: on the start page as well as in the menu, because its questions are among the ones people ask)
   const more = document.getElementById("home-more");
   const all = document.getElementById("home-all");
-  if (all) all.innerHTML = '<a class="sm-b hm-b" href="#substances"><span class="sm-ic" aria-hidden="true">' + icon("molecule") + '</span><span class="sm-t"><span class="sm-n">All ' + SUBSTANCES.length + ' drugs</span><span class="sm-m"><span class="sm-l">Search any name, or browse by family</span></span></span><span class="sm-go" aria-hidden="true">' + icon("arrow") + "</span></a>";
+  // (2.32; the senior author, 1 December 2026, 12:59, of "All 30 drugs": "It's not 30 drugs now they update all the time cut the number") no number: the
+  // system starts new drug pages by itself, and a count here would be wrong the day after
+  if (all) all.innerHTML = '<a class="sm-b hm-b" href="#substances"><span class="sm-ic" aria-hidden="true">' + icon("molecule") + '</span><span class="sm-t"><span class="sm-n">All drugs</span><span class="sm-m"><span class="sm-l">Search any name, or browse by family</span></span></span><span class="sm-go" aria-hidden="true">' + icon("arrow") + "</span></a>";
   if (more) more.innerHTML = [
     { href: "#interactions", ic: "mix", n: "Is it safe to mix?", l: "Pick a drug and see what studies found about mixing it" },
     drugQuestions(GEN).length ? { href: "#facts", ic: "bulb", n: "Big questions about drugs", l: "Why do some people get hooked? Do people recover? Do drug laws work?" } : null,

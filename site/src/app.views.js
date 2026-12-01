@@ -286,7 +286,7 @@ function editDistance(a, b) {
 function renderNotFound(asked) {
   const q = String(asked || "").toLowerCase().replace(/\/.*$/, "");
   const near = SUBSTANCES.map(s => [Math.min(editDistance(q, s.slug), editDistance(q, s.name.toLowerCase())), s]).filter(p => p[0] <= 3).sort((a, b) => a[0] - b[0]).slice(0, 3).map(p => p[1]);
-  document.getElementById("notfound-body").innerHTML = '<p>There is no page at this address' + (q ? ' (<span class="mono">' + esc(q) + "</span>)" : "") + ". " + (near.length ? "Did you mean " + near.map(s => '<a href="#s-' + s.slug + '">' + esc(s.name) + "</a>").join(" or ") + "?" : "") + '</p><p><a href="#substances">All 30 drugs</a> · use the search box above</p>';
+  document.getElementById("notfound-body").innerHTML = '<p>There is no page at this address' + (q ? ' (<span class="mono">' + esc(q) + "</span>)" : "") + ". " + (near.length ? "Did you mean " + near.map(s => '<a href="#s-' + s.slug + '">' + esc(s.name) + "</a>").join(" or ") + "?" : "") + '</p><p><a href="#substances">All drugs</a> · use the search box above</p>';
 }
 function show(name) {
   PAGE_VIEWS.forEach(v => { const el = document.getElementById("view-" + v); if (el) el.classList.toggle("active", v === name); });
@@ -1113,7 +1113,7 @@ function runSearch(raw) {
   };
   const asked = String(raw).trim(), askBtn = label => '<button type="button" class="linklike" data-ask="' + esc(asked) + '">' + label + "</button>";
   box.innerHTML = searchHits.length ? searchHits.map(row).join("") + '<p class="sr-ask">Not what you were looking for? ' + askBtn("Ask us") + "</p>"
-    : '<p class="none">No match for “' + esc(asked) + '”. Try other words, a drug’s name or a street name, or see <a href="#substances">all 30 drugs</a>. Need help now? <a href="#emergency">Emergency numbers</a>.</p>' +
+    : '<p class="none">No match for “' + esc(asked) + '”. Try other words, a drug’s name or a street name, or see <a href="#substances">all drugs</a>. Need help now? <a href="#emergency">Emergency numbers</a>.</p>' +
       '<p class="sr-ask"><b>Didn’t find your question?</b> ' + askBtn("Ask us") + ".</p>";
   box.hidden = false;
   if (live) live.textContent = searchHits.length ? searchHits.length + " result" + (searchHits.length === 1 ? "" : "s") : "No results";

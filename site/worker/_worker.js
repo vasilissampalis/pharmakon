@@ -858,9 +858,47 @@ async function anAsk(env, model, system, user, maxTokens, ms) {
 // may money be spent now? The key's own monthly limit is the end; before it, a straight line through the month, so that the last day still has its share.
 // What OpenRouter says of the key is read at most every ten minutes (kept in Cloudflare's cache; never in the store: no write is spent on it).
 const AN_KEY_NOTE = "https://pharmakon.world/__answer-key";
-// (2.30) an answer once written is kept at the edge for some hours, by a fingerprint of the question (never its words): the same question is then answered
-// in a moment and costs nothing. "Nothing could be written" is kept for a shorter time, and never where the sources were merely late.
-const AN_KEPT = "https://pharmakon.world/__answer-kept/", AN_KEEP_S = { a: 6 * 3600, none: 3600 };
+// (2.30) an answer once written is kept at the edge by a fingerprint of the question and of the two models (never the question's words): the same question
+// is then answered in a moment and costs nothing. (2.32, decision 55) For a week, about the time the system takes to write the full answer or to rest the
+// question: a reader who comes back to it meanwhile is shown the same short answer, free. "Nothing could be written" is kept for a day (until 2.31: an hour),
+// and never where the sources were merely late. An answer the editor holds is never given again, kept or new (anHeld).
+const AN_KEPT = "https://pharmakon.world/__answer-kept/", AN_KEEP_S = { a: 7 * 86400, none: 86400 };
+// (2.32) the fingerprints of the answers the editor holds (data/auto/instant/shown.json, "wrong"; site/build.js lists them in the site's own file
+// data/quick-held.json). Read at most every five minutes. Where the list cannot be read, nothing is written or given at once: no money is spent on an
+// answer that might be one the editor held.
+const AN_HELD_MEM = new WeakMap();
+async function anHeld(env, url) {
+  const A = env && env.ASSETS; if (!A || typeof A.fetch !== "function") return null;
+  const had = AN_HELD_MEM.get(A); if (had && Date.now() - had.at < 300000) return had.set;
+  try {
+    const r = await A.fetch(new Request(new URL("/data/quick-held.json", url).href)); if (!r || r.status !== 200) return null;
+    const d = await r.json(), list = d && Array.isArray(d.held) ? d.held : null; if (!list) return null;
+    const set = new Set(list.filter(x => typeof x === "string" && /^[0-9a-f]{20}$/.test(x))); AN_HELD_MEM.set(A, { at: Date.now(), set }); return set;
+  } catch (e) { return null; }
+}
+// (2.32, decision 55) the day's counts of the answers written at once, for the senior author's measures (scripts/editor/metrics.py): how many were asked
+// for, given (and of those, given from the edge), why none was, the time each took and the money. Numbers only, under "am:<day>": never a question or
+// anything of a reader. A day of very many askings is counted no further than AN_COUNT_MAX, so that the store's writes are not spent on counting.
+const AN_COUNT_MAX = 400, AN_COUNT_S = 120 * 86400;
+async function anCount(env, ctx, o) {
+  if (!env || !env.QUESTIONS || env.TRIAL) return;
+  const go = (async () => {
+    const k = "am:" + new Date().toISOString().slice(0, 10), m = (await env.QUESTIONS.get(k, "json")) || {};
+    if ((m.asked || 0) + (m.held || 0) >= AN_COUNT_MAX) return;
+    if (o.held) m.held = (m.held || 0) + 1;
+    else {
+      m.asked = (m.asked || 0) + 1;
+      if (o.a) m.answered = (m.answered || 0) + 1;
+      if (o.kept) m.kept = (m.kept || 0) + 1;
+      if (o.none) { m.none = m.none && typeof m.none === "object" ? m.none : {}; const w = String(o.none).slice(0, 24); m.none[w] = (m.none[w] || 0) + 1; }
+      if (typeof o.ms === "number" && o.ms >= 0) { m.ms = (m.ms || 0) + Math.round(o.ms); if (o.a && !o.kept) m.ms_a = (m.ms_a || 0) + Math.round(o.ms); }
+      if (o.usd > 0) m.usd = Math.round(((m.usd || 0) + o.usd) * 1e6) / 1e6;
+    }
+    await env.QUESTIONS.put(k, JSON.stringify(m), { expirationTtl: AN_COUNT_S });
+  })().catch(() => {});
+  if (ctx && typeof ctx.waitUntil === "function") { ctx.waitUntil(go); return; }
+  await go;
+}
 // What was shown is kept for the editor's reading: OUR sentences, their sources and the day, 60 days, in the site's own store under "an:". Never the
 // question, its words or anything of the reader (scripts/auto/fetch_questions.py --shown reads them; docs/AUTOMATION.md, decision 50).
 const AN_SHOWN_S = 60 * 86400;
@@ -915,16 +953,23 @@ async function answer(request, url, env, ctx) {
   let body = null;
   try { const t = await request.text(); if (t.length > 4000) return json({ ok: false, error: "too long" }, 413); body = JSON.parse(t); } catch (e) { return json({ ok: false, error: "json" }, 400); }
   const r = readAnswer(body); if (r.error) return json({ ok: false, error: r.error }, 422);
-  if (r.held || r.noq) return json({ ok: true, none: "held" });
+  // (2.32) the publishing's own check (scripts/auto/live_check.py) says so in a header, and is not counted among the readers' askings
+  const check = request.headers.get("x-pharmakon-check") === "publishing", count = o => (check ? null : anCount(env, ctx, o));
+  if (r.held || r.noq) { await count({ held: 1 }); return json({ ok: true, none: "held" }); }
   if (r.tests) r.find = Object.assign({}, r.find, { noq: false });   // (the papers' summaries are read for it here, as for any question)
   const began = Date.now(), trial = !!env.TRIAL, notes = [], say = s => { if (trial) notes.push(s); };
   let cache = env.CACHE || null; if (!cache) { try { cache = (typeof caches !== "undefined" && caches.default) || null; } catch (e) { cache = null; } }
-  // the same question, asked again within some hours: what was written (or that nothing could be) is given again, and no model is asked
+  // the same question, asked again within the week: what was written (or, within the day, that nothing could be) is given again, and no model is asked
   const later = p => { try { if (ctx && typeof ctx.waitUntil === "function") { ctx.waitUntil(p); return null; } } catch (e) { /* no context: waited for below */ } return p; };
-  const hk = cache && !trial ? AN_KEPT + await keyOf("an|" + r.q.toLowerCase() + "|" + r.find.names.join(",") + "|" + r.off.join(",")) : "";
-  if (hk) { try { const had = await cache.match(hk); if (had) { const o = await had.json(); if (o && o.ok === true) return json(Object.assign(o, { kept: 1 })); } } catch (e) { /* no kept copy: written anew */ } }
+  const hk = cache && !trial ? AN_KEPT + await keyOf("an|" + (env.AN_WRITER || AN.writer) + "|" + (env.AN_CHECKER || AN.checker) + "|" + r.q.toLowerCase() + "|" + r.find.names.join(",") + "|" + r.off.join(",")) : "";
   const keep = async (o, seconds) => { if (hk && seconds) { try { const w = later(cache.put(hk, new Response(JSON.stringify(o), { headers: { "content-type": "application/json", "cache-control": "max-age=" + seconds } }))); if (w) await w; } catch (e) { /* not kept: written anew next time */ } } return json(o); };
-  const money = await anMoney(env, cache); if (!money.ok) return json(Object.assign({ ok: true, none: "money" }, trial ? { why: money.why } : {}));
+  // (2.32) every reply from here on is counted (anCount): given or not, why not, how long it took, what it cost
+  let spent = 0;
+  const fin = async (o, seconds) => { await count({ a: !!o.a, kept: !!o.kept, none: o.none, ms: Date.now() - began, usd: spent }); return seconds ? keep(o, seconds) : json(o); };
+  const held = await anHeld(env, url); if (!held) return fin(Object.assign({ ok: true, none: "hold list" }, trial ? { why: "the editor's list of held answers could not be read" } : {}));
+  // (a kept answer the editor has since held is not given; that nothing was given because the editor held an answer stands only while that answer is still held)
+  if (hk) { try { const had = await cache.match(hk); if (had) { const o = await had.json(); if (o && o.ok === true && !(o.a && held.has(o.a.fp)) && !(o.hfp && !held.has(o.hfp))) return fin(Object.assign(o, { kept: 1 })); } } catch (e) { /* no kept copy: written anew */ } }
+  const money = await anMoney(env, cache); if (!money.ok) return fin(Object.assign({ ok: true, none: "money" }, trial ? { why: money.why } : {}));
   // 1. the sources, side by side: official pages about the drug and the summaries of the papers on the question
   // a medicine: the NHS's own pages about it, by its name ("about", "side effects", "common questions"). Asked for where the list gave fewer than two
   // pages; a name the NHS has no page for answers "not found", and nothing is read
@@ -950,30 +995,34 @@ async function answer(request, url, env, ctx) {
   cands.sort((a, b) => b.s - a.s); const use = cands.slice(0, AN.PASSAGES);
   say("sources: " + pages.filter(Boolean).length + " official page(s) of " + r.off.length + " asked for, " + ((found && found.papers) || []).length + " paper(s); " + use.length + " passage(s) chosen, in " + (Date.now() - began) + " ms");
   const more = found ? {} : { more: 1 };   // the papers were not back in time: the page may ask once more, a moment later (the search is kept by then)
-  if (!use.length || !use.some(x => refs[x.ri].k === "page" || /^Review/.test(refs[x.ri].kind || ""))) return json(Object.assign({ ok: true, none: "sources" }, more, trial ? { notes } : {}));
+  if (!use.length || !use.some(x => refs[x.ri].k === "page" || /^Review/.test(refs[x.ri].kind || ""))) return fin(Object.assign({ ok: true, none: "sources" }, more, trial ? { notes } : {}));
   // 2. the writer
   const shown = use.map((x, i) => "[P" + (i + 1) + "] (" + (refs[x.ri].k === "page" ? "an official page of " + refs[x.ri].chip + (x.head ? ", under the heading: " + x.head : "") : x.head) + ")\n" + x.text).join("\n\n");
   const w = await anAsk(env, env.AN_WRITER || AN.writer, AN_WRITER, "QUESTION: " + r.q + "\n\nPASSAGES:\n" + shown, 2200, AN.WRITE_MS);
-  let usd = w.usd || 0; if (w.error) return json(Object.assign({ ok: true, none: "writer" }, trial ? { notes: notes.concat(w.error), usd } : {}));
+  let usd = w.usd || 0; spent = usd; if (w.error) return fin(Object.assign({ ok: true, none: "writer" }, trial ? { notes: notes.concat(w.error), usd } : {}));
   const all = (Array.isArray(w.out.sentences) ? w.out.sentences : []).slice(0, 5).map(s => ({ text: anPlain(clean(s && s.text)), p: (parseInt(s && s.p, 10) || 0) - 1, quote: clean(s && s.quote) })).filter(s => s.text && use[s.p]);
   // a sentence about the passages themselves ("the passages do not say whether ...") is no answer: it is left out before anything else, and the next sentence leads
   const kept = [], dropped = [], drafts = all.filter(s => { if (!AN_META.test(s.text)) return true; dropped.push({ text: s.text, why: "it speaks of the passages, not of the drug", by: "code" }); return false; }).slice(0, 4);
   for (const s of drafts) { const why = anGate(s.text, s.quote, use[s.p].text, refs[use[s.p].ri].k); if (why) dropped.push({ text: s.text, why, by: "code" }); else kept.push(s); }
-  if (!kept.length || (drafts.length && kept[0] !== drafts[0])) { const o = Object.assign({ ok: true, none: drafts.length ? "gates" : "nothing written" }, drafts.length ? {} : more, trial ? { notes, dropped, usd, ms: Date.now() - began, write_ms: w.ms } : {}); return found ? keep(o, AN_KEEP_S.none) : json(o); }   // (kept only where the papers were back: a late source may change what can be written)
+  if (!kept.length || (drafts.length && kept[0] !== drafts[0])) { const o = Object.assign({ ok: true, none: drafts.length ? "gates" : "nothing written" }, drafts.length ? {} : more, trial ? { notes, dropped, usd, ms: Date.now() - began, write_ms: w.ms } : {}); return fin(o, found ? AN_KEEP_S.none : 0); }   // (kept only where the papers were back: a late source may change what can be written)
   // 3. the second reader, of another family
   const c = await anAsk(env, env.AN_CHECKER || AN.checker, AN_CHECKER, "QUESTION: " + r.q + "\n\n" + kept.map((s, i) => "SENTENCE " + (i + 1) + ": " + s.text + "\nPASSAGE " + (i + 1) + " (" + (refs[use[s.p].ri].k === "page" ? "an official page" : use[s.p].head) + "): " + use[s.p].text).join("\n\n"), 1600, AN.CHECK_MS);
-  usd += c.usd || 0; if (c.error) return json(Object.assign({ ok: true, none: "reader" }, trial ? { notes: notes.concat(c.error), usd } : {}));
+  usd += c.usd || 0; spent = usd; if (c.error) return fin(Object.assign({ ok: true, none: "reader" }, trial ? { notes: notes.concat(c.error), usd } : {}));
   const verdict = new Map((Array.isArray(c.out.v) ? c.out.v : []).map(v => [parseInt(v && v.i, 10), v])), good = [];
   kept.forEach((s, i) => { const v = verdict.get(i + 1); if (v && v.ok === true) good.push(s); else dropped.push({ text: s.text, why: clean(v && v.why).slice(0, 160) || "the second reader gave no verdict", by: "reader" }); });
-  if (!good.length || good[0] !== kept[0] || c.out.answers !== true) return keep(Object.assign({ ok: true, none: c.out.answers !== true && good[0] === kept[0] ? "not the question" : "reader" }, trial ? { notes, dropped, usd, ms: Date.now() - began, write_ms: w.ms, check_ms: c.ms } : {}), found ? AN_KEEP_S.none : 0);
+  if (!good.length || good[0] !== kept[0] || c.out.answers !== true) return fin(Object.assign({ ok: true, none: c.out.answers !== true && good[0] === kept[0] ? "not the question" : "reader" }, trial ? { notes, dropped, usd, ms: Date.now() - began, write_ms: w.ms, check_ms: c.ms } : {}), found ? AN_KEEP_S.none : 0);
   // 4. what the page gets: each sentence with its source and, at most 15 of them, the source's own words
   const usedRefs = [...new Set(good.map(s => use[s.p].ri))], lines = good.map(s => ({ t: s.text, r: usedRefs.indexOf(use[s.p].ri), q: anWords(s.quote).length <= 15 ? s.quote : s.quote.split(/\s+/).slice(0, 15).join(" ") + "…" }));
-  const a = { lines, refs: usedRefs.map(i => refs[i]), complete: w.out.complete === true && good.length === drafts.length };
+  // (2.32) its fingerprint: the key the editor reads it under (an:<day>:<fp>), and what the editor's hold names. An answer the editor holds is not given
+  // again, even where it is written again word for word; that nothing was given is kept for a day, so that it is not paid for twice
+  const fp = await keyOf(JSON.stringify(lines)), a = { lines, refs: usedRefs.map(i => refs[i]), complete: w.out.complete === true && good.length === drafts.length, fp };
+  if (held.has(fp)) return fin(Object.assign({ ok: true, none: "held by the editor", hfp: fp }, trial ? { notes, dropped, usd } : {}), AN_KEEP_S.none);
   // what was shown, for the editor's reading: our sentences and their sources, never the question (a fingerprint of the sentences is the key: the same answer is kept once)
-  if (!trial && env.QUESTIONS) { try { const day = new Date().toISOString().slice(0, 10), put = later(env.QUESTIONS.put("an:" + day + ":" + await keyOf(JSON.stringify(lines)), JSON.stringify({ day, lines, refs: a.refs, complete: a.complete, by: [env.AN_WRITER || AN.writer, env.AN_CHECKER || AN.checker] }), { expirationTtl: AN_SHOWN_S })); if (put) await put; } catch (e) { /* the answer is given all the same */ } }
-  if (!trial) return keep({ ok: true, a }, AN_KEEP_S.a);
-  return json(Object.assign({ ok: true, a }, trial ? { notes, dropped, usd, ms: Date.now() - began, write_ms: w.ms, check_ms: c.ms, quotes: good.map(s => s.quote), pass: good.map(s => use[s.p].text) } : {}));   // (quotes, pass: for a trial's own memory, never written anywhere)
+  if (!trial && env.QUESTIONS) { try { const day = new Date().toISOString().slice(0, 10), put = later(env.QUESTIONS.put("an:" + day + ":" + fp, JSON.stringify({ day, lines, refs: a.refs, complete: a.complete, by: [env.AN_WRITER || AN.writer, env.AN_CHECKER || AN.checker] }), { expirationTtl: AN_SHOWN_S })); if (put) await put; } catch (e) { /* the answer is given all the same */ } }
+  if (!trial) return fin({ ok: true, a }, AN_KEEP_S.a);
+  return fin(Object.assign({ ok: true, a }, { notes, dropped, usd, ms: Date.now() - began, write_ms: w.ms, check_ms: c.ms, quotes: good.map(s => s.quote), pass: good.map(s => use[s.p].text) }));   // (quotes, pass: for a trial's own memory, never written anywhere)
 }
+
 export { anAsk, AN_CHECKER };   // (for the trials: scripts/auto/instant_trial.mjs asks a third model about what was given)
 export default {
   async fetch(request, env, ctx) {

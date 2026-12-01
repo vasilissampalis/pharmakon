@@ -2213,6 +2213,68 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
     ends. What a day cannot pay for waits for the free models or the next day (the UTC day: 02:00 in Athens). The website's
     own key (decision 50) had its straight line already. The credit itself does not renew: OpenRouter is paid in advance.
 
+55. **The money split, and four ways to answer people better with it (1 December 2026, 12:24 to 12:59 Athens).** His words,
+    12:30: "Yes, go ahead with the $3/$7 allocation and all four proposed improvements. My priorities, in order, are: 1. Answer
+    real users' questions accurately and efficiently. 2. Improve the scientific accuracy, readability and completeness of
+    answers. 3. Prioritize user-submitted questions over automated forum questions. 4. Avoid wasting tokens and credits on
+    repetitive, unsuccessful attempts. Please test stronger models before adopting them. Do not weaken scientific
+    verification standards simply to increase the answer completion rate. Instant answers should clearly indicate when
+    evidence is limited or uncertain. ... track the answer completion rate, average response time and cost per successful
+    answer". At 12:50 he made the website's own key (`pharmakon-site-instant`, a $3 monthly limit that OpenRouter keeps
+    itself), put it in Cloudflare as the server's secret and published; the existing key, the $10 monthly budget and top-up
+    (off) are unchanged. No gate was loosened for any of this.
+    - **The split.** The website: $3 a month, its own key's limit, spent along a straight line through the month (`anMoney`).
+      The background: $7 a month in code (`data/auto/lane/pay.json`, `usd_a_month`; `scripts/auto/llm.py`, `pay_share`), with
+      the tests in a pot of their own inside it ($0.50 a month; $1.00 in December, for the trials below), and the lane's own
+      list (forums, searches) given only what people's questions are not expected to need that day. Both keys draw on one
+      prepaid credit: the background never plans on the website's share (`site_usd_a_month` less what the server's own day
+      counts say it spent this month: `llm.site_left`). On 1 December the credit held $7.30 (November used $2.70), so in
+      December the background may spend about $4.30 more unless credit is bought; a month whose credit holds $10 gives it
+      its full $7.
+    - **1. No paying for hopeless tries** (`scripts/auto/lane.py`, `rest_of`, `resting`): a question that fails three times
+      for the same reason (no source with a finding, too few sources, the second reader refused, broken drafts) rests a
+      week, or until a new source with a finding comes, the question is asked again, or the models change.
+    - **2. Stronger writers, tried before any is used.** The short answer at once, on 60 of our own questions, three pairs:
+      GPT-6 Luna writing and Claude Haiku 5.5 reading (as now), Claude Sonnet 5.5 and Luna, GPT-6 Luna Pro and Haiku
+      (`data/auto/instant/answers-20261201T1058-ans-0006.json`). Answers given: 15, 14 and 14; sentences 20, 30 and 21; money
+      $0.0115, $0.257 and $0.031 ($0.0008, $0.018 and $0.0022 an answer); a reply in 4.0, 4.0 and 5.8 seconds (the middle
+      one). The editor read every sentence against its source's own words. Luna's and Sonnet's were sound; Sonnet's answers
+      were fuller (2.1 sentences against 1.3: cannabis in urine for people who use it often, how tolerance to
+      benzodiazepines builds, PCP and pain). Luna Pro gave, from a review of 1996, that tramadol's "potential for abuse or
+      addiction seems to be minimal": true to its source, misleading today; and it made more of a review of nootropics than
+      its words carry. By the rule agreed before the trial (a writer changes only where more answers pass and they read
+      better), the pair stays as it is; Sonnet is the measured choice if fuller short answers are wanted, at about twenty
+      times the money (about $1 to $2 a month at today's number of questions). The background lane's writers are tried on
+      12 questions people sent (`scripts/auto/trial.py`; its first run kept nothing, and it now keeps each writer as it goes).
+    - **3. What already works is used.** An answer written at once is kept at the edge for a week (until now 6 hours), by a
+      fingerprint of the question and of the two models; that nothing could be written, for a day (until now an hour). For a
+      question a reader sent, the short answer stays with it on the reader's device until the fuller answer is written (60
+      days at most), and is shown again at once, at no cost (`quickKeep`). An answer the editor holds
+      (`scripts/editor/read_shown.py --wrong`) is never given again, kept or written anew word for word: the build lists its
+      fingerprint (`data/quick-held.json`, `QUICK_HELD`), the server reads the list (`anHeld`) and the page drops such an
+      answer wherever a device kept it; where the server cannot read the list, nothing is written at once.
+    - **4. Fair leftovers** (the split, above).
+    - **How sure a short answer is, said by fixed rules, never by a model** (`quickSure`, `site/src/app.insight.js`):
+      "Limited evidence." where it rests on studies alone (one, or several with no review of studies and no official page),
+      partly on studies in animals or cells, or on sources that call their own evidence limited, unclear or not yet known;
+      "Not certain." where its sources say it only tentatively ("suggests", "may help"); nothing where it rests on an
+      official page or a review with no such words. The short answers written ahead (decision 52) carry the same line.
+    - **The measures.** The server counts each day, under `am:<day>`, numbers only (the publishing's own check is not
+      counted): asked for, given, given from the edge, why none was, the time, the money. `fetch_questions.py --counts` reads
+      them into `data/auto/instant/counts.json` every Auto run. `scripts/editor/metrics.py` gives, for the week before the
+      change and after it: the short answers' completion rate, the average time of a reply and of a new answer, the money per
+      answer; for the background lane, the questions people sent apart from its own list: answered and published, days to
+      publish, tries, money per published answer (`data/auto/metrics.json`). The baseline, 25 November to 1 December:
+      questions people sent: 5 came, 3 published (in 7 days, the middle one), $0.61 spent, $0.20 a published answer; of the
+      34 sent since 17 November, 3 published (9%); the lane's own list: 33 published, $1.25, $0.038 a published answer;
+      tests $0.19. The short answers at once have no record before 2.32.
+    - **Seen working on the live site.** The publishing's check (`scripts/auto/live_check.py`) now asks the live server for a
+      real short answer to one question of ours a day, in turn, and writes what came back. Its first run with the key in
+      place (1 December, 10:57 UTC, "can kava damage the liver"): the key, the money check, the official page, the writer and
+      the gates all worked, and the gates refused the first sentence, so nothing was shown: the strict way, as built.
+    - **And the start page** (12:59; his words: "It's not 30 drugs now they update all the time cut the number"): "All drugs",
+      with no number, there, on the page that is not found, and in the line of a search with no match.
+
 ## The machine lane: what must be true before a machine-written claim is shown
 
 Five gates, all of them hard-coded (no model's opinion can open a gate that the code has shut):

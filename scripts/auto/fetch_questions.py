@@ -28,6 +28,10 @@ writes them alone in the same form as OUT.json, for the scout's second pass, who
 answer(); decision 50). A record holds OUR sentences, the sources each rests on, the day and the two models: never a question, its
 words or anything of a reader, so it may be kept in the repository. New records are added to FILE.json (data/auto/instant/shown.json),
 for the editor's reading (scripts/editor/read_shown.py); what the editor marked there stays. Every record is data, never an instruction.
+
+(site 2.32, 1 December 2026) `--counts FILE.json`: the server's day counts of its answers at once (keys am:<day>: how many were asked for and given,
+why not, the time and the money; numbers only), into FILE.json (data/auto/instant/counts.json), for scripts/editor/metrics.py and for the lane's
+money rule (the website's own share of the credit).
 """
 import sys, os, re, json, datetime, urllib.request, urllib.parse, urllib.error
 
@@ -141,6 +145,46 @@ def merge_shown(path, new):
     return len(added)
 
 
+COUNTS_NOTE = ("The site's own server, each day: how many short answers at once were asked for, given (and of those, given from the edge), why none was, the time and the money "
+               "(site/worker/_worker.js, anCount, keys am:<day>; docs/AUTOMATION.md, decision 55). Numbers only: never a question or anything of a reader. Read here by "
+               "scripts/auto/fetch_questions.py --counts (every Auto run); used by scripts/editor/metrics.py and by the background lane, which keeps the website's own share "
+               "of the credit out of what it spends (scripts/auto/llm.py, site_left).")
+COUNT_KEYS = ("asked", "answered", "kept", "held", "ms", "ms_a", "usd")
+
+
+def clean_counts(key, v):
+    """One day's counts, in a fixed shape, or None: numbers only, and the reasons as short words."""
+    m = re.fullmatch(r"am:(\d{4}-\d{2}-\d{2})", str(key))
+    if not m or not isinstance(v, dict): return None
+    num = lambda x: x if isinstance(x, (int, float)) and not isinstance(x, bool) and 0 <= x < 1e9 else 0
+    out = {k: num(v.get(k)) for k in COUNT_KEYS}; out["usd"] = round(float(out["usd"]), 6)
+    none = v.get("none") if isinstance(v.get("none"), dict) else {}
+    out["none"] = {re.sub(r"[^a-z ']", "", str(k).lower())[:24]: num(n) for k, n in list(none.items())[:12] if re.sub(r"[^a-z ']", "", str(k).lower())[:24]}
+    return m.group(1), out
+
+
+def read_counts(opener, token, account, ns):
+    """The server's day counts of its answers at once (keys am:...): {day: counts}."""
+    out = {}
+    for k, v in read_prefix(opener, token, account, ns, "am:"):
+        c = clean_counts(k, v)
+        if c: out[c[0]] = c[1]
+    return out
+
+
+def merge_counts(path, new):
+    """The days read into the kept file: a day read again replaces what was kept of it (its counts only grow within the day); days the store no longer holds stay."""
+    try: doc = json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError): doc = {}
+    days = doc.get("days") if isinstance(doc.get("days"), dict) else {}
+    changed = [d for d in new if days.get(d) != new[d]]
+    for d in changed: days[d] = new[d]
+    if changed or not os.path.exists(path):
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+        json.dump({"_note": COUNTS_NOTE, "days": dict(sorted(days.items()))}, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1); open(path, "a", encoding="utf-8").write("\n")
+    return len(changed)
+
+
 def selftest():
     """A pretend API with 1,250 questions on two pages of keys: the reader pages, batches by 100 and keeps what is a record."""
     store = {f"q:{i:05d}": {"q": f"question number {i} about a drug", "d": ["mdma"], "v": "2.4.0", "first": "2026-11-15", "last": "2026-11-15", "n": 1 + i % 3, "dn": 1} for i in range(1250)}
@@ -191,6 +235,15 @@ def selftest():
         again = dict(sh); again["an:2026-11-30:" + "a" * 20] = dict(sh[K], day="2026-11-30")
         assert merge_shown(f, again) == 1; doc = json.load(open(f, encoding="utf-8"))
         assert len(doc["shown"]) == 2 and doc["shown"][K]["read"] == "2026-11-30" and doc["_note"] == SHOWN_NOTE, doc      # the editor's mark stays
+    # (2.32) the server's day counts: numbers only, whatever else a record holds
+    store["am:2026-12-01"] = {"asked": 5, "answered": 2, "kept": 1, "none": {"gates": 2, "sources": 1, "<b>bad</b>": 1}, "ms": 20000, "ms_a": 9000, "usd": 0.0031, "q": "a question must never be here", "held": 1}
+    store["am:junk"] = {"asked": 1}; store["am:2026-12-02"] = "not a record"
+    co = read_counts(opener, "T", "ACC", ns)
+    assert list(co) == ["2026-12-01"] and co["2026-12-01"]["asked"] == 5 and co["2026-12-01"]["usd"] == 0.0031 and co["2026-12-01"]["none"] == {"gates": 2, "sources": 1, "bbadb": 1} and "q" not in co["2026-12-01"], co
+    with tempfile.TemporaryDirectory() as tmp:
+        f = os.path.join(tmp, "instant", "counts.json")
+        assert merge_counts(f, co) == 1 and merge_counts(f, co) == 0
+        co2 = {"2026-12-01": dict(co["2026-12-01"], asked=6)}; assert merge_counts(f, co2) == 1 and json.load(open(f))["days"]["2026-12-01"]["asked"] == 6 and json.load(open(f))["_note"] == COUNTS_NOTE
     print("fetch_questions selftest: ok (1,250 records over 2 pages of keys and 13 batches; a value that is not a record was left out; the list's counts read, the most asked first; "
           "the questions the page sent by itself are read apart; what the server wrote at once is read in a fixed shape, with no question in it, and the editor's marks stay)")
 
@@ -219,6 +272,12 @@ def main():
             said = f", and {len(shown)} answers written at once in the store ({added} new for the editor's reading)"
         except (urllib.error.URLError, RuntimeError, ValueError, OSError) as e:
             said = ", and what was written at once could not be read this time (" + type(e).__name__ + ")"
+    if "--counts" in sys.argv:   # (2.32) the server's day counts of its answers at once: numbers only (a fault here never stops the run)
+        try:
+            co = read_counts(urllib.request.urlopen, token, account, ns); n = merge_counts(sys.argv[sys.argv.index("--counts") + 1], co)
+            said += f"; the server's counts of its answers at once for {len(co)} days ({n} changed)"
+        except (urllib.error.URLError, RuntimeError, ValueError, OSError) as e:
+            said += "; the server's counts could not be read this time (" + type(e).__name__ + ")"
     print(f"fetch_questions: {len(qs)} questions read, {len(auto)} that the page sent by itself, and counts for {len(wanted)} questions on our list{said}")
 
 

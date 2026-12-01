@@ -123,6 +123,15 @@ co-editor decides and he reviews. Site version and protocol version: `data/site/
   questions, CODE makes the verdict (shown only where every answer of both is right). On or off: `data/auto/lane/policy.json`, "pictures". Before
   changing a question, sit the exam on the pictures the editor has judged (`data/auto/requests/see-*.json`): of the pictures the editor held, the
   pair must show none. The editor still reads what the models pass and holds what is wrong (`pictures.py hold`): each goes into the exam.
+- The money, people's questions first (decision 55, his words of 1 December 2026, 12:30: "Prioritize user-submitted questions over automated forum questions
+  ... Avoid wasting tokens and credits on repetitive, unsuccessful attempts. Please test stronger models before adopting them. Do not weaken scientific
+  verification standards simply to increase the answer completion rate"; METHODS §12.2 point 24). The website: $3 a month on its own key (his to make and to
+  hold; never pasted to the editor), spent along a straight line (`anMoney`). The background: $7 a month in code (`data/auto/lane/pay.json`; `llm.pay_share`),
+  tests in their own pot inside it, the lane's own list only what people's questions do not need that day, and never the website's share of the one prepaid
+  credit (`llm.site_left`, from the server's day counts `data/auto/instant/counts.json`). A question failing three times for the same reason rests (`lane.py`,
+  `rest_of`). A model becomes a writer only after a trial shows more answers passing AND reading better, every sentence read. An answer the editor holds
+  (`read_shown.py --wrong`) is never shown again (`data/quick-held.json`). "Limited evidence." / "Not certain." under a short answer: fixed rules
+  (`quickSure`), never a model. Measure before and after a change: `scripts/editor/metrics.py`.
 - What Insight takes for THE answer (site 2.22, his words of 18 November 2026, 22:15: "it think it knows but it does not ... we have
   to make this function as accurate as it gets"; `docs/AUTOMATION.md`, decision 33). A program on the reader's device judges it and is
   often wrong (measured: 24 of 40 best matches answer in full): so a part of the Big questions page is never the answer, only a place

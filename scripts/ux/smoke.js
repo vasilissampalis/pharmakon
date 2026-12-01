@@ -57,7 +57,29 @@ const server = http.createServer((req, res) => {
     if (w === 390) { await p.goto(BASE + "wanted"); await p.waitForTimeout(500);
       const q = await p.evaluate(() => { const n = typeof AUTO_QUICK === "object" && AUTO_QUICK ? Object.keys(AUTO_QUICK).length : 0, d = document.querySelector("#wanted-list details.wl-quick");
         if (d) d.open = true; return { n, has: !!d, link: !!(d && d.querySelector("a.evcite[href^='https://']")), line: d ? /Drafted automatically on \d{1,2} \w+ \d{4} from /.test(d.textContent) : false }; });
-      await hs("the list"); ok(w + ": a short answer written ahead stands under its listed question, with its source as a link and its own line (or there is none to show)", q.n === 0 || (q.has && q.link && q.line), JSON.stringify(q)); }
+      await hs("the list"); ok(w + ": a short answer written ahead stands under its listed question, with its source as a link and its own line (or there is none to show)", q.n === 0 || (q.has && q.link && q.line), JSON.stringify(q));
+      // (2.32, decision 55) how sure a short answer is, said by fixed rules where its evidence is limited or tentative, and nowhere else
+      const sure = await p.evaluate(() => {
+        const txt = h => { const d = document.createElement("div"); d.innerHTML = h; return ((d.querySelector(".ask-sure") || {}).textContent || "").trim(); };
+        const page = { k: "page", chip: "NHS", u: "https://www.nhs.uk/x/" }, trial = { k: "paper", a: "Smith J", y: "2021", t: "A trial", doi: "10.1000/x", kind: "Trial" }, review = { k: "paper", a: "Lee K", y: "2020", t: "A review", doi: "10.1000/y", kind: "Review of studies" };
+        return { trial: txt(insQuickHtml({ lines: [{ t: "In one trial, the extract eased stress.", r: 0, q: "preliminary evidence that the extract eased stress" }], refs: [trial] })),
+          page: txt(insQuickHtml({ lines: [{ t: "There is no evidence that LSD is addictive.", r: 0 }], refs: [page] })),
+          tentative: txt(insQuickHtml({ lines: [{ t: "Research suggests kava may help with anxiety.", r: 0 }, { t: "Kava can harm the liver.", r: 1 }], refs: [page, review] })),
+          animals: txt(insQuickHtml({ lines: [{ t: "In rats, the drug lowered pain.", r: 0 }], refs: [review] })) }; });
+      ok(w + ": a short answer says how sure it is where its evidence is limited (studies alone, animals, its sources' own doubt) or tentative, and says nothing where it rests on an official page or a review with no doubt",
+        sure.trial === "Limited evidence. It rests on one study and its source says the evidence is limited or unclear." && sure.page === "" && sure.tentative === "Not certain. Its sources say this only tentatively."
+        && sure.animals === "Limited evidence. Some of it comes from studies in animals or cells, not in people.", JSON.stringify(sure));
+      // an answer the editor held is never shown; a short answer kept under a reader's own waiting question stands folded in their list, and leaves once the question is answered
+      const held = await p.evaluate(() => { const a = { lines: [{ t: "One sentence here.", r: 0 }], refs: [{ k: "page", chip: "NHS", u: "https://www.nhs.uk/x/" }], fp: "a".repeat(20) }, before = quickOk(a); QUICK_HELD.push("a".repeat(20)); const after = quickOk(a); QUICK_HELD.pop(); return [before, after]; });
+      ok(w + ": a short answer the editor held is never shown", held[0] === true && held[1] === false, JSON.stringify(held));
+      await p.goto(BASE + "home"); await p.waitForTimeout(500);
+      const kept = await p.evaluate(() => {
+        const day = new Date().toISOString().slice(0, 10), a = { lines: [{ t: "Kratom can lead to dependence.", r: 0, q: "can lead to dependence" }], refs: [{ k: "page", chip: "NCCIH (US)", u: "https://www.nccih.nih.gov/health/kratom" }], fp: "b".repeat(20) };
+        localStorage.setItem("pk-asked", JSON.stringify([{ k: "is kratom addictive", q: "is kratom addictive", d: "", t: Date.now(), cv: "x", st: "wait", sent: 1, auto: 1, qa: { a, on: day } },
+          { k: "is kava hard on the liver", q: "is kava hard on the liver", d: "", t: Date.now(), cv: "x", st: "ans", id: "cl_none", sent: 1, qa: { a, on: day } }]));
+        askedBox(); youOpen(); const d = document.querySelector("#yousheet details.aq-quick"), has = !!d && /Kratom can lead to dependence/.test(d.textContent) && /Drafted automatically on \d{1,2} \w+ \d{4} from 1 official page/.test(d.textContent);
+        const left = JSON.parse(localStorage.getItem("pk-asked") || "[]").filter(x => x.qa).map(x => x.k); youClose(); localStorage.removeItem("pk-asked"); askedBox(); return { has, left }; });
+      await hs("your questions"); ok(w + ": a short answer kept with a reader's waiting question stands folded under it in their list, and is dropped once the question is answered", kept.has && kept.left.join() === "is kratom addictive", JSON.stringify(kept)); }
     await ctx.close();
   }
   ok("no horizontal scroll, no console or page errors", !errors.length, errors.slice(0, 5).join(" | "));

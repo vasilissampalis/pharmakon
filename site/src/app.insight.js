@@ -1807,7 +1807,8 @@ let ASK_ON = (() => { try { const x = sessionStorage.getItem("pk-ask-on"); if (s
 const AUTO_OFF = "pk-auto";
 function autoOn() { try { return localStorage.getItem(AUTO_OFF) !== "0"; } catch (e) { return true; } }
 function autoSendOn() { return ASK_ON === true && AUTO_SRV && autoOn(); }
-// (2.30) QUICK_ON: the site's server can write an answer at once (POST api/answer): only where the senior author gave it a key for that. Never kept between visits.
+// (2.30) QUICK_ON: the site's server can write an answer at once (POST api/answer): only where the senior author gave it a key for that. Never kept between visits
+// (what is kept, since 2.32: a short answer shown under a question this reader sent, with that question on this device: QUICK_BY_Q, quickKeep).
 let QUICK_ON = false;
 // (2.18) The server is asked once on every opening of the page, not once per tab: what it can do changes with a publishing, and a tab left open must not
 // go on believing yesterday's answer. Until its reply is in, the page starts from what the tab learned before.
@@ -1932,6 +1933,7 @@ const youAnswer = x => { const id = x && x.id; if (!id) return null; if (isAuto(
 function askedBox() {
   const box = document.getElementById("home-asked"); if (!box) return;
   { const all = askedList(), keep = askedMerged(all.filter(it => !it.u && !it.gone)); if (keep.length !== all.length) askedSave(keep); }   // (2.15.2) rows kept by an older page as "Not a whole question" leave the list; (2.23.1) one question kept twice is one row
+  { const all = askedList(); let c = false; for (const it of all) if (it.qa && (it.st === "ans" || !quickOkKept(it.qa))) { delete it.qa; c = true; } if (c) askedSave(all); }   // (2.32) a short answer kept for a question: until the full one is written, 60 days at most, never one the editor held
   const list = askedList().filter(it => it.st !== "ans" || it.h || claimById[it.id] || isAuto(it.id)), hist = histOn() ? histList() : [];
   const panel = document.querySelector("#yousheet .panel");
   if (panel) { const top = panel.scrollTop; panel.innerHTML = youHtml(list, hist); panel.scrollTop = top; }
@@ -2126,8 +2128,10 @@ function youHtml(list, hist) {
     return s === "editor" || s === "person" ? "Written. An editor reads this kind first" : s === "nosource" ? "Searched. Nothing we can read is published on it yet" : s === "nofind" ? "Searched. What is published says nothing on it yet" : s === "trying" || s === "rereading" ? "Being answered" : s === "tried" ? "No answer passed the checks yet. Trying again" : s === "new" ? "In line. Not tried yet" : ""; };
   // (2.9; the senior author, 17 November, of his two sent questions: "i cannot click on them to see the answer") a question that waits can be opened too:
   // it is asked again in the box, which shows what the site has on it so far
+  // (2.32) a short answer written at once for it, kept on this device until the full answer is written: folded under the question
+  const shortSoFar = it => (it.qa && quickOkKept(it.qa) ? '<details class="wl-quick aq-quick"><summary>A short answer so far</summary><div class="ins-quick ins-ahead">' + insQuickHtml(it.qa.a, it.qa.on) + "</div></details>" : "");
   const look = (it, k) => '<li class="aq wait' + (it.w ? " onlist" : "") + '"><button type="button" class="aq-a aq-look" data-asked-look="' + esc(it.k) + '"><span class="aq-q">' + esc(it.q) + '</span><span class="aq-k">' + icon("clock") + (state(it) || k) + (it.sent ? '<span class="aq-ago"> · ' + (it.kept ? "asked " : "sent ") + youAgo(it.t) + "</span>" : "") +
-    '</span>\u00A0<span class="aq-go"><span class="aq-go-t">See what we have so far </span>' + icon("arrow") + "</span></button>" + x(it) + "</li>";
+    '</span>\u00A0<span class="aq-go"><span class="aq-go-t">See what we have so far </span>' + icon("arrow") + "</span></button>" + x(it) + shortSoFar(it) + "</li>";
   const row = it => it.st === "ans"
     ? '<li class="aq ans"><a class="aq-a" href="' + esc(it.h ? it.h : isAuto(it.id) ? "#auto/q-" + it.id : answerAddr(it.id, it.p)) + '"' + (it.h ? "" : ' data-you-ans="' + esc(it.id) + '"' + (it.p ? ' data-page="' + esc(it.p) + '"' : "")) + ' data-asked-open="' + esc(it.k) + '"><span class="aq-q">' + esc(it.q) + '</span><span class="aq-k">' + icon("check") + 'Answered</span> <span class="aq-go">Read the answer ' + icon("arrow") + "</span></a>" + x(it) + "</li>"
     : it.w ? look(it, "On our list")
@@ -2658,7 +2662,10 @@ function insQuickOff(res) {
 function quickOk(a) {
   const str = x => typeof x === "string" && x.length > 0 && x.length < 600;
   if (!a || typeof a !== "object" || !Array.isArray(a.lines) || !a.lines.length || a.lines.length > 4 || !Array.isArray(a.refs) || !a.refs.length || a.refs.length > 6) return false;
-  if (!a.refs.every(r => r && typeof r === "object" && (r.k === "page" ? str(r.chip) && /^https:\/\/[^\s"'<>]+$/.test(String(r.u || "")) : r.k === "paper" && str(r.t) && (/^10\.\d{4,9}\/[^\s"<>]{1,200}$/.test(String(r.doi || "")) || /^\d{1,9}$/.test(String(r.pmid || "")))))) return false;
+  if (!a.refs.every(r => r && typeof r === "object" && (r.k === "page" ? str(r.chip) && /^https:\/\/[^\s"'<>]+$/.test(String(r.u || "")) : r.k === "paper" && str(r.t) && (/^10\.\d{4,9}\/[^\s"<>]{1,200}$/.test(String(r.doi || "")) || /^\d{1,9}$/.test(String(r.pmid || ""))) && (r.kind === undefined || typeof r.kind === "string")))) return false;
+  // (2.32) its fingerprint, where the server gave one; an answer the editor held (QUICK_HELD, from the build) is never shown, wherever it was kept
+  if (a.fp !== undefined && !(typeof a.fp === "string" && /^[0-9a-f]{20}$/.test(a.fp))) return false;
+  if (a.fp && typeof QUICK_HELD !== "undefined" && Array.isArray(QUICK_HELD) && QUICK_HELD.includes(a.fp)) return false;
   return a.lines.every(l => l && str(l.t) && Number.isInteger(l.r) && l.r >= 0 && l.r < a.refs.length && (l.q === undefined || typeof l.q === "string"));
 }
 function quickChip(r) {
@@ -2670,12 +2677,32 @@ function quickChip(r) {
 // answer as the one written at once, made for the list's own wording of the question. It stands wherever that question is asked; nobody is asked for it.
 function autoQuick(id) { const e = typeof AUTO_QUICK === "object" && AUTO_QUICK && id ? AUTO_QUICK[id] : null; return e && quickOk(e.a) ? e : null; }
 function quickDay(d) { try { return new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }); } catch (e) { return ""; } }
+/* (2.32, decision 55; the senior author, 1 December 2026: "Instant answers should clearly indicate when evidence is limited or uncertain".) How much a short answer
+   rests on, and what its own sources say of their evidence, by FIXED RULES (never a model): from its sources' kinds, and from the words of its sentences and of the
+   sources' own words under them. Said only where there is something to say:
+   - limited: it rests on studies alone (one, or several with no review of studies and no official page); some of it comes from studies in animals or cells; or
+     its sources say the evidence is limited, unclear or not yet known;
+   - not certain: its sources put it only tentatively ("suggests", "may help"). */
+const QUICK_LIMITED = /\b(?:limited|little|insufficient|scarce|sparse|weak)\s+(?:evidence|research|data|information|studies)\b|\bnot\s+enough\s+(?:evidence|research|studies|data)\b|\bno\s+(?:good|strong|clear|reliable|conclusive|high[- ]quality)\s+evidence\b|\b(?:little|not\s+much)\s+is\s+known\b|\bnot\s+(?:yet\s+)?(?:well\s+)?(?:known|understood|established)\b|\b(?:is|are|remains?|still)\s+(?:unknown|unclear|uncertain)\b|\bunclear\b|\binconclusive\b|\bfew\s+(?:studies|trials)\b|\bsmall\s+(?:studies|trials|samples?|number\s+of)\b|\bpreliminary\b|\bpilot\s+(?:study|studies|trial)\b|\b(?:mixed|conflicting|inconsistent)\s+(?:results|findings|evidence)\b|\blow[- ](?:quality|certainty)\b|\bvery\s+low\b|\b(?:more|further)\s+(?:research|studies|trials)\s+(?:is|are)\s+needed\b|\bneeds?\s+(?:more|further)\s+(?:research|study)\b/i;
+const QUICK_ANIMAL = /\b(?:in|on)\s+(?:rats?|mice|rodents?|animals?|cells?|vitro|zebrafish)\b|\banimal\s+(?:studies|research|models?|experiments?)\b|\bpreclinical\b/i;
+const QUICK_TENTATIVE = /\bsuggest(?:s|ed|ing)?\b|\b(?:appear|seem)(?:s|ed)?\s+to\b|\bpossibly\b|\b(?:may|might|could)\s+(?:help|improve|reduce|ease|relieve|lower|raise|increase|protect|prevent|treat|benefit|work)\b/i;
+function quickSure(a) {
+  const pages = a.refs.filter(r => r.k === "page").length, reviews = a.refs.filter(r => r.k === "paper" && /^Review/.test(String(r.kind || ""))).length, studies = a.refs.length - pages - reviews;
+  const words = a.lines.map(l => l.t + " " + (l.q || "")).join(" "), one = a.refs.length === 1, why = [];
+  if (!pages && !reviews) why.push(studies === 1 ? "It rests on one study" : "It rests on " + studies + " studies, with no review of studies or official page behind them");
+  if (QUICK_ANIMAL.test(words)) why.push("some of it comes from studies in animals or cells, not in people");
+  if (QUICK_LIMITED.test(words)) why.push((one ? "its source says" : "its sources say") + " the evidence is limited or unclear");
+  if (why.length) return { k: "limited", t: why.map((x, i) => (i ? x : x.charAt(0).toUpperCase() + x.slice(1))).join(why.length > 2 ? "; " : " and ") };
+  if (QUICK_TENTATIVE.test(words)) return { k: "unsure", t: (one ? "Its source says" : "Its sources say") + " this only tentatively" };
+  return null;
+}
 function insQuickHtml(a, on) {
   const chip = l => '<span class="howsrc">' + quickChip(a.refs[l.r]) + "</span>", pages = a.refs.filter(r => r.k === "page").length, papers = a.refs.length - pages, bits = [];
   if (pages) bits.push(pages + (pages === 1 ? " official page" : " official pages")); if (papers) bits.push(papers === 1 ? "the summary of 1 paper" : "the summaries of " + papers + " papers");
   const own = a.lines.filter(l => l.q).map(l => "<li><q>" + esc(l.q) + '</q> <span class="how-src">' + esc(a.refs[l.r].k === "page" ? a.refs[l.r].chip : (String(a.refs[l.r].a || "").split(/[ ,]/)[0] || "Paper") + (a.refs[l.r].y ? ", " + a.refs[l.r].y : "")) + "</span></li>").join("");
   return '<p class="ask-short">' + esc(a.lines[0].t) + chip(a.lines[0]) + "</p>" + (a.lines.length > 1 ? '<ul class="ask-howl">' + a.lines.slice(1).map(l => "<li>" + esc(l.t) + chip(l) + "</li>").join("") + "</ul>" : "") +
     (own ? '<details class="how-own"><summary>The sources\u2019 own words</summary><ul class="how-ownl">' + own + "</ul></details>" : "") +
+    ((sure => (sure ? '<p class="ask-sure ask-sure-' + sure.k + '"><strong>' + (sure.k === "limited" ? "Limited evidence." : "Not certain.") + "</strong> " + esc(sure.t) + ".</p>" : ""))(quickSure(a))) +
     '<p class="auto-l">Drafted automatically ' + (on && quickDay(on) ? "on " + esc(quickDay(on)) : "just now") + " from " + bits.join(" and ") + "." + (a.complete === false ? ' <span class="auto-inc">It answers a part of the question.</span>' : "") + " A fuller answer follows when it is written.</p>";
 }
 function insAhead(after, res) {
@@ -2684,8 +2711,23 @@ function insAhead(after, res) {
   const box = document.createElement("div"); box.className = "ins-quick ins-ahead"; box.innerHTML = insQuickHtml(e.a, e.on);
   box.addEventListener("click", ev => ev.stopPropagation()); after.insertAdjacentElement("afterend", box); return true;
 }
+/* (2.32, decision 55; the senior author, 1 December 2026: "Prioritize real users' questions") A short answer written at once for a question this reader sent
+   is kept with the question on this device (its list, "pk-asked": our sentences, their sources, the day; nothing else), and shown again wherever the
+   question is, until the full answer is written (the question turns green) or 60 days have passed. Asked again, the question is not sent to the server for
+   it: nothing is spent, and it stands at once. One the editor has since held (QUICK_HELD) is dropped (askedBox). */
+const QUICK_BY_Q = new Map(), QUICK_KEEP_DAYS = 60;
+const quickKeys = res => [...new Set([res && res.focus, res && res.q].filter(Boolean).map(x => insClean(x).slice(0, 200).toLowerCase()))];
+function quickItem(res) { const ks = quickKeys(res), list = askedList(); return list.find(x => x.st !== "ans" && (x.sent || x.w) && ks.some(k => x.k === k || askedSame(x.k, k))) || (res && res.note === "want" && res.want ? list.find(x => x.st !== "ans" && x.w === res.want.id) : null) || null; }
+function quickOkKept(qa) { return !!(qa && typeof qa === "object" && /^\d{4}-\d{2}-\d{2}$/.test(String(qa.on || "")) && (Date.now() - Date.parse(qa.on + "T00:00:00Z")) < QUICK_KEEP_DAYS * 86400e3 && quickOk(qa.a)); }
+function quickKeep(res, a) {
+  const qa = { a, on: new Date().toISOString().slice(0, 10) };
+  quickKeys(res).forEach(k => QUICK_BY_Q.set(k, qa)); if (QUICK_BY_Q.size > 40) QUICK_BY_Q.delete(QUICK_BY_Q.keys().next().value);
+  const it = quickItem(res); if (it && !(it.qa && it.qa.a && it.qa.a.fp && it.qa.a.fp === a.fp)) { askedSet(it.k, { qa }); if (typeof askedBox === "function") askedBox(); }
+}
 function insQuick(after, res) {
   if (!QUICK_ON || !autoOn() || !insOpen(res) || res.unsure || res.emergency || res.note === "other") return;
+  { const it = quickItem(res); if (it && quickOkKept(it.qa)) { if (after.nextElementSibling && after.nextElementSibling.classList.contains("ins-quick")) return;   // kept on this device under the reader's own question: shown at once, nothing is asked
+      const box = document.createElement("div"); box.className = "ins-quick"; box.innerHTML = insQuickHtml(it.qa.a, it.qa.on); box.addEventListener("click", e => e.stopPropagation()); after.insertAdjacentElement("afterend", box); return; } }
   const terms = insFindTerms(res); if (!terms || terms.t) return;                      // nothing is looked up for it, or by title only: nothing is written at once either
   const off = insQuickOff(res), q = String(res.focus || res.q || "").slice(0, 200), body = JSON.stringify(Object.assign({ q }, terms, { off }));
   const box = document.createElement("div"); box.className = "ins-quick"; box.setAttribute("aria-live", "polite");
@@ -2694,7 +2736,7 @@ function insQuick(after, res) {
   if (QUICK_MEM.has(body)) { const a = QUICK_MEM.get(body); if (a) show(a); return; }
   box.innerHTML = '<p class="ins-found-n">Writing a short answer from official pages and published research\u2026</p>'; after.insertAdjacentElement("afterend", box);
   const ask = () => fetch(QUICK_API, { method: "POST", headers: { "content-type": "application/json" }, body }).then(r => (r.ok ? r.json() : null)).catch(() => null);
-  const done = d => { const a = d && d.ok && d.a ? d.a : null; QUICK_MEM.set(body, a); if (QUICK_MEM.size > 40) QUICK_MEM.delete(QUICK_MEM.keys().next().value); if (a) show(a); else box.remove(); };
+  const done = d => { const a = d && d.ok && d.a && quickOk(d.a) ? d.a : null; QUICK_MEM.set(body, a); if (QUICK_MEM.size > 40) QUICK_MEM.delete(QUICK_MEM.keys().next().value); if (a) { show(a); quickKeep(res, a); } else box.remove(); };
   // where the papers were not back in time and nothing could be written, the page asks once more, a moment later (the search is kept by then)
   ask().then(d => { if (d && d.ok && !d.a && d.more && after.isConnected) setTimeout(() => ask().then(done), 2500); else done(d); });
 }
@@ -2808,7 +2850,8 @@ function insAutoSend(after, res, now, found) {
         if (!had) askedDrop(it.k);
         const slot = after.querySelector(".ask-auto"); if (slot) slot.outerHTML = insAskBtn(q, sheet ? "qz2-nb ins-askus" : "linklike");
         return; }
-      askedSet(it.k, Object.assign({ sent: 1, auto: 1, ts: Date.now() }, sk ? { sk } : {}, res.denied ? { x: String(res.denied).slice(0, 80), st: "wait" } : {})); askedTidy(it.k); askedBox();
+      const qa = quickKeys(res).map(k => QUICK_BY_Q.get(k)).find(Boolean);   // (2.32) the short answer shown a moment before: kept with the question
+      askedSet(it.k, Object.assign({ sent: 1, auto: 1, ts: Date.now() }, sk ? { sk } : {}, res.denied ? { x: String(res.denied).slice(0, 80), st: "wait" } : {}, qa && quickOkKept(qa) ? { qa } : {})); askedTidy(it.k); askedBox();
       if (after.isConnected) { insAutoSaid(after, LIVE_ON ? AUTO_SENT_LIVE : AUTO_SENT); liveMount(after, res); }
     } finally { insAutoSend.busy = null; }
   };
