@@ -2741,24 +2741,11 @@ def runs_waiting(run=None):
 
 
 def urgent(w, by_id=None):
-    """(1 December 2026, 19:35 Athens; the senior author, of a question he had sent: "4-5 minutes have passed! and still 'Reading your question now.'")
-    A question a person is waiting for: one people sent, or a part of one (decision 57) whose big question was listed today or yesterday and has no answer
-    shown. The parts of older questions (split the same day) had taken the first pass of every run, and his new question waited behind them. They are
-    worked on in the second pass, which gives way to a run that waits."""
-    if w.get("from") != "a question visitors sent": return False
-    if not w.get("of"): return True
-    big = (by_id or {}).get(w["of"]) or {}
-    if (OUT / ("au_" + str(w["of"]) + ".json")).exists():
-        try:
-            if json.load(open(OUT / ("au_" + str(w["of"]) + ".json"), encoding="utf-8")).get("status") == "published": return False
-        except (OSError, ValueError): pass
-    return str(big.get("added") or "") >= (datetime.date.fromisoformat(TODAY) - datetime.timedelta(days=1)).isoformat()
+    """A question a person is waiting for (scripts/auto/facets.py, urgent): it comes first, newest first, and never gives way."""
+    return FACETS.urgent(w, by_id, TODAY)
 
 
-def newest(w):
-    """The number of a question people sent (w_a0036: 36), of its big question for a part: the newest is the one a person is most likely waiting for."""
-    m = re.match(r"w_a(\d+)", str(w.get("of") or w.get("id") or ""))
-    return int(m.group(1)) if m else 0
+newest = FACETS.newest
 
 
 def next_up(limit=3):

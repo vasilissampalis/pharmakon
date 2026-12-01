@@ -888,14 +888,18 @@ def main():
         except (OSError, ValueError): return True
         if int(rec.get("official") or 0) < OFFICIAL: return True
         return not rec.get("drug_words") and not w.get("drugs") and (bool(w.get("names")) or bool(P.page_names(w)))
-    if "--sent" in arg: items = [w for w in items if w.get("from") == "a question visitors sent"]      # (18 November 2026) the first pass of a run: only the questions people sent
-    items = sorted([w for w in items if (w["id"] in ids if ids else old(w))], key=lambda w: ((FOUND / (w["id"] + ".json")).exists(), 0 if w.get("from") == "a question visitors sent" else 1))[:limit]     # a question never searched comes before one searched by an older finder; among those, one a person sent comes first (18 November 2026)
+    import facets as FACETS
+    by_id = {w["id"]: w for w in P.listed()}
+    if "--sent" in arg: items = [w for w in items if FACETS.urgent(w, by_id)]      # (18 November 2026) the first pass of a run: only the questions people sent; (1 December 2026, 19:35) only those a person waits for
+    items = sorted([w for w in items if (w["id"] in ids if ids else old(w))], key=lambda w: ((FOUND / (w["id"] + ".json")).exists(), 0 if w.get("from") == "a question visitors sent" else 1, -FACETS.newest(w)))[:limit]     # a question never searched comes before one searched by an older finder; among those, one a person sent comes first (18 November 2026), the newest first
+    if minutes: P.STOP_AT = t0 + 60 * minutes      # (19:35) the run's clock holds for every request, not only between two questions
     FOUND.mkdir(parents=True, exist_ok=True); index = json.load(open(INDEX, encoding="utf-8"))["sources"]; done = 0
     for w in items:
         if minutes and time.time() - t0 > minutes * 60: print(f"official: the time for this run is up; {len(items) - done} questions are left for the next run"); break
         res = find(w, names, enc, index, web)
         json.dump(res, open(FOUND / (w["id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1); done += 1
         print(f"official: {w['id']} {w['q'][:60]!r}: {len(res['pages'])} pages of {len({p['body'] for p in res['pages']})} bodies" + (f"; problems: {'; '.join(res['problems'])[:200]}" if res["problems"] else ""))
+    P.STOP_AT = None
     print(f"official: {done} questions searched")
 
 

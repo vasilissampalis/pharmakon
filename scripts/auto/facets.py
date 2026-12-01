@@ -115,6 +115,29 @@ def wording(part, names):
             "risk": (f"What are the risks of {x}?", [f"Is {x} dangerous?", f"How harmful is {x}?", f"What harms can {x} cause?", f"Is {x} toxic?", f"What are the dangers of {x}?", f"Who is at higher risk from {x}?"])}[part]
 
 
+ANSWERS = ROOT / "data" / "auto" / "answers"
+
+
+def urgent(w, by_id=None, today=None):
+    """(1 December 2026, 19:35 Athens; the senior author, of a question he had sent: "4-5 minutes have passed! and still 'Reading your question now.'")
+    A question a person is waiting for: one people sent, or a part of one whose big question was listed today or yesterday and has no answer shown. The parts
+    of older questions (split the same day) had taken the first pass of every run (the finders' and the lane's), and his new question waited behind them."""
+    if w.get("from") != "a question visitors sent": return False
+    if not w.get("of"): return True
+    big = (by_id or {}).get(w["of"]) or {}
+    try:
+        if json.load(open(ANSWERS / ("au_" + str(w["of"]) + ".json"), encoding="utf-8")).get("status") == "published": return False
+    except (OSError, ValueError): pass
+    day = datetime.date.fromisoformat(today) if today else datetime.datetime.now(datetime.timezone.utc).date()
+    return str(big.get("added") or "") >= (day - datetime.timedelta(days=1)).isoformat()
+
+
+def newest(w):
+    """The number of a question people sent (w_a0036: 36), of its big question for a part: the newest is the one a person is most likely waiting for."""
+    m = re.match(r"w_a(\d+)", str(w.get("of") or w.get("id") or ""))
+    return int(m.group(1)) if m else 0
+
+
 def rank(item):
     """Where a part stands among the parts of its question (how it feels first); -1 for a question that is not a part."""
     return ORDER.index(item["facet"]) if item.get("facet") in ORDER else -1

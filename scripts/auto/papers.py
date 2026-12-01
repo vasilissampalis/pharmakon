@@ -764,8 +764,12 @@ def main():
         elif not again: items = [w for w in items if old(w)]
     elif ids: items = [w for w in items if w["id"] in ids]
     else: items = [w for w in items if old(w)]
-    if "--sent" in arg: items = [w for w in items if w.get("from") == "a question visitors sent"]      # (18 November 2026) the first pass of a run: only the questions people sent
-    items = sorted(items, key=lambda w: ((out / (w["id"] + ".json")).exists(), 0 if w.get("from") == "a question visitors sent" else 1))[:limit]     # a question never searched comes before one searched by an older finder; among those, one a person sent comes first (18 November 2026: it is answered in the same run)
+    import facets as FACETS
+    by_id = {w["id"]: w for w in listed()}
+    if "--sent" in arg: items = [w for w in items if FACETS.urgent(w, by_id)]      # (18 November 2026) the first pass of a run: only the questions people sent; (1 December 2026, 19:35) only those a person waits for
+    items = sorted(items, key=lambda w: ((out / (w["id"] + ".json")).exists(), 0 if w.get("from") == "a question visitors sent" else 1, -FACETS.newest(w)))[:limit]     # a question never searched comes before one searched by an older finder; among those, one a person sent comes first (18 November 2026: it is answered in the same run), the newest first
+    global STOP_AT
+    if minutes: STOP_AT = t0 + 60 * minutes      # (19:35) the run's clock holds for every request: until now it was looked at only between two questions, and the first pass took seven minutes of three
     enc = General(); done = 0
     for w in items:
         if minutes and time.time() - t0 > minutes * 60: print(f"papers: the time for this run is up; {len(items) - done} questions are left for the next run"); break
@@ -773,6 +777,7 @@ def main():
         except Refused as e: print("papers: stopped,", e); break
         json.dump(res, open(out / (w["id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1); done += 1
         print(f"papers: {w['id']} {w['q'][:60]!r}: {res['found']} found, {len(res['can_read'])} that can be read, {len(res['wanted'])} wanted" + (f"; problems: {'; '.join(res['problems'])}" if res["problems"] else ""))
+    STOP_AT = None
     print(f"papers: {done} questions searched")
 
 
