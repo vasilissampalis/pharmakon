@@ -15,41 +15,115 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-22",
+  "on": "2026-12-01",
   "models": {
-   "reader": "groq:openai/gpt-oss-20b",
+   "reader": "gemini:gemini-3.5-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
    "checker": "groq:openai/gpt-oss-120b",
-   "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.6-flash",
-   "team": "team H2",
-   "reader_2": "groq:openai/gpt-oss-20b",
+   "planner": "@cf/openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
    "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "44999922258",
+  "run": "46668562679",
   "read_by": {
    "gpt-oss-20b": 2,
-   "llama-4-scout-17b-16e-instruct": 1
+   "gemini-3.5-flash-lite": 1
   },
-  "read_seconds": 83,
+  "read_seconds": 57,
   "from": {
    "papers": 0,
-   "summaries": 1,
+   "summaries": 2,
    "official": 0
   },
-  "neurons": 21.0,
-  "seconds": 83
+  "neurons": 116.5,
+  "seconds": 153
  },
  "status": "none",
- "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gpt-oss-20b read from there",
-  "read": "1 findings kept from 1 sources (0 papers read in full, 0 official pages, 1 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 official page(s), 1 paper(s) read in summary only"
+  "read": "4 findings kept from 2 sources (0 papers read in full, 0 official pages, 2 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 2 paper(s) read in summary only",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.09, but 0.02, how1 0.47, how2 0.95",
+  "check": "short: NOT accepted: the word it opens with (“Yes”) is not the answer the passages bear out: The opening word \"Yes\" is not a fair answer to the question \"What is adrenochrome, and can it get you high?\" because the question is not a simple yes/no query; it asks ; but: NOT accepted: The passages do not state that evidence is limited to reports or that there are no controlled trials.; how1: accepted; how2: accepted",
+  "rules": "broken at try 2: short: a word a 14-year-old would not know (“psychotomimetic”): say it in everyday words, or explain it in brackets right after it; but: a word a 14-year-old would not know (“psychotomimetic”): say it in everyday words, or explain it in brackets right after it; how1: a word a 14-year-old would not know (“psychotomimetic”): say it in everyday words, or explain it in brackets right after it; how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how2: a word a 14-year-old would not know (“psychotomimetic”): say it in everyday words, or explain it in brackets right after it"
  },
  "sources": [
+  {
+   "read": "summary",
+   "ref": {
+    "id": "anon_1996",
+    "type": "article-journal",
+    "title": "On the function of neuromelanin",
+    "author": [
+     {
+      "literal": "The Royal Society"
+     }
+    ],
+    "container-title": "Proceedings of the Royal Society of London. Series B: Biological Sciences",
+    "issued": {
+     "date-parts": [
+      [
+       1996
+      ]
+     ]
+    },
+    "DOI": "10.1098/rspb.1996.0073",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-01",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-01"
+     },
+     "online_first_year": 1997
+    },
+    "volume": "263",
+    "issue": "1369",
+    "page": "487-489"
+   },
+   "doi": "10.1098/rspb.1996.0073",
+   "title": "On the functional of neuromelanin",
+   "year": 1996,
+   "journal": "Proceedings. Biological sciences",
+   "kind": "review",
+   "people": false,
+   "near": 0.626,
+   "money": [],
+   "design": {
+    "passage": 1,
+    "where": "Summary",
+    "quote": "The hypothesis is presented, based on the chemical structure of neuromelanin, that one of its functions in the catecholamine neurons in the brain is to protect the cell against toxic quinones (such as dopaminchrome and noradrenochrome, or their dihydroxy isomers) produced from the catecholamines dopamine and noradrenaline (and possibly adrenaline) during the course of prostaglandin synthesis by the enzyme prostaglandin H synthetase, or possibly by spontaneous oxidation.",
+    "text": "Review of neuromelanin function in catecholamine neurons"
+   },
+   "findings": [
+    {
+     "passage": 1,
+     "where": "Summary",
+     "quote": "One aminochrome-adrenochrome-has been shown to be neurotoxic and to have psychotomimetic properties in humans.",
+     "text": "Adrenochrome is neurotoxic and has psychotomimetic properties in humans.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "Summary",
+     "quote": "One aminochrome-adrenochrome-has been shown to be neurotoxic and to have psychotomimetic properties in humans.",
+     "text": "Adrenochrome can produce psychotomimetic effects in humans.",
+     "id": "F2",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "A"
+  },
   {
    "read": "summary",
    "ref": {
@@ -76,10 +150,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-22",
+     "verified_on": "2026-12-01",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-22"
+      "checked_on": "2026-12-01"
      }
     },
     "volume": "24",
@@ -99,14 +173,22 @@
     {
      "passage": 2,
      "where": "Summary",
-     "quote": "the evidence from previous studies carried out 40 years ago, that a closely related catecholamine o‑quinone‑adrenochrome‑has psychotomimetic properties in humans and behavior disrupting properties in animals",
-     "text": "Adrenochrome has psychotomimetic properties in humans and behavior‑disrupting properties in animals.",
-     "id": "F1",
+     "quote": "a closely related catecholamine o-quinone-adrenochrome-has psychotomimetic properties in humans and behavior disrupting properties in animals",
+     "text": "Adrenochrome has psychotomimetic properties in humans.",
+     "id": "F3",
+     "second_hand": ""
+    },
+    {
+     "passage": 2,
+     "where": "Summary",
+     "quote": "a closely related catecholamine o-quinone-adrenochrome-has psychotomimetic properties in humans and behavior disrupting properties in animals",
+     "text": "Adrenochrome has behavior disrupting properties in animals.",
+     "id": "F4",
      "second_hand": ""
     }
    ],
    "limits": [],
-   "tag": "A"
+   "tag": "B"
   }
  ],
  "parts": [],
@@ -124,19 +206,28 @@
    "doi": "10.1098/rspb.1996.0073",
    "apa": "The Royal Society. (1996). On the function of neuromelanin. Proceedings of the Royal Society of London. Series B: Biological Sciences, 263(1369), 487–489. https://doi.org/10.1098/rspb.1996.0073",
    "near": 0.626,
-   "why": "a review or meta-analysis; nearness to the question 0.63; cited 47 times; its full text is not open",
+   "why": "a review or meta-analysis; nearness to the question 0.63; cited 50 times; its full text is not open",
    "file": "anon_1996_rspb_1996_0073.pdf"
   },
   {
    "doi": "10.1016/s0920-9964(97)00005-4",
    "apa": "SMYTHIES, J. (1997). Oxidative reactions and schizophrenia: A review-discussion. Schizophrenia Research, 24(3), 357–364. https://doi.org/10.1016/s0920-9964(97)00005-4",
    "near": 0.564,
-   "why": "a review or meta-analysis; nearness to the question 0.56; cited 68 times; its full text is not open",
+   "why": "a review or meta-analysis; nearness to the question 0.56; cited 69 times; its full text is not open",
    "file": "smythies_1997_s0920_9964_97_00005_4.pdf"
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-22",
+   "lane": 19,
+   "status": "none",
+   "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service",
+   "short": "",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "Toxicology update: the cardiotoxicity of the oxidative stress metabolites of catecholamines (aminochromes)",
@@ -151,28 +242,328 @@
    "read": "summary",
    "kind": "review",
    "at": "10.1098/rspb.1996.0073",
-   "kept": 0,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "Adrenochrome has been shown to be neurotoxic and to have psychotomimetic properties in humans.",
-     "quote": "one aminochrome-adrenochrome-has been shown to be neurotoxic and to have psychotomimetic properties in humans.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
+   "kept": 2,
+   "thrown": []
   },
   {
    "title": "Oxidative reactions and schizophrenia: a review-discussion",
    "read": "summary",
    "kind": "review",
    "at": "10.1016/s0920-9964(97)00005-4",
-   "kept": 1,
+   "kept": 2,
    "thrown": [
     {
      "kind": "text",
-     "text": "Review‑discussion paper on oxidative reactions and schizophrenia",
-     "quote": "Now that definitive direct evidence has been obtained that oxidized metabolites of catecholamines‑aminochrome (derived from dopamine) and related compounds‑occur in the human brain the question this p",
+     "text": "review-discussion on oxidative reactions and schizophrenia",
+     "quote": "Now that definitive direct evidence has been obtained that oxidized metabolites of catecholamines-aminochrome (derived from dopamine) and related compounds-occur in the human brain the question this p",
      "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
+  }
+ ],
+ "plan": {
+  "short": [
+   "DA",
+   "F1"
+  ],
+  "direct": "Yes",
+  "but": [
+   "F1"
+  ],
+  "how": [
+   [
+    "DA",
+    "F1"
+   ],
+   [
+    "F3",
+    "F4"
+   ]
+  ],
+  "unanswered": ""
+ },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.0938,
+   "but": 0.0215,
+   "how1": 0.4729,
+   "how2": 0.9467
+  },
+  "scores_quotes_alone": {
+   "short": 0.0888,
+   "but": 0.0065,
+   "how1": 0.6393,
+   "how2": 0.4376
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. Adrenochrome is a chemical made when the body breaks down adrenaline. It can cause hallucinations and other mental changes in humans.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "anon_1996",
+       "where": "Summary",
+       "quote": "The hypothesis is presented, based on the chemical structure of neuromelanin, that one of its functions in the catecholamine neurons in the brain is to protect the cell against toxic quinones (such as dopaminchrome and noradrenochrome, or their dihydroxy isomers) produced from the catecholamines dopamine and noradrenaline (and possibly adrenaline) during the course of prostaglandin synthesis by the enzyme prostaglandin H synthetase, or possibly by spontaneous oxidation.",
+       "sha": "122294eeb6e0c4ae"
+      },
+      {
+       "label": "F1",
+       "ref": "anon_1996",
+       "where": "Summary",
+       "quote": "One aminochrome-adrenochrome-has been shown to be neurotoxic and to have psychotomimetic properties in humans.",
+       "sha": "122294eeb6e0c4ae"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not state definitively that adrenochrome is made when the body breaks down adrenaline; it only says it may be produced from adrenaline."
+    },
+    {
+     "part": "but",
+     "text": "The evidence that it causes these effects in humans is limited to what has been shown, not detailed in these summaries.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "anon_1996",
+       "where": "Summary",
+       "quote": "One aminochrome-adrenochrome-has been shown to be neurotoxic and to have psychotomimetic properties in humans.",
+       "sha": "122294eeb6e0c4ae"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not mention that evidence is limited; it provides no statement about the extent of evidence."
+    },
+    {
+     "part": "how1",
+     "text": "Adrenochrome is a chemical that can harm brain cells and cause hallucinations in humans.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "anon_1996",
+       "where": "Summary",
+       "quote": "The hypothesis is presented, based on the chemical structure of neuromelanin, that one of its functions in the catecholamine neurons in the brain is to protect the cell against toxic quinones (such as dopaminchrome and noradrenochrome, or their dihydroxy isomers) produced from the catecholamines dopamine and noradrenaline (and possibly adrenaline) during the course of prostaglandin synthesis by the enzyme prostaglandin H synthetase, or possibly by spontaneous oxidation.",
+       "sha": "122294eeb6e0c4ae"
+      },
+      {
+       "label": "F1",
+       "ref": "anon_1996",
+       "where": "Summary",
+       "quote": "One aminochrome-adrenochrome-has been shown to be neurotoxic and to have psychotomimetic properties in humans.",
+       "sha": "122294eeb6e0c4ae"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "In humans, adrenochrome has been shown to cause hallucinations. In animals, it disrupts normal behavior.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "smythies_1997",
+       "where": "Summary",
+       "quote": "a closely related catecholamine o-quinone-adrenochrome-has psychotomimetic properties in humans and behavior disrupting properties in animals",
+       "sha": "5643755802118222"
+      },
+      {
+       "label": "F4",
+       "ref": "smythies_1997",
+       "where": "Summary",
+       "quote": "a closely related catecholamine o-quinone-adrenochrome-has psychotomimetic properties in humans and behavior disrupting properties in animals",
+       "sha": "5643755802118222"
+      }
+     ],
+     "ok": false,
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure"
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes, adrenochrome can get you high. It is a chemical that may form when the body breaks down adrenaline, and it has psychotomimetic properties in humans.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "anon_1996",
+       "where": "Summary",
+       "quote": "The hypothesis is presented, based on the chemical structure of neuromelanin, that one of its functions in the catecholamine neurons in the brain is to protect the cell against toxic quinones (such as dopaminchrome and noradrenochrome, or their dihydroxy isomers) produced from the catecholamines dopamine and noradrenaline (and possibly adrenaline) during the course of prostaglandin synthesis by the enzyme prostaglandin H synthetase, or possibly by spontaneous oxidation.",
+       "sha": "122294eeb6e0c4ae"
+      },
+      {
+       "label": "F1",
+       "ref": "anon_1996",
+       "where": "Summary",
+       "quote": "One aminochrome-adrenochrome-has been shown to be neurotoxic and to have psychotomimetic properties in humans.",
+       "sha": "122294eeb6e0c4ae"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a word a 14-year-old would not know (“psychotomimetic”): say it in everyday words, or explain it in brackets right after it"
+    },
+    {
+     "part": "but",
+     "text": "The evidence for its effects in humans is limited to reports of psychotomimetic properties, without details on how often or under what conditions this occurs.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "anon_1996",
+       "where": "Summary",
+       "quote": "One aminochrome-adrenochrome-has been shown to be neurotoxic and to have psychotomimetic properties in humans.",
+       "sha": "122294eeb6e0c4ae"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a word a 14-year-old would not know (“psychotomimetic”): say it in everyday words, or explain it in brackets right after it"
+    },
+    {
+     "part": "how1",
+     "text": "Adrenochrome is neurotoxic and has psychotomimetic properties in humans.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "anon_1996",
+       "where": "Summary",
+       "quote": "The hypothesis is presented, based on the chemical structure of neuromelanin, that one of its functions in the catecholamine neurons in the brain is to protect the cell against toxic quinones (such as dopaminchrome and noradrenochrome, or their dihydroxy isomers) produced from the catecholamines dopamine and noradrenaline (and possibly adrenaline) during the course of prostaglandin synthesis by the enzyme prostaglandin H synthetase, or possibly by spontaneous oxidation.",
+       "sha": "122294eeb6e0c4ae"
+      },
+      {
+       "label": "F1",
+       "ref": "anon_1996",
+       "where": "Summary",
+       "quote": "One aminochrome-adrenochrome-has been shown to be neurotoxic and to have psychotomimetic properties in humans.",
+       "sha": "122294eeb6e0c4ae"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a word a 14-year-old would not know (“psychotomimetic”): say it in everyday words, or explain it in brackets right after it; it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+    },
+    {
+     "part": "how2",
+     "text": "Adrenochrome has psychotomimetic properties in humans and behavior disrupting properties in animals.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "smythies_1997",
+       "where": "Summary",
+       "quote": "a closely related catecholamine o-quinone-adrenochrome-has psychotomimetic properties in humans and behavior disrupting properties in animals",
+       "sha": "5643755802118222"
+      },
+      {
+       "label": "F4",
+       "ref": "smythies_1997",
+       "where": "Summary",
+       "quote": "a closely related catecholamine o-quinone-adrenochrome-has psychotomimetic properties in humans and behavior disrupting properties in animals",
+       "sha": "5643755802118222"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a word a 14-year-old would not know (“psychotomimetic”): say it in everyday words, or explain it in brackets right after it"
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. Adrenochrome is a chemical made in the brain. In humans, it can cause hallucinations and other signs of psychosis.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "anon_1996",
+       "where": "Summary",
+       "quote": "The hypothesis is presented, based on the chemical structure of neuromelanin, that one of its functions in the catecholamine neurons in the brain is to protect the cell against toxic quinones (such as dopaminchrome and noradrenochrome, or their dihydroxy isomers) produced from the catecholamines dopamine and noradrenaline (and possibly adrenaline) during the course of prostaglandin synthesis by the enzyme prostaglandin H synthetase, or possibly by spontaneous oxidation.",
+       "sha": "122294eeb6e0c4ae"
+      },
+      {
+       "label": "F1",
+       "ref": "anon_1996",
+       "where": "Summary",
+       "quote": "One aminochrome-adrenochrome-has been shown to be neurotoxic and to have psychotomimetic properties in humans.",
+       "sha": "122294eeb6e0c4ae"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The opening word \"Yes\" is not a fair answer to the question \"What is adrenochrome, and can it get you high?\" because the question is not a simple yes/no query; it asks "
+    },
+    {
+     "part": "but",
+     "text": "The evidence for these effects in humans is limited to reports of its properties, not controlled trials.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "anon_1996",
+       "where": "Summary",
+       "quote": "One aminochrome-adrenochrome-has been shown to be neurotoxic and to have psychotomimetic properties in humans.",
+       "sha": "122294eeb6e0c4ae"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages do not state that evidence is limited to reports or that there are no controlled trials."
+    },
+    {
+     "part": "how1",
+     "text": "In the brain, adrenochrome is a toxic byproduct that can damage nerve cells.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "anon_1996",
+       "where": "Summary",
+       "quote": "The hypothesis is presented, based on the chemical structure of neuromelanin, that one of its functions in the catecholamine neurons in the brain is to protect the cell against toxic quinones (such as dopaminchrome and noradrenochrome, or their dihydroxy isomers) produced from the catecholamines dopamine and noradrenaline (and possibly adrenaline) during the course of prostaglandin synthesis by the enzyme prostaglandin H synthetase, or possibly by spontaneous oxidation.",
+       "sha": "122294eeb6e0c4ae"
+      },
+      {
+       "label": "F1",
+       "ref": "anon_1996",
+       "where": "Summary",
+       "quote": "One aminochrome-adrenochrome-has been shown to be neurotoxic and to have psychotomimetic properties in humans.",
+       "sha": "122294eeb6e0c4ae"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "In animals, adrenochrome disrupts normal behavior.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "smythies_1997",
+       "where": "Summary",
+       "quote": "a closely related catecholamine o-quinone-adrenochrome-has psychotomimetic properties in humans and behavior disrupting properties in animals",
+       "sha": "5643755802118222"
+      },
+      {
+       "label": "F4",
+       "ref": "smythies_1997",
+       "where": "Summary",
+       "quote": "a closely related catecholamine o-quinone-adrenochrome-has psychotomimetic properties in humans and behavior disrupting properties in animals",
+       "sha": "5643755802118222"
+      }
+     ],
+     "ok": true
     }
    ]
   }
