@@ -343,11 +343,15 @@ const AUTO_SHOWN = (() => {
       const JARGON = /\b(?:attenuat\w*|circuitry|subjective(?:ly)?|statistically\s+significant\w*|placebo-controlled|efficac\w*|anxiolytic\w*|anticonvuls\w*|lipophilic\w*|pharmacokinetic\w*|pharmacodynamic\w*|non-?competitive|agonis\w*|antagonis\w*|metabolites?|neurophysiolog\w*|sympathetic\s+activity|vasoconstrict\w*|hepatotox\w*|nephrotox\w*|cardiotox\w*|dopaminergic|serotonergic|noradrenergic|glutamatergic|gabaergic|mesolimbic|catecholamin\w*|reuptake|hyperactivation|autobiographical|micromolar|in\s+vitro|in\s+vivo|comorbid\w*|a?etiolog\w*|sequelae|incentive\s+motivation|hedonic|psychotomimetic|sympathomimetic|analgesic\w*)\b/gi;
       const jarg = t => { const x = String(t || ""); for (const m of x.matchAll(JARGON)) if (!x.slice(m.index + m[0].length, m.index + m[0].length + 40).includes("(")) return true; return false; };
       const STOPW = new Set("the and for with from that this these those than then also can could may might will would should does did has have had not nor but into over under about after before between during among per more most less least very such some any each other their there which who whom whose what when where how are was were been being its it's they them many much often".split(" "));
-      const cw = t => new Set(bareW(t).filter(w => (w.length > 2 && !STOPW.has(w)) || /\d/.test(w)));
+      // (2.32.3, decision 56) the words that only say who reported it ("a 2024 review found", "earlier work says") are no news: "Earlier work found harmine relaxes
+      // blood vessels more than harmaline" said again what the short answer said (scripts/auto/lane.py, ADDS_FILLER, the same words)
+      const FILLER = new Set("found find finds finding findings earlier later work works study studies review reviews research researchers says said say report reports reported reporting shows showed shown show suggests suggested suggest according paper papers authors author trial trials data evidence results result also newer older recent recently narrative systematic meta-analysis analysis people".split(" "));
+      const cw = t => new Set(bareW(t).filter(w => ((w.length > 2 && !STOPW.has(w)) || /\d/.test(w)) && !FILLER.has(w) && !/^(?:19|20)\d\d$/.test(w)));
       const hows = (a.parts || []).filter(p => /^how\d+$/.test(p.part) && String(p.text || "").trim()), shownH = [];
       for (const p of hows) { if (again.includes(p)) continue;
         const t = pl(p.text), mine = cw(t), have = new Set([sh].concat(shownH.map(q => pl(q.text))).flatMap(x => [...cw(x)])), old = [...mine].filter(w => have.has(w)).length;
-        if (jarg(t) || (mine.size >= 2 && old >= 0.8 * mine.size)) again.push(p); else shownH.push(p); }
+        const newNumber = [...mine].some(w => /\d/.test(w) && !have.has(w));   // (a number not said before is news)
+        if (jarg(t) || (mine.size >= 2 && old >= 0.8 * mine.size && !newNumber)) again.push(p); else shownH.push(p); }
       const lines = hows.length;
       while (again.length && again.length >= lines) again.pop();   // (never the last line: an answer has at least one; the first lines are kept before the later ones)
       if (again.length) { a.parts = a.parts.filter(p => !again.includes(p)); howAgain += again.length; } }

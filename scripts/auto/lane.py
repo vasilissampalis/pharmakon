@@ -1600,9 +1600,16 @@ def two_things(question):
         if m: return tuple(re.sub(r"^(?:the|a|an)\s+", "", g.strip(), flags=re.I) for g in m.groups())
     return ()
 ADDS_NOTHING = 0.8
+# (1 December 2026, decision 56) the words that only say who reported it are no news: "Earlier work found harmine relaxes blood vessels more than harmaline"
+# said again what the short answer said, and passed (62% of its words were the short answer's; without "earlier", "work", "found": all). Measured on the 89
+# lines of How shown: it finds three more, all three a repetition (site/build.js holds the same words)
+ADDS_FILLER = set("found find finds finding findings earlier later work works study studies review reviews research researchers says said say report reports reported reporting shows showed shown show suggests suggested suggest according paper papers authors author trial trials data evidence results result also newer older recent recently narrative systematic meta-analysis analysis people".split())
+def news_words(text): return {w for w in content_words(text) if w not in ADDS_FILLER and not re.fullmatch(r"(?:19|20)\d\d", w)}
 def adds_nothing(text, before):
-    """True where four fifths or more of a line's own words (numbers counted) already stand in the short answer or an earlier line (before: their texts)."""
-    mine = content_words(text); have = set().union(*[content_words(b) for b in before]) if before else set()
+    """True where four fifths or more of a line's own words (numbers counted; the words that only say who reported it left out) already stand in the short
+    answer or an earlier line (before: their texts)."""
+    mine = news_words(text); have = set().union(*[news_words(b) for b in before]) if before else set()
+    if any(any(c.isdigit() for c in w) and w not in have for w in mine): return False      # (a number not said before is news: "12 studies of 2,405 people")
     return len(mine) >= 2 and len(mine & have) >= ADDS_NOTHING * len(mine)
 
 
@@ -3792,6 +3799,8 @@ def selftest():
     assert not [w for _, w in rules([{"part": "but", "text": "The colour may vary with concentration, salt or free base form, diluents, or contaminants.", "uses": ["F1"]}], LA) if "vague" in w]
     told = rules([{"part": "short", "text": "Amanita muscaria is a mushroom of the phylum Basidiomycota.", "uses": ["F7"]}], LA); assert any("scientific classification (“phylum”)" in w for _, w in told), told
     assert not [w for _, w in rules([{"part": "short", "text": "Amanita muscaria is a mushroom whose muscimol causes euphoria, altered perception and hallucinations.", "uses": ["F3"]}], LA) if "classification" in w]
+    assert adds_nothing("Earlier work found harmine relaxes blood vessels more than harmaline.", ["Harmaline is two times more toxic than harmine. Harmine relaxes blood vessels more strongly, while harmaline blocks calcium movement in heart cells."])
+    assert not adds_nothing("A 2017 study of healthy adults found the half-life of LSD is 2.6 hours.", ["No. LSD is quickly broken down into inactive parts."])
     assert two_things("What is the difference between harmine and harmaline?") == ("harmine", "harmaline") and two_things("Is harmine the same as harmaline?") == ("harmine", "harmaline") and two_things("Is meth really that different from Adderall?") == ("meth", "Adderall") and two_things("Does LSD stay in your body?") == ()
     assert any("sets two things side by side (harmine and harmaline)" in w for _, w in lead("What is the difference between harmine and harmaline?", [{"part": "short", "text": "Harmine is a beta-carboline found in Syrian rue."}]))
     assert not [w for _, w in lead("What is the difference between harmine and harmaline?", [{"part": "short", "text": "They are close relatives: harmaline is harmine with two more hydrogen atoms."}]) if "side by side" in w]

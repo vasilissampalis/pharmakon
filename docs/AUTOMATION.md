@@ -2323,6 +2323,17 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
       title a link, its year and kind beside it (`live.py`, `found_of`, for the questions people send; the server passes only
       https addresses). It would have shown at once that the twelve papers were on other drugs. And the page no longer says the
       sources "say nothing" where they only do not answer: "none of the papers and official pages found so far answers this yet".
+    - **The question again (12:56 to 13:04 UTC).** Searched by both names, the twelve papers were on harmine and harmaline
+      (among them a 2023 study of "the C3=C4 double bond" of the two, and reviews of Peganum harmala and of the ayahuasca
+      alkaloids). The lane would not have tried it again for days: it noted how MANY sources a question had, and there were twelve
+      again. It now notes which (`sources_key`), and a question whose sources changed is tried at once. Written in 93 seconds
+      from two reviews and published: harmaline is twice as toxic as harmine; harmine relaxes blood vessels more strongly;
+      harmaline blocks calcium movement in heart cells. Its line of How said the vessels again ("Earlier work found harmine
+      relaxes blood vessels more than harmaline") and passed, because "earlier", "work" and "found" counted as news. The words
+      that only say who reported something no longer count (`ADDS_FILLER`, in the lane and the build); a number not said before
+      still does. On the 89 lines of How shown it finds three more, all three repetitions, and hides them. What the two
+      compounds ARE (harmaline is harmine with one double bond less) stood in none of the findings read: the next try reads
+      the 2023 study.
 
 ## The machine lane: what must be true before a machine-written claim is shown
 
