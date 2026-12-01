@@ -137,6 +137,13 @@ co-editor decides and he reviews. Site version and protocol version: `data/site/
   (`ask.py`, `names_of_words`); two things side by side search papers naming both (`papers.py`, `COMPARE`). The lane refuses a placeholder its items fill in
   (`vague`), a scientific classification (`TAXON`), and a two-thing short answer that does not name both (`two_things`); the short answer at once refuses a
   placeholder (`AN_VAGUE`) and drops a sentence said again (`anAgain`). A drug people ask about gets a page the system starts (`data/auto/filing.json`, "new").
+- One big answer made of small checked answers, how it feels first (decision 57, his words of 1 December 2026, 18:48: "people also want to first know how the drugs
+  feel/what their effects are in such cases, what the drugs are and of course some info about their physiological effects"; METHODS §12.2 point 25). A broad
+  question people send (what a drug is, what it does, how two differ) is split BY FIXED RULES (`scripts/auto/facets.py`, never a model) into parts: how it feels,
+  what it is, what it does to the body, its risks (`w_a0035_feel` ...). Each part is answered with every gate; the big one is never written or searched itself
+  (`lane.py`, `turn_of`). The build puts the parts together in that order under the big question (`site/build.js`, `AUTO_FACETS`); never a part alone; an answer
+  people read gives way only once two parts can stand in its place. The short answer at once does the same (`_worker.js`, `anKind`) only once `AN_FACETS.on` is
+  set after its exam has been read (`scripts/editor/parts_exam_request.js`). A line of How that repeats the short answer is hidden even when it is the only one.
 - What Insight takes for THE answer (site 2.22, his words of 18 November 2026, 22:15: "it think it knows but it does not ... we have
   to make this function as accurate as it gets"; `docs/AUTOMATION.md`, decision 33). A program on the reader's device judges it and is
   often wrong (measured: 24 of 40 best matches answer in full): so a part of the Big questions page is never the answer, only a place

@@ -2334,6 +2334,51 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
       still does. On the 89 lines of How shown it finds three more, all three repetitions, and hides them. What the two
       compounds ARE (harmaline is harmine with one double bond less) stood in none of the findings read; the 2023 study that
       says it is among the twelve found, not among the two read.
+57. **One big answer made of small checked answers, how it feels first (1 December 2026, 18:48 Athens; site 2.33).** Of the
+    answer on harmine and harmaline, his words: "this and future instant answers should be fixed. our responses when people ask
+    about what drugs are/what effects they have/what their differences are and everything relevant you can imagine should be
+    written in the format that we could write about their physiological effects like here alright but also give insight into
+    their psychoactive effects. how they feel different also in this instance. people also want to first know how the drugs
+    feel/what their effects are in such cases, what the drugs are and of course some info about their physiological effects.
+    what is the best way this should be designed? because it's like all these are sub-answers into a big answer or like we split
+    the question into more than one questions". The design the editor gave him and built: **a broad question is split into small
+    questions, each answered and checked exactly as now, and the site puts them together under the big question, always in the
+    order people want: how it feels, what it is, what it does to the body, its risks**; each part under its own heading (for two
+    things: "How they feel different", "What they are", "How their effects on the body differ", "How their risks differ"). A part
+    that cannot be answered from sources is left out, never filled in. Why parts, not one longer answer: each part is searched by
+    its own words (papers on what people felt are not the papers on toxicity), each has its own But and its own sources, a part
+    that fails does not take the others with it, and a part can be written again alone.
+    - **The split, by fixed rules** (`scripts/auto/facets.py`, never a model): OUR wording of a question people sent is broad when
+      it asks what a drug is ("What is kratom?"), what it does ("What are the effects of kanna?": no part on what it is) or how two
+      differ ("the difference between", "the same as", "vs", "different from", "compared with"), and every thing it names is a drug
+      the site knows by name. A question about one thing a drug does ("How long does LSD last?", "What does ketamine feel like?")
+      is already one part and is not split. Each part is a listed question of its own (`w_a0035_feel` ...), in our words with six
+      true rewordings, carrying the big question's names, drugs and place in the queue; its research words are the part's own
+      ("subjective effects", "psychoactive effects" ...; "toxicity", "poisoning" ...). `ask.py` splits a broad question the moment
+      it lists it; `facets.py add --sent` split the four already listed: What is Mitragyna javanica?, What are the effects of kanna?,
+      What are Amanita muscaria?, What is the difference between harmine and harmaline? (15 parts).
+    - **The lane** writes each part like any other question, with every gate; the planner and the writer are told that the
+      question is one part of a bigger answer, what the other parts are, and what this one is about (for how it feels: what people
+      experience, from studies in people and official pages, not chemistry, not animals unless nothing in people is given, and then
+      saying so). The big question is never written itself (`turn_of`), nor searched (`papers.py`, `official.py`); asked for by its
+      number, its parts are written. A comparison that says "differ" now searches papers that name both, as "different" did. The
+      waiting page of the person who sent it shows what is done for its parts (the furthest on first) and what was found for them.
+    - **The site** (`site/build.js`, `AUTO_FACETS`) puts the parts the build passed together under the big question, every source
+      once in one list, the label counting them once. A part is never shown on its own. An answer people could already read for
+      the big question gives way only once two of its parts can stand in its place (the harmine and harmaline answer stays until
+      then). On a card the first part's heading stands over the card's own line.
+    - **The repeated line in his screenshot.** The answer's one line of How said again what its short answer said ("Earlier work
+      found harmine relaxes blood vessels more than harmaline"). It was kept by an old rule: an answer always kept its last line.
+      Now a line that says nothing new is not shown even where it is the only one (the record must still hold one); five answers
+      lose such a line (the harmine one, and four whose only lines were repeats or unexplained technical words). Their sources
+      stand beside the short answer and in the list.
+    - **The short answer at once** (`_worker.js`, `anKind`): the same three kinds are read from the question and what the page
+      sends with it (the drug's names; the second drug as a key word); the writer is asked for one sentence on each part the
+      passages speak of, how it feels first, each with its part; code puts the sentences that passed in that order, and the page
+      shows them under the same headings. No gate changes. It stays off (`AN_FACETS.on`) until its exam has been read: 20 broad
+      questions in our own wording, each with what the page would send, two arms (as on the site, and by its parts), every sentence
+      read by a third model and by the editor (`scripts/editor/parts_exam_request.js`, `data/auto/requests/instant-ans-0007.json`).
+    - No gate was loosened; nothing is written that the gates did not pass.
 
 ## The machine lane: what must be true before a machine-written claim is shown
 
