@@ -327,6 +327,7 @@ const AUTO_SHOWN = (() => {
     if (a.status !== "published" || held.has(a.id, a.lane, a.made && a.made.run)) continue;
     if ((+a.lane || 1) < minLane) { older++; continue; }
     if (a.kind === "amounts" && !AUTO_AMOUNTS) { held_amounts++; continue; }
+    let hadHow = 0;   // (2.33) how many lines of How the record holds: an answer needs one, even where none of them is shown (below)
     // (29 November 2026; the senior author, of an answer that said the same clause twice: a line must teach something new) A line of How that repeats eight
     // words or more of the short answer in a row is not shown: the lane now drops such a line itself (scripts/auto/lane.py, rules: SAME_HOW), and this holds
     // the answers it wrote before. The But is not touched here: an answer whose But repeats its short answer is held for the lane to write again.
@@ -352,8 +353,10 @@ const AUTO_SHOWN = (() => {
         const t = pl(p.text), mine = cw(t), have = new Set([sh].concat(shownH.map(q => pl(q.text))).flatMap(x => [...cw(x)])), old = [...mine].filter(w => have.has(w)).length;
         const newNumber = [...mine].some(w => /\d/.test(w) && !have.has(w));   // (a number not said before is news)
         if (jarg(t) || (mine.size >= 2 && old >= 0.8 * mine.size && !newNumber)) again.push(p); else shownH.push(p); }
-      const lines = hows.length;
-      while (again.length && again.length >= lines) again.pop();   // (never the last line: an answer has at least one; the first lines are kept before the later ones)
+      // (2.33; the senior author, 1 December 2026, of the answer on harmine and harmaline, whose one line of How said again what its short answer said: "this and
+      // future instant answers should be fixed") a line that says nothing new is not shown, even where it is the answer's only one: until 2.33 the last line was
+      // always kept. The answer still needs one in its record (the check below), and its sources stand beside its short answer and in its list of sources
+      hadHow = hows.length;
       if (again.length) { a.parts = a.parts.filter(p => !again.includes(p)); howAgain += again.length; } }
     const part = k => (a.parts || []).filter(p => p.part === k || (k === "how" && /^how\d+$/.test(p.part))).map(p => String(p.text || "").trim()).filter(Boolean);
     // a source's reference: a paper's Crossref record (it has a DOI), or an official page's own (a web page with its body's name and its https address)
@@ -366,7 +369,7 @@ const AUTO_SHOWN = (() => {
     const classLine = LINES ? ((Object.values(LINES.first).find(v => v.drugs.some(d => (a.drugs || []).includes(d))) || {}).text || "") : "";
     let why = !/^au_[a-z0-9_]+$/.test(a.id || "") || a.id + ".json" !== f ? "its name" : !a.question || !short || !but ? "a part is missing" : !refs.length || refs.length !== (a.sources || []).length ? "a source without its reference"
       : from.papers + from.summaries + from.official !== refs.length ? "its count of sources" : "";
-    if (!why && !amounts) why = !how.length ? "a part is missing" : first ? "a line only an answer about amounts may carry" : [short, but].concat(how).some(t => bad.test(t)) ? "an amount, advice or a quotation in its text" : (a.parts || []).some(p => !(p.rests_on || []).length) ? "a sentence that rests on nothing" : "";
+    if (!why && !amounts) why = !hadHow ? "a part is missing" : first ? "a line only an answer about amounts may carry" : [short, but].concat(how).some(t => bad.test(t)) ? "an amount, advice or a quotation in its text" : (a.parts || []).some(p => !(p.rests_on || []).length) ? "a sentence that rests on nothing" : "";
     if (!why && amounts) why = !LINES ? "the lines the code writes are missing" : short !== LINES.amounts || !(but === LINES.amounts_but || (guidance && but === LINES.amounts_but_guidance)) || first !== classLine ? "a line that is not the code's own" : !rows.length ? "no amount"
       : rows.some(r => !r.who || !r.what || !r.quote || r.quote.split(/\s+/).length > 15 || !AMT.test(r.quote) || !flat(r.on).includes(flat(r.quote)) || !refs.some(x => x.id === r.ref) || /["“”]/.test(r.who + r.what + r.quote) || AMT.test(r.who + " " + r.what) || timing.test(r.who + " " + r.what + " " + r.quote)) ? "an amount that is not in its source's own words, or too long, or with a time between uses"
       : rows.some(r => perKg.test(r.quote) || oddSigns.test(r.quote)) ? "an amount for each kilogram of body weight, or a notation that is not plain words" : "";
@@ -409,7 +412,8 @@ const AUTO_SHOWN = (() => {
     else if (!drugs.length && GEN_HOMES[home]) page = GEN_HOMES[home];
     const et = TOPICS[a.id], topic = et && et.page === page && typeof et.topic === "string" && /^[A-Za-z][A-Za-z0-9 ,'’()-]{1,58}$/.test(et.topic) && !amounts ? et.topic : "";
     if (et && !topic) console.error("WARNING: data/auto/topics.json: " + a.id + " names " + et.page + " / " + et.topic + ", but the answer is on " + page + (amounts ? " (and is about amounts)" : ""));
-    out.push(Object.assign({ id: a.id, q: a.question, ways: a.ways || [], short: pShort, but: pBut, how: amounts ? [] : pHow, howq, src, refs: refs.map(r => { const c = chipOf(r); return c ? Object.assign({}, r, { chip: c }) : r; }), from, made: (a.made || {}).on || "", complete: a.complete === true, wanted: (a.wanted || []).length, drugs, page, risk: typeof a.stakes === "string" && /^[a-z ,-]{3,40}$/.test(a.stakes) ? a.stakes : "" },   // (2.21, lane 19) risk: the answer is about dying, overdose, mixing, pregnancy or children: the page puts the way to the emergency numbers under it
+    out.push(Object.assign({ id: a.id, q: a.question, ways: a.ways || [], short: pShort, but: pBut, how: amounts ? [] : pHow, howq, src, refs: refs.map(r => { const c = chipOf(r); return c ? Object.assign({}, r, { chip: c }) : r; }), from, made: (a.made || {}).on || "", complete: a.complete === true, wanted: (a.wanted || []).length, drugs, page, risk: typeof a.stakes === "string" && /^[a-z ,-]{3,40}$/.test(a.stakes) ? a.stakes : "",   // (2.21, lane 19) risk: the answer is about dying, overdose, mixing, pregnancy or children: the page puts the way to the emergency numbers under it
+        reads: Object.fromEntries((a.sources || []).filter(x => x.ref && x.ref.id).map(x => [x.ref.id, x.read === "page" ? "p" : x.read === "summary" ? "s" : "f"])) },   // (2.33) how each source was read: for an answer put together from parts (AUTO_FACETS); not given to the page
       amounts ? { kind: "amounts", first, rows: rows.map(r => ({ who: r.who, what: r.what, quote: r.quote, ref: r.ref, read: r.read })) } : {}, topic ? { topic } : {}));
   }
   if (left.length) console.error("WARNING: machine-lane answers left out of the site: " + left.join("; "));
@@ -419,6 +423,47 @@ const AUTO_SHOWN = (() => {
   if (plainAll) console.log("machine lane: " + plainN + " of " + plainAll + " of their sentences are shown without their source named in the text" + (howAgain ? "; " + howAgain + " line(s) of How not shown (they repeat the short answer, add nothing to it, rest only on what kind of source it is, or carry a technical word not explained)" : "") + " (site/plain.js); every line has its sources as links beside it");
   if (Object.keys(startedPages).length) console.log("machine lane: " + Object.keys(startedPages).length + " pages started by the system are shown: " + Object.values(startedPages).join("; "));
   return out;
+})();
+/* AUTO_FACETS (2.33, 1 December 2026; docs/AUTOMATION.md, decision 57). The senior author, 18:48, of the answer on harmine and harmaline: "people also want to
+   first know how the drugs feel/what their effects are in such cases, what the drugs are and of course some info about their physiological effects ... it's like
+   all these are sub-answers into a big answer". A broad question people sent (what a drug is, what it does, how two differ) is split by fixed rules into its
+   parts (scripts/auto/facets.py): how it feels, what it is, what it does to the body, its risks. The lane answers each part as a question of its own, with every
+   gate, and the build above passes each as it passes every answer. Here the parts that are shown are put together under the big question, always in that
+   order, each under its heading, with every source once in one list (secs: [{f, h, short, but, how, src, howq}]). Nothing is written here. A part is never
+   shown on its own; an answer people could already read for the big question gives way only once two parts (or all, where there are fewer) can stand in its
+   place. The word for a big question with no part shown yet is its furthest part's (AUTO_STATE). */
+const AUTO_FACETS = (() => {
+  const rj = f => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, f), "utf8")); } catch (e) { return null; } };
+  const listed = [].concat(((rj("data/site/wanted.json") || {}).items) || [], ((rj("data/auto/wanted-auto.json") || {}).items) || []).filter(w => w && /^w_[a-z0-9_]{1,40}$/.test(String(w.id)));
+  const byId = Object.fromEntries(listed.map(w => [w.id, w])), ORDER = ["feel", "what", "body", "risk"], BIG = ["trying", "rereading", "new", "editor", "tried", "nofind", "nosource"];
+  const HEAD = { feel: "How it feels", what: "What it is", body: "What it does to the body", risk: "Risks" }, HEAD_TWO = { feel: "How they feel different", what: "What they are", body: "How their effects on the body differ", risk: "How their risks differ" };
+  const parts = new Set(), made = [], waits = [];
+  for (const big of listed) {
+    const ps = (Array.isArray(big.parts) ? big.parts : []).map(id => byId[id]).filter(x => x && x.of === big.id && ORDER.includes(x.facet)).sort((x, y) => ORDER.indexOf(x.facet) - ORDER.indexOf(y.facet));
+    if (!ps.length) continue; ps.forEach(x => parts.add(x.id));
+    const shown = ps.map(x => [x, AUTO_SHOWN.find(a => a.id === "au_" + x.id)]).filter(([, a]) => a && a.kind !== "amounts" && a.src);
+    const own = AUTO_SHOWN.find(a => a.id === "au_" + big.id);
+    if (!shown.length || (own && shown.length < Math.min(2, ps.length))) {
+      if (shown.length) waits.push(big.id);
+      if (!own) { const words = ps.map(x => AUTO_STATE[x.id]).filter(Boolean), w = BIG.find(k => words.includes(k)); if (w) AUTO_STATE[big.id] = w; }
+      continue; }
+    const refs = [], at = new Map(), reads = {};
+    for (const [, a] of shown) a.refs.forEach(r => { if (!at.has(r.id)) { at.set(r.id, refs.length); refs.push(r); reads[r.id] = (a.reads || {})[r.id] || (r.type === "webpage" ? "p" : "f"); } });
+    const re = (a, l) => (Array.isArray(l) ? l : []).map(e => [at.get((a.refs[e[0]] || {}).id), e[1]]).filter(e => Number.isInteger(e[0]));
+    const secs = shown.map(([x, a]) => Object.assign({ f: x.facet, h: (x.split === "two" ? HEAD_TWO : HEAD)[x.facet], short: a.short, but: a.but, how: a.how, src: { s: re(a, a.src.s), b: re(a, a.src.b), h: (a.src.h || []).map(l => re(a, l)) } },
+      (a.howq || []).some(Boolean) ? { howq: a.howq } : {}));
+    const n = k => Object.values(reads).filter(x => x === k).length, home = own || shown[0][1];
+    const whole = { id: "au_" + big.id, q: String(big.q), ways: [...new Set((big.ways || []).concat(shown.map(([x]) => x.q)))], short: secs[0].short, but: secs[0].but, how: [], howq: [], src: { s: secs[0].src.s, b: secs[0].src.b, h: [] },
+      refs, from: { papers: n("f"), summaries: n("s"), official: n("p") }, made: shown.map(([, a]) => a.made).sort().pop() || "", complete: shown.length === ps.length && shown.every(([, a]) => a.complete),
+      wanted: shown.reduce((x, [, a]) => x + (a.wanted || 0), 0), drugs: [...new Set(shown.flatMap(([, a]) => a.drugs))], page: home.page, risk: ((shown.find(([, a]) => a.risk) || [])[1] || {}).risk || "", secs };
+    if (own && own.topic) whole.topic = own.topic;
+    for (let i = AUTO_SHOWN.length - 1; i >= 0; i--) if (AUTO_SHOWN[i] === own || shown.some(([, a]) => a === AUTO_SHOWN[i])) AUTO_SHOWN.splice(i, 1);
+    AUTO_SHOWN.push(whole); delete AUTO_STATE[big.id]; made.push(big.id + " (" + secs.map(x => x.f).join(", ") + ")");
+  }
+  for (let i = AUTO_SHOWN.length - 1; i >= 0; i--) if (parts.has(AUTO_SHOWN[i].id.replace(/^au_/, ""))) AUTO_SHOWN.splice(i, 1);   // (a part is never shown on its own)
+  if (made.length) console.log("machine lane: " + made.length + " big questions put together from their parts, how it feels first: " + made.join("; "));
+  if (waits.length) console.log("machine lane: " + waits.length + " big questions keep the answer people could read until two of their parts can stand in its place: " + waits.join(", "));
+  return { parts };
 })();
 // (2.12; the senior author, 17 November 2026, of kanna and Mitragyna javanica: "our ai has to create this pages in a perfect coherent
 // format to the rest of the website (and find pictures for them ... if the pictures have not been verified and the ai is uncertain
@@ -466,7 +511,7 @@ const AUTO_SHELL = {}, AUTO_PICS = {}, AUTO_NAMES = {}, AUTO_FORMS = {};
   for (const e of Object.values(learned)) { const slug = e && e.drug === true && e.source === "gbif" && /^\d+$/.test(String(e.id || "")) && (e.kind === "plant" || e.kind === "fungus") ? pageSlug(e.name) : "";
     if (slug && !science[slug]) science[slug] = [{ name: String(e.name), kind: e.kind, gbif: +e.id }]; }
   for (const [name, v] of Object.entries(((rj("data", "auto", "pages.json") || {}).pages) || {})) {
-    const slug = pageSlug(name), asked = ((v || {}).listed || []).filter(id => wq[id]).map(id => ({ id, q: wq[id], answer: shown.has("au_" + id) ? "au_" + id : null }));
+    const slug = pageSlug(name), asked = ((v || {}).listed || []).filter(id => wq[id] && !AUTO_FACETS.parts.has(id)).map(id => ({ id, q: wq[id], answer: shown.has("au_" + id) ? "au_" + id : null }));   // (2.33) a part of a big question is asked with it
     if (!asked.length && !startedPages[slug]) continue;                    // a page is started because people ask
     AUTO_SHELL[slug] = { name, science: science[slug] || [], asked }; if (!startedPages[slug]) startedPages[slug] = name; if (pics[slug]) AUTO_PICS[slug] = pics[slug]; }
   const filing = rj("data", "auto", "filing.json") || {}, lead = (n, slug) => { const k = String(n).toLowerCase().replace(/\s+/g, " ").trim(); if (k.length >= 3 && slug && startedPages[slug] && !AUTO_NAMES[k]) AUTO_NAMES[k] = slug; };
@@ -535,7 +580,7 @@ const AUTO_QUICK = {};
   for (const [id, e] of Object.entries(((rj("data", "auto", "quick", "quick.json") || {}).made) || {})) {
     if (!e || typeof e !== "object" || !e.a) continue;
     if (e.hold) { held++; continue; } if (!day.test(e.read || "")) { waits++; continue; }
-    if (!listed.has(id) || shownIds.has("au_" + id) || !day.test(e.on || "")) { left++; continue; }
+    if (!listed.has(id) || shownIds.has("au_" + id) || AUTO_FACETS.parts.has(id) || !day.test(e.on || "")) { left++; continue; }   // (2.33: a part of a big question is answered within it)
     const a = e.a, refs = Array.isArray(a.refs) ? a.refs : [], lines = Array.isArray(a.lines) ? a.lines : [];
     const okRef = r => r && (r.k === "page" ? str(r.chip, 40) && officialUrl(r.u) && /^https:\/\/[^\s"'<>]+$/.test(String(r.u)) : r.k === "paper" && str(r.t, 400) && (/^10\.\d{4,9}\/[^\s"<>]{1,200}$/.test(String(r.doi || "")) || /^\d{1,9}$/.test(String(r.pmid || ""))));
     const okLine = l => l && str(l.t, 400) && Number.isInteger(l.r) && l.r >= 0 && l.r < refs.length && !never.test(l.t) && (l.q === undefined || (typeof l.q === "string" && l.q.replace(/…$/, "").split(/\s+/).filter(Boolean).length <= 15));
@@ -552,7 +597,7 @@ const QUICK_HELD = [];
 { let d = null; try { d = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "auto", "instant", "shown.json"), "utf8")); } catch (e) { d = null; }
   for (const [k, v] of Object.entries((d && d.shown) || {})) { const m = /^an:\d{4}-\d{2}-\d{2}:([0-9a-f]{20})$/.exec(k); if (m && v && typeof v.wrong === "string" && v.wrong.trim()) QUICK_HELD.push(m[1]); }
   QUICK_HELD.sort(); console.log("answers written at once: " + Object.keys((d && d.shown) || {}).length + " kept for the editor's reading, " + QUICK_HELD.length + " held (never given again)"); }
-const AUTO_OBJ = Object.fromEntries(AUTO_SHOWN.map(a => [a.id, Object.assign({ q: a.q, short: a.short, but: a.but, how: a.how, howq: a.howq.some(Boolean) ? a.howq : undefined, src: a.src || undefined, refs: a.refs, from: a.from, made: a.made, complete: a.complete, wanted: a.wanted, drugs: a.drugs, page: a.page }, a.risk ? { risk: a.risk } : {}, a.kind ? { kind: a.kind, first: a.first, rows: a.rows } : {}, a.topic ? { topic: a.topic } : {})]));
+const AUTO_OBJ = Object.fromEntries(AUTO_SHOWN.map(a => [a.id, Object.assign({ q: a.q, short: a.short, but: a.but, how: a.how, howq: a.howq.some(Boolean) ? a.howq : undefined, src: a.src || undefined, refs: a.refs, from: a.from, made: a.made, complete: a.complete, wanted: a.wanted, drugs: a.drugs, page: a.page }, a.risk ? { risk: a.risk } : {}, a.kind ? { kind: a.kind, first: a.first, rows: a.rows } : {}, a.topic ? { topic: a.topic } : {}, a.secs ? { secs: a.secs } : {})]));   // (2.33) secs: a big question's parts (AUTO_FACETS)
 const data2 = data + "\nconst OFFICIAL = " + JSON.stringify(OFFICIAL) + ";\nconst AUTO = " + JSON.stringify(AUTO_OBJ) +
   ";\nconst AUTO_STATE = " + JSON.stringify(AUTO_STATE) + ";\nconst AUTO_PAGES = " + JSON.stringify(startedPages) + ";\nconst AUTO_SHELL = " + JSON.stringify(AUTO_SHELL) + ";\nconst AUTO_QUICK = " + JSON.stringify(AUTO_QUICK) + ";\nconst QUICK_HELD = " + JSON.stringify(QUICK_HELD) + ";\nconst AUTO_PICS = " + JSON.stringify(AUTO_PICS) + ";\nconst AUTO_FORMS = " + JSON.stringify(AUTO_FORMS) + ";\nconst AUTO_NAMES = " + JSON.stringify(AUTO_NAMES) + ";\nconst AUTO_LOOP = " + JSON.stringify(AUTO_LOOP) + ";\nconst SITE_BUILD = " + JSON.stringify(SITE_BUILD) + ";\nconst SITE_VERSION = " + JSON.stringify(VERSION.site) + ";\nconst PROTOCOL_VERSION = " + JSON.stringify(VERSION.protocol) + ";";
 const js = [data2, src("app.core.js"), src("app.simple.js"), src("app.views.js"), src("app.insight.js")].join("\n\n");

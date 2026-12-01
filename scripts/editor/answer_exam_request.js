@@ -22,7 +22,7 @@ const pending = Object.keys(state).filter(k => state[k].status === "none" && W[k
   // (decision 52) "ahead": every question on our list that the built page shows no answer for, in the list's own wording: for the short answers written ahead
   if (many === "ahead") {
     const have = new Set(await p.evaluate(() => (typeof AUTO === "object" && AUTO ? Object.keys(AUTO) : [])));
-    for (const id of Object.keys(W)) { if (have.has("au_" + id) || have.has(id)) continue; const r = await askQ(W[id].q); if (!r.terms || r.terms.t || !r.open) { left.push(id); continue; } qs.push({ id, q: W[id].q, names: r.terms.names, words: r.terms.words, also: r.terms.also || [], off: r.off }); }
+    for (const id of Object.keys(W)) { if (have.has("au_" + id) || have.has(id) || W[id].of) continue;   // (decision 57: a part of a big question is answered within it) const r = await askQ(W[id].q); if (!r.terms || r.terms.t || !r.open) { left.push(id); continue; } qs.push({ id, q: W[id].q, names: r.terms.names, words: r.terms.words, also: r.terms.also || [], off: r.off }); }
     await b.close();
     fs.writeFileSync(out, JSON.stringify({ mode: "ahead", _note: "Short answers written ahead for the questions on our own list that have no answer shown (docs/AUTOMATION.md, decision 52): our own wording, with what a reader's page would send for each. What is written is read by the editor before any of it is shown.", max_usd: 0.25, questions: qs }, null, 1));
     console.log(qs.length + " listed questions with no answer shown written to " + out + " (" + qs.filter(q => q.off.length).length + " with official pages); left out (nothing is looked up for them, by title only, or not open): " + left.length);

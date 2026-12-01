@@ -1986,6 +1986,10 @@ function liveAnswerOk(a) {
   // (2.29) each line's sources: [which reference, marks], nothing else
   const chipsOk = l => arr(l) && l.every(e => arr(e) && e.length === 2 && Number.isInteger(e[0]) && e[0] >= 0 && e[0] < a.refs.length && typeof e[1] === "string" && /^[a-z]{0,4}$/.test(e[1]));
   if (a.src !== undefined && a.src !== null && !(typeof a.src === "object" && chipsOk(a.src.s) && chipsOk(a.src.b) && arr(a.src.h) && a.src.h.every(chipsOk))) return false;
+  // (2.33, decision 57) a big question's parts: each with its heading, short answer, But, lines and their sources, in the shape the build gives (AUTO_FACETS)
+  const hqOk = l => l === undefined || (arr(l) && l.every(h => h === null || (h && str(h.q) && str(h.ref))));
+  if (a.secs !== undefined && !(arr(a.secs) && a.secs.length >= 1 && a.secs.length <= 4 && a.secs.every(x => x && typeof x === "object" && /^(?:feel|what|body|risk)$/.test(x.f) && str(x.h) && x.h.length <= 60 && str(x.short) && str(x.but) &&
+    arr(x.how) && x.how.every(t => typeof t === "string") && x.src && typeof x.src === "object" && chipsOk(x.src.s) && chipsOk(x.src.b) && arr(x.src.h) && x.src.h.every(chipsOk) && hqOk(x.howq)))) return false;
   if (!a.refs.every(r => r.chip === undefined || (typeof r.chip === "string" && r.chip.length <= 40))) return false;
   if (a.kind === "amounts" && !(arr(a.rows) && a.rows.every(r => r && str(r.who) && str(r.what) && str(r.quote) && str(r.ref)))) return false;
   return a.kind === undefined || a.kind === "amounts";
@@ -2962,12 +2966,24 @@ function autoBodyHtml(id, card) {
     '<ul class="auto-rows">' + a.rows.map(r => { const ref = a.refs.find(x => x.id === r.ref);
       return '<li class="ar"><span class="ar-who">' + esc(r.who) + "; " + esc(r.what) + '.</span> <q class="ar-q">' + esc(r.quote) + '</q> <span class="ar-src">' + (ref ? esc(inTextLabel(ref, a.refs)) : "") + (r.read === "summary" ? ", read in summary only" : "") + "</span></li>"; }).join("") + "</ul>" + tail;
   const head = a.from && a.from.official ? "What the sources found" : "What the research found";
+  const ownOf = hqs => (hqs || []).map(hq => { const ref = hq && a.refs.find(x => x.id === hq.ref); return hq && ref ? "<li><q>" + esc(hq.q) + '</q> <span class="how-src">' + esc(inTextLabel(ref, a.refs)) + "</span></li>" : ""; }).join("");
+  const ownBox = own => own ? '<details class="how-own"><summary>The sources’ own words</summary><ul class="how-ownl">' + own + "</ul></details>" : "";
+  /* (2.33, decision 57; the senior author, 1 December 2026: "people also want to first know how the drugs feel/what their effects are in such cases, what the drugs
+     are and of course some info about their physiological effects ... it's like all these are sub-answers into a big answer") A big question put together from
+     its parts (site/build.js, AUTO_FACETS): each part under its heading, how it feels first, each with its own But and what the research found; every source once,
+     in one list. As a card, the first part's short answer is the card's own line, so the first part opens with its But. */
+  if (Array.isArray(a.secs) && a.secs.length) {
+    const body = a.secs.map((x, i) => { const sx = x.src || {}, how = (x.how || []).length ? '<ul class="ask-howl">' + x.how.map((t, j) => "<li>" + esc(t) + autoChips(a, (sx.h || [])[j]) + "</li>").join("") + "</ul>" : "", first = card && i === 0;
+      return '<section class="auto-part">' + (first ? "" : '<h3 class="auto-ph">' + esc(x.h) + '</h3><p class="ask-short">' + esc(x.short) + autoChips(a, sx.s) + "</p>") +
+        '<p class="ask-but"><b>But</b> ' + esc(String(x.but).replace(/^but[,:]?\s+/i, "")) + autoChips(a, sx.b) + "</p>" + (how ? '<details class="ask-how"><summary>' + head + "</summary>" + how + "</details>" : "") + "</section>"; }).join("");
+    return body + ownBox(ownOf(a.secs.flatMap(x => x.howq || []))) + tail;
+  }
   const list = '<ul class="ask-howl">' + a.how.map((t, i) => "<li>" + esc(t) + autoChips(a, (sc.h || [])[i]) + "</li>").join("") + "</ul>";
   // (2.7.1, 2.29) each source's own words for a line, 15 at most, so that what the system wrote can be compared with what the source says: folded under the list
-  const own = (a.howq || []).map(hq => { const ref = hq && a.refs.find(x => x.id === hq.ref); return hq && ref ? "<li><q>" + esc(hq.q) + '</q> <span class="how-src">' + esc(inTextLabel(ref, a.refs)) + "</span></li>" : ""; }).join("");
+  // (2.33) where no line of How is shown (each said again what the short answer says), there is no list: the sources stand beside the short answer and below
   return (card ? "" : '<p class="ask-short">' + esc(a.short) + autoChips(a, sc.s) + "</p>") + '<p class="ask-but"><b>But</b> ' + esc(a.but.replace(/^but[,:]?\s+/i, "")) + autoChips(a, sc.b) + "</p>" +
-    (card ? '<div class="ask-how"><p class="ask-howk">' + head + "</p>" + list + "</div>" : '<details class="ask-how" open><summary>' + head + "</summary>" + list + "</details>") +
-    (own ? '<details class="how-own"><summary>The sources’ own words</summary><ul class="how-ownl">' + own + "</ul></details>" : "") + tail;
+    (!a.how.length ? "" : card ? '<div class="ask-how"><p class="ask-howk">' + head + "</p>" + list + "</div>" : '<details class="ask-how" open><summary>' + head + "</summary>" + list + "</details>") +
+    ownBox(ownOf(a.howq)) + tail;
 }
 /* (2.27; the senior author, 20 November 2026, 00:51: "our ai should enrichen the drug page menus and all the other sections of the site with new information it
    answers instantly and endlessly. it should categorize the answers to sections of the menu or create new sections") Where each answer the system wrote for a
@@ -2985,7 +3001,9 @@ function autoPlaced(page, items) {
 // ("Drafted automatically from ..."), with no bars, since nobody has rated it
 function autoAnsHtml(id, q, pre) {
   const a = AUTO[id];
-  return '<details class="ask ask-auto' + (wasSeen(id) ? " seen" : "") + '" id="' + (pre || "ask-") + id + '" data-cid="' + id + '"><summary><span class="ask-h"><span class="ask-q">' + esc(q || a.q) + '</span><span class="ask-s">' + esc(a.short) + '</span><span class="ask-m auto-m">Drafted automatically</span></span>' +
+  // (2.33) a big question put together from its parts: its card's line is its first part's short answer, under that part's heading
+  const lead = Array.isArray(a.secs) && a.secs.length ? '<span class="auto-ph auto-ph-in">' + esc(a.secs[0].h) + "</span>" : "";
+  return '<details class="ask ask-auto' + (wasSeen(id) ? " seen" : "") + '" id="' + (pre || "ask-") + id + '" data-cid="' + id + '"><summary><span class="ask-h"><span class="ask-q">' + esc(q || a.q) + '</span><span class="ask-s">' + lead + esc(a.short) + '</span><span class="ask-m auto-m">Drafted automatically</span></span>' +
     '<span class="ask-seen" title="You have read this">' + icon("check") + '</span><span class="ask-i" aria-hidden="true"></span></summary><div class="ask-a">' + autoBodyHtml(id, true) + "</div></details>";   // (the short answer is the card's own, as on a checked card)
 }
 function autoRowHtml(x, best) {
