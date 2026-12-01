@@ -132,6 +132,11 @@ co-editor decides and he reviews. Site version and protocol version: `data/site/
   `rest_of`). A model becomes a writer only after a trial shows more answers passing AND reading better, every sentence read. An answer the editor holds
   (`read_shown.py --wrong`) is never shown again (`data/quick-held.json`). "Limited evidence." / "Not certain." under a short answer: fixed rules
   (`quickSure`), never a model. Measure before and after a change: `scripts/editor/metrics.py`.
+- Specific, said once, and the right papers (decision 56, his words of 1 December 2026, 14:07: "no repetitiveness and 100% specificity ... we have to write
+  everything the user wants to know immediately"). A listed question with no drug and no name is searched by the words of our wording the model does not know
+  (`ask.py`, `names_of_words`); two things side by side search papers naming both (`papers.py`, `COMPARE`). The lane refuses a placeholder its items fill in
+  (`vague`), a scientific classification (`TAXON`), and a two-thing short answer that does not name both (`two_things`); the short answer at once refuses a
+  placeholder (`AN_VAGUE`) and drops a sentence said again (`anAgain`). A drug people ask about gets a page the system starts (`data/auto/filing.json`, "new").
 - What Insight takes for THE answer (site 2.22, his words of 18 November 2026, 22:15: "it think it knows but it does not ... we have
   to make this function as accurate as it gets"; `docs/AUTOMATION.md`, decision 33). A program on the reader's device judges it and is
   often wrong (measured: 24 of 40 best matches answer in full): so a part of the Big questions page is never the answer, only a place

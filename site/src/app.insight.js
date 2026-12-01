@@ -2016,6 +2016,8 @@ function liveApply(j) {
       if (o.n && typeof o.n === "object") lv.n = [+o.n.papers || 0, +o.n.pages || 0];
       if (o.working) lv.working = 1;
       if (Array.isArray(o.terms) && o.terms.length) lv.terms = o.terms.filter(x => typeof x === "string").slice(0, 6).map(x => x.slice(0, 60));
+      // (2.32.2) what was found, to be opened ("Found 12 papers it can read"): title, year, kind, an https address
+      if (Array.isArray(o.found)) { const f = o.found.filter(x => Array.isArray(x) && x.length === 4 && typeof x[0] === "string" && x[0] && /^https:\/\/[^\s"'<>]+$/.test(String(x[3]))).slice(0, 18).map(x => [x[0].slice(0, 200), String(x[1] || "").slice(0, 4), String(x[2] || "").slice(0, 48), String(x[3]).slice(0, 300)]); if (f.length) lv.found = f; }
       if (j.room === false && typeof j.room_at === "string") lv.room = j.room_at.slice(0, 25);
       if (lv.st === "answered" && typeof o.aid === "string" && /^au_[a-z0-9_]{1,44}$/.test(o.aid)) {
         if (!isAuto(o.aid) && liveAnswerOk(o.ans)) AUTO[o.aid] = Object.assign({}, o.ans, { live: 1 });   // the answer itself, in the form the build gives every such answer: shown before the site's next publishing
@@ -2092,10 +2094,12 @@ function liveHtml(it) {
   if (!lv.our) steps.push(["now", "Reading your question now."]);   // (2.26.2) the run reads the questions the page sent first of all (auto.yml); no time is promised
   else {
     steps.push(["done", "Read as: <q>" + esc(lv.our) + "</q>"]);
-    if (found) steps.push(["done", "Found " + [n[0] ? liveCount(n[0], "paper") + " it can read" : "", n[1] ? liveCount(n[1], "official page") : ""].filter(Boolean).join(" and ")]);
+    if (found) { const said = "Found " + [n[0] ? liveCount(n[0], "paper") + " it can read" : "", n[1] ? liveCount(n[1], "official page") : ""].filter(Boolean).join(" and ");
+      // (2.32.2; the senior author, 1 December 2026, 14:08: "i would like to click on and see the 12 papers it found ... with as much less visual clutter as possible") one tap opens the list: each title a link, its year and kind beside it
+      steps.push(["done", lv.found && lv.found.length ? '<details class="lv-found"><summary>' + esc(said) + '</summary><ol class="lv-fl">' + lv.found.map(f => '<li><a href="' + esc(f[3]) + '" target="_blank" rel="noopener">' + esc(f[0]) + '</a><span class="lv-fm">' + esc([f[1], f[2]].filter(Boolean).join(" \u00b7 ")) + "</span></li>").join("") + "</ol></details>" : esc(said)]); }
     else if (lv.st === "new") steps.push(["now", "Looking for papers and official pages"]);
     if (lv.st === "nosource") steps.push(["end", "Searched: nothing that can be read is published on this yet. It is looked for again as new papers come out."]);
-    else if (lv.st === "nofind" && !lv.working) steps.push(["end", "Searched: the papers and official pages found so far say nothing on this yet. It is looked at again as new ones come out, and tried again another day."]);
+    else if (lv.st === "nofind" && !lv.working) steps.push(["end", "Searched: none of the papers and official pages found so far answers this yet. It is looked at again as new ones come out, and tried again another day."]);
     else if (lv.st === "rereading" && !lv.working) steps.push(["now", "Some sources could not be read in time. Reading them again."]);
     else if (lv.st === "editor") steps.push(["end", "An answer is written. It is one of the few kinds that a person reads before it is shown."]);
     else if (lv.st === "tried") steps.push(["end", "No answer has passed the checks yet. It is tried again another day."]);
@@ -2125,7 +2129,7 @@ function youHtml(list, hist) {
     if (it.lv && it.lv.working) return "Being written now";
     if (s === "found") return "Sources found. Writing is next";
     if (s === "check") return "Written. One more check to pass";
-    return s === "editor" || s === "person" ? "Written. An editor reads this kind first" : s === "nosource" ? "Searched. Nothing we can read is published on it yet" : s === "nofind" ? "Searched. What is published says nothing on it yet" : s === "trying" || s === "rereading" ? "Being answered" : s === "tried" ? "No answer passed the checks yet. Trying again" : s === "new" ? "In line. Not tried yet" : ""; };
+    return s === "editor" || s === "person" ? "Written. An editor reads this kind first" : s === "nosource" ? "Searched. Nothing we can read is published on it yet" : s === "nofind" ? "Searched. Nothing found answers it yet" : s === "trying" || s === "rereading" ? "Being answered" : s === "tried" ? "No answer passed the checks yet. Trying again" : s === "new" ? "In line. Not tried yet" : ""; };
   // (2.9; the senior author, 17 November, of his two sent questions: "i cannot click on them to see the answer") a question that waits can be opened too:
   // it is asked again in the box, which shows what the site has on it so far
   // (2.32) a short answer written at once for it, kept on this device until the full answer is written: folded under the question

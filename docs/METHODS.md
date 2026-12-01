@@ -1,10 +1,10 @@
 # Editorial Protocol (Methods)
 
-**Version:** 0.6.7
+**Version:** 0.6.8
 **Status:** Version 0.1.0 was written on 2026-10-14, before any monograph content. Every later change is logged in the Changelog at the end of this document with its date and reason, and is never applied retroactively without a note on the affected pages; versions 0.2.0–0.2.4 were adopted before any claim was signed off by the senior author. Changes marked "for the senior author's confirmation" stand until he confirms or reverses them.
 **Senior author:** Vasilis Sampalis, MSc (clinical neuropsychologist)
 **AI co-editor:** Claude (Anthropic), first-pass extraction, appraisal and drafting under the senior author's review
-**Last revised:** 2026-12-01 (v0.6.7)
+**Last revised:** 2026-12-01 (v0.6.8)
 
 ---
 
@@ -479,6 +479,7 @@ At the senior author's instruction of 15 November 2026 the site also publishes a
 
 ## Changelog
 
+- **0.6.8 (2026-12-01)** — At the senior author's instruction (1 December 2026, 14:07 and 14:15; `docs/AUTOMATION.md`, decision 56; site 2.32.2): §12.2, point 24, continued. A question naming a drug the site does not know is searched by that name (the words of our wording the model does not know); a question setting two things side by side searches papers that name both, and its short answer names both and says how they differ. What the system writes is refused where it uses a placeholder its sources fill in, or gives a scientific classification in place of what a drug is; a short answer at once leaves out a sentence that says again what an earlier one said. Harmine and harmaline get a page the system starts. No gate was loosened.
 - **0.6.7 (2026-12-01)** — At the senior author's instruction (1 December 2026, 12:30; `docs/AUTOMATION.md`, decision 55; site 2.32.0): §12.2, point 24. The money split ($3 for the short answer at once on a key of its own, $7 for the background lane, tests in a pot of their own, people's questions before the lane's own list, the website's share of the credit kept); no paying for tries that keep failing for the same reason; a writer changes only after a trial (none did); short answers kept a week, and with a reader's sent question until its fuller answer; an answer the editor holds is never shown again; "Limited evidence." and "Not certain." by fixed rules; the day counts and the measures before and after. No gate was loosened.
 - **0.1.0 (2026-10-14)** — Initial pre-registration draft.
 - **0.2.0 (2026-10-15)** — Before any claim left draft: (1) verbatim evidence excerpts replaced by **evidence anchors** (page, locator, extracted data in the editors' words; quotations limited to 15 words and one per claim) for copyright reasons and because numbers at a location are what get verified (§4.5, §6.2); (2) the two-reader rule became a **three-reader rule** with an independent AI second reader before the senior author (§5.5), and study cards now record what was read and any reporting issues found; (3) PubMed Central full texts read through the browser are accepted as full-text sources alongside PDFs (§12.1); (4) verification statuses `ai-anchored` and `anchor-verified` replace `excerpt-verified` (§12). No published content existed, so nothing was changed retroactively.

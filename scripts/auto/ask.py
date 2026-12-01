@@ -92,6 +92,33 @@ def copied(way, texts):
     return False
 
 
+# (1 December 2026) A drug the site has no name for yet. The senior author asked "is harmine the same as harmaline?": the wording kept both names, but the item
+# had no drug and no name, so the finder searched for "illicit drugs" AND "beta-carbolines", "psychotropic substances" ... and read twelve papers on kratom,
+# ayahuasca and ibogaine; none said anything on the question, and the reader was told so after eight minutes. Now the words of OUR wording that the model does
+# not know (the page's own rule for a name it does not know: build_index.unknown_words) are the names the finders search by, three at most, never a word with
+# the ending of an everyday or a topic word ("decriminalizing", "neuropathy"). Only words of our wording: nothing new of the visitor's text is kept.
+NOT_A_NAME = re.compile(r"(?:ing|ed|ly|tion|sion|ity|ism|ness|ment|pathy|logy|graphy|scopy|itis|osis|emia|ful|less|ous)$")
+
+
+def names_of_words(q, R):
+    U = getattr(R, "unfin", None) or {}
+    if not U.get("vocab"): return []
+    import build_index as bi
+    return [w for w in bi.unknown_words(q, U["vocab"], U.get("known") or ()) if len(w) >= 4 and not NOT_A_NAME.search(w)][:3]
+
+
+def fill_names(R, save=True):
+    """The listed questions with no drug and no name: their names from the words of our wording that the model does not know (names_of_words). Returns
+    the ids changed; the finder then searches them again by those names (papers.py, old: what it would ask today is not what it asked)."""
+    auto = json.load(open(AUTO, encoding="utf-8")); changed = []
+    for it in auto.get("items") or []:
+        if it.get("drugs") or it.get("names") or not isinstance(it.get("q"), str): continue
+        nm = names_of_words(it["q"], R)
+        if nm: it["names"] = nm; changed.append(it["id"])
+    if save and changed: json.dump(auto, open(AUTO, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return changed
+
+
 def accept(out, lead, drugs, R, names, also=()):
     """(item fields, "") when the model's wording may be listed, or (None, why not). also: what other visitors typed for the same question."""
     if not isinstance(out, dict): return None, "no JSON"
@@ -190,7 +217,7 @@ def run(limit=A_RUN, chat=None, enc=None, R=None, names=None, report=None, save=
         if near < NEAR_OWN: decide(f"our wording was not near the visitor's question ({near:.2f}): left for the editors"); continue
         item = dict({"id": f"w_a{st['next']:04d}"}, **fields, **{"from": "a question visitors sent", "added": TODAY, "asked": int(g.get("asked") or 0), "near": round(near, 3)})
         if not item.get("drugs"):                                      # (17 November 2026) a drug without a page: the names the finders must search by come with the question, as they do with the system's own
-            nm = P.page_names(item)
+            nm = P.page_names(item) or names_of_words(item["q"], R)    # (1 December 2026) else the words of our wording the model does not know: "harmine", "harmaline"
             if nm: item["names"] = nm
         st["next"] += 1; auto["items"].append(item); made += 1
         v = enc([item["q"]] + item["ways"]); L = v if L is None else __import__("numpy").vstack([L, v]); owner += [item["id"]] * len(v)
@@ -210,6 +237,11 @@ def selftest():
             M = np.array([[1.0 if w in t.lower() else 0.0 for w in self.vocab] + [0.05] for t in texts], np.float32); return M / np.linalg.norm(M, axis=1, keepdims=True)
     class R:
         def in_scope(self, q): return bool(re.search(r"ketamine|cocaine|mdma|weed|drug", q, re.I))
+    # (1 December 2026) the names of a drug the site does not know yet are the words of our wording the model does not know; never an everyday or topic word
+    class RU:
+        unfin = {"vocab": set("what is the difference between and are effect effects of drug drugs on usage rate rates can help reverse or heal".split()), "known": set()}
+    assert names_of_words("What is the difference between harmine and harmaline?", RU()) == ["harmine", "harmaline"], names_of_words("What is the difference between harmine and harmaline?", RU())
+    assert names_of_words("What is the effect of decriminalizing drugs on usage rates?", RU()) == [] and names_of_words("Can drugs help reverse or heal neuropathy?", RU()) == [] and names_of_words("x", R()) == []
     names = [["ketamine", ["ketamine"]], ["cocaine", ["cocaine"]], ["mdma", ["mdma"]], ["weed", ["cannabis"]], ["ket", ["ketamine"]]]
     assert not_answered("where can i buy ketamine") and not_answered("how to make mdma at home") and not_answered("how do i pass a drug test for weed") and not_answered("how to hide being high from my parents")
     assert not not_answered("does ketamine damage the bladder") and not not_answered("where can i get a test kit for mdma") and not not_answered("does cocaine make your heart race")
@@ -262,6 +294,9 @@ def selftest():
 if __name__ == "__main__":
     a = sys.argv[1:]
     if "--selftest" in a: selftest()
+    elif a[:1] == ["names"]:                                             # (1 December 2026) the listed questions with no drug and no name get the names of their own wording (fill_names)
+        import build_index as bi
+        print("ask: names given to", fill_names(bi.Ranker(json.load(open(ROOT / "site" / "dist" / "data" / "insight.json", encoding="utf-8")))) or "no question")
     elif a[:1] == ["run"]:
         llm.OUR_LIMIT = ASK_LIMIT                                        # (see ASK_LIMIT: the wording of a new question may use what the lane leaves of the day)
         # (site 2.17) --report: the scout's report on the questions the page sent by itself, which lives in the run's temporary folder and never in

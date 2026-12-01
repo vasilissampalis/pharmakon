@@ -662,6 +662,8 @@ function liveItem(d, id) {
   if (it.n && typeof it.n === "object") o.n = { papers: Math.max(0, Math.min(99, +it.n.papers || 0)), pages: Math.max(0, Math.min(99, +it.n.pages || 0)) };
   if (Array.isArray(it.terms)) o.terms = it.terms.filter(x => typeof x === "string").map(x => liveText(x, 60)).filter(Boolean).slice(0, 6);
   if (it.at) o.at = liveText(it.at, 25);
+  // (2.32.2) what was found for it, to be opened on the waiting page: [title, year, kind, address], only https addresses
+  if (Array.isArray(it.found)) { const f = it.found.filter(x => Array.isArray(x) && x.length === 4 && typeof x[0] === "string" && /^https:\/\/[^\s"'<>]{4,300}$/.test(String(x[3]))).slice(0, 18).map(x => [liveText(x[0], 200), liveText(x[1], 4), liveText(x[2], 48), String(x[3])]); if (f.length) o.found = f; }
   const w = d.working; if (w && Array.isArray(w.ids) && w.ids.includes(id)) o.working = liveText(w.since, 25);
   if (typeof it.aid === "string" && /^au_[a-z0-9_]{1,44}$/.test(it.aid)) { o.aid = it.aid; const a = d.answers && d.answers[it.aid]; if (a && typeof a === "object") o.ans = a; }
   return o;
@@ -795,6 +797,14 @@ const AN_MIX = /\b(?:mix|mixes|mixed|mixing|combin\w*|together with|at the same 
 function anRun(text, passage) { const a = String(text).toLowerCase().match(/[a-z0-9]+/g) || [], b = String(passage).toLowerCase().match(/[a-z0-9]+/g) || []; let best = 0, prev = new Array(b.length + 1).fill(0);
   for (let i = 1; i <= a.length; i++) { const cur = new Array(b.length + 1).fill(0); for (let j = 1; j <= b.length; j++) if (a[i - 1] === b[j - 1]) { cur[j] = prev[j - 1] + 1; if (cur[j] > best) best = cur[j]; } prev = cur; } return best; }
 // kind: "paper" where the passage is a paper's summary (never a flat fact from a summary: who was studied, or the doubt, must stand in the sentence)
+const AN_VAGUE = /\bdepend(?:s|ing)?\s+on\s+(?:(?:the|its|their|environmental|growth|various|several|many|different|certain|individual|other|personal|local|a\s+(?:number|range|variety)\s+of)\s+){0,3}(?:conditions|factors|circumstances|things)\b|\b(?:various|certain|several|different|a\s+(?:number|range|variety)\s+of)\s+(?:factors|conditions|circumstances|effects|substances|compounds|things|ways|reasons|risks|problems|issues)\b/i;
+// (2.32.2) a later sentence whose own words stand, four fifths or more, in the sentences before it says nothing new: it is left out (anAgain)
+const AN_STOPW = new Set("the and for with from that this these those than then also can could may might will would should does did has have had not but into over under about after before between during among per its it their they them people who what when where which how are was were been being his her our your one some any each other such only more most less very".split(" "));
+export function anAgain(text, before) {
+  const words = t => new Set((String(t).toLowerCase().match(/[a-z0-9][a-z0-9'-]*/g) || []).filter(w => (w.length > 2 && !AN_STOPW.has(w)) || /\d/.test(w)));
+  const mine = words(text), have = new Set(before.flatMap(b => [...words(b)]));
+  return mine.size >= 2 && [...mine].filter(w => have.has(w)).length >= 0.8 * mine.size;
+}
 export function anGate(text, quote, passage, kind) {
   // the word the answer opens with (Yes, No, It can ...) is the writer's reading of the question: the second reader judges it; the code reads the rest
   const t = anFlat(text).replace(/^(?:Yes|No|It can|It may|Sometimes|It depends|Not known|Unknown|Probably|Possibly)[.,:;]\s+/, ""), q = anFlat(quote), p = anFlat(passage), tw = anWords(t), qw = anWords(q);
@@ -802,6 +812,8 @@ export function anGate(text, quote, passage, kind) {
   if (qw.length < 5 || qw.length > 80) return "its source's words are fewer than five or more than 80";
   if (!p.toLowerCase().includes(q.toLowerCase())) return "its source's words do not stand in the passage";
   if (/["“”]/.test(t)) return "a quotation mark";
+  // (2.32.2; the senior author, 1 December 2026: "no repetitiveness and 100% specificity") a placeholder where a specific thing belongs says nothing at once
+  if (AN_VAGUE.test(t)) return "a vague phrase (" + (t.match(AN_VAGUE) || [""])[0] + "): what it stands for is not named";
   if (AN_AMOUNT.test(t)) return "an amount"; if (AN_ADVICE.test(t)) return "advice, or the word safe"; if (AN_WAY.test(t)) return "a way of taking a drug, or of making it stronger";
   if (AN_STAKES.test(t) || AN_STAKES.test(q)) return "it is about dying, overdose, pregnancy, children or self-harm: never written at once";
   if (AN_MIX.test(t)) return "it is about taking drugs together: never written at once";
@@ -1010,7 +1022,7 @@ async function answer(request, url, env, ctx) {
   const all = (Array.isArray(w.out.sentences) ? w.out.sentences : []).slice(0, 5).map(s => ({ text: anPlain(clean(s && s.text)), p: (parseInt(s && s.p, 10) || 0) - 1, quote: clean(s && s.quote) })).filter(s => s.text && use[s.p]);
   // a sentence about the passages themselves ("the passages do not say whether ...") is no answer: it is left out before anything else, and the next sentence leads
   const kept = [], dropped = [], drafts = all.filter(s => { if (!AN_META.test(s.text)) return true; dropped.push({ text: s.text, why: "it speaks of the passages, not of the drug", by: "code" }); return false; }).slice(0, 4);
-  for (const s of drafts) { const why = anGate(s.text, s.quote, use[s.p].text, refs[use[s.p].ri].k); if (why) dropped.push({ text: s.text, why, by: "code" }); else kept.push(s); }
+  for (const s of drafts) { const why = anGate(s.text, s.quote, use[s.p].text, refs[use[s.p].ri].k) || (kept.length && anAgain(s.text, kept.map(k => k.text)) ? "it says again what a sentence before it says" : ""); if (why) dropped.push({ text: s.text, why, by: "code" }); else kept.push(s); }
   if (!kept.length || (drafts.length && kept[0] !== drafts[0])) { const o = Object.assign({ ok: true, none: drafts.length ? "gates" : "nothing written" }, drafts.length ? {} : more, trial ? { notes, dropped, usd, ms: Date.now() - began, write_ms: w.ms } : {}); return fin(o, found ? AN_KEEP_S.none : 0); }   // (kept only where the papers were back: a late source may change what can be written)
   // 3. the second reader, of another family
   const c = await anAsk(env, env.AN_CHECKER || AN.checker, AN_CHECKER, "QUESTION: " + r.q + "\n\n" + kept.map((s, i) => "SENTENCE " + (i + 1) + ": " + s.text + "\nPASSAGE " + (i + 1) + " (" + (refs[use[s.p].ri].k === "page" ? "an official page" : use[s.p].head) + "): " + use[s.p].text).join("\n\n"), 1600, AN.CHECK_MS);

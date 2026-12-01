@@ -429,6 +429,9 @@ def places_named(question):
     return out[:2]
 
 
+COMPARE = re.compile(r"\b(?:differen\w*|vs\.?|versus|compared?\s+(?:with|to)|comparison|the same as|same thing|similar to)\b", re.I)      # (never "like": "what does it feel like")
+
+
 def searches(question, ways, names, drugs=None, terms=None, extra=None):
     """The searches for a question, in Europe PMC's syntax, each with what it is for. Reviews that can be read first; then
     any paper that can be read; then reviews that cannot (for the list of papers wanted); then the drug's most cited
@@ -441,6 +444,9 @@ def searches(question, ways, names, drugs=None, terms=None, extra=None):
         if g not in groups: groups.append(g)
     if drugs and len(drugs) > 1 and len(groups) > 1 and not drug_terms(question, names)[0]: groups = [[t for g in groups for t in g]]   # several drugs the question does not name one by one: any of them
     if extra and not groups: groups = [list(dict.fromkeys(str(n) for n in extra if n))]      # a drug that has no page yet: what papers call it comes with the question (scripts/auto/grow.py)
+    # (1 December 2026) a question that sets two things side by side ("What is the difference between harmine and harmaline?", "X vs Y", "is X the same as Y",
+    # "X compared with Y"): papers that name BOTH, each name a group of its own. A paper that names one of them says nothing of how they differ
+    if len(groups) == 1 and len(groups[0]) == 2 and COMPARE.search(question): groups = [[groups[0][0]], [groups[0][1]]]
     pat = re.compile(r"(?<!\w)(" + "|".join(re.escape(n) for n, _ in names) + r")(?!\w)", re.I)
     own_words = lambda: topic_terms([question] + list(ways or []), lambda t: pat.sub(" ", t))
     topics = list(terms)[:10] if terms else own_words()

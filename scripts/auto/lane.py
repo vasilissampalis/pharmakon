@@ -803,6 +803,10 @@ WRITER_SYS = ("You write one answer for Pharmakon, a free drug encyclopedia that
               "- Never copy a paper's technical phrase: say in everyday words what it means. Not 'attenuated amygdala reactivity' but 'the part of the brain that reacts to danger responded less'; not 'subjective effects' but 'what people said they felt'; "
               "not 'antagonist of the NMDA receptor' but 'blocks a docking point on brain cells called the NMDA receptor'. Where a technical word is needed, explain it in brackets right after it.\n"
               "- Never say the same thing twice: the But and every line of How add something the short answer does not already say.\n"
+              # (1 December 2026; the senior author, 14:07: "no repetitiveness and 100% specificity ... we have to write everything the user wants to know immediately not make him raise other questions")
+              "- Be specific: name what the items name. Never a placeholder where an item says what it means: not 'may vary depending on environmental growth conditions' but 'it takes up vanadium and other toxic metals from the soil, so how toxic it is depends on where it grew'.\n"
+              "- Say what a drug is in everyday words (a mushroom, a plant, a medicine) and what it does to people; never its scientific classification (phylum, order, family).\n"
+              "- A question that sets two things side by side: the first sentence names both and says plainly whether they are the same and how they differ.\n"
               "- Never surer than the item: where it says 'can' or 'may', you say 'can' or 'may', not 'often' or 'usually'; where it says 'usually in people who ...' or 'in some people', keep those words.\n"
               "- If the question can be answered with yes or no, the short answer begins with 'Yes', 'No', 'It can', 'Sometimes', 'It depends' or 'Not known', and then says why.\n"
               "- Everyday words: 'addicted' or 'dependent', 'withdrawal symptoms', 'the heart', 'the gut', 'works', 'stopping'. Not 'abstinence symptoms', 'withdrawal syndrome', 'pharmacological', 'cardiovascular', 'efficacy', 'cessation'.\n"
@@ -1433,6 +1437,10 @@ def lead(question, parts):
         if ABOUT_SOURCES.search(p["text"]): bad.append((p["part"], "it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"))
         if p["part"] == "short" and YES_NO.search(question.strip()) and not DIRECT.search(p["text"].strip()):
             bad.append(("short", "the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words"))
+        two = two_things(question) if p["part"] == "short" else ()
+        named = lambda t: any(re.search(r"(?<!\w)" + re.escape(x.strip().rstrip("s")) + r"s?(?!\w)", p["text"].lower()) for x in re.split(r"\s+or\s+|/|,", t.lower()) if len(x.strip()) >= 2)   # ("meth or speed": either)
+        if two and not any(re.search(r"\s(?:or|and)\s|/|,", t) for t in two) and not all(named(t) for t in two):      # (a side that is itself several things, "meth or speed", is left to the reader's eye)
+            bad.append(("short", f"the question sets two things side by side ({two[0]} and {two[1]}): the short answer names both, and says plainly whether they are the same and how they differ"))
     return bad
 
 
@@ -1564,6 +1572,33 @@ def jargon(text):
         if "(" not in t[m.end():m.end() + 40]: return m.group(0)
     return ""
 def content_words(text): return {w for w in (bare(x) for x in str(text or "").split()) if (len(w) > 2 and w not in STOP) or any(c.isdigit() for c in w)}   # (a number is news too: "12 studies of 2,405 people")
+# (1 December 2026; the senior author, 14:07, of the answer on Amanita muscaria: "the environmental growth conditions should be specified ... i want no
+# repetitiveness and 100% specificity in all of our instant ai answers ... we have to write everything the user wants to know immediately not make him raise
+# other questions because our answers are vague and non specific".) Its But said "The toxicological profile may vary depending on environmental growth
+# conditions", where its item said what that means: the mushroom takes up vanadium and other toxic metals from the soil. A placeholder ("depending on ...
+# conditions", "various factors", "and other substances") is refused where the sentence's own items name the thing; and a scientific classification (phylum,
+# order, family) is no answer to what a drug is.
+VAGUE = re.compile(r"\bdepend(?:s|ing)?\s+on\s+(?:(?:the|its|their|environmental|growth|various|several|many|different|certain|individual|other|personal|local|a\s+(?:number|range|variety)\s+of)\s+){0,3}(?:conditions|factors|circumstances|things)\b"
+                   r"|\b(?:various|certain|several|different|a\s+(?:number|range|variety)\s+of)\s+(?:factors|conditions|circumstances|effects|substances|compounds|things|ways|reasons|risks|problems|issues)\b", re.I)
+def vague(text, quotes):
+    """(placeholder, the words of the items the sentence left out) where a sentence holds a placeholder and its own items name more (two words or more that
+    the sentence does not have); else ("", "")."""
+    m = VAGUE.search(str(text or ""))
+    if not m: return "", ""
+    have = content_words(text)
+    missing = [w for w in dict.fromkeys(bare(x) for x in " ".join(str(q or "") for q in quotes).split()) if w and len(w) > 3 and w not in STOP and w not in have]
+    return (m.group(0), " ".join(missing[:8])) if len(missing) >= 2 else ("", "")
+TAXON = re.compile(r"\b(?:phylum|subphylum|kingdom)\b|\b[A-Z][a-z]+(?:aceae|mycota|mycetes|phyta|opsida)\b|\border\s+[A-Z][a-z]+ales\b")
+# (1 December 2026) a question that sets two things side by side: the short answer names both, and says whether they are the same and how they differ
+TWO = [re.compile(r"\bdifferen\w*\s+between\s+([\w -]{3,40}?)\s+and\s+([\w -]{3,40}?)\s*\?*$", re.I), re.compile(r"\b(?:is|are)\s+([\w -]{3,40}?)\s+the\s+same\s+(?:as|thing\s+as)\s+([\w -]{3,40}?)\s*\?*$", re.I),
+       re.compile(r"^(?:how\s+(?:is|are|does|do)\s+|(?:is|are)\s+)?([\w -]{3,40}?)\s+(?:(?:really|that|so|very|much)\s+)*(?:vs\.?|versus|compared\s+(?:with|to)|different\s+from)\s+([\w -]{3,40}?)\s*\?*$", re.I)]
+def two_things(question):
+    """The two things a question sets side by side ("What is the difference between harmine and harmaline?": harmine, harmaline), or ()."""
+    q = str(question or "").strip()
+    for rx in TWO:
+        m = rx.search(q)
+        if m: return tuple(re.sub(r"^(?:the|a|an)\s+", "", g.strip(), flags=re.I) for g in m.groups())
+    return ()
 ADDS_NOTHING = 0.8
 def adds_nothing(text, before):
     """True where four fifths or more of a line's own words (numbers counted) already stand in the short answer or an earlier line (before: their texts)."""
@@ -1586,6 +1621,10 @@ def rules(parts, labels, years=(), asked=()):
             bad.append((p["part"], f"it rests only on what kind of source that is ({', '.join(p['uses'])}): a line of How, like the short answer, gives what a source FOUND, so it rests on a finding (an F item) of that source"))
         w = jargon(p["text"])
         if w: bad.append((p["part"], f"a word a 14-year-old would not know (“{w}”): say it in everyday words, or explain it in brackets right after it"))
+        ph, left = vague(p["text"], [(labels.get(u) or {}).get("quote") for u in p.get("uses") or []])
+        if ph: bad.append((p["part"], f"a vague phrase (“{ph}”): name what the items name (they say: {left}), or leave the line out"))
+        m = TAXON.search(p["text"])
+        if m and (p["part"] == "short" or p["part"].startswith("how")): bad.append((p["part"], f"a scientific classification (“{m.group(0)}”): say what it is in everyday words (a mushroom, a plant, a medicine) and what it does to people; leave the classification out"))
         if p["part"].startswith("how") and short and adds_nothing(p["text"], [short] + [q["text"] for q in parts[:parts.index(p)] if q["part"].startswith("how")]):
             bad.append((p["part"], "it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"))
         if p["part"] != "short" and short:
@@ -3731,6 +3770,19 @@ def selftest():
                             [{"n": 1, "where": "Abstract", "text": "In this review, we examined the uncharted territories of S. tortuosum research. These results demonstrate, for the first time, the attenuating effects of S. tortuosum on the threat circuitry of the human brain."}])
     assert len(fs) == 1 and fs[0]["text"].startswith("S. tortuosum has attenuating") and any(d["why"].startswith("it says what the source set out to do") for d in dr), (fs, dr)
     lb = {"F1": {"quote": "Although we did not observe general subjective mood effects, the effects noted here reflect a reduction of responsivity of the threat system", "ref": "t"}, "DA": {"quote": "In this review, we examined the uncharted territories of S. tortuosum research", "ref": "m"}}
+    # (1 December 2026) a placeholder where the items name the thing; a scientific classification; a question of two things
+    LA = {"L3": {"quote": "A. muscaria exhibits bioaccumulation properties, concentrating vanadium and other toxic metals from soil, potentially modifying its toxicological profile depending on environmental growth conditions"},
+          "F7": {"quote": "Amanita muscaria belongs to the phylum Basidiomycota, order Agaricales, and family Amanitaceae"}, "F3": {"quote": "The mushroom contains muscimol, a compound that induces euphoria, altered perception, and hallucinations"},
+          "F1": {"quote": "The actual colour may vary depending on concentration, salt or free base form, diluents, or contaminants"}}
+    told = rules([{"part": "but", "text": "The toxicological profile may vary depending on environmental growth conditions.", "uses": ["L3"]}], LA)
+    assert any("a vague phrase (“depending on environmental growth conditions”)" in w and "vanadium" in w for _, w in told), told
+    assert not [w for _, w in rules([{"part": "but", "text": "It takes up vanadium and other toxic metals from the soil, so how toxic it is depends on where it grew.", "uses": ["L3"]}], LA) if "vague" in w]
+    assert not [w for _, w in rules([{"part": "but", "text": "The colour may vary with concentration, salt or free base form, diluents, or contaminants.", "uses": ["F1"]}], LA) if "vague" in w]
+    told = rules([{"part": "short", "text": "Amanita muscaria is a mushroom of the phylum Basidiomycota.", "uses": ["F7"]}], LA); assert any("scientific classification (“phylum”)" in w for _, w in told), told
+    assert not [w for _, w in rules([{"part": "short", "text": "Amanita muscaria is a mushroom whose muscimol causes euphoria, altered perception and hallucinations.", "uses": ["F3"]}], LA) if "classification" in w]
+    assert two_things("What is the difference between harmine and harmaline?") == ("harmine", "harmaline") and two_things("Is harmine the same as harmaline?") == ("harmine", "harmaline") and two_things("Is meth really that different from Adderall?") == ("meth", "Adderall") and two_things("Does LSD stay in your body?") == ()
+    assert any("sets two things side by side (harmine and harmaline)" in w for _, w in lead("What is the difference between harmine and harmaline?", [{"part": "short", "text": "Harmine is a beta-carboline found in Syrian rue."}]))
+    assert not [w for _, w in lead("What is the difference between harmine and harmaline?", [{"part": "short", "text": "They are close relatives: harmaline is harmine with two more hydrogen atoms."}]) if "side by side" in w]
     got = rules([{"part": "short", "text": "Yes. Kanna can change how the brain reacts to threat, though general subjective mood effects were not observed.", "uses": ["F1"]},
                  {"part": "but", "text": "This holds for healthy participants, though general subjective mood effects were not observed.", "uses": ["F1"]},
                  {"part": "how1", "text": "A review of Sceletium tortuosum research examined its properties.", "uses": ["DA"]}], lb)

@@ -2292,6 +2292,38 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
     - **And the start page** (12:59; his words: "It's not 30 drugs now they update all the time cut the number"): "All drugs",
       with no number, there, on the page that is not found, and in the line of a search with no match.
 
+56. **A drug the site does not know, two things side by side, and no vague or repeated line (1 December 2026, 14:07 to 14:15
+    Athens).** The senior author asked "is harmine the same as harmaline?". No short answer came at once, and after eight
+    minutes the page said the sources found "say nothing on this yet". His words: "it's like it gave up although the user
+    wanted an answer"; of the published answer on Amanita muscaria: "the environmental growth conditions should be specified
+    ... i want no repetitiveness and 100% specificity in all of our instant ai answers and current instant ai answers should be
+    corrected ... we have to write everything the user wants to know immediately not make him raise other questions"; "i would
+    like to click on and see the 12 papers it found"; and, 14:15, "those two should be added as new drugs in the drug pages too".
+    - **Why it gave up.** The wording kept both names, but the site knew neither, so the item had no drug and no name, and the
+      finder searched "illicit drugs" AND "beta-carbolines", "psychotropic substances" ...: the twelve papers it read were on
+      kratom, ayahuasca and ibogaine. Now a listed question with no drug and no name is searched by the words of OUR wording
+      that the model does not know (the page's own rule for an unknown name; `ask.py`, `names_of_words`, three at most, never a
+      word with the ending of an everyday or topic word); three questions people sent got their names so (harmine and harmaline;
+      harmaline; kanna and harmaline). A question that sets two things side by side ("difference between", "the same as", "vs",
+      "compared with"; never "like") searches papers that name BOTH (`papers.py`, `COMPARE`).
+    - **The page.** Harmine, harmaline, harmala, Syrian rue and Peganum harmala are filed under a page the system starts,
+      "Harmine and harmaline (Syrian rue)" (Other plants; until now harmaline, harmala and Syrian rue were filed under DMT and
+      ayahuasca); "harmine" and "peganum harmala" joined the names the site knows (`site/insight/scope.json`; measured: the
+      forum questions all still read as about drugs, 400 of 400, and none of the 165 that are not).
+    - **New rules in code for what the lane writes** (`lane.py`): a placeholder ("depending on environmental growth
+      conditions", "various factors") where the sentence's own items name the thing (`vague`); a scientific classification
+      (phylum, order, family) in the short answer or How (`TAXON`); and for a question of two things, a short answer that does
+      not name both (`two_things`). Measured on the 48 answers shown: they find the Amanita answer and nothing else that is wrong.
+      The writer is told the same three things. For the short answer at once (`_worker.js`): a sentence with such a placeholder
+      is refused (`AN_VAGUE`), and a later sentence whose words stand, four fifths or more, in the ones before it is left out
+      (`anAgain`).
+    - **Corrected now:** the Amanita answer is held, with what the next writer must do (its classification out; the vanadium and
+      other toxic metals it takes up from the soil named; nothing said twice).
+    - **What was found, to be opened.** "Found 12 papers it can read" on the waiting page opens a quiet numbered list: each
+      title a link, its year and kind beside it (`live.py`, `found_of`, for the questions people send; the server passes only
+      https addresses). It would have shown at once that the twelve papers were on other drugs. And the page no longer says the
+      sources "say nothing" where they only do not answer: "none of the papers and official pages found so far answers this yet".
+
 ## The machine lane: what must be true before a machine-written claim is shown
 
 Five gates, all of them hard-coded (no model's opinion can open a gate that the code has shut):

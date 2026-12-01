@@ -52,7 +52,7 @@ SAY = {"new": "It is on the list. The search for papers and official pages comes
        "found": "The sources are found. The writing is next: every sentence is tied to a source's own words and read by two or more checkers.",
        "trying": "A first try did not pass the checks. Writing again.",
        "rereading": "Some sources could not be read in time. Reading them again.",
-       "nofind": "Searched: the papers and official pages found so far say nothing on this yet. It is looked at again as new ones come out, and tried again another day.",
+       "nofind": "Searched: none of the papers and official pages found so far answers this yet. It is looked at again as new ones come out, and tried again another day.",
        "tried": "No answer has passed the checks yet. It is tried again another day.",
        "nosource": "Searched: nothing that can be read is published on this yet. It is looked for again as new papers come out.",
        "editor": "An answer is written. It is one of the few kinds that a person reads before it is shown.",
@@ -73,6 +73,26 @@ def decided(what):
 def count(path, k):
     d = load(path, None)
     return (len(d.get(k) or []), True) if isinstance(d, dict) else (0, False)
+
+
+FOUND_MOST = 12   # (1 December 2026) the papers a run found for a question a person sent, listed on the waiting page: at most this many, and 6 official pages
+
+
+def found_of(wid):
+    """(1 December 2026; the senior author, 14:08: "i would like to click on and see the 12 papers it found") What the finders found for a question that can be
+    read, as the waiting page lists it: [title, year, kind, address], papers first (by the finder's own order), then official pages. Titles and addresses of
+    published papers and public pages only."""
+    out = []
+    p = load(ROOT / "data" / "auto" / "papers" / (wid + ".json"), None)
+    for c in ((p or {}).get("can_read") or [])[:FOUND_MOST] if isinstance(p, dict) else []:
+        if not isinstance(c, dict) or not c.get("title"): continue
+        u = ("https://doi.org/" + str(c["doi"])) if c.get("doi") else ("https://europepmc.org/article/PMC/" + str(c["pmcid"])) if c.get("pmcid") else ("https://pubmed.ncbi.nlm.nih.gov/" + str(c["pmid"]) + "/") if c.get("pmid") else ""
+        if u: out.append([re.sub(r"<[^>]+>", "", str(c["title"]))[:200], str(c.get("year") or "")[:4], {"review": "Review", "trial": "Trial", "case": "Case report"}.get(str(c.get("kind") or ""), "Study"), u[:300]])
+    o = load(ROOT / "data" / "auto" / "official" / "found" / (wid + ".json"), None)
+    for g in ((o or {}).get("pages") or [])[:6] if isinstance(o, dict) else []:
+        if isinstance(g, dict) and str(g.get("address") or "").startswith("https://") and g.get("title"):
+            out.append([str(g["title"])[:200], "", "Official page: " + str(g.get("name") or "")[:40], str(g["address"])[:300]])
+    return out
 
 
 def make(records, was, done, listed, state, src, working=None, room=None, t=None):
@@ -104,6 +124,9 @@ def make(records, was, done, listed, state, src, working=None, room=None, t=None
         it = {"q": str(w.get("q") or "")[:200], "st": word, "say": SAY.get(word, SAY["trying"]), "n": {"papers": np_, "pages": no_}}
         terms = [str(x)[:60] for x in (w.get("terms") or []) if isinstance(x, str) and 2 <= len(x) <= 60][:6]
         if terms: it["terms"] = terms
+        if str(wid).startswith("w_a") and word != "answered":                   # (1 December 2026) for a question a person sent: what was found, to be opened on the waiting page
+            fd = found_of(wid)
+            if fd: it["found"] = fd
         if s.get("at"): it["at"] = str(s["at"])[:25]
         if s.get("tries"): it["tries"] = int(s["tries"])
         if word == "answered":
@@ -184,7 +207,7 @@ def selftest():
     out3 = make([], {}, done, listed, {"items": {"w_a0900": {"status": "waiting", "for": "again", "soft": "a further reader could not be asked"}}}, dict(src, state={"w_a0900": "trying"}), t=t)
     assert out3["items"]["w_a0900"]["st"] == "check" and out3["items"]["w_a0900"]["say"] == "Written and checked. One last check is waiting for its turn today.", out3["items"]["w_a0900"]
     out4 = make([], {}, done, listed, {"items": {"w_a0900": {"status": "none", "soft": "a source could not be fetched"}}}, dict(src, state={"w_a0900": "nofind"}), t=t)      # (2.25.2) the build's word is said as it is
-    assert out4["items"]["w_a0900"]["st"] == "nofind" and out4["items"]["w_a0900"]["say"].startswith("Searched: the papers and official pages found so far say nothing on this yet"), out4["items"]["w_a0900"]
+    assert out4["items"]["w_a0900"]["st"] == "nofind" and out4["items"]["w_a0900"]["say"].startswith("Searched: none of the papers and official pages found so far answers this yet"), out4["items"]["w_a0900"]
     assert decided("on the editors' list already: w_0031") == {"id": "w_0031"} and decided("our wording was not near the visitor's question (0.41): left for the editors")["no"] and decided("") is None
     print("live selftest: ok (a sent question is known by its key alone, never by its words; what was done is said in one word and one line; an answer the build shows is carried in the page's own form for three days; what a run could not read is kept from the run before)")
 
