@@ -14,39 +14,34 @@
  "made": {
   "on": "2026-12-01",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "openrouter:anthropic/claude-haiku-5.5",
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "gemini:gemma-4-31b-it",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+   "planner": "groq:openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:openai/gpt-oss-120b"
   },
-  "run": "46540936800",
-  "read_by": {
-   "gemini-3.1-flash-lite": 4,
-   "llama-4-scout-17b-16e-instruct": 3,
-   "gpt-oss-20b": 2,
-   "gpt-oss-120b": 1
-  },
-  "read_seconds": 101,
+  "run": "46542301392",
+  "read_seconds": 67,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
-  "neurons": 146.6,
-  "seconds": 226
+  "neurons": 558.2,
+  "seconds": 119
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (the word it opens with (“Yes”) is not the answer the passages bear out: The passage says a parent may feel worried, so “Yes” is too certain. A fairer wording is that the NHS says parents, partners and carers of someone who uses drugs may fe); but (The passage does not say this is an official page or that it is not a study of people.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
   "read": "10 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.31, but 0.01, how2 0.19",
-  "check": "short: NOT accepted: The NHS passage supports that parents and carers of someone who uses drugs may feel worried, frustrated and alone, but the sentence does not name the NHS. The editor specifically requires naming the NHS rather than presenting this as an una; but: NOT accepted: The abstract describes a review of youth substance-use trends; it does not call itself an official advice page or say what families may feel.; how2: accepted",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it copies 19 words of its source in a row (“lots of families in the uk have a …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most)"
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes, parents may feel worried if a child or other loved one uses drugs. Partners and carers may feel that way too, and may also feel frustrated and alone.”: The NHS passage supports that parents and carers of someone who uses drugs may feel worried, frustrated and alone, but the se",
+  "rules": "broken at try 1: how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.93, but 0.01, how1 0.98",
+  "check": "not accepted at try 2: a second reader did not accept short (the word it opens with (“Yes”) is not the answer the passages bear out: The passage says a parent may feel worried, so “Yes” is too certain. A fairer wording is that the NHS says parents, partners and carers of someone who uses drugs may fe); but (The passage does not say this is an official page or that it is not a study of people.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+  "writer": "try 3: but names no item it rests on (how the reply ended: stop; reasoned 0 characters, wrote 387)"
  },
  "sources": [
   {
@@ -137,7 +132,7 @@
      "passage": 27,
      "where": "Discussion › Parental problems",
      "quote": "mother overprotection correlates positively with all substances",
-     "text": "Mothers' overprotection is associated with more substance use in adolescents.",
+     "text": "Mothers' overprotection is associated with a higher likelihood of substance use in adolescents.",
      "id": "F1",
      "second_hand": ""
     },
@@ -145,63 +140,68 @@
      "passage": 28,
      "where": "Discussion › Parental support/bond",
      "quote": "a supportive parent-adolescent relationship can positively impact substance use among adolescents, particularly among males",
-     "text": "A supportive relationship between mothers or fathers and adolescents can reduce substance use in adolescents, especially males.",
+     "text": "A supportive relationship between mothers and adolescents, and also fathers and adolescents, can lower the likelihood of substance use in adolescents.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 31,
-     "where": "Conclusion",
-     "quote": "poor parent-child bonding, overprotection, permissive parenting, parental frustrations, authoritarian and harsh parenting styles promoted adolescent substance use disorders",
-     "text": "Poor parent-child bonding, overprotection, and certain parenting styles are associated with more substance use disorders in adolescents.",
+     "passage": 24,
+     "where": "Discussion › Parenting styles",
+     "quote": "authoritative parenting is the finest approach to fostering maturity and producing the best outcomes regarding the lowest rates of substance dependence",
+     "text": "Authoritative parenting by mothers and fathers is associated with lower rates of substance dependence in adolescents.",
      "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 20,
+     "where": "Results › Narrative synthesis",
+     "quote": "Proximal risk factors like peer influence, previous use of other substances, and risky behaviours had more effect than just parenting styles",
+     "text": "The review found that factors other than parenting styles, such as peer influence and previous substance use, had a greater impact on adolescent substance use.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "A"
   },
   {
    "read": "full",
    "ref": {
-    "id": "layman_2022",
+    "id": "grummitt_2021",
     "type": "article-journal",
-    "title": "Substance use among youth during the COVID-19 pandemic: A systematic review",
+    "title": "Targets for intervention to prevent substance use in young people exposed to childhood adversity: A systematic review",
     "author": [
      {
-      "family": "Layman",
-      "given": "Hannah M."
+      "family": "Grummitt",
+      "given": "Lucinda"
      },
      {
-      "family": "Thorisdottir",
-      "given": "Ingibjorg Eva"
+      "family": "Kelly",
+      "given": "Erin"
      },
      {
-      "family": "Halldorsdottir",
-      "given": "Thorhildur"
+      "family": "Barrett",
+      "given": "Emma"
      },
      {
-      "family": "Sigfusdottir",
-      "given": "Inga Dora"
+      "family": "Keyes",
+      "given": "Katherine"
      },
      {
-      "family": "Allegrante",
-      "given": "John P."
-     },
-     {
-      "family": "Kristjansson",
-      "given": "Alfgeir Logi"
+      "family": "Newton",
+      "given": "Nicola"
      }
     ],
-    "container-title": "Current Psychiatry Reports",
+    "container-title": "PLOS ONE",
     "issued": {
      "date-parts": [
       [
-       2022
+       2021
       ]
      ]
     },
-    "DOI": "10.1007/s11920-022-01338-z",
+    "DOI": "10.1371/journal.pone.0252815",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
@@ -213,63 +213,62 @@
       "checked_on": "2026-12-01"
      }
     },
-    "volume": "24",
+    "volume": "16",
     "issue": "6",
-    "page": "307-324",
-    "PMCID": "PMC9043089"
+    "number": "e0252815",
+    "PMCID": "PMC8183991"
    },
-   "doi": "10.1007/s11920-022-01338-z",
-   "pmcid": "PMC9043089",
-   "title": "Substance Use Among Youth During the COVID-19 Pandemic: a Systematic Review",
-   "year": 2022,
-   "journal": "Current psychiatry reports",
+   "doi": "10.1371/journal.pone.0252815",
+   "pmcid": "PMC8183991",
+   "title": "Targets for intervention to prevent substance use in young people exposed to childhood adversity: A systematic review",
+   "year": 2021,
+   "journal": "PloS one",
    "kind": "review",
-   "people": false,
-   "near": 0.525,
+   "people": true,
+   "near": 0.612,
    "money": [
-    "This research was funded in part by the Centers for Disease Control and Prevention (#U48DP006391), and the Icelandic Research Fund (#217612).",
-    "Alfgeir Kristjansson, Inga Dora Sigfusdottir, and Inga Eva Thorisdottir disclose that they are affiliated with Planet Youth, a youth substance use prevention service organization that is distributed globally through sale of the Planet Youth Guidance Program, which is based on the Icelandic Prevention Model, from which they receive salary or consulting fees; all other authors disclose no financial or non-financial interests that are directly or indirectly related to the work submitted for publication."
+    "This research was supported by the National Health and Medical Research Council (NHMRC) Centre of Research Excellence in Prevention and Early Intervention in Mental Illness and Substance Use (PREMISE; APP1134909). LRG is supported by an Australian Government Research Training Program Scholarship. The funders had no role in study design, data collection and analysis, decision to publish, or preparation of the manuscript."
    ],
    "design": {
-    "passage": 1,
+    "passage": 2,
     "where": "Abstract",
-    "quote": "To review the literature on the trends in substance use among youth during the coronavirus SARS-CoV-2 (COVID-19) pandemic.",
-    "text": "Systematic review of youth substance use during the COVID-19 pandemic"
+    "quote": "A systematic review was conducted.",
+    "text": "systematic review of research paper"
    },
    "findings": [
     {
-     "passage": 26,
-     "where": "Discussion",
-     "quote": "have led to concerns from parents, educators, and healthcare professionals and researchers about what effects the pandemic may have had on the mental health and social well‑being of youth.",
-     "text": "Parents expressed concerns about the pandemic’s effects on youth mental health and social well‑being.",
+     "passage": 40,
+     "where": "Discussion › Interpersonal factors",
+     "quote": "The current review further highlights the important role of parenting, demonstrating that lower parent-child relationship quality predicted increased substance use, whereas higher family cohesion, relationship quality and parental monitoring attenuated the effect of adversity on substance use outcomes.",
+     "text": "Mothers and parents play a role in predicting substance use in children who experienced childhood adversity.",
      "id": "F4",
      "second_hand": ""
     },
     {
-     "passage": 28,
-     "where": "Discussion",
-     "quote": "there is evidence that alcohol, drugs, and other substances may have offered a coping mechanism during the pandemic.",
-     "text": "For some adolescents, alcohol, drugs, and other substances may have been used as a coping mechanism during the pandemic.",
+     "passage": 32,
+     "where": "Results › Moderation analyses",
+     "quote": "Positive family factors appeared to mitigate the effect of ACE exposure on substance use.",
+     "text": "Positive family factors can protect against substance use in children who experienced childhood adversity.",
      "id": "F5",
      "second_hand": ""
     },
     {
-     "passage": 29,
-     "where": "Discussion",
-     "quote": "youth were drinking and using other substances with their parents shortly after social distancing measures were imposed, suggesting that permissive parental attitudes and behaviors could encourage and facilitate youth alcohol consumption and other substance use.",
-     "text": "Youth drinking with parents indicated that permissive parental attitudes could encourage youth alcohol and other substance use.",
+     "passage": 40,
+     "where": "Discussion › Interpersonal factors",
+     "quote": "prevention programs may benefit from incorporating parent modules focusing on parental support, monitoring, and consistency of discipline.",
+     "text": "Parenting programs may help prevent substance use in children who experienced childhood adversity.",
      "id": "F6",
-     "second_hand": "One study found that youth were drinking and using other substances with their parents shortly after social distancing measures were imposed, suggesting that permissive parental at"
+     "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 32,
-     "where": "Discussion › Recommendations for Future Research",
-     "quote": "more longitudinal studies are needed to assess the latent and long-term effect of the pandemic on substance use behaviors among youth.",
-     "text": "More longitudinal studies are needed to assess the long‑term effects of the pandemic on youth substance use.",
-     "id": "L1",
-     "second_hand": ""
+     "passage": 40,
+     "where": "Discussion › Interpersonal factors",
+     "quote": "Of course, improving the parent-child relationship may be contraindicated when a parent is the source of abuse or adversity for the child,",
+     "text": "Parenting interventions may not work when a parent is the source of childhood adversity.",
+     "id": "L2",
+     "second_hand": "Of course, improving the parent-child relationship may be contraindicated when a parent is the source of abuse or adversity for the child, however, evidence suggests improved relat"
     }
    ],
    "tag": "B"
@@ -416,7 +415,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "how common mothers' worry is",
+ "missing": "",
  "wanted": [
   {
    "doi": "10.15288/jsad.25-00469",
@@ -481,6 +480,14 @@
    "why": "no source that can be read gave a finding for this question (4 source(s) could not be fetched just now, 3 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-01",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -498,15 +505,15 @@
      "why": "the sentence is not carried by its quote and passage"
     },
     {
-     "kind": "limit",
-     "text": "There is a scarcity of high-quality evidence on the effects of parenting styles and family-based interventions.",
-     "quote": "there is scarcity of high quality evidence to support these concepts",
+     "kind": "finding",
+     "text": "Poor bonding between mothers and adolescents, and also fathers and adolescents, is associated with a higher likelihood of substance use in adolescents.",
+     "quote": "poor bonding plays a significant role in the development of ecstasy use",
      "why": "the sentence is not carried by its quote and passage"
     },
     {
      "kind": "limit",
-     "text": "The findings may not be applicable across different cultures.",
-     "quote": "create new culturally specific implementations",
+     "text": "The review noted a scarcity of high-quality evidence to support the effectiveness of parenting styles and family-based interventions in preventing adolescent substance use.",
+     "quote": "there is scarcity of high quality evidence to support these concepts",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -516,63 +523,6 @@
    "read": "full",
    "kind": "review",
    "at": "10.1371/journal.pone.0252815",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Family Structure, Unstructured Socializing, and Heavy Substance Use among Adolescents",
-   "read": "full",
-   "kind": "other",
-   "at": "10.3390/ijerph19148818",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Developmental Cascade Effects of Maternal Depression on Offspring Substance Use Across Adolescence: Pathway Through Mother-Child Relationship Quality and Peer Deviancy",
-   "read": "full",
-   "kind": "other",
-   "at": "10.1007/s10802-021-00893-y",
-   "kept": 0,
-   "thrown": [],
-   "fault": "its full text could not be fetched (HTTPError)"
-  },
-  {
-   "title": "Perinatal Insights Into Parenting, Pathways, and Addiction (PIPPA): Protocol for a Longitudinal, Strengths-Based Study in Flanders, Belgium",
-   "read": "full",
-   "kind": "other",
-   "at": "10.2196/88030",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Adolescents' experiences with substance use: risks, protective factors and interventions",
-   "read": "full",
-   "kind": "other",
-   "at": "10.1186/s40359-025-03125-w",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Linked patterns of biological and environmental covariation with brain structure in adolescence: a population-based longitudinal study",
-   "read": "full",
-   "kind": "other",
-   "at": "10.1038/s41380-020-0757-x",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "What is positive youth development and how might it reduce substance use and violence? A systematic review and synthesis of theoretical literature",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1186/s12889-016-2817-3",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Substance Use Among Youth During the COVID-19 Pandemic: a Systematic Review",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1007/s11920-022-01338-z",
    "kept": 3,
    "thrown": []
   },
@@ -602,68 +552,18 @@
   "how": [
    [
     "F10"
-   ],
-   [
-    "F4"
    ]
   ],
-  "unanswered": "how common mothers' worry is"
- },
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.31,
-   "but": 0.0063,
-   "how2": 0.1881
-  },
-  "scores_quotes_alone": {
-   "short": 0.7054,
-   "but": 0.0129,
-   "how2": 0.3075
-  }
+  "unanswered": ""
  },
  "tries": [
   {
    "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Yes, parents and other family members of someone who uses drugs may feel worried, frustrated and alone.",
-     "rests_on": [
-      {
-       "label": "F10",
-       "ref": "nhs_advice-for-the-families-of-drug-users",
-       "where": "Top of the page",
-       "quote": "Lots of families in the UK have a loved one who is using or trying to come off drugs. If you're the parent, partner, child or carer of someone who uses drugs, you may feel worried, frustrated and alone.",
-       "sha": "97bd09ac4b66de2b"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "It does not name the NHS as the source, as the editor requires, and “other family members” is broader than the roles named in the passage."
-    },
-    {
-     "part": "but",
-     "text": "This comes from an advice page, not a study, so it does not show how many parents worry.",
-     "rests_on": [
-      {
-       "label": "F10",
-       "ref": "nhs_advice-for-the-families-of-drug-users",
-       "where": "Top of the page",
-       "quote": "Lots of families in the UK have a loved one who is using or trying to come off drugs. If you're the parent, partner, child or carer of someone who uses drugs, you may feel worried, frustrated and alone.",
-       "sha": "97bd09ac4b66de2b"
-      }
-     ],
-     "ok": false,
-     "by": "our own checker",
-     "said": "our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure"
-    },
-    {
-     "part": "how1",
-     "text": "Lots of families in the UK have a loved one who uses drugs or is trying to come off them.",
+     "text": "Yes, families, including parents, may feel worried if a loved one uses drugs.",
      "rests_on": [
       {
        "label": "F10",
@@ -676,20 +576,34 @@
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "During the COVID-19 pandemic, parents voiced worry that it may have harmed the mental health and social well-being of young people.",
+     "part": "but",
+     "text": "But this is an official page, not a study of mothers.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "layman_2022",
-       "where": "Discussion",
-       "quote": "have led to concerns from parents, educators, and healthcare professionals and researchers about what effects the pandemic may have had on the mental health and social well‑being of youth.",
-       "sha": "3da09b2828d55c55"
+       "label": "F10",
+       "ref": "nhs_advice-for-the-families-of-drug-users",
+       "where": "Top of the page",
+       "quote": "Lots of families in the UK have a loved one who is using or trying to come off drugs. If you're the parent, partner, child or carer of someone who uses drugs, you may feel worried, frustrated and alone.",
+       "sha": "97bd09ac4b66de2b"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "Families, including parents, may feel worried, frustrated and alone if a loved one uses drugs.",
+     "rests_on": [
+      {
+       "label": "F10",
+       "ref": "nhs_advice-for-the-families-of-drug-users",
+       "where": "Top of the page",
+       "quote": "Lots of families in the UK have a loved one who is using or trying to come off drugs. If you're the parent, partner, child or carer of someone who uses drugs, you may feel worried, frustrated and alone.",
+       "sha": "97bd09ac4b66de2b"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passage says there were concerns about what effects the pandemic may have had; it does not say those effects were harmful."
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
     }
    ]
   },
@@ -699,7 +613,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes. The NHS says that parents, partners, children or carers of someone who uses drugs may feel worried, frustrated and alone.",
+     "text": "Yes, parents, partners, and carers of someone who uses drugs may feel worried, frustrated and alone.",
      "rests_on": [
       {
        "label": "F10",
@@ -711,27 +625,27 @@
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The NHS passage says parents may feel worried, so “may” would be fairer than an unqualified “Yes.” Sentence 1 gives relevant NHS advice about parents of someone who use"
+     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The passage says a parent may feel worried, so “Yes” is too certain. A fairer wording is that the NHS says parents, partners and carers of someone who uses drugs may fe"
     },
     {
      "part": "but",
-     "text": "This is a general NHS advice page for families, not a study, so it does not measure how many mothers worry or how much.",
+     "text": "But this is an official page, not a study of people.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "layman_2022",
-       "where": "Abstract",
-       "quote": "To review the literature on the trends in substance use among youth during the coronavirus SARS-CoV-2 (COVID-19) pandemic.",
-       "sha": "86090b7bb9652aba"
+       "label": "F10",
+       "ref": "nhs_advice-for-the-families-of-drug-users",
+       "where": "Top of the page",
+       "quote": "Lots of families in the UK have a loved one who is using or trying to come off drugs. If you're the parent, partner, child or carer of someone who uses drugs, you may feel worried, frustrated and alone.",
+       "sha": "97bd09ac4b66de2b"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "Its passage is an abstract about a review of youth substance use, not an NHS advice page, and does not say whether the NHS page measures how many mothers worry or how much."
+     "said": "The passage does not say this is an official page or that it is not a study of people."
     },
     {
      "part": "how1",
-     "text": "The NHS advice page says families, including parents, may feel worried if a loved one uses drugs.",
+     "text": "Families, including parents, may feel worried if a loved one uses drugs.",
      "rests_on": [
       {
        "label": "F10",
@@ -742,94 +656,25 @@
       }
      ],
      "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "A review of studies on youth substance use during the COVID-19 pandemic reports that parents voiced concern about the pandemic's effects on young people's mental health and social well-being.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "layman_2022",
-       "where": "Discussion",
-       "quote": "have led to concerns from parents, educators, and healthcare professionals and researchers about what effects the pandemic may have had on the mental health and social well‑being of youth.",
-       "sha": "3da09b2828d55c55"
-      }
-     ],
-     "ok": true
     }
    ]
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.9258,
+   "but": 0.0139,
+   "how1": 0.9817
   },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes, parents may feel worried if a child or other loved one uses drugs. Partners and carers may feel that way too, and may also feel frustrated and alone.",
-     "rests_on": [
-      {
-       "label": "F10",
-       "ref": "nhs_advice-for-the-families-of-drug-users",
-       "where": "Top of the page",
-       "quote": "Lots of families in the UK have a loved one who is using or trying to come off drugs. If you're the parent, partner, child or carer of someone who uses drugs, you may feel worried, frustrated and alone.",
-       "sha": "97bd09ac4b66de2b"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The NHS passage supports that parents and carers of someone who uses drugs may feel worried, frustrated and alone, but the sentence does not name the NHS. The editor specifically requires naming the NHS rather than presenting this as an una"
-    },
-    {
-     "part": "but",
-     "text": "This is an official advice page for families, so it describes what families may feel. It does not say how many mothers worry, or how much.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "layman_2022",
-       "where": "Abstract",
-       "quote": "To review the literature on the trends in substance use among youth during the coronavirus SARS-CoV-2 (COVID-19) pandemic.",
-       "sha": "86090b7bb9652aba"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The abstract describes a review of youth substance-use trends; it does not call itself an official advice page or say what families may feel."
-    },
-    {
-     "part": "how2",
-     "text": "During the COVID-19 pandemic, parents voiced concern about how it might affect young people's mental health and social well-being. The items do not say this concern was about drugs.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "layman_2022",
-       "where": "Discussion",
-       "quote": "have led to concerns from parents, educators, and healthcare professionals and researchers about what effects the pandemic may have had on the mental health and social well‑being of youth.",
-       "sha": "3da09b2828d55c55"
-      }
-     ],
-     "ok": true
-    }
-   ]
+  "scores_quotes_alone": {
+   "short": 0.8531,
+   "but": 0.0099,
+   "how1": 0.9845
   }
- ],
- "dropped": [
-  {
-   "try": 3,
-   "part": "how1",
-   "text": "The advice says lots of families in the UK have a loved one who is using or trying to come off drugs.",
-   "rests_on": [
-    {
-     "label": "F10",
-     "ref": "nhs_advice-for-the-families-of-drug-users",
-     "where": "Top of the page",
-     "quote": "Lots of families in the UK have a loved one who is using or trying to come off drugs. If you're the parent, partner, child or carer of someone who uses drugs, you may feel worried, frustrated and alone.",
-     "sha": "97bd09ac4b66de2b"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it copies 19 words of its source in a row (“lots of families in the uk have a …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
-  }
- ],
+ },
  "place": {
   "home": "facts",
   "also": [],
