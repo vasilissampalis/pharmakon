@@ -15,243 +15,242 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-22",
+  "on": "2026-12-01",
   "models": {
-   "reader": "gemini:gemini-3.1-flash-lite",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "gemini:gemini-3.5-flash-lite",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.1-flash-lite",
-   "team": "team Z",
-   "reader_2": "gemini:gemini-3.1-flash-lite",
-   "also1_else": "gemini:gemma-4-31b-it",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "45008236851",
-  "read_seconds": 72,
+  "run": "46756370841",
+  "read_by": {
+   "gemini-3.5-flash-lite": 2,
+   "gemini-3.1-flash-lite": 1
+  },
+  "read_seconds": 29,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 1
   },
   "neurons": 0.0,
-  "seconds": 366
+  "seconds": 388
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "the answer was not accepted: a further reader (gemini-3-flash-preview) did not accept it: The passages mention 'cardiovascular diseases' and 'betel nut chewing', but the sentence changes these to 'heart disease' and 'betel quid'. While related, the passages do not explicitly state that betel quid is closely linked to heart disea",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
-  "read": "9 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 official page(s), 0 paper(s) read in summary only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.16, but 0.95, how1 0.62, how2 0.41, how3 0.31",
-  "check": "short: NOT accepted: The passages state that cancers of the esophagus, liver, pancreas, larynx, and lungs are 'common among areca nut chewers' or 'associated with' it, rather than stating it causes heart attacks and all those other specific diseases directly as; but: accepted; how1: NOT accepted: The passages do not state that Australia's Alcohol and Drug Foundation says it affects mouth health and affects everyone differently (the passages are from the Alcohol and Drug Foundation, but do not explicitly state that the Foundation its; how2: NOT accepted: The passage states that cancers of the esophagus, liver, pancreas, larynx, and lungs are 'common among areca nut chewers', not that it is 'linked to' them in the exact terms or that the review explicitly says this in the abstracted manner w; how3: accepted",
-  "writer": "try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9341)"
+  "read": "9 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Betel quid is a stimulant that can make a person feel more awake or energetic. It is highly addictive and can cause oral cancer, heart attack, and other diseases.”: The passages state that cancers of the esophagus, liver, pancreas, larynx, and lungs are 'common among areca nut chew",
+  "rules": "broken at try 2: how1: it repeats 11 words of the short answer (“can make a person feel more awake alert confident”): each line of How adds something the short answer does not already say; how2: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; short: a clinical word where an everyday one exists (“cardiovascular”): say it plainly",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 5 of 5; gemini-3.6-flash could not be asked: gemini could not be reached: The read operation timed out; gemini-3-flash-preview accepted 4 of 5",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.79, but 0.97, how1 0.97, how2 0.98, how3 0.93",
+  "check": "short: NOT accepted: a further reader (gemini-3-flash-preview) did not accept it: The passages mention 'cardiovascular diseases' and 'betel nut chewing', but the sentence changes these to 'heart disease' and 'betel quid'. While related, the passages do not explicitly state that betel quid is closely linked to heart disea; but: accepted; how1: accepted; how2: accepted; how3: accepted"
  },
  "sources": [
   {
    "read": "full",
    "ref": {
-    "id": "athukorala_2021",
+    "id": "garg_2014",
     "type": "article-journal",
-    "title": "Areca nut chewing: Initiation, addiction, and harmful effects emphasizing the barriers and importance of cessation",
+    "title": "A review of the systemic adverse effects of areca nut or betel nut",
     "author": [
      {
-      "family": "Athukorala",
-      "given": "I. A."
+      "family": "Garg",
+      "given": "Apurva"
      },
      {
-      "family": "Tilakaratne",
-      "given": "W. M."
+      "family": "Chaturvedi",
+      "given": "Pankaj"
      },
      {
-      "family": "Jayasinghe",
-      "given": "R. D."
+      "family": "Gupta",
+      "given": "Prakash C."
      }
     ],
-    "container-title": "Journal of Addiction",
+    "container-title": "Indian Journal of Medical and Paediatric Oncology",
     "issued": {
      "date-parts": [
       [
-       2021
+       2014
       ]
      ]
     },
-    "DOI": "10.1155/2021/9967097",
+    "DOI": "10.4103/0971-5851.133702",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-22",
+     "verified_on": "2026-12-01",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-22"
-     }
+      "checked_on": "2026-12-01"
+     },
+     "online_first_year": 2021
     },
-    "volume": "2021",
-    "page": "1-9",
-    "PMCID": "PMC8192186"
+    "volume": "35",
+    "issue": "01",
+    "page": "3-9",
+    "PMCID": "PMC4080659"
    },
-   "doi": "10.1155/2021/9967097",
-   "pmcid": "PMC8192186",
-   "title": "Areca Nut Chewing: Initiation, Addiction, and Harmful Effects Emphasizing the Barriers and Importance of Cessation",
-   "year": 2021,
-   "journal": "Journal of addiction",
+   "doi": "10.4103/0971-5851.133702",
+   "pmcid": "PMC4080659",
+   "title": "A review of the systemic adverse effects of areca nut or betel nut",
+   "year": 2014,
+   "journal": "Indian journal of medical and paediatric oncology : official journal of Indian Society of Medical & Paediatric Oncology",
    "kind": "review",
-   "people": true,
-   "near": 0.632,
-   "money": [
-    "The authors declare that they have no conflicts of interest."
-   ],
-   "design": null,
+   "people": false,
+   "near": 0.812,
+   "money": [],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "The objective of this review is to systematically review and collate all the published data that are related to the systemic effects of areca nut.",
+    "text": "a review of published data related to the systemic effects of areca nut"
+   },
    "findings": [
     {
      "passage": 1,
      "where": "Abstract",
-     "quote": "Areca nut is a highly addictive substance with carcinogenic properties and causes many harmful effects to the human body.",
-     "text": "Areca nut is a highly addictive substance that has carcinogenic properties and causes many harmful effects to the human body.",
+     "quote": "There is substantial evidence for carcinogenicity of areca nut in cancers of the mouth and esophagus.",
+     "text": "There is substantial evidence that areca nut is carcinogenic and causes cancers of the mouth and esophagus.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 13,
-     "where": "4. Carcinogenic Properties",
-     "quote": "The International Agency for Research on Cancer (IARC) has identified betel quid itself, with or without tobacco, as a group I carcinogen. Areca nut used in any form causes oral cancer in humans.",
-     "text": "The International Agency for Research on Cancer has identified betel quid as a group I carcinogen, and areca nut in any form causes oral cancer in humans.",
+     "passage": 2,
+     "where": "INTRODUCTION",
+     "quote": "The IARC review concluded that areca nut is carcinogenic in humans and that it is linked to cancers of the oral cavity, pharynx, esophagus, liver and billary tracts and the uterus.",
+     "text": "The IARC review concluded that areca nut is carcinogenic in humans and linked to cancers of the oral cavity, pharynx, esophagus, liver and biliary tracts, and the uterus.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 13,
-     "where": "4. Carcinogenic Properties",
-     "quote": "Cancers of the esophagus, liver, pancreas, larynx, and lungs are also common among areca nut chewers.",
-     "text": "Cancers of the esophagus, liver, pancreas, larynx, and lungs are common among people who use areca nut.",
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Areca nut affects almost all organs of the human body, including the brain, heart, lungs, gastrointestinal tract and reproductive organs.",
+     "text": "Areca nut affects almost all human organs, including the brain, heart, lungs, gastrointestinal tract, and reproductive organs.",
      "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 27,
-     "where": "7. Cessation Programs",
-     "quote": "A review done by Das et al. has identified eight studies regarding areca nut and betel quid cessation [, –]. Out of them, only two studies are directly related to areca nut cessation.",
-     "text": "Only two studies identified in a review are directly related to areca nut cessation.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "A"
   },
   {
    "read": "full",
    "ref": {
-    "id": "chen_2022",
+    "id": "shao_2026",
     "type": "article-journal",
-    "title": "Potential role of host microbiome in areca nut-associated carcinogenesis and addiction",
+    "title": "Understanding betel nut addiction: A review of harmful consequences, underlying neurobiology, and emerging intervention strategies",
     "author": [
      {
-      "family": "Chen",
-      "given": "Lihui"
+      "family": "Shao",
+      "given": "Mengying"
      },
      {
-      "family": "Yuan",
-      "given": "Fulai"
+      "family": "Zhuang",
+      "given": "Lizhen"
      },
      {
-      "family": "Chen",
-      "given": "Sifang"
+      "family": "Xie",
+      "given": "Saifei"
      },
      {
-      "family": "Li",
-      "given": "Xiong"
+      "family": "Pan",
+      "given": "Taohua"
      },
      {
-      "family": "Kong",
-      "given": "Lingyu"
+      "family": "Xie",
+      "given": "Yan"
      },
      {
-      "family": "Zhang",
-      "given": "Wei"
+      "family": "Fan",
+      "given": "Shuhang"
+     },
+     {
+      "family": "Guo",
+      "given": "Jincai"
+     },
+     {
+      "family": "Xie",
+      "given": "Hui"
      }
     ],
-    "container-title": "Molecules",
+    "container-title": "Translational Psychiatry",
     "issued": {
      "date-parts": [
       [
-       2022
+       2026
       ]
      ]
     },
-    "DOI": "10.3390/molecules27238171",
+    "DOI": "10.1038/s41398-026-03875-0",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-22",
+     "verified_on": "2026-12-01",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-22"
+      "checked_on": "2026-12-01"
      }
     },
-    "volume": "27",
-    "issue": "23",
-    "number": "8171",
-    "PMCID": "PMC9739811"
+    "volume": "16",
+    "issue": "1",
+    "number": "94",
+    "PMCID": "PMC12923706"
    },
-   "doi": "10.3390/molecules27238171",
-   "pmcid": "PMC9739811",
-   "title": "Potential Role of Host Microbiome in Areca Nut-Associated Carcinogenesis and Addiction",
-   "year": 2022,
-   "journal": "Molecules (Basel, Switzerland)",
+   "doi": "10.1038/s41398-026-03875-0",
+   "pmcid": "PMC12923706",
+   "title": "Understanding betel nut addiction: a review of harmful consequences, underlying neurobiology, and emerging intervention strategies",
+   "year": 2026,
+   "journal": "Translational psychiatry",
    "kind": "review",
-   "people": true,
-   "near": 0.62,
-   "money": [
-    "This research was funded by 2021YFA1301200 from National Key R&D Program of China, Grant No. 81874329 and 82073945 by National Natural Science Foundation of China, B2013-097 from Scientific Research Project of Hunan Provincial Health Commission, and 2018SK50907 from Sci-ence and Technology Innovation Program of Hunan Province."
-   ],
+   "people": false,
+   "near": 0.745,
+   "money": [],
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "In recent years, the interaction between microorganisms, especially intestinal microorganism and host, has been extensively studied. AN chewing might disrupt the oral and intestinal microbiota communities through direct connect with the microbes it contains",
-    "text": "a review of research on the role of the host microbiome in areca nut-associated carcinogenesis and addiction"
+    "quote": "This article reviews the epidemiological characteristics, health hazards, neurobiological mechanisms, and intervention strategies of betel nut addiction.",
+    "text": "a review article summarizing epidemiological characteristics, health hazards, neurobiological mechanisms, and intervention strategies of betel nut addiction"
    },
    "findings": [
     {
-     "passage": 2,
-     "where": "1. Introduction",
-     "quote": "AN has many clinical effects, such as dispelling nausea, improving cognitive performance, aiding digestion, inhibiting inflammation, fighting against parasitic infections and hypertension, and acting as an antidepressant as well as a substitute for cigarettes.",
-     "text": "Areca nut has clinical effects including dispelling nausea, improving cognitive performance, aiding digestion, inhibiting inflammation, fighting parasitic infections and hypertension, and acting as an antidepressant or cigarette substitute.",
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Betel nut chewing is closely associated with a variety of health hazards, including oral cancer, cardiovascular diseases, and metabolic syndrome.",
+     "text": "Betel nut chewing is closely linked to health hazards such as oral cancer, cardiovascular diseases, and metabolic syndrome.",
      "id": "F4",
      "second_hand": ""
     },
     {
-     "passage": 2,
-     "where": "1. Introduction",
-     "quote": "AN chewing habit has detrimental effects on the metabolic system, increasing the risk of obesity, hyperglycemia, and, causing hypothyroidism and vitamin D deficiency.",
-     "text": "Chewing areca nut has detrimental effects on the metabolic system, increasing the risk of obesity, hyperglycemia, hypothyroidism, and vitamin D deficiency.",
+     "passage": 4,
+     "where": "Introduction",
+     "quote": "long-term or excessive chewing of betel nut can cause adverse reactions or related malignant diseases in the human body, such as cardiovascular diseases, metabolic syndrome (MetS), and oral cancer.",
+     "text": "Long-term or excessive chewing of betel nut can cause adverse reactions or related malignant diseases like cardiovascular diseases, metabolic syndrome, and oral cancer.",
      "id": "F5",
      "second_hand": ""
     },
     {
-     "passage": 2,
-     "where": "1. Introduction",
-     "quote": "AN usage also increases cardiovascular disease rate, including heart attack, coronary artery diseases and paroxysmal supraventricular tachycardia (PSVT).",
-     "text": "Using areca nut increases the rate of cardiovascular diseases, including heart attack, coronary artery diseases, and paroxysmal supraventricular tachycardia.",
+     "passage": 62,
+     "where": "Betel nut acute intoxication",
+     "quote": "patients with acute betel nut intoxication may present with mild to moderate gastrointestinal, cardiovascular, or neurological symptoms, or develop severe manifestations including coma, hypotension, bronchospasm, respiratory failure, and acute myocardial infarction with cardiac arrhythmias.",
+     "text": "Patients with acute betel nut intoxication may present with mild to moderate gastrointestinal, cardiovascular, or neurological symptoms, or develop severe manifestations including coma, hypotension, bronchospasm, respiratory failure, and acute myocardial infarction with cardiac arrhythmias.",
      "id": "F6",
-     "second_hand": ""
+     "second_hand": "A review of cases from the Taiwan Poison Control Center revealed that patients with acute betel nut intoxication may present with mild to moderate gastrointestinal, cardiovascular,"
     }
    ],
-   "limits": [
-    {
-     "passage": 16,
-     "where": "6. Conclusions and Future Perspectives",
-     "quote": "The exact explanation of how AN chewing affects the microbiome still requires further exploration.",
-     "text": "The exact way that chewing areca nut affects the microbiome is not yet fully explained and requires further exploration.",
-     "id": "L2",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "B"
   },
   {
@@ -279,15 +278,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       22
+       12,
+       1
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-22"
+     "verified_on": "2026-12-01"
     }
    },
    "title": "Betel quid (Paan)",
@@ -314,36 +313,27 @@
     {
      "passage": 7,
      "where": "Effects of betel quid",
-     "quote": "The use of any drug can have risks. It’s important to be careful when taking any type of drug. Betel quid can affect everyone differently",
-     "text": "Using betel quid carries risks and can affect each person differently.",
+     "quote": "The use of any drug can have risks. It’s important to be careful when taking any type of drug. Betel quid can affect everyone differently, based on: size, weight and health",
+     "text": "The use of betel quid carries risks, and its effects on a person can vary based on their size, weight, and health.",
      "id": "F8",
      "second_hand": ""
     },
     {
      "passage": 14,
      "where": "Reducing harm",
-     "quote": "Take care of your teeth and mouth – using betel quid can affect your mouth health.",
-     "text": "Using betel quid can have an impact on a person's mouth health.",
+     "quote": "Avoid using betel quid if you have a pre-existing mental health condition (such as depression or anxiety) – as betel quid may worsen symptoms of your condition.",
+     "text": "People with pre-existing mental health conditions like depression or anxiety should avoid betel quid because it may worsen their symptoms.",
      "id": "F9",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 1,
-     "where": "What is betel quid?",
-     "quote": "The common names, preparations, and specific ingredients of betel quid vary by cultural group and people who use it.",
-     "text": "The ingredients and preparations of betel quid are not uniform and vary depending on the cultural group.",
-     "id": "L3",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "C"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "exact magnitude of risk",
  "wanted": [
   {
    "doi": "10.1080/10826084.2019.1666144",
@@ -368,48 +358,39 @@
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-22",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "A review of the systemic adverse effects of areca nut or betel nut",
    "read": "full",
    "kind": "review",
    "at": "10.4103/0971-5851.133702",
-   "kept": 0,
-   "thrown": [],
-   "fault": "its full text could not be fetched (HTTPError)"
+   "kept": 3,
+   "thrown": []
   },
   {
    "title": "Understanding betel nut addiction: a review of harmful consequences, underlying neurobiology, and emerging intervention strategies",
    "read": "full",
    "kind": "review",
    "at": "10.1038/s41398-026-03875-0",
-   "kept": 0,
-   "thrown": [],
-   "fault": "its full text could not be fetched (HTTPError)"
-  },
-  {
-   "title": "Areca Nut Chewing: Initiation, Addiction, and Harmful Effects Emphasizing the Barriers and Importance of Cessation",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1155/2021/9967097",
    "kept": 3,
    "thrown": [
     {
-     "kind": "text",
-     "text": "a review of research on areca nut chewing, addiction, and cessation",
-     "quote": "Areca Nut Chewing: Initiation, Addiction, and Harmful Effects Emphasizing the Barriers and Importance of Cessation (2021), Journal of addiction.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+     "kind": "limit",
+     "text": "",
+     "quote": "Research on acute betel nut intoxication is likely underestimated and insufficient, and its incidence remains essentially unknown.",
+     "why": "no sentence"
     }
    ]
-  },
-  {
-   "title": "Potential Role of Host Microbiome in Areca Nut-Associated Carcinogenesis and Addiction",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3390/molecules27238171",
-   "kept": 3,
-   "thrown": []
   },
   {
    "title": "Betel quid (Paan)",
@@ -419,8 +400,14 @@
    "kept": 3,
    "thrown": [
     {
+     "kind": "finding",
+     "text": "Using betel quid can affect mouth health, so it is recommended to brush, floss, and visit the dentist regularly.",
+     "quote": "Take care of your teeth and mouth – using betel quid can affect your mouth health. Brush, floss and visit the dentist regularly.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
      "kind": "limit",
-     "text": "The effects of betel quid are influenced by several individual factors, including the user's health, the amount taken, and the varying strength of the product.",
+     "text": "The effects of betel quid are variable and depend on several individual, environmental, and product-related factors.",
      "quote": "Betel quid can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the streng",
      "why": "the sentence is not carried by its quote and passage"
     }
@@ -430,362 +417,33 @@
  "plan": {
   "short": [
    "F7",
-   "F1",
-   "F2",
-   "F6"
+   "F4"
   ],
   "direct": "",
   "but": [
-   "L3"
+   "F8"
   ],
   "how": [
    [
     "F7",
-    "F8",
-    "F9"
-   ],
-   [
-    "F1",
-    "F2",
-    "F3"
+    "F8"
    ],
    [
     "DB",
-    "F4",
-    "F5",
-    "F6"
+    "F4"
+   ],
+   [
+    "DA",
+    "F1"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "exact magnitude of risk"
  },
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.1604,
-   "but": 0.9527,
-   "how1": 0.6238,
-   "how2": 0.4098,
-   "how3": 0.3071
-  },
-  "scores_quotes_alone": {
-   "short": 0.4257,
-   "but": 0.9199,
-   "how1": 0.2671,
-   "how2": 0.4135,
-   "how3": 0.6267
-  }
- },
- "tries": [
-  {
-   "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Betel quid is a stimulant that can make a person feel more awake, alert, or energetic. It is highly addictive and can cause oral cancer, heart disease, and other harmful effects.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "adf_betel-nut",
-       "where": "What is betel quid?",
-       "quote": "Betel quid is a stimulant, which means it speeds up the messages travelling between the brain and the body. Stimulants can make a person feel more awake, alert, confident, or energetic.",
-       "sha": "1758f2bdb45dc6f8"
-      },
-      {
-       "label": "F1",
-       "ref": "athukorala_2021",
-       "where": "Abstract",
-       "quote": "Areca nut is a highly addictive substance with carcinogenic properties and causes many harmful effects to the human body.",
-       "sha": "eb2f9b7549dd132e"
-      },
-      {
-       "label": "F2",
-       "ref": "athukorala_2021",
-       "where": "4. Carcinogenic Properties",
-       "quote": "The International Agency for Research on Cancer (IARC) has identified betel quid itself, with or without tobacco, as a group I carcinogen. Areca nut used in any form causes oral cancer in humans.",
-       "sha": "b2ad50dca40500f4"
-      },
-      {
-       "label": "F6",
-       "ref": "chen_2022",
-       "where": "1. Introduction",
-       "quote": "AN usage also increases cardiovascular disease rate, including heart attack, coronary artery diseases and paroxysmal supraventricular tachycardia (PSVT).",
-       "sha": "4f0987b11db9b176"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not state that betel quid causes heart disease; they state it increases the cardiovascular disease rate."
-    },
-    {
-     "part": "but",
-     "text": "The ingredients and preparations of betel quid are not uniform and vary depending on the cultural group.",
-     "rests_on": [
-      {
-       "label": "L3",
-       "ref": "adf_betel-nut",
-       "where": "What is betel quid?",
-       "quote": "The common names, preparations, and specific ingredients of betel quid vary by cultural group and people who use it.",
-       "sha": "1758f2bdb45dc6f8"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Australia's Alcohol and Drug Foundation says betel quid is a stimulant that can affect mouth health and affects people differently.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "adf_betel-nut",
-       "where": "What is betel quid?",
-       "quote": "Betel quid is a stimulant, which means it speeds up the messages travelling between the brain and the body. Stimulants can make a person feel more awake, alert, confident, or energetic.",
-       "sha": "1758f2bdb45dc6f8"
-      },
-      {
-       "label": "F8",
-       "ref": "adf_betel-nut",
-       "where": "Effects of betel quid",
-       "quote": "The use of any drug can have risks. It’s important to be careful when taking any type of drug. Betel quid can affect everyone differently",
-       "sha": "35644ade06628b74"
-      },
-      {
-       "label": "F9",
-       "ref": "adf_betel-nut",
-       "where": "Reducing harm",
-       "quote": "Take care of your teeth and mouth – using betel quid can affect your mouth health.",
-       "sha": "8a91faf17526f9d2"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "A 2021 review says areca nut is highly addictive, can cause oral cancer, and is linked to cancers of the esophagus, liver, pancreas, larynx, and lungs.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "athukorala_2021",
-       "where": "Abstract",
-       "quote": "Areca nut is a highly addictive substance with carcinogenic properties and causes many harmful effects to the human body.",
-       "sha": "eb2f9b7549dd132e"
-      },
-      {
-       "label": "F2",
-       "ref": "athukorala_2021",
-       "where": "4. Carcinogenic Properties",
-       "quote": "The International Agency for Research on Cancer (IARC) has identified betel quid itself, with or without tobacco, as a group I carcinogen. Areca nut used in any form causes oral cancer in humans.",
-       "sha": "b2ad50dca40500f4"
-      },
-      {
-       "label": "F3",
-       "ref": "athukorala_2021",
-       "where": "4. Carcinogenic Properties",
-       "quote": "Cancers of the esophagus, liver, pancreas, larynx, and lungs are also common among areca nut chewers.",
-       "sha": "b2ad50dca40500f4"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "A review of research on the host microbiome says areca nut can affect digestion and cognitive performance, but may increase risks for obesity, metabolic issues, and heart disease.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "chen_2022",
-       "where": "Abstract",
-       "quote": "In recent years, the interaction between microorganisms, especially intestinal microorganism and host, has been extensively studied. AN chewing might disrupt the oral and intestinal microbiota communities through direct connect with the microbes it contains",
-       "sha": "88a286399946c5b2"
-      },
-      {
-       "label": "F4",
-       "ref": "chen_2022",
-       "where": "1. Introduction",
-       "quote": "AN has many clinical effects, such as dispelling nausea, improving cognitive performance, aiding digestion, inhibiting inflammation, fighting against parasitic infections and hypertension, and acting as an antidepressant as well as a substitute for cigarettes.",
-       "sha": "4f0987b11db9b176"
-      },
-      {
-       "label": "F5",
-       "ref": "chen_2022",
-       "where": "1. Introduction",
-       "quote": "AN chewing habit has detrimental effects on the metabolic system, increasing the risk of obesity, hyperglycemia, and, causing hypothyroidism and vitamin D deficiency.",
-       "sha": "4f0987b11db9b176"
-      },
-      {
-       "label": "F6",
-       "ref": "chen_2022",
-       "where": "1. Introduction",
-       "quote": "AN usage also increases cardiovascular disease rate, including heart attack, coronary artery diseases and paroxysmal supraventricular tachycardia (PSVT).",
-       "sha": "4f0987b11db9b176"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage states it 'increasing the risk of obesity' (not 'may increase') and reports these as direct effects rather than using 'may increase risks for... metabolic issues' as a speculation."
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Betel quid is a stimulant that can make a person feel more awake or energetic. It is highly addictive and can cause oral cancer, heart attack, and other diseases.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "adf_betel-nut",
-       "where": "What is betel quid?",
-       "quote": "Betel quid is a stimulant, which means it speeds up the messages travelling between the brain and the body. Stimulants can make a person feel more awake, alert, confident, or energetic.",
-       "sha": "1758f2bdb45dc6f8"
-      },
-      {
-       "label": "F1",
-       "ref": "athukorala_2021",
-       "where": "Abstract",
-       "quote": "Areca nut is a highly addictive substance with carcinogenic properties and causes many harmful effects to the human body.",
-       "sha": "eb2f9b7549dd132e"
-      },
-      {
-       "label": "F2",
-       "ref": "athukorala_2021",
-       "where": "4. Carcinogenic Properties",
-       "quote": "The International Agency for Research on Cancer (IARC) has identified betel quid itself, with or without tobacco, as a group I carcinogen. Areca nut used in any form causes oral cancer in humans.",
-       "sha": "b2ad50dca40500f4"
-      },
-      {
-       "label": "F6",
-       "ref": "chen_2022",
-       "where": "1. Introduction",
-       "quote": "AN usage also increases cardiovascular disease rate, including heart attack, coronary artery diseases and paroxysmal supraventricular tachycardia (PSVT).",
-       "sha": "4f0987b11db9b176"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages state that cancers of the esophagus, liver, pancreas, larynx, and lungs are 'common among areca nut chewers' or 'associated with' it, rather than stating it causes heart attacks and all those other specific diseases directly as"
-    },
-    {
-     "part": "but",
-     "text": "The ingredients and preparations of betel quid are not uniform and vary depending on the cultural group.",
-     "rests_on": [
-      {
-       "label": "L3",
-       "ref": "adf_betel-nut",
-       "where": "What is betel quid?",
-       "quote": "The common names, preparations, and specific ingredients of betel quid vary by cultural group and people who use it.",
-       "sha": "1758f2bdb45dc6f8"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Australia's Alcohol and Drug Foundation says betel quid is a stimulant that can affect mouth health and affects everyone differently.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "adf_betel-nut",
-       "where": "What is betel quid?",
-       "quote": "Betel quid is a stimulant, which means it speeds up the messages travelling between the brain and the body. Stimulants can make a person feel more awake, alert, confident, or energetic.",
-       "sha": "1758f2bdb45dc6f8"
-      },
-      {
-       "label": "F8",
-       "ref": "adf_betel-nut",
-       "where": "Effects of betel quid",
-       "quote": "The use of any drug can have risks. It’s important to be careful when taking any type of drug. Betel quid can affect everyone differently",
-       "sha": "35644ade06628b74"
-      },
-      {
-       "label": "F9",
-       "ref": "adf_betel-nut",
-       "where": "Reducing harm",
-       "quote": "Take care of your teeth and mouth – using betel quid can affect your mouth health.",
-       "sha": "8a91faf17526f9d2"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not state that Australia's Alcohol and Drug Foundation says it affects mouth health and affects everyone differently (the passages are from the Alcohol and Drug Foundation, but do not explicitly state that the Foundation its"
-    },
-    {
-     "part": "how2",
-     "text": "A 2021 review says areca nut is highly addictive, can cause oral cancer, and is linked to cancers of the esophagus, liver, pancreas, larynx, and lungs.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "athukorala_2021",
-       "where": "Abstract",
-       "quote": "Areca nut is a highly addictive substance with carcinogenic properties and causes many harmful effects to the human body.",
-       "sha": "eb2f9b7549dd132e"
-      },
-      {
-       "label": "F2",
-       "ref": "athukorala_2021",
-       "where": "4. Carcinogenic Properties",
-       "quote": "The International Agency for Research on Cancer (IARC) has identified betel quid itself, with or without tobacco, as a group I carcinogen. Areca nut used in any form causes oral cancer in humans.",
-       "sha": "b2ad50dca40500f4"
-      },
-      {
-       "label": "F3",
-       "ref": "athukorala_2021",
-       "where": "4. Carcinogenic Properties",
-       "quote": "Cancers of the esophagus, liver, pancreas, larynx, and lungs are also common among areca nut chewers.",
-       "sha": "b2ad50dca40500f4"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage states that cancers of the esophagus, liver, pancreas, larynx, and lungs are 'common among areca nut chewers', not that it is 'linked to' them in the exact terms or that the review explicitly says this in the abstracted manner w"
-    },
-    {
-     "part": "how3",
-     "text": "A review of research on the host microbiome says chewing areca nut can affect digestion and cognitive performance, but also increases risks for obesity and heart disease.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "chen_2022",
-       "where": "Abstract",
-       "quote": "In recent years, the interaction between microorganisms, especially intestinal microorganism and host, has been extensively studied. AN chewing might disrupt the oral and intestinal microbiota communities through direct connect with the microbes it contains",
-       "sha": "88a286399946c5b2"
-      },
-      {
-       "label": "F4",
-       "ref": "chen_2022",
-       "where": "1. Introduction",
-       "quote": "AN has many clinical effects, such as dispelling nausea, improving cognitive performance, aiding digestion, inhibiting inflammation, fighting against parasitic infections and hypertension, and acting as an antidepressant as well as a substitute for cigarettes.",
-       "sha": "4f0987b11db9b176"
-      },
-      {
-       "label": "F5",
-       "ref": "chen_2022",
-       "where": "1. Introduction",
-       "quote": "AN chewing habit has detrimental effects on the metabolic system, increasing the risk of obesity, hyperglycemia, and, causing hypothyroidism and vitamin D deficiency.",
-       "sha": "4f0987b11db9b176"
-      },
-      {
-       "label": "F6",
-       "ref": "chen_2022",
-       "where": "1. Introduction",
-       "quote": "AN usage also increases cardiovascular disease rate, including heart attack, coronary artery diseases and paroxysmal supraventricular tachycardia (PSVT).",
-       "sha": "4f0987b11db9b176"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  }
- ],
  "dropped": [
   {
-   "try": 3,
+   "try": 1,
    "part": "how1",
-   "text": "Australia's Alcohol and Drug Foundation says betel quid is a stimulant that can affect mouth health and affects everyone differently.",
+   "text": "Betel quid speeds up messages between the brain and body, which can make a person feel more awake, alert, confident, or energetic.",
    "rests_on": [
     {
      "label": "F7",
@@ -798,49 +456,374 @@
      "label": "F8",
      "ref": "adf_betel-nut",
      "where": "Effects of betel quid",
-     "quote": "The use of any drug can have risks. It’s important to be careful when taking any type of drug. Betel quid can affect everyone differently",
+     "quote": "The use of any drug can have risks. It’s important to be careful when taking any type of drug. Betel quid can affect everyone differently, based on: size, weight and health",
      "sha": "35644ade06628b74"
-    },
-    {
-     "label": "F9",
-     "ref": "adf_betel-nut",
-     "where": "Reducing harm",
-     "quote": "Take care of your teeth and mouth – using betel quid can affect your mouth health.",
-     "sha": "8a91faf17526f9d2"
     }
    ],
-   "by": "the second reader",
-   "said": "The passages do not state that Australia's Alcohol and Drug Foundation says it affects mouth health and affects everyone differently (the passages are from the Alcohol and Drug Foundation, but do not explicitly state that the Foundation its"
+   "by": "a rule",
+   "said": "a rule: it repeats 11 words of the short answer (“can make a person feel more awake alert confident”): each line of How adds something the short answer does not already say"
+  }
+ ],
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    true,
+    ""
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    true,
+    ""
+   ],
+   "how2": [
+    true,
+    ""
+   ],
+   "how3": [
+    true,
+    ""
+   ]
+  },
+  "gemini:gemini-3.6-flash": "could not be asked: gemini could not be reached: The read operation timed out",
+  "gemini:gemini-3-flash-preview": {
+   "short": [
+    false,
+    "The passages mention 'cardiovascular diseases' and 'betel nut chewing', but the sentence changes these to 'heart disease' and 'betel quid'. While related, the passages do not explicitly state that betel quid is closely linked to heart disea"
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    true,
+    ""
+   ],
+   "how2": [
+    true,
+    ""
+   ],
+   "how3": [
+    true,
+    ""
+   ]
+  }
+ },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.7886,
+   "but": 0.9651,
+   "how1": 0.9724,
+   "how2": 0.9828,
+   "how3": 0.9345
+  },
+  "scores_quotes_alone": {
+   "short": 0.5927,
+   "but": 0.888,
+   "how1": 0.941,
+   "how2": 0.9695,
+   "how3": 0.8455
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Betel quid is a stimulant that can make a person feel more awake, alert, confident, or energetic. Chewing it is closely linked to oral cancer, heart diseases, and metabolic syndrome.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "adf_betel-nut",
+       "where": "What is betel quid?",
+       "quote": "Betel quid is a stimulant, which means it speeds up the messages travelling between the brain and the body. Stimulants can make a person feel more awake, alert, confident, or energetic.",
+       "sha": "1758f2bdb45dc6f8"
+      },
+      {
+       "label": "F4",
+       "ref": "shao_2026",
+       "where": "Abstract",
+       "quote": "Betel nut chewing is closely associated with a variety of health hazards, including oral cancer, cardiovascular diseases, and metabolic syndrome.",
+       "sha": "1827bb84a673b5b4"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3-flash-preview) did not accept it: The passages state that 'betel nut chewing' is associated with 'cardiovascular diseases', but the sentence changes this to 'chewing [betel quid]' being linked to 'heart diseases'. While betel quid contains betel nut, and heart disease is a"
+    },
+    {
+     "part": "but",
+     "text": "Effects on a person can vary based on their size, weight, and health.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "adf_betel-nut",
+       "where": "Effects of betel quid",
+       "quote": "The use of any drug can have risks. It’s important to be careful when taking any type of drug. Betel quid can affect everyone differently, based on: size, weight and health",
+       "sha": "35644ade06628b74"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Betel nut chewing is closely associated with oral cancer, cardiovascular diseases, and metabolic syndrome.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "shao_2026",
+       "where": "Abstract",
+       "quote": "This article reviews the epidemiological characteristics, health hazards, neurobiological mechanisms, and intervention strategies of betel nut addiction.",
+       "sha": "1827bb84a673b5b4"
+      },
+      {
+       "label": "F4",
+       "ref": "shao_2026",
+       "where": "Abstract",
+       "quote": "Betel nut chewing is closely associated with a variety of health hazards, including oral cancer, cardiovascular diseases, and metabolic syndrome.",
+       "sha": "1827bb84a673b5b4"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "There is substantial evidence that areca nut is carcinogenic and causes cancers of the mouth and esophagus.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "garg_2014",
+       "where": "Abstract",
+       "quote": "The objective of this review is to systematically review and collate all the published data that are related to the systemic effects of areca nut.",
+       "sha": "76963865e24aa6f3"
+      },
+      {
+       "label": "F1",
+       "ref": "garg_2014",
+       "where": "Abstract",
+       "quote": "There is substantial evidence for carcinogenicity of areca nut in cancers of the mouth and esophagus.",
+       "sha": "76963865e24aa6f3"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Betel quid is a stimulant that can make a person feel more awake, alert, confident, or energetic. Chewing it is closely linked to oral cancer, cardiovascular diseases, and metabolic syndrome.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "adf_betel-nut",
+       "where": "What is betel quid?",
+       "quote": "Betel quid is a stimulant, which means it speeds up the messages travelling between the brain and the body. Stimulants can make a person feel more awake, alert, confident, or energetic.",
+       "sha": "1758f2bdb45dc6f8"
+      },
+      {
+       "label": "F4",
+       "ref": "shao_2026",
+       "where": "Abstract",
+       "quote": "Betel nut chewing is closely associated with a variety of health hazards, including oral cancer, cardiovascular diseases, and metabolic syndrome.",
+       "sha": "1827bb84a673b5b4"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a clinical word where an everyday one exists (“cardiovascular”): say it plainly"
+    },
+    {
+     "part": "but",
+     "text": "Effects on a person can vary based on their size, weight, and health.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "adf_betel-nut",
+       "where": "Effects of betel quid",
+       "quote": "The use of any drug can have risks. It’s important to be careful when taking any type of drug. Betel quid can affect everyone differently, based on: size, weight and health",
+       "sha": "35644ade06628b74"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "Betel quid speeds up messages between the brain and body, which can make a person feel more awake, alert, confident, or energetic.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "adf_betel-nut",
+       "where": "What is betel quid?",
+       "quote": "Betel quid is a stimulant, which means it speeds up the messages travelling between the brain and the body. Stimulants can make a person feel more awake, alert, confident, or energetic.",
+       "sha": "1758f2bdb45dc6f8"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it repeats 11 words of the short answer (“can make a person feel more awake alert confident”): each line of How adds something the short answer does not already say"
+    },
+    {
+     "part": "how2",
+     "text": "Betel nut chewing is closely associated with oral cancer, cardiovascular diseases, and metabolic syndrome.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "shao_2026",
+       "where": "Abstract",
+       "quote": "This article reviews the epidemiological characteristics, health hazards, neurobiological mechanisms, and intervention strategies of betel nut addiction.",
+       "sha": "1827bb84a673b5b4"
+      },
+      {
+       "label": "F4",
+       "ref": "shao_2026",
+       "where": "Abstract",
+       "quote": "Betel nut chewing is closely associated with a variety of health hazards, including oral cancer, cardiovascular diseases, and metabolic syndrome.",
+       "sha": "1827bb84a673b5b4"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+    },
+    {
+     "part": "how3",
+     "text": "There is substantial evidence that areca nut is carcinogenic and causes cancers of the mouth and esophagus.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "garg_2014",
+       "where": "Abstract",
+       "quote": "The objective of this review is to systematically review and collate all the published data that are related to the systemic effects of areca nut.",
+       "sha": "76963865e24aa6f3"
+      },
+      {
+       "label": "F1",
+       "ref": "garg_2014",
+       "where": "Abstract",
+       "quote": "There is substantial evidence for carcinogenicity of areca nut in cancers of the mouth and esophagus.",
+       "sha": "76963865e24aa6f3"
+      }
+     ],
+     "ok": true
+    }
+   ]
   },
   {
    "try": 3,
-   "part": "how2",
-   "text": "A 2021 review says areca nut is highly addictive, can cause oral cancer, and is linked to cancers of the esophagus, liver, pancreas, larynx, and lungs.",
-   "rests_on": [
+   "why": "the last draft: no answer",
+   "parts": [
     {
-     "label": "F1",
-     "ref": "athukorala_2021",
-     "where": "Abstract",
-     "quote": "Areca nut is a highly addictive substance with carcinogenic properties and causes many harmful effects to the human body.",
-     "sha": "eb2f9b7549dd132e"
+     "part": "short",
+     "text": "Betel quid is a stimulant that can make a person feel more awake, alert, confident, or energetic. It is closely linked to oral cancer, heart disease, and metabolic syndrome.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "adf_betel-nut",
+       "where": "What is betel quid?",
+       "quote": "Betel quid is a stimulant, which means it speeds up the messages travelling between the brain and the body. Stimulants can make a person feel more awake, alert, confident, or energetic.",
+       "sha": "1758f2bdb45dc6f8"
+      },
+      {
+       "label": "F4",
+       "ref": "shao_2026",
+       "where": "Abstract",
+       "quote": "Betel nut chewing is closely associated with a variety of health hazards, including oral cancer, cardiovascular diseases, and metabolic syndrome.",
+       "sha": "1827bb84a673b5b4"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3-flash-preview) did not accept it: The passages mention 'cardiovascular diseases' and 'betel nut chewing', but the sentence changes these to 'heart disease' and 'betel quid'. While related, the passages do not explicitly state that betel quid is closely linked to heart dise"
     },
     {
-     "label": "F2",
-     "ref": "athukorala_2021",
-     "where": "4. Carcinogenic Properties",
-     "quote": "The International Agency for Research on Cancer (IARC) has identified betel quid itself, with or without tobacco, as a group I carcinogen. Areca nut used in any form causes oral cancer in humans.",
-     "sha": "b2ad50dca40500f4"
+     "part": "but",
+     "text": "Its effects on a person can vary based on their size, weight, and health.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "adf_betel-nut",
+       "where": "Effects of betel quid",
+       "quote": "The use of any drug can have risks. It’s important to be careful when taking any type of drug. Betel quid can affect everyone differently, based on: size, weight and health",
+       "sha": "35644ade06628b74"
+      }
+     ],
+     "ok": true
     },
     {
-     "label": "F3",
-     "ref": "athukorala_2021",
-     "where": "4. Carcinogenic Properties",
-     "quote": "Cancers of the esophagus, liver, pancreas, larynx, and lungs are also common among areca nut chewers.",
-     "sha": "b2ad50dca40500f4"
+     "part": "how1",
+     "text": "It speeds up messages travelling between the brain and the body.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "adf_betel-nut",
+       "where": "What is betel quid?",
+       "quote": "Betel quid is a stimulant, which means it speeds up the messages travelling between the brain and the body. Stimulants can make a person feel more awake, alert, confident, or energetic.",
+       "sha": "1758f2bdb45dc6f8"
+      },
+      {
+       "label": "F8",
+       "ref": "adf_betel-nut",
+       "where": "Effects of betel quid",
+       "quote": "The use of any drug can have risks. It’s important to be careful when taking any type of drug. Betel quid can affect everyone differently, based on: size, weight and health",
+       "sha": "35644ade06628b74"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Betel nut chewing is associated with a variety of health hazards, including oral cancer, cardiovascular diseases, and metabolic syndrome.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "shao_2026",
+       "where": "Abstract",
+       "quote": "This article reviews the epidemiological characteristics, health hazards, neurobiological mechanisms, and intervention strategies of betel nut addiction.",
+       "sha": "1827bb84a673b5b4"
+      },
+      {
+       "label": "F4",
+       "ref": "shao_2026",
+       "where": "Abstract",
+       "quote": "Betel nut chewing is closely associated with a variety of health hazards, including oral cancer, cardiovascular diseases, and metabolic syndrome.",
+       "sha": "1827bb84a673b5b4"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "There is substantial evidence that areca nut is carcinogenic and causes cancers of the mouth and esophagus.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "garg_2014",
+       "where": "Abstract",
+       "quote": "The objective of this review is to systematically review and collate all the published data that are related to the systemic effects of areca nut.",
+       "sha": "76963865e24aa6f3"
+      },
+      {
+       "label": "F1",
+       "ref": "garg_2014",
+       "where": "Abstract",
+       "quote": "There is substantial evidence for carcinogenicity of areca nut in cancers of the mouth and esophagus.",
+       "sha": "76963865e24aa6f3"
+      }
+     ],
+     "ok": true
     }
-   ],
-   "by": "the second reader",
-   "said": "The passage states that cancers of the esophagus, liver, pancreas, larynx, and lungs are 'common among areca nut chewers', not that it is 'linked to' them in the exact terms or that the review explicitly says this in the abstracted manner w"
+   ]
   }
  ],
  "place": {
