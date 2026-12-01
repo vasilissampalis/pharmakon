@@ -2354,6 +2354,17 @@ def found_now(w):
     return n
 
 
+def sources_key(w):
+    """(1 December 2026) A fingerprint of WHICH sources the finders hold for a question (the papers that can be read and the official pages), so that a
+    search made again with other words, which found as many but other papers, brings the question back at once. The harmine question had twelve papers on
+    kratom and ayahuasca, then twelve on harmine and harmaline: as many as before, so the lane would have waited for days."""
+    ids = []
+    for f, k, key in ((ROOT / "data" / "auto" / "papers" / (w["id"] + ".json"), "can_read", lambda c: c.get("doi") or c.get("pmcid") or c.get("epmc")), (FOUND_OFFICIAL / (w["id"] + ".json"), "pages", lambda c: c.get("address"))):
+        try: ids += sorted(str(key(c)) for c in json.load(open(f, encoding="utf-8")).get(k) or [] if isinstance(c, dict) and key(c))
+        except (OSError, ValueError, TypeError): pass
+    return hashlib.sha1("|".join(ids).encode("utf-8")).hexdigest()[:10] if ids else ""
+
+
 def _searched(path):
     """The day a finder last searched for a question ("" where it has not)."""
     try: return str(json.load(open(path, encoding="utf-8")).get("searched_on") or "")
@@ -2471,7 +2482,7 @@ def turn_of(w, done):
     if not s: return 0
     if resting(w, s):                                                    # (1 December 2026) at rest: only new sources bring it back before the rest ends
         found, had = found_now(w), s.get("had")
-        return 2 if had is not None and found > int(had) else None
+        return 2 if (had is not None and found > int(had)) or (s.get("had_key") is not None and found and sources_key(w) != s.get("had_key")) else None
     st, last = s.get("status"), str(s.get("last") or "")
     if st in ("published", "waiting"):                                  # (20 November 2026) an answer the editor holds (data/auto/held.json) is written again by itself, with what
         try: rec = json.load(open(OUT / ("au_" + str(w["id"]) + ".json"), encoding="utf-8"))   # the editor found (held_say), whatever it waited for; until now one that was
@@ -2495,6 +2506,7 @@ def turn_of(w, done):
     # question with no answer is looked at again as soon as the finders hold more. (A try noted before this rule: only where it had nothing to read.)
     found, had = found_now(w), s.get("had")
     if (had is None and "no source that can be read" in str(s.get("why") or "") and found > 0) or (had is not None and found > int(had)): return 2
+    if s.get("had_key") is not None and found and sources_key(w) != s.get("had_key"): return 2      # (1 December 2026) as many sources as before, but other ones
     nothing = "no source that can be read" in str(s.get("why") or "") or "not enough sources" in str(s.get("why") or "")      # nothing to write from: another try the same day would find the same (new sources bring it back at once, above)
     if n and not nothing and n < (HARD_SENT_A_DAY if w.get("from") == "a question visitors sent" else HARD_A_DAY): return 2.5
     if last <= (datetime.date.today() - datetime.timedelta(days=wait_days(int(s.get("tries") or 1)))).isoformat(): return 3
@@ -2768,7 +2780,7 @@ def run(ids=None, limit=3, again=False, chat=None, enc=None, only_team=None, tri
         was = st["items"].get(w["id"]) or {}; same_day = was.get("last") == TODAY
         more = dict(rest_of(was, status, why, more.get("soft"), w), **more)                    # (1 December 2026) the rest rule's own fields
         st["items"][w["id"]] = dict({"status": status, "why": why, "last": TODAY, "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "lane": LANE, "kind": "", "complete": False,
-                                     "tries": int(was.get("tries") or 0) + 1, "n": (int(was.get("n") or 1) if same_day else 0) + 1, "teams": ((was.get("teams") or []) if same_day else []) + ([models.get("team")] if models.get("team") else []), "had": found_now(w)}, **more)
+                                     "tries": int(was.get("tries") or 0) + 1, "n": (int(was.get("n") or 1) if same_day else 0) + 1, "teams": ((was.get("teams") or []) if same_day else []) + ([models.get("team")] if models.get("team") else []), "had": found_now(w), "had_key": sources_key(w)}, **more)
         json.dump(st, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     cut = 0
     for w in order[:limit]:
