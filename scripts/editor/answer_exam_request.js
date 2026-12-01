@@ -25,7 +25,7 @@ const pending = Object.keys(state).filter(k => state[k].status === "none" && W[k
   if (String(many || "").startsWith("from:")) {
     for (const f of many.slice(5).split(",")) { const d = JSON.parse(fs.readFileSync(f, "utf8")); for (const x of d.questions || d.items || []) if (x && x.id && typeof x.q === "string" && !qs.some(y => y.id === x.id)) await take(x.id, x.q); }
     await b.close();
-    fs.writeFileSync(out, JSON.stringify({ mode: "answer", _note: "The exam of the answer written at once (docs/AUTOMATION.md, decisions 50 and 59), sat again on the questions of earlier requests, with what a reader's page would send for each now.", arms: [{ writer: "openai/gpt-6-luna", checker: "anthropic/claude-haiku-5.5", try2: true, checked: true }], judge: "openai/gpt-oss-120b", max_usd: 0.07, questions: qs }, null, 1));
+    fs.writeFileSync(out, JSON.stringify({ mode: "answer", _note: "The exam of the answer written at once (docs/AUTOMATION.md, decisions 50 and 59), sat again on the questions of earlier requests, with what a reader's page would send for each now.", arms: process.env.ARMS ? JSON.parse(process.env.ARMS) : [{ writer: "openai/gpt-6-luna", checker: "anthropic/claude-haiku-5.5", try2: true }], judge: "openai/gpt-oss-120b", max_usd: +(process.env.MAX_USD || 0.07), questions: qs }, null, 1));   // (the site's own settings unless ARMS says otherwise)
     console.log(qs.length + " questions written to " + out + " (" + qs.filter(q => q.c).length + " with checked answers the page found near; " + qs.filter(q => q.off.length).length + " with official pages); left out: " + left.length + (left.length ? " (" + left.slice(0, 8).join("; ") + ")" : ""));
     return;
   }

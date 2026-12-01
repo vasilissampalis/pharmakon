@@ -863,7 +863,11 @@ export function anGate(text, quote, passage, kind) {
   const doubt = x => AN_HEDGE.test(x.replace(/\b(no|little|not enough|insufficient)\s+evidence\s+(?:to\s+suggest|suggesting|that\s+suggests?|to\s+indicate)\b/gi, "$1 evidence"));
   if (doubt(q) && !doubt(t)) return "its source says it with a doubt (may, can, some, reported) and the sentence does not";
   if (AN_NEG.test(q) !== AN_NEG.test(t)) return "a not, no or without that the sentence gained or lost";
-  if (AN_DIR.test(t) && !AN_DIR.test(q)) return "a word of more or less that its source's own words have none of";
+  // (2.34, decision 59) "more research is needed" says how much is known, not more or less of an effect: it is not read as a word of more or less. The senior
+  // author's question on cannabis and the brain fell so in the exam of 1 December: "Cannabis may have permanent effects on attention, memory, and learning, though
+  // more research is needed" (the CDC's page says both). Every other word of more or less is read as before.
+  const dirOf = x => AN_DIR.test(String(x).replace(/\b(?:more|further)\s+(?:research|stud(?:y|ies)|evidence|data|work|trials?)\b/gi, " "));
+  if (dirOf(t) && !dirOf(q)) return "a word of more or less that its source's own words have none of";
   { const m = AN_FEW.exec(q); if (m && !AN_FEW.test(t)) return "its source says how seldom or how mild (" + m[0].toLowerCase() + ") and the sentence does not"; }
   const have = new Set(qw.map(anStem));
   for (const m of t.match(AN_MORE) || []) { const s = anStem(m.replace(/\s+to$/, "")); if (!have.has(s) && !q.toLowerCase().includes(m.toLowerCase())) return "a word that says more than its source's own words (" + m.toLowerCase() + ")"; }
