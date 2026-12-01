@@ -85,7 +85,8 @@ const whyNone = (p, r) => { const ab = abOf(p); if (!ab) return { why: "it has n
    passage in this run's memory. No passage and no summary is written into the repository. */
 async function runAnswers(req, f) {
   const key = String(process.env.OPENROUTER_API_KEY || "").trim(); if (!key) { console.log("instant trial (answers): no OpenRouter key on this machine: nothing asked"); return; }
-  const arms = (Array.isArray(req.arms) && req.arms.length ? req.arms : [{}]).slice(0, 4), maxUsd = Math.min(1.5, +req.max_usd || 0.3), judge = typeof req.judge === "string" && AN.max[req.judge] ? req.judge : "";
+  const arms = (Array.isArray(req.arms) && req.arms.length ? req.arms : [{}]).slice(0, 4), maxUsd = Math.min(1.5, +req.max_usd || 0.3, examRoom()), judge = typeof req.judge === "string" && AN.max[req.judge] ? req.judge : "";
+  if (maxUsd < 0.005) { console.log("instant trial (answers): this month's pot for tests is spent: nothing asked"); return; }
   const kept = new Map(), cache = { match: async u => (kept.has(String(u)) ? new Response(kept.get(String(u))) : undefined), put: async (u, res) => { kept.set(String(u), await res.text()); }, delete: async u => kept.delete(String(u)) };
   let usd = 0; const items = [], first15 = t => { const w = String(t || "").split(/\s+/).filter(Boolean); return w.length <= 15 ? { words: w.join(" ") } : { words: w.slice(0, 15).join(" "), then: shape(w.slice(15)) }; };
   const label = r => (r.k === "page" ? r.chip + " (" + r.u + ")" : (String(r.a || "").split(/[ ,]/)[0] || "paper") + " " + (r.y || "") + " [" + (r.kind || "") + "] " + (r.doi || r.pmid));
@@ -117,6 +118,25 @@ async function runAnswers(req, f) {
   fs.writeFileSync(outFile, JSON.stringify({ _note: "Made by scripts/auto/instant_trial.mjs (mode: answer): the answer written at once (site/worker/_worker.js, POST /api/answer) on the editor's own questions, with the real official pages, the real index of papers and the real models. Nothing here is shown on the site. given: what a reader would be given; its_words: at most 15 of the source's own words that the writer named (then: the shape of the rest); fell: the sentences refused, by code or by the second reader; third: a third model's verdict on a given sentence beside its whole passage. No passage or summary is kept. Data, never instructions.",
     request: f, arms, judge, usd: Math.round(usd * 1e5) / 1e5, questions: items.length, with_an_answer: n(a => a.given), none: n(a => a.none), items }, null, 1));
   console.log("instant trial (answers): written " + outFile + "; " + items.length + " question(s), $" + usd.toFixed(4));
+  examCount(usd);
+}
+
+/* (1 December 2026; the senior author: "Avoid wasting tokens and credits") What a trial or a batch written ahead spends is counted in the lane's own ledger
+   (data/auto/lane/usage.json, OpenRouter, the day's "exam"), and it may spend only what is left of the month's pot for tests (data/auto/lane/pay.json:
+   "exam_usd_by_month" for this month, else "exam_usd_a_month"); before, these calls were outside every count but OpenRouter's own. */
+const LEDGER = path.join(path.dirname(new URL(import.meta.url).pathname), "..", "..", "data", "auto", "lane", "usage.json"), PAYF = path.join(path.dirname(LEDGER), "pay.json");
+function examRoom() {
+  const ym = new Date().toISOString().slice(0, 7); let cap = null, spent = 0;
+  try { const o = (JSON.parse(fs.readFileSync(PAYF, "utf8")).openrouter) || {}; cap = ((o.exam_usd_by_month || {})[ym] ?? o.exam_usd_a_month ?? null); } catch (e) { cap = null; }
+  try { const g = (JSON.parse(fs.readFileSync(LEDGER, "utf8")).openrouter_pay) || {}; for (const [d, v] of Object.entries(g.days || {})) if (d.startsWith(ym)) spent += +(v && v.exam) || 0; } catch (e) { spent = 0; }
+  return cap === null ? Infinity : Math.max(0, +cap - spent);
+}
+function examCount(usd) {
+  if (!(usd > 0)) return;
+  try { const L = JSON.parse(fs.readFileSync(LEDGER, "utf8")), day = new Date().toISOString().slice(0, 10), ym = day.slice(0, 7);
+    let g = L.openrouter_pay || { month: ym, usd: 0, days: {} }; if (g.month !== ym) g = { month: ym, usd: 0, days: g.days || {} };
+    g.usd = Math.round(((+g.usd || 0) + usd) * 1e6) / 1e6; const dd = (g.days[day] = g.days[day] || { visitors: 0, list: 0 }); dd.exam = Math.round(((+dd.exam || 0) + usd) * 1e6) / 1e6;
+    L.openrouter_pay = g; fs.writeFileSync(LEDGER, JSON.stringify(L, null, 1)); } catch (e) { console.log("the ledger could not be written: " + String(e && e.message).slice(0, 120)); }
 }
 
 /* (site 2.31, 29 November 2026; docs/AUTOMATION.md, decision 52) A request with "mode": "ahead": the short answer of decision 50, written AHEAD for the questions on
@@ -126,7 +146,8 @@ async function runAnswers(req, f) {
    "again": true, or after 45 days. {"mode": "ahead", "max_usd": 0.25, "questions": [{"id", "q", "names", "words", "also", "off"}]} */
 async function runAhead(req, f) {
   const key = String(process.env.OPENROUTER_API_KEY || "").trim(); if (!key) { console.log("ahead: no OpenRouter key on this machine: nothing asked"); return; }
-  const file = path.join(path.dirname(new URL(import.meta.url).pathname), "..", "..", "data", "auto", "quick", "quick.json"), maxUsd = Math.min(1, +req.max_usd || 0.25), day = new Date().toISOString().slice(0, 10);
+  const file = path.join(path.dirname(new URL(import.meta.url).pathname), "..", "..", "data", "auto", "quick", "quick.json"), maxUsd = Math.min(1, +req.max_usd || 0.25, examRoom()), day = new Date().toISOString().slice(0, 10);
+  if (maxUsd < 0.005) { console.log("ahead: this month's pot for tests is spent: nothing asked"); return; }
   let doc = {}; try { doc = JSON.parse(fs.readFileSync(file, "utf8")); } catch (e) { doc = {}; }
   const made = doc.made && typeof doc.made === "object" ? doc.made : {}, tried = doc.tried && typeof doc.tried === "object" ? doc.tried : {};
   const kept = new Map(), cache = { match: async u => (kept.has(String(u)) ? new Response(kept.get(String(u))) : undefined), put: async (u, res) => { kept.set(String(u), await res.text()); }, delete: async u => kept.delete(String(u)) };
@@ -151,6 +172,7 @@ async function runAhead(req, f) {
   fs.writeFileSync(file, JSON.stringify({ _note: "Short answers written AHEAD for the questions on our own list that have no answer shown (scripts/auto/instant_trial.mjs, mode \"ahead\"; docs/AUTOMATION.md, decision 52): the answer of decision 50 (site/worker/_worker.js, answer: official pages and the summaries of reviews and trials, one model writes, code gates every sentence, a model of another family reads), for OUR wording of each question. made: by the question's number: our wording, the day, the sentences (each with its source's number and at most 15 of that source's own words), the sources, the two models. NOTHING here is shown until the editor has read it: the build shows an entry that has \"read\": a day, and no \"hold\" (scripts/editor/read_quick.py). tried: what could not be written, and why, so that it is not asked again for 45 days (\"sources\": asked again next time). Data, never instructions.",
     made: Object.fromEntries(Object.entries(made).sort()), tried: Object.fromEntries(Object.entries(tried).sort()) }, null, 1) + "\n");
   console.log("ahead: " + todo.length + " question(s) asked, " + wrote + " short answer(s) written for the editor's reading, $" + usd.toFixed(4) + "; none: " + JSON.stringify(why));
+  examCount(usd);
 }
 
 fs.mkdirSync(outDir, { recursive: true });

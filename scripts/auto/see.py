@@ -181,7 +181,7 @@ def look(most=12, chat=None, today=None, doc=None, save=True, policy=None):
     models = [m for m in pol.get("look") or [] if isinstance(m, str)]
     if pol.get("on") is not True or len(models) < 2: print("see: a model's look is not switched on (data/auto/lane/policy.json, pictures)"); return 0
     import llm
-    llm.FOR = "exam"                      # (paid from the month's pot like a check, never from a visitor's share: a picture is a few hundredths of a cent)
+    llm.FOR = "list"                      # (1 December 2026) background work: paid from what people's questions do not need that day, like the lane's own list (a picture is a few hundredths of a cent)
     doc = doc if doc is not None else load(PICS, {}); day = today or datetime.date.today().isoformat(); done = 0
     groups = {}
     for p, thing, page, kind in every(doc): groups.setdefault(page, []).append(p)

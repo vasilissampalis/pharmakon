@@ -2361,6 +2361,56 @@ def room_note(room):
     except (OSError, ValueError): pass
 
 
+# (1 December 2026; the senior author: "Avoid wasting tokens and credits on repetitive, unsuccessful attempts") Of the 34 questions people had sent, the lane had
+# published 3, after a median of 14 tries each. A question whose last three tries failed for the SAME reason rests: seven days where the reason is the
+# answer's (no source with a finding; too few sources; a reader refused it; a rule was broken), until the next day where it is a fault of the moment that came
+# back three times (a reply that was not JSON, a source that could not be fetched). It comes back at once where something new could change the outcome: the
+# finders hold more sources than at its last try, the lane's number changed, a team's models changed, or a person asked it again. An editor's request names
+# it and is tried whatever its rest. Waiting for money or for the clock is never counted.
+REST_DAYS, REST_SAME = 7, 3
+
+
+def fail_kind(why):
+    """A short, stable name for why a try gave no answer, or "" where the try's outcome says nothing about the question (money, the clock)."""
+    w = str(why or "").lower()
+    for key, words in (("money", ("share of the money", "is spent", "credit", "no team has room", "no room")), ("time", ("minutes are nearly over", "clock", "past its time")),
+                       ("no finding", ("no source that can be read gave a finding",)), ("too few sources", ("not enough sources",)),
+                       ("form", ("the form was wrong", "no json", "malformed")), ("fetch", ("could not be fetched",)), ("lane fault", ("the lane itself failed",)),
+                       ("broken", ("broken at try", "a rule was broken")), ("reader refused", ("did not accept", "not accepted", "was not accepted"))):
+        if any(x in w for x in words): return "" if key in ("money", "time") else key
+    return re.sub(r"[^a-z ]+", "", w)[:40].strip() or "other"
+
+
+def models_mark(file=None):
+    """A fingerprint of the teams' models (data/auto/lane/models.json): a question at rest is tried again when a team's models change."""
+    try: mf = json.load(open(file or MODELS_FILE, encoding="utf-8"))
+    except (OSError, ValueError): return ""
+    keep = [{k: t.get(k) for k in ("name", "reader", "reader_else", "reader_sent", "writer", "checker", "checker_else", "planner")} for t in mf.get("teams") or [] if isinstance(t, dict)]
+    return hashlib.sha1(json.dumps(keep, sort_keys=True).encode()).hexdigest()[:10]
+
+
+def rest_of(was, status, why, soft, w=None):
+    """The fields a try leaves for the rest rule: the last tries' reasons ("fails") and, where the last REST_SAME are the same, the day the rest ends."""
+    if status != "none": return {"fails": [], "rest_until": "", "rest_why": ""}
+    k = fail_kind(why)
+    fails = list(was.get("fails") or [])[-(REST_SAME + 1):] + ([{"on": TODAY, "k": k, "soft": bool(soft)}] if k else [])
+    out = {"fails": fails[-(REST_SAME + 2):], "rest_until": str(was.get("rest_until") or ""), "rest_why": str(was.get("rest_why") or "")}
+    last = fails[-REST_SAME:]
+    if k and len(last) == REST_SAME and len({f["k"] for f in last}) == 1:
+        days = 1 if all(f["soft"] for f in last) else REST_DAYS
+        out.update({"rest_until": (datetime.date.fromisoformat(TODAY) + datetime.timedelta(days=days)).isoformat(), "rest_why": f"{REST_SAME} tries in a row gave no answer for the same reason ({k})",
+                    "rest_models": models_mark(), "rest_asked": int((w or {}).get("asked") or 0), "fails": []})
+    return out
+
+
+def resting(w, s):
+    """True where a question is at rest now (rest_of) and nothing new has come that could change the outcome."""
+    until = str(s.get("rest_until") or "")
+    if not until or TODAY >= until: return False
+    if int(s.get("lane") or 1) < LANE or (s.get("rest_models") and s.get("rest_models") != models_mark()) or int(w.get("asked") or 0) > int(s.get("rest_asked") or 0): return False
+    return True
+
+
 def wait_days(tries):
     """(lane 19) After a day's tries gave no answer: how many days until the next. Every day at first; then further apart, so that a question the sources
     cannot answer yet does not take the free allowance from the questions that can be answered (new sources bring it back at once: turn 2)."""
@@ -2380,6 +2430,9 @@ def turn_of(w, done):
     An answer that waits for an editor (an amount; suicide; what to do in an emergency; one that disagrees with a checked claim) is not tried again."""
     s = done.get(w["id"]) or {}
     if not s: return 0
+    if resting(w, s):                                                    # (1 December 2026) at rest: only new sources bring it back before the rest ends
+        found, had = found_now(w), s.get("had")
+        return 2 if had is not None and found > int(had) else None
     st, last = s.get("status"), str(s.get("last") or "")
     if st in ("published", "waiting"):                                  # (20 November 2026) an answer the editor holds (data/auto/held.json) is written again by itself, with what
         try: rec = json.load(open(OUT / ("au_" + str(w["id"]) + ".json"), encoding="utf-8"))   # the editor found (held_say), whatever it waited for; until now one that was
@@ -2674,6 +2727,7 @@ def run(ids=None, limit=3, again=False, chat=None, enc=None, only_team=None, tri
     def note_try(w, status, why, **more):
         """One try in the lane's state: when, how many today, by which teams, and whether the fault was the answer's ("soft": it was not)."""
         was = st["items"].get(w["id"]) or {}; same_day = was.get("last") == TODAY
+        more = dict(rest_of(was, status, why, more.get("soft"), w), **more)                    # (1 December 2026) the rest rule's own fields
         st["items"][w["id"]] = dict({"status": status, "why": why, "last": TODAY, "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "lane": LANE, "kind": "", "complete": False,
                                      "tries": int(was.get("tries") or 0) + 1, "n": (int(was.get("n") or 1) if same_day else 0) + 1, "teams": ((was.get("teams") or []) if same_day else []) + ([models.get("team")] if models.get("team") else []), "had": found_now(w)}, **more)
         json.dump(st, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -3605,6 +3659,23 @@ def selftest():
     assert turn_of(sent, S(status="none", why="x", last=yday, tries=3)) == 3 and turn_of(sent, S(status="none", why="x", last=yday, tries=6)) is None and turn_of(sent, S(status="none", why="x", last=wk, tries=20)) == 3   # every day at first, then further apart
     assert turn_of(sent, S(status="none", why="x", lane=LANE - 1)) == 1 and turn_of(sent, S(status="waiting", lane=LANE - 1)) == 1 and turn_of(sent, S(status="published", lane=LANE - 1)) == 4 and turn_of(sent, S(status="published", complete=True)) is None
     assert [wait_days(n) for n in (1, 4, 5, 8, 9, 14, 15)] == [1, 1, 2, 2, 4, 4, 7]
+    # (1 December 2026) three tries in a row with no answer for the same reason: the question rests, until something new could change the outcome
+    nf3 = "no source that can be read gave a finding for this question"
+    r1 = rest_of({}, "none", nf3, None, sent); r2 = rest_of(dict(S(status="none")["w_a1"], **r1), "none", nf3, None, sent); r3 = rest_of(dict(S(status="none")["w_a1"], **r2), "none", nf3, None, sent)
+    assert not r1["rest_until"] and not r2["rest_until"] and r3["rest_until"] == (datetime.date.fromisoformat(TODAY) + datetime.timedelta(days=REST_DAYS)).isoformat() and "(no finding)" in r3["rest_why"], (r1, r2, r3)
+    st3 = {"w_a1": dict(S(status="none", why=nf3, last=wk, tries=30)["w_a1"], **r3)}
+    assert turn_of(sent, st3) is None, "at rest: not tried, however long since its last try"
+    assert turn_of(sent, {"w_a1": dict(st3["w_a1"], had=-1)}) == 2, "at rest, but the finders hold more sources than at its last try: tried again"
+    assert turn_of(sent, {"w_a1": dict(st3["w_a1"], lane=LANE - 1)}) == 1 and turn_of(sent, {"w_a1": dict(st3["w_a1"], rest_models="other")}) is not None, "a new lane or new models end a rest"
+    assert turn_of(dict(sent, asked=5), st3) is not None, "asked again by a person: the rest ends"
+    soft3 = {}
+    for i in range(3): soft3 = dict(soft3, **rest_of(soft3, "none", "no draft passed: the form was wrong: no JSON", "the writer's reply", sent))
+    assert soft3["rest_until"] == (datetime.date.fromisoformat(TODAY) + datetime.timedelta(days=1)).isoformat(), "a fault of the moment three times: the next day"
+    mix = {}
+    for why in (nf3, "the second reader did not accept the answer", nf3): mix = dict(mix, **rest_of(mix, "none", why, None, sent))
+    assert not mix["rest_until"], "three different reasons: no rest"
+    assert not rest_of({"fails": [{"on": TODAY, "k": "no finding", "soft": False}] * 2}, "none", "this month's $7.00 at OpenRouter is spent", None, sent)["rest_until"], "waiting for money is never counted"
+    assert rest_of({"fails": [{"k": "x"}], "rest_until": "2099-01-01"}, "published", "passed every gate", None, sent) == {"fails": [], "rest_until": "", "rest_why": ""}, "an answer ends it all"
     # ---- 19 November 2026: sources read at once, kept in their own order; the clock ----
     found4 = {"can_read": [{"doi": f"10.1000/k.{i}", "pmcid": f"PMC{i}", "title": f"Ketamine dependence: review {i}", "year": 2022, "journal": "Addiction", "kind": "review", "people": True, "near": 0.71 - i / 100} for i in (1, 2, 3, 4)], "wanted": []}
     slow_first = lambda pmcid: (time.sleep(0.35) if pmcid == "PMC1" else None) or xml              # the nearest paper comes back last

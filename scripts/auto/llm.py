@@ -572,24 +572,37 @@ def pay_share(est=0.0, visitor=False, L=None, svc="groq"):
     month, spent = float(P.get("usd_a_month") or 0), float(g.get("usd") or 0)
     cl = credit_left(svc)
     if cl is not None and est > cl: return False, f"the credit at {who} is used up (${cl:.2f} left)"
+    d = datetime.date.fromisoformat(today()); days = g.get("days") or {}; td = days.get(today()) or {}
+    # (1 December 2026; the senior author: "Prioritize user-submitted questions over automated forum questions ... Avoid wasting tokens and credits") Tests and
+    # trials have a pot of their own inside the month's money ("exam_usd_a_month", or "exam_usd_by_month" for one month), so that they never take what the
+    # questions people send need; people's questions and the lane's own list share the rest.
+    ym = today()[:7]; exam_cap = (P.get("exam_usd_by_month") or {}).get(ym, P.get("exam_usd_a_month")); kinds = ("visitors", "list", "exam")
+    if exam_cap is not None:
+        exam_cap = float(exam_cap); exam_spent = sum(float(v.get("exam") or 0) for k, v in days.items() if k.startswith(ym))
+        if FOR == "exam":
+            if exam_spent + est > exam_cap: return False, f"this month's ${exam_cap:.2f} for tests at {who} is spent (${exam_spent:.2f} so far)"
+            return True, ""
+        month, spent, kinds = max(0.0, month - exam_cap), spent - exam_spent, ("visitors", "list")       # the questions' own money: the month's, less the tests' pot
+        if cl is not None: cl = max(0.0, cl - max(0.0, exam_cap - exam_spent))                         # (and of the credit, what the tests may still spend is not theirs)
     if cl is not None: month = min(month, spent + cl)   # (26 November 2026) never plan on money the account does not hold: what is left is spread over the days left
     if spent + est > month: return False, f"this month's ${month:.2f} at {who} is spent (${spent:.2f} so far)"
-    d = datetime.date.fromisoformat(today()); days = g.get("days") or {}; td = days.get(today()) or {}
     # (29 November 2026; the senior author: "is there a daily limit the key uses so as to not run out of monthly tokens?") EVERY call, a person's question and an
     # exam too, is held to today's share of what is left: what is left of the month's money (never more than the account holds) divided by the days left, today
     # included. A quiet day leaves more for the days after it; no day, however busy, can spend what the rest of the month needs. Until now a person's question was
     # paid for while the month's pot held it, so a busy week could have spent the month in days.
-    left_days = calendar.monthrange(d.year, d.month)[1] - d.day + 1; today_spent = sum(float(td.get(k) or 0) for k in ("visitors", "list", "exam"))
+    left_days = calendar.monthrange(d.year, d.month)[1] - d.day + 1; today_spent = sum(float(td.get(k) or 0) for k in kinds)
     # and never more than twice an even day of the month ("busiest_day"): the credit does not renew by itself, so what a month leaves is not spent in its last days
     allow = min(max(0.0, month - (spent - today_spent)) / left_days, float(P.get("busiest_day") or 2.0) * month / calendar.monthrange(d.year, d.month)[1])
     if today_spent + est > allow: return False, f"today's share of the money at {who} is spent (${allow:.2f} today: what is left of this month's ${month:.2f} spread over the {left_days} days left, and never more than twice an even day)"
     if visitor: return True, ""
-    before = spent - float(td.get("visitors", 0)) - float(td.get("list", 0))
-    rate = max([float((days.get((d - datetime.timedelta(i)).isoformat()) or {}).get("visitors", 0)) for i in range(7)] + [float(P.get("visitors_least_a_day") or 0)])
-    left = calendar.monthrange(d.year, d.month)[1] - d.day + 1
-    share = max(0.0, month - before - rate * float(P.get("margin") or 1.5) * left) / left
-    if P.get("even"): share = min(share, month / calendar.monthrange(d.year, d.month)[1])   # (26 November 2026, OpenRouter) never more than an even share of the month a day, nothing carried over: a month begun late, or a quiet week, is not spent in a few days
-    if float(td.get("list", 0)) + est > share: return False, f"today's share of the money at {who} for the lane's own questions is spent (${share:.2f} today; the rest is kept for the questions people send)"
+    # (1 December 2026) the lane's own list (questions found on forums) gets only what people's questions are not expected to need today: what they spent on an
+    # average day of the last seven (at least visitors_least_a_day), times margin, less what they spent today already, is kept for them. Until now the floor was
+    # the BUSIEST of the seven days, for every day left in the month: one busy day (29 November) left the list nothing for a week.
+    need = max(sum(float((days.get((d - datetime.timedelta(i)).isoformat()) or {}).get("visitors", 0)) for i in range(1, 8)) / 7, float(P.get("visitors_least_a_day") or 0)) * float(P.get("margin") or 1.5)
+    keep = max(0.0, need - float(td.get("visitors", 0)))
+    share = max(0.0, allow - float(td.get("visitors", 0)) - keep)
+    if P.get("even"): share = min(share, month / calendar.monthrange(d.year, d.month)[1])   # (26 November 2026, OpenRouter) never more than an even share of the month a day
+    if float(td.get("list", 0)) + est > share: return False, f"today's share of the money at {who} for the lane's own questions is spent (${share:.2f} today: ${keep:.2f} more is kept for the questions people send)"
     return True, ""
 
 
@@ -728,7 +741,7 @@ def pay_selftest():
         assert groq_paid()
         today = lambda: "2026-11-01"                                          # the first day of a month of 30 days
         assert pay_share(0.01, False)[0], "the list may spend on the first day"
-        # the floor: 0.2 a day x 1.5 x 30 days = 9.00; above it 1.00, a 30th of it a day (0.033)
+        # (1 December 2026) kept for people's questions: an average day of theirs (at least 0.2) x 1.5 = 0.30 of today's share (10/30 = 0.333): the list may spend 0.033
         ok, why = pay_share(0.04, False); assert not ok and "share" in why, why
         assert pay_share(0.03, False)[0], "0.033 a day is the list's share"
         assert pay_share(0.04, True)[0], "a person's question is not kept to the list's share"
@@ -740,8 +753,9 @@ def pay_selftest():
         L2.pop("openrouter_pay"); L2.pop("openrouter_credit"); json.dump(L2, open(LEDGER, "w"))
         pay_count("m", 1000000, 0, True); assert abs(_pay_ledger(ledger())["days"]["2026-11-02"]["visitors"] - 1.0) < 1e-9
         assert not pay_share(0.01, False)[0], "a busy day for visitors (1.00) raises the floor past the pot: the list stops at once"
+        today = lambda: "2026-11-09"; assert pay_share(0.1, False)[0], "a week later: the busy day is one of seven in the average, and the list is not left with nothing (until 1 December 2026 the busiest day counted for every day left)"
         today = lambda: "2026-11-30"                                          # the last day; the busy day is more than a week ago
-        assert pay_share(0.5, False)[0], "the last day: what is above one day's floor may be spent"
+        assert pay_share(0.35, False)[0] and not pay_share(0.4, False)[0], "the last day: what is above one day's floor (0.30) of today's share (0.67) may be spent"
         L = ledger(); g = _pay_ledger(L); g["usd"] = 9.99; L["groq_pay"] = g; json.dump(L, open(LEDGER, "w"))
         assert not pay_share(0.02, True)[0] and pay_share(0.005, True)[0], "the month's pot is never passed, not even for a person"
         today = lambda: "2026-12-01"; assert pay_share(0.02, True)[0] and _pay_ledger(ledger())["usd"] == 0.0, "a new month: a new pot"
@@ -808,6 +822,10 @@ def or_selftest():
         L = ledger(); L.pop("openrouter_credit", None); json.dump(L, open(LEDGER, "w"))
         today = lambda: "2026-12-01"; L = ledger(); g = _pay_ledger(L, "openrouter"); g["usd"] = 0.0; g["days"] = {}; L["openrouter_pay"] = g; json.dump(L, open(LEDGER, "w"))
         FOR = "exam"; chat(M, [{"role": "user", "content": "x"}], 200, op); assert "exam" in _pay_ledger(ledger(), "openrouter")["days"]["2026-12-01"], "an exam's spending is its own"
+        setp(paid=True, lane=True, exam_usd_a_month=0.5); L = ledger(); g = _pay_ledger(L, "openrouter"); g["usd"] = 0.45; g["days"] = {"2026-12-01": {"visitors": 0.0, "list": 0.0, "exam": 0.45}}; L["openrouter_pay"] = g; json.dump(L, open(LEDGER, "w"))
+        FOR = "exam"; assert pay_share(0.04, svc="openrouter")[0] and not pay_share(0.1, svc="openrouter")[0], "tests have a pot of their own ($0.50 a month)"
+        FOR = "visitor"; assert pay_share(0.25, True, svc="openrouter")[0], "and it takes nothing of what people's questions may spend today ($9.00 over 31 days)"
+        setp(paid=True, lane=True, exam_usd_a_month=0.5, exam_usd_by_month={"2026-12": 1.5}); FOR = "exam"; assert pay_share(0.5, svc="openrouter")[0], "one month's trials may have a pot of their own"
         setp(paid=False, lane=True); assert never_paid(M) and not has(M), "the switch back off stops it at once"
     finally:
         PAY, LEDGER, today, TRYING, FOR = keep
