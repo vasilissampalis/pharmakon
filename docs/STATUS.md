@@ -651,6 +651,8 @@ page states the same in public terms. The project's history is in the GitHub rep
 
 ## Known limits
 
+- **(1 December 2026) `scripts/ux/site24_check.js` no longer passes its "Your questions" steps.** Most likely not a change of 2.32 (a run of the old code for comparison could not finish here): since 29 November the list Insight looks in holds the system's own listed questions that have a read short answer (decision 52), and typing "is modafinil bad ..." now puts the listed "How does modafinil work in the brain?" (w_g0152) on the reader's list by itself; the check counted two rows and four sent questions. Two things to do: mend the check, and look at whether that match is too loose (`scripts/editor/list_eval.py` on the gold set). Not a gate of the publishing.
+
 - WebFetch summarizes pages and will not reproduce article text, so it is never used to read papers; it is used for
   metadata, open-access status and short official facts, each confirmed by a second fetch, a second source or a second
   reader (METHODS §12.1).

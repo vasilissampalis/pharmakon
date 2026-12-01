@@ -2244,8 +2244,14 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
       addiction seems to be minimal": true to its source, misleading today; and it made more of a review of nootropics than
       its words carry. By the rule agreed before the trial (a writer changes only where more answers pass and they read
       better), the pair stays as it is; Sonnet is the measured choice if fuller short answers are wanted, at about twenty
-      times the money (about $1 to $2 a month at today's number of questions). The background lane's writers are tried on
-      12 questions people sent (`scripts/auto/trial.py`; its first run kept nothing, and it now keeps each writer as it goes).
+      times the money (about $1 to $2 a month at today's number of questions). The background lane's writers, on 12 questions
+      people sent, first drafts only (`data/auto/exam/writer-trial-stronger-writers-1201b-*.json`): drafts in the right form
+      from Haiku 8, Sonnet 6, Luna Pro 5 (the rest lost to a fault of the trial itself: the second reader's prompt needed
+      fields the kept record does not hold, now given); every first draft of all three broke at least one of the lane's
+      rules (Sonnet's: over 40 words, unexplained words, repeating the short answer, "users"), which the lane mends by asking
+      again with what was wrong. First drafts alone say little, so the trial now writes as the lane does (up to three tries,
+      each told what was wrong; Haiku and Sonnet on 8 of the questions: `writers-rounds-1201`). Until it shows more answers
+      passing and reading better, team R's writer stays.
     - **3. What already works is used.** An answer written at once is kept at the edge for a week (until now 6 hours), by a
       fingerprint of the question and of the two models; that nothing could be written, for a day (until now an hour). For a
       question a reader sent, the short answer stays with it on the reader's device until the fuller answer is written (60
