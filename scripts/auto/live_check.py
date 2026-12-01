@@ -17,8 +17,8 @@ words:
 
   4. POST /api/answer   (site 2.32, decision 55) where the server holds its own key ("quick"), a short answer written at once on the live
                         site, for one question of ours (one of seven, by the day of the week, so that the writing itself is tried
-                        every day and not only what was kept): given or not, why not, the time, the sentences and their sources,
-                        and the first sentence. The server is told it is this check (x-pharmakon-check), so that it is not counted
+                        every day and not only what was kept), and where nothing is written for it, for one more that the trial of
+                        1 December answered: given or not, why not, the time, the sentences and their sources, and the first sentence. The server is told it is this check (x-pharmakon-check), so that it is not counted
                         among the readers' askings. It costs the website key a fraction of a cent a day.
 
 Nothing here can fail a publishing: a server that does not answer is a line in the notes. Lines are printed as they come, so that a
@@ -35,13 +35,16 @@ MORE = [("modafinil and memory", {"names": ["modafinil"], "words": ["memory"]}),
 
 
 # (site 2.32) the questions of ours for a short answer at once: none of a kind the server never writes at once, each with an official page of the list
-ANSWER_QS = [("is kratom addictive", ["kratom"], ["addiction|addictive"], "https://www.nccih.nih.gov/health/kratom"),
-             ("can kava damage the liver", ["kava"], ["liver|hepatotoxicity"], "https://www.nccih.nih.gov/health/kava"),
-             ("does cannabis cause psychosis", ["cannabis"], ["psychosis"], "https://www.talktofrank.com/drug/cannabis"),
+ANSWER_QS = [("can you get addicted to kratom, and is there withdrawal", ["kratom"], ["addiction|addicted", "withdrawal"], "https://www.nccih.nih.gov/health/kratom"),
+             ("does cannabis cause cancer", ["cannabis"], ["cancer"], "https://www.talktofrank.com/drug/cannabis"),
+             ("is pcp associated with violent behavior", ["phencyclidine"], ["violent", "behavior"], "https://www.talktofrank.com/drug/pcp"),
              ("is ketamine addictive", ["ketamine"], ["addiction|addictive"], "https://www.talktofrank.com/drug/ketamine"),
-             ("is lsd addictive", ["lsd"], ["addiction|addictive"], "https://www.talktofrank.com/drug/lsd"),
-             ("can nitrous oxide cause nerve damage", ["nitrous oxide"], ["nerve|neuropathy"], "https://www.talktofrank.com/drug/nitrous-oxide"),
-             ("do magic mushrooms cause flashbacks", ["psilocybin", "magic mushrooms"], ["flashbacks|hppd"], "https://www.talktofrank.com/drug/magic-mushrooms")]
+             ("what side effects does kratom have", ["kratom"], ["side", "effects"], "https://www.nccih.nih.gov/health/kratom"),
+             ("can kava damage the liver", ["kava"], ["liver|hepatotoxicity"], "https://www.nccih.nih.gov/health/kava"),
+             ("does cannabis cause psychosis", ["cannabis"], ["psychosis"], "https://www.talktofrank.com/drug/cannabis")]
+# where the day's question gets nothing written (the gates are strict, and most questions get nothing), one more that the trial of 1 December answered,
+# so that the notes show whether an answer can reach a reader at all
+ANSWER_AGAIN = (4, 1)
 
 
 def ask(opener, base, path, body=None, extra=None):
@@ -96,10 +99,18 @@ def live_line(opener, base, d, wid=None):
 
 
 def answer_line(opener, base, d, day=None):
-    """(site 2.32) A short answer at once on the live site, for today's question of ours; None where the server holds no key of its own."""
-    if d.get("quick") is not True: return None
-    q, names, words, off = ANSWER_QS[(day if day is not None else time.gmtime().tm_wday) % len(ANSWER_QS)]
-    head = "server: a short answer at once, for a question of ours (" + q + "): "
+    """(site 2.32) A short answer at once on the live site, for today's question of ours, and where nothing is written, for one more that the trial answered:
+    the lines to print; none where the server holds no key of its own."""
+    if d.get("quick") is not True: return []
+    i = (day if day is not None else time.gmtime().tm_wday) % len(ANSWER_QS)
+    first = one_answer(opener, base, ANSWER_QS[i])
+    if "NOTHING WRITTEN" not in first and "did not answer" not in first: return [first]
+    return [first, one_answer(opener, base, ANSWER_QS[ANSWER_AGAIN[0] if i != ANSWER_AGAIN[0] else ANSWER_AGAIN[1]], again=True)]
+
+
+def one_answer(opener, base, item, again=False):
+    q, names, words, off = item
+    head = "server: a short answer at once, for " + ("one more " if again else "") + "a question of ours (" + q + "): "
     t0 = time.time()
     try: j = ask(opener, base, "/api/answer", {"q": q, "names": names, "words": words, "off": [off]}, {"x-pharmakon-check": "publishing"})
     except Exception as e: return head + "/api/answer did not answer (" + type(e).__name__ + ")"
@@ -112,7 +123,6 @@ def answer_line(opener, base, d, day=None):
                 + ("; it answers a part of the question" if a.get("complete") is False else "") + ": \u201C" + str(a["lines"][0].get("t"))[:200] + "\u201D")
     why = str(((j.get("none") or j.get("error")) if isinstance(j, dict) else "") or "")[:40] or "no reason given"
     return head + f"NOTHING WRITTEN in {took:.1f} s ({why}" + ("; the key's own limit, or this month's even share so far, is spent" if why == "money" else "") + ")"
-
 
 class Out(list):
     """The lines, each printed the moment it is there where emit is given (a check cut off by its time limit still leaves what it saw)."""
@@ -130,8 +140,7 @@ def lines(opener=urllib.request.urlopen, base=BASE, emit=None):
                    + ("" if d.get("quick") is True else " (no key of its own on the server: docs/AUTOMATION.md, decision 50)"))
     except Exception as e:
         out.append("server: /api/ask did not answer (" + type(e).__name__ + ")"); return out
-    al = answer_line(opener, base, d)
-    if al: out.append(al)
+    for al in answer_line(opener, base, d): out.append(al)
     starts = start_line(d)
     times, still = [], 0
     try:
@@ -189,16 +198,18 @@ def selftest():
     assert live_line(lambda req, timeout=0: R({"ok": True, "at": "x", "w": {}}), "https://x.test", {"live": True}, "w_a0001").endswith("w_a0001: not in it)")
     old = lines(lambda req, timeout=0: R({"ok": True, "find": True, "auto": True, "quick": True, "papers": []}), "https://x.test")
     assert old[0].endswith("; writes a short answer at once yes"), old      # (since site 2.30, decision 50: the server's own key switches it on)
-    assert old[1].startswith("server: a short answer at once, for a question of ours (") and "NOTHING WRITTEN" in old[1] and "(no reason given)" in old[1] and "0 papers" in old[2], old
+    assert old[1].startswith("server: a short answer at once, for a question of ours (") and "NOTHING WRITTEN" in old[1] and "(no reason given)" in old[1] and old[2].startswith("server: a short answer at once, for one more a question of ours (") and "0 papers" in old[3], old
     sent = []
     def an(req, timeout=0):
         sent.append((req.full_url, req.get_header("X-pharmakon-check"), json.loads(req.data) if req.data else None))
         return R({"ok": True, "kept": 1, "a": {"lines": [{"t": "Kratom can lead to dependence.", "r": 0, "q": "x"}, {"t": "Two.", "r": 1}], "refs": [{"k": "page", "chip": "NCCIH (US)", "u": "https://www.nccih.nih.gov/health/kratom"}, {"k": "paper", "t": "A review"}], "complete": False, "fp": "0" * 20}})
     got = answer_line(an, "https://x.test", {"quick": True}, day=0)
-    assert got == "server: a short answer at once, for a question of ours (is kratom addictive): given in 0.0 s (from what was kept); 2 sentences from 1 official page and the summary of 1 paper; it answers a part of the question: \u201CKratom can lead to dependence.\u201D", got
-    assert sent[0][0] == "https://x.test/api/answer" and sent[0][1] == "publishing" and sent[0][2] == {"q": "is kratom addictive", "names": ["kratom"], "words": ["addiction|addictive"], "off": ["https://www.nccih.nih.gov/health/kratom"]}, sent
-    assert "(can kava damage the liver)" in answer_line(an, "https://x.test", {"quick": True}, day=8) and answer_line(an, "https://x.test", {"quick": False}) is None
-    assert answer_line(lambda req, timeout=0: R({"ok": True, "none": "money"}), "https://x.test", {"quick": True}, day=0).endswith("NOTHING WRITTEN in 0.0 s (money; the key's own limit, or this month's even share so far, is spent)")
+    assert got == ["server: a short answer at once, for a question of ours (can you get addicted to kratom, and is there withdrawal): given in 0.0 s (from what was kept); 2 sentences from 1 official page and the summary of 1 paper; it answers a part of the question: \u201CKratom can lead to dependence.\u201D"], got
+    assert sent[0][0] == "https://x.test/api/answer" and sent[0][1] == "publishing" and sent[0][2] == {"q": "can you get addicted to kratom, and is there withdrawal", "names": ["kratom"], "words": ["addiction|addicted", "withdrawal"], "off": ["https://www.nccih.nih.gov/health/kratom"]}, sent
+    assert "(does cannabis cause cancer)" in answer_line(an, "https://x.test", {"quick": True}, day=8)[0] and answer_line(an, "https://x.test", {"quick": False}) == []
+    two = answer_line(lambda req, timeout=0: R({"ok": True, "none": "money"}), "https://x.test", {"quick": True}, day=0)
+    assert len(two) == 2 and two[0].endswith("NOTHING WRITTEN in 0.0 s (money; the key's own limit, or this month's even share so far, is spent)") and "(what side effects does kratom have)" in two[1], two
+    assert "(does cannabis cause cancer)" in answer_line(lambda req, timeout=0: R({"ok": True, "none": "gates"}), "https://x.test", {"quick": True}, day=4)[1]
     printed = []; lines(an, "https://x.test", emit=printed.append); assert printed and printed[0].startswith("server: takes questions"), printed
     def down(req, timeout=0): raise urllib.error.URLError("no route")
     assert lines(down, "https://x.test") == ["server: /api/ask did not answer (URLError)"]
