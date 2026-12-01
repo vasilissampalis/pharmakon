@@ -118,6 +118,14 @@ def plan():
                 cut = (datetime.datetime.now(datetime.timezone.utc).date() - datetime.timedelta(days=LV.KEEP_DAYS)).isoformat()
                 lacks = [1 for r in recs if isinstance(r.get("q"), str) and str(r.get("last") or "9") >= cut and LV.decided((done.get(LV.finger(r["q"])) or {}).get("what")) and LV.key_of(r["q"]) not in known]
                 tell = bool(lacks); why["live"] = f"{len(lacks)} sent question(s) are not yet in the state file for the readers who wait" if tell else "every sent question the system has read is in the state file"
+                # (1 December 2026, 20:25 Athens, decision 58) a sent question of the last days that the system has not decided on (left for the next run, or a wrong
+                # decision taken off by the editor): the scout reads the store again, whatever its signature. Before this, the senior author's question, whose wrong
+                # decision had been taken off, waited three runs: the store had not changed, so it was not read again
+                # (once an hour at most: a question the site already answers as it is gets no decision, and must not start the heavy scout every five minutes)
+                undecided = [1 for r in recs if isinstance(r.get("q"), str) and str(r.get("last") or "9") >= cut and not (done.get(LV.finger(r["q"])) or {}).get("what")]
+                hour_ago = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=1)).isoformat(timespec="seconds")
+                if undecided and not scout and str(t.get("reread_at") or "") < hour_ago:
+                    scout = True; t["reread_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"); why["scout"] = f"{len(undecided)} sent question(s) of the last days are not decided on yet (read again once an hour at most)"
             except Exception as e: why["live"] = "the state file could not be looked at (" + type(e).__name__ + ")"
         except Exception as e: why["scout"] = "the store could not be read (" + type(e).__name__ + ")"
     else: why["scout"] = "no key"
