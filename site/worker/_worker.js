@@ -721,7 +721,8 @@ async function want(request, url, store) {
    providers that keep or train on what is sent refused. Nothing is kept or logged here. The answer is not stored: the system's own, fuller answer follows from
    the lane and takes its place. */
 // (the second exam: with this pair, the one writes and the other reads, 11 answers were given where the other way round gave 4, in 6 seconds against 9)
-export const AN = { writer: "openai/gpt-6-luna", checker: "anthropic/claude-haiku-5.5", max: { "anthropic/claude-haiku-5.5": [0.1, 0.5], "openai/gpt-6-luna": [0.1, 0.5], "openai/gpt-oss-120b": [0.1, 0.5] },
+export const AN = { writer: "openai/gpt-6-luna", checker: "anthropic/claude-haiku-5.5", max: { "anthropic/claude-haiku-5.5": [0.1, 0.5], "openai/gpt-6-luna": [0.1, 0.5], "openai/gpt-oss-120b": [0.1, 0.5],
+    "anthropic/claude-sonnet-5.5": [2.0, 10.0], "openai/gpt-6-luna-pro": [0.1, 0.5] },   // (1 December 2026) the last two only for trials, until a trial shows them better
   SRC_MS: 3200, SOON_MS: 1600, WRITE_MS: 12000, CHECK_MS: 10000, PAGES: 5, PASSAGES: 12, UA: "Pharmakon/2.5 (https://pharmakon.world; mailto:contact@pharmakon.world) site/worker (an answer at once)" };
 // the official bodies whose pages may be read at once: host -> [the body's short name on a link, tier]. data/auto/official/sources.json without the bodies
 // that refused our reader (scripts/ux/worker_test.mjs holds the two lists together)
