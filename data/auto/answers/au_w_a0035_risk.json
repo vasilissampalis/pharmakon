@@ -15,7 +15,7 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-01",
+  "on": "2026-12-02",
   "models": {
    "reader": "openrouter:openai/gpt-oss-120b",
    "writer": "openrouter:anthropic/claude-haiku-5.5",
@@ -26,24 +26,29 @@
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
    "writer_2": "groq:qwen/qwen3.8-27b"
   },
-  "run": "46701455174",
-  "read_seconds": 150,
+  "run": "46780337980",
+  "read_by": {
+   "llama-4-scout-17b-16e-instruct": 1,
+   "gemini-3.1-flash-lite": 1
+  },
+  "read_seconds": 20,
   "from": {
-   "papers": 1,
+   "papers": 2,
    "summaries": 0,
    "official": 0
   },
-  "neurons": 0.0,
-  "seconds": 222
+  "neurons": 94.8,
+  "seconds": 68
  },
  "status": "none",
  "why": "the second reader did not accept the answer",
  "gates": {
-  "time": "2 source(s) were not read: the time this run has for reading one question (150 seconds) was over",
-  "read": "2 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.57, but 0.08, how1 0.10, how2 0.46",
-  "check": "short: NOT accepted: The bioavailability figures come from a rat study, but the sentence presents them without that qualification. The passage says “respiratory paralysis,” not the broader “breathing failure.”; but: NOT accepted: The abstract describes what the review covers but does not say that it does not count how often harms happen or identify who is most at risk.; how1: accepted; how2: accepted"
+  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Harmaline is two times more toxic than harmine. At high doses it can cause tremor, convulsions, breathing failure, paralysis and sometimes hallucinations. More of harmaline than harmine reaches the bloodstream after swal”: The bioavailability figures come from a rat study, but the ",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.44, but 0.60, how1 0.72, how2 0.90",
+  "check": "short: NOT accepted: The passage says harmaline is twice as toxic when consumed in high doses, but does not establish that comparison specifically in people. The sentence also leaves out the high-dose qualification.; but: NOT accepted: it is about something else than the short answer (Sentence 1 directly compares the risks of harmine and harmaline, so it addresses the question, though parts are unsupported. Sentence 2 concerns scarce pharmacokinetic data for the alkaloids taken alone; that is not a limitation on the toxi); how1: NOT accepted: The passage does not establish the toxicity comparison specifically in people, and it limits the claim to consumption in high doses.; how2: NOT accepted: The passage says harmaline revealed the most issues in preclinical models, but does not state that these were early tests before use in people or that they included lab work.",
+  "rules": "2 How-do-we-know line(s) say only what the short answer says: kept in the record, never shown"
  },
  "sources": [
   {
@@ -88,10 +93,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-01",
+     "verified_on": "2026-12-02",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-01"
+      "checked_on": "2026-12-02"
      }
     },
     "volume": "13",
@@ -114,43 +119,140 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "Herein, the toxicokinetics and toxicodynamics of the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, are comprehensively covered, particularly emphasizing the psychological, physiological, and toxic effects deriving from their concomitant intake.",
-    "text": "a review of the toxicokinetics and toxicodynamics of ayahuasca alkaloids"
+    "quote": "the toxicokinetics and toxicodynamics of the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, are comprehensively covered",
+    "text": "Toxicokinetics and Toxicodynamics of Ayahuasca Alkaloids"
    },
    "findings": [
     {
      "passage": 66,
      "where": "10. Toxicological Effects",
-     "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine, inducing tremor, convulsion, respiratory paralysis, hypothermia, CNS depression, visual trouble, delirium, loss of coordination, paralysis, and sometimes hallucinations, when consumed in high doses.",
-     "text": "Harmaline is two times more toxic than harmine and induces tremor, convulsion, respiratory paralysis, hypothermia, CNS depression, visual trouble, delirium, loss of coordination, paralysis, and sometimes hallucinations when consumed in high doses.",
+     "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine",
+     "text": "Harmaline is two times more toxic than harmine in people.",
      "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 27,
      "where": "7. Pharmacokinetics › 7.1. Routes of Administration and Absorption",
-     "quote": "As shown in this study, oral bioavailability of harmaline (17.11%) is higher than that of harmine (1.09%).",
-     "text": "The oral bioavailability of harmaline at 17.11% is higher than that of harmine at 1.09%.",
+     "quote": "oral bioavailability of harmaline (17.11%) is higher than that of harmine (1.09%)",
+     "text": "Harmaline has a higher oral bioavailability than harmine in rats.",
      "id": "F2",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 73,
-     "where": "12. Potential Therapeutic Benefits",
-     "quote": "In spite of its specific role in the overall medicinal properties of ayahuasca being still unknown, harmine also appears to exert pharmacological properties that might be translated into new clinical drugs.",
-     "text": "The specific role of harmine in the overall medicinal properties of ayahuasca is still unknown.",
+     "passage": 27,
+     "where": "7. Pharmacokinetics › 7.1. Routes of Administration and Absorption",
+     "quote": "Available data on the pharmacokinetics of the harmala alkaloids as single entities is scarce",
+     "text": "There is limited available data on the pharmacokinetics of harmala alkaloids.",
      "id": "L1",
      "second_hand": ""
     }
    ],
    "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "white_2024",
+    "type": "article-journal",
+    "title": "Ayahuasca and dimethyltryptamine adverse events and toxicity analysis: A systematic thematic review",
+    "author": [
+     {
+      "family": "White",
+      "given": "Eleanor"
+     },
+     {
+      "family": "Kennedy",
+      "given": "Tom"
+     },
+     {
+      "family": "Ruffell",
+      "given": "Simon"
+     },
+     {
+      "family": "Perkins",
+      "given": "Daniel"
+     },
+     {
+      "family": "Sarris",
+      "given": "Jerome"
+     }
+    ],
+    "container-title": "International Journal of Toxicology",
+    "issued": {
+     "date-parts": [
+      [
+       2024
+      ]
+     ]
+    },
+    "DOI": "10.1177/10915818241230916",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-02",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-02"
+     }
+    },
+    "volume": "43",
+    "issue": "3",
+    "page": "327-339",
+    "PMCID": "PMC11088222"
+   },
+   "doi": "10.1177/10915818241230916",
+   "pmcid": "PMC11088222",
+   "title": "Ayahuasca and Dimethyltryptamine Adverse Events and Toxicity Analysis: A Systematic Thematic Review",
+   "year": 2024,
+   "journal": "International journal of toxicology",
+   "kind": "review",
+   "people": true,
+   "near": 0.502,
+   "money": [],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "The objective of this paper is to conduct a systematic thematic review of adverse events, safety, and toxicity of traditional ayahuasca plant preparations and its main psychoactive alkaloids",
+    "text": "A systematic thematic review of adverse events, safety, and toxicity of traditional ayahuasca plant preparations and its main psychoactive alkaloids."
+   },
+   "findings": [
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Harmaline revealed the most issues in preclinical models.",
+     "text": "Harmaline showed the highest number of issues in preclinical models.",
+     "id": "F3",
+     "second_hand": ""
+    },
+    {
+     "passage": 25,
+     "where": "Animal Model Data › Isolated Harmala Alkaloids",
+     "quote": "Significant tremors, characterized by high-frequency and amplitude movements in the head and neck region, were observed following a single intraperitoneal injection of harmaline at higher doses",
+     "text": "High doses of harmaline caused significant tremors in the head and neck region in a laboratory setting.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 25,
+     "where": "Animal Model Data › Isolated Harmala Alkaloids",
+     "quote": "In contrast, lower doses of harmaline (5 mg/kg in rats; 10 mg/kg in mice) resulted in intermittent tremors with lesser amplitudes.",
+     "text": "Lower doses of harmaline caused intermittent tremors with smaller amplitudes in rats and mice.",
+     "id": "F5",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "B"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "frequency of adverse events and specific high‑risk groups",
+ "missing": "frequency and specific high‑risk populations",
  "wanted": [
   {
    "doi": "10.1016/j.forsciint.2008.12.006",
@@ -161,7 +263,16 @@
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-12-01",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
+  }
+ ],
  "facet": {
   "of": "w_a0035",
   "part": "risk"
@@ -176,9 +287,21 @@
    "thrown": [
     {
      "kind": "finding",
-     "text": "Only harmaline could be found in the brain at a maximum concentration of approximately 0.05 mg/kg in rats, suggesting an ability to cross the BBB.",
-     "quote": "Only harmaline could be found in the brain, at a maximum concentration of approximately 0.05 mg/kg, suggesting an ability to cross the BBB.",
-     "why": "it holds an amount or a time between uses"
+     "text": "Harmaline causes different toxic effects than harmine, including tremor, convulsion, and respiratory paralysis in people.",
+     "quote": "Harmaline ... inducing tremor, convulsion, respiratory paralysis, hypothermia, CNS depression, visual trouble, delirium, loss of coordination, paralysis, and sometimes hallucinations",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "finding",
+     "text": "Harmaline can cross the blood-brain barrier, while harmine cannot in rats.",
+     "quote": "Only harmaline could be found in the brain, at a maximum concentration of approximately 0.05 mg/kg",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The findings are based on case reports of people who ingested P. harmala seeds, which may not be directly applicable to ayahuasca use.",
+     "quote": "Case reports of intoxication with β-carbolines are related to the oral ingestion of P. harmala seeds",
+     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   },
@@ -187,69 +310,53 @@
    "read": "full",
    "kind": "review",
    "at": "10.1177/10915818241230916",
-   "kept": 0,
-   "thrown": [],
-   "fault": "its full text could not be fetched (HTTPError)"
-  },
-  {
-   "title": "Ayahuasca and cancer treatment",
-   "read": "full",
-   "kind": "other",
-   "at": "10.1177/2050312113508389",
-   "kept": 0,
-   "thrown": [],
-   "fault": "its full text could not be fetched (HTTPError)"
-  },
-  {
-   "title": "Antidepressive and anxiolytic effects of ayahuasca: a systematic literature review of animal and human studies",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1590/1516-4446-2015-1701",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
-  },
-  {
-   "title": "Peganum spp.: A Comprehensive Review on Bioactivities and Health-Enhancing Effects and Their Potential for the Formulation of Functional Foods and Pharmaceutical Drugs",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1155/2021/5900422",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The provided text is incomplete regarding the findings of animal models involving higher-dose synthetic isolates.",
+     "quote": "Nevertheless, animal models involving higher-dose synthetic isolates ma",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   }
  ],
  "plan": {
   "short": [
    "F1",
-   "F2"
+   "F3"
   ],
   "direct": "",
-  "but": [],
+  "but": [
+   "L1"
+  ],
   "how": [
    [
     "DA",
-    "F1",
-    "F2"
+    "F1"
+   ],
+   [
+    "DB",
+    "F3"
    ]
   ],
-  "unanswered": "frequency of adverse events and specific high‑risk groups"
+  "unanswered": "frequency and specific high‑risk populations"
  },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.5717,
-   "but": 0.0827,
-   "how1": 0.098,
-   "how2": 0.4589
+   "short": 0.4444,
+   "but": 0.5971,
+   "how1": 0.7158,
+   "how2": 0.9027
   },
   "scores_quotes_alone": {
-   "short": 0.4032,
-   "but": 0.0095,
-   "how1": 0.2391,
-   "how2": 0.7272
+   "short": 0.1057,
+   "but": 0.2964,
+   "how1": 0.1849,
+   "how2": 0.5671
   }
  },
  "tries": [
@@ -259,77 +366,88 @@
    "parts": [
     {
      "part": "short",
-     "text": "Harmaline is more dangerous than harmine: it is about two times more toxic and, at high doses, can cause tremor, convulsions, breathing failure, low body temperature, confusion and paralysis.",
+     "text": "Harmaline is more toxic than harmine: the review says it is two times more toxic in people. Harmaline also showed the most problems in animal and lab models of the harmala alkaloids.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "britodacosta_2020",
        "where": "10. Toxicological Effects",
-       "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine, inducing tremor, convulsion, respiratory paralysis, hypothermia, CNS depression, visual trouble, delirium, loss of coordination, paralysis, and sometimes hallucinations, when consumed in high doses.",
+       "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine",
        "sha": "6bdf06ebc38e9fcb"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "This is a review of earlier work, so it cannot show how often these harms happen in people who take either drug.",
-     "rests_on": [
+      },
       {
-       "label": "DA",
-       "ref": "britodacosta_2020",
+       "label": "F3",
+       "ref": "white_2024",
        "where": "Abstract",
-       "quote": "Herein, the toxicokinetics and toxicodynamics of the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, are comprehensively covered, particularly emphasizing the psychological, physiological, and toxic effects deriving from their concomitant intake.",
-       "sha": "b381384127e8a55a"
+       "quote": "Harmaline revealed the most issues in preclinical models.",
+       "sha": "ea6b01b00283a659"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage says the topic is reviewed, but it does not say that the review cannot show how often the harms occur."
+     "said": "The passages say harmaline is two times more toxic than harmine, but do not explicitly say this comparison is in people. The 2024 passage supports the claim about the most issues in preclinical models."
     },
     {
-     "part": "how1",
-     "text": "Only harmaline's harms are listed here; no specific harms are given for harmine.",
+     "part": "but",
+     "text": "There is limited data on how harmala alkaloids move through the body, and harmine and harmaline have not been studied alone in detail.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "britodacosta_2020",
-       "where": "Abstract",
-       "quote": "Herein, the toxicokinetics and toxicodynamics of the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, are comprehensively covered, particularly emphasizing the psychological, physiological, and toxic effects deriving from their concomitant intake.",
-       "sha": "b381384127e8a55a"
-      },
-      {
-       "label": "F1",
-       "ref": "britodacosta_2020",
-       "where": "10. Toxicological Effects",
-       "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine, inducing tremor, convulsion, respiratory paralysis, hypothermia, CNS depression, visual trouble, delirium, loss of coordination, paralysis, and sometimes hallucinations, when consumed in high doses.",
-       "sha": "6bdf06ebc38e9fcb"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "When taken by mouth, 17.11% of harmaline is absorbed, compared with 1.09% of harmine, so more harmaline reaches the blood.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "britodacosta_2020",
-       "where": "Abstract",
-       "quote": "Herein, the toxicokinetics and toxicodynamics of the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, are comprehensively covered, particularly emphasizing the psychological, physiological, and toxic effects deriving from their concomitant intake.",
-       "sha": "b381384127e8a55a"
-      },
-      {
-       "label": "F2",
+       "label": "L1",
        "ref": "britodacosta_2020",
        "where": "7. Pharmacokinetics › 7.1. Routes of Administration and Absorption",
-       "quote": "As shown in this study, oral bioavailability of harmaline (17.11%) is higher than that of harmine (1.09%).",
+       "quote": "Available data on the pharmacokinetics of the harmala alkaloids as single entities is scarce",
        "sha": "ba7afcab1e427ae4"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The bioavailability figures are reported in the passage about rat studies; the sentence presents them without that animal-study context."
+     "said": "it is about something else than the short answer (Sentence 1 directly compares the risks of harmine and harmaline. Sentence 2 concerns limited pharmacokinetic data, not a limit or doubt about the toxicity comparison or preclinical findings in sentence 1.)"
+    },
+    {
+     "part": "how1",
+     "text": "The review covers the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, including their clinical and forensic impact. It reports that harmaline is two times more toxic than harmine in people.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "britodacosta_2020",
+       "where": "Abstract",
+       "quote": "the toxicokinetics and toxicodynamics of the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, are comprehensively covered",
+       "sha": "b381384127e8a55a"
+      },
+      {
+       "label": "F1",
+       "ref": "britodacosta_2020",
+       "where": "10. Toxicological Effects",
+       "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine",
+       "sha": "6bdf06ebc38e9fcb"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages do not explicitly say harmaline is two times more toxic than harmine in people."
+    },
+    {
+     "part": "how2",
+     "text": "In preclinical models, meaning lab and animal tests, harmaline caused the most issues of the ayahuasca alkaloids reviewed.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "white_2024",
+       "where": "Abstract",
+       "quote": "The objective of this paper is to conduct a systematic thematic review of adverse events, safety, and toxicity of traditional ayahuasca plant preparations and its main psychoactive alkaloids",
+       "sha": "ea6b01b00283a659"
+      },
+      {
+       "label": "F3",
+       "ref": "white_2024",
+       "where": "Abstract",
+       "quote": "Harmaline revealed the most issues in preclinical models.",
+       "sha": "ea6b01b00283a659"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says harmaline revealed the most issues in preclinical models; it does not say harmaline caused them or specify that these models were lab and animal tests."
     }
    ]
   },
@@ -339,86 +457,86 @@
    "parts": [
     {
      "part": "short",
-     "text": "Harmaline is the riskier of the two: it is two times more toxic than harmine. At high doses it can cause tremor, convulsions, breathing to fail, and loss of coordination, and more of it reaches the blood when swallowed.",
+     "text": "Harmaline is reported to be two times more toxic than harmine. Harmaline also showed the highest number of issues in preclinical models, which are early tests, not studies in people.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "britodacosta_2020",
        "where": "10. Toxicological Effects",
-       "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine, inducing tremor, convulsion, respiratory paralysis, hypothermia, CNS depression, visual trouble, delirium, loss of coordination, paralysis, and sometimes hallucinations, when consumed in high doses.",
+       "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine",
        "sha": "6bdf06ebc38e9fcb"
       },
       {
-       "label": "F2",
-       "ref": "britodacosta_2020",
-       "where": "7. Pharmacokinetics › 7.1. Routes of Administration and Absorption",
-       "quote": "As shown in this study, oral bioavailability of harmaline (17.11%) is higher than that of harmine (1.09%).",
-       "sha": "ba7afcab1e427ae4"
+       "label": "F3",
+       "ref": "white_2024",
+       "where": "Abstract",
+       "quote": "Harmaline revealed the most issues in preclinical models.",
+       "sha": "ea6b01b00283a659"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage supports greater toxicity and higher oral bioavailability, but the bioavailability finding is from a specific rat study; the sentence generalizes it to swallowing without that limitation. “Riskier” also goes beyond the passage’s"
+     "said": "The passage says harmaline is twice as toxic when consumed in high doses, but the sentence omits that condition. It also does not describe preclinical models as early tests rather than studies in people."
     },
     {
      "part": "but",
-     "text": "This is a review of earlier work, and the items here do not say how often these harms happen or who is at higher risk.",
+     "text": "There is limited data on how each harmala alkaloid moves through the body when taken alone, so the comparison cannot show how each one is handled on its own.",
      "rests_on": [
       {
-       "label": "DA",
+       "label": "L1",
        "ref": "britodacosta_2020",
-       "where": "Abstract",
-       "quote": "Herein, the toxicokinetics and toxicodynamics of the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, are comprehensively covered, particularly emphasizing the psychological, physiological, and toxic effects deriving from their concomitant intake.",
-       "sha": "b381384127e8a55a"
+       "where": "7. Pharmacokinetics › 7.1. Routes of Administration and Absorption",
+       "quote": "Available data on the pharmacokinetics of the harmala alkaloids as single entities is scarce",
+       "sha": "ba7afcab1e427ae4"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The abstract describes a review, but the passages do not establish that the reviewed work does not report how often the harms occur or who is at higher risk."
+     "said": "it is about something else than the short answer (Sentence 1 directly compares harmaline’s toxicity with harmine’s. Sentence 2 concerns limited pharmacokinetic data for the alkaloids taken alone, not the toxicity comparison in sentence 1.)"
     },
     {
      "part": "how1",
-     "text": "Harmaline is two times more toxic than harmine and can cause tremor, convulsions, breathing failure, hypothermia and sometimes hallucinations at high doses.",
+     "text": "Harmaline, about 3% of the seeds and present in low amounts in ayahuasca, is reported to be two times more toxic than harmine.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "britodacosta_2020",
        "where": "Abstract",
-       "quote": "Herein, the toxicokinetics and toxicodynamics of the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, are comprehensively covered, particularly emphasizing the psychological, physiological, and toxic effects deriving from their concomitant intake.",
+       "quote": "the toxicokinetics and toxicodynamics of the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, are comprehensively covered",
        "sha": "b381384127e8a55a"
       },
       {
        "label": "F1",
        "ref": "britodacosta_2020",
        "where": "10. Toxicological Effects",
-       "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine, inducing tremor, convulsion, respiratory paralysis, hypothermia, CNS depression, visual trouble, delirium, loss of coordination, paralysis, and sometimes hallucinations, when consumed in high doses.",
+       "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine",
        "sha": "6bdf06ebc38e9fcb"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "Harmaline reaches the blood far more when swallowed: 17.11% of a dose, against 1.09% for harmine.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "britodacosta_2020",
-       "where": "Abstract",
-       "quote": "Herein, the toxicokinetics and toxicodynamics of the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, are comprehensively covered, particularly emphasizing the psychological, physiological, and toxic effects deriving from their concomitant intake.",
-       "sha": "b381384127e8a55a"
-      },
-      {
-       "label": "F2",
-       "ref": "britodacosta_2020",
-       "where": "7. Pharmacokinetics › 7.1. Routes of Administration and Absorption",
-       "quote": "As shown in this study, oral bioavailability of harmaline (17.11%) is higher than that of harmine (1.09%).",
-       "sha": "ba7afcab1e427ae4"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The percentages are reported for a specific study in rats, but the sentence presents them as an unqualified general comparison."
+     "said": "The passage says harmaline is twice as toxic when consumed in high doses, but the sentence omits that condition."
+    },
+    {
+     "part": "how2",
+     "text": "In preclinical models, harmaline showed the highest number of issues.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "white_2024",
+       "where": "Abstract",
+       "quote": "The objective of this paper is to conduct a systematic thematic review of adverse events, safety, and toxicity of traditional ayahuasca plant preparations and its main psychoactive alkaloids",
+       "sha": "ea6b01b00283a659"
+      },
+      {
+       "label": "F3",
+       "ref": "white_2024",
+       "where": "Abstract",
+       "quote": "Harmaline revealed the most issues in preclinical models.",
+       "sha": "ea6b01b00283a659"
+      }
+     ],
+     "ok": true
     }
    ]
   },
@@ -428,86 +546,138 @@
    "parts": [
     {
      "part": "short",
-     "text": "Harmaline is two times more toxic than harmine. At high doses it can cause tremor, convulsions, breathing failure, paralysis and sometimes hallucinations. More of harmaline than harmine reaches the bloodstream after swallowing: 17.11% against 1.09%.",
+     "text": "Harmaline is two times more toxic than harmine in people. In early lab and animal tests, harmaline also showed the most problems of the compounds studied.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "britodacosta_2020",
        "where": "10. Toxicological Effects",
-       "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine, inducing tremor, convulsion, respiratory paralysis, hypothermia, CNS depression, visual trouble, delirium, loss of coordination, paralysis, and sometimes hallucinations, when consumed in high doses.",
+       "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine",
        "sha": "6bdf06ebc38e9fcb"
       },
       {
-       "label": "F2",
+       "label": "F3",
+       "ref": "white_2024",
+       "where": "Abstract",
+       "quote": "Harmaline revealed the most issues in preclinical models.",
+       "sha": "ea6b01b00283a659"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says harmaline is twice as toxic when consumed in high doses, but does not establish that comparison specifically in people. The sentence also leaves out the high-dose qualification."
+    },
+    {
+     "part": "but",
+     "text": "Data on how harmine and harmaline move through the body when each is taken alone is scarce, so this comparison rests on limited evidence.",
+     "rests_on": [
+      {
+       "label": "L1",
        "ref": "britodacosta_2020",
        "where": "7. Pharmacokinetics › 7.1. Routes of Administration and Absorption",
-       "quote": "As shown in this study, oral bioavailability of harmaline (17.11%) is higher than that of harmine (1.09%).",
+       "quote": "Available data on the pharmacokinetics of the harmala alkaloids as single entities is scarce",
        "sha": "ba7afcab1e427ae4"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The bioavailability figures come from a rat study, but the sentence presents them without that qualification. The passage says “respiratory paralysis,” not the broader “breathing failure.”"
+     "said": "it is about something else than the short answer (Sentence 1 directly compares the risks of harmine and harmaline, so it addresses the question, though parts are unsupported. Sentence 2 concerns scarce pharmacokinetic data for the alkaloids taken alone; that is not a limitation on the toxi)"
     },
     {
-     "part": "but",
-     "text": "This is a review of how these alkaloids move through and act on the body. It does not count how often these harms happen or who is most at risk.",
+     "part": "how1",
+     "text": "In a review of ayahuasca alkaloids in people, harmaline was found to be two times more toxic than harmine.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "britodacosta_2020",
        "where": "Abstract",
-       "quote": "Herein, the toxicokinetics and toxicodynamics of the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, are comprehensively covered, particularly emphasizing the psychological, physiological, and toxic effects deriving from their concomitant intake.",
+       "quote": "the toxicokinetics and toxicodynamics of the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, are comprehensively covered",
        "sha": "b381384127e8a55a"
+      },
+      {
+       "label": "F1",
+       "ref": "britodacosta_2020",
+       "where": "10. Toxicological Effects",
+       "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine",
+       "sha": "6bdf06ebc38e9fcb"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The abstract describes what the review covers but does not say that it does not count how often harms happen or identify who is most at risk."
-    },
-    {
-     "part": "how1",
-     "text": "The review lists tremor, convulsions, breathing failure, low body temperature, loss of coordination, visual trouble and delirium as harms of harmaline taken in high doses.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "britodacosta_2020",
-       "where": "Abstract",
-       "quote": "Herein, the toxicokinetics and toxicodynamics of the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, are comprehensively covered, particularly emphasizing the psychological, physiological, and toxic effects deriving from their concomitant intake.",
-       "sha": "b381384127e8a55a"
-      },
-      {
-       "label": "F1",
-       "ref": "britodacosta_2020",
-       "where": "10. Toxicological Effects",
-       "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine, inducing tremor, convulsion, respiratory paralysis, hypothermia, CNS depression, visual trouble, delirium, loss of coordination, paralysis, and sometimes hallucinations, when consumed in high doses.",
-       "sha": "6bdf06ebc38e9fcb"
-      }
-     ],
-     "ok": true
+     "said": "The passage does not establish the toxicity comparison specifically in people, and it limits the claim to consumption in high doses."
     },
     {
      "part": "how2",
-     "text": "Harmaline makes up about 3% of the seeds and is present in low amounts in ayahuasca, according to the review.",
+     "text": "In preclinical models (early tests before use in people, such as lab and animal work), harmaline showed the highest number of problems.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "britodacosta_2020",
+       "label": "DB",
+       "ref": "white_2024",
        "where": "Abstract",
-       "quote": "Herein, the toxicokinetics and toxicodynamics of the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, are comprehensively covered, particularly emphasizing the psychological, physiological, and toxic effects deriving from their concomitant intake.",
-       "sha": "b381384127e8a55a"
+       "quote": "The objective of this paper is to conduct a systematic thematic review of adverse events, safety, and toxicity of traditional ayahuasca plant preparations and its main psychoactive alkaloids",
+       "sha": "ea6b01b00283a659"
       },
       {
-       "label": "F1",
-       "ref": "britodacosta_2020",
-       "where": "10. Toxicological Effects",
-       "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine, inducing tremor, convulsion, respiratory paralysis, hypothermia, CNS depression, visual trouble, delirium, loss of coordination, paralysis, and sometimes hallucinations, when consumed in high doses.",
-       "sha": "6bdf06ebc38e9fcb"
+       "label": "F3",
+       "ref": "white_2024",
+       "where": "Abstract",
+       "quote": "Harmaline revealed the most issues in preclinical models.",
+       "sha": "ea6b01b00283a659"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says harmaline revealed the most issues in preclinical models, but does not state that these were early tests before use in people or that they included lab work."
     }
    ]
+  }
+ ],
+ "dropped": [
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "In a review of ayahuasca alkaloids in people, harmaline was found to be two times more toxic than harmine.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "britodacosta_2020",
+     "where": "Abstract",
+     "quote": "the toxicokinetics and toxicodynamics of the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, are comprehensively covered",
+     "sha": "b381384127e8a55a"
+    },
+    {
+     "label": "F1",
+     "ref": "britodacosta_2020",
+     "where": "10. Toxicological Effects",
+     "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine",
+     "sha": "6bdf06ebc38e9fcb"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage does not establish the toxicity comparison specifically in people, and it limits the claim to consumption in high doses."
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "In preclinical models (early tests before use in people, such as lab and animal work), harmaline showed the highest number of problems.",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "white_2024",
+     "where": "Abstract",
+     "quote": "The objective of this paper is to conduct a systematic thematic review of adverse events, safety, and toxicity of traditional ayahuasca plant preparations and its main psychoactive alkaloids",
+     "sha": "ea6b01b00283a659"
+    },
+    {
+     "label": "F3",
+     "ref": "white_2024",
+     "where": "Abstract",
+     "quote": "Harmaline revealed the most issues in preclinical models.",
+     "sha": "ea6b01b00283a659"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage says harmaline revealed the most issues in preclinical models, but does not state that these were early tests before use in people or that they included lab work."
   }
  ],
  "place": {
