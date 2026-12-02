@@ -1982,6 +1982,7 @@ function liveAnswerOk(a) {
   if (!a || typeof a !== "object" || !str(a.q) || !str(a.short) || !str(a.but) || !str(a.page) || !arr(a.how) || !a.how.every(x => typeof x === "string") || !arr(a.refs) || !a.refs.length) return false;
   if (!a.refs.every(r => r && typeof r === "object" && str(r.id) && str(r.title) && arr(r.author) && r.author.length)) return false;
   if (a.howq !== undefined && !(arr(a.howq) && a.howq.every(h => h === null || (h && str(h.q) && str(h.ref))))) return false;
+  if (a.srcq !== undefined && !(arr(a.srcq) && a.srcq.length === a.refs.length && a.srcq.every(str))) return false;   // (2.34.2) each source's own words
   if (a.from !== undefined && !(a.from && typeof a.from === "object")) return false;
   // (2.29) each line's sources: [which reference, marks], nothing else
   const chipsOk = l => arr(l) && l.every(e => arr(e) && e.length === 2 && Number.isInteger(e[0]) && e[0] >= 0 && e[0] < a.refs.length && typeof e[1] === "string" && /^[a-z]{0,4}$/.test(e[1]));
@@ -2620,7 +2621,7 @@ function insFoundHtml(d, all) {
   // "Published research on this")
   const firstNear = d.papers.findIndex(p => p.n === 1);
   return '<p class="ins-found-h">' + (firstNear === 0 ? "We found no paper clearly on this. The nearest research:" : "Published research on this, found just now") + '</p><ul class="ins-found-l">' + d.papers.map((p, n) => { const href = p.doi ? "https://doi.org/" + p.doi : "https://europepmc.org/article/MED/" + p.pmid;
-    return (n === firstNear && n > 0 ? "<li" + (n >= cut ? " hidden" : "") + ' class="ins-near-h">Near it, maybe not on your question:</li>' : "") + "<li" + (n >= cut ? " hidden" : "") + '><a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(p.t) + '</a><span class="m">' + esc([p.kind, p.y, p.j, p.oa ? "free to read" : ""].filter(Boolean).join(" · ")) + "</span>" +
+    return (n === firstNear ? "<li" + (n >= cut ? " hidden" : "") + ' class="ins-near-h">' + (n > 0 ? "Near it, maybe not on your question:" : "No paper found on exactly this yet. Near it:") + "</li>" : "") +   // (2.34.2: a list of near papers only says so at its head) "<li" + (n >= cut ? " hidden" : "") + '><a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(p.t) + '</a><span class="m">' + esc([p.kind, p.y, p.j, p.oa ? "free to read" : ""].filter(Boolean).join(" · ")) + "</span>" +
       (typeof p.q === "string" && p.q ? '<span class="pq">“' + esc(p.q) + '”' + (p.an === 1 ? '<span class="pq-an"> in animals or cells, not in people</span>' : p.an === 2 ? '<span class="pq-an"> its summary covers work in animals or cells too</span>' : "") + "</span>" : "") + "</li>"; }).join("") +
     "</ul>" + (cut < d.papers.length ? '<p class="ins-found-n ins-all"><button type="button" class="linklike" data-show-all>Show all ' + d.papers.length + "</button></p>" : "") +
     (d.more ? '<p class="ins-found-n ins-found-w">Still looking for the most cited papers on this\u2026</p>' : "") + '<p class="ins-found-n">From Europe PMC, an open index of medical research. We have not read these yet, and a title is not a finding.' +
@@ -2757,7 +2758,10 @@ function insQuickHtml(a, on, sent) {
   const checked = [...new Map(a.refs.filter(r => r.k === "checked").map(r => [r.id, r.q])).entries()];   // (2.34, decision 59) the checked answers of ours it was written from
   if (checked.length) bits.push(checked.length === 1 ? "1 of our checked answers" : checked.length + " of our checked answers");
   if (pages) bits.push(pages + (pages === 1 ? " official page" : " official pages")); if (papers) bits.push(papers === 1 ? "the summary of 1 paper" : "the summaries of " + papers + " papers");
-  const own = a.lines.filter(l => l.q).map(l => "<li><q>" + esc(l.q) + '</q> <span class="how-src">' + esc(a.refs[l.r].k === "page" ? a.refs[l.r].chip : (String(a.refs[l.r].a || "").split(/[ ,]/)[0] || "Paper") + (a.refs[l.r].y ? ", " + a.refs[l.r].y : "")) + "</span></li>").join("");
+  // (2.34.2; the senior author, 2 December 2026, 13:48) each source once, in a list of sources, with its own words (the first line's that rests on it): every source
+  // has them, or none is given; they no longer stand as a block under the answer that says its lines again
+  const qOf = a.refs.map((r, i) => (a.lines.find(l => l.r === i && l.q) || {}).q || ""), allq = qOf.every(Boolean);
+  const own = a.refs.map((r, i) => "<li>" + quickChip(r) + (allq ? ' <q class="src-q">' + esc(qOf[i]) + "</q>" : "") + "</li>").join("");
   // (2.33, decision 57) a broad question written by its parts: each part under its heading (FACET_HEADS, from the build), how it feels first; else as before
   const heads = typeof FACET_HEADS === "object" && FACET_HEADS ? FACET_HEADS[a.two ? "two" : "one"] : null, groups = [];
   if (heads && a.lines.every(l => heads[l.f])) a.lines.forEach(l => { const g = groups[groups.length - 1]; if (g && g.f === l.f) g.lines.push(l); else groups.push({ f: l.f, lines: [l] }); });
@@ -2765,7 +2769,7 @@ function insQuickHtml(a, on, sent) {
     : '<p class="ask-short">' + esc(a.lines[0].t) + chip(a.lines[0]) + "</p>" + (a.lines.length > 1 ? '<ul class="ask-howl">' + a.lines.slice(1).map(l => "<li>" + esc(l.t) + chip(l) + "</li>").join("") + "</ul>" : "");
   return body +
     (checked.length ? '<p class="ins-quick-ck">' + (checked.length === 1 ? "The checked answer, with all its evidence: " : "The checked answers, with all their evidence: ") + checked.map(([id, q]) => '<a href="#' + esc(id) + '">' + esc(q) + "</a>").join("; ") + "</p>" : "") +
-    (own ? '<details class="how-own"><summary>The sources\u2019 own words</summary><ul class="how-ownl">' + own + "</ul></details>" : "") +
+    '<details class="auto-src ins-quick-src"><summary>Sources (' + a.refs.length + ')</summary><ul class="auto-refs ins-quick-refs">' + own + "</ul></details>" +
     ((sure => (sure ? '<p class="ask-sure ask-sure-' + sure.k + '"><strong>' + (sure.k === "limited" ? "Limited evidence." : "Not certain.") + "</strong> " + esc(sure.t) + ".</p>" : ""))(quickSure(a))) +
     '<p class="auto-l">Drafted automatically ' + (on && quickDay(on) ? "on " + esc(quickDay(on)) : "just now") + " from " + bits.join(" and ") + "." + (a.complete === false ? ' <span class="auto-inc">It answers a part of the question.</span>' : "") + (sent === false ? "" : " A fuller answer follows when it is written.") + "</p>";
 }
@@ -3023,7 +3027,10 @@ function autoChips(a, list) { const h = (Array.isArray(list) ? list : []).map(e 
 // card: the short answer is the card's own line (as on a checked card), and the list stands open under its heading
 function autoBodyHtml(id, card) {
   const a = AUTO[id], sc = a.src || {};
-  const tail = autoLabel(a) + '<details class="auto-src"><summary>Sources (' + a.refs.length + ')</summary><ol class="auto-refs">' + a.refs.map(r => "<li>" + apaReference(r) + "</li>").join("") + "</ol></details>" +
+  // (2.34.2; the senior author, 2 December 2026, 13:48: "either give exact quotes from all sources which would be better or don't give exact quotes at all if it's
+  // not all the sources") each source's own words stand with it in the list of sources, 15 at most (srcq, from the build): for every source or for none
+  const srcq = Array.isArray(a.srcq) && a.srcq.length === a.refs.length && a.srcq.every(x => typeof x === "string" && x) ? a.srcq : null;
+  const tail = autoLabel(a) + '<details class="auto-src"><summary>Sources (' + a.refs.length + ')</summary><ol class="auto-refs">' + a.refs.map((r, i) => "<li>" + apaReference(r) + (srcq ? '<q class="src-q">' + esc(srcq[i]) + "</q>" : "") + "</li>").join("") + "</ol></details>" +
     '<p class="auto-acts"><button type="button" class="linklike" data-auto-report="' + esc(id) + '">Report a mistake in this answer</button></p>';
   // an answer about amounts (2.7; the senior author's decisions of 15 November 2026): the lines the code wrote, then each amount in
   // its source's own words (15 at most), with who received it, under what care, and whose words they are
@@ -3041,14 +3048,14 @@ function autoBodyHtml(id, card) {
     const body = a.secs.map((x, i) => { const sx = x.src || {}, how = (x.how || []).length ? '<ul class="ask-howl">' + x.how.map((t, j) => "<li>" + esc(t) + autoChips(a, (sx.h || [])[j]) + "</li>").join("") + "</ul>" : "", first = card && i === 0;
       return '<section class="auto-part">' + (first ? "" : '<h3 class="auto-ph">' + esc(x.h) + '</h3><p class="ask-short">' + esc(x.short) + autoChips(a, sx.s) + "</p>") +
         '<p class="ask-but"><b>But</b> ' + esc(String(x.but).replace(/^but[,:]?\s+/i, "")) + autoChips(a, sx.b) + "</p>" + (how ? '<details class="ask-how"><summary>' + head + "</summary>" + how + "</details>" : "") + "</section>"; }).join("");
-    return body + ownBox(ownOf(a.secs.flatMap(x => x.howq || []))) + tail;
+    return body + tail;   // (2.34.2: the sources' own words stand in the list of sources, every source's or none; the block of them under the answer said again its lines)
   }
   const list = '<ul class="ask-howl">' + a.how.map((t, i) => "<li>" + esc(t) + autoChips(a, (sc.h || [])[i]) + "</li>").join("") + "</ul>";
   // (2.7.1, 2.29) each source's own words for a line, 15 at most, so that what the system wrote can be compared with what the source says: folded under the list
   // (2.33) where no line of How is shown (each said again what the short answer says), there is no list: the sources stand beside the short answer and below
   return (card ? "" : '<p class="ask-short">' + esc(a.short) + autoChips(a, sc.s) + "</p>") + '<p class="ask-but"><b>But</b> ' + esc(a.but.replace(/^but[,:]?\s+/i, "")) + autoChips(a, sc.b) + "</p>" +
     (!a.how.length ? "" : card ? '<div class="ask-how"><p class="ask-howk">' + head + "</p>" + list + "</div>" : '<details class="ask-how" open><summary>' + head + "</summary>" + list + "</details>") +
-    ownBox(ownOf(a.howq)) + tail;
+    tail;
 }
 /* (2.27; the senior author, 20 November 2026, 00:51: "our ai should enrichen the drug page menus and all the other sections of the site with new information it
    answers instantly and endlessly. it should categorize the answers to sections of the menu or create new sections") Where each answer the system wrote for a

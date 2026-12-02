@@ -212,6 +212,31 @@ export function findQueries(names, groups) {
     nameRev: nm(true) + " AND " + rev + tail,                                      // reviews of the drug itself (only where the others found fewer than two)
     anyTitle: nm(true) + tail };                                                   // without key words: the drug in the title, in Europe PMC's own order (what is there when the most cited are slow)
 }
+/* (2.34.2; the senior author, 2 December 2026, 13:38, of "Can you have visual hallucinations from ketamine?": "the 'Published research on this, found just now'
+   is irrelevant ... what's the best way to design our ai finding only what's absolutely relevant and avoid unecessary information") How much a paper is ABOUT
+   the question, by fixed rules, from its title and its summary (every candidate names the drug already: what tells them apart is the question's own subject):
+   3: every key word in its title; 2: a sentence of its summary holds every key word, twice, or once beside a key word in its title; 1: once only, or only as an
+   item of a list ("nausea, vomiting, hallucinations and dizziness"); 0: never in one sentence. Its sentences that hold every key word come back with it (hits),
+   for the short answer at once. The searches ranked by how often a paper is cited: for this question the most cited reviews of ketamine for pain came first,
+   their summaries saying "visual analogue scale" in one sentence and "hallucinations" in another. */
+export function findFocus(p, stems) {
+  if (!stems || !stems.length) return { tier: 2, hits: [] };
+  const words = t => iaFlat(t).split(/[^a-z0-9-]+/).filter(Boolean);
+  const has = (ws, st) => st.some(x => ws.some(w => (x.includes("-") ? w.startsWith(x) : w.split("-").some(y => y.startsWith(x)))));
+  const tw = words(p && p.t), tg = stems.filter(st => has(tw, st)).length;
+  if (tg === stems.length) return { tier: 3, hits: [] };
+  const hits = [], sents = iaSents(String((p && p.ab) || "").replace(/<[^>]+>/g, " ")); let strong = 0, late = 0, listed = 0;
+  sents.forEach((sen, i) => {
+    const ws = words(sen); if (!stems.every(st => has(ws, st))) return;
+    // an item of a list: the sentence lists three things or more, and each key word stands in a piece of three words or fewer between its commas and "and"s
+    if ((sen.match(/,/g) || []).length >= 2 && stems.every(st => sen.split(/,|;|\band\b|\bor\b/i).some(seg => { const sw = words(seg); return sw.length && sw.length <= 3 && has(sw, st); }))) { listed++; return; }
+    strong++; if (i >= sents.length / 2) late++; hits.push(sen);
+  });
+  // two key words or more in one sentence, not as items of a list, say the paper speaks of the question; one key word alone says so where it comes back, or
+  // stands in the summary's second half (what was found, and what it means)
+  const tier = stems.length >= 2 ? (strong >= 1 ? 2 : listed ? 1 : 0) : (strong >= 2 || late >= 1 || (strong >= 1 && tg >= 1) ? 2 : strong + listed ? 1 : 0);
+  return { tier, hits };
+}
 export function findPaper(r) {
   if (!r || typeof r !== "object") return null;
   const t = clean(unEnt(String(r.title || "").replace(/<[^>]+>/g, "")).replace(/<[^>]+>/g, "")).replace(/\.$/, "").slice(0, 300); if (t.length < 8) return null;   // (2.28.7) a tag written as entities ("&lt;b&gt;") is a tag too, once read: trial 21 showed "<b>Dose-dependent effects ..." as a title
@@ -550,11 +575,14 @@ async function findPapers(env, r, most, ctx, stop) {
     if (!ms) { ms = [G.ms, T.ms, null]; won = [G.won, T.won, null]; own = [G.own, T.own, null]; }
     kept += G.kept + T.kept; };
   const near = list => list.map(p => p ? Object.assign({}, p, { near: 1 }) : p);
+  const focusOf = new Map(), tierOf = p => { const k = p.doi || p.pmid; if (!focusOf.has(k)) focusOf.set(k, findFocus(p, stems)); return focusOf.get(k).tier; };
   const round = async (names, noted) => { const Q = findQueries(names, r.groups), live = { on: true };
     // (2.28.20) a question with no key word ("what is hhc", "is delta 8 safe", "what does fly agaric do"): reviews of the drug, the most cited, beside its most
     // cited papers, and first. Before this its most cited papers alone came, often old studies in animals or of the plant's biology (trials 32 and 33)
-    const A = start(Q.cited, "CITED%20desc", 8, FIND_A, live, noted), C = start(r.groups.length ? Q.onTitle : Q.nameRev, r.groups.length ? "P_PDATE_D%20desc" : "CITED%20desc", r.groups.length ? 2 : 3, FIND_B, live, noted), W = start(Q.wide || Q.anyTitle, "", 4, FIND_B, live, noted);
-    const known = (...ss) => new Set(ss.flatMap(got).map(p => p.doi || p.pmid)).size;
+    // (2.34.2) the widest (the drug and every key word anywhere in a title or summary, in Europe PMC's own order of relevance) is asked for ten, and is one of the
+    // three that count: the most cited alone were mostly papers that only mention the question's subject
+    const A = start(Q.cited, "CITED%20desc", 8, FIND_A, live, noted), C = start(r.groups.length ? Q.onTitle : Q.nameRev, r.groups.length ? "P_PDATE_D%20desc" : "CITED%20desc", r.groups.length ? 2 : 3, FIND_B, live, noted), W = start(Q.wide || Q.anyTitle, "", r.groups.length ? 10 : 4, FIND_B, live, noted);
+    const known = (...ss) => (r.groups.length ? new Set(ss.flatMap(got).filter(p => tierOf(p) >= 2).map(p => p.doi || p.pmid)).size : new Set(ss.flatMap(got).map(p => p.doi || p.pmid)).size);   // (2.34.2: with key words, only papers about the question count)
     await new Promise(go => { let grace = false, soon = false, fin = false; const timers = [];
       const look = last => { if (fin) return;
         if (last || (A.done && C.done && (W.done || known(A, C) >= 3)) || (A.done && grace && known(A, C) >= 3) || (soon && known(A, C, W) >= 3)) { fin = true; timers.forEach(clearTimeout); go(); } };
@@ -564,7 +592,7 @@ async function findPapers(env, r, most, ctx, stop) {
     const a = got(A), c = got(C), w = got(W);
     const first = stems.length ? a.filter(onTopic) : a, rest = stems.length ? a.filter(p => !onTopic(p)) : [];
     if (!r.groups.length) add([c[0], first[0], c[1], first[1], first[2], c[2]].concat(first.slice(3)));   // (2.28.20) no key word: the reviews first
-    else add([first[0], first[1], rest[0], first[2], c[0], rest[1], first[3], rest[2], c[1]].concat(first.slice(4), rest.slice(3)));
+    else add([first[0], first[1], rest[0], first[2], c[0], rest[1], first[3], rest[2], c[1]].concat(first.slice(4), rest.slice(3), w));   // (2.34.2: the widest too; ordered by how much each is about the question below)
     // (2.28.28, trial 46) the widest of the three (the drug and the key words anywhere in a summary) is near the question too: for "do people who take lsd share the
     // same hallucinations" it found a review of sleep paralysis that names LSD and holds both words. With no key word, a paper with the drug in its title is on it
     if (out.length < 3) add(r.groups.length ? near(w) : w);
@@ -584,8 +612,12 @@ async function findPapers(env, r, most, ctx, stop) {
   // paper found only by ONE of the key words, or by the drug alone, is near the question, not on it: it is marked (n), and the page says so (near: above)
   if (!more && out.length < 3 && Q.loose) add(near(await one(Q.loose, "CITED%20desc", 4)));
   if (!more && out.length < 2 && r.groups.length) add(near(await one(Q.nameRev, "CITED%20desc", 4)));
+  // (2.34.2) every paper in the order of how much it is about the question (3, 2, then those that only mention it), each kept in the order the searches gave it
+  // within its own; a paper that only mentions the question's subject (1 or 0) is near the question, not on it, and is given only where fewer than three are on it
+  if (r.groups.length && !r.gen) { const on = out.filter(p => tierOf(p) >= 2).sort((a, b) => tierOf(b) - tierOf(a)), off = out.filter(p => tierOf(p) < 2).map(p => Object.assign(p, { near: 1 }));
+    out.length = 0; on.concat(on.length >= 3 ? [] : off.sort((a, b) => tierOf(b) - tierOf(a))).forEach(p => out.push(p)); }
   const papers = out.slice(0, most).map(p => { let pick = null; try { pick = r.noq ? null : iaPick(p, r.groups, all, r.def); } catch (e) { pick = null; }
-    const o = { t: p.t, a: p.a, j: p.j, y: p.y, doi: p.doi, pmid: p.pmid, oa: p.oa, kind: p.kind }; if (p.near) o.n = 1; if (pick) { o.q = pick.q; if (pick.an) o.an = pick.an; } if (r.ab) o.ab = p.ab; return o; });   // (2.30) ab: the summary itself, only for this server's own use (answer, below): never given to a page
+    const o = { t: p.t, a: p.a, j: p.j, y: p.y, doi: p.doi, pmid: p.pmid, oa: p.oa, kind: p.kind }; if (p.near) o.n = 1; if (pick) { o.q = pick.q; if (pick.an) o.an = pick.an; } if (r.ab) { o.ab = p.ab; const f = focusOf.get(p.doi || p.pmid); if (f && f.hits.length) o.hits = f.hits.slice(0, 3); } return o; });   // (2.30) ab: the summary itself, only for this server's own use (answer, below): never given to a page; (2.34.2) hits: its sentences that hold every key word, for the same use
   return { papers, more, down, ms: ms || [], again, won, own, kept };
 }
 async function find(request, url, env, ctx) {
@@ -1110,7 +1142,10 @@ async function answer(request, url, env, ctx) {
   // (2.33.2) of the last twenty years only: in the exam of the one more try, a review of 1996 said tramadol's "potential for abuse or addiction seemed minimal", which
   // is no longer what is known; the page would have shown it as a fact of today
   for (const p of ((found && found.papers) || []).filter(p => p.ab && !p.n && (p.kind === "Review of studies" || p.kind === "Review" || p.kind === "Trial") && (+p.y || 0) >= new Date().getUTCFullYear() - 20).slice(0, 3)) {
-    const parts = iaParts(p.ab), tail = (r.find.def ? parts.slice(0, 2) : parts.slice(Math.max(0, parts.length - 3))).map(x => x.s).join(" "); if (anWords(tail).length < 12) continue;   // (what a drug is stands at the start of a summary; what was found, at its end)
+    // (2.34.2) a summary's sentences that hold every key word of the question come first (findFocus: hits), then its last ones (what was found, what it means):
+    // the last three alone often said nothing of the question ("visual hallucinations" in a review of ketamine)
+    const parts = iaParts(p.ab), end = (r.find.def ? parts.slice(0, 2) : parts.slice(Math.max(0, parts.length - 3))).map(x => x.s), own = r.find.def ? [] : (Array.isArray(p.hits) ? p.hits.slice(0, 3) : []);
+    const tail = own.concat(end.filter(x => !own.some(h => anFlat(h) === anFlat(x)))).join(" "); if (anWords(tail).length < 12) continue;   // (what a drug is stands at the start of a summary; what was found, at its end)
     const ri = refs.push({ k: "paper", a: p.a, y: p.y, t: p.t, j: p.j, doi: p.doi, pmid: p.pmid, kind: p.kind }) - 1;
     cands.push({ ri, head: ("the summary of a " + (p.y ? p.y + " " : "") + (p.kind === "Trial" ? "trial" : "review")) + ": " + String(p.t).slice(0, 110), text: tail.slice(0, 900), s: score(p.t, tail) }); }
   cands.sort((a, b) => b.s - a.s); const use = cands.slice(0, AN.PASSAGES);

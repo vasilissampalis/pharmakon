@@ -2373,6 +2373,10 @@ button.aq-a { width: 100%; border: 0; background: none; font: inherit; text-alig
 .auto-src { margin: 10px 0 0; font-size: 0.9rem; }
 .auto-src summary { cursor: pointer; font-weight: 700; min-height: 36px; display: flex; align-items: center; }
 .auto-refs { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 8px; line-height: 1.45; overflow-wrap: anywhere; }
+/* (2.34.2) each source's own words, under its reference in the list of sources: quiet, one line or two */
+.auto-refs .src-q { display: block; margin-top: 3px; font-size: 0.9rem; color: var(--muted); font-style: italic; quotes: "\201C" "\201D"; }
+.ins-quick-refs { list-style: none; padding-left: 0; }
+.ins-quick-refs .evcite { font-size: 0.82rem; }
 .auto-acts { margin: 10px 0 0; }
 .auto-acts .linklike { min-height: 36px; font-size: 0.9rem; }
 .search-results .sr-auto .auto-m { font-size: 0.8rem; color: var(--muted); font-weight: 400; }
@@ -2769,6 +2773,12 @@ details.hist ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2
    steps under the question: done (a full dot), now (a ring that breathes), next (an empty ring); and the answer's own card the moment it is written. */
 .ins-live { margin: 10px 0 0; }
 .search-results .ins-live { margin: 0; padding: 0 14px 12px; }
+/* (2.34.2; the senior author, 2 December 2026, 13:38: the found papers stood in a column a few words wide) every link in the dropdown is drawn as a row of the
+   results (.search-results a: a grid whose first column is 110px wide); a link inside the waiting block or the short answer is a link in running text */
+.search-results .ins-live a:not(.lv-open), .search-results .ins-quick a { display: inline; min-height: 0; grid-template-columns: none; }
+.search-results .ins-live a:not(.lv-open):not(.evcite), .search-results .ins-quick a:not(.evcite) { padding: 0; border-top: 0; font-size: inherit; }
+.search-results .ins-live a:not(.lv-open):not(.evcite):hover, .search-results .ins-quick a:not(.evcite):hover { background: none; }
+.search-results .lv-fl a { color: var(--fg); text-decoration: underline; }
 .lv-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
 .lv-steps li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; align-items: start; font-size: 0.95rem; line-height: 1.4; }
 .lv-m { width: 10px; height: 10px; margin: 6px 4px 0; border-radius: 50%; border: 2px solid var(--line-strong); box-sizing: border-box; }

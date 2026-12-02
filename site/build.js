@@ -325,6 +325,34 @@ const AUTO_STATE = (() => {
     if (!out[w.id]) delete out[w.id]; }
   return out;
 })();
+/* (2.34.2) Words that say nothing of their own in a sentence of an answer, and two helpers of the machine lane's answers (AUTO_SHOWN, below).
+   sayOnce: a later sentence of a short answer whose other words all stood in the sentences before it says it again, and is not shown (the senior author,
+   2 December 2026, 13:48, of "Yes. People who use ketamine may experience visual and auditory hallucinations. Ketamine can cause side effects including
+   hallucinations."). Words of how many, how often, of no and not, and every number, always count: "Hallucinations are common" is news after "It can cause them".
+   quoteOf: a source's own words, 15 at most and in one piece, from the longer passage an answer's sentence rests on: the 15 that hold most of that sentence's words. */
+const SAY_EMPTY = new Set(("the a an and or of to in on for with from that this these those than then also can could may might will would should does did do has have had into over under about after before between during among per such any each other their there which who whom whose what when where how are was were been being is be its it it's they them yes person people use uses used using cause causes caused causing side effects effect including include includes included experience experiences experienced lead leads led result results known reported report reports like").split(" "));
+function sayOnce(text) {
+  const t = String(text || ""), sents = t.split(/(?<=[.!?])\s+(?=[A-Z0-9“"(])/); if (sents.length < 2) return t;
+  const ws = x => (String(x).toLowerCase().match(/[a-z0-9]+(?:['’-][a-z0-9]+)*/g) || []).filter(w => !SAY_EMPTY.has(w)).map(w => w.replace(/(?:es|s)$/, ""));
+  const seen = new Set(), keep = [];
+  for (const sn of sents) { const mine = ws(sn); if (keep.length && mine.length && mine.every(w => seen.has(w))) continue; mine.forEach(w => seen.add(w)); keep.push(sn); }
+  return keep.join(" ");
+}
+function quoteOf(said, long) {
+  const ws = String(long || "").replace(/\s+/g, " ").trim().split(" ").filter(Boolean); if (!ws.length) return "";
+  if (ws.length <= 15) return ws.join(" ");
+  const want = new Set((String(said || "").toLowerCase().match(/[a-z0-9]+/g) || []).filter(w => w.length > 3 && !SAY_EMPTY.has(w)));
+  let best = -1, at = 0;
+  for (let i = 0; i + 15 <= ws.length; i++) { const n = ws.slice(i, i + 15).filter(w => want.has(w.toLowerCase().replace(/[^a-z0-9]/g, ""))).length; if (n > best) { best = n; at = i; } }
+  return (at > 0 ? "…" : "") + ws.slice(at, at + 15).join(" ") + (at + 15 < ws.length ? "…" : "");
+}
+if (process.argv[2] === "--selftest-say") {   // (2.34.2) node site/build.js --selftest-say
+  const a = sayOnce("Yes. People who use ketamine may experience visual and auditory hallucinations. Ketamine can cause side effects including hallucinations.");
+  const b = sayOnce("Ketamine can cause hallucinations. Hallucinations are common."), c = sayOnce("Ketamine can cause hallucinations. It does not cause them in everyone."), d = sayOnce("It can cause hallucinations. In 2 of 10 people.");
+  const q = quoteOf("Ketamine alters sight and sound", "Ketamine is a dissociative anaesthetic used in medicine and it also alters how you experience sight and sound and can make you feel detached from your body");
+  const ok = a === "Yes. People who use ketamine may experience visual and auditory hallucinations." && b.split(". ").length === 2 && c.split(". ").length === 2 && d.split(". ").length === 2 && /alters how you experience sight and sound/.test(q) && q.split(" ").length <= 16;
+  console.log(ok ? "say once: ok" : "say once: FAILED " + JSON.stringify([a, b, c, d, q])); process.exit(ok ? 0 : 1);
+}
 const AUTO_SHOWN = (() => {
   // (2.21) a hold is of the version the editor read ("lane"): an answer written again by a newer lane is judged afresh by the gates and is not held by that entry
   const heldFile = path.join(ROOT, "data", "auto", "held.json"), heldOf = new Map((fs.existsSync(heldFile) ? (JSON.parse(fs.readFileSync(heldFile, "utf8")).held || []) : []).map(x => [x && x.id || x, x]));
@@ -420,7 +448,7 @@ const AUTO_SHOWN = (() => {
        own words, with who was studied and the year of what is known so far put in front from the words taken off), and beside it the sources it rests on, as
        links (src: for the short answer, the But and each line; [which reference, marks]: s = only its summary was read, c = a case report, h = the source
        reports this from an earlier work). The last gate holds for the plain form too: where it would not pass, the sentence stands as written. */
-    let src = null, pShort = short, pBut = but, pHow = how;
+    let src = null, pShort = short, pBut = but, pHow = how, srcq = null;
     if (!amounts) {
       const names = (a.sources || []).map(s => ({ short: s.short, name: s.name })), srcOf = id => (a.sources || []).find(s => s.ref && s.ref.id === id);
       const hand = new Map(); (a.sources || []).forEach(s => (s.findings || []).concat(s.limits || []).forEach(f => { if (f && f.id) hand.set(f.id, f.second_hand); }));
@@ -434,6 +462,17 @@ const AUTO_SHOWN = (() => {
       const P = k => (a.parts || []).filter(p => (p.part === k || (k === "how" && /^how\d+$/.test(p.part))) && String(p.text || "").trim());
       pShort = plain(P("short")[0]); pBut = plain(P("but")[0]); pHow = P("how").map(plain);
       src = { s: chips(P("short")[0]), b: chips(P("but")[0]), h: P("how").map(chips) };
+      // (2.34.2; the senior author, 2 December 2026, 13:48, of "Yes. People who use ketamine may experience visual and auditory hallucinations. Ketamine can
+      // cause side effects including hallucinations.") a later sentence of the short answer that holds no word the sentences before it lack, but for words that
+      // say nothing ("cause", "side effects", "including"), is not shown: it says again what was said. Its sources stay beside the short answer.
+      pShort = sayOnce(pShort);
+      // (2.34.2; his words of 13:48: "either give exact quotes from all sources which would be better or don't give exact quotes at all if it's not all the
+      // sources", of a quote under "The sources' own words" that said again the line above it and came from one source of four) each source's own words, once,
+      // in the list of sources: 15 at most, from the passage the answer's sentence rests on (the record's rests_on quote), the 15 nearest that sentence; for every
+      // source, or for none. They no longer stand as a block of their own under the answer.
+      const parts4 = ["short", "but", "how"].flatMap(k => P(k).map(p => [p, k === "short" ? pShort : k === "but" ? pBut : pHow[P("how").indexOf(p)]]));
+      srcq = refs.map(r => { for (const [p, said] of parts4) for (const ro of (p.rests_on || []).filter(x => x.ref === r.id)) { const q = quoteOf(said, ro.quote); if (q && !/["“”]/.test(q) && !bad.test(q) && !timing.test(q)) return q; } return null; });
+      if (srcq.some(x => !x)) srcq = null;
     }
     const drugs = (a.drugs || []).filter(d => drugSlugs.has(d));
     // (2.8) where the answer belongs (scripts/auto/place.py wrote it into the record; no model had a say): a drug's page; a page the system
@@ -449,7 +488,7 @@ const AUTO_SHOWN = (() => {
     else if (!drugs.length && GEN_HOMES[home]) page = GEN_HOMES[home];
     const et = TOPICS[a.id], topic = et && et.page === page && typeof et.topic === "string" && /^[A-Za-z][A-Za-z0-9 ,'’()-]{1,58}$/.test(et.topic) && !amounts ? et.topic : "";
     if (et && !topic) console.error("WARNING: data/auto/topics.json: " + a.id + " names " + et.page + " / " + et.topic + ", but the answer is on " + page + (amounts ? " (and is about amounts)" : ""));
-    out.push(Object.assign({ id: a.id, q: a.question, ways: a.ways || [], short: pShort, but: pBut, how: amounts ? [] : pHow, howq, src, refs: refs.map(r => { const c = chipOf(r); return c ? Object.assign({}, r, { chip: c }) : r; }), from, made: (a.made || {}).on || "", complete: a.complete === true, wanted: (a.wanted || []).length, drugs, page, risk: typeof a.stakes === "string" && /^[a-z ,-]{3,40}$/.test(a.stakes) ? a.stakes : "",   // (2.21, lane 19) risk: the answer is about dying, overdose, mixing, pregnancy or children: the page puts the way to the emergency numbers under it
+    out.push(Object.assign({ id: a.id, q: a.question, ways: a.ways || [], short: pShort, but: pBut, how: amounts ? [] : pHow, howq, src, srcq, refs: refs.map(r => { const c = chipOf(r); return c ? Object.assign({}, r, { chip: c }) : r; }), from, made: (a.made || {}).on || "", complete: a.complete === true, wanted: (a.wanted || []).length, drugs, page, risk: typeof a.stakes === "string" && /^[a-z ,-]{3,40}$/.test(a.stakes) ? a.stakes : "",   // (2.21, lane 19) risk: the answer is about dying, overdose, mixing, pregnancy or children: the page puts the way to the emergency numbers under it
         reads: Object.fromEntries((a.sources || []).filter(x => x.ref && x.ref.id).map(x => [x.ref.id, x.read === "page" ? "p" : x.read === "summary" ? "s" : "f"])) },   // (2.33) how each source was read: for an answer put together from parts (AUTO_FACETS); not given to the page
       amounts ? { kind: "amounts", first, rows: rows.map(r => ({ who: r.who, what: r.what, quote: r.quote, ref: r.ref, read: r.read })) } : {}, topic ? { topic } : {}));
   }
@@ -490,9 +529,11 @@ const AUTO_FACETS = (() => {
     const secs = shown.map(([x, a]) => Object.assign({ f: x.facet, h: (x.split === "two" ? HEAD_TWO : HEAD)[x.facet], short: a.short, but: a.but, how: a.how, src: { s: re(a, a.src.s), b: re(a, a.src.b), h: (a.src.h || []).map(l => re(a, l)) } },
       (a.howq || []).some(Boolean) ? { howq: a.howq } : {}));
     const n = k => Object.values(reads).filter(x => x === k).length, home = own || shown[0][1];
+    const qOf = new Map(); for (const [, a] of shown) (a.refs || []).forEach((r, i) => { if (Array.isArray(a.srcq) && a.srcq[i] && !qOf.has(r.id)) qOf.set(r.id, a.srcq[i]); });   // (2.34.2) each source's own words, from the part that has them
+    const srcq = refs.every(r => qOf.has(r.id)) ? refs.map(r => qOf.get(r.id)) : null;
     const whole = { id: "au_" + big.id, q: String(big.q), ways: [...new Set((big.ways || []).concat(shown.map(([x]) => x.q)))], short: secs[0].short, but: secs[0].but, how: [], howq: [], src: { s: secs[0].src.s, b: secs[0].src.b, h: [] },
       refs, from: { papers: n("f"), summaries: n("s"), official: n("p") }, made: shown.map(([, a]) => a.made).sort().pop() || "", complete: shown.length === ps.length && shown.every(([, a]) => a.complete),
-      wanted: shown.reduce((x, [, a]) => x + (a.wanted || 0), 0), drugs: [...new Set(shown.flatMap(([, a]) => a.drugs))], page: home.page, risk: ((shown.find(([, a]) => a.risk) || [])[1] || {}).risk || "", secs };
+      wanted: shown.reduce((x, [, a]) => x + (a.wanted || 0), 0), drugs: [...new Set(shown.flatMap(([, a]) => a.drugs))], page: home.page, risk: ((shown.find(([, a]) => a.risk) || [])[1] || {}).risk || "", secs, srcq };
     if (own && own.topic) whole.topic = own.topic;
     for (let i = AUTO_SHOWN.length - 1; i >= 0; i--) if (AUTO_SHOWN[i] === own || shown.some(([, a]) => a === AUTO_SHOWN[i])) AUTO_SHOWN.splice(i, 1);
     AUTO_SHOWN.push(whole); delete AUTO_STATE[big.id]; made.push(big.id + " (" + secs.map(x => x.f).join(", ") + ")");
@@ -636,7 +677,7 @@ const QUICK_HELD = [];
 { let d = null; try { d = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "auto", "instant", "shown.json"), "utf8")); } catch (e) { d = null; }
   for (const [k, v] of Object.entries((d && d.shown) || {})) { const m = /^an:\d{4}-\d{2}-\d{2}:([0-9a-f]{20})$/.exec(k); if (m && v && typeof v.wrong === "string" && v.wrong.trim()) QUICK_HELD.push(m[1]); }
   QUICK_HELD.sort(); console.log("answers written at once: " + Object.keys((d && d.shown) || {}).length + " kept for the editor's reading, " + QUICK_HELD.length + " held (never given again)"); }
-const AUTO_OBJ = Object.fromEntries(AUTO_SHOWN.map(a => [a.id, Object.assign({ q: a.q, short: a.short, but: a.but, how: a.how, howq: a.howq.some(Boolean) ? a.howq : undefined, src: a.src || undefined, refs: a.refs, from: a.from, made: a.made, complete: a.complete, wanted: a.wanted, drugs: a.drugs, page: a.page }, a.risk ? { risk: a.risk } : {}, a.kind ? { kind: a.kind, first: a.first, rows: a.rows } : {}, a.topic ? { topic: a.topic } : {}, a.secs ? { secs: a.secs } : {})]));   // (2.33) secs: a big question's parts (AUTO_FACETS)
+const AUTO_OBJ = Object.fromEntries(AUTO_SHOWN.map(a => [a.id, Object.assign({ q: a.q, short: a.short, but: a.but, how: a.how, howq: a.howq.some(Boolean) ? a.howq : undefined, src: a.src || undefined, srcq: Array.isArray(a.srcq) && a.srcq.length === a.refs.length ? a.srcq : undefined, refs: a.refs, from: a.from, made: a.made, complete: a.complete, wanted: a.wanted, drugs: a.drugs, page: a.page }, a.risk ? { risk: a.risk } : {}, a.kind ? { kind: a.kind, first: a.first, rows: a.rows } : {}, a.topic ? { topic: a.topic } : {}, a.secs ? { secs: a.secs } : {})]));   // (2.33) secs: a big question's parts (AUTO_FACETS)
 const data2 = data + "\nconst OFFICIAL = " + JSON.stringify(OFFICIAL) + ";\nconst AUTO = " + JSON.stringify(AUTO_OBJ) +
   ";\nconst AUTO_STATE = " + JSON.stringify(AUTO_STATE) + ";\nconst AUTO_PAGES = " + JSON.stringify(startedPages) + ";\nconst AUTO_SHELL = " + JSON.stringify(AUTO_SHELL) + ";\nconst AUTO_QUICK = " + JSON.stringify(AUTO_QUICK) + ";\nconst QUICK_HELD = " + JSON.stringify(QUICK_HELD) + ";\nconst FACET_HEADS = " + JSON.stringify(AUTO_FACETS.heads) + ";\nconst AUTO_PICS = " + JSON.stringify(AUTO_PICS) + ";\nconst AUTO_FORMS = " + JSON.stringify(AUTO_FORMS) + ";\nconst AUTO_NAMES = " + JSON.stringify(AUTO_NAMES) + ";\nconst AUTO_LOOP = " + JSON.stringify(AUTO_LOOP) + ";\nconst SITE_BUILD = " + JSON.stringify(SITE_BUILD) + ";\nconst SITE_VERSION = " + JSON.stringify(VERSION.site) + ";\nconst PROTOCOL_VERSION = " + JSON.stringify(VERSION.protocol) + ";";
 const js = [data2, src("app.core.js"), src("app.simple.js"), src("app.views.js"), src("app.insight.js")].join("\n\n");
