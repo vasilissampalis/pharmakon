@@ -2491,7 +2491,9 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
       is asked for ten and counts; the short answer at once reads first the summary's sentences that hold every key word.
       (2) A thing people name in two or three words is searched as papers name it, as words in a row (`FIND_PHRASES` on the page; the server takes such a key
       word, `findWord`, and finds it as words in a row everywhere it matches key words): "heart attack" as myocardial infarction, "teeth grinding" as bruxism,
-      "visual hallucinations" as such, about thirty in all.
+      about thirty in all. A kind of hallucination is searched with the word itself too (papers name a drug's hallucinations without the sense: in trial
+      `instant-0051`, no model, his question listed "Ketamine-Induced Hallucinations" (2015) first, then a review whose own words say when the risk of
+      hallucinations is highest, and a paper on ketamine and psychosis).
       (3) A key word's other senses do not count for it (`IA_OTHER`): "sex differences" and "sexual minority" for sex; "respiratory depression" and depressants
       for depression; attention to adverts and "focus on" for focus; "flashback" as a figure in a title; a visual analogue scale for visual.
       (4) A model reads whether each listed paper is about the question (`FIND_JUDGE`, GPT-6 Luna, on the site's own key; asked of the first ten in the rules'
@@ -2532,6 +2534,10 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
       ($0.9998 of $1.00): the next sittings (a balance for the model's reading; the writer told to keep the pages' own verb) wait for it.
     - **The second try at once** works in the first pass of each run: no trial is needed (no gate or model's task changed); its effect is read in the runs' own
       notes.
+    - **His answer, written again for its specifics** (`lane-0206`: Google's models answered 503; `lane-0207`, team R, 13:20 UTC): published by the lane, every
+      gate passed: "People who use ketamine may see things that are not there, and ketamine can cause hallucinations along with dissociation, dizziness and
+      raised blood pressure during use", with a But that the source describes the recovery period and does not say how often. What the sources say of which
+      kinds are most common is little: none of them gives how often each kind comes.
 
 ## The machine lane: what must be true before a machine-written claim is shown
 
