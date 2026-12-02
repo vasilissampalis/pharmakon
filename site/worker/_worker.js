@@ -923,6 +923,9 @@ const AN_WRITER = "You answer one question for Pharmakon, a free drug encycloped
   "- Never amounts or doses, never timing between uses, never ways of taking a drug or of making an effect stronger, no advice (never 'you should'), never the word safe. Person-first words: 'people who use cannabis', never 'users' or 'addicts'.\n" +
   "- Your own plain words, at most 28 words a sentence: never copy more than 12 words in a row from a passage. A plain word for a medical one is welcome ('ease' for 'ameliorate', 'feeling sick' for 'nausea'). Keep what the passage says of how seldom or how mild ('rare but serious', 'mild').\n" +
   "- Never mention the passages, the sources or what they do not say: write only what they DO say about the drug.\n" +
+  // (2.34.2; the senior author, 2 December 2026, 13:48: "what kinds of hallucinations do users more often experience? our ai should be able to understand what
+  // specifically ... the user would want to know") after the direct answer, the specifics a person asking would want next, where the passages state them
+  "- After the first sentence, give the most specific facts the passages state that a person asking this would want to know next: which kinds or forms it takes, how often, how long it lasts, for whom or when it is more likely. Never a sentence that says again what an earlier one said.\n" +
   "- If the passages answer only a PART of the question, answer that part and set complete to false. If they answer none of it, give an empty list: {\"sentences\": [], \"complete\": false}. Never answer a neighbouring question instead: passages about another drug, or about something else than what was asked, are not used.\n" +
   "Form: {\"sentences\": [{\"text\": \"...\", \"p\": 2, \"quote\": \"...\"}], \"complete\": true}. complete: true only if the sentences answer the whole of the question asked.";
 const AN_CHECKER = "You check sentences written for the public against the passage each one is said to rest on. You are strict and you use only the passage, nothing you know. JSON only.\n" +
@@ -979,7 +982,7 @@ export const AN_CHECKED = { on: false };   // (its exam, instant-ans-0009, 1 Dec
 // 22:54. It can only spare a call where no official page passage was chosen and no summary holds a key word: such a call gave nothing in every exam read.)
 export const AN_SPARE = { on: true };
 // (2.34.1) the generation of the gates and of what the server asks of the models: changed with every change of either, so that the edge's kept answers follow
-export const AN_GEN = "2.34.1";
+export const AN_GEN = "2.34.2";
 const AN_CHECKED_MEM = new WeakMap();
 async function anCheckedData(env, url) {
   const A = env && env.ASSETS; if (!A || typeof A.fetch !== "function") return null;

@@ -189,6 +189,9 @@ def reader_prompt(question, src, picked):
             "TASK. From these passages only:\n"
             + ("" if page else '1. "design": what kind of paper this is and who or what was studied, in one short phrase, with "quote": a part of ONE passage copied exactly, word for word (6 to 40 words), that shows it, and "passage": that passage\'s number.\n')
             + f'2. "findings": up to 4 things this {what} {"says" if page else "found or concluded"} that answer the QUESTION itself or a part of it (not a neighbouring question: when the question asks whether something happens, how it is treated is not an answer). The ones that answer it most directly first. '
+            # (2 December 2026; the senior author, 13:48: "what kinds of hallucinations do users more often experience? our ai should be able to understand what
+            # specifically ... the user would want to know") the specifics a person asking would want next, where the passages give them
+            'Where the passages give them, prefer the specifics a person asking this would want to know next over a general line: which forms or kinds it takes and which are most common, how often it happens, how long it lasts, and for whom or when it is more likely. '
             'A finding is a RESULT or a conclusion, never what the source set out to do or looked at ("In this review, we examined ...", "This study investigated whether ...": leave those out). '
             'For each: "passage" (its number), "quote" (a part of that passage copied exactly, word for word, 8 to 40 words, that states it), '
             '"finding" (the same thing in one plain sentence that stays close to the quote: no new facts, no reason or result the quote does not state, every number exactly as in the quote, and say "in rats", "in a laboratory" or "in one survey" when the quote does. '
@@ -845,6 +848,7 @@ def plan_prompt(question, sources, focus=""):
             '"but": the ONE item that best limits that answer: a finding or a limit that says for whom, how often or under what conditions it holds (for example: reported after frequent use over a long time), '
             'or what a source says is not known about the very same thing. Never an item about another subject (a review of treatments saying its treatment studies were weak does not limit an answer about whether something happens). [] if no item limits the answer.\n'
             '"how": for each source worth naming (2 to 4 sources, the strongest first; official bodies and reviews before single studies), the items of THAT source that support the answer, the D item first where it has one. '
+            'Prefer items that add what a person asking would want to know next (which kinds or forms, which are most common, how often, how long, for whom) to items that only say again what "short" says. '
             'A source gives a line only where it has a FINDING (an F item) for it: what kind of source it is (a D item) is never a line alone.\n'
             '"unanswered": the part of the QUESTION that no item answers, in a few plain words, or "".\n'
             'JSON only, in this form: {"short": ["F5", "F1"], "direct": "Yes", "but": ["F8"], "how": [["F5", "F6"], ["DA", "F1"]], "unanswered": ""}')

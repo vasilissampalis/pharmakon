@@ -39,7 +39,10 @@ CROSSREF = "https://api.crossref.org/works/"
 UA = "Pharmakon/2.5 (https://pharmakon.world; mailto:contact@pharmakon.world) scripts/auto/papers.py"
 PAUSE = 0.4            # seconds between requests to one service
 N_SEARCH = 40          # records asked for in each search
-N_KEEP = 12            # candidates kept for a question
+N_KEEP = 8             # candidates kept for a question (12 until 2 December 2026: the lane read twelve papers and six pages for each question, most of them only
+                       # mentioning its subject; the senior author, 13:38: "avoid unecessary work/reading ... this would help both the user ... but also our ai to answer much quicker")
+NEAR_FLOOR = 0.30      # (2 December 2026) a paper whose title and summary are no nearer than this to the question's SUBJECT (its drug's names taken out) is not read,
+                       # where four or more are nearer: for "Can ketamine cause visual hallucinations?" ketamine for sedation in endoscopy was 0.18
 N_WANTED = 3           # papers that cannot be read, listed for the senior author, for a question
 FINDER = 3             # the finder's own number: a question searched by an older finder is searched again
 TODAY = datetime.date.today().isoformat()
@@ -515,16 +518,21 @@ def in_people(title, abstract):
     return bool(STRONG_HUMAN.search(text)) if ANIMAL.search(text) else True
 
 
-def rank(question, ways, cands, enc):
+def rank(question, ways, cands, enc, names=None):
     """The candidates in the order of reading. near: how near in meaning the paper's title or any sentence of its abstract
     is to the question or one of its wordings (0 to 1). The order: near, a little more for a review, for people, for
     paper much cited (a new paper nobody has cited yet stands behind an established one that is as near); a little less
-    for animals or cells alone."""
+    for animals or cells alone. names: (2 December 2026) the drug's names, taken out of the question and of every paper's
+    words before they are compared ("the drug" in their place): every candidate names the drug, so the name made every
+    paper on it look near (all twelve kept for ketamine and visual hallucinations were 0.60 to 0.71, pain and endoscopy
+    among them); what tells them apart is the question's subject."""
     if not cands: return []
     import numpy as np, math
-    Q = enc([question] + list(ways or [])[:6])
+    pat = re.compile(r"(?<![\w-])(" + "|".join(sorted({re.escape(str(n)) for n in (names or []) if str(n).strip()}, key=len, reverse=True)) + r")(?![\w-])", re.I) if names else None
+    bare = (lambda t: pat.sub("the drug", t or "")) if pat else (lambda t: t or "")
+    Q = enc([bare(question)] + [bare(w) for w in list(ways or [])[:6]])
     for c in cands:
-        ss = sentences(c["abstract"]); S = enc([c["title"]] + (ss if len(ss) <= 9 else ss[:6] + ss[-3:])); sim = S @ Q.T   # the title, and the abstract's first and last sentences (its aim and its conclusion)
+        ss = sentences(c["abstract"]); S = enc([bare(c["title"])] + [bare(x) for x in (ss if len(ss) <= 9 else ss[:6] + ss[-3:])]); sim = S @ Q.T   # the title, and the abstract's first and last sentences (its aim and its conclusion)
         c["near"] = round(float(max(sim[0].max(), sim.max() * 0.97, float(np.sort(sim.max(1))[-3:].mean()) if len(S) > 3 else 0)), 3)
         text = c["title"] + " " + c["abstract"]
         people = in_people(c["title"], c["abstract"]); animal = bool(ANIMAL.search(text)) and not people
@@ -600,7 +608,9 @@ def find(item, names, enc, opener=None):
         except (IOError, ValueError) as e: problems.append("a search failed: " + str(e)[:200])
     # only papers that can be used are compared: the ones whose full text is open, and reviews (for the list of papers wanted)
     usable = [p for p in seen.values() if (p["oa"] and p["pmcid"]) or (p["doi"] and p["kind"] == "review")]
-    ranked = rank(item["q"], list(item.get("ways") or [])[:5] + ([" ".join(item["terms"][:6])] if item.get("terms") else []), usable, enc)
+    ranked = rank(item["q"], list(item.get("ways") or [])[:5] + ([" ".join(item["terms"][:6])] if item.get("terms") else []), usable, enc, [t for g in groups for t in g] + [n for n, _ in names if n])
+    # (2 December 2026) papers no nearer than NEAR_FLOOR to the question's subject are not read where four or more are nearer: the lane reads less and sooner
+    if sum(1 for c in ranked if c["near"] >= NEAR_FLOOR) >= 4: ranked = [c for c in ranked if c["near"] >= NEAR_FLOOR]
     can = [c for c in ranked if c["oa"] and c["pmcid"]]
     cannot = [c for c in ranked if not (c["oa"] and c["pmcid"]) and c["doi"] and c["kind"] == "review"]
     keep = lambda c, why: {k: c[k] for k in ("epmc", "pmid", "pmcid", "doi", "title", "authors", "journal", "year", "kind", "people", "cited", "near", "score", "license")} | {"why": why}

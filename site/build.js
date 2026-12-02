@@ -342,8 +342,11 @@ function quoteOf(said, long) {
   const ws = String(long || "").replace(/\s+/g, " ").trim().split(" ").filter(Boolean); if (!ws.length) return "";
   if (ws.length <= 15) return ws.join(" ");
   const want = new Set((String(said || "").toLowerCase().match(/[a-z0-9]+/g) || []).filter(w => w.length > 3 && !SAY_EMPTY.has(w)));
+  // the window that holds most of the sentence's words; of two that hold as many, the one that begins a sentence of the source, then the one with fewer words before its first match
   let best = -1, at = 0;
-  for (let i = 0; i + 15 <= ws.length; i++) { const n = ws.slice(i, i + 15).filter(w => want.has(w.toLowerCase().replace(/[^a-z0-9]/g, ""))).length; if (n > best) { best = n; at = i; } }
+  const hit = w => want.has(w.toLowerCase().replace(/[^a-z0-9]/g, "")), lead = i => { let k = 0; while (k < 15 && i + k < ws.length && !hit(ws[i + k])) k++; return k; };
+  const score = i => ws.slice(i, i + 15).filter(hit).length * 100 + (i === 0 || /[.!?;:]$/.test(ws[i - 1]) ? 50 : 0) - lead(i);
+  for (let i = 0; i + 15 <= ws.length; i++) { const n = score(i); if (n > best) { best = n; at = i; } }
   return (at > 0 ? "…" : "") + ws.slice(at, at + 15).join(" ") + (at + 15 < ws.length ? "…" : "");
 }
 if (process.argv[2] === "--selftest-say") {   // (2.34.2) node site/build.js --selftest-say
