@@ -17,36 +17,42 @@
   "ghb-gbl"
  ],
  "made": {
-  "on": "2026-11-26",
+  "on": "2026-12-02",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
+   "reader": "gemini:gemini-3.1-flash-lite",
+   "writer": "gemini:gemma-4-26b-a4b-it",
    "checker": "groq:openai/gpt-oss-120b",
-   "planner": "@cf/openai/gpt-oss-120b",
+   "planner": "gemini:gemma-4-31b-it",
    "also1": "gemini:gemini-3.5-flash-lite",
    "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "team": "team K",
+   "reader_2": "gemini:gemini-3.5-flash-lite",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "45745743813",
-  "read_seconds": 62,
+  "run": "46954327642",
+  "read_by": {
+   "gemini-3.1-flash-lite": 8,
+   "gemini-3.5-flash-lite": 5
+  },
+  "read_seconds": 70,
   "from": {
    "papers": 1,
    "summaries": 0,
    "official": 2
   },
-  "neurons": 57.2,
-  "seconds": 142
+  "neurons": 0.0,
+  "seconds": 359
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "no draft passed: the form was wrong: no JSON",
  "gates": {
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
   "read": "4 findings kept from 3 sources (1 papers read in full, 2 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 2 official page(s), 0 paper(s) read in summary only",
-  "rules": "broken at try 1: how1: advice or a promise of safety (“you need to”); but: a clinical word where an everyday one exists (“withdrawal syndrome”): say it plainly",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.74, but 0.37, how1 0.20, how2 0.76, how3 0.47",
-  "check": "short: NOT accepted: adds \"may\" (uncertainty) not present in the passage, which states a definite need; but: NOT accepted: adds claim \"not just any use\" that is not stated in the passage; how1: accepted; how2: accepted; how3: accepted"
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes. Regularly taking GHB can lead to developing a tolerance, which means you may need to take more to get the desired effect.”: adds \"may\" (uncertainty) not present in the passage, which states a definite need | the But “The review notes this happens with chronic recreational use,",
+  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9436) try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9450)"
  },
  "sources": [
   {
@@ -83,10 +89,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-26",
+     "verified_on": "2026-12-02",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-26"
+      "checked_on": "2026-12-02"
      }
     },
     "volume": "Volume 13",
@@ -106,7 +112,7 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "This narrative review summarizes GHB pharmacology, current patterns of use, potential harms and management of GHB toxicity and withdrawal.",
-    "text": "a narrative review summarizing GHB pharmacology, current patterns of use, potential harms and management of GHB toxicity and withdrawal"
+    "text": "a narrative review of GHB pharmacology, patterns of use, harms, and management"
    },
    "findings": [
     {
@@ -121,12 +127,21 @@
      "passage": 26,
      "where": "Clinical Features of GHB Use and Their Management › Chronic Use and Dependence",
      "quote": "Tolerance can lead to dose escalation requirements, often by increasing dosing frequency due to its rapid absorption and elimination processes.",
-     "text": "Tolerance can lead to dose escalation requirements, often by increasing dosing frequency due to its rapid absorption and elimination processes.",
+     "text": "Tolerance can lead to requirements for dose escalation, often by increasing the frequency of dosing due to the rapid absorption and elimination of GHB.",
      "id": "F2",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 24,
+     "where": "Clinical Features of GHB Use and Their Management › Chronic Use and Dependence",
+     "quote": "Although GHB use disorder is not recognised in DSM-5, chronic recreational use of GHB can result in the development of tolerance, dependence, and a withdrawal syndrome.",
+     "text": "The development of tolerance is discussed in the context of chronic recreational use, although GHB use disorder is not currently recognized in the DSM-5.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "A"
   },
   {
@@ -154,15 +169,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       26
+       12,
+       2
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-26"
+     "verified_on": "2026-12-02"
     }
    },
    "title": "GHB",
@@ -211,15 +226,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       26
+       12,
+       2
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-26"
+     "verified_on": "2026-12-02"
     }
    },
    "title": "20142 GHB",
@@ -239,7 +254,7 @@
      "passage": 8,
      "where": "Is it addictive?",
      "quote": "People who use GHB regularly can develop tolerance to the effects of the drug, which means they may need to take more to get the desired effect.",
-     "text": "People who use GHB regularly can develop tolerance to the effects of the drug, which means they may need to take more to get the desired effect.",
+     "text": "People who use GHB regularly can develop a tolerance, meaning they may need to take more of the drug to achieve the desired effect.",
      "id": "F4",
      "second_hand": ""
     }
@@ -275,7 +290,16 @@
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-26",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "Gamma-hydroxybutyrate abuse: pharmacology and poisoning and withdrawal management",
@@ -291,14 +315,7 @@
    "kind": "review",
    "at": "10.2147/sar.s315720",
    "kept": 2,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "The lack of a recognition of GHB use disorder creates difficulties in defining its population prevalence.",
-     "why": "no sentence"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "A Brief Up-Date of the Use of Sodium Oxybate for the Treatment of Alcohol Use Disorder",
@@ -314,7 +331,14 @@
    "kind": "review",
    "at": "10.3390/ijerph6061917",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "a review of clinical trials and studies on the use of GHB for treating alcohol dependence",
+     "quote": "Gamma-hydroxybutyric acid (GHB) for the treatment of alcohol dependence: a review (2009), International journal of environmental research and public health.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "Baclofen in gamma-hydroxybutyrate withdrawal: patterns of use and online availability",
@@ -397,7 +421,7 @@
   ],
   "direct": "Yes",
   "but": [
-   "F1"
+   "L1"
   ],
   "how": [
    [
@@ -408,335 +432,13 @@
    ],
    [
     "DA",
-    "F1"
+    "F1",
+    "F2"
    ]
   ],
   "unanswered": ""
  },
- "tries": [
-  {
-   "try": 1,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes. Regularly taking GHB can lead to developing a tolerance, which means you may need to take more to get the desired effect.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "adf_ghb",
-       "where": "Long-term effects / Tolerance",
-       "quote": "Regularly taking GHB can lead to developing a tolerance, which means you need to take larger amounts to get the same effects.",
-       "sha": "170149d64905d8c7"
-      },
-      {
-       "label": "F4",
-       "ref": "camh_ghb",
-       "where": "Is it addictive?",
-       "quote": "People who use GHB regularly can develop tolerance to the effects of the drug, which means they may need to take more to get the desired effect.",
-       "sha": "a3806629bba570db"
-      },
-      {
-       "label": "F1",
-       "ref": "tay_2022",
-       "where": "Clinical Features of GHB Use and Their Management › Chronic Use and Dependence",
-       "quote": "chronic recreational use of GHB can result in the development of tolerance, dependence, and a withdrawal syndrome.",
-       "sha": "ba4cb95d670f2739"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "This is reported for chronic recreational use, which can result in the development of tolerance, dependence, and a withdrawal syndrome.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "tay_2022",
-       "where": "Clinical Features of GHB Use and Their Management › Chronic Use and Dependence",
-       "quote": "chronic recreational use of GHB can result in the development of tolerance, dependence, and a withdrawal syndrome.",
-       "sha": "ba4cb95d670f2739"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: a clinical word where an everyday one exists (“withdrawal syndrome”): say it plainly"
-    },
-    {
-     "part": "how1",
-     "text": "Australia's Alcohol and Drug Foundation says regularly taking GHB can lead to developing a tolerance, meaning you need to take larger amounts to get the same effects.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "adf_ghb",
-       "where": "Long-term effects / Tolerance",
-       "quote": "Regularly taking GHB can lead to developing a tolerance, which means you need to take larger amounts to get the same effects.",
-       "sha": "170149d64905d8c7"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: advice or a promise of safety (“you need to”)"
-    },
-    {
-     "part": "how2",
-     "text": "Canada's Centre for Addiction and Mental Health, a teaching hospital says people who use GHB regularly can develop tolerance to the effects of the drug.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "camh_ghb",
-       "where": "Is it addictive?",
-       "quote": "People who use GHB regularly can develop tolerance to the effects of the drug, which means they may need to take more to get the desired effect.",
-       "sha": "a3806629bba570db"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "A 2022 narrative review summarizes GHB pharmacology and harms, stating chronic recreational use can result in the development of tolerance, dependence, and a withdrawal syndrome.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "tay_2022",
-       "where": "Abstract",
-       "quote": "This narrative review summarizes GHB pharmacology, current patterns of use, potential harms and management of GHB toxicity and withdrawal.",
-       "sha": "de563840c98801a3"
-      },
-      {
-       "label": "F1",
-       "ref": "tay_2022",
-       "where": "Clinical Features of GHB Use and Their Management › Chronic Use and Dependence",
-       "quote": "chronic recreational use of GHB can result in the development of tolerance, dependence, and a withdrawal syndrome.",
-       "sha": "ba4cb95d670f2739"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes. Regularly taking GHB can lead to developing a tolerance, which means you may need to take more to get the desired effect.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "adf_ghb",
-       "where": "Long-term effects / Tolerance",
-       "quote": "Regularly taking GHB can lead to developing a tolerance, which means you need to take larger amounts to get the same effects.",
-       "sha": "170149d64905d8c7"
-      },
-      {
-       "label": "F4",
-       "ref": "camh_ghb",
-       "where": "Is it addictive?",
-       "quote": "People who use GHB regularly can develop tolerance to the effects of the drug, which means they may need to take more to get the desired effect.",
-       "sha": "a3806629bba570db"
-      },
-      {
-       "label": "F1",
-       "ref": "tay_2022",
-       "where": "Clinical Features of GHB Use and Their Management › Chronic Use and Dependence",
-       "quote": "chronic recreational use of GHB can result in the development of tolerance, dependence, and a withdrawal syndrome.",
-       "sha": "ba4cb95d670f2739"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "This is reported for chronic recreational use, which can also result in dependence and withdrawal symptoms.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "tay_2022",
-       "where": "Clinical Features of GHB Use and Their Management › Chronic Use and Dependence",
-       "quote": "chronic recreational use of GHB can result in the development of tolerance, dependence, and a withdrawal syndrome.",
-       "sha": "ba4cb95d670f2739"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 2 adds extra information about dependence and withdrawal rather than limiting or doubting the claim in sentence 1, so it is not a limiting/doubtful follow‑up.)"
-    },
-    {
-     "part": "how1",
-     "text": "Australia's Alcohol and Drug Foundation says regularly taking GHB can lead to developing a tolerance.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "adf_ghb",
-       "where": "Long-term effects / Tolerance",
-       "quote": "Regularly taking GHB can lead to developing a tolerance, which means you need to take larger amounts to get the same effects.",
-       "sha": "170149d64905d8c7"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "Canada's Centre for Addiction and Mental Health, a teaching hospital says people who use GHB regularly can develop tolerance.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "camh_ghb",
-       "where": "Is it addictive?",
-       "quote": "People who use GHB regularly can develop tolerance to the effects of the drug, which means they may need to take more to get the desired effect.",
-       "sha": "a3806629bba570db"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The sentence mentions \"GHG\" while the passage refers to \"GHB\"; the passage does not discuss GHG."
-    },
-    {
-     "part": "how3",
-     "text": "A 2022 narrative review summarizes GHB pharmacology and says chronic recreational use can result in tolerance, dependence, and withdrawal symptoms.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "tay_2022",
-       "where": "Abstract",
-       "quote": "This narrative review summarizes GHB pharmacology, current patterns of use, potential harms and management of GHB toxicity and withdrawal.",
-       "sha": "de563840c98801a3"
-      },
-      {
-       "label": "F1",
-       "ref": "tay_2022",
-       "where": "Clinical Features of GHB Use and Their Management › Chronic Use and Dependence",
-       "quote": "chronic recreational use of GHB can result in the development of tolerance, dependence, and a withdrawal syndrome.",
-       "sha": "ba4cb95d670f2739"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes. Regularly taking GHB can lead to developing a tolerance, which means you may need to take more to get the desired effect.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "adf_ghb",
-       "where": "Long-term effects / Tolerance",
-       "quote": "Regularly taking GHB can lead to developing a tolerance, which means you need to take larger amounts to get the same effects.",
-       "sha": "170149d64905d8c7"
-      },
-      {
-       "label": "F4",
-       "ref": "camh_ghb",
-       "where": "Is it addictive?",
-       "quote": "People who use GHB regularly can develop tolerance to the effects of the drug, which means they may need to take more to get the desired effect.",
-       "sha": "a3806629bba570db"
-      },
-      {
-       "label": "F1",
-       "ref": "tay_2022",
-       "where": "Clinical Features of GHB Use and Their Management › Chronic Use and Dependence",
-       "quote": "chronic recreational use of GHB can result in the development of tolerance, dependence, and a withdrawal syndrome.",
-       "sha": "ba4cb95d670f2739"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "adds \"may\" (uncertainty) not present in the passage, which states a definite need"
-    },
-    {
-     "part": "but",
-     "text": "The review notes this happens with chronic recreational use, not just any use.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "tay_2022",
-       "where": "Clinical Features of GHB Use and Their Management › Chronic Use and Dependence",
-       "quote": "chronic recreational use of GHB can result in the development of tolerance, dependence, and a withdrawal syndrome.",
-       "sha": "ba4cb95d670f2739"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "adds claim \"not just any use\" that is not stated in the passage"
-    },
-    {
-     "part": "how1",
-     "text": "Australia's Alcohol and Drug Foundation says regularly taking GHB can lead to developing a tolerance.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "adf_ghb",
-       "where": "Long-term effects / Tolerance",
-       "quote": "Regularly taking GHB can lead to developing a tolerance, which means you need to take larger amounts to get the same effects.",
-       "sha": "170149d64905d8c7"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "Canada's Centre for Addiction and Mental Health says people who use GHB regularly can develop tolerance.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "camh_ghb",
-       "where": "Is it addictive?",
-       "quote": "People who use GHB regularly can develop tolerance to the effects of the drug, which means they may need to take more to get the desired effect.",
-       "sha": "a3806629bba570db"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "A 2022 narrative review summarizes GHB pharmacology and says chronic recreational use can result in tolerance.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "tay_2022",
-       "where": "Abstract",
-       "quote": "This narrative review summarizes GHB pharmacology, current patterns of use, potential harms and management of GHB toxicity and withdrawal.",
-       "sha": "de563840c98801a3"
-      },
-      {
-       "label": "F1",
-       "ref": "tay_2022",
-       "where": "Clinical Features of GHB Use and Their Management › Chronic Use and Dependence",
-       "quote": "chronic recreational use of GHB can result in the development of tolerance, dependence, and a withdrawal syndrome.",
-       "sha": "ba4cb95d670f2739"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  }
- ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.74,
-   "but": 0.3704,
-   "how1": 0.204,
-   "how2": 0.7632,
-   "how3": 0.4711
-  },
-  "scores_quotes_alone": {
-   "short": 0.6558,
-   "but": 0.1003,
-   "how1": 0.2591,
-   "how2": 0.3591,
-   "how3": 0.5291
-  }
- },
+ "soft": "the writer's reply was not in the form asked for",
  "place": {
   "home": "ghb-gbl",
   "also": [],
