@@ -15,135 +15,125 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-27",
+  "on": "2026-12-02",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "openrouter:openai/gpt-oss-120b",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "reader": "groq:openai/gpt-oss-20b",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemini-3.5-flash-lite"
   },
-  "run": "45957997648",
-  "read_seconds": 26,
+  "run": "46871506405",
+  "read_by": {
+   "gpt-oss-20b": 3,
+   "gemini-3.1-flash-lite": 2,
+   "gemini-3.5-flash-lite": 1
+  },
+  "read_seconds": 62,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 104
+  "seconds": 127
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "no draft passed: broken at try 3: how1: it repeats 8 words of the short answer (“effects were drowsiness headache dizziness and abnormal dreams”): each line of How adds something the short answer does not already say; short: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-120b read from there",
-  "read": "4 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 6 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "reader": "gemini-3.5-flash-lite could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-20b read from there",
+  "read": "3 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 6 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it says “significant”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.06, but 0.78, how2 0.44",
-  "check": "short: NOT accepted: The passages do not say suvorexant can get people high. They also report adverse-event findings and identify somnolence as a risk, so they do not support saying risks are not known from these studies.; but: NOT accepted: it is about something else than the short answer (Sentence 1 directly addresses whether suvorexant can get people high and what its risks are, but its claims are not supported by the passages. Sentence 2 describes the scope of a review and does not limit or cast doubt on sentence 1.); how2: NOT accepted: The passage limits its statement to abrupt discontinuation; the sentence omits that qualifier."
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “It can get people high, but risks are not known from these studies.”: The passages do not say suvorexant can get people high. They also report adverse-event findings and identify somnolence as a risk, so they do not support saying risks are not known from these studies. | the But “",
+  "rules": "broken at try 3: how1: it repeats 8 words of the short answer (“effects were drowsiness headache dizziness and abnormal dreams”): each line of How adds something the short answer does not already say; short: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words",
+  "writer": "try 2: no JSON (how the reply ended: stop; reasoned 0 characters, wrote 1132)"
  },
  "sources": [
   {
    "read": "full",
    "ref": {
-    "id": "xu_2020",
+    "id": "anderson_2016",
     "type": "article-journal",
-    "title": "Suvorexant for the prevention of delirium: A meta-analysis",
+    "title": "Novel class of medications, orexin receptor antagonists, in the treatment of insomnia &ndash; critical appraisal of suvorexant",
     "author": [
      {
-      "family": "Xu",
-      "given": "Shu"
+      "family": "Anderson",
+      "given": "Sarah"
      },
      {
-      "family": "Cui",
-      "given": "Yuanyuan"
-     },
-     {
-      "family": "Shen",
-      "given": "Jinhua"
-     },
-     {
-      "family": "Wang",
-      "given": "Peili"
+      "family": "Norman",
+      "given": "Jessica"
      }
     ],
-    "container-title": "Medicine",
+    "container-title": "Nature and Science of Sleep",
     "issued": {
      "date-parts": [
       [
-       2020
+       2016
       ]
      ]
     },
-    "DOI": "10.1097/md.0000000000021043",
+    "DOI": "10.2147/nss.s76910",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-27",
+     "verified_on": "2026-12-02",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-27"
+      "checked_on": "2026-12-02"
      }
     },
-    "volume": "99",
-    "issue": "30",
-    "number": "e21043",
-    "PMCID": "PMC7386982"
+    "volume": "Volume 8",
+    "page": "239-247",
+    "PMCID": "PMC4948724"
    },
-   "doi": "10.1097/md.0000000000021043",
-   "pmcid": "PMC7386982",
-   "title": "Suvorexant for the prevention of delirium: A meta-analysis",
-   "year": 2020,
-   "journal": "Medicine",
+   "doi": "10.2147/nss.s76910",
+   "pmcid": "PMC4948724",
+   "title": "Novel class of medications, orexin receptor antagonists, in the treatment of insomnia - critical appraisal of suvorexant",
+   "year": 2016,
+   "journal": "Nature and science of sleep",
    "kind": "review",
    "people": true,
-   "near": 0.634,
-   "money": [
-    "The authors report no conflicts of interest in this work."
-   ],
+   "near": 0.676,
+   "money": [],
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "The goal of this study was to perform a meta-analysis to overall estimate the effectiveness of suvorexant in preventing delirium",
-    "text": "meta-analysis of studies on suvorexant in hospitalized patients"
+    "quote": "Dual orexin receptor antagonists represent a new class of medications for the treatment of insomnia, which block the binding of wakefulness-promoting neuropeptides orexin A and orexin B to their respective receptor sites.",
+    "text": "a critical appraisal of the drug suvorexant for insomnia treatment"
    },
    "findings": [
     {
-     "passage": 16,
-     "where": "Results › Efficacy assessments of suvorexant",
-     "quote": "drug-related adverse events (OR, 1.66; 95% CI, 0.62–4.46, P =.319)",
-     "text": "Suvorexant did not significantly change drug‑related adverse events compared with other sleep inducers (OR 1.66, 95% CI 0.62–4.46).",
+     "passage": 11,
+     "where": "Efficacy and tolerability",
+     "quote": "The most common patient-reported adverse effects were somnolence (drowsiness), headache, dizziness, and abnormal dreams.",
+     "text": "The most common adverse effects reported by patients were drowsiness, headache, dizziness, and abnormal dreams.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 20,
-     "where": "Discussion",
-     "quote": "the safety of suvorexant use in clinic remained indefinite by our analysis because only 2 articles recorded the adverse events.",
-     "text": "The safety of suvorexant in clinical use remains indefinite because only two studies reported adverse events.",
+     "passage": 11,
+     "where": "Efficacy and tolerability",
+     "quote": "No significant evidence of rebound insomnia, withdrawal, or morning-after residual effects was detected when patients discontinue suvorexant.",
+     "text": "There was no significant evidence of withdrawal, rebound insomnia, or morning-after residual effects when patients stopped taking suvorexant.",
      "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 5,
-     "where": "Introduction",
-     "quote": "Suvorexant, a novel orexin receptor antagonist, is an officially‑approved agent in Japan and USA for the treatment of insomnia.",
-     "text": "Suvorexant is an officially approved medication for treating insomnia in Japan and the USA.",
-     "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 20,
-     "where": "Discussion",
-     "quote": "First, suvorexant was approved only in a few countries (Japan and USA), which led to all the included studies performed in Japan.",
-     "text": "All included studies were conducted in Japan, limiting generalizability to other countries.",
+     "passage": 41,
+     "where": "Safety considerations › Dosing › Place in therapy",
+     "quote": "more real-world experience is needed with the medication to fully understand its safety and efficacy implications as the patient populations studied in clinical trials of suvorexant have largely been healthy patients with insomnia.",
+     "text": "More real-world experience is required to understand the safety and efficacy of the medication because clinical trials primarily studied healthy patients with insomnia.",
      "id": "L1",
      "second_hand": ""
     }
@@ -153,111 +143,92 @@
   {
    "read": "full",
    "ref": {
-    "id": "kishi_2025",
+    "id": "jiang_2023",
     "type": "article-journal",
-    "title": "Comparative efficacy and safety of daridorexant, lemborexant, and suvorexant for insomnia: A systematic review and network meta-analysis",
+    "title": "Daridorexant for the treatment of insomnia disorder: A systematic review and meta-analysis of randomized controlled trials",
     "author": [
      {
-      "family": "Kishi",
-      "given": "Taro"
+      "family": "Jiang",
+      "given": "Feiyu"
      },
      {
-      "family": "Ikuta",
-      "given": "Toshikazu"
+      "family": "Li",
+      "given": "Hang"
      },
      {
-      "family": "Citrome",
-      "given": "Leslie"
+      "family": "Chen",
+      "given": "Yanting"
      },
      {
-      "family": "Sakuma",
-      "given": "Kenji"
+      "family": "Lu",
+      "given": "Haifeng"
      },
      {
-      "family": "Hatano",
-      "given": "Masakazu"
+      "family": "Ni",
+      "given": "Jianqiang"
      },
      {
-      "family": "Hamanaka",
-      "given": "Shun"
-     },
-     {
-      "family": "Nishii",
-      "given": "Yasufumi"
-     },
-     {
-      "family": "Iwata",
-      "given": "Nakao"
+      "family": "Chen",
+      "given": "Gang"
      }
     ],
-    "container-title": "Translational Psychiatry",
+    "container-title": "Medicine",
     "issued": {
      "date-parts": [
       [
-       2025
+       2023
       ]
      ]
     },
-    "DOI": "10.1038/s41398-025-03439-8",
+    "DOI": "10.1097/md.0000000000032754",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-27",
+     "verified_on": "2026-12-02",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-27"
+      "checked_on": "2026-12-02"
      }
     },
-    "volume": "15",
-    "issue": "1",
-    "number": "211",
-    "PMCID": "PMC12187915"
+    "volume": "102",
+    "issue": "7",
+    "number": "e32754",
+    "PMCID": "PMC9936001"
    },
-   "doi": "10.1038/s41398-025-03439-8",
-   "pmcid": "PMC12187915",
-   "title": "Comparative efficacy and safety of daridorexant, lemborexant, and suvorexant for insomnia: a systematic review and network meta-analysis",
-   "year": 2025,
-   "journal": "Translational psychiatry",
+   "doi": "10.1097/md.0000000000032754",
+   "pmcid": "PMC9936001",
+   "title": "Daridorexant for the treatment of insomnia disorder: A systematic review and meta-analysis of randomized controlled trials",
+   "year": 2023,
+   "journal": "Medicine",
    "kind": "review",
    "people": true,
-   "near": 0.625,
-   "money": [
-    "AcknowledgementsWe would like to thank MARUZEN-YUSHODO Co., Ltd. for the English language editing."
-   ],
+   "near": 0.603,
+   "money": [],
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "In order to appraise the risk‑benefit balance of the three available dual orexin receptor antagonists (DORAs; daridorexant, lemborexant, and suvorexant) for the management of adults with insomnia, we conducted a systematic review and random‑effects model network meta‑analysis.",
-    "text": "systematic review and network meta-analysis of adult insomnia trials"
+    "quote": "Daridorexant is a novel dual orexin receptor antagonist that has shown efficacy as a treatment for insomnia in multiple randomized clinical trials.",
+    "text": "Systematic review and meta‑analysis of randomized controlled trials of a dual orexin receptor antagonist for insomnia"
    },
    "findings": [
     {
-     "passage": 21,
-     "where": "Discussion",
-     "quote": "DORAs represent a new class of hypnotic agents and are not associated with physiological tolerance, withdrawal, or rebound insomnia when abruptly discontinued, nor are they associated with deleterious effects on sleep architecture.",
-     "text": "Suvorexant, as a DORA, is not associated with physiological tolerance, withdrawal, or rebound insomnia when stopped.",
-     "id": "F4",
+     "passage": 25,
+     "where": "4. Discussion",
+     "quote": "In contrast, suvorexant and lemborexant include warnings about dependency.",
+     "text": "Suvorexant and lemborexant carry warnings about potential dependency.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 9,
-     "where": "Materials and methods › Search strategy and inclusion criteria",
-     "quote": "The studies’ inclusion criteria were as follows: (1) double‑blind, randomized, placebo‑controlled trials lasting at least 4 weeks that included DAR, LEM, or SUV; and (2) studies involving adult patients with insomnia (as defined by any recognized diagnostic criteria).",
-     "text": "The analysis only includes double‑blind, randomized, placebo‑controlled trials of at least four weeks in adult insomnia patients.",
-     "id": "L2",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "B"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "abuse potential",
+ "missing": "whether it can produce a high",
  "wanted": [
   {
    "doi": "10.2174/0115748863337982250212111648",
@@ -277,7 +248,7 @@
    "doi": "10.1016/j.clinthera.2016.09.010",
    "apa": "Schroeck, J. L., Ford, J., Conway, E. L., Kurtzhalts, K. E., Gee, M. E., Vollmer, K. A., & Mergenhagen, K. A. (2016). Review of safety and efficacy of sleep medicines in older adults. Clinical Therapeutics, 38(11), 2340–2372. https://doi.org/10.1016/j.clinthera.2016.09.010",
    "near": 0.656,
-   "why": "a review or meta-analysis in people; nearness to the question 0.66; cited 263 times; its full text is not open",
+   "why": "a review or meta-analysis in people; nearness to the question 0.66; cited 270 times; its full text is not open",
    "file": "schroeck_2016_j_clinthera_2016_09_010.pdf"
   }
  ],
@@ -290,6 +261,14 @@
    "why": "passed every gate",
    "short": "Sometimes suvorexant shows more drug-liking at high doses. A review found no significant difference from placebo for sleep hallucinations or paralysis.",
    "complete": false
+  },
+  {
+   "on": "2026-11-27",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -298,24 +277,20 @@
    "read": "full",
    "kind": "review",
    "at": "10.2147/nss.s76910",
-   "kept": 0,
-   "thrown": [
-    {
-     "why": "the reader gave no JSON"
-    }
-   ]
+   "kept": 2,
+   "thrown": []
   },
   {
    "title": "Suvorexant for the prevention of delirium: A meta-analysis",
    "read": "full",
    "kind": "review",
    "at": "10.1097/md.0000000000021043",
-   "kept": 3,
+   "kept": 0,
    "thrown": [
     {
-     "kind": "limit",
-     "text": "The treatment duration was not clearly reported in several studies, creating uncertainty about short‑term versus long‑term effects.",
-     "quote": "Second, the treatment duration was not clearly reported in several studies.",
+     "kind": "text",
+     "text": "Meta‑analysis of suvorexant for delirium prevention in hospitalized patients",
+     "quote": "Suvorexant, a novel orexin receptor antagonist, is an officially‑approved agent in Japan and USA for the treatment of insomnia.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -325,367 +300,275 @@
    "read": "full",
    "kind": "review",
    "at": "10.1038/s41398-025-03439-8",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Different doses of dual orexin receptor antagonists in primary insomnia: a Bayesian network analysis",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3389/fphar.2023.1175372",
+   "kept": 0,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Suvorexant at doses of 40 mg and 80 mg, and daridorexant at 25 mg, showed a significantly higher risk of adverse events compared to a placebo.",
+     "quote": "we combined the data collected from the 11 included trials and found that only suvorexant 40 mg (RR: 1.09, 95% CrI: 1.01–1.17), suvorexant 80 mg (RR: 1.65, 95% CrI: 1.12–2.44) and daridorexant 25 mg (",
+     "why": "it holds an amount or a time between uses"
+    },
+    {
+     "kind": "finding",
+     "text": "A greater incidence of adverse events occurred with increasing doses of suvorexant, with statistically significant differences at doses of 40 mg or higher.",
+     "quote": "compared with the placebo, a greater incidence of AEs was seen with increasing doses of suvorexant; the differences were statistically significant when the doses were greater than or equal to 40 mg.",
+     "why": "it holds an amount or a time between uses"
+    },
+    {
+     "kind": "finding",
+     "text": "In studies with long-term follow-up, suvorexant 40 mg was associated with a higher risk of adverse events compared to a placebo.",
+     "quote": "suvorexant 40 mg was associated with a higher risk of AEs compared to the placebo in studies with a long-term follow-up.",
+     "why": "it holds an amount or a time between uses"
+    }
+   ]
+  },
+  {
+   "title": "Daridorexant, a Recently Approved Dual Orexin Receptor Antagonists (DORA) in Treatment of Insomnia",
+   "read": "full",
+   "kind": "other",
+   "at": "10.1055/s-0043-1770805",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Daridorexant for the treatment of insomnia disorder: A systematic review and meta-analysis of randomized controlled trials",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1097/md.0000000000032754",
    "kept": 1,
    "thrown": [
     {
      "kind": "finding",
-     "text": "Suvorexant carries a risk of somnolence.",
-     "quote": "However, clinicians should be aware that DORAs pose a risk of somnolence.",
+     "text": "Daridorexant did not produce adverse events indicating potential for drug misuse, such as withdrawal symptoms or rebound insomnia.",
+     "quote": "daridorexant did not induce any AEs that suggested drug misuse might have occurred, as evidenced by lack of withdrawal symptoms or rebound insomnia.",
      "why": "the sentence is not carried by its quote and passage"
     },
     {
      "kind": "finding",
-     "text": "Suvorexant is not linked to a higher risk of falls or dizziness.",
-     "quote": "our network meta‑analysis revealed that all DORAs were not associated with an increased risk of falls and dizziness in people with insomnia.",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "finding",
-     "text": "Suvorexant is well tolerated with discontinuation rates similar to placebo.",
-     "quote": "there were no significant differences in all‑cause discontinuation or discontinuation due to adverse events between any active treatments and placebo, it was concluded that these active treatments wer",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "Only the specified dose arms of suvorexant (20 mg/day or 15 mg/day for people under 65) were evaluated.",
-     "quote": "The recommended or approved doses for DORAs varies by country [,, ]. Therefore, this network meta‑analysis included the following treatment arms: DAR 25 mg/day (DAR25), DAR 50 mg/day (DAR50), LEM5, LE",
-     "why": "the sentence is not carried by its quote and passage"
+     "text": "At 50 mg, daridorexant produced less drug‑liking than supratherapeutic doses of suvorexant and zolpidem.",
+     "quote": "A recent study demonstrated that daridorexant at the highest phase‑3 dose of 50 mg showed less dose‑related drug‑liking compared to supratherapeutic doses of suvorexant and zolpidem.",
+     "why": "it holds an amount or a time between uses"
     }
    ]
   }
  ],
  "plan": {
   "short": [
+   "F3",
    "F1",
-   "F4"
+   "F2"
   ],
   "direct": "",
   "but": [
-   "L2"
+   "L1"
   ],
   "how": [
    [
     "DA",
-    "F1"
+    "F1",
+    "F2"
    ],
    [
     "DB",
-    "F4"
+    "F3"
    ]
   ],
-  "unanswered": "abuse potential"
- },
- "dropped": [
-  {
-   "try": 1,
-   "part": "how1",
-   "text": "A meta-analysis of hospitalized patients found no significant change in drug-related adverse events",
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "xu_2020",
-     "where": "Abstract",
-     "quote": "The goal of this study was to perform a meta-analysis to overall estimate the effectiveness of suvorexant in preventing delirium",
-     "sha": "33dade078f537595"
-    },
-    {
-     "label": "F1",
-     "ref": "xu_2020",
-     "where": "Results › Efficacy assessments of suvorexant",
-     "quote": "drug-related adverse events (OR, 1.66; 95% CI, 0.62–4.46, P =.319)",
-     "sha": "21081c3df9acfe60"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it says “significant”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
-  },
-  {
-   "try": 2,
-   "part": "how1",
-   "text": "A meta-analysis of hospitalized patients found no significant change in drug-related adverse events.",
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "xu_2020",
-     "where": "Abstract",
-     "quote": "The goal of this study was to perform a meta-analysis to overall estimate the effectiveness of suvorexant in preventing delirium",
-     "sha": "33dade078f537595"
-    },
-    {
-     "label": "F1",
-     "ref": "xu_2020",
-     "where": "Results › Efficacy assessments of suvorexant",
-     "quote": "drug-related adverse events (OR, 1.66; 95% CI, 0.62–4.46, P =.319)",
-     "sha": "21081c3df9acfe60"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it says “significant”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
-  },
-  {
-   "try": 3,
-   "part": "how1",
-   "text": "A meta-analysis of hospitalized patients found no significant change in drug-related adverse events.",
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "xu_2020",
-     "where": "Abstract",
-     "quote": "The goal of this study was to perform a meta-analysis to overall estimate the effectiveness of suvorexant in preventing delirium",
-     "sha": "33dade078f537595"
-    },
-    {
-     "label": "F1",
-     "ref": "xu_2020",
-     "where": "Results › Efficacy assessments of suvorexant",
-     "quote": "drug-related adverse events (OR, 1.66; 95% CI, 0.62–4.46, P =.319)",
-     "sha": "21081c3df9acfe60"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it says “significant”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
-  },
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "A systematic review of adult insomnia trials found no physiological tolerance or withdrawal.",
-   "rests_on": [
-    {
-     "label": "DB",
-     "ref": "kishi_2025",
-     "where": "Abstract",
-     "quote": "In order to appraise the risk‑benefit balance of the three available dual orexin receptor antagonists (DORAs; daridorexant, lemborexant, and suvorexant) for the management of adults with insomnia, we conducted a systematic review and random‑effects model network meta‑analysis.",
-     "sha": "cfbb1bbc8633565e"
-    },
-    {
-     "label": "F4",
-     "ref": "kishi_2025",
-     "where": "Discussion",
-     "quote": "DORAs represent a new class of hypnotic agents and are not associated with physiological tolerance, withdrawal, or rebound insomnia when abruptly discontinued, nor are they associated with deleterious effects on sleep architecture.",
-     "sha": "6e4fb025be7894a9"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The passage limits its statement to abrupt discontinuation; the sentence omits that qualifier."
-  }
- ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.0617,
-   "but": 0.7834,
-   "how2": 0.4364
-  },
-  "scores_quotes_alone": {
-   "short": 0.0166,
-   "but": 0.4421,
-   "how2": 0.5076
-  }
+  "unanswered": "whether it can produce a high"
  },
  "tries": [
   {
    "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "It can get you high, but risks are not known",
+     "text": "Suvorexant carries a warning about dependency. The most common side effects were drowsiness, headache, dizziness, and abnormal dreams.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "xu_2020",
-       "where": "Results › Efficacy assessments of suvorexant",
-       "quote": "drug-related adverse events (OR, 1.66; 95% CI, 0.62–4.46, P =.319)",
-       "sha": "21081c3df9acfe60"
+       "label": "F3",
+       "ref": "jiang_2023",
+       "where": "4. Discussion",
+       "quote": "In contrast, suvorexant and lemborexant include warnings about dependency.",
+       "sha": "b7813332bf641730"
       },
       {
-       "label": "F4",
-       "ref": "kishi_2025",
-       "where": "Discussion",
-       "quote": "DORAs represent a new class of hypnotic agents and are not associated with physiological tolerance, withdrawal, or rebound insomnia when abruptly discontinued, nor are they associated with deleterious effects on sleep architecture.",
-       "sha": "6e4fb025be7894a9"
+       "label": "F1",
+       "ref": "anderson_2016",
+       "where": "Efficacy and tolerability",
+       "quote": "The most common patient-reported adverse effects were somnolence (drowsiness), headache, dizziness, and abnormal dreams.",
+       "sha": "aac2518f9b0f2b7c"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not say suvorexant can get you high. They do identify somnolence as a risk, so “risks are not known” is also too broad."
+     "by": "a rule",
+     "said": "a rule: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words"
     },
     {
      "part": "but",
-     "text": "Only includes adult insomnia patients in double-blind trials",
+     "text": "Clinical trials mostly studied healthy people with insomnia, so real-world safety is not fully known.",
      "rests_on": [
       {
-       "label": "L2",
-       "ref": "kishi_2025",
-       "where": "Materials and methods › Search strategy and inclusion criteria",
-       "quote": "The studies’ inclusion criteria were as follows: (1) double‑blind, randomized, placebo‑controlled trials lasting at least 4 weeks that included DAR, LEM, or SUV; and (2) studies involving adult patients with insomnia (as defined by any recognized diagnostic criteria).",
-       "sha": "1e18a5912ef6cfc6"
+       "label": "L1",
+       "ref": "anderson_2016",
+       "where": "Safety considerations › Dosing › Place in therapy",
+       "quote": "more real-world experience is needed with the medication to fully understand its safety and efficacy implications as the patient populations studied in clinical trials of suvorexant have largely been healthy patients with insomnia.",
+       "sha": "f93093d2926bea89"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 directly addresses whether the medicine can get you high and what its risks are, but the passages do not support its answer. Sentence 2 describes the review’s trial-inclusion criteria; it does not qualify the claim about getting )"
+     "ok": true
     },
     {
-     "part": "how2",
-     "text": "A systematic review of adult insomnia trials found no physiological tolerance or withdrawal",
+     "part": "how1",
+     "text": "In patients taking suvorexant, the most common reported effects were drowsiness, headache, dizziness, and abnormal dreams.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "kishi_2025",
+       "label": "DA",
+       "ref": "anderson_2016",
        "where": "Abstract",
-       "quote": "In order to appraise the risk‑benefit balance of the three available dual orexin receptor antagonists (DORAs; daridorexant, lemborexant, and suvorexant) for the management of adults with insomnia, we conducted a systematic review and random‑effects model network meta‑analysis.",
-       "sha": "cfbb1bbc8633565e"
+       "quote": "Dual orexin receptor antagonists represent a new class of medications for the treatment of insomnia, which block the binding of wakefulness-promoting neuropeptides orexin A and orexin B to their respective receptor sites.",
+       "sha": "7d6b6ebf3b988f28"
       },
-      {
-       "label": "F4",
-       "ref": "kishi_2025",
-       "where": "Discussion",
-       "quote": "DORAs represent a new class of hypnotic agents and are not associated with physiological tolerance, withdrawal, or rebound insomnia when abruptly discontinued, nor are they associated with deleterious effects on sleep architecture.",
-       "sha": "6e4fb025be7894a9"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage limits the claim to when DORAs are abruptly discontinued; the sentence leaves out that condition."
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "It can cause somnolence, but getting high is not known.",
-     "rests_on": [
       {
        "label": "F1",
-       "ref": "xu_2020",
-       "where": "Results › Efficacy assessments of suvorexant",
-       "quote": "drug-related adverse events (OR, 1.66; 95% CI, 0.62–4.46, P =.319)",
-       "sha": "21081c3df9acfe60"
-      },
-      {
-       "label": "F4",
-       "ref": "kishi_2025",
-       "where": "Discussion",
-       "quote": "DORAs represent a new class of hypnotic agents and are not associated with physiological tolerance, withdrawal, or rebound insomnia when abruptly discontinued, nor are they associated with deleterious effects on sleep architecture.",
-       "sha": "6e4fb025be7894a9"
+       "ref": "anderson_2016",
+       "where": "Efficacy and tolerability",
+       "quote": "The most common patient-reported adverse effects were somnolence (drowsiness), headache, dizziness, and abnormal dreams.",
+       "sha": "aac2518f9b0f2b7c"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passages say DORAs pose a risk of somnolence, but they do not say whether getting high is known or unknown."
-    },
-    {
-     "part": "but",
-     "text": "The analysis only includes adult insomnia patients in double-blind trials.",
-     "rests_on": [
-      {
-       "label": "L2",
-       "ref": "kishi_2025",
-       "where": "Materials and methods › Search strategy and inclusion criteria",
-       "quote": "The studies’ inclusion criteria were as follows: (1) double‑blind, randomized, placebo‑controlled trials lasting at least 4 weeks that included DAR, LEM, or SUV; and (2) studies involving adult patients with insomnia (as defined by any recognized diagnostic criteria).",
-       "sha": "1e18a5912ef6cfc6"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 directly addresses getting high and a risk. Sentence 2 describes the review’s inclusion criteria, not a limit or doubt about sentence 1.)"
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 8 words of the short answer (“effects were drowsiness headache dizziness and abnormal dreams”): each line of How adds"
     },
     {
      "part": "how2",
-     "text": "A systematic review of adult insomnia trials found suvorexant is not associated with physiological tolerance or withdrawal.",
+     "text": "Suvorexant and lemborexant include warnings about dependency, unlike some other sleep medicines.",
      "rests_on": [
       {
        "label": "DB",
-       "ref": "kishi_2025",
+       "ref": "jiang_2023",
        "where": "Abstract",
-       "quote": "In order to appraise the risk‑benefit balance of the three available dual orexin receptor antagonists (DORAs; daridorexant, lemborexant, and suvorexant) for the management of adults with insomnia, we conducted a systematic review and random‑effects model network meta‑analysis.",
-       "sha": "cfbb1bbc8633565e"
+       "quote": "Daridorexant is a novel dual orexin receptor antagonist that has shown efficacy as a treatment for insomnia in multiple randomized clinical trials.",
+       "sha": "010a69fe4da32a1b"
       },
       {
-       "label": "F4",
-       "ref": "kishi_2025",
-       "where": "Discussion",
-       "quote": "DORAs represent a new class of hypnotic agents and are not associated with physiological tolerance, withdrawal, or rebound insomnia when abruptly discontinued, nor are they associated with deleterious effects on sleep architecture.",
-       "sha": "6e4fb025be7894a9"
+       "label": "F3",
+       "ref": "jiang_2023",
+       "where": "4. Discussion",
+       "quote": "In contrast, suvorexant and lemborexant include warnings about dependency.",
+       "sha": "b7813332bf641730"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage makes this claim about DORAs as a class and qualifies it with “when abruptly discontinued”; the sentence states it about suvorexant without that qualification."
+     "ok": true
     }
    ]
   },
   {
    "try": 3,
-   "why": "the last draft: no answer",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "It can get people high, but risks are not known from these studies.",
+     "text": "Suvorexant carries a warning about dependency. The most common side effects were drowsiness, headache, dizziness, and abnormal dreams.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "xu_2020",
-       "where": "Results › Efficacy assessments of suvorexant",
-       "quote": "drug-related adverse events (OR, 1.66; 95% CI, 0.62–4.46, P =.319)",
-       "sha": "21081c3df9acfe60"
+       "label": "F3",
+       "ref": "jiang_2023",
+       "where": "4. Discussion",
+       "quote": "In contrast, suvorexant and lemborexant include warnings about dependency.",
+       "sha": "b7813332bf641730"
       },
       {
-       "label": "F4",
-       "ref": "kishi_2025",
-       "where": "Discussion",
-       "quote": "DORAs represent a new class of hypnotic agents and are not associated with physiological tolerance, withdrawal, or rebound insomnia when abruptly discontinued, nor are they associated with deleterious effects on sleep architecture.",
-       "sha": "6e4fb025be7894a9"
+       "label": "F1",
+       "ref": "anderson_2016",
+       "where": "Efficacy and tolerability",
+       "quote": "The most common patient-reported adverse effects were somnolence (drowsiness), headache, dizziness, and abnormal dreams.",
+       "sha": "aac2518f9b0f2b7c"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not say suvorexant can get people high. They also report adverse-event findings and identify somnolence as a risk, so they do not support saying risks are not known from these studies."
+     "by": "a rule",
+     "said": "a rule: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words"
     },
     {
      "part": "but",
-     "text": "The analysis only includes adult insomnia patients in double-blind trials.",
+     "text": "Clinical trials mostly studied healthy people with insomnia, so more real-world experience is needed to fully understand safety.",
      "rests_on": [
       {
-       "label": "L2",
-       "ref": "kishi_2025",
-       "where": "Materials and methods › Search strategy and inclusion criteria",
-       "quote": "The studies’ inclusion criteria were as follows: (1) double‑blind, randomized, placebo‑controlled trials lasting at least 4 weeks that included DAR, LEM, or SUV; and (2) studies involving adult patients with insomnia (as defined by any recognized diagnostic criteria).",
-       "sha": "1e18a5912ef6cfc6"
+       "label": "L1",
+       "ref": "anderson_2016",
+       "where": "Safety considerations › Dosing › Place in therapy",
+       "quote": "more real-world experience is needed with the medication to fully understand its safety and efficacy implications as the patient populations studied in clinical trials of suvorexant have largely been healthy patients with insomnia.",
+       "sha": "f93093d2926bea89"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "In clinical trials, the most common patient-reported adverse effects were drowsiness, headache, dizziness, and abnormal dreams.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "anderson_2016",
+       "where": "Abstract",
+       "quote": "Dual orexin receptor antagonists represent a new class of medications for the treatment of insomnia, which block the binding of wakefulness-promoting neuropeptides orexin A and orexin B to their respective receptor sites.",
+       "sha": "7d6b6ebf3b988f28"
+      },
+      {
+       "label": "F1",
+       "ref": "anderson_2016",
+       "where": "Efficacy and tolerability",
+       "quote": "The most common patient-reported adverse effects were somnolence (drowsiness), headache, dizziness, and abnormal dreams.",
+       "sha": "aac2518f9b0f2b7c"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 directly addresses whether suvorexant can get people high and what its risks are, but its claims are not supported by the passages. Sentence 2 describes the scope of a review and does not limit or cast doubt on sentence 1.)"
+     "by": "a rule",
+     "said": "a rule: it repeats 8 words of the short answer (“effects were drowsiness headache dizziness and abnormal dreams”): each line of How adds something the short answer does not already say"
     },
     {
      "part": "how2",
-     "text": "A systematic review of adult insomnia trials found no physiological tolerance or withdrawal.",
+     "text": "No significant evidence of withdrawal, rebound insomnia, or morning-after residual effects was found when patients stopped taking suvorexant.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "anderson_2016",
+       "where": "Efficacy and tolerability",
+       "quote": "No significant evidence of rebound insomnia, withdrawal, or morning-after residual effects was detected when patients discontinue suvorexant.",
+       "sha": "aac2518f9b0f2b7c"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Suvorexant and lemborexant include warnings about dependency, unlike daridorexant.",
      "rests_on": [
       {
        "label": "DB",
-       "ref": "kishi_2025",
+       "ref": "jiang_2023",
        "where": "Abstract",
-       "quote": "In order to appraise the risk‑benefit balance of the three available dual orexin receptor antagonists (DORAs; daridorexant, lemborexant, and suvorexant) for the management of adults with insomnia, we conducted a systematic review and random‑effects model network meta‑analysis.",
-       "sha": "cfbb1bbc8633565e"
+       "quote": "Daridorexant is a novel dual orexin receptor antagonist that has shown efficacy as a treatment for insomnia in multiple randomized clinical trials.",
+       "sha": "010a69fe4da32a1b"
       },
       {
-       "label": "F4",
-       "ref": "kishi_2025",
-       "where": "Discussion",
-       "quote": "DORAs represent a new class of hypnotic agents and are not associated with physiological tolerance, withdrawal, or rebound insomnia when abruptly discontinued, nor are they associated with deleterious effects on sleep architecture.",
-       "sha": "6e4fb025be7894a9"
+       "label": "F3",
+       "ref": "jiang_2023",
+       "where": "4. Discussion",
+       "quote": "In contrast, suvorexant and lemborexant include warnings about dependency.",
+       "sha": "b7813332bf641730"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage limits its statement to abrupt discontinuation; the sentence omits that qualifier."
+     "ok": true
     }
    ]
   }
