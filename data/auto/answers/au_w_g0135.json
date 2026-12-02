@@ -15,44 +15,221 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-25",
+  "on": "2026-12-02",
   "models": {
-   "reader": "gemini:gemini-3.1-flash-lite",
-   "writer": "gemini:gemma-4-26b-a4b-it",
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
    "checker": "groq:openai/gpt-oss-120b",
-   "planner": "gemini:gemma-4-31b-it",
+   "planner": "groq:openai/gpt-oss-120b",
    "also1": "gemini:gemini-3.5-flash-lite",
    "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "45616592724",
+  "run": "46935341192",
   "read_by": {
-   "gemini-3.1-flash-lite": 2,
-   "gemini-3.5-flash-lite": 1
+   "gemini-3.5-flash-lite": 9,
+   "gemini-3.1-flash-lite": 1
   },
-  "read_seconds": 100,
+  "read_seconds": 84,
   "from": {
-   "papers": 0,
+   "papers": 2,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 100
+  "seconds": 273
  },
  "status": "none",
- "why": "no source that can be read gave a finding for this question (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
+ "why": "the answer was not accepted: a further reader (gemini-3.5-flash-lite) did not accept it: The passages do not state that PMA and PMMA drugs are found in urine using LC-QTOF/MS tests as a general fact; one passage discusses PMMA bone cement, while the other states that new psychoactive substances like PMMA and PMA can be detected",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
-  "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "read": "4 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.62, but 0.24, how1 0.98, how2 0.80",
+  "check": "short: NOT accepted: a further reader (gemini-3.5-flash-lite) did not accept it: The passages do not state that PMA and PMMA drugs are found in urine using LC-QTOF/MS tests as a general fact; one passage discusses PMMA bone cement, while the other states that new psychoactive substances like PMMA and PMA can be detected; but: accepted; how1: accepted; how2: accepted",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 3 of 4"
  },
- "sources": [],
+ "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "anon_2025",
+    "type": "article-journal",
+    "title": "Clinical profile and drugs of abuse identified among people who use drugs admitted to a tertiary hospital in the Philippines using a validated LC-QTOF/MS method",
+    "author": [
+     {
+      "literal": "University of the Philippines Manila"
+     }
+    ],
+    "container-title": "Acta Medica Philippina",
+    "issued": {
+     "date-parts": [
+      [
+       2025
+      ]
+     ]
+    },
+    "DOI": "10.47895/amp.v59i13.11794",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-02",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-02"
+     }
+    },
+    "PMCID": "PMC12521991"
+   },
+   "doi": "10.47895/amp.v59i13.11794",
+   "pmcid": "PMC12521991",
+   "title": "Clinical Profile and Drugs of Abuse Identified among People who Use Drugs Admitted to a Tertiary Hospital in the Philippines using a Validated LC-QTOF/MS Method",
+   "year": 2025,
+   "journal": "Acta medica Philippina",
+   "kind": "other",
+   "people": true,
+   "near": 0.575,
+   "money": [
+    "AcknowledgmentsThe authors extend gratitude to the UP College of Pharmacy, UP College of Medicine, UP-PGH National Poison Management and Control Center, and other government agencies for all the assistance provided. Utmost gratitude is also due to the Clinical Toxicology and Environmental Biomonitoring Laboratory of the University of California San Francisco for the capacity building on methods development and methods transfer to UP DARL. The authors would also like to acknowledge the consultants and fellows of UPPGH NPMCC for their time and expertise in the various aspects of the study and also all the study participants who consented to be included in this study."
+   ],
+   "design": {
+    "passage": 2,
+    "where": "Abstract",
+    "quote": "The objective of this study was to describe the demographic, clinical, and drug use profiles of substance users admitted to the UP-PGH and referred to the NPMCC for drug testing.",
+    "text": "A study describing substance users admitted to a hospital and referred for drug testing"
+   },
+   "findings": [
+    {
+     "passage": 37,
+     "where": "CONCLUSION",
+     "quote": "New psychoactive substances like PMMA, MDA, MDEA, PMA, MDPV, butylone, cathinone, methoxetamine can also be detected in urine samples when LC-QTOF/MS analysis is utilized.",
+     "text": "New psychoactive substances like PMA and PMMA can be detected in urine samples when LC-QTOF/MS analysis is utilized.",
+     "id": "F1",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "shridhar_2016",
+    "type": "article-journal",
+    "title": "A review of PMMA bone cement and intra-cardiac embolism",
+    "author": [
+     {
+      "family": "Shridhar",
+      "given": "Puneeth"
+     },
+     {
+      "family": "Chen",
+      "given": "Yanfei"
+     },
+     {
+      "family": "Khalil",
+      "given": "Ramzi"
+     },
+     {
+      "family": "Plakseychuk",
+      "given": "Anton"
+     },
+     {
+      "family": "Cho",
+      "given": "Sung"
+     },
+     {
+      "family": "Tillman",
+      "given": "Bryan"
+     },
+     {
+      "family": "Kumta",
+      "given": "Prashant"
+     },
+     {
+      "family": "Chun",
+      "given": "YoungJae"
+     }
+    ],
+    "container-title": "Materials",
+    "issued": {
+     "date-parts": [
+      [
+       2016
+      ]
+     ]
+    },
+    "DOI": "10.3390/ma9100821",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-02",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-02"
+     }
+    },
+    "volume": "9",
+    "issue": "10",
+    "number": "821",
+    "PMCID": "PMC5456584"
+   },
+   "doi": "10.3390/ma9100821",
+   "pmcid": "PMC5456584",
+   "title": "A Review of PMMA Bone Cement and Intra-Cardiac Embolism",
+   "year": 2016,
+   "journal": "Materials (Basel, Switzerland)",
+   "kind": "review",
+   "people": false,
+   "near": 0.467,
+   "money": [
+    "The authors declare no conflict of interest."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "The following review considers the main effects of PMMA bone cement on the heart, and the extent of influence of the materials on cardiac embolism.",
+    "text": "A review of PMMA bone cement and cardiac complications"
+   },
+   "findings": [
+    {
+     "passage": 3,
+     "where": "1. Introduction",
+     "quote": "PMMA is an inert material which is not reabsorbed in the human body.",
+     "text": "PMMA is an inert material which is not reabsorbed in the human body.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 3,
+     "where": "1. Introduction",
+     "quote": "The polymer achieves 90% of its ultimate strength within one hour of injection.",
+     "text": "The polymer achieves 90% of its ultimate strength within one hour of injection.",
+     "id": "F3",
+     "second_hand": ""
+    },
+    {
+     "passage": 17,
+     "where": "2. Cement Leakage › 2.4. Intra-Cardiac Embolism Leading to Cardiovascular Deterioration",
+     "quote": "Intra-cardiac embolism (ICE) secondary to PMMA leakage could be an incidental finding or it may appear during the procedure, immediately following the procedure, during hospital recovery, or even manifest as a long term complication (ranging from days to years)",
+     "text": "Intra-cardiac embolism secondary to PMMA leakage can be an incidental finding, appear during the procedure, immediately following the procedure, during hospital recovery, or manifest as a long term complication ranging from days to years.",
+     "id": "F4",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "B"
+  }
+ ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "how long PMA remains in the body",
  "wanted": [
   {
    "doi": "10.1016/j.mimet.2011.09.007",
@@ -64,7 +241,7 @@
   {
    "doi": "10.1097/brs.0b013e31814b84ba",
    "apa": "Abdul-Jalil, Y., Bartels, J., Alberti, O., & Becker, R. (2007). Delayed presentation of pulmonary polymethylmethacrylate emboli after percutaneous vertebroplasty. Spine, 32(20), E589–E593. https://doi.org/10.1097/brs.0b013e31814b84ba",
-   "near": 0.508,
+   "near": 0.507,
    "why": "a review or meta-analysis in people; nearness to the question 0.51; cited 45 times; its full text is not open",
    "file": "abduljalil_2007_brs_0b013e31814b84ba.pdf"
   },
@@ -77,7 +254,16 @@
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-25",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "Peri-ictal imaging abnormalities in non-convulsive status epilepticus: A systematic review and meta-analysis comparing magnetic resonance imaging and computed tomography perfusion",
@@ -85,8 +271,7 @@
    "kind": "review",
    "at": "10.1111/epi.18604",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
   },
   {
    "title": "Prosthodontic Applications of Polymethyl Methacrylate (PMMA): An Update",
@@ -111,9 +296,404 @@
    "at": "10.3390/ma13132894",
    "kept": 0,
    "thrown": []
+  },
+  {
+   "title": "Advances and Challenges in Viability Detection of Foodborne Pathogens",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3389/fmicb.2016.01833",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Clinical Profile and Drugs of Abuse Identified among People who Use Drugs Admitted to a Tertiary Hospital in the Philippines using a Validated LC-QTOF/MS Method",
+   "read": "full",
+   "kind": "other",
+   "at": "10.47895/amp.v59i13.11794",
+   "kept": 1,
+   "thrown": []
+  },
+  {
+   "title": "Is Poly(methyl methacrylate) (PMMA) a Suitable Substrate for ALD?: A Review",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3390/polym13081346",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Polymethyl Methacrylate (PMMA) Cement as an Interbody Spacer in Pyogenic Spondylodiscitis: Results of a Scoping Review",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1177/21925682261485875",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "A Review of PMMA Bone Cement and Intra-Cardiac Embolism",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3390/ma9100821",
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "There is also some unknown long-term result in the osteoporotic spine.",
+     "why": "no sentence"
+    }
+   ]
+  },
+  {
+   "title": "PMA and PMMA",
+   "read": "page",
+   "kind": "official",
+   "at": "https://adf.org.au/drug-facts/pma-and-pmma/",
+   "kept": 0,
+   "thrown": []
   }
  ],
- "soft": "a source could not be fetched",
+ "plan": {
+  "short": [
+   "F2",
+   "F1"
+  ],
+  "direct": "",
+  "but": [
+   "F1"
+  ],
+  "how": [
+   [
+    "DB",
+    "F2",
+    "F4"
+   ],
+   [
+    "DA",
+    "F1"
+   ]
+  ],
+  "unanswered": "how long PMA remains in the body"
+ },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.6242,
+   "but": 0.2391,
+   "how1": 0.9804,
+   "how2": 0.7977
+  },
+  "scores_quotes_alone": {
+   "short": 0.7476,
+   "but": 0.0177,
+   "how1": 0.9555,
+   "how2": 0.9594
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "PMMA bone cement is not reabsorbed by the body. PMA and PMMA drugs can be found in urine using a specific lab test.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "shridhar_2016",
+       "where": "1. Introduction",
+       "quote": "PMMA is an inert material which is not reabsorbed in the human body.",
+       "sha": "ed0f81cc6cc0ea92"
+      },
+      {
+       "label": "F1",
+       "ref": "anon_2025",
+       "where": "CONCLUSION",
+       "quote": "New psychoactive substances like PMMA, MDA, MDEA, PMA, MDPV, butylone, cathinone, methoxetamine can also be detected in urine samples when LC-QTOF/MS analysis is utilized.",
+       "sha": "e22c0f8fd9e8c0eb"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "The urine test finding comes from a single study of people admitted to a hospital in the Philippines.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "anon_2025",
+       "where": "CONCLUSION",
+       "quote": "New psychoactive substances like PMMA, MDA, MDEA, PMA, MDPV, butylone, cathinone, methoxetamine can also be detected in urine samples when LC-QTOF/MS analysis is utilized.",
+       "sha": "e22c0f8fd9e8c0eb"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Passages do not state that the finding comes from a single study; the claim of \"single study\" is not in the source."
+    },
+    {
+     "part": "how1",
+     "text": "PMMA bone cement is an inert material that the human body does not reabsorb.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "shridhar_2016",
+       "where": "Abstract",
+       "quote": "The following review considers the main effects of PMMA bone cement on the heart, and the extent of influence of the materials on cardiac embolism.",
+       "sha": "fb008ec4de5a1d4c"
+      },
+      {
+       "label": "F2",
+       "ref": "shridhar_2016",
+       "where": "1. Introduction",
+       "quote": "PMMA is an inert material which is not reabsorbed in the human body.",
+       "sha": "ed0f81cc6cc0ea92"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "In people who had PMMA bone cement, heart blockages from leakage can appear days to years later.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "shridhar_2016",
+       "where": "Abstract",
+       "quote": "The following review considers the main effects of PMMA bone cement on the heart, and the extent of influence of the materials on cardiac embolism.",
+       "sha": "fb008ec4de5a1d4c"
+      },
+      {
+       "label": "F4",
+       "ref": "shridhar_2016",
+       "where": "2. Cement Leakage › 2.4. Intra-Cardiac Embolism Leading to Cardiovascular Deterioration",
+       "quote": "Intra-cardiac embolism (ICE) secondary to PMMA leakage could be an incidental finding or it may appear during the procedure, immediately following the procedure, during hospital recovery, or even manifest as a long term complication (ranging from days to years)",
+       "sha": "1ab5bc317548ed85"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Passages mention intra‑cardiac embolism occurring days to years later, but do not mention \"heart blockages\" from leakage."
+    },
+    {
+     "part": "how3",
+     "text": "In people admitted to a hospital in the Philippines, PMA and PMMA were detected in urine samples.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "anon_2025",
+       "where": "Abstract",
+       "quote": "The objective of this study was to describe the demographic, clinical, and drug use profiles of substance users admitted to the UP-PGH and referred to the NPMCC for drug testing.",
+       "sha": "56af48ca295bf33d"
+      },
+      {
+       "label": "F1",
+       "ref": "anon_2025",
+       "where": "CONCLUSION",
+       "quote": "New psychoactive substances like PMMA, MDA, MDEA, PMA, MDPV, butylone, cathinone, methoxetamine can also be detected in urine samples when LC-QTOF/MS analysis is utilized.",
+       "sha": "e22c0f8fd9e8c0eb"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "PMMA bone cement is not reabsorbed by the body. PMA and PMMA drugs can be found in urine using LC-QTOF/MS tests.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "shridhar_2016",
+       "where": "1. Introduction",
+       "quote": "PMMA is an inert material which is not reabsorbed in the human body.",
+       "sha": "ed0f81cc6cc0ea92"
+      },
+      {
+       "label": "F1",
+       "ref": "anon_2025",
+       "where": "CONCLUSION",
+       "quote": "New psychoactive substances like PMMA, MDA, MDEA, PMA, MDPV, butylone, cathinone, methoxetamine can also be detected in urine samples when LC-QTOF/MS analysis is utilized.",
+       "sha": "e22c0f8fd9e8c0eb"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it does not answer the question itself"
+    },
+    {
+     "part": "but",
+     "text": "Detection of PMA and PMMA in urine was reported in people admitted to a hospital for drug testing.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "anon_2025",
+       "where": "CONCLUSION",
+       "quote": "New psychoactive substances like PMMA, MDA, MDEA, PMA, MDPV, butylone, cathinone, methoxetamine can also be detected in urine samples when LC-QTOF/MS analysis is utilized.",
+       "sha": "e22c0f8fd9e8c0eb"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer"
+    },
+    {
+     "part": "how1",
+     "text": "PMMA bone cement is an inert material that is not reabsorbed in the human body.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "shridhar_2016",
+       "where": "Abstract",
+       "quote": "The following review considers the main effects of PMMA bone cement on the heart, and the extent of influence of the materials on cardiac embolism.",
+       "sha": "fb008ec4de5a1d4c"
+      },
+      {
+       "label": "F2",
+       "ref": "shridhar_2016",
+       "where": "1. Introduction",
+       "quote": "PMMA is an inert material which is not reabsorbed in the human body.",
+       "sha": "ed0f81cc6cc0ea92"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "In people admitted to a hospital, PMA and PMMA were detected in urine samples using LC-QTOF/MS analysis.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "anon_2025",
+       "where": "Abstract",
+       "quote": "The objective of this study was to describe the demographic, clinical, and drug use profiles of substance users admitted to the UP-PGH and referred to the NPMCC for drug testing.",
+       "sha": "56af48ca295bf33d"
+      },
+      {
+       "label": "F1",
+       "ref": "anon_2025",
+       "where": "CONCLUSION",
+       "quote": "New psychoactive substances like PMMA, MDA, MDEA, PMA, MDPV, butylone, cathinone, methoxetamine can also be detected in urine samples when LC-QTOF/MS analysis is utilized.",
+       "sha": "e22c0f8fd9e8c0eb"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "PMMA bone cement is not reabsorbed by the body. PMA and PMMA drugs can be found in urine using LC-QTOF/MS tests.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "shridhar_2016",
+       "where": "1. Introduction",
+       "quote": "PMMA is an inert material which is not reabsorbed in the human body.",
+       "sha": "ed0f81cc6cc0ea92"
+      },
+      {
+       "label": "F1",
+       "ref": "anon_2025",
+       "where": "CONCLUSION",
+       "quote": "New psychoactive substances like PMMA, MDA, MDEA, PMA, MDPV, butylone, cathinone, methoxetamine can also be detected in urine samples when LC-QTOF/MS analysis is utilized.",
+       "sha": "e22c0f8fd9e8c0eb"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passages do not state that PMA and PMMA drugs are found in urine using LC-QTOF/MS tests as a general fact; one passage discusses PMMA bone cement, while the other states that new psychoactive substances like PMMA and PMA can be detected"
+    },
+    {
+     "part": "but",
+     "text": "The urine detection finding comes from a single study of people admitted to a hospital in the Philippines.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "anon_2025",
+       "where": "CONCLUSION",
+       "quote": "New psychoactive substances like PMMA, MDA, MDEA, PMA, MDPV, butylone, cathinone, methoxetamine can also be detected in urine samples when LC-QTOF/MS analysis is utilized.",
+       "sha": "e22c0f8fd9e8c0eb"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "PMMA bone cement is an inert material that the human body does not reabsorb.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "shridhar_2016",
+       "where": "Abstract",
+       "quote": "The following review considers the main effects of PMMA bone cement on the heart, and the extent of influence of the materials on cardiac embolism.",
+       "sha": "fb008ec4de5a1d4c"
+      },
+      {
+       "label": "F2",
+       "ref": "shridhar_2016",
+       "where": "1. Introduction",
+       "quote": "PMMA is an inert material which is not reabsorbed in the human body.",
+       "sha": "ed0f81cc6cc0ea92"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "In people admitted to a hospital in the Philippines, PMA and PMMA were detected in urine samples using LC-QTOF/MS analysis.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "anon_2025",
+       "where": "Abstract",
+       "quote": "The objective of this study was to describe the demographic, clinical, and drug use profiles of substance users admitted to the UP-PGH and referred to the NPMCC for drug testing.",
+       "sha": "56af48ca295bf33d"
+      },
+      {
+       "label": "F1",
+       "ref": "anon_2025",
+       "where": "CONCLUSION",
+       "quote": "New psychoactive substances like PMMA, MDA, MDEA, PMA, MDPV, butylone, cathinone, methoxetamine can also be detected in urine samples when LC-QTOF/MS analysis is utilized.",
+       "sha": "e22c0f8fd9e8c0eb"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    false,
+    "The passages do not state that PMA and PMMA drugs are found in urine using LC-QTOF/MS tests as a general fact; one passage discusses PMMA bone cement, while the other states that new psychoactive substances like PMMA and PMA can be detected"
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    true,
+    ""
+   ],
+   "how2": [
+    true,
+    ""
+   ]
+  }
+ },
  "place": {
   "home": "new:PMA and PMMA",
   "also": [],
