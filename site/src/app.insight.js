@@ -2321,8 +2321,10 @@ const FIND_STOP = new Set(("what when where which while with would could should 
 const FIND_PHRASES = [
   [/\bheart\s+attacks?\b/, "myocardial infarction|heart attack"],
   [/\b(?:teeth|tooth)\s+grind\w*|\bgrind\w*\s+(?:(?:your|my|their|his|her|the|of)\s+)?teeth\b|\bjaws?\s+clench\w*|\bclench\w*\s+(?:(?:your|my|their|his|her|the)\s+)?(?:jaws?|teeth)\b|\bbruxism\b/, "bruxism|teeth grinding|jaw clenching"],
-  [/\bvisual\s+hallucinations?\b/, "visual hallucinations|visual distortions"],
-  [/\bauditory\s+hallucinations?\b|\bhear(?:ing)?\s+voices\b/, "auditory hallucinations|hearing voices"],
+  // (the kind of hallucination with the word itself: papers on a drug's hallucinations rarely name only one sense in a row ("Ketamine-induced hallucinations"); the
+  // phrase alone found papers that report them among side effects, and the model reading the list keeps those out)
+  [/\bvisual\s+hallucinations?\b/, "visual hallucinations|hallucinations|visual distortions"],
+  [/\bauditory\s+hallucinations?\b|\bhear(?:ing)?\s+voices\b/, "auditory hallucinations|hallucinations|hearing voices"],
   [/\bbrain\s+damage\b|\bdamag\w*\s+(?:(?:your|my|the|their|his|her)\s+)?brains?\b/, "brain damage|neurotoxicity"],   // (not "brain injury": trial 0049 found traumatic brain injury)
   [/\bliver\s+damage\b|\bdamag\w*\s+(?:(?:your|my|the|their|his|her)\s+)?liver\b/, "liver injury|hepatotoxicity|liver damage"],
   [/\bkidney\s+damage\b|\bdamag\w*\s+(?:(?:your|my|the|their|his|her)\s+)?kidneys?\b/, "kidney injury|nephrotoxicity|kidney damage"],
