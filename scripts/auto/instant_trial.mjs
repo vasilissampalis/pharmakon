@@ -188,14 +188,14 @@ for (const f of files) {
   if (req && req.mode === "ahead") { await runAhead(req, f); continue; }
   const items = [];
   for (const q of Array.isArray(req.questions) ? req.questions.slice(0, 60) : []) {
-    asked = []; const body = JSON.stringify(Object.assign({ names: q.names, words: q.words }, Array.isArray(q.also) && q.also.length ? { also: q.also } : {}, q.def ? { def: 1 } : {}, q.t ? { t: 1 } : {})), rf = readFind(JSON.parse(body));   // (t: titles only, as the page asks for a question about pregnancy or children or one that names no single drug)
+    asked = []; const body = JSON.stringify(Object.assign({ names: q.names, words: q.words }, Array.isArray(q.also) && q.also.length ? { also: q.also } : {}, q.def ? { def: 1 } : {}, q.t ? { t: 1 } : {}, q.i === "harm" || q.i === "help" ? { i: q.i } : {})), rf = readFind(JSON.parse(body));   // (2.34.3) i: the kind of question, as the page sends it   // (t: titles only, as the page asks for a question about pregnancy or children or one that names no single drug)
     const W = await workerFor(q), post = env => W.fetch(new Request("https://pharmakon.world/api/find", { method: "POST", headers: { "content-type": "application/json", origin: "https://pharmakon.world" }, body }), env);
     const kept = W === worker ? CACHE : CACHE_NEXT;
     // (2.34.3, decision 60) "judge": true in the request: a model reads whether each paper is about the question (FIND_JUDGE), as the site's server would with it on;
     // the stand-in for Europe PMC passes its calls to OpenRouter through, and what they cost is counted in the tests' pot
     const jkey = req.judge ? String(process.env.OPENROUTER_API_KEY || "").trim() : "", jRoom = jkey ? examRoom() : 0;
     const viaJ = async (u, o) => (/^https:\/\/openrouter\.ai\//.test(String(u)) ? fetch(u, o) : viaNet(u, o));
-    const t0 = Date.now(), mine = asked, live = Object.assign({ ASSETS: { fetch: async () => new Response("", { status: 404 }) }, FETCH: jkey && jRoom > 0.002 ? viaJ : viaNet, CACHE: kept }, jkey && jRoom > 0.002 ? { OPENROUTER_API_KEY: jkey, AN_MONEY: { ok: true }, FIND_JUDGE: "1", TRIAL: 1 } : {}); let reply = null, status = 0;
+    const t0 = Date.now(), mine = asked, live = Object.assign({ ASSETS: { fetch: async () => new Response("", { status: 404 }) }, FETCH: jkey && jRoom > 0.002 ? viaJ : viaNet, CACHE: kept }, jkey && jRoom > 0.002 ? Object.assign({ OPENROUTER_API_KEY: jkey, AN_MONEY: { ok: true }, FIND_JUDGE: "1", TRIAL: 1 }, typeof req.judge_model === "string" && AN.max[req.judge_model] ? { FIND_JUDGE_MODEL: req.judge_model } : {}) : {}); let reply = null, status = 0;
     try { const r = await post(live); status = r.status; reply = await r.json(); } catch (e) { reply = { error: String(e && e.message).slice(0, 200) }; }
     const ms = Date.now() - t0, firstReply = reply; let asks = 1, wholeMs = ms;
     // as the page does (since site 2.21.1: six more askings over some forty seconds): where a search is still out, ask again; the newer list takes the place of the

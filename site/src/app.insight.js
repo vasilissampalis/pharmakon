@@ -2323,7 +2323,7 @@ const FIND_PHRASES = [
   [/\b(?:teeth|tooth)\s+grind\w*|\bgrind\w*\s+(?:(?:your|my|their|his|her|the|of)\s+)?teeth\b|\bjaws?\s+clench\w*|\bclench\w*\s+(?:(?:your|my|their|his|her|the)\s+)?(?:jaws?|teeth)\b|\bbruxism\b/, "bruxism|teeth grinding|jaw clenching"],
   [/\bvisual\s+hallucinations?\b/, "visual hallucinations|visual distortions"],
   [/\bauditory\s+hallucinations?\b|\bhear(?:ing)?\s+voices\b/, "auditory hallucinations|hearing voices"],
-  [/\bbrain\s+damage\b|\bdamag\w*\s+(?:(?:your|my|the|their|his|her)\s+)?brains?\b/, "brain damage|neurotoxicity|brain injury"],
+  [/\bbrain\s+damage\b|\bdamag\w*\s+(?:(?:your|my|the|their|his|her)\s+)?brains?\b/, "brain damage|neurotoxicity"],   // (not "brain injury": trial 0049 found traumatic brain injury)
   [/\bliver\s+damage\b|\bdamag\w*\s+(?:(?:your|my|the|their|his|her)\s+)?liver\b/, "liver injury|hepatotoxicity|liver damage"],
   [/\bkidney\s+damage\b|\bdamag\w*\s+(?:(?:your|my|the|their|his|her)\s+)?kidneys?\b/, "kidney injury|nephrotoxicity|kidney damage"],
   [/\bnerve\s+damage\b/, "neuropathy|nerve damage"],
@@ -2581,7 +2581,11 @@ function insFindTerms(res) {
   if (!words.length && res.note === "want" && res.want && Array.isArray(res.want.terms) && res.want.terms.length && !death && !FIND_TITLES.test(res.q || "")) words.push(res.want.terms.slice(0, 6).map(norm).filter(Boolean).join("|"));
   // (2.20) "what is X": the server then looks for the sentence that says what the drug is
   const def = !words.length && /^(?:so )?(?:what(?:'s| is| are| exactly is| the hell is)|whats|wtf is)\b/.test(text.trim());
-  return Object.assign({ names: names.slice(0, 6), words }, also.length ? { also: also.slice(0, 4) } : {}, def ? { def: 1 } : {}, general || od || death || FIND_TITLES.test(res.q || "") ? { t: 1 } : {});   // t: titles only
+  // (2.34.3, decision 60) the kind of question, as one fixed word for the model that reads whether each paper is about it (never the question): whether the drug
+  // helps or treats something, or causes or harms it ("ketamine to treat bladder discomfort" is no paper on whether ketamine harms the bladder)
+  const intent = /\b(?:help|helps|helped|helping|treat|treats|treated|treating|treatment|therapy|therapeutic|cure|cures|relieve|relieves|benefit|benefits|beneficial|good\s+for|useful\s+for|works?\s+for)\b/.test(masked) ? "help"
+    : /\b(?:bad\s+for|damag\w*|harm\w*|caus\w*|risks?|risky|dangerous|danger|side\s+effects?|toxic\w*|hurt\w*|ruin\w*|destroy\w*)\b/.test(masked) ? "harm" : "";
+  return Object.assign({ names: names.slice(0, 6), words }, also.length ? { also: also.slice(0, 4) } : {}, def ? { def: 1 } : {}, general || od || death || FIND_TITLES.test(res.q || "") ? { t: 1 } : {}, intent ? { i: intent } : {});   // t: titles only
 }
 // the name papers use for a name people use (a brand, a street name): asked for beside it
 const FIND_GENERIC = { xanax: "alprazolam", valium: "diazepam", klonopin: "clonazepam", ativan: "lorazepam", ambien: "zolpidem", adderall: "amphetamine", ritalin: "methylphenidate", concerta: "methylphenidate", vyvanse: "lisdexamfetamine",

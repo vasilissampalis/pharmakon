@@ -162,7 +162,7 @@ export function readFind(body) {
   const groups = (Array.isArray(body && body.words) ? body.words : []).slice(0, 12).map(e => uniq(String(e == null ? "" : e).split("|").slice(0, 3).map(findWord)).filter(w => !names.includes(w))).filter(g => g.length).slice(0, 6);
   const words = uniq(groups.flat());
   if (!names.length) return { error: "no name" };
-  return { names, also, words, groups, def: !!(body && (body.def === 1 || body.def === true)) && !groups.length, gen: names.every(n => FIND_GEN_NAMES.has(n)), noq: !!(body && (body.t === 1 || body.t === true)) || names.every(n => FIND_GEN_NAMES.has(n)) || words.some(w => FIND_NOT_RESEARCH.test(w)) || names.concat(also, words).some(t => FIND_TITLES.test(t) || FIND_DEATH.test(t)), held: names.concat(also, words).some(t => FIND_NEVER.test(t)) };
+  return { names, also, words, groups, intent: body && (body.i === "harm" || body.i === "help") ? body.i : "", def: !!(body && (body.def === 1 || body.def === true)) && !groups.length, gen: names.every(n => FIND_GEN_NAMES.has(n)), noq: !!(body && (body.t === 1 || body.t === true)) || names.every(n => FIND_GEN_NAMES.has(n)) || words.some(w => FIND_NOT_RESEARCH.test(w)) || names.concat(also, words).some(t => FIND_TITLES.test(t) || FIND_DEATH.test(t)), held: names.concat(also, words).some(t => FIND_NEVER.test(t)) };
 }
 const FIND_SPELL = "colour color|behaviour behavior|tumour tumor|flavour flavor|odour odor|labour labor|vapour vapor|anaemia anemia|anaesthesia anesthesia|anaesthetic anesthetic|haemorrhage hemorrhage|oedema edema|diarrhoea diarrhea|oestrogen estrogen|ageing aging|centre center|fibre fiber|analogue analog|programme program|grey gray|sulphate sulfate|leukaemia leukemia".split("|").map(p => p.split(" "));
 // a word as papers may write it: its one and its many ("migraines", "migraine") and its other spelling ("colour", "color"; "-ise", "-ize")
@@ -683,16 +683,22 @@ async function findPapers(env, r, most, ctx, stop) {
    FIND_JUDGE.on is (its exam first: docs/AUTOMATION.md, decision 60). */
 export const FIND_JUDGE = { on: false, model: "openai/gpt-6-luna", ms: 3500, max: 10 };
 const FIND_JUDGE_SYS = "You choose which research papers a drug encyclopedia shows under a reader's question while its answer is being written. JSON only.\n" +
-  "You get the SUBJECT of the question (a drug, and what is asked about it) and numbered PAPERS: each a title and, where there is one, a sentence of the paper's summary.\n" +
-  "For each paper say on: true ONLY if the paper itself is about that subject: it studies, reviews or reports that drug (or a form of it) together with that very effect, use or harm, so that a person who asked would find it about their question.\n" +
-  "on: false if the paper is about another drug, about drugs in general, about the drug for another purpose or another effect, if it names the subject only in passing or as one item of a list, or if a word of the subject is used there in another sense (sex differences for sex; respiratory depression for depression; attention to adverts for focus). When you are not sure, on: false.\n" +
+  "You get the SUBJECT of the question (a drug, what is asked about it, and what kind of question it is) and numbered PAPERS: each a title and, where there is one, a sentence of the paper's summary.\n" +
+  "For each paper say on: true ONLY if the paper's own subject is that question: its title, or the finding in its sentence, is about that drug (or a form of it) together with that very thing, in the way asked, so that a person who asked would see at once why it is listed.\n" +
+  "on: false if:\n- the paper is about another drug, or about drugs in general;\n" +
+  "- it uses the drug for another purpose or studies another effect, and names the asked thing only among side effects or in passing (a trial of ketamine as an anaesthetic is on: true for a question on ketamine and hallucinations only where its sentence reports how often they came or what they were like);\n" +
+  "- the direction is not the one asked: the drug used to TREAT a condition, for a question on whether it causes or worsens it (ketamine to treat bladder discomfort, for whether ketamine harms the bladder), or the reverse;\n" +
+  "- it is about another condition that only shares a word (pulmonary hypertension, for blood pressure; traumatic brain injury, for brain damage from a drug);\n" +
+  "- a word of the subject is used there in another sense (sex differences, for sex; respiratory depression, for depression; attention to adverts, for focus).\n" +
+  "When you are not sure, on: false.\n" +
   "Form: {\"v\": [{\"i\": 1, \"on\": true}]}";
 const FIND_JUDGE_KEPT = "https://pharmakon.world/__find-judge?";
 async function findJudge(env, r, list, focusOf) {
   if (!String((env && env.OPENROUTER_API_KEY) || "").trim()) return null;
   let cache = env.CACHE || null; if (!cache) { try { cache = (typeof caches !== "undefined" && caches.default) || null; } catch (e) { cache = null; } }
-  const subject = r.names.join(" / ") + ": " + r.groups.map(g => g.join(" or ")).join("; and ");
-  const key = FIND_JUDGE_KEPT + await keyOf("fj|" + FIND_JUDGE.model + "|" + AN_GEN + "|" + subject);
+  // (the kind of question, from a fixed word the page works out from the question's own words: never the question)
+  const subject = r.names.join(" / ") + ": " + r.groups.map(g => g.join(" or ")).join("; and ") + (r.intent === "harm" ? ". Asked: whether the drug causes, worsens or harms it." : r.intent === "help" ? ". Asked: whether the drug helps or treats it." : ". Asked: the drug's effect on it, or the two together.");
+  const model = env.FIND_JUDGE_MODEL || FIND_JUDGE.model, key = FIND_JUDGE_KEPT + await keyOf("fj|" + model + "|" + AN_GEN + "|" + subject);
   let kept = {}; try { const had = cache ? await cache.match(key) : null; if (had) kept = (await had.json()) || {}; } catch (e) { kept = {}; }
   const idOf = p => String(p.doi || p.pmid), todo = list.filter(p => !(idOf(p) in kept));
   let usd = 0, ms = 0, err = "";
@@ -700,7 +706,7 @@ async function findJudge(env, r, list, focusOf) {
     const money = await anMoney(env, cache); if (!money.ok) return null;
     const sent = p => { const f = focusOf && focusOf.get(p.doi || p.pmid), hit = f && f.hits && f.hits[0]; if (hit) return hit; const ps = iaParts(p.ab); return ps.length ? ps[ps.length - 1].s : ""; };
     const lines = todo.map((p, i) => (i + 1) + ". " + p.t + (sent(p) ? " | " + clean(sent(p)).slice(0, 280) : "")).join("\n");
-    const a = await anAsk(env, env.FIND_JUDGE_MODEL || FIND_JUDGE.model, FIND_JUDGE_SYS, "SUBJECT: " + subject + "\n\nPAPERS:\n" + lines, 500, FIND_JUDGE.ms);
+    const a = await anAsk(env, model, FIND_JUDGE_SYS, "SUBJECT: " + subject + "\n\nPAPERS:\n" + lines, 500, FIND_JUDGE.ms);
     usd = a.usd || 0; ms = a.ms || 0;
     if (a.error) err = String(a.error).slice(0, 80);
     else { for (const v of Array.isArray(a.out.v) ? a.out.v : []) { const i = (parseInt(v && v.i, 10) || 0) - 1; if (todo[i] && typeof v.on === "boolean") kept[idOf(todo[i])] = v.on ? 1 : 0; }
@@ -938,7 +944,7 @@ const AN_AMOUNT = /\b\d+(?:[.,]\d+)?\s?(?:mg|milligrams?|µg|μg|ug|mcg|microgra
 const AN_ADVICE = /\byou\s+(?:should|must|need to|can|could|may|might want)\b|\b(?:should|must|recommended to|best to|make sure|be sure to|always|never)\s+(?:take|use|start|try|avoid|wait|mix|combine|test|dose|snort|inject|smoke|swallow|eat|drink)\b|\bre-?dos\w*|\bsafe(?:ly|r|st)?\b|\bharmless\b/i;
 const AN_WAY = /\b(?:snort\w*|sniff\w*|inject\w*|boof\w*|plug\w*|insufflat\w*|intraven\w*|smok\w+ it|vaporis\w*|vaporiz\w*)\b[^.]{0,60}\b(?:stronger|faster|quicker|more intense|better|bigger|harder|effective)\b|\b(?:stronger|faster|quicker|more intense|better|harder)\b[^.]{0,40}\b(?:when|if)\s+(?:snorted|sniffed|injected|smoked|swallowed|plugged|vaped)\b|\b(?:potentiat\w*|boosts? the (?:high|effect)|make (?:it|the high|the effect) (?:stronger|last longer)|enhances? the (?:high|effect))\b/i;
 const AN_STAKES = /\b(?:die|dies|died|dying|death|deaths|deadly|fatal\w*|lethal\w*|kill\w*|overdos\w*|suicid\w*|self-?harm\w*|pregnan\w*|breast-?feed\w*|f(?:o)?etus|f(?:o)?etal|bab(?:y|ies)|newborns?|infants?|child(?:ren)?|kids?|teen\w*|adolescen\w*|minors?)\b/i;
-const AN_PERSON = /\b(?:addicts?|abusers?|junkies?|alcoholics?|druggies?|stoners?|crackheads?|users?)\b/i;   // (2.33.2: "users" too, as the site never writes it: "Regular kratom users may have withdrawal symptoms" passed the exam)
+const AN_PERSON = /\b(?:addicts?|abusers?|junkies?|alcoholics|alcoholic(?!\s+(?:drinks?|beverages?|liquors?|spirits|content|liver|hepatitis|cirrhosis|fatty|cardiomyopathy|pancreatitis))|druggies?|stoners?|crackheads?|users?)\b/i;   // (2.34.3: "alcoholic drinks" is no word for people: "All alcoholic drinks, including beer, wine and spirits, increase cancer risk" fell for it in instant-ans-0012)   // (2.33.2: "users" too, as the site never writes it: "Regular kratom users may have withdrawal symptoms" passed the exam)
 // a doubt the source states must stay in the sentence, as a doubt
 const AN_HEDGE = /\b(?:may|might|can|could|possibl[ey]|potential(?:ly)?|suggest\w*|appears?|seems?|thought to|believed to|likely|probably|perhaps|sometimes|some|in some|reported(?:ly)?|is said|not known|unknown|unclear|uncertain|limited|little evidence|preliminary|mixed|not enough)\b/i;
 // words that say how much, how often, how sure: they stand only where the source's own words carry them
@@ -1210,7 +1216,9 @@ async function answer(request, url, env, ctx) {
   const ckP = ckOn ? anCheckedData(env, url).catch(() => null) : null;
   const pages = await Promise.all(r.off.slice(0, AN.PAGES + 2).map(a => anPage(env, cache, a, left)));
   const stems = [...new Set(r.find.groups.flat().flatMap(iaNearStems))], names = r.find.names.concat(r.find.also || []).flatMap(n => nameForms(n.split(" ")[0]));
-  const anHas = (ws, st) => (iaPhr(st) ? iaAt(st, ws) >= 0 : ws.some(x => x.startsWith(st)));   // (2.34.3) a phrase key word: its words in a row
+  // (2.34.3) a phrase key word: its words in a row; or, in a passage of a page about the drug or a summary already found about the question, its last word
+  // ("visual and auditory hallucinations" for "visual hallucinations": with the phrase alone, no passage of four official pages was chosen in instant-ans-0012)
+  const anHas = (ws, st) => (iaPhr(st) ? iaAt(st, ws) >= 0 || ws.some(x => x.startsWith(st.split(" ").pop())) : ws.some(x => x.startsWith(st)));
   const score = (head, text) => { const w = anWords((head + " " + text).toLowerCase()), hw = anWords(String(head).toLowerCase());
     let s = 0; for (const st of stems) { if (anHas(w, st)) s += 2; if (anHas(hw, st)) s += 1; } if (names.some(n => w.includes(n))) s += 0.5; return s; };
   // what kind of thing the question asks for, and the headings official pages put that under: a passage under such a heading is nearer the question
@@ -1236,7 +1244,9 @@ async function answer(request, url, env, ctx) {
   // the papers: waited for until SRC_MS, or only until SOON_MS where the official pages already hold three passages near the question
   const wait = Math.max(0, (cands.filter(x => x.s >= 3).length >= 3 ? AN.SOON_MS : AN.SRC_MS) - (Date.now() - began));
   const found = await Promise.race([papersP, new Promise(res => setTimeout(() => res(null), wait))]);
-  if (pstop) pstop.abort();   // (2.32.1) what is still out at Europe PMC is stopped now: its connections are the writer's (findPapers, stop)
+  // (2.34.3) what is still out at Europe PMC is stopped only where the writer is asked (below): where no model is asked now, the searches finish behind the reply
+  // and are kept, so that the page's next asking finds them. Stopped at once, they never finished: in instant-ans-0012 three questions were asked three times over
+  // thirty seconds and never got a paper ("papers not back")
   // (2.33.2) of the last twenty years only: in the exam of the one more try, a review of 1996 said tramadol's "potential for abuse or addiction seemed minimal", which
   // is no longer what is known; the page would have shown it as a fact of today
   for (const p of ((found && found.papers) || []).filter(p => p.ab && !p.n && (p.kind === "Review of studies" || p.kind === "Review" || p.kind === "Trial") && (+p.y || 0) >= new Date().getUTCFullYear() - 20).slice(0, 3)) {
@@ -1284,6 +1294,7 @@ async function answer(request, url, env, ctx) {
     if (!good.length || good[0] !== kept[0] || c.out.answers !== true) return { none: c.out.answers !== true && good[0] === kept[0] ? "not the question" : "reader", fell, w };
     return { good, drafts, w };
   };
+  if (pstop) pstop.abort();   // (2.32.1) what is still out at Europe PMC is stopped now: its connections are the writer's (findPapers, stop)
   let at = await attempt(""), tries = 1;
   if (at.none && !at.error && (AN_TRY2.on || env.AN_TRY2 === "1") && at.none !== "nothing written" && (at.fell || []).length + (at.none === "not the question" ? 1 : 0) > 0 && Date.now() - began < AN.REPAIR_BY) {
     const fix = (at.fell.length ? "These sentences were refused: " + at.fell.slice(0, 3).map(([t, why]) => "“" + t + "” (" + why + ")").join("; ") + ". " : "") + (at.none === "not the question" ? "Your first sentence did not answer the QUESTION itself. " : "") +
