@@ -18,34 +18,34 @@
   "on": "2026-12-02",
   "models": {
    "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "gemini:gemma-4-26b-a4b-it",
+   "writer": "groq:qwen/qwen3.8-27b",
    "checker": "groq:openai/gpt-oss-120b",
-   "planner": "gemini:gemma-4-31b-it",
+   "planner": "groq:openai/gpt-oss-120b",
    "also1": "gemini:gemini-3.5-flash-lite",
    "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "46927647475",
-  "read_seconds": 32,
+  "run": "46929175500",
+  "read_seconds": 18,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 365
+  "seconds": 89
  },
  "status": "none",
- "why": "no draft passed: the form was wrong: no JSON",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
-  "read": "4 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "1 review(s) or meta-analyses, 0 single studies in people, 1 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8991) try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9179)"
+  "rules": "broken at try 2: how2: it rests only on what kind of source that is (DB): a line of How, like the short answer, gives what a source FOUND, so it rests on a finding (an F item) of that source; but: a clinical word where an everyday one exists (“pharmacology”): say it plainly",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.13, but 0.94, how1 0.97, how2 0.04",
+  "check": "short: NOT accepted: The sentence adds the qualifier \"usually\" for symptom resolution, which is not stated in the passages.; but: accepted; how1: accepted; how2: NOT accepted: The passage does not report a single case describing all listed symptoms (agitation, hallucinations, nausea, vomiting, fast heart rate) together."
  },
  "sources": [
   {
@@ -112,14 +112,14 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "In this study, we comprehensively evaluated the biological and pharmacological properties of nutmeg seeds and explored their efficacy in treating various illnesses.",
-    "text": "a comprehensive review evaluating biological and pharmacological properties of nutmeg seeds"
+    "text": "a comprehensive review evaluating the biological and pharmacological properties of nutmeg seeds"
    },
    "findings": [
     {
      "passage": 23,
      "where": "Results and discussion › Pharmacological and biological properties of nutmeg seed › Psychotropic action of nutmeg seed",
      "quote": "Nutmeg ingestion has been reported to cause symptoms similar to those of anticholinergic poisoning, including giddiness, tingling, euphoria, and hallucinations such as time–space distortion, detachment from reality, limb separation, and fear of death.",
-     "text": "Nutmeg ingestion has been reported to cause symptoms similar to those of anticholinergic poisoning, including giddiness, tingling, euphoria, and hallucinations such as time-space distortion, detachment from reality, limb separation, and fear of death.",
+     "text": "Nutmeg ingestion has been reported to cause symptoms similar to those of anticholinergic poisoning, including giddiness, tingling, euphoria, and hallucinations such as time–space distortion, detachment from reality, limb separation, and fear of death.",
      "id": "F1",
      "second_hand": ""
     },
@@ -192,15 +192,23 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "We present a case of a young adult who presented to the emergency department (ED) with HDSA.",
-    "text": "case report of a young adult"
+    "text": "a case report of a young adult presenting to the emergency department"
    },
    "findings": [
+    {
+     "passage": 13,
+     "where": "Conclusions",
+     "quote": "Nutmeg is a cheaper alternative to consciousness-altering substances, and social media has contributed to its spread in popularity.",
+     "text": "Nutmeg is a cheaper alternative to consciousness-altering substances, and social media has contributed to its spread in popularity.",
+     "id": "F3",
+     "second_hand": ""
+    },
     {
      "passage": 8,
      "where": "Discussion",
      "quote": "Symptoms associated with nutmeg intoxication span a range of acuity and body systems: central nervous system (agitation, hallucinations) drowsiness, dizziness, blurred vision), gastrointestinal (nausea, vomiting, diarrhea), and cardiovascular (tachycardia, hypertension, hypotension).",
-     "text": "Symptoms associated with nutmeg intoxication span the central nervous system, gastrointestinal system, and cardiovascular system, including agitation, hallucinations, drowsiness, dizziness, blurred vision, nausea, vomiting, diarrhea, tachycardia, hypertension, and hypotension.",
-     "id": "F3",
+     "text": "Symptoms associated with nutmeg intoxication span a range of acuity and body systems including the central nervous system, gastrointestinal, and cardiovascular systems.",
+     "id": "F4",
      "second_hand": ""
     },
     {
@@ -208,7 +216,7 @@
      "where": "Discussion",
      "quote": "The majority of physical examination findings are either nonspecific or unreliable, with sinus tachycardia being the most consistent abnormal finding.",
      "text": "Sinus tachycardia is the most consistent abnormal physical examination finding.",
-     "id": "F4",
+     "id": "F5",
      "second_hand": ""
     }
    ],
@@ -227,7 +235,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "exact dose needed for psychoactive effect",
  "wanted": [
   {
    "doi": "10.1016/0378-8741(94)90105-8",
@@ -253,6 +261,14 @@
    "why": "the answer was not accepted: a further reader (gemini-3.6-flash) did not accept it: The passage does not state that these symptoms occur \"in humans\".",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-02",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: the form was wrong: no JSON",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -265,21 +281,15 @@
    "thrown": [
     {
      "kind": "finding",
-     "text": "About 1-3 seeds or 5 g up to 30 g of ground nutmeg seeds is needed to reach these psychogenic effects.",
+     "text": "To reach these psychogenic effects, about 1–3 seeds or 5 g up to 30 g of the ground nutmeg seeds is needed, as 7 g of ground nutmeg equals 1 tablespoon.",
      "quote": "However, to reach these psychogenic effects, about 1–3 seeds or 5 g up to 30 g of the ground nutmeg seeds is needed, as 7 g of ground nutmeg equals 1 tablespoon.",
      "why": "it holds an amount or a time between uses"
     },
     {
      "kind": "finding",
-     "text": "A quantity of 5-30 g of nutmeg powder is deemed toxic, yet not life-threatening or death occurred.",
+     "text": "A quantity of 5–30 g of nutmeg powder is deemed toxic, yet not life-threatening or death occurred.",
      "quote": "A quantity of 5–30 g of nutmeg powder is deemed toxic, yet not life-threatening or death occurred.",
      "why": "it holds an amount or a time between uses"
-    },
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "However, these reports were for consuming raw nutmeg seeds but not extract or oil of nutmeg seeds.",
-     "why": "no sentence"
     }
    ]
   },
@@ -296,27 +306,13 @@
    "read": "full",
    "kind": "case",
    "at": "10.7759/cureus.46286",
-   "kept": 2,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "Several cases of intoxication have been reported after a 5 g nutmeg ingestion which corresponds to 1-2 mg of myristicin per kilogram body weight.",
-     "quote": "Several cases of intoxication have been reported after a 5 g nutmeg ingestion which corresponds to 1-2 mg of myristicin per kilogram body weight.",
-     "why": "it holds an amount or a time between uses"
-    },
-    {
-     "kind": "finding",
-     "text": "One study demonstrated intoxication of all participants after ingestion of 10 g of nutmeg powder, which is equivalent to approximately two teaspoons of powdered nutmeg or three-fourths tablespoon of g",
-     "quote": "Another study demonstrated intoxication of all participants (n=22) after ingestion of 10 g of nutmeg powder which is equivalent to approximately two teaspoons of powdered nutmeg or three-fourths table",
-     "why": "it holds an amount or a time between uses"
-    }
-   ]
+   "kept": 3,
+   "thrown": []
   }
  ],
  "plan": {
   "short": [
    "F1",
-   "F3",
    "F2"
   ],
   "direct": "Yes",
@@ -332,12 +328,375 @@
    [
     "DB",
     "F3",
-    "F4"
+    "F4",
+    "F5"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "exact dose needed for psychoactive effect"
  },
- "soft": "the writer's reply was not in the form asked for",
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how2",
+   "text": "In one reported case, a young adult presented to the emergency department with nutmeg intoxication.",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "casale_2023",
+     "where": "Abstract",
+     "quote": "We present a case of a young adult who presented to the emergency department (ED) with HDSA.",
+     "sha": "f59715240df81f96"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it rests only on what kind of source that is (DB): a line of How, like the short answer, gives what a source FOUND, so it rests on a finding (an F item) of that source"
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "In one reported case, a young adult had agitation, hallucinations, nausea, vomiting, and a fast heart rate.",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "casale_2023",
+     "where": "Abstract",
+     "quote": "We present a case of a young adult who presented to the emergency department (ED) with HDSA.",
+     "sha": "f59715240df81f96"
+    },
+    {
+     "label": "F3",
+     "ref": "casale_2023",
+     "where": "Conclusions",
+     "quote": "Nutmeg is a cheaper alternative to consciousness-altering substances, and social media has contributed to its spread in popularity.",
+     "sha": "3b50184d555eb2d7"
+    },
+    {
+     "label": "F4",
+     "ref": "casale_2023",
+     "where": "Discussion",
+     "quote": "Symptoms associated with nutmeg intoxication span a range of acuity and body systems: central nervous system (agitation, hallucinations) drowsiness, dizziness, blurred vision), gastrointestinal (nausea, vomiting, diarrhea), and cardiovascular (tachycardia, hypertension, hypotension).",
+     "sha": "0df6decbbf270e37"
+    },
+    {
+     "label": "F5",
+     "ref": "casale_2023",
+     "where": "Discussion",
+     "quote": "The majority of physical examination findings are either nonspecific or unreliable, with sinus tachycardia being the most consistent abnormal finding.",
+     "sha": "0df6decbbf270e37"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage does not report a single case describing all listed symptoms (agitation, hallucinations, nausea, vomiting, fast heart rate) together."
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.1301,
+   "but": 0.9434,
+   "how1": 0.974,
+   "how2": 0.0415
+  },
+  "scores_quotes_alone": {
+   "short": 0.1543,
+   "but": 0.7904,
+   "how1": 0.9769,
+   "how2": 0.4787
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. Nutmeg can cause dizziness, euphoria, and hallucinations. It is not likely to cause death, and symptoms usually vanish within 24 hours.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "alrawi_2024",
+       "where": "Results and discussion › Pharmacological and biological properties of nutmeg seed › Psychotropic action of nutmeg seed",
+       "quote": "Nutmeg ingestion has been reported to cause symptoms similar to those of anticholinergic poisoning, including giddiness, tingling, euphoria, and hallucinations such as time–space distortion, detachment from reality, limb separation, and fear of death.",
+       "sha": "6fc049687abc5e76"
+      },
+      {
+       "label": "F2",
+       "ref": "alrawi_2024",
+       "where": "Results and discussion › Toxicological properties of nutmeg seed",
+       "quote": "However, nutmeg ingestion alone is not likely to cause death, and symptoms vanish within 24 h.",
+       "sha": "6c088d7bc02cefac"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "adds the qualifier 'usually' to symptom resolution, which is not present in the passage"
+    },
+    {
+     "part": "but",
+     "text": "The exact way nutmeg affects the body remains poorly understood, despite its long history of recreational use.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "casale_2023",
+       "where": "Discussion",
+       "quote": "Despite its long history of recreational use, the pharmacology of nutmeg intoxication remains poorly understood.",
+       "sha": "213541734d9ccf95"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (The opening word 'Yes' accurately reflects that nutmeg can produce euphoric/hallucinogenic effects and that serious risk (death) is low, as stated in the passages for sentences 1 and 2.)"
+    },
+    {
+     "part": "how1",
+     "text": "Nutmeg ingestion has been reported to cause symptoms similar to anticholinergic poisoning, including giddiness, tingling, euphoria, and hallucinations.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "alrawi_2024",
+       "where": "Abstract",
+       "quote": "In this study, we comprehensively evaluated the biological and pharmacological properties of nutmeg seeds and explored their efficacy in treating various illnesses.",
+       "sha": "5e5f5fdc57a2e93f"
+      },
+      {
+       "label": "F1",
+       "ref": "alrawi_2024",
+       "where": "Results and discussion › Pharmacological and biological properties of nutmeg seed › Psychotropic action of nutmeg seed",
+       "quote": "Nutmeg ingestion has been reported to cause symptoms similar to those of anticholinergic poisoning, including giddiness, tingling, euphoria, and hallucinations such as time–space distortion, detachment from reality, limb separation, and fear of death.",
+       "sha": "6fc049687abc5e76"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Symptoms affected the brain, gut, and heart, including agitation, nausea, and a fast heart rate.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "casale_2023",
+       "where": "Discussion",
+       "quote": "Symptoms associated with nutmeg intoxication span a range of acuity and body systems: central nervous system (agitation, hallucinations) drowsiness, dizziness, blurred vision), gastrointestinal (nausea, vomiting, diarrhea), and cardiovascular (tachycardia, hypertension, hypotension).",
+       "sha": "0df6decbbf270e37"
+      },
+      {
+       "label": "F5",
+       "ref": "casale_2023",
+       "where": "Discussion",
+       "quote": "The majority of physical examination findings are either nonspecific or unreliable, with sinus tachycardia being the most consistent abnormal finding.",
+       "sha": "0df6decbbf270e37"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. Nutmeg can cause euphoria and hallucinations. It is not likely to cause death, and symptoms vanish within 24 hours.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "alrawi_2024",
+       "where": "Results and discussion › Pharmacological and biological properties of nutmeg seed › Psychotropic action of nutmeg seed",
+       "quote": "Nutmeg ingestion has been reported to cause symptoms similar to those of anticholinergic poisoning, including giddiness, tingling, euphoria, and hallucinations such as time–space distortion, detachment from reality, limb separation, and fear of death.",
+       "sha": "6fc049687abc5e76"
+      },
+      {
+       "label": "F2",
+       "ref": "alrawi_2024",
+       "where": "Results and discussion › Toxicological properties of nutmeg seed",
+       "quote": "However, nutmeg ingestion alone is not likely to cause death, and symptoms vanish within 24 h.",
+       "sha": "6c088d7bc02cefac"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "The pharmacology of nutmeg intoxication remains poorly understood despite its long history of recreational use.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "casale_2023",
+       "where": "Discussion",
+       "quote": "Despite its long history of recreational use, the pharmacology of nutmeg intoxication remains poorly understood.",
+       "sha": "213541734d9ccf95"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a clinical word where an everyday one exists (“pharmacology”): say it plainly"
+    },
+    {
+     "part": "how1",
+     "text": "Nutmeg ingestion has been reported to cause symptoms similar to anticholinergic poisoning, including giddiness, tingling, euphoria, and hallucinations.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "alrawi_2024",
+       "where": "Abstract",
+       "quote": "In this study, we comprehensively evaluated the biological and pharmacological properties of nutmeg seeds and explored their efficacy in treating various illnesses.",
+       "sha": "5e5f5fdc57a2e93f"
+      },
+      {
+       "label": "F1",
+       "ref": "alrawi_2024",
+       "where": "Results and discussion › Pharmacological and biological properties of nutmeg seed › Psychotropic action of nutmeg seed",
+       "quote": "Nutmeg ingestion has been reported to cause symptoms similar to those of anticholinergic poisoning, including giddiness, tingling, euphoria, and hallucinations such as time–space distortion, detachment from reality, limb separation, and fear of death.",
+       "sha": "6fc049687abc5e76"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "In one reported case, a young adult presented to the emergency department with nutmeg intoxication.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "casale_2023",
+       "where": "Abstract",
+       "quote": "We present a case of a young adult who presented to the emergency department (ED) with HDSA.",
+       "sha": "f59715240df81f96"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it rests only on what kind of source that is (DB): a line of How, like the short answer, gives what a source FOUND, so it rests on a finding (an F item) of that source"
+    },
+    {
+     "part": "how3",
+     "text": "Symptoms span the central nervous system, gastrointestinal, and cardiovascular systems, with sinus tachycardia being the most consistent finding.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "casale_2023",
+       "where": "Discussion",
+       "quote": "Symptoms associated with nutmeg intoxication span a range of acuity and body systems: central nervous system (agitation, hallucinations) drowsiness, dizziness, blurred vision), gastrointestinal (nausea, vomiting, diarrhea), and cardiovascular (tachycardia, hypertension, hypotension).",
+       "sha": "0df6decbbf270e37"
+      },
+      {
+       "label": "F5",
+       "ref": "casale_2023",
+       "where": "Discussion",
+       "quote": "The majority of physical examination findings are either nonspecific or unreliable, with sinus tachycardia being the most consistent abnormal finding.",
+       "sha": "0df6decbbf270e37"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. Nutmeg can cause dizziness, tingling, and hallucinations. It is not likely to cause death, and symptoms usually vanish within 24 hours.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "alrawi_2024",
+       "where": "Results and discussion › Pharmacological and biological properties of nutmeg seed › Psychotropic action of nutmeg seed",
+       "quote": "Nutmeg ingestion has been reported to cause symptoms similar to those of anticholinergic poisoning, including giddiness, tingling, euphoria, and hallucinations such as time–space distortion, detachment from reality, limb separation, and fear of death.",
+       "sha": "6fc049687abc5e76"
+      },
+      {
+       "label": "F2",
+       "ref": "alrawi_2024",
+       "where": "Results and discussion › Toxicological properties of nutmeg seed",
+       "quote": "However, nutmeg ingestion alone is not likely to cause death, and symptoms vanish within 24 h.",
+       "sha": "6c088d7bc02cefac"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The sentence adds the qualifier \"usually\" for symptom resolution, which is not stated in the passages."
+    },
+    {
+     "part": "but",
+     "text": "How nutmeg affects the body is still poorly understood, despite its long history of recreational use.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "casale_2023",
+       "where": "Discussion",
+       "quote": "Despite its long history of recreational use, the pharmacology of nutmeg intoxication remains poorly understood.",
+       "sha": "213541734d9ccf95"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "Nutmeg ingestion has been reported to cause symptoms similar to anticholinergic poisoning, including giddiness, tingling, euphoria, and hallucinations.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "alrawi_2024",
+       "where": "Abstract",
+       "quote": "In this study, we comprehensively evaluated the biological and pharmacological properties of nutmeg seeds and explored their efficacy in treating various illnesses.",
+       "sha": "5e5f5fdc57a2e93f"
+      },
+      {
+       "label": "F1",
+       "ref": "alrawi_2024",
+       "where": "Results and discussion › Pharmacological and biological properties of nutmeg seed › Psychotropic action of nutmeg seed",
+       "quote": "Nutmeg ingestion has been reported to cause symptoms similar to those of anticholinergic poisoning, including giddiness, tingling, euphoria, and hallucinations such as time–space distortion, detachment from reality, limb separation, and fear of death.",
+       "sha": "6fc049687abc5e76"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "In one reported case, a young adult had agitation, hallucinations, nausea, vomiting, and a fast heart rate.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "casale_2023",
+       "where": "Abstract",
+       "quote": "We present a case of a young adult who presented to the emergency department (ED) with HDSA.",
+       "sha": "f59715240df81f96"
+      },
+      {
+       "label": "F3",
+       "ref": "casale_2023",
+       "where": "Conclusions",
+       "quote": "Nutmeg is a cheaper alternative to consciousness-altering substances, and social media has contributed to its spread in popularity.",
+       "sha": "3b50184d555eb2d7"
+      },
+      {
+       "label": "F4",
+       "ref": "casale_2023",
+       "where": "Discussion",
+       "quote": "Symptoms associated with nutmeg intoxication span a range of acuity and body systems: central nervous system (agitation, hallucinations) drowsiness, dizziness, blurred vision), gastrointestinal (nausea, vomiting, diarrhea), and cardiovascular (tachycardia, hypertension, hypotension).",
+       "sha": "0df6decbbf270e37"
+      },
+      {
+       "label": "F5",
+       "ref": "casale_2023",
+       "where": "Discussion",
+       "quote": "The majority of physical examination findings are either nonspecific or unreliable, with sinus tachycardia being the most consistent abnormal finding.",
+       "sha": "0df6decbbf270e37"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not report a single case describing all listed symptoms (agitation, hallucinations, nausea, vomiting, fast heart rate) together."
+    }
+   ]
+  }
+ ],
  "place": {
   "home": "new:Nutmeg",
   "also": [],
