@@ -15,9 +15,9 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-25",
+  "on": "2026-12-02",
   "models": {
-   "reader": "groq:openai/gpt-oss-20b",
+   "reader": "gemini:gemini-3.5-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
    "checker": "groq:openai/gpt-oss-120b",
    "planner": "groq:openai/gpt-oss-120b",
@@ -25,35 +25,33 @@
    "also2": "gemini:gemini-3.6-flash",
    "team": "team I",
    "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "gemini:gemini-3.5-flash-lite"
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "45574116723",
+  "run": "46879111309",
   "read_by": {
-   "gpt-oss-20b": 3,
-   "gemini-3.5-flash-lite": 3,
-   "gemini-3.1-flash-lite": 1
+   "gemini-3.5-flash-lite": 6,
+   "gpt-oss-20b": 1
   },
-  "read_seconds": 90,
+  "read_seconds": 28,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
-  "neurons": 65.9,
-  "seconds": 196
+  "neurons": 0.0,
+  "seconds": 423
  },
- "status": "none",
- "why": "no draft passed: not accepted at try 2: a second reader did not accept short (a further reader (gemini-3.6-flash) did not accept it: The passages do not explicitly state that nitazenes can be much stronger than 'natural opioids' (the nitazene passage mentions morphine, while the FRANK passage about natural opioids refers to synthetic opioids generally).). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "status": "waiting",
+ "why": "passed every reader that could be asked, but a further reader of its team could not be (gemini-3.6-flash): it is worked on again by itself when that reader can be asked",
  "gates": {
-  "reader": "gemini-3.5-flash-lite could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-20b read from there",
-  "read": "12 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 2 official page(s), 0 paper(s) read in summary only",
-  "rules": "broken at try 3: but: a clinical word where an everyday one exists (“pharmacology”): say it plainly",
-  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 6 of 6; gemini-3.6-flash accepted 2 of 6",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.38, but 0.95, how1 0.04, how2 0.13, how3 0.11, how4 0.61",
-  "check": "not accepted at try 2: a second reader did not accept short (a further reader (gemini-3.6-flash) did not accept it: The passages do not explicitly state that nitazenes can be much stronger than 'natural opioids' (the nitazene passage mentions morphine, while the FRANK passage about natural opioids refers to synthetic opioids generally).). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
+  "read": "12 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "rules": "broken at try 2: short: a number that is not in the paper's words it rests on (10); how2: it copies 18 words of its source in a row (“more potent than fentanyl and are increasingly found …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most; written again, then nothing against it",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 6 of 6; gemini-3.6-flash could not be asked: gemini could not be reached: The read operation timed out; gemini-3-flash-preview could not be asked: the time for this question was over before gemini-3-flash-preview could be asked; gemini-4-hydrogen could not be asked: the time for this question was over before gemini-4-hydrogen could be asked; gemini-3.8-flash could not be asked: the time for this question was over before gemini-3.8-flash could be asked",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.09, but 0.95, how1 0.86, how2 0.42, how3 0.66, how4 0.07",
+  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash; it also found that the short answer answers the question and that the But is about that answer",
+  "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
   {
@@ -98,10 +96,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-25",
+     "verified_on": "2026-12-02",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-25"
+      "checked_on": "2026-12-02"
      }
     },
     "PMCID": "PMC10361140"
@@ -118,31 +116,31 @@
    "design": {
     "passage": 5,
     "where": "Review",
-    "quote": "This is a narrative review that used the PubMed and Google Scholar databases to search for peer-reviewed articles on nitazenes. The authors also consulted authoritative websites such as those run by the DEA, the Centers for Disease Control and Prevention (CDC), and government-run websites for late-breaking information on these agents.",
-    "text": "Narrative review of nitazenes using literature and authoritative sources"
+    "quote": "This is a narrative review that used the PubMed and Google Scholar databases to search for peer-reviewed articles on nitazenes.",
+    "text": "Narrative review of nitazenes"
    },
    "findings": [
     {
-     "passage": 12,
-     "where": "Review",
-     "quote": "Nitazenes are available in powders, counterfeit tablets, or liquids and may be mixed with inert substances and/or combined with other drugs, such as heroin, fentanyl, and benzodiazepines. Their inclusion in other drug products is not detectable by consumers and may not be disclosed to them by sellers.",
-     "text": "Nitazenes are often mixed with other drugs and are not detectable by consumers.",
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "A characteristic of nitazenes is their high potency (e.g., hundreds to thousands fold more potent than morphine and other opioids and tenfold more potent than fentanyl).",
+     "text": "Nitazenes are hundreds to thousands fold more potent than morphine and other opioids and tenfold more potent than fentanyl.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 16,
+     "passage": 12,
      "where": "Review",
-     "quote": "In theory, some nitazenes can be antagonized by the opioid receptor antagonists, such as naloxone and nalmefene, but it is not clear if the high potency and impurities of the nitazenes might limit the effectiveness of the available antagonists.",
-     "text": "Naloxone and nalmefene may not effectively reverse nitazene overdose due to high potency and impurities.",
+     "quote": "Nitazenes are available in powders, counterfeit tablets, or liquids and may be mixed with inert substances and/or combined with other drugs, such as heroin, fentanyl, and benzodiazepines.",
+     "text": "Nitazenes are sold as powders, counterfeit tablets, or liquids and are often mixed with heroin, fentanyl, or benzodiazepines.",
      "id": "F2",
      "second_hand": ""
     },
     {
      "passage": 24,
      "where": "Conclusions",
-     "quote": "Certain nitazenes can be more potent than fentanyl and are increasingly found on the illicit drug market in North America and Europe. These agents may not be disclosed to buyers of illicit drugs and are often mixed with fentanyl or other agents. They are associated with morbidity and mortality, and it is not known how effective naloxone or other antagonists are when reversing nitazene-induced respiratory depression.",
-     "text": "Nitazenes are associated with morbidity and mortality, and the effectiveness of naloxone in reversing their respiratory depression is unknown.",
+     "quote": "Certain nitazenes can be more potent than fentanyl and are increasingly found on the illicit drug market in North America and Europe.",
+     "text": "Certain nitazenes are more potent than fentanyl and are increasingly found on the illicit drug market in North America and Europe.",
      "id": "F3",
      "second_hand": ""
     }
@@ -152,7 +150,7 @@
      "passage": 16,
      "where": "Review",
      "quote": "The lethal doses for nitazenes in humans, particularly in combination with other drugs or medical conditions, are not known.",
-     "text": "The lethal dose of nitazenes in humans is not known.",
+     "text": "The lethal doses of nitazenes in humans, especially when combined with other drugs or medical conditions, are not known.",
      "id": "L1",
      "second_hand": ""
     }
@@ -193,10 +191,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-25",
+     "verified_on": "2026-12-02",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-25"
+      "checked_on": "2026-12-02"
      }
     },
     "volume": "30",
@@ -220,22 +218,22 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "This perspective paper highlights critical gaps in detection, clinical management, and regulato",
-    "text": "a perspective paper reviewing nitazenes, a class of novel synthetic opioids"
+    "text": "a perspective paper highlighting critical gaps in detection, clinical management, and regulation"
    },
    "findings": [
     {
      "passage": 1,
      "where": "Abstract",
-     "quote": "The primary cause of death is severe and prolonged respiratory depression.",
-     "text": "The primary cause of death from nitazenes is severe and prolonged respiratory depression.",
+     "quote": "Nitazenes are frequently mis-sold as counterfeit medications or adulterated into other drugs, resulting in unintentional exposure and overdose, particularly among opioid-naïve users.",
+     "text": "Nitazenes are often mis-sold as counterfeit medications or adulterated into other drugs, causing unintentional exposure and overdose, especially among opioid-naïve users.",
      "id": "F4",
      "second_hand": ""
     },
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "Nitazenes are frequently mis-sold as counterfeit medications or adulterated into other drugs, resulting in unintentional exposure and overdose, particularly among opioid-naïve users.",
-     "text": "Nitazenes are frequently mis-sold as counterfeit medications or adulterated into other drugs, resulting in unintentional exposure and overdose, particularly among opioid-naïve users.",
+     "passage": 13,
+     "where": "3. Pharmacological Profile and Toxicity of Nitazenes",
+     "quote": "The most critical and dangerous toxic effect of nitazenes is prolonged and severe respiratory depression, which is the primary cause of overdose deaths associated with these compounds.",
+     "text": "The primary cause of overdose deaths linked to these compounds is prolonged and severe respiratory depression, which is their most critical and dangerous toxic effect.",
      "id": "F5",
      "second_hand": ""
     },
@@ -243,21 +241,12 @@
      "passage": 13,
      "where": "3. Pharmacological Profile and Toxicity of Nitazenes",
      "quote": "Nitazenes exhibit a very narrow safe dose consumption range, meaning there is a small margin between the dose that provides desired effects and the dose that causes severe adverse effects such as respiratory depression or apnea.",
-     "text": "Nitazenes exhibit a very narrow safe dose consumption range, meaning there is a small margin between the dose that provides desired effects and the dose that causes severe adverse effects such as respiratory depression or apnea.",
+     "text": "Nitazenes show a very narrow safe dose consumption range, leaving a small margin between the dose giving desired effects and the dose causing severe adverse effects like respiratory depression or apnea.",
      "id": "F6",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 15,
-     "where": "4. Analytical Challenges in Forensic and Toxicological Investigations",
-     "quote": "Although nitazenes began appearing more consistently on the drug market in 2019, information on their pharmacology, toxicology, and associated harms remains limited.",
-     "text": "Information on the pharmacology, toxicology, and associated harms of nitazenes remains limited.",
-     "id": "L2",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "B"
   },
   {
@@ -285,15 +274,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       25
+       12,
+       2
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-25"
+     "verified_on": "2026-12-02"
     }
    },
    "title": "Nitazenes",
@@ -334,16 +323,7 @@
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 5,
-     "where": "Effects of nitazenes",
-     "quote": "There are many types of nitazenes, and research on them is limited.",
-     "text": "Research on the many types of nitazenes is limited.",
-     "id": "L3",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "C"
   },
   {
@@ -367,15 +347,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       25
+       12,
+       2
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-25"
+     "verified_on": "2026-12-02"
     }
    },
    "title": "New Synthetic opioids",
@@ -395,23 +375,23 @@
      "passage": 3,
      "where": "Quick info / Effects on your body",
      "quote": "Effects are similar to natural opioids but can be much stronger, especially when mixed with other drugs, with a higher risk of overdose.",
-     "text": "Nitazenes can be much stronger than natural opioids and have a higher risk of overdose, especially when mixed with other drugs.",
+     "text": "The effects of nitazenes are similar to natural opioids but can be much stronger, particularly when mixed with other drugs, leading to a higher risk of overdose.",
      "id": "F10",
      "second_hand": ""
     },
     {
-     "passage": 7,
-     "where": "Mixing new synthetic opioids with other drugs / Is it dangerous to mix with other drugs?",
-     "quote": "Yes. There is a greater risk of overdose and death if you mix synthetic opioids with other drugs that suppress breathing such as alcohol, benzodiazepines (like diazepam or Xanax/Valium), and/or other opiate drugs (like heroin).",
-     "text": "Mixing nitazenes with other breathing‑suppression drugs such as alcohol, benzodiazepines or heroin increases the risk of overdose and death.",
+     "passage": 3,
+     "where": "Quick info / Effects on your body",
+     "quote": "Side effects can include respiratory depression, nausea and confusion.",
+     "text": "Side effects of nitazenes can include respiratory depression, nausea, and confusion.",
      "id": "F11",
      "second_hand": ""
     },
     {
      "passage": 9,
      "where": "Mixing new synthetic opioids with other drugs / Physical health risks",
-     "quote": "Suppression of normal breathing, including respiratory arrest (when you stop breathing altogether) which is often fatal.",
-     "text": "Nitazenes can cause suppression of normal breathing, including fatal respiratory arrest.",
+     "quote": "Other risks include: Loss of consciousness and coma; Dizziness or fainting; Withdrawal symptoms, including nausea and retching; Itching; Lethargy; Constipation",
+     "text": "Other risks of synthetic opioids include loss of consciousness and coma, dizziness or fainting, withdrawal symptoms including nausea and retching, itching, lethargy, and constipation.",
      "id": "F12",
      "second_hand": ""
     }
@@ -420,9 +400,186 @@
    "tag": "D"
   }
  ],
- "parts": [],
+ "parts": [
+  {
+   "part": "short",
+   "text": "Nitazenes are opioids hundreds to thousands times stronger than morphine. They can stop breathing, and the gap between a dose that works and one that harms is very small.",
+   "uses": [
+    "F1",
+    "F5",
+    "F6"
+   ],
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "pergolizzijr_2023",
+     "where": "Abstract",
+     "quote": "A characteristic of nitazenes is their high potency (e.g., hundreds to thousands fold more potent than morphine and other opioids and tenfold more potent than fentanyl).",
+     "sha": "d998d12231cc3a97"
+    },
+    {
+     "label": "F5",
+     "ref": "pereira_2025",
+     "where": "3. Pharmacological Profile and Toxicity of Nitazenes",
+     "quote": "The most critical and dangerous toxic effect of nitazenes is prolonged and severe respiratory depression, which is the primary cause of overdose deaths associated with these compounds.",
+     "sha": "15a1ae3eb26bfe16"
+    },
+    {
+     "label": "F6",
+     "ref": "pereira_2025",
+     "where": "3. Pharmacological Profile and Toxicity of Nitazenes",
+     "quote": "Nitazenes exhibit a very narrow safe dose consumption range, meaning there is a small margin between the dose that provides desired effects and the dose that causes severe adverse effects such as respiratory depression or apnea.",
+     "sha": "15a1ae3eb26bfe16"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "The exact amount that kills a person is not known, especially when mixed with other drugs or health problems.",
+   "uses": [
+    "L1"
+   ],
+   "rests_on": [
+    {
+     "label": "L1",
+     "ref": "pergolizzijr_2023",
+     "where": "Review",
+     "quote": "The lethal doses for nitazenes in humans, particularly in combination with other drugs or medical conditions, are not known.",
+     "sha": "b7fc69862ee6a844"
+    }
+   ]
+  },
+  {
+   "part": "how1",
+   "text": "The main danger is that breathing slows down or stops for a long time, which causes most overdose deaths.",
+   "uses": [
+    "DB",
+    "F5",
+    "F6"
+   ],
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "pereira_2025",
+     "where": "Abstract",
+     "quote": "This perspective paper highlights critical gaps in detection, clinical management, and regulato",
+     "sha": "ad19cd80261445fe"
+    },
+    {
+     "label": "F5",
+     "ref": "pereira_2025",
+     "where": "3. Pharmacological Profile and Toxicity of Nitazenes",
+     "quote": "The most critical and dangerous toxic effect of nitazenes is prolonged and severe respiratory depression, which is the primary cause of overdose deaths associated with these compounds.",
+     "sha": "15a1ae3eb26bfe16"
+    },
+    {
+     "label": "F6",
+     "ref": "pereira_2025",
+     "where": "3. Pharmacological Profile and Toxicity of Nitazenes",
+     "quote": "Nitazenes exhibit a very narrow safe dose consumption range, meaning there is a small margin between the dose that provides desired effects and the dose that causes severe adverse effects such as respiratory depression or apnea.",
+     "sha": "15a1ae3eb26bfe16"
+    }
+   ],
+   "quote": "which is the primary cause of overdose deaths associated with these compounds",
+   "quote_ref": "pereira_2025"
+  },
+  {
+   "part": "how2",
+   "text": "These drugs are much stronger than morphine and fentanyl, and they are appearing more often on the street in North America and Europe.",
+   "uses": [
+    "DA",
+    "F1",
+    "F3"
+   ],
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "pergolizzijr_2023",
+     "where": "Review",
+     "quote": "This is a narrative review that used the PubMed and Google Scholar databases to search for peer-reviewed articles on nitazenes.",
+     "sha": "fe60abe091297da8"
+    },
+    {
+     "label": "F1",
+     "ref": "pergolizzijr_2023",
+     "where": "Abstract",
+     "quote": "A characteristic of nitazenes is their high potency (e.g., hundreds to thousands fold more potent than morphine and other opioids and tenfold more potent than fentanyl).",
+     "sha": "d998d12231cc3a97"
+    },
+    {
+     "label": "F3",
+     "ref": "pergolizzijr_2023",
+     "where": "Conclusions",
+     "quote": "Certain nitazenes can be more potent than fentanyl and are increasingly found on the illicit drug market in North America and Europe.",
+     "sha": "c46bc1a1abf9bc45"
+    }
+   ],
+   "quote": "fentanyl and are increasingly found on the illicit drug market in North America and Europe",
+   "quote_ref": "pergolizzijr_2023"
+  },
+  {
+   "part": "how3",
+   "text": "Sold as powders or fake pills, they can make people feel they need them to get through the day. At least 17 deaths were reported in Australia since 2021.",
+   "uses": [
+    "F7",
+    "F8",
+    "F9"
+   ],
+   "rests_on": [
+    {
+     "label": "F7",
+     "ref": "adf_nitazenes",
+     "where": "What are nitazenes? / What do nitazenes look like?",
+     "quote": "Nitazenes are sold as a white powder, crystalline solid, or brown/yellow powder. They have also been found in tablets (fake oxycodone), heroin, ketamine, and synthetic cannabinoids.",
+     "sha": "35a46482a3c4e2f3"
+    },
+    {
+     "label": "F8",
+     "ref": "adf_nitazenes",
+     "where": "Long-term effects / Dependence",
+     "quote": "People who regularly use nitazenes may become dependent. They may feel they need to use nitazenes to go about usual activities like working, studying and socialising, or just to get through the day.",
+     "sha": "801f07253ce8c924"
+    },
+    {
+     "label": "F9",
+     "ref": "adf_nitazenes",
+     "where": "Path2Help / National",
+     "quote": "Since 2021, at least 17 overdose deaths related to nitazenes have been reported in Australia.",
+     "sha": "80e2dd8a33498e8f"
+    }
+   ],
+   "quote": "They have also been found in tablets (fake oxycodone), heroin, ketamine, and synthetic cannabinoids",
+   "quote_ref": "adf_nitazenes"
+  },
+  {
+   "part": "how4",
+   "text": "Effects feel like other opioids but can be much stronger, especially with other drugs. Side effects include slow breathing, nausea, and confusion.",
+   "uses": [
+    "F10",
+    "F11"
+   ],
+   "rests_on": [
+    {
+     "label": "F10",
+     "ref": "frank_synthetic-opioids",
+     "where": "Quick info / Effects on your body",
+     "quote": "Effects are similar to natural opioids but can be much stronger, especially when mixed with other drugs, with a higher risk of overdose.",
+     "sha": "5096fe6e715fcea4"
+    },
+    {
+     "label": "F11",
+     "ref": "frank_synthetic-opioids",
+     "where": "Quick info / Effects on your body",
+     "quote": "Side effects can include respiratory depression, nausea and confusion.",
+     "sha": "5096fe6e715fcea4"
+    }
+   ],
+   "quote": "similar to natural opioids but can be much stronger, especially when mixed with other drugs",
+   "quote_ref": "frank_synthetic-opioids"
+  }
+ ],
  "complete": false,
- "missing": "exact lethal dose and quantitative potency in humans",
+ "missing": "a paper that stands nearer the question could not be read",
  "wanted": [
   {
    "doi": "10.1080/15563650.2025.2504133",
@@ -439,11 +596,11 @@
    "file": "montanari_2022_ftd_0000000000000970.pdf"
   },
   {
-   "doi": "10.1016/j.jflm.2026.103069",
-   "apa": "Kashindye, R. C., Yadav, D., & Yadav, R. (2026). Unraveling isotonitazene: Insights into chemistry, pharmacology, and analytical techniques in forensic toxicology. Journal of Forensic and Legal Medicine, 118, Article 103069. https://doi.org/10.1016/j.jflm.2026.103069",
-   "near": 0.466,
-   "why": "a review or meta-analysis in people; nearness to the question 0.47; cited 0 times; its full text is not open",
-   "file": "kashindye_2026_j_jflm_2026_103069.pdf"
+   "doi": "10.1016/j.ajem.2026.11.025",
+   "apa": "Beech, B., Megahed, R. H., Mazer-Amirshahi, M., Sudheendra, M. T., Tran, Q. K., & Pourmand, A. (2027). Emerging designer sedatives and adulterants in the emergency department: A narrative review. The American Journal of Emergency Medicine, 112, 74–81. https://doi.org/10.1016/j.ajem.2026.11.025",
+   "near": 0.533,
+   "why": "a review or meta-analysis; nearness to the question 0.53; cited 0 times; its full text is not open",
+   "file": "beech_2027_j_ajem_2026_11_025.pdf"
   }
  ],
  "person": null,
@@ -453,6 +610,14 @@
    "lane": 19,
    "status": "none",
    "why": "no draft passed: broken at try 3: but: a clinical word where an everyday one exists (“pharmacology”): say it plainly",
+   "short": "",
+   "complete": false
+  },
+  {
+   "on": "2026-11-25",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (a further reader (gemini-3.6-flash) did not accept it: The passages do not explicitly state that nitazenes can be much stronger than 'natural opioids' (the nitazene passage mentions morphine, while the FRANK passage about natural opioids refers to synthetic opioids generally).). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
    "short": "",
    "complete": false
   }
@@ -472,7 +637,14 @@
    "kind": "review",
    "at": "10.3390/molecules30193890",
    "kept": 3,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "Although nitazenes began appearing more consistently on the drug market in 2019, information on their pharmacology, toxicology, and associated harms remains limited.",
+     "why": "no sentence"
+    }
+   ]
   },
   {
    "title": "Nitazenes",
@@ -483,9 +655,15 @@
    "thrown": [
     {
      "kind": "finding",
-     "text": "Nitazenes affect everyone differently based on size, weight, health, prior use, other drugs taken, amount taken, and varying batch strength.",
+     "text": "Nitazenes affect everyone differently based on size, weight, health, prior use, concurrent drug use, amount taken, and varying batch strength.",
      "quote": "Nitazenes affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "There are many types of nitazenes, and research on them is limited.",
+     "why": "no sentence"
     }
    ]
   },
@@ -519,396 +697,72 @@
    "kind": "official",
    "at": "https://www.talktofrank.com/drug/synthetic-opioids",
    "kept": 3,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "The page does not state whether these vascular complications occur with all routes of administration, only that they can happen when nitazenes are injected.",
-     "quote": "If you inject synthetic opioids you can do nasty damage to your veins and arteries, and this can lead to gangrene (death of body tissue, usually a finger, toe or a limb), blood clots/thromboses and to",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   }
  ],
  "plan": {
   "short": [
+   "F1",
    "F5",
-   "F10",
-   "F6",
-   "F4"
+   "F6"
   ],
   "direct": "",
   "but": [
-   "L2"
+   "L1"
   ],
   "how": [
    [
-    "F10",
-    "F11",
-    "F12"
-   ],
-   [
-    "F4",
+    "DB",
     "F5",
     "F6"
    ],
    [
+    "DA",
     "F1",
-    "F2",
     "F3"
    ],
    [
     "F7",
     "F8",
     "F9"
+   ],
+   [
+    "F10",
+    "F11"
    ]
   ],
-  "unanswered": "exact lethal dose and quantitative potency in humans"
+  "unanswered": "exact lethal dose and prevalence"
  },
- "tries": [
+ "dropped": [
   {
    "try": 1,
-   "why": "a rule was broken: written again",
-   "parts": [
+   "part": "how2",
+   "text": "These drugs are ten times stronger than fentanyl and are increasingly found on the street in North America and Europe.",
+   "rests_on": [
     {
-     "part": "short",
-     "text": "Nitazenes can be much stronger than natural opioids, with a very narrow safe dose range. This leads to a higher risk of overdose and severe breathing problems.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "pereira_2025",
-       "where": "Abstract",
-       "quote": "Nitazenes are frequently mis-sold as counterfeit medications or adulterated into other drugs, resulting in unintentional exposure and overdose, particularly among opioid-naïve users.",
-       "sha": "ad19cd80261445fe"
-      },
-      {
-       "label": "F10",
-       "ref": "frank_synthetic-opioids",
-       "where": "Quick info / Effects on your body",
-       "quote": "Effects are similar to natural opioids but can be much stronger, especially when mixed with other drugs, with a higher risk of overdose.",
-       "sha": "5096fe6e715fcea4"
-      },
-      {
-       "label": "F6",
-       "ref": "pereira_2025",
-       "where": "3. Pharmacological Profile and Toxicity of Nitazenes",
-       "quote": "Nitazenes exhibit a very narrow safe dose consumption range, meaning there is a small margin between the dose that provides desired effects and the dose that causes severe adverse effects such as respiratory depression or apnea.",
-       "sha": "15a1ae3eb26bfe16"
-      },
-      {
-       "label": "F4",
-       "ref": "pereira_2025",
-       "where": "Abstract",
-       "quote": "The primary cause of death is severe and prolonged respiratory depression.",
-       "sha": "ad19cd80261445fe"
-      }
-     ],
-     "ok": true
+     "label": "DA",
+     "ref": "pergolizzijr_2023",
+     "where": "Review",
+     "quote": "This is a narrative review that used the PubMed and Google Scholar databases to search for peer-reviewed articles on nitazenes.",
+     "sha": "fe60abe091297da8"
     },
     {
-     "part": "but",
-     "text": "Information on the pharmacology, toxicology, and associated harms of nitazenes remains limited.",
-     "rests_on": [
-      {
-       "label": "L2",
-       "ref": "pereira_2025",
-       "where": "4. Analytical Challenges in Forensic and Toxicological Investigations",
-       "quote": "Although nitazenes began appearing more consistently on the drug market in 2019, information on their pharmacology, toxicology, and associated harms remains limited.",
-       "sha": "4175c72e8e8b7b8f"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: a clinical word where an everyday one exists (“pharmacology”): say it plainly"
+     "label": "F1",
+     "ref": "pergolizzijr_2023",
+     "where": "Abstract",
+     "quote": "A characteristic of nitazenes is their high potency (e.g., hundreds to thousands fold more potent than morphine and other opioids and tenfold more potent than fentanyl).",
+     "sha": "d998d12231cc3a97"
     },
     {
-     "part": "how1",
-     "text": "FRANK says nitazenes can be much stronger than natural opioids, with a higher risk of overdose, especially when mixed with other drugs.",
-     "rests_on": [
-      {
-       "label": "F10",
-       "ref": "frank_synthetic-opioids",
-       "where": "Quick info / Effects on your body",
-       "quote": "Effects are similar to natural opioids but can be much stronger, especially when mixed with other drugs, with a higher risk of overdose.",
-       "sha": "5096fe6e715fcea4"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "FRANK says mixing nitazenes with alcohol, benzodiazepines, or heroin increases the risk of overdose and death.",
-     "rests_on": [
-      {
-       "label": "F11",
-       "ref": "frank_synthetic-opioids",
-       "where": "Mixing new synthetic opioids with other drugs / Is it dangerous to mix with other drugs?",
-       "quote": "Yes. There is a greater risk of overdose and death if you mix synthetic opioids with other drugs that suppress breathing such as alcohol, benzodiazepines (like diazepam or Xanax/Valium), and/or other opiate drugs (like heroin).",
-       "sha": "78aa332197e5033c"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "FRANK says nitazenes can cause suppression of normal breathing, including respiratory arrest, which is often fatal.",
-     "rests_on": [
-      {
-       "label": "F12",
-       "ref": "frank_synthetic-opioids",
-       "where": "Mixing new synthetic opioids with other drugs / Physical health risks",
-       "quote": "Suppression of normal breathing, including respiratory arrest (when you stop breathing altogether) which is often fatal.",
-       "sha": "aa253ca3feb37814"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how4",
-     "text": "A 2025 review says the primary cause of death is severe and prolonged respiratory depression.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "pereira_2025",
-       "where": "Abstract",
-       "quote": "The primary cause of death is severe and prolonged respiratory depression.",
-       "sha": "ad19cd80261445fe"
-      }
-     ],
-     "ok": true
+     "label": "F3",
+     "ref": "pergolizzijr_2023",
+     "where": "Conclusions",
+     "quote": "Certain nitazenes can be more potent than fentanyl and are increasingly found on the illicit drug market in North America and Europe.",
+     "sha": "c46bc1a1abf9bc45"
     }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Nitazenes can be much stronger than natural opioids, with a small gap between a dose that works and one that stops breathing. This leads to severe breathing problems and death.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "pereira_2025",
-       "where": "Abstract",
-       "quote": "Nitazenes are frequently mis-sold as counterfeit medications or adulterated into other drugs, resulting in unintentional exposure and overdose, particularly among opioid-naïve users.",
-       "sha": "ad19cd80261445fe"
-      },
-      {
-       "label": "F10",
-       "ref": "frank_synthetic-opioids",
-       "where": "Quick info / Effects on your body",
-       "quote": "Effects are similar to natural opioids but can be much stronger, especially when mixed with other drugs, with a higher risk of overdose.",
-       "sha": "5096fe6e715fcea4"
-      },
-      {
-       "label": "F6",
-       "ref": "pereira_2025",
-       "where": "3. Pharmacological Profile and Toxicity of Nitazenes",
-       "quote": "Nitazenes exhibit a very narrow safe dose consumption range, meaning there is a small margin between the dose that provides desired effects and the dose that causes severe adverse effects such as respiratory depression or apnea.",
-       "sha": "15a1ae3eb26bfe16"
-      },
-      {
-       "label": "F4",
-       "ref": "pereira_2025",
-       "where": "Abstract",
-       "quote": "The primary cause of death is severe and prolonged respiratory depression.",
-       "sha": "ad19cd80261445fe"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The passages do not explicitly state that nitazenes can be much stronger than 'natural opioids' (the nitazene passage mentions morphine, while the FRANK passage about natural opioids refers to synthetic opioids generally)."
-    },
-    {
-     "part": "but",
-     "text": "Information on how nitazenes work in the body and their harms remains limited.",
-     "rests_on": [
-      {
-       "label": "L2",
-       "ref": "pereira_2025",
-       "where": "4. Analytical Challenges in Forensic and Toxicological Investigations",
-       "quote": "Although nitazenes began appearing more consistently on the drug market in 2019, information on their pharmacology, toxicology, and associated harms remains limited.",
-       "sha": "4175c72e8e8b7b8f"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "FRANK says nitazenes can be much stronger than natural opioids, with a higher risk of overdose, especially when mixed with other drugs.",
-     "rests_on": [
-      {
-       "label": "F10",
-       "ref": "frank_synthetic-opioids",
-       "where": "Quick info / Effects on your body",
-       "quote": "Effects are similar to natural opioids but can be much stronger, especially when mixed with other drugs, with a higher risk of overdose.",
-       "sha": "5096fe6e715fcea4"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The FRANK passage refers to new synthetic opioids in general, not specifically nitazenes."
-    },
-    {
-     "part": "how2",
-     "text": "FRANK says mixing nitazenes with alcohol, benzodiazepines, or heroin increases the risk of overdose and death.",
-     "rests_on": [
-      {
-       "label": "F11",
-       "ref": "frank_synthetic-opioids",
-       "where": "Mixing new synthetic opioids with other drugs / Is it dangerous to mix with other drugs?",
-       "quote": "Yes. There is a greater risk of overdose and death if you mix synthetic opioids with other drugs that suppress breathing such as alcohol, benzodiazepines (like diazepam or Xanax/Valium), and/or other opiate drugs (like heroin).",
-       "sha": "78aa332197e5033c"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "Passage refers to \"synthetic opioids\" generally, not specifically to nitazenes."
-    },
-    {
-     "part": "how3",
-     "text": "FRANK says nitazenes can stop normal breathing, including respiratory arrest, which is often fatal.",
-     "rests_on": [
-      {
-       "label": "F12",
-       "ref": "frank_synthetic-opioids",
-       "where": "Mixing new synthetic opioids with other drugs / Physical health risks",
-       "quote": "Suppression of normal breathing, including respiratory arrest (when you stop breathing altogether) which is often fatal.",
-       "sha": "aa253ca3feb37814"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "Passage describes effects of synthetic opioids in general, not nitazenes specifically."
-    },
-    {
-     "part": "how4",
-     "text": "A 2025 review says the main cause of death is severe and prolonged breathing problems.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "pereira_2025",
-       "where": "Abstract",
-       "quote": "The primary cause of death is severe and prolonged respiratory depression.",
-       "sha": "ad19cd80261445fe"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Nitazenes are often mixed into other drugs without warning, which can cause accidental overdose. They have a very narrow safe dose range, and the main cause of death is severe breathing problems.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "pereira_2025",
-       "where": "Abstract",
-       "quote": "Nitazenes are frequently mis-sold as counterfeit medications or adulterated into other drugs, resulting in unintentional exposure and overdose, particularly among opioid-naïve users.",
-       "sha": "ad19cd80261445fe"
-      },
-      {
-       "label": "F10",
-       "ref": "frank_synthetic-opioids",
-       "where": "Quick info / Effects on your body",
-       "quote": "Effects are similar to natural opioids but can be much stronger, especially when mixed with other drugs, with a higher risk of overdose.",
-       "sha": "5096fe6e715fcea4"
-      },
-      {
-       "label": "F6",
-       "ref": "pereira_2025",
-       "where": "3. Pharmacological Profile and Toxicity of Nitazenes",
-       "quote": "Nitazenes exhibit a very narrow safe dose consumption range, meaning there is a small margin between the dose that provides desired effects and the dose that causes severe adverse effects such as respiratory depression or apnea.",
-       "sha": "15a1ae3eb26bfe16"
-      },
-      {
-       "label": "F4",
-       "ref": "pereira_2025",
-       "where": "Abstract",
-       "quote": "The primary cause of death is severe and prolonged respiratory depression.",
-       "sha": "ad19cd80261445fe"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "Information on the pharmacology, toxicology, and associated harms of nitazenes remains limited.",
-     "rests_on": [
-      {
-       "label": "L2",
-       "ref": "pereira_2025",
-       "where": "4. Analytical Challenges in Forensic and Toxicological Investigations",
-       "quote": "Although nitazenes began appearing more consistently on the drug market in 2019, information on their pharmacology, toxicology, and associated harms remains limited.",
-       "sha": "4175c72e8e8b7b8f"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: a clinical word where an everyday one exists (“pharmacology”): say it plainly"
-    },
-    {
-     "part": "how1",
-     "text": "FRANK says nitazenes can be much stronger than natural opioids, with a higher risk of overdose, especially when mixed with other drugs.",
-     "rests_on": [
-      {
-       "label": "F10",
-       "ref": "frank_synthetic-opioids",
-       "where": "Quick info / Effects on your body",
-       "quote": "Effects are similar to natural opioids but can be much stronger, especially when mixed with other drugs, with a higher risk of overdose.",
-       "sha": "5096fe6e715fcea4"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "FRANK says mixing nitazenes with alcohol, benzodiazepines, or heroin increases the risk of overdose and death.",
-     "rests_on": [
-      {
-       "label": "F11",
-       "ref": "frank_synthetic-opioids",
-       "where": "Mixing new synthetic opioids with other drugs / Is it dangerous to mix with other drugs?",
-       "quote": "Yes. There is a greater risk of overdose and death if you mix synthetic opioids with other drugs that suppress breathing such as alcohol, benzodiazepines (like diazepam or Xanax/Valium), and/or other opiate drugs (like heroin).",
-       "sha": "78aa332197e5033c"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "FRANK says nitazenes can suppress normal breathing, including respiratory arrest, which is often fatal.",
-     "rests_on": [
-      {
-       "label": "F12",
-       "ref": "frank_synthetic-opioids",
-       "where": "Mixing new synthetic opioids with other drugs / Physical health risks",
-       "quote": "Suppression of normal breathing, including respiratory arrest (when you stop breathing altogether) which is often fatal.",
-       "sha": "aa253ca3feb37814"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how4",
-     "text": "A 2025 review says the primary cause of death is severe and prolonged respiratory depression.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "pereira_2025",
-       "where": "Abstract",
-       "quote": "The primary cause of death is severe and prolonged respiratory depression.",
-       "sha": "ad19cd80261445fe"
-      }
-     ],
-     "ok": true
-    }
-   ]
+   ],
+   "by": "a rule",
+   "said": "a rule: a number that is not in the paper's words it rests on (10)"
   }
  ],
  "panel": {
@@ -938,54 +792,331 @@
     ""
    ]
   },
-  "gemini:gemini-3.6-flash": {
-   "short": [
-    false,
-    "The passages do not explicitly state that nitazenes can be much stronger than 'natural opioids' (the nitazene passage mentions morphine, while the FRANK passage about natural opioids refers to synthetic opioids generally)."
-   ],
-   "but": [
-    true,
-    ""
-   ],
-   "how1": [
-    false,
-    "The FRANK passage refers to new synthetic opioids in general, not specifically nitazenes."
-   ],
-   "how2": [
-    false,
-    "The FRANK passage refers to synthetic opioids in general, not specifically nitazenes."
-   ],
-   "how3": [
-    false,
-    "The FRANK passage refers to new synthetic opioids in general, not specifically nitazenes."
-   ],
-   "how4": [
-    true,
-    ""
-   ]
-  }
+  "gemini:gemini-3.6-flash": "could not be asked: gemini could not be reached: The read operation timed out",
+  "gemini:gemini-3-flash-preview": "could not be asked: the time for this question was over before gemini-3-flash-preview could be asked",
+  "gemini:gemini-4-hydrogen": "could not be asked: the time for this question was over before gemini-4-hydrogen could be asked",
+  "gemini:gemini-3.8-flash": "could not be asked: the time for this question was over before gemini-3.8-flash could be asked"
  },
- "panel_gap": [],
+ "panel_gap": [
+  "gemini-3.6-flash"
+ ],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.3835,
-   "but": 0.9458,
-   "how1": 0.0355,
-   "how2": 0.1255,
-   "how3": 0.1142,
-   "how4": 0.6072
+   "short": 0.0905,
+   "but": 0.9468,
+   "how1": 0.859,
+   "how2": 0.4217,
+   "how3": 0.6571,
+   "how4": 0.0734
   },
   "scores_quotes_alone": {
-   "short": 0.085,
-   "but": 0.7204,
-   "how1": 0.022,
-   "how2": 0.1311,
-   "how3": 0.1629,
-   "how4": 0.4367
+   "short": 0.1081,
+   "but": 0.8229,
+   "how1": 0.7382,
+   "how2": 0.6168,
+   "how3": 0.692,
+   "how4": 0.1932
   }
  },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Nitazenes are opioids hundreds to thousands times stronger than morphine. They have a tiny gap between a dose that works and one that stops breathing.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "pergolizzijr_2023",
+       "where": "Abstract",
+       "quote": "A characteristic of nitazenes is their high potency (e.g., hundreds to thousands fold more potent than morphine and other opioids and tenfold more potent than fentanyl).",
+       "sha": "d998d12231cc3a97"
+      },
+      {
+       "label": "F5",
+       "ref": "pereira_2025",
+       "where": "3. Pharmacological Profile and Toxicity of Nitazenes",
+       "quote": "The most critical and dangerous toxic effect of nitazenes is prolonged and severe respiratory depression, which is the primary cause of overdose deaths associated with these compounds.",
+       "sha": "15a1ae3eb26bfe16"
+      },
+      {
+       "label": "F6",
+       "ref": "pereira_2025",
+       "where": "3. Pharmacological Profile and Toxicity of Nitazenes",
+       "quote": "Nitazenes exhibit a very narrow safe dose consumption range, meaning there is a small margin between the dose that provides desired effects and the dose that causes severe adverse effects such as respiratory depression or apnea.",
+       "sha": "15a1ae3eb26bfe16"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3-flash-preview) did not accept it: The sentence is stronger and more certain than the passages: it uses 'tiny' where the passage says 'small', and it states nitazenes 'are' hundreds to thousands of times stronger than morphine, whereas the passages describe this as a charac"
+    },
+    {
+     "part": "but",
+     "text": "The exact amount that kills a person is not known, especially when mixed with other drugs or health problems.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "pergolizzijr_2023",
+       "where": "Review",
+       "quote": "The lethal doses for nitazenes in humans, particularly in combination with other drugs or medical conditions, are not known.",
+       "sha": "b7fc69862ee6a844"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "The main danger is that breathing slows down or stops, which is why people die from overdoses.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "pereira_2025",
+       "where": "Abstract",
+       "quote": "This perspective paper highlights critical gaps in detection, clinical management, and regulato",
+       "sha": "ad19cd80261445fe"
+      },
+      {
+       "label": "F5",
+       "ref": "pereira_2025",
+       "where": "3. Pharmacological Profile and Toxicity of Nitazenes",
+       "quote": "The most critical and dangerous toxic effect of nitazenes is prolonged and severe respiratory depression, which is the primary cause of overdose deaths associated with these compounds.",
+       "sha": "15a1ae3eb26bfe16"
+      },
+      {
+       "label": "F6",
+       "ref": "pereira_2025",
+       "where": "3. Pharmacological Profile and Toxicity of Nitazenes",
+       "quote": "Nitazenes exhibit a very narrow safe dose consumption range, meaning there is a small margin between the dose that provides desired effects and the dose that causes severe adverse effects such as respiratory depression or apnea.",
+       "sha": "15a1ae3eb26bfe16"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3-flash-preview) did not accept it: The sentence says 'breathing slows down or stops' is why people die, but the passages state that 'respiratory depression' (slowing) is the primary cause of death, while 'apnea' (stopping) is listed as a separate severe effect."
+    },
+    {
+     "part": "how3",
+     "text": "Sold as powders or fake pills, they can make people dependent. At least 17 deaths were reported in Australia since 2021.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "adf_nitazenes",
+       "where": "What are nitazenes? / What do nitazenes look like?",
+       "quote": "Nitazenes are sold as a white powder, crystalline solid, or brown/yellow powder. They have also been found in tablets (fake oxycodone), heroin, ketamine, and synthetic cannabinoids.",
+       "sha": "35a46482a3c4e2f3"
+      },
+      {
+       "label": "F8",
+       "ref": "adf_nitazenes",
+       "where": "Long-term effects / Dependence",
+       "quote": "People who regularly use nitazenes may become dependent. They may feel they need to use nitazenes to go about usual activities like working, studying and socialising, or just to get through the day.",
+       "sha": "801f07253ce8c924"
+      },
+      {
+       "label": "F9",
+       "ref": "adf_nitazenes",
+       "where": "Path2Help / National",
+       "quote": "Since 2021, at least 17 overdose deaths related to nitazenes have been reported in Australia.",
+       "sha": "80e2dd8a33498e8f"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "Effects feel like other opioids but hit harder, raising overdose risk. Side effects include slow breathing, nausea, and confusion.",
+     "rests_on": [
+      {
+       "label": "F10",
+       "ref": "frank_synthetic-opioids",
+       "where": "Quick info / Effects on your body",
+       "quote": "Effects are similar to natural opioids but can be much stronger, especially when mixed with other drugs, with a higher risk of overdose.",
+       "sha": "5096fe6e715fcea4"
+      },
+      {
+       "label": "F11",
+       "ref": "frank_synthetic-opioids",
+       "where": "Quick info / Effects on your body",
+       "quote": "Side effects can include respiratory depression, nausea and confusion.",
+       "sha": "5096fe6e715fcea4"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3-flash-preview) did not accept it: The sentence is more certain than the passage: it says effects 'hit harder' and side effects 'include' certain symptoms, whereas the passage says they 'can be much stronger' and 'can include' those symptoms."
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Nitazenes are hundreds to thousands of times more potent than morphine and ten times more potent than fentanyl. They have a very narrow safe dose range, and their main danger is severe breathing problems.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "pergolizzijr_2023",
+       "where": "Abstract",
+       "quote": "A characteristic of nitazenes is their high potency (e.g., hundreds to thousands fold more potent than morphine and other opioids and tenfold more potent than fentanyl).",
+       "sha": "d998d12231cc3a97"
+      },
+      {
+       "label": "F5",
+       "ref": "pereira_2025",
+       "where": "3. Pharmacological Profile and Toxicity of Nitazenes",
+       "quote": "The most critical and dangerous toxic effect of nitazenes is prolonged and severe respiratory depression, which is the primary cause of overdose deaths associated with these compounds.",
+       "sha": "15a1ae3eb26bfe16"
+      },
+      {
+       "label": "F6",
+       "ref": "pereira_2025",
+       "where": "3. Pharmacological Profile and Toxicity of Nitazenes",
+       "quote": "Nitazenes exhibit a very narrow safe dose consumption range, meaning there is a small margin between the dose that provides desired effects and the dose that causes severe adverse effects such as respiratory depression or apnea.",
+       "sha": "15a1ae3eb26bfe16"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a number that is not in the paper's words it rests on (10)"
+    },
+    {
+     "part": "but",
+     "text": "The lethal doses of nitazenes in humans, especially when combined with other drugs or medical conditions, are not known.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "pergolizzijr_2023",
+       "where": "Review",
+       "quote": "The lethal doses for nitazenes in humans, particularly in combination with other drugs or medical conditions, are not known.",
+       "sha": "b7fc69862ee6a844"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "The most critical and dangerous toxic effect is prolonged and severe respiratory depression, which is the primary cause of overdose deaths.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "pereira_2025",
+       "where": "Abstract",
+       "quote": "This perspective paper highlights critical gaps in detection, clinical management, and regulato",
+       "sha": "ad19cd80261445fe"
+      },
+      {
+       "label": "F5",
+       "ref": "pereira_2025",
+       "where": "3. Pharmacological Profile and Toxicity of Nitazenes",
+       "quote": "The most critical and dangerous toxic effect of nitazenes is prolonged and severe respiratory depression, which is the primary cause of overdose deaths associated with these compounds.",
+       "sha": "15a1ae3eb26bfe16"
+      },
+      {
+       "label": "F6",
+       "ref": "pereira_2025",
+       "where": "3. Pharmacological Profile and Toxicity of Nitazenes",
+       "quote": "Nitazenes exhibit a very narrow safe dose consumption range, meaning there is a small margin between the dose that provides desired effects and the dose that causes severe adverse effects such as respiratory depression or apnea.",
+       "sha": "15a1ae3eb26bfe16"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Certain nitazenes are more potent than fentanyl and are increasingly found on the illicit drug market in North America and Europe.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "pergolizzijr_2023",
+       "where": "Review",
+       "quote": "This is a narrative review that used the PubMed and Google Scholar databases to search for peer-reviewed articles on nitazenes.",
+       "sha": "fe60abe091297da8"
+      },
+      {
+       "label": "F1",
+       "ref": "pergolizzijr_2023",
+       "where": "Abstract",
+       "quote": "A characteristic of nitazenes is their high potency (e.g., hundreds to thousands fold more potent than morphine and other opioids and tenfold more potent than fentanyl).",
+       "sha": "d998d12231cc3a97"
+      },
+      {
+       "label": "F3",
+       "ref": "pergolizzijr_2023",
+       "where": "Conclusions",
+       "quote": "Certain nitazenes can be more potent than fentanyl and are increasingly found on the illicit drug market in North America and Europe.",
+       "sha": "c46bc1a1abf9bc45"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it copies 18 words of its source in a row (“more potent than fentanyl and are increasingly found …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+    },
+    {
+     "part": "how3",
+     "text": "Nitazenes are sold as white, crystalline, or brown/yellow powder and found in fake tablets, heroin, ketamine, and synthetic cannabinoids. Since 2021, at least 17 overdose deaths have been reported in Australia.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "adf_nitazenes",
+       "where": "What are nitazenes? / What do nitazenes look like?",
+       "quote": "Nitazenes are sold as a white powder, crystalline solid, or brown/yellow powder. They have also been found in tablets (fake oxycodone), heroin, ketamine, and synthetic cannabinoids.",
+       "sha": "35a46482a3c4e2f3"
+      },
+      {
+       "label": "F8",
+       "ref": "adf_nitazenes",
+       "where": "Long-term effects / Dependence",
+       "quote": "People who regularly use nitazenes may become dependent. They may feel they need to use nitazenes to go about usual activities like working, studying and socialising, or just to get through the day.",
+       "sha": "801f07253ce8c924"
+      },
+      {
+       "label": "F9",
+       "ref": "adf_nitazenes",
+       "where": "Path2Help / National",
+       "quote": "Since 2021, at least 17 overdose deaths related to nitazenes have been reported in Australia.",
+       "sha": "80e2dd8a33498e8f"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "Effects are similar to natural opioids but can be much stronger, particularly when mixed with other drugs. Side effects can include respiratory depression, nausea, and confusion.",
+     "rests_on": [
+      {
+       "label": "F10",
+       "ref": "frank_synthetic-opioids",
+       "where": "Quick info / Effects on your body",
+       "quote": "Effects are similar to natural opioids but can be much stronger, especially when mixed with other drugs, with a higher risk of overdose.",
+       "sha": "5096fe6e715fcea4"
+      },
+      {
+       "label": "F11",
+       "ref": "frank_synthetic-opioids",
+       "where": "Quick info / Effects on your body",
+       "quote": "Side effects can include respiratory depression, nausea and confusion.",
+       "sha": "5096fe6e715fcea4"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "stakes": "dying",
+ "with_checked": {
+  "differs": [],
+  "same": []
+ },
+ "for": "again",
+ "soft": "a further reader could not be asked",
  "place": {
   "home": "new:Nitazenes and other new synthetic opioids",
   "also": [
