@@ -17,41 +17,270 @@
   "alcohol"
  ],
  "made": {
-  "on": "2026-12-01",
+  "on": "2026-12-02",
   "models": {
    "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "groq:openai/gpt-oss-120b",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "@cf/openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
   },
-  "run": "46672431837",
-  "read_seconds": 100,
+  "run": "46784372938",
+  "read_by": {
+   "gemini-3.5-flash-lite": 8,
+   "gemini-3.1-flash-lite": 3
+  },
+  "read_seconds": 61,
   "from": {
    "papers": 0,
    "summaries": 0,
-   "official": 0
+   "official": 2
   },
-  "neurons": 0.0,
-  "seconds": 100
+  "neurons": 359.8,
+  "seconds": 85
  },
- "status": "none",
- "why": "no source that can be read gave a finding for this question (3 source(s) could not be fetched just now, 3 of them for want of time: tried again in the next run)",
+ "status": "published",
+ "why": "passed every gate",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
-  "time": "3 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gemini-3.5-flash-lite read from there",
+  "read": "7 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.79, but 0.97, how1 0.87, how2 0.97",
+  "check": "every sentence kept was accepted by the second reader (@cf/openai/gpt-oss-120b); 1 How-do-we-know line(s) dropped; it also found that the short answer answers the question and that the But is about that answer",
+  "rules": "nothing against it",
+  "checked": "set beside the checked claims of the same page: nothing against them"
  },
- "sources": [],
- "parts": [],
+ "sources": [
+  {
+   "read": "page",
+   "ref": {
+    "id": "healthcanada_about",
+    "type": "webpage",
+    "title": "About alcohol",
+    "author": [
+     {
+      "literal": "Health Canada"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       6,
+       18
+      ]
+     ]
+    },
+    "URL": "https://www.canada.ca/en/health-canada/services/substance-use/alcohol/about.html",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       2
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-02"
+    },
+    "publisher": "Government of Canada"
+   },
+   "title": "About alcohol",
+   "year": 2025,
+   "kind": "official",
+   "people": true,
+   "near": 0.67,
+   "name": "Health Canada",
+   "short": "Health Canada",
+   "tier": 1,
+   "address": "https://www.canada.ca/en/health-canada/services/substance-use/alcohol/about.html",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 4,
+     "where": "How alcohol affects you",
+     "quote": "It can make you feel: a sense of wellbeing; relaxed; disinhibited (having less control over your actions, especially inappropriate actions); euphoric (intense feeling of excitement or happiness)",
+     "text": "Alcohol can make you feel a sense of wellbeing, relaxed, disinhibited, and euphoric.",
+     "id": "F3",
+     "second_hand": ""
+    },
+    {
+     "passage": 6,
+     "where": "How alcohol affects you / How long it takes for alcohol to affect you",
+     "quote": "How long it takes alcohol to affect you varies greatly.",
+     "text": "How long it takes alcohol to affect you varies greatly.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 6,
+     "where": "How alcohol affects you / How long it takes for alcohol to affect you",
+     "quote": "Alcohol continues to circulate through your body until your liver eliminates it.",
+     "text": "Alcohol continues to circulate through your body until your liver eliminates it.",
+     "id": "F5",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "C"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "nhs_alcohol-poisoning",
+    "type": "webpage",
+    "title": "Alcohol poisoning",
+    "author": [
+     {
+      "literal": "NHS"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       8,
+       7
+      ]
+     ]
+    },
+    "URL": "https://www.nhs.uk/conditions/alcohol-poisoning/",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       2
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-02"
+    }
+   },
+   "title": "Alcohol poisoning",
+   "year": 2026,
+   "kind": "official",
+   "people": true,
+   "near": 0.598,
+   "name": "NHS",
+   "short": "the NHS",
+   "tier": 1,
+   "address": "https://www.nhs.uk/conditions/alcohol-poisoning/",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 2,
+     "where": "Symptoms of alcohol poisoning",
+     "quote": "Symptoms start after drinking a lot of alcohol and may include: confusion; slurring words or being unable to speak; being unable to coordinate movement – for example, being unable to stand, walk, or pick things up",
+     "text": "Symptoms of alcohol poisoning include confusion, slurred speech, and an inability to coordinate movement such as standing or walking.",
+     "id": "F6",
+     "second_hand": ""
+    },
+    {
+     "passage": 6,
+     "where": "Treatment for alcohol poisoning",
+     "quote": "You may also be given help with your breathing until the effects of the alcohol wear off.",
+     "text": "The effects of alcohol eventually wear off.",
+     "id": "F7",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 7,
+     "where": "Causes of alcohol poisoning",
+     "quote": "Alcohol affects people differently. Some people may be able to drink more alcohol than others with fewer effects.",
+     "text": "The effects of alcohol vary between different people.",
+     "id": "L3",
+     "second_hand": ""
+    }
+   ],
+   "tag": "D"
+  }
+ ],
+ "parts": [
+  {
+   "part": "short",
+   "text": "Alcohol can make you feel relaxed, disinhibited, and euphoric. The effects eventually wear off.",
+   "uses": [
+    "F3",
+    "F7"
+   ],
+   "rests_on": [
+    {
+     "label": "F3",
+     "ref": "healthcanada_about",
+     "where": "How alcohol affects you",
+     "quote": "It can make you feel: a sense of wellbeing; relaxed; disinhibited (having less control over your actions, especially inappropriate actions); euphoric (intense feeling of excitement or happiness)",
+     "sha": "e053b9230de5d26f"
+    },
+    {
+     "label": "F7",
+     "ref": "nhs_alcohol-poisoning",
+     "where": "Treatment for alcohol poisoning",
+     "quote": "You may also be given help with your breathing until the effects of the alcohol wear off.",
+     "sha": "4332c8624e4fec64"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "The effects of alcohol vary between different people.",
+   "uses": [
+    "L3"
+   ],
+   "rests_on": [
+    {
+     "label": "L3",
+     "ref": "nhs_alcohol-poisoning",
+     "where": "Causes of alcohol poisoning",
+     "quote": "Alcohol affects people differently. Some people may be able to drink more alcohol than others with fewer effects.",
+     "sha": "bdf6d61cf530f39c"
+    }
+   ]
+  },
+  {
+   "part": "how2",
+   "text": "The effects of alcohol wear off as the liver eliminates it.",
+   "uses": [
+    "F5",
+    "F7"
+   ],
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "healthcanada_about",
+     "where": "How alcohol affects you / How long it takes for alcohol to affect you",
+     "quote": "Alcohol continues to circulate through your body until your liver eliminates it.",
+     "sha": "e38906ff813e4075"
+    },
+    {
+     "label": "F7",
+     "ref": "nhs_alcohol-poisoning",
+     "where": "Treatment for alcohol poisoning",
+     "quote": "You may also be given help with your breathing until the effects of the alcohol wear off.",
+     "sha": "4332c8624e4fec64"
+    }
+   ],
+   "quote": "Alcohol continues to circulate through your body until your liver eliminates it",
+   "quote_ref": "healthcanada_about"
+  }
+ ],
  "complete": false,
- "missing": "",
+ "missing": "how long the effects last",
  "wanted": [
   {
    "doi": "10.1016/j.smrv.2024.102030",
@@ -108,6 +337,14 @@
    "why": "the answer was not accepted: a further reader (gemini-3.6-flash) did not accept it: The passages do not state that the findings were from a lab study.",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-01",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question (3 source(s) could not be fetched just now, 3 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -117,17 +354,22 @@
    "kind": "review",
    "at": "10.1186/s12889-026-27796-1",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
   },
   {
    "title": "Alcohol's Effects on the Lung and Lung Disease",
    "read": "full",
    "kind": "review",
    "at": "10.35946/arcr.v45.1.11",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 1,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Acute alcohol exposure may have bronchodilatory effects, while chronic alcohol use can lead to detrimental changes in bronchial motor tone and overall airway function.",
+     "quote": "the data also suggest that although acute alcohol exposure may have bronchodilatory effects, chronic misuse can lead to detrimental changes in bronchial motor tone and overall airway function.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "Perpetrator alcohol use and intimate partner violence in high-income countries: A systematic review and meta-analysis",
@@ -143,11 +385,144 @@
    "kind": "review",
    "at": "10.1093/europace/euag111",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
+  },
+  {
+   "title": "Impact of Alcohol Intake on Parkinson's Disease Risk and Progression: A Systematic Review and Dose-Response Meta-Analysis of Prospective Studies",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1002/mds.70200",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Alcohol Consumption Behaviors and Liver Disease: Is There a Safer Drinking Practices?",
+   "read": "full",
+   "kind": "review",
+   "at": "10.12659/msm.948617",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Effects of acute alcohol administration on endocannabinoids and relation to subjective effects",
+   "read": "full",
+   "kind": "study",
+   "at": "10.1007/s00213-025-06843-6",
+   "kept": 1,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "The stimulatory effects of alcohol peak at 30 minutes and the sedative effects peak at 150 minutes in a laboratory setting.",
+     "quote": "Consistent with the biphasic effects of alcohol, the stimulatory effects of alcohol peaked at T + 30 min and the sedative effects at T + 150 min.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
+  },
+  {
+   "title": "Alcohol's Effects on the Body",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.niaaa.nih.gov/alcohols-effects-health/alcohols-effects-body",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "About alcohol",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.canada.ca/en/health-canada/services/substance-use/alcohol/about.html",
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "How long it takes alcohol to affect you varies greatly.",
+     "why": "no sentence"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "Exactly how it affects you depends on factors such as: the amount you drink; your gender and age; your body size; how quickly you drink; the amount and type of food you have eaten; medications you are",
+     "why": "no sentence"
+    }
+   ]
+  },
+  {
+   "title": "Alcohol Use and Your Health",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.cdc.gov/alcohol/about-alcohol-use/index.html",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Alcohol poisoning",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.nhs.uk/conditions/alcohol-poisoning/",
+   "kept": 2,
+   "thrown": []
   }
  ],
- "soft": "a source could not be fetched",
+ "plan": {
+  "short": [
+   "F3",
+   "F7"
+  ],
+  "direct": "",
+  "but": [
+   "L3"
+  ],
+  "how": [
+   [
+    "F3",
+    "F5"
+   ],
+   [
+    "F7"
+   ]
+  ],
+  "unanswered": "precise duration in hours"
+ },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.7902,
+   "but": 0.9682,
+   "how1": 0.8654,
+   "how2": 0.9658
+  },
+  "scores_quotes_alone": {
+   "short": 0.5503,
+   "but": 0.9715,
+   "how1": 0.6767,
+   "how2": 0.8984
+  }
+ },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how1",
+   "text": "Alcohol makes people feel a sense of wellbeing, relaxed, disinhibited, and euphoric.",
+   "rests_on": [
+    {
+     "label": "F3",
+     "ref": "healthcanada_about",
+     "where": "How alcohol affects you",
+     "quote": "It can make you feel: a sense of wellbeing; relaxed; disinhibited (having less control over your actions, especially inappropriate actions); euphoric (intense feeling of excitement or happiness)",
+     "sha": "e053b9230de5d26f"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The sentence states a definite effect ('makes people feel') whereas the passage only says alcohol 'can' make you feel those sensations."
+  }
+ ],
+ "with_checked": {
+  "differs": [],
+  "same": []
+ },
  "place": {
   "home": "alcohol",
   "also": [],
