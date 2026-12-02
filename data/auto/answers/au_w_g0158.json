@@ -15,35 +15,43 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-26",
+  "on": "2026-12-02",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
+   "reader": "gemini:gemini-3.5-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "gemini:gemini-3.5-flash-lite",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3-flash-preview",
-   "team": "team L",
-   "reader_2": "groq:openai/gpt-oss-20b",
-   "also1_else": "gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3-flash-preview",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "45806801215",
-  "read_seconds": 15,
+  "run": "46986638458",
+  "read_by": {
+   "gemini-3.5-flash-lite": 1,
+   "gemini-3.1-flash-lite": 1
+  },
+  "read_seconds": 3,
   "from": {
    "papers": 1,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 75
+  "seconds": 70
  },
- "status": "none",
- "why": "no draft passed: not accepted at try 2: a second reader did not accept but (it is about something else than the short answer). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "status": "published",
+ "why": "passed every gate",
  "gates": {
-  "read": "2 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 official page(s), 0 paper(s) read in summary only",
-  "rules": "broken at try 3: short: words that are not person-first (“users”); how1: words that are not person-first (“users”)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.96, but 0.97, how1 0.93, how2 0.92",
-  "check": "not accepted at try 2: a second reader did not accept but (it is about something else than the short answer). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
+  "read": "2 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: words that are not person-first (“user”))",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.67, but 0.98, how2 0.96",
+  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3-flash-preview",
+  "but": "the writer's But was not accepted (it is about something else than the short answer): the code wrote the But itself, from what this answer rests on",
+  "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
   {
@@ -80,10 +88,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-26",
+     "verified_on": "2026-12-02",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-26"
+      "checked_on": "2026-12-02"
      },
      "online_first_year": 2025
     },
@@ -107,15 +115,15 @@
      "passage": 16,
      "where": "Introduction › Diarylethylamines and their uses",
      "quote": "Online users fora warn about the strong addictive potential, high tolerance and compulsive intake of diphenidine, ephenidine and MXP.",
-     "text": "Online users warn that people who use diphenidine, ephenidine and MXP develop a high tolerance to these substances.",
+     "text": "Online users fora warn about high tolerance regarding diphenidine, ephenidine, and MXP.",
      "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 1,
      "where": "Abstract",
-     "quote": "Diarylethylamine drugs possess dissociative properties. These emerged as drugs of misuse, with reports of strong addictive potential, high tolerance and compulsive intake.",
-     "text": "Diarylethylamine drugs are reported to have a high tolerance.",
+     "quote": "These emerged as drugs of misuse, with reports of strong addictive potential, high tolerance and compulsive intake.",
+     "text": "Reports mention high tolerance regarding diarylethylamine drugs.",
      "id": "F2",
      "second_hand": ""
     }
@@ -124,8 +132,8 @@
     {
      "passage": 21,
      "where": "Introduction › Pharmacological and toxicological effects",
-     "quote": "There is little by way of toxicological information on these molecules, other than from case reports on the acute toxicity of diphenidine and MXP",
-     "text": "There is very little toxicological information available for these molecules beyond case reports regarding acute toxicity.",
+     "quote": "There is little by way of toxicological information on these molecules, other than from case reports on the acute toxicity of diphenidine and MXP; these are summarised in the: 11–13) report.",
+     "text": "There is little toxicological information on these molecules other than from case reports on the acute toxicity of diphenidine and MXP.",
      "id": "L1",
      "second_hand": ""
     }
@@ -133,12 +141,81 @@
    "tag": "A"
   }
  ],
- "parts": [],
- "complete": false,
+ "parts": [
+  {
+   "part": "short",
+   "text": "Yes. Reports describe high tolerance for diphenidine and MXP, along with strong addictive potential and compulsive intake.",
+   "uses": [
+    "F1",
+    "F2"
+   ],
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "corkery_2026",
+     "where": "Introduction › Diarylethylamines and their uses",
+     "quote": "Online users fora warn about the strong addictive potential, high tolerance and compulsive intake of diphenidine, ephenidine and MXP.",
+     "sha": "3c178c8e5bae506b"
+    },
+    {
+     "label": "F2",
+     "ref": "corkery_2026",
+     "where": "Abstract",
+     "quote": "These emerged as drugs of misuse, with reports of strong addictive potential, high tolerance and compulsive intake.",
+     "sha": "ce22137a79c719b2"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "This rests on 1 review.",
+   "uses": [
+    "F1"
+   ],
+   "fixed": true,
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "corkery_2026",
+     "where": "Introduction › Diarylethylamines and their uses",
+     "quote": "Online users fora warn about the strong addictive potential, high tolerance and compulsive intake of diphenidine, ephenidine and MXP.",
+     "sha": "3c178c8e5bae506b"
+    }
+   ]
+  },
+  {
+   "part": "how2",
+   "text": "Reports describe diarylethylamine drugs as having strong addictive potential, high tolerance, and compulsive intake.",
+   "uses": [
+    "F2"
+   ],
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "corkery_2026",
+     "where": "Abstract",
+     "quote": "These emerged as drugs of misuse, with reports of strong addictive potential, high tolerance and compulsive intake.",
+     "sha": "ce22137a79c719b2"
+    }
+   ],
+   "quote": "with reports of strong addictive potential, high tolerance and compulsive intake",
+   "quote_ref": "corkery_2026"
+  }
+ ],
+ "complete": true,
  "missing": "",
  "wanted": [],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-26",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept but (it is about something else than the short answer). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "Deaths related to the use of diarylethylamines, with a focus on the United Kingdom: A systematic review and case series report",
@@ -149,8 +226,8 @@
    "thrown": [
     {
      "kind": "text",
-     "text": "A systematic review and case series report on deaths related to the use of diarylethylamines.",
-     "quote": "Deaths related to the use of diarylethylamines, with a focus on the United Kingdom: A systematic review and case series report (2026), Journal of psychopharmacology (Oxford, England).",
+     "text": "a systematic review and case series report focusing on diarylethylamine-related deaths in the United Kingdom",
+     "quote": "Deaths related to the use of diarylethylamines, with a focus on the United Kingdom: A systematic review and case series report (2026)",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
@@ -161,14 +238,7 @@
    "kind": "study",
    "at": "10.1186/s12954-023-00836-4",
    "kept": 0,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "The volunteers who provided samples via AIDES may not represent the entire population of people who use 3-MMC.",
-     "quote": "Samples were supplied by volunteers, via AIDES, who may not be representative of all 3-MMC users.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   }
  ],
  "plan": {
@@ -186,7 +256,7 @@
     "F2"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "extent and time course of tolerance"
  },
  "tries": [
   {
@@ -195,7 +265,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes. Online users and reports say people who use diphenidine and MXP build up a high tolerance to these substances.",
+     "text": "Yes. Online users warn that diphenidine and MXP cause high tolerance and compulsive intake.",
      "rests_on": [
       {
        "label": "F1",
@@ -208,23 +278,23 @@
        "label": "F2",
        "ref": "corkery_2026",
        "where": "Abstract",
-       "quote": "Diarylethylamine drugs possess dissociative properties. These emerged as drugs of misuse, with reports of strong addictive potential, high tolerance and compulsive intake.",
+       "quote": "These emerged as drugs of misuse, with reports of strong addictive potential, high tolerance and compulsive intake.",
        "sha": "ce22137a79c719b2"
       }
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: words that are not person-first (“users”)"
+     "said": "a rule: words that are not person-first (“users”); it says “cause”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
     },
     {
      "part": "but",
-     "text": "There is very little toxicological information available for these molecules beyond case reports regarding acute toxicity.",
+     "text": "There is little toxicological information on these drugs other than case reports on acute toxicity.",
      "rests_on": [
       {
        "label": "L1",
        "ref": "corkery_2026",
        "where": "Introduction › Pharmacological and toxicological effects",
-       "quote": "There is little by way of toxicological information on these molecules, other than from case reports on the acute toxicity of diphenidine and MXP",
+       "quote": "There is little by way of toxicological information on these molecules, other than from case reports on the acute toxicity of diphenidine and MXP; these are summarised in the: 11–13) report.",
        "sha": "02c766b1ad01e752"
       }
      ],
@@ -232,7 +302,7 @@
     },
     {
      "part": "how1",
-     "text": "A 2026 review of case reports notes that online users warn about the strong addictive potential and high tolerance of diphenidine and MXP.",
+     "text": "Online users warn about strong addictive potential, high tolerance, and compulsive intake of diphenidine and MXP.",
      "rests_on": [
       {
        "label": "F1",
@@ -248,13 +318,13 @@
     },
     {
      "part": "how2",
-     "text": "The same review states that diarylethylamine drugs are reported to have a high tolerance and compulsive intake.",
+     "text": "Reports describe diarylethylamine drugs as having strong addictive potential, high tolerance, and compulsive intake.",
      "rests_on": [
       {
        "label": "F2",
        "ref": "corkery_2026",
        "where": "Abstract",
-       "quote": "Diarylethylamine drugs possess dissociative properties. These emerged as drugs of misuse, with reports of strong addictive potential, high tolerance and compulsive intake.",
+       "quote": "These emerged as drugs of misuse, with reports of strong addictive potential, high tolerance and compulsive intake.",
        "sha": "ce22137a79c719b2"
       }
      ],
@@ -268,7 +338,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes. Reports say people who use diphenidine and MXP build up a high tolerance to these substances.",
+     "text": "Yes. People who use diphenidine and MXP report building up a high tolerance to these drugs.",
      "rests_on": [
       {
        "label": "F1",
@@ -281,31 +351,33 @@
        "label": "F2",
        "ref": "corkery_2026",
        "where": "Abstract",
-       "quote": "Diarylethylamine drugs possess dissociative properties. These emerged as drugs of misuse, with reports of strong addictive potential, high tolerance and compulsive intake.",
+       "quote": "These emerged as drugs of misuse, with reports of strong addictive potential, high tolerance and compulsive intake.",
        "sha": "ce22137a79c719b2"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage mentions high tolerance but does not state that users 'build up' tolerance; the added notion of a process is not in the source."
     },
     {
      "part": "but",
-     "text": "There is very little toxicological information available for these molecules beyond case reports regarding acute toxicity.",
+     "text": "There is little toxicological information on these molecules other than from case reports on acute toxicity.",
      "rests_on": [
       {
        "label": "L1",
        "ref": "corkery_2026",
        "where": "Introduction › Pharmacological and toxicological effects",
-       "quote": "There is little by way of toxicological information on these molecules, other than from case reports on the acute toxicity of diphenidine and MXP",
+       "quote": "There is little by way of toxicological information on these molecules, other than from case reports on the acute toxicity of diphenidine and MXP; these are summarised in the: 11–13) report.",
        "sha": "02c766b1ad01e752"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it is about something else than the short answer"
+     "said": "it is about something else than the short answer (The opening word \"Yes\" claims that people build up tolerance, but the passages do not explicitly state that tolerance is built up over time, only that high tolerance is reported. Therefore the opening is not a fair answer to the question, a)"
     },
     {
      "part": "how1",
-     "text": "A 2026 review of case reports notes that online people who use diphenidine and MXP warn about high tolerance.",
+     "text": "Online forums warn about the strong addictive potential, high tolerance, and compulsive intake of diphenidine and MXP.",
      "rests_on": [
       {
        "label": "F1",
@@ -313,93 +385,6 @@
        "where": "Introduction › Diarylethylamines and their uses",
        "quote": "Online users fora warn about the strong addictive potential, high tolerance and compulsive intake of diphenidine, ephenidine and MXP.",
        "sha": "3c178c8e5bae506b"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "The same review states that diarylethylamine drugs are reported to have a high tolerance.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "corkery_2026",
-       "where": "Abstract",
-       "quote": "Diarylethylamine drugs possess dissociative properties. These emerged as drugs of misuse, with reports of strong addictive potential, high tolerance and compulsive intake.",
-       "sha": "ce22137a79c719b2"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes. Online users and reports say people who use diphenidine and MXP build up a high tolerance to these substances.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "corkery_2026",
-       "where": "Introduction › Diarylethylamines and their uses",
-       "quote": "Online users fora warn about the strong addictive potential, high tolerance and compulsive intake of diphenidine, ephenidine and MXP.",
-       "sha": "3c178c8e5bae506b"
-      },
-      {
-       "label": "F2",
-       "ref": "corkery_2026",
-       "where": "Abstract",
-       "quote": "Diarylethylamine drugs possess dissociative properties. These emerged as drugs of misuse, with reports of strong addictive potential, high tolerance and compulsive intake.",
-       "sha": "ce22137a79c719b2"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“users”)"
-    },
-    {
-     "part": "but",
-     "text": "There is very little toxicological information available for these molecules beyond case reports regarding acute toxicity.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "corkery_2026",
-       "where": "Introduction › Pharmacological and toxicological effects",
-       "quote": "There is little by way of toxicological information on these molecules, other than from case reports on the acute toxicity of diphenidine and MXP",
-       "sha": "02c766b1ad01e752"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "A 2026 review of case reports in the UK notes online users warn about high tolerance for diphenidine and MXP.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "corkery_2026",
-       "where": "Introduction › Diarylethylamines and their uses",
-       "quote": "Online users fora warn about the strong addictive potential, high tolerance and compulsive intake of diphenidine, ephenidine and MXP.",
-       "sha": "3c178c8e5bae506b"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“users”)"
-    },
-    {
-     "part": "how2",
-     "text": "The same review states diarylethylamine drugs are reported to have a high tolerance and strong addictive potential.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "corkery_2026",
-       "where": "Abstract",
-       "quote": "Diarylethylamine drugs possess dissociative properties. These emerged as drugs of misuse, with reports of strong addictive potential, high tolerance and compulsive intake.",
-       "sha": "ce22137a79c719b2"
       }
      ],
      "ok": true
@@ -407,22 +392,74 @@
    ]
   }
  ],
+ "dropped": [
+  {
+   "try": 2,
+   "part": "how2",
+   "text": "Reports mention high tolerance regarding diarylethylamine drugs, which emerged as drugs of misuse.",
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "corkery_2026",
+     "where": "Abstract",
+     "quote": "These emerged as drugs of misuse, with reports of strong addictive potential, high tolerance and compulsive intake.",
+     "sha": "ce22137a79c719b2"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: words that are not person-first (“misuse”)"
+  },
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "Online user forums warn about high tolerance, strong addictive potential, and compulsive intake of diphenidine, ephenidine, and MXP.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "corkery_2026",
+     "where": "Introduction › Diarylethylamines and their uses",
+     "quote": "Online users fora warn about the strong addictive potential, high tolerance and compulsive intake of diphenidine, ephenidine and MXP.",
+     "sha": "3c178c8e5bae506b"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: words that are not person-first (“user”)"
+  },
+  {
+   "try": 3,
+   "part": "but",
+   "text": "There is little toxicological information on these molecules other than case reports on acute toxicity.",
+   "rests_on": [
+    {
+     "label": "L1",
+     "ref": "corkery_2026",
+     "where": "Introduction › Pharmacological and toxicological effects",
+     "quote": "There is little by way of toxicological information on these molecules, other than from case reports on the acute toxicity of diphenidine and MXP; these are summarised in the: 11–13) report.",
+     "sha": "02c766b1ad01e752"
+    }
+   ],
+   "by": "the second reader",
+   "said": "it is about something else than the short answer"
+  }
+ ],
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.9629,
-   "but": 0.9651,
-   "how1": 0.9334,
-   "how2": 0.9216
+   "short": 0.6745,
+   "but": 0.9842,
+   "how2": 0.9571
   },
   "scores_quotes_alone": {
-   "short": 0.7655,
-   "but": 0.933,
-   "how1": 0.8817,
-   "how2": 0.9679
+   "short": 0.5905,
+   "but": 0.9767,
+   "how2": 0.9575
   }
+ },
+ "with_checked": {
+  "differs": [],
+  "same": []
  },
  "place": {
   "home": "new:Diarylethylamines (diphenidine, MXP)",
