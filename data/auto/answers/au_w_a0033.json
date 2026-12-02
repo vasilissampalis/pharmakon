@@ -17,42 +17,248 @@
   "alcohol"
  ],
  "made": {
-  "on": "2026-11-30",
+  "on": "2026-12-02",
   "models": {
    "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "openrouter:anthropic/claude-haiku-5.5",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
    "checker": "openrouter:openai/gpt-6-luna",
    "planner": "openrouter:openai/gpt-oss-120b",
    "team": "team R",
    "reader_2": "gemini:gemma-4-31b-it",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "writer_first": "openrouter:anthropic/claude-haiku-5.5"
   },
-  "run": "46326766913",
+  "run": "46775787880",
   "read_by": {
-   "gemini-3.5-flash-lite": 9,
-   "gemini-3.1-flash-lite": 7,
-   "gpt-oss-120b": 3,
-   "llama-4-scout-17b-16e-instruct": 3
+   "gemini-3.5-flash-lite": 5,
+   "llama-4-scout-17b-16e-instruct": 5,
+   "gemini-3.1-flash-lite": 4
   },
-  "read_seconds": 67,
+  "read_seconds": 44,
   "from": {
-   "papers": 0,
+   "papers": 2,
    "summaries": 0,
    "official": 0
   },
-  "neurons": 112.7,
-  "seconds": 67
+  "neurons": 417.1,
+  "seconds": 79
  },
  "status": "none",
- "why": "no source that can be read gave a finding for this question",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "rules": "broken at try 1: short: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself",
+  "writer": "try 2: no JSON (how the reply ended: length; reasoned 2236 characters, wrote 849) claude-haiku-5.5 gave no answer in the form asked for: llama-3.3-70b-instruct-fp8-fast wrote from there.",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.16, but 0.86, how1 0.95, how2 0.94, how3 0.98",
+  "check": "short: NOT accepted: The passages do not state the effect of exactly two drinks on blood alcohol concentration; they discuss how BAC relates to body water and weight.; but: NOT accepted: The passage says heavy drinking can accelerate BAC clearance, not that it always does.; how1: accepted; how2: NOT accepted: The passage says women typically reach a higher BAC than men; the sentence omits that qualification.; how3: NOT accepted: The passage reports that Roberts and Robinson found this; the sentence presents it as an unqualified general fact."
  },
- "sources": [],
+ "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "jnsson_2026",
+    "type": "article-journal",
+    "title": "Assessing alcohol consumption in an era of direct alcohol markers",
+    "author": [
+     {
+      "family": "Jönsson",
+      "given": "Cecilia"
+     },
+     {
+      "family": "Ekstedt",
+      "given": "Mattias"
+     },
+     {
+      "family": "Nasr",
+      "given": "Patrik"
+     }
+    ],
+    "container-title": "JHEP Reports",
+    "issued": {
+     "date-parts": [
+      [
+       2026
+      ]
+     ]
+    },
+    "DOI": "10.1016/j.jhepr.2026.101906",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-02",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-02"
+     }
+    },
+    "volume": "8",
+    "issue": "9",
+    "number": "101906",
+    "PMCID": "PMC13471211"
+   },
+   "doi": "10.1016/j.jhepr.2026.101906",
+   "pmcid": "PMC13471211",
+   "title": "Assessing alcohol consumption in an era of direct alcohol markers",
+   "year": 2026,
+   "journal": "JHEP reports : innovation in hepatology",
+   "kind": "review",
+   "people": false,
+   "near": 0.611,
+   "money": [
+    "PN was supported by ALF Grants (RÖ-1033510), Region Östergötland, the Wallenberg Center for Molecular Medicine, Linköping University, Mag-Tarmfonden, and the Lion's Research Grant, Linköping, Sweden, Bengt Ihre Foundation, Sweden (SLS-959713), 10.13039/501100007687Swedish Society of Medicine Project Grant (SLS-960925). ME was supported by ALF Grants, Region Östergötland, (RÖ-962520), Bengt Ihre Foundation, Sweden (SLS-960485), 10.13039/100010805Medical Research Council of Southeast Sweden (FORSS-995187), and Ruth and Richard Juhlin Foundation (2024-00262, 2025-00330).",
+    "PN has served as an advisory board member for Boehringer Ingelheim. ME has received lecture fees from Novo Nordisk, Mediplast, served as an advisory board member for Ipsen and received research grants from AstraZeneca and Takeda Pharmaceutical.",
+    "Please refer to the accompanying ICMJE disclosure forms for further details."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "In this review, we summarise current knowledge on direct alcohol biomarkers, with particular focus on phosphatidylethanol (PEth), the most widely used alcohol marker in hepatology.",
+    "text": "a review of direct alcohol biomarkers in hepatology"
+   },
+   "findings": [
+    {
+     "passage": 21,
+     "where": "Assessing alcohol consumption › Modulators of PEth concentration",
+     "quote": "Eating before or during alcohol consumption slows gastric emptying and reduces peak BAC. Peak BAC depends on the amount of total body water available for alcohol dilution.",
+     "text": "Eating before or during alcohol consumption slows gastric emptying and reduces peak blood alcohol concentration, which depends on the amount of total body water available for alcohol dilution.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 21,
+     "where": "Assessing alcohol consumption › Modulators of PEth concentration",
+     "quote": "In theory, individuals with higher body weight reach lower BAC levels after an equivalent alcohol dose. However, two people with identical body weight but different BMI may reach different BAC values",
+     "text": "In theory, individuals with higher body weight reach lower blood alcohol concentration levels after an equivalent alcohol dose, though two people with identical body weight but different BMI may reach different blood alcohol concentration values.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 21,
+     "where": "Assessing alcohol consumption › Modulators of PEth concentration",
+     "quote": "Women typically have less total body water than men, reach a higher BAC and could theoretically produce more PEth.",
+     "text": "Women typically have less total body water than men, reach a higher blood alcohol concentration and could theoretically produce more phosphatidylethanol.",
+     "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 21,
+     "where": "Assessing alcohol consumption › Modulators of PEth concentration",
+     "quote": "BAC clearance depends on oxidative ethanol metabolism, and heavy drinking can upregulate CYP2E1, accelerating BAC clearance and potentially reducing PEth formation.",
+     "text": "Heavy drinking can upregulate CYP2E1, which accelerates blood alcohol concentration clearance and may reduce phosphatidylethanol formation.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
+   "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "stragierowicz_2026",
+    "type": "article-journal",
+    "title": "An assessment of the suitability of online blood alcohol concentration calculators",
+    "author": [
+     {
+      "family": "Stragierowicz",
+      "given": "Joanna"
+     },
+     {
+      "family": "Jońska",
+      "given": "Natalia"
+     },
+     {
+      "family": "Szydłowska",
+      "given": "Gabriela"
+     },
+     {
+      "family": "Raczyńska",
+      "given": "Weronika"
+     },
+     {
+      "family": "Kilanowicz",
+      "given": "Anna"
+     }
+    ],
+    "container-title": "International Journal of Occupational Medicine and Environmental Health",
+    "issued": {
+     "date-parts": [
+      [
+       2026
+      ]
+     ]
+    },
+    "DOI": "10.13075/ijomeh.1896.02802",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-02",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-02"
+     }
+    },
+    "volume": "39",
+    "issue": "3",
+    "page": "245-269",
+    "PMCID": "PMC13420427"
+   },
+   "doi": "10.13075/ijomeh.1896.02802",
+   "pmcid": "PMC13420427",
+   "title": "An assessment of the suitability of online blood alcohol concentration calculators",
+   "year": 2026,
+   "journal": "International journal of occupational medicine and environmental health",
+   "kind": "other",
+   "people": true,
+   "near": 0.647,
+   "money": [],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "The aim of this study is to assess the accuracy and usability of 36 online BAC calculators in Polish and English.",
+    "text": "assessment of online blood alcohol concentration calculators"
+   },
+   "findings": [
+    {
+     "passage": 56,
+     "where": "DISCUSSION",
+     "quote": "A consistent pattern observed across the majority of analyzed online BAC calculators was the systematic overestimation of alcohol concentration in comparison to reference values.",
+     "text": "Most online BAC calculators systematically overestimate alcohol concentration compared to reference values.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 50,
+     "where": "DISCUSSION",
+     "quote": "Roberts and Robinson report that alcoholic beverages with a moderate strength, i.e., ranging 10–20%, are absorbed most rapidly,",
+     "text": "Alcoholic beverages with 10–20% strength are absorbed most rapidly.",
+     "id": "F5",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 48,
+     "where": "DISCUSSION",
+     "quote": "online breathalyzers take limited account of this variation when determining alcohol concentration.",
+     "text": "Online breathalyzers have limited ability to account for individual variation in ethanol metabolism.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
+   "tag": "B"
+  }
+ ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "precise numeric BAC rise from two drinks",
  "wanted": [
   {
    "doi": "10.1080/02791072.2026.2661581",
@@ -101,6 +307,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-30",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -133,7 +347,7 @@
    "read": "full",
    "kind": "review",
    "at": "10.1016/j.jhepr.2026.101906",
-   "kept": 0,
+   "kept": 3,
    "thrown": []
   },
   {
@@ -157,55 +371,21 @@
    "read": "full",
    "kind": "other",
    "at": "10.13075/ijomeh.1896.02802",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Effects of an amino acid mixture on alcohol metabolism and alcohol-related symptoms in healthy adults",
-   "read": "full",
-   "kind": "study",
-   "at": "10.1038/s41598-026-35178-1",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Alcohol consumption and risk of atrial fibrillation: a pairwise and network meta-analysis",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1093/europace/euag111",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Impact of Alcohol Intake on Parkinson's Disease Risk and Progression: A Systematic Review and Dose-Response Meta-Analysis of Prospective Studies",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1002/mds.70200",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Alcohol Consumption During the COVID-19 Pandemic: A Critical Review",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1002/hup.70004",
-   "kept": 0,
+   "kept": 2,
    "thrown": [
     {
-     "kind": "text",
-     "text": "A systematic review of 100 articles regarding alcohol consumption patterns during the COVID-19 pandemic.",
-     "quote": "The purpose of this systematic review was to summarize the impact of the 2019 coronavirus disease (COVID‐19) pandemic on individuals' alcohol consumption.",
-     "why": "a number of the sentence is not in its quote"
+     "kind": "finding",
+     "text": "Reference BAC values have a large spread of 0.2–0.9 g/l for Cmax, 60 min, and 120 min.",
+     "quote": "the reference Cmax, 60 min and 120 min values are characterized by a large spread (0.2–0.9 g/l),",
+     "why": "it holds an amount or a time between uses"
+    },
+    {
+     "kind": "finding",
+     "text": "Consuming alcohol on an empty stomach leads to a higher BAC in a shorter period.",
+     "quote": "Consuming alcohol on an empty stomach leads to a higher BAC in a shorter period.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
-  },
-  {
-   "title": "Alcohol-positive polytrauma patients: injury patterns, ICU resource use and mortality at a German Level I trauma center",
-   "read": "full",
-   "kind": "other",
-   "at": "10.1186/s12245-026-01411-x",
-   "kept": 0,
-   "thrown": []
   },
   {
    "title": "Understanding Alcohol Drinking Patterns",
@@ -262,30 +442,267 @@
    "at": "https://www.ccsa.ca/en/guidance-tools-resources/substances/alcohol",
    "kept": 0,
    "thrown": []
+  }
+ ],
+ "plan": {
+  "short": [
+   "F1",
+   "F2",
+   "F3",
+   "F5"
+  ],
+  "direct": "",
+  "but": [
+   "L1"
+  ],
+  "how": [
+   [
+    "F1",
+    "F2",
+    "F3"
+   ],
+   [
+    "F5"
+   ]
+  ],
+  "unanswered": "precise numeric BAC rise from two drinks"
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "The sources do not say how much two drinks raise blood alcohol concentration. They show that eating slows the rise and lowers the peak, and that people with more body water, such as heavier people and men, reach a lower peak after the same dose.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "jnsson_2026",
+       "where": "Assessing alcohol consumption › Modulators of PEth concentration",
+       "quote": "Eating before or during alcohol consumption slows gastric emptying and reduces peak BAC. Peak BAC depends on the amount of total body water available for alcohol dilution.",
+       "sha": "bcbc1e504638302c"
+      },
+      {
+       "label": "F2",
+       "ref": "jnsson_2026",
+       "where": "Assessing alcohol consumption › Modulators of PEth concentration",
+       "quote": "In theory, individuals with higher body weight reach lower BAC levels after an equivalent alcohol dose. However, two people with identical body weight but different BMI may reach different BAC values",
+       "sha": "bcbc1e504638302c"
+      },
+      {
+       "label": "F3",
+       "ref": "jnsson_2026",
+       "where": "Assessing alcohol consumption › Modulators of PEth concentration",
+       "quote": "Women typically have less total body water than men, reach a higher BAC and could theoretically produce more PEth.",
+       "sha": "bcbc1e504638302c"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
+    },
+    {
+     "part": "but",
+     "text": "The paper notes that heavy drinking can speed up how fast the body clears alcohol, which may also lower the markers it uses to track drinking.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "jnsson_2026",
+       "where": "Assessing alcohol consumption › Modulators of PEth concentration",
+       "quote": "BAC clearance depends on oxidative ethanol metabolism, and heavy drinking can upregulate CYP2E1, accelerating BAC clearance and potentially reducing PEth formation.",
+       "sha": "bcbc1e504638302c"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "Eating before or during drinking slows stomach emptying and lowers the peak level. Peak level depends on total body water. Women have less body water than men and reach a higher level.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "jnsson_2026",
+       "where": "Assessing alcohol consumption › Modulators of PEth concentration",
+       "quote": "Eating before or during alcohol consumption slows gastric emptying and reduces peak BAC. Peak BAC depends on the amount of total body water available for alcohol dilution.",
+       "sha": "bcbc1e504638302c"
+      },
+      {
+       "label": "F2",
+       "ref": "jnsson_2026",
+       "where": "Assessing alcohol consumption › Modulators of PEth concentration",
+       "quote": "In theory, individuals with higher body weight reach lower BAC levels after an equivalent alcohol dose. However, two people with identical body weight but different BMI may reach different BAC values",
+       "sha": "bcbc1e504638302c"
+      },
+      {
+       "label": "F3",
+       "ref": "jnsson_2026",
+       "where": "Assessing alcohol consumption › Modulators of PEth concentration",
+       "quote": "Women typically have less total body water than men, reach a higher BAC and could theoretically produce more PEth.",
+       "sha": "bcbc1e504638302c"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Drinks with 10 to 20% alcohol are absorbed the fastest.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "stragierowicz_2026",
+       "where": "DISCUSSION",
+       "quote": "Roberts and Robinson report that alcoholic beverages with a moderate strength, i.e., ranging 10–20%, are absorbed most rapidly,",
+       "sha": "5df72aa9f36d0e0c"
+      }
+     ],
+     "ok": true
+    }
+   ]
   },
   {
-   "title": "The Relationship Between Alcohol Use, Blood Alcohol Concentration, and Road Traffic Accidents: A Scoping Review",
-   "read": "summary",
-   "kind": "review",
-   "at": "10.1080/02791072.2026.2661581",
-   "kept": 0,
-   "thrown": []
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Two drinks affect blood alcohol concentration, which depends on body water and weight.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "jnsson_2026",
+       "where": "Assessing alcohol consumption › Modulators of PEth concentration",
+       "quote": "Eating before or during alcohol consumption slows gastric emptying and reduces peak BAC. Peak BAC depends on the amount of total body water available for alcohol dilution.",
+       "sha": "bcbc1e504638302c"
+      },
+      {
+       "label": "F2",
+       "ref": "jnsson_2026",
+       "where": "Assessing alcohol consumption › Modulators of PEth concentration",
+       "quote": "In theory, individuals with higher body weight reach lower BAC levels after an equivalent alcohol dose. However, two people with identical body weight but different BMI may reach different BAC values",
+       "sha": "bcbc1e504638302c"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages do not state the effect of exactly two drinks on blood alcohol concentration; they discuss how BAC relates to body water and weight."
+    },
+    {
+     "part": "but",
+     "text": "Heavy drinking accelerates blood alcohol concentration clearance.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "jnsson_2026",
+       "where": "Assessing alcohol consumption › Modulators of PEth concentration",
+       "quote": "BAC clearance depends on oxidative ethanol metabolism, and heavy drinking can upregulate CYP2E1, accelerating BAC clearance and potentially reducing PEth formation.",
+       "sha": "bcbc1e504638302c"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says heavy drinking can accelerate BAC clearance, not that it always does."
+    },
+    {
+     "part": "how1",
+     "text": "Eating before drinking reduces peak blood alcohol concentration.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "jnsson_2026",
+       "where": "Assessing alcohol consumption › Modulators of PEth concentration",
+       "quote": "Eating before or during alcohol consumption slows gastric emptying and reduces peak BAC. Peak BAC depends on the amount of total body water available for alcohol dilution.",
+       "sha": "bcbc1e504638302c"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Women reach higher blood alcohol concentration than men.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "jnsson_2026",
+       "where": "Assessing alcohol consumption › Modulators of PEth concentration",
+       "quote": "Women typically have less total body water than men, reach a higher BAC and could theoretically produce more PEth.",
+       "sha": "bcbc1e504638302c"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says women typically reach a higher BAC than men; the sentence omits that qualification."
+    },
+    {
+     "part": "how3",
+     "text": "Drinks with 10-20% strength are absorbed most rapidly.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "stragierowicz_2026",
+       "where": "DISCUSSION",
+       "quote": "Roberts and Robinson report that alcoholic beverages with a moderate strength, i.e., ranging 10–20%, are absorbed most rapidly,",
+       "sha": "5df72aa9f36d0e0c"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage reports that Roberts and Robinson found this; the sentence presents it as an unqualified general fact."
+    }
+   ]
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.1642,
+   "but": 0.8646,
+   "how1": 0.9549,
+   "how2": 0.9446,
+   "how3": 0.984
+  },
+  "scores_quotes_alone": {
+   "short": 0.0213,
+   "but": 0.8989,
+   "how1": 0.9234,
+   "how2": 0.9121,
+   "how3": 0.9576
+  }
+ },
+ "dropped": [
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "Women reach higher blood alcohol concentration than men.",
+   "rests_on": [
+    {
+     "label": "F3",
+     "ref": "jnsson_2026",
+     "where": "Assessing alcohol consumption › Modulators of PEth concentration",
+     "quote": "Women typically have less total body water than men, reach a higher BAC and could theoretically produce more PEth.",
+     "sha": "bcbc1e504638302c"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage says women typically reach a higher BAC than men; the sentence omits that qualification."
   },
   {
-   "title": "Chemical processes of alcohol consumption and social behavior pattern of alcoholics",
-   "read": "summary",
-   "kind": "review",
-   "at": "10.1080/15332640.2026.2623616",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Alcohol Consumption and Sexual Aggression Perpetration: A Meta-Analytic Review",
-   "read": "summary",
-   "kind": "review",
-   "at": "10.1177/15248380251366266",
-   "kept": 0,
-   "thrown": []
+   "try": 3,
+   "part": "how3",
+   "text": "Drinks with 10-20% strength are absorbed most rapidly.",
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "stragierowicz_2026",
+     "where": "DISCUSSION",
+     "quote": "Roberts and Robinson report that alcoholic beverages with a moderate strength, i.e., ranging 10–20%, are absorbed most rapidly,",
+     "sha": "5df72aa9f36d0e0c"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage reports that Roberts and Robinson found this; the sentence presents it as an unqualified general fact."
   }
  ],
  "place": {
