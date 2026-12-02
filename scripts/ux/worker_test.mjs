@@ -179,8 +179,11 @@ ok("readQuestion keeps Greek", readQuestion({ q: "είναι ασφαλές το
         return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify({ v }) } }], usage: { cost: 0.0002, prompt_tokens: 900, completion_tokens: 60 } }), { status: 200 }); }
       return epmc([])(u, o); };
     const body = { names: ["Kanna", "Sceletium tortuosum"], words: ["anxiety"] }, notRats = t => !/\brats\b/.test(t);
-    let y = await post({ ASSETS: assets, FETCH: judgeFetch(notRats), OPENROUTER_API_KEY: "k", AN_MONEY: { ok: true } }, body);
-    ok("judge: off unless FIND_JUDGE is on: no model is asked, and the rules' list is given", said.length === 0 && (y.j.papers || []).map(p => p.pmid).join() === "111,101,112,121", JSON.stringify((y.j.papers || []).map(p => p.pmid)));
+    ok("judge: on on the site since its two trials were read (decision 60)", W.FIND_JUDGE.on === true);
+    W.FIND_JUDGE.on = false; let y = await post({ ASSETS: assets, FETCH: judgeFetch(notRats), OPENROUTER_API_KEY: "k", AN_MONEY: { ok: true } }, body); W.FIND_JUDGE.on = true;
+    ok("judge: off where the switch is off: no model is asked, and the rules' list is given", said.length === 0 && (y.j.papers || []).map(p => p.pmid).join() === "111,101,112,121", JSON.stringify((y.j.papers || []).map(p => p.pmid)));
+    y = await post({ ASSETS: assets, FETCH: judgeFetch(notRats), AN_MONEY: { ok: true } }, body);
+    ok("judge: without the server's key no model is asked, and the rules' list is given", said.length === 0 && (y.j.papers || []).map(p => p.pmid).join() === "111,101,112,121", JSON.stringify((y.j.papers || []).map(p => p.pmid)));
     const envJ = { ASSETS: assets, FETCH: judgeFetch(notRats), OPENROUTER_API_KEY: "k", AN_MONEY: { ok: true }, FIND_JUDGE: "1", CACHE: { m: new Map(), match: async function (u) { return this.m.has(String(u)) ? new Response(this.m.get(String(u))) : undefined; }, put: async function (u, r) { this.m.set(String(u), await r.text()); } } };
     y = await post(envJ, body); const ids = (y.j.papers || []).map(p => p.pmid).join();
     ok("judge: where it is on, the model is told the drug and the key word and each paper's title, never a reader's sentence; a paper it finds off the question is left out where three are on it",

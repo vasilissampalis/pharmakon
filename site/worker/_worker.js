@@ -681,7 +681,11 @@ async function findPapers(env, r, most, ctx, stop) {
    one sentence of its summary. Its verdicts are kept a day at the edge (by the names, the key words and the paper), so that the page's later askings cost
    nothing. Where it does not answer within FIND_JUDGE.ms, or money may not be spent now (anMoney), the rules' list is given as before. On only where
    FIND_JUDGE.on is (its exam first: docs/AUTOMATION.md, decision 60). */
-export const FIND_JUDGE = { on: false, model: "openai/gpt-6-luna", ms: 3500, max: 10 };
+// (on from 2 December 2026, decision 60, after its two trials on 20 of our questions, read against the editor's reading of every paper listed
+// (data/auto/exam/papers-relevance.json): instant-0049, 16 papers off the question of 92 shown by the rules, 7 with the model's first reading; instant-0050, with
+// the kind of question and these stricter rules, 18 of 95 by the rules, 3 with the model, as many papers about the question shown, 8 of them set aside as near;
+// $0.00035 and about 1.7 seconds a question, none past its time)
+export const FIND_JUDGE = { on: true, model: "openai/gpt-6-luna", ms: 3500, max: 10 };
 const FIND_JUDGE_SYS = "You choose which research papers a drug encyclopedia shows under a reader's question while its answer is being written. JSON only.\n" +
   "You get the SUBJECT of the question (a drug, what is asked about it, and what kind of question it is) and numbered PAPERS: each a title and, where there is one, a sentence of the paper's summary.\n" +
   "For each paper say on: true ONLY if the paper's own subject is that question: its title, or the finding in its sentence, is about that drug (or a form of it) together with that very thing, in the way asked, so that a person who asked would see at once why it is listed.\n" +

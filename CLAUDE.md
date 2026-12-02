@@ -156,6 +156,16 @@ co-editor decides and he reviews. Site version and protocol version: `data/site/
   answer at once asks no model where no passage can answer (`AN_SPARE`), and is offered under an unsure best match too (`QUICK_UNSURE`). Writing it from our
   checked answers (`AN_CHECKED`) gave fewer answers in its exam (22 of 78 against 33) and stays off; measure before turning it on. Change `AN_GEN` with every
   change of the gates or of what the models are asked: the edge's kept answers (and kept "nothing could be written") follow it.
+- Papers about the very thing asked (decision 60, his words of 2 December 2026, 13:38: "should we connect our ai tokens to the 'Published research on this, found
+  just now' so that everything is relevant? can we do further hardcoding so that every page that Pharmakon Insight proposes is relevant?"; 14:10: "do whatever is
+  perfect"; METHODS §12.2 point 27). The papers listed at once are ordered by how much each is about the question (`findFocus`); a thing named in two or three
+  words is searched as words in a row (`FIND_PHRASES`, `findWord`) and a key word's other senses do not count (`IA_OTHER`). A model reads whether each listed paper
+  is about the question (`FIND_JUDGE`, on since its two trials): it writes nothing a reader sees, is told the drug, the key words and one fixed word for the kind of
+  question (harm or help), never the reader's sentence; no verdict or no money, the rules' list. Measure any change of the list or of its reading on the editor's
+  reading of every listed paper (`data/auto/exam/papers-relevance.json`): it may show no paper off the question the rules would not, and must not set aside more
+  papers about it than it did (8 of 54 in `instant-0050`). The lane's finder ranks by the subject with the drug's name taken out and reads eight; a question a
+  person waits for gets its second try at once (`lane.py`, `again_at_once`); readers and writers prefer the specifics a person would want next; each source's
+  own words stand under it, for every source or none (`srcq`), and a sentence said twice is not shown (`sayOnce`).
 - What Insight takes for THE answer (site 2.22, his words of 18 November 2026, 22:15: "it think it knows but it does not ... we have
   to make this function as accurate as it gets"; `docs/AUTOMATION.md`, decision 33). A program on the reader's device judges it and is
   often wrong (measured: 24 of 40 best matches answer in full): so a part of the Big questions page is never the answer, only a place

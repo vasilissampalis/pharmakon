@@ -2494,7 +2494,17 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
       "visual hallucinations" as such, about thirty in all.
       (3) A key word's other senses do not count for it (`IA_OTHER`): "sex differences" and "sexual minority" for sex; "respiratory depression" and depressants
       for depression; attention to adverts and "focus on" for focus; "flashback" as a figure in a title; a visual analogue scale for visual.
-      (4) A model's reading of the list (`FIND_JUDGE`): [RESULT]
+      (4) A model reads whether each listed paper is about the question (`FIND_JUDGE`, GPT-6 Luna, on the site's own key; asked of the first ten in the rules'
+      order). It writes nothing a reader sees: it only says which papers are on the question; the rules still choose and order them and pick each paper's own
+      words. It is told the drug's names, the key words and one fixed word the page works out for the kind of question (harm or help: "ketamine to treat bladder
+      discomfort" is no paper on whether ketamine harms the bladder), never the reader's sentence; of each paper, its title and one sentence of its summary.
+      Its verdicts are kept a day at the edge; no verdict within 3.5 seconds, or no money (`anMoney`), and the rules' list is given. A paper it finds off the
+      question is shown as near it, or left out where three are on it. His word: 13:38, "should we connect our ai tokens to the 'Published research on this,
+      found just now' so that everything is relevant?", and 14:10, "do whatever is perfect". The Methods and Privacy pages say so.
+      (4b) The short answer at once: a phrase key word also takes its last word in a passage (with the phrase alone, no passage of four official pages was
+      chosen for his question: they say "visual and auditory hallucinations"); the searches at Europe PMC are stopped only where the writer is asked (stopped
+      every time before, they never finished and were never kept: three questions were asked three times over thirty seconds and never got a paper);
+      "alcoholic drinks" is no word for people (`AN_PERSON`).
       (5) The lane's finder ranks its candidates by the question's SUBJECT, the drug's names taken out ("the drug"), reads 8 papers, not 12, and leaves out those
       no nearer than 0.30 where four or more are nearer.
       (6) A question a person waits for whose answer did not pass is tried again AT ONCE by another team, within the same seven minutes, where the day's rule
@@ -2505,7 +2515,23 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
       "The sources' own words", which repeated a line above it and came from one source of four, is gone; a later sentence of a short answer that says again
       what was said is not shown (`sayOnce`). (9) The found list in the dropdown runs across the whole box (its links had been laid out as a grid with a
       110-pixel column).
-    - **Measured.** [TRIALS]
+    - **Measured.** The editor read every paper the trials listed for 19 of our questions with key words, as about the question, near it, or not about it
+      (`data/auto/exam/papers-relevance.json`, 145 papers). Trial `instant-0048` (12:03 UTC, findFocus only): his question still listed four papers, none
+      about it (reviews of ketamine for pain, a 2C case report), "Does cannabis make sex better?" six papers on sex DIFFERENCES, "Does MDMA cause teeth
+      grinding?" none, "Can cocaine cause a heart attack?" a rabbit heart's membrane attack complex. Trial `instant-0049` (phrases and other senses): of 92
+      papers the rules showed as on the question, 16 were not about it; the model's first reading kept 7 and left out one about it. Trial `instant-0050`
+      (the kind of question, stricter rules): of 95, 18; the model kept 3, showed as many papers about the question (54), and set 8 that are about it aside as
+      near (LSD flashbacks after SSRIs, MDMA and oral health, the AHA statement on cocaine and myocardial infarction): the price of a cleaner list, to be
+      lowered in its next sitting. $0.007 for 20 questions; 0.8 to 3.4 seconds, none past its time. Cocaine and heart attack now lists six papers on
+      cocaine and myocardial infarction; cannabis and sex, papers on sexual function; kratom and the liver, six on kratom's liver injury. The short answer at
+      once: `instant-ans-0011` (16 questions, before the phrases) 8 given, median 6.3 s; `instant-ans-0012` (20) 9, median 7.5 s; after its three fixes,
+      `instant-ans-0013` (the 10 most affected) 5, median 8.6 s, among them alcohol and cancer, MDMA and teeth grinding, and two specific lines on LSD
+      flashbacks ("in rare cases"; "brief visual changes that can happen long after LSD was last taken"). Every sentence given was read against its source's
+      words. His question still gets no short answer at once: the writer says "cause" where the pages say people "may experience" visual and auditory
+      hallucinations, and its second try quoted too few words; the lane's full answer stands. The tests' pot for December was spent by 15:20 Athens
+      ($0.9998 of $1.00): the next sittings (a balance for the model's reading; the writer told to keep the pages' own verb) wait for it.
+    - **The second try at once** works in the first pass of each run: no trial is needed (no gate or model's task changed); its effect is read in the runs' own
+      notes.
 
 ## The machine lane: what must be true before a machine-written claim is shown
 
