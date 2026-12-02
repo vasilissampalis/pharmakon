@@ -17,38 +17,37 @@
  "made": {
   "on": "2026-12-02",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "openrouter:anthropic/claude-haiku-5.5",
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "gemini:gemma-4-31b-it",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "writer_2": "groq:qwen/qwen3.8-27b"
+   "planner": "groq:openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:openai/gpt-oss-120b"
   },
-  "run": "46780337980",
+  "run": "46781494447",
   "read_by": {
    "llama-4-scout-17b-16e-instruct": 1,
    "gemini-3.1-flash-lite": 1
   },
-  "read_seconds": 20,
+  "read_seconds": 17,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
-  "neurons": 94.8,
-  "seconds": 68
+  "neurons": 429.4,
+  "seconds": 40
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The passage says harmaline is two times more toxic than harmine when consumed in high doses; the sentence omits that qualifier.); but (it is about something else than the short answer (Sentence 1 directly compares the risks of harmine and harmaline. Sentence 2 concerns limited pharmacokinetic data, not a limit on the toxicity or preclinical-risk claims in sentence 1.)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
   "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Harmaline is two times more toxic than harmine. At high doses it can cause tremor, convulsions, breathing failure, paralysis and sometimes hallucinations. More of harmaline than harmine reaches the bloodstream after swal”: The bioavailability figures come from a rat study, but the ",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.44, but 0.60, how1 0.72, how2 0.90",
-  "check": "short: NOT accepted: The passage says harmaline is twice as toxic when consumed in high doses, but does not establish that comparison specifically in people. The sentence also leaves out the high-dose qualification.; but: NOT accepted: it is about something else than the short answer (Sentence 1 directly compares the risks of harmine and harmaline, so it addresses the question, though parts are unsupported. Sentence 2 concerns scarce pharmacokinetic data for the alkaloids taken alone; that is not a limitation on the toxi); how1: NOT accepted: The passage does not establish the toxicity comparison specifically in people, and it limits the claim to consumption in high doses.; how2: NOT accepted: The passage says harmaline revealed the most issues in preclinical models, but does not state that these were early tests before use in people or that they included lab work.",
-  "rules": "2 How-do-we-know line(s) say only what the short answer says: kept in the record, never shown"
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Harmaline is two times more toxic than harmine in people. In early lab and animal tests, harmaline also showed the most problems of the compounds studied.”: The passage says harmaline is twice as toxic when consumed in high doses, but does not establish that comparison specifically",
+  "rules": "broken at try 3: but: a word a 14-year-old would not know (“pharmacokinetics”): say it in everyday words, or explain it in brackets right after it; how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how1: it repeats 10 words of the short answer (“harmaline is two times more toxic than harmine in”): each line of How adds something the short answer does not already say; how2: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how2: it repeats 8 words of the short answer (“harmaline showed the most issues in preclinical models”): each line of How adds something the short answer does not already say; but: a clinical word where an everyday one exists (“pharmacokinetics”): say it plainly",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.86, but 0.64, how1 0.97, how2 0.99",
+  "check": "not accepted at try 2: a second reader did not accept short (The passage says harmaline is two times more toxic than harmine when consumed in high doses; the sentence omits that qualifier.); but (it is about something else than the short answer (Sentence 1 directly compares the risks of harmine and harmaline. Sentence 2 concerns limited pharmacokinetic data, not a limit on the toxicity or preclinical-risk claims in sentence 1.)). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
  },
  "sources": [
   {
@@ -252,7 +251,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "frequency and specific high‑risk populations",
+ "missing": "specific high‑risk groups and frequency of adverse events in humans",
  "wanted": [
   {
    "doi": "10.1016/j.forsciint.2008.12.006",
@@ -266,6 +265,14 @@
  "history": [
   {
    "on": "2026-12-01",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
+  },
+  {
+   "on": "2026-12-02",
    "lane": 19,
    "status": "none",
    "why": "the second reader did not accept the answer",
@@ -299,7 +306,7 @@
     },
     {
      "kind": "limit",
-     "text": "The findings are based on case reports of people who ingested P. harmala seeds, which may not be directly applicable to ayahuasca use.",
+     "text": "The findings are based on case reports of people who ingested P. harmala seeds, not ayahuasca or isolated harmala alkaloids.",
      "quote": "Case reports of intoxication with β-carbolines are related to the oral ingestion of P. harmala seeds",
      "why": "the sentence is not carried by its quote and passage"
     }
@@ -340,33 +347,16 @@
     "F3"
    ]
   ],
-  "unanswered": "frequency and specific high‑risk populations"
- },
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.4444,
-   "but": 0.5971,
-   "how1": 0.7158,
-   "how2": 0.9027
-  },
-  "scores_quotes_alone": {
-   "short": 0.1057,
-   "but": 0.2964,
-   "how1": 0.1849,
-   "how2": 0.5671
-  }
+  "unanswered": "specific high‑risk groups and frequency of adverse events in humans"
  },
  "tries": [
   {
    "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Harmaline is more toxic than harmine: the review says it is two times more toxic in people. Harmaline also showed the most problems in animal and lab models of the harmala alkaloids.",
+     "text": "Harmaline is two times more toxic than harmine in people. Harmaline showed the most issues in preclinical models.",
      "rests_on": [
       {
        "label": "F1",
@@ -383,13 +373,11 @@
        "sha": "ea6b01b00283a659"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages say harmaline is two times more toxic than harmine, but do not explicitly say this comparison is in people. The 2024 passage supports the claim about the most issues in preclinical models."
+     "ok": true
     },
     {
      "part": "but",
-     "text": "There is limited data on how harmala alkaloids move through the body, and harmine and harmaline have not been studied alone in detail.",
+     "text": "Available data on the pharmacokinetics of harmala alkaloids is scarce.",
      "rests_on": [
       {
        "label": "L1",
@@ -400,12 +388,12 @@
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 directly compares the risks of harmine and harmaline. Sentence 2 concerns limited pharmacokinetic data, not a limit or doubt about the toxicity comparison or preclinical findings in sentence 1.)"
+     "by": "a rule",
+     "said": "a rule: a word a 14-year-old would not know (“pharmacokinetics”): say it in everyday words, or explain it in brackets right after it; a clinical word where an everyday one exists (“pharmacokinetics”): say it plainly"
     },
     {
      "part": "how1",
-     "text": "The review covers the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, including their clinical and forensic impact. It reports that harmaline is two times more toxic than harmine in people.",
+     "text": "Harmaline is two times more toxic than harmine in people.",
      "rests_on": [
       {
        "label": "DA",
@@ -423,12 +411,12 @@
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not explicitly say harmaline is two times more toxic than harmine in people."
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 10 words of the short answer (“harmaline is two times more toxic than harmine in”): each line of How adds something t"
     },
     {
      "part": "how2",
-     "text": "In preclinical models, meaning lab and animal tests, harmaline caused the most issues of the ayahuasca alkaloids reviewed.",
+     "text": "Harmaline showed the most issues in preclinical models.",
      "rests_on": [
       {
        "label": "DB",
@@ -446,8 +434,8 @@
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passage says harmaline revealed the most issues in preclinical models; it does not say harmaline caused them or specify that these models were lab and animal tests."
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 8 words of the short answer (“harmaline showed the most issues in preclinical models”): each line of How adds somethi"
     }
    ]
   },
@@ -457,7 +445,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Harmaline is reported to be two times more toxic than harmine. Harmaline also showed the highest number of issues in preclinical models, which are early tests, not studies in people.",
+     "text": "Harmaline is two times more toxic than harmine in people. Harmaline also showed the most issues in preclinical models.",
      "rests_on": [
       {
        "label": "F1",
@@ -476,11 +464,11 @@
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage says harmaline is twice as toxic when consumed in high doses, but the sentence omits that condition. It also does not describe preclinical models as early tests rather than studies in people."
+     "said": "The passage says harmaline is two times more toxic than harmine when consumed in high doses; the sentence omits that qualifier."
     },
     {
      "part": "but",
-     "text": "There is limited data on how each harmala alkaloid moves through the body when taken alone, so the comparison cannot show how each one is handled on its own.",
+     "text": "There is limited available data on how these substances move through the body, so this comparison is based on limited information.",
      "rests_on": [
       {
        "label": "L1",
@@ -492,11 +480,11 @@
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 directly compares harmaline’s toxicity with harmine’s. Sentence 2 concerns limited pharmacokinetic data for the alkaloids taken alone, not the toxicity comparison in sentence 1.)"
+     "said": "it is about something else than the short answer (Sentence 1 directly compares the risks of harmine and harmaline. Sentence 2 concerns limited pharmacokinetic data, not a limit on the toxicity or preclinical-risk claims in sentence 1.)"
     },
     {
      "part": "how1",
-     "text": "Harmaline, about 3% of the seeds and present in low amounts in ayahuasca, is reported to be two times more toxic than harmine.",
+     "text": "In people, harmaline is two times more toxic than harmine.",
      "rests_on": [
       {
        "label": "DA",
@@ -515,11 +503,11 @@
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage says harmaline is twice as toxic when consumed in high doses, but the sentence omits that condition."
+     "said": "The passage says harmaline is two times more toxic than harmine when consumed in high doses; the sentence omits that qualifier."
     },
     {
      "part": "how2",
-     "text": "In preclinical models, harmaline showed the highest number of issues.",
+     "text": "Preclinical models found harmaline with the most issues.",
      "rests_on": [
       {
        "label": "DB",
@@ -542,11 +530,11 @@
   },
   {
    "try": 3,
-   "why": "the last draft: no answer",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Harmaline is two times more toxic than harmine in people. In early lab and animal tests, harmaline also showed the most problems of the compounds studied.",
+     "text": "Harmaline is two times more toxic than harmine in people. Harmaline showed the most issues in preclinical models.",
      "rests_on": [
       {
        "label": "F1",
@@ -563,13 +551,11 @@
        "sha": "ea6b01b00283a659"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says harmaline is twice as toxic when consumed in high doses, but does not establish that comparison specifically in people. The sentence also leaves out the high-dose qualification."
+     "ok": true
     },
     {
      "part": "but",
-     "text": "Data on how harmine and harmaline move through the body when each is taken alone is scarce, so this comparison rests on limited evidence.",
+     "text": "There is limited available data on the pharmacokinetics of harmala alkaloids.",
      "rests_on": [
       {
        "label": "L1",
@@ -580,12 +566,12 @@
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 directly compares the risks of harmine and harmaline, so it addresses the question, though parts are unsupported. Sentence 2 concerns scarce pharmacokinetic data for the alkaloids taken alone; that is not a limitation on the toxi)"
+     "by": "a rule",
+     "said": "a rule: a word a 14-year-old would not know (“pharmacokinetics”): say it in everyday words, or explain it in brackets right after it; a clinical word where an everyday one exists (“pharmacokinetics”): say it plainly"
     },
     {
      "part": "how1",
-     "text": "In a review of ayahuasca alkaloids in people, harmaline was found to be two times more toxic than harmine.",
+     "text": "Harmaline is two times more toxic than harmine in people.",
      "rests_on": [
       {
        "label": "DA",
@@ -603,12 +589,12 @@
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passage does not establish the toxicity comparison specifically in people, and it limits the claim to consumption in high doses."
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 10 words of the short answer (“harmaline is two times more toxic than harmine in”): each line of How adds something t"
     },
     {
      "part": "how2",
-     "text": "In preclinical models (early tests before use in people, such as lab and animal work), harmaline showed the highest number of problems.",
+     "text": "Harmaline showed the most issues in preclinical models.",
      "rests_on": [
       {
        "label": "DB",
@@ -626,60 +612,29 @@
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passage says harmaline revealed the most issues in preclinical models, but does not state that these were early tests before use in people or that they included lab work."
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 8 words of the short answer (“harmaline showed the most issues in preclinical models”): each line of How adds somethi"
     }
    ]
   }
  ],
- "dropped": [
-  {
-   "try": 3,
-   "part": "how1",
-   "text": "In a review of ayahuasca alkaloids in people, harmaline was found to be two times more toxic than harmine.",
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "britodacosta_2020",
-     "where": "Abstract",
-     "quote": "the toxicokinetics and toxicodynamics of the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, are comprehensively covered",
-     "sha": "b381384127e8a55a"
-    },
-    {
-     "label": "F1",
-     "ref": "britodacosta_2020",
-     "where": "10. Toxicological Effects",
-     "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine",
-     "sha": "6bdf06ebc38e9fcb"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The passage does not establish the toxicity comparison specifically in people, and it limits the claim to consumption in high doses."
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.8606,
+   "but": 0.6444,
+   "how1": 0.9661,
+   "how2": 0.9864
   },
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "In preclinical models (early tests before use in people, such as lab and animal work), harmaline showed the highest number of problems.",
-   "rests_on": [
-    {
-     "label": "DB",
-     "ref": "white_2024",
-     "where": "Abstract",
-     "quote": "The objective of this paper is to conduct a systematic thematic review of adverse events, safety, and toxicity of traditional ayahuasca plant preparations and its main psychoactive alkaloids",
-     "sha": "ea6b01b00283a659"
-    },
-    {
-     "label": "F3",
-     "ref": "white_2024",
-     "where": "Abstract",
-     "quote": "Harmaline revealed the most issues in preclinical models.",
-     "sha": "ea6b01b00283a659"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The passage says harmaline revealed the most issues in preclinical models, but does not state that these were early tests before use in people or that they included lab work."
+  "scores_quotes_alone": {
+   "short": 0.5407,
+   "but": 0.3475,
+   "how1": 0.4613,
+   "how2": 0.9781
   }
- ],
+ },
  "place": {
   "home": "new:Harmine and harmaline (Syrian rue)",
   "also": [],

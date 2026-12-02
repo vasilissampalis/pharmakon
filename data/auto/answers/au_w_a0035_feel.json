@@ -17,181 +17,75 @@
  "made": {
   "on": "2026-12-02",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "openrouter:anthropic/claude-haiku-5.5",
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "gemini:gemma-4-31b-it",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "writer_2": "groq:qwen/qwen3.8-27b"
+   "planner": "groq:openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:openai/gpt-oss-120b"
   },
-  "run": "46779326829",
+  "run": "46781494447",
   "read_by": {
-   "gemini-3.1-flash-lite": 2,
-   "gemini-3.5-flash-lite": 2
+   "gemini-3.5-flash-lite": 3,
+   "gemini-3.1-flash-lite": 1
   },
-  "read_seconds": 15,
+  "read_seconds": 27,
   "from": {
-   "papers": 2,
+   "papers": 1,
    "summaries": 0,
    "official": 0
   },
-  "neurons": 0.0,
-  "seconds": 42
+  "neurons": 300.2,
+  "seconds": 61
  },
  "status": "none",
- "why": "no draft passed: broken at try 3: short: it rests only on what kind of source that is (DB): a line of How, like the short answer, gives what a source FOUND, so it rests on a finding (an F item) of that source; how1: its source gives this as a reputation or a belief (“traditional uses”), and the sentence says it as what the drug does: say that it is a reputation, a traditional use or a belief, as the source does, or leave it out",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "read": "3 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "rules": "broken at try 3: short: it rests only on what kind of source that is (DB): a line of How, like the short answer, gives what a source FOUND, so it rests on a finding (an F item) of that source; how1: its source gives this as a reputation or a belief (“traditional uses”), and the sentence says it as what the drug does: say that it is a reputation, a traditional use or a belief, as the source does, or leave it out"
+  "read": "3 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how2: it rests only on what kind of source that is (DA): a line of How, like the short answer, gives what a source FOUND, so it rests on a finding (an F item) of that source)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.03, but 0.07, how1 0.97",
+  "check": "short: NOT accepted: The passage says harmaline is two times more toxic than harmine, so it does compare them; the listed effects are specified for high doses.; but: NOT accepted: The passage identifies the material as reviewed and discussed, but does not state that it was not a direct study of harmine and harmaline.; how1: accepted"
  },
  "sources": [
   {
    "read": "full",
    "ref": {
-    "id": "moloudizargari_2013",
+    "id": "britodacosta_2020",
     "type": "article-journal",
-    "title": "Pharmacological and therapeutic effects of peganum harmala and its main alkaloids",
+    "title": "Toxicokinetics and toxicodynamics of ayahuasca alkaloids N,N-dimethyltryptamine (DMT), harmine, harmaline and tetrahydroharmine: Clinical and forensic impact",
     "author": [
      {
-      "family": "Moloudizargari",
-      "given": "Milad"
+      "family": "Brito-da-Costa",
+      "given": "Andreia Machado"
      },
      {
-      "family": "Mikaili",
-      "given": "Peyman"
+      "family": "Dias-da-Silva",
+      "given": "Diana"
      },
      {
-      "family": "Aghajanshakeri",
-      "given": "Shahin"
+      "family": "Gomes",
+      "given": "Nelson G. M."
      },
      {
-      "family": "Asghari",
-      "given": "MohammadHossein"
+      "family": "Dinis-Oliveira",
+      "given": "Ricardo Jorge"
      },
      {
-      "family": "Shayegh",
-      "given": "Jalal"
+      "family": "Madureira-Carvalho",
+      "given": "Áurea"
      }
     ],
-    "container-title": "Pharmacognosy Reviews",
+    "container-title": "Pharmaceuticals",
     "issued": {
      "date-parts": [
       [
-       2013
+       2020
       ]
      ]
     },
-    "DOI": "10.4103/0973-7847.120524",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-02",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-12-02"
-     }
-    },
-    "volume": "7",
-    "issue": "14",
-    "page": "199",
-    "PMCID": "PMC3841998"
-   },
-   "doi": "10.4103/0973-7847.120524",
-   "pmcid": "PMC3841998",
-   "title": "Pharmacological and therapeutic effects of Peganum harmala and its main alkaloids",
-   "year": 2013,
-   "journal": "Pharmacognosy reviews",
-   "kind": "review",
-   "people": false,
-   "near": 0.654,
-   "money": [
-    "Conflict of Interest: None declared"
-   ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "This article reviews the traditional uses and pharmacological effects of total extract and individual active alkaloids of P. harmala (Syrian rue).",
-    "text": "A review of the pharmacological and therapeutic effects of Peganum harmala and its active alkaloids."
-   },
-   "findings": [
-    {
-     "passage": 5,
-     "where": "CARDIOVASCULAR EFFECTS › Vasorelaxant and antihypertensive effects",
-     "quote": "One study on the cardiovascular effects of harmine, harmaline and harmalol indicated that these three alkaloids have vasorelaxant effects with rank order of relaxation potency of harmine >harmaline >harmalol.",
-     "text": "In one study, harmine has a higher vasorelaxant potency than harmaline.",
-     "id": "F1",
-     "second_hand": "One study on the cardiovascular effects of harmine, harmaline and harmalol indicated that these three alkaloids have vasorelaxant effects with rank order of relaxation potency of h"
-    },
-    {
-     "passage": 5,
-     "where": "CARDIOVASCULAR EFFECTS › Vasorelaxant and antihypertensive effects",
-     "quote": "Another study indicates that the action of harmaline on the prostacyclin pathway also plays a role in its vasoleraxant activity.",
-     "text": "The action of harmaline on the prostacyclin pathway plays a role in its vasorelaxant activity.",
-     "id": "F2",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "A"
-  },
-  {
-   "read": "full",
-   "ref": {
-    "id": "cao_2022",
-    "type": "article-journal",
-    "title": "Dynamic changes of endogenic or exogenic β-carboline alkaloid harmine in different mammals and human in vivo at developmental and physiological States",
-    "author": [
-     {
-      "family": "Cao",
-      "given": "Ning"
-     },
-     {
-      "family": "Li",
-      "given": "Shuping"
-     },
-     {
-      "family": "Xu",
-      "given": "Aimin"
-     },
-     {
-      "family": "Li",
-      "given": "Manlin"
-     },
-     {
-      "family": "Zou",
-      "given": "Xiaoguang"
-     },
-     {
-      "family": "Ke",
-      "given": "Zunji"
-     },
-     {
-      "family": "Deng",
-      "given": "Gang"
-     },
-     {
-      "family": "Cheng",
-      "given": "Xuemei"
-     },
-     {
-      "family": "Wang",
-      "given": "Changhong"
-     }
-    ],
-    "container-title": "Frontiers in Aging Neuroscience",
-    "issued": {
-     "date-parts": [
-      [
-       2022
-      ]
-     ]
-    },
-    "DOI": "10.3389/fnagi.2021.773638",
+    "DOI": "10.3390/ph13110334",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
@@ -204,53 +98,70 @@
      }
     },
     "volume": "13",
-    "number": "773638",
-    "PMCID": "PMC8794950"
+    "issue": "11",
+    "number": "334",
+    "PMCID": "PMC7690791"
    },
-   "doi": "10.3389/fnagi.2021.773638",
-   "pmcid": "PMC8794950",
-   "title": "Dynamic Changes of Endogenic or Exogenic β-Carboline Alkaloid Harmine in Different Mammals and Human in vivo at Developmental and Physiological States",
-   "year": 2021,
-   "journal": "Frontiers in aging neuroscience",
-   "kind": "other",
-   "people": true,
-   "near": 0.595,
+   "doi": "10.3390/ph13110334",
+   "pmcid": "PMC7690791",
+   "title": "Toxicokinetics and Toxicodynamics of Ayahuasca Alkaloids N,N-Dimethyltryptamine (DMT), Harmine, Harmaline and Tetrahydroharmine: Clinical and Forensic Impact",
+   "year": 2020,
+   "journal": "Pharmaceuticals (Basel, Switzerland)",
+   "kind": "review",
+   "people": false,
+   "near": 0.615,
    "money": [
-    "The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.",
-    "This work was supported by the National Natural Science Foundation of China (Nos. 82173885, 81872933, and 81173119), the National Natural Science Foundation of China and Xinjiang Uygur Autonomous Region of China (No. U1130303), and the Technology Cooperation Projects of Science in Shanghai, China (No. 20015800100) awarded to Professor Chang-Hong Wang for financial support of this study."
+    "This research was funded by IINFACTS-IUCS, grant number BD/CBAS/CESPU/03/2020. Additionally, the work was supported by UIDB/50006/2020 and UIDB/04378/2020 with funding from FCT/MCTES. N.G.M.G. and D.D.-d.-S. are also indebted to national funds through FCT/MCTES, under the framework of the projects CEECIND/03037/2017 and POCI-01-0145-FEDER-029584, respectively.",
+    "The authors declare no conflict of interest."
    ],
    "design": {
-    "passage": 2,
+    "passage": 1,
     "where": "Abstract",
-    "quote": "The exposure levels of βCBs and of neurotransmitters in plasma and tissues of pup rats, aging rats, mice of different physiological states, and healthy volunteers were detected by using UPLC-MS/MS.",
-    "text": "A study of β-carboline alkaloid levels in various mammals and humans across different developmental and physiological states."
+    "quote": "Herein, the toxicokinetics and toxicodynamics of the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, are comprehensively covered, particularly emphasizing the psychological, physiological, and toxic effects deriving from their concomitant intake.",
+    "text": "a review of the toxicokinetics and toxicodynamics of ayahuasca alkaloids"
    },
    "findings": [
     {
-     "passage": 31,
-     "where": "Discussion",
-     "quote": "Harmaline could turn to harmine in vivo with the presence of heme peroxidase, which might explain the contents of harmine were higher than that of harmaline under normal conditions.",
-     "text": "In vivo, harmaline can be converted into harmine in the presence of heme peroxidase, which may explain why harmine levels are typically higher than harmaline levels.",
+     "passage": 66,
+     "where": "10. Toxicological Effects",
+     "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine, inducing tremor, convulsion, respiratory paralysis, hypothermia, CNS depression, visual trouble, delirium, loss of coordination, paralysis, and sometimes hallucinations, when consumed in high doses.",
+     "text": "Harmaline is two times more toxic than harmine and can induce tremor, convulsion, respiratory paralysis, hypothermia, CNS depression, visual trouble, delirium, loss of coordination, paralysis, and sometimes hallucinations when consumed in high doses.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 30,
+     "where": "7. Pharmacokinetics › 7.2. Distribution",
+     "quote": "Only harmaline could be found in the brain, at a maximum concentration of approximately 0.05 mg/kg, suggesting an ability to cross the BBB.",
+     "text": "In rats, only harmaline was found in the brain, which suggests it has the ability to cross the blood-brain barrier.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 27,
+     "where": "7. Pharmacokinetics › 7.1. Routes of Administration and Absorption",
+     "quote": "As shown in this study, oral bioavailability of harmaline (17.11%) is higher than that of harmine (1.09%).",
+     "text": "In rats, the oral bioavailability of harmaline is 17.11%, which is higher than the 1.09% bioavailability of harmine.",
      "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 31,
-     "where": "Discussion",
-     "quote": "The concentrations of harmaline and harmane were lower than that of harmine in most plasma of rats, mice, and human.",
-     "text": "The concentrations of harmaline and harmane were lower than harmine in most plasma samples of rats, mice, and humans.",
+     "passage": 27,
+     "where": "7. Pharmacokinetics › 7.1. Routes of Administration and Absorption",
+     "quote": "Available data on the pharmacokinetics of the harmala alkaloids as single entities is scarce.",
+     "text": "Data regarding the pharmacokinetics of harmala alkaloids as single entities is limited.",
      "id": "L1",
      "second_hand": ""
     }
    ],
-   "tag": "B"
+   "tag": "A"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "harmine's subjective effects",
  "wanted": [],
  "person": null,
  "history": [
@@ -269,6 +180,14 @@
    "why": "no source that can be read gave a finding for this question (2 source(s) could not be fetched just now: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-02",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: broken at try 3: short: it rests only on what kind of source that is (DB): a line of How, like the short answer, gives what a source FOUND, so it rests on a finding (an F item) of that source; how1: its source gives this as a reputation or a belief (“traditional uses”), and the sentence says it as what the drug does: say that it is a reputation, a traditional use or a belief, as the source does, or leave it out",
+   "short": "",
+   "complete": false
   }
  ],
  "facet": {
@@ -281,7 +200,7 @@
    "read": "full",
    "kind": "review",
    "at": "10.4103/0973-7847.120524",
-   "kept": 2,
+   "kept": 0,
    "thrown": []
   },
   {
@@ -289,7 +208,7 @@
    "read": "full",
    "kind": "review",
    "at": "10.3390/ph13110334",
-   "kept": 0,
+   "kept": 3,
    "thrown": []
   },
   {
@@ -305,290 +224,244 @@
    "read": "full",
    "kind": "other",
    "at": "10.3389/fnagi.2021.773638",
-   "kept": 1,
+   "kept": 0,
    "thrown": []
   }
  ],
- "plan": "the planner gave no plan that could be used: the writer chose the items itself",
+ "plan": {
+  "short": [
+   "F1"
+  ],
+  "direct": "",
+  "but": [],
+  "how": [
+   [
+    "DA",
+    "F1"
+   ]
+  ],
+  "unanswered": "harmine's subjective effects"
+ },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how2",
+   "text": "The review covers psychological and physiological effects of ayahuasca alkaloids.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "britodacosta_2020",
+     "where": "Abstract",
+     "quote": "Herein, the toxicokinetics and toxicodynamics of the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, are comprehensively covered, particularly emphasizing the psychological, physiological, and toxic effects deriving from their concomitant intake.",
+     "sha": "b381384127e8a55a"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it says what a source did or looked at, not what it found: state the result itself, with who was studied and how it was measured where the items say it; it rests only on what kind of source that is (DA): a line of How, like the short answer, gives what a source FOUND, so it rests on a findin"
+  },
+  {
+   "try": 2,
+   "part": "how2",
+   "text": "The review covers psychological and physiological effects of ayahuasca alkaloids.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "britodacosta_2020",
+     "where": "Abstract",
+     "quote": "Herein, the toxicokinetics and toxicodynamics of the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, are comprehensively covered, particularly emphasizing the psychological, physiological, and toxic effects deriving from their concomitant intake.",
+     "sha": "b381384127e8a55a"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it says what a source did or looked at, not what it found: state the result itself, with who was studied and how it was measured where the items say it; it rests only on what kind of source that is (DA): a line of How, like the short answer, gives what a source FOUND, so it rests on a findin"
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "The review covers psychological and physiological effects of harmine and harmaline.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "britodacosta_2020",
+     "where": "Abstract",
+     "quote": "Herein, the toxicokinetics and toxicodynamics of the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, are comprehensively covered, particularly emphasizing the psychological, physiological, and toxic effects deriving from their concomitant intake.",
+     "sha": "b381384127e8a55a"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it rests only on what kind of source that is (DA): a line of How, like the short answer, gives what a source FOUND, so it rests on a finding (an F item) of that source"
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.0287,
+   "but": 0.0671,
+   "how1": 0.97
+  },
+  "scores_quotes_alone": {
+   "short": 0.0148,
+   "but": 0.0096,
+   "how1": 0.9825
+  }
+ },
  "tries": [
   {
    "try": 1,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "The sources do not say how harmine and harmaline feel different to people. None of them describes mood, what people see or hear, thoughts, or how strong or how long the effects last.",
+     "text": "Harmaline and harmine differ in feel, with harmaline inducing hallucinations and other effects at high doses.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "moloudizargari_2013",
-       "where": "Abstract",
-       "quote": "This article reviews the traditional uses and pharmacological effects of total extract and individual active alkaloids of P. harmala (Syrian rue).",
-       "sha": "103c8444364e1bae"
-      },
-      {
-       "label": "DB",
-       "ref": "cao_2022",
-       "where": "Abstract",
-       "quote": "The exposure levels of βCBs and of neurotransmitters in plasma and tissues of pup rats, aging rats, mice of different physiological states, and healthy volunteers were detected by using UPLC-MS/MS.",
-       "sha": "aa874f1bdce731c7"
+       "label": "F1",
+       "ref": "britodacosta_2020",
+       "where": "10. Toxicological Effects",
+       "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine, inducing tremor, convulsion, respiratory paralysis, hypothermia, CNS depression, visual trouble, delirium, loss of coordination, paralysis, and sometimes hallucinations, when consumed in high doses.",
+       "sha": "6bdf06ebc38e9fcb"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: it rests only on what kind of source that is (DA, DB): a line of How, like the short answer, gives what a source FOUND, so it rests on a finding (an F item) of that source; it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom o"
+     "by": "the second reader",
+     "said": "The passage says harmaline is more toxic than harmine and lists effects at high doses, but it does not say how the two differ in feel. It also says hallucinations occur sometimes, a qualification the sentence omits."
     },
     {
      "part": "but",
-     "text": "The only study with people here measured levels in blood, not feelings, and it also used rats, mice and healthy volunteers.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "cao_2022",
-       "where": "Abstract",
-       "quote": "The exposure levels of βCBs and of neurotransmitters in plasma and tissues of pup rats, aging rats, mice of different physiological states, and healthy volunteers were detected by using UPLC-MS/MS.",
-       "sha": "aa874f1bdce731c7"
-      },
-      {
-       "label": "L1",
-       "ref": "cao_2022",
-       "where": "Discussion",
-       "quote": "The concentrations of harmaline and harmane were lower than that of harmine in most plasma of rats, mice, and human.",
-       "sha": "221954e136d3d3eb"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Earlier work, on blood vessels rather than mood, ranked harmine above harmaline in relaxing them. Another study linked harmaline's effect on blood vessels to the prostacyclin pathway, a chemical route in the body.",
+     "text": "This is a review, not a direct study of the two.",
      "rests_on": [
       {
        "label": "DA",
-       "ref": "moloudizargari_2013",
+       "ref": "britodacosta_2020",
        "where": "Abstract",
-       "quote": "This article reviews the traditional uses and pharmacological effects of total extract and individual active alkaloids of P. harmala (Syrian rue).",
-       "sha": "103c8444364e1bae"
-      },
-      {
-       "label": "F1",
-       "ref": "moloudizargari_2013",
-       "where": "CARDIOVASCULAR EFFECTS › Vasorelaxant and antihypertensive effects",
-       "quote": "One study on the cardiovascular effects of harmine, harmaline and harmalol indicated that these three alkaloids have vasorelaxant effects with rank order of relaxation potency of harmine >harmaline >harmalol.",
-       "sha": "7f09ec9348daef40"
-      },
-      {
-       "label": "F2",
-       "ref": "moloudizargari_2013",
-       "where": "CARDIOVASCULAR EFFECTS › Vasorelaxant and antihypertensive effects",
-       "quote": "Another study indicates that the action of harmaline on the prostacyclin pathway also plays a role in its vasoleraxant activity.",
-       "sha": "7f09ec9348daef40"
+       "quote": "Herein, the toxicokinetics and toxicodynamics of the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, are comprehensively covered, particularly emphasizing the psychological, physiological, and toxic effects deriving from their concomitant intake.",
+       "sha": "b381384127e8a55a"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: its source gives this as a reputation or a belief (“traditional uses”), and the sentence says it as what the drug does: say that it is a reputation, a traditional use or a belief, as the source does, or leave it out"
+     "by": "the second reader",
+     "said": "The passage says the topics are comprehensively covered and that some aspects are reviewed and discussed, but it does not state that the paper is not a direct study of harmine and harmaline."
     },
     {
-     "part": "how2",
-     "text": "In rats, mice and healthy volunteers, harmine was higher than harmaline in the blood of most samples. Harmaline can be turned into harmine in the body by a body enzyme called heme peroxidase.",
+     "part": "how1",
+     "text": "Harmaline induces tremor, convulsion, and hallucinations in high doses.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "cao_2022",
-       "where": "Abstract",
-       "quote": "The exposure levels of βCBs and of neurotransmitters in plasma and tissues of pup rats, aging rats, mice of different physiological states, and healthy volunteers were detected by using UPLC-MS/MS.",
-       "sha": "aa874f1bdce731c7"
-      },
-      {
-       "label": "F3",
-       "ref": "cao_2022",
-       "where": "Discussion",
-       "quote": "Harmaline could turn to harmine in vivo with the presence of heme peroxidase, which might explain the contents of harmine were higher than that of harmaline under normal conditions.",
-       "sha": "221954e136d3d3eb"
-      },
-      {
-       "label": "L1",
-       "ref": "cao_2022",
-       "where": "Discussion",
-       "quote": "The concentrations of harmaline and harmane were lower than that of harmine in most plasma of rats, mice, and human.",
-       "sha": "221954e136d3d3eb"
+       "label": "F1",
+       "ref": "britodacosta_2020",
+       "where": "10. Toxicological Effects",
+       "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine, inducing tremor, convulsion, respiratory paralysis, hypothermia, CNS depression, visual trouble, delirium, loss of coordination, paralysis, and sometimes hallucinations, when consumed in high doses.",
+       "sha": "6bdf06ebc38e9fcb"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says harmaline can cause tremor and convulsion at high doses, but qualifies hallucinations with “sometimes”; the sentence omits that qualification."
     }
    ]
   },
   {
    "try": 2,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Not known from these sources. None of them describes what people feel on harmine or on harmaline, or how strong or how long any effect lasts.",
+     "text": "Harmaline and harmine differ in feel, with harmaline inducing hallucinations, tremor, and other effects at high doses.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "moloudizargari_2013",
-       "where": "Abstract",
-       "quote": "This article reviews the traditional uses and pharmacological effects of total extract and individual active alkaloids of P. harmala (Syrian rue).",
-       "sha": "103c8444364e1bae"
-      },
-      {
-       "label": "DB",
-       "ref": "cao_2022",
-       "where": "Abstract",
-       "quote": "The exposure levels of βCBs and of neurotransmitters in plasma and tissues of pup rats, aging rats, mice of different physiological states, and healthy volunteers were detected by using UPLC-MS/MS.",
-       "sha": "aa874f1bdce731c7"
+       "label": "F1",
+       "ref": "britodacosta_2020",
+       "where": "10. Toxicological Effects",
+       "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine, inducing tremor, convulsion, respiratory paralysis, hypothermia, CNS depression, visual trouble, delirium, loss of coordination, paralysis, and sometimes hallucinations, when consumed in high doses.",
+       "sha": "6bdf06ebc38e9fcb"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: it rests only on what kind of source that is (DA, DB): a line of How, like the short answer, gives what a source FOUND, so it rests on a finding (an F item) of that source; its source gives this as a reputation or a belief (“traditional uses”), and the sentence says it as what the drug does:"
+     "by": "the second reader",
+     "said": "The passage does not say how harmine and harmaline differ in feel, and it says hallucinations occur only sometimes; the sentence leaves out that qualifier."
     },
     {
      "part": "but",
-     "text": "The one study that measured people did so with blood levels, which show how much of each is in the blood, not what people felt.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "cao_2022",
-       "where": "Discussion",
-       "quote": "The concentrations of harmaline and harmane were lower than that of harmine in most plasma of rats, mice, and human.",
-       "sha": "221954e136d3d3eb"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "A review cites an earlier study that found harmine relaxed blood vessels more strongly than harmaline.",
+     "text": "This review does not directly study harmine and harmaline effects.",
      "rests_on": [
       {
        "label": "DA",
-       "ref": "moloudizargari_2013",
+       "ref": "britodacosta_2020",
        "where": "Abstract",
-       "quote": "This article reviews the traditional uses and pharmacological effects of total extract and individual active alkaloids of P. harmala (Syrian rue).",
-       "sha": "103c8444364e1bae"
-      },
-      {
-       "label": "F1",
-       "ref": "moloudizargari_2013",
-       "where": "CARDIOVASCULAR EFFECTS › Vasorelaxant and antihypertensive effects",
-       "quote": "One study on the cardiovascular effects of harmine, harmaline and harmalol indicated that these three alkaloids have vasorelaxant effects with rank order of relaxation potency of harmine >harmaline >harmalol.",
-       "sha": "7f09ec9348daef40"
+       "quote": "Herein, the toxicokinetics and toxicodynamics of the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, are comprehensively covered, particularly emphasizing the psychological, physiological, and toxic effects deriving from their concomitant intake.",
+       "sha": "b381384127e8a55a"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: its source gives this as a reputation or a belief (“traditional uses”), and the sentence says it as what the drug does: say that it is a reputation, a traditional use or a belief, as the source does, or leave it out"
+     "by": "the second reader",
+     "said": "The passage says the review comprehensively covers harmine and harmaline, including their effects."
     },
     {
-     "part": "how2",
-     "text": "In the body, harmaline can be converted into harmine, which may explain why harmine levels are typically higher than harmaline levels.",
+     "part": "how1",
+     "text": "Harmaline induces tremor, convulsion, and hallucinations in high doses.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "cao_2022",
-       "where": "Abstract",
-       "quote": "The exposure levels of βCBs and of neurotransmitters in plasma and tissues of pup rats, aging rats, mice of different physiological states, and healthy volunteers were detected by using UPLC-MS/MS.",
-       "sha": "aa874f1bdce731c7"
-      },
-      {
-       "label": "F3",
-       "ref": "cao_2022",
-       "where": "Discussion",
-       "quote": "Harmaline could turn to harmine in vivo with the presence of heme peroxidase, which might explain the contents of harmine were higher than that of harmaline under normal conditions.",
-       "sha": "221954e136d3d3eb"
+       "label": "F1",
+       "ref": "britodacosta_2020",
+       "where": "10. Toxicological Effects",
+       "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine, inducing tremor, convulsion, respiratory paralysis, hypothermia, CNS depression, visual trouble, delirium, loss of coordination, paralysis, and sometimes hallucinations, when consumed in high doses.",
+       "sha": "6bdf06ebc38e9fcb"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says what a source did or looked at, not what it found: state the result itself, with who was studied and how it was measured where the items say it"
+     "by": "the second reader",
+     "said": "The passage says hallucinations occur only sometimes, not invariably at high doses."
     }
    ]
   },
   {
    "try": 3,
-   "why": "a rule was broken: written again",
+   "why": "the last draft: no answer",
    "parts": [
     {
      "part": "short",
-     "text": "Not known. None of these sources report what harmine or harmaline feel like to people, such as their mood, what people see or hear, or their thoughts, or how strong or how long the effects last.",
+     "text": "Harmaline can induce hallucinations, delirium, and visual trouble, while harmine's effects are not compared.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "cao_2022",
-       "where": "Abstract",
-       "quote": "The exposure levels of βCBs and of neurotransmitters in plasma and tissues of pup rats, aging rats, mice of different physiological states, and healthy volunteers were detected by using UPLC-MS/MS.",
-       "sha": "aa874f1bdce731c7"
+       "label": "F1",
+       "ref": "britodacosta_2020",
+       "where": "10. Toxicological Effects",
+       "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine, inducing tremor, convulsion, respiratory paralysis, hypothermia, CNS depression, visual trouble, delirium, loss of coordination, paralysis, and sometimes hallucinations, when consumed in high doses.",
+       "sha": "6bdf06ebc38e9fcb"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: it rests only on what kind of source that is (DB): a line of How, like the short answer, gives what a source FOUND, so it rests on a finding (an F item) of that source"
+     "by": "the second reader",
+     "said": "The passage says harmaline is two times more toxic than harmine, so it does compare them; the listed effects are specified for high doses."
     },
     {
      "part": "but",
-     "text": "The only human data here are blood levels in a small group of healthy volunteers, so no study asked people what they felt on either drug.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "cao_2022",
-       "where": "Abstract",
-       "quote": "The exposure levels of βCBs and of neurotransmitters in plasma and tissues of pup rats, aging rats, mice of different physiological states, and healthy volunteers were detected by using UPLC-MS/MS.",
-       "sha": "aa874f1bdce731c7"
-      },
-      {
-       "label": "L1",
-       "ref": "cao_2022",
-       "where": "Discussion",
-       "quote": "The concentrations of harmaline and harmane were lower than that of harmine in most plasma of rats, mice, and human.",
-       "sha": "221954e136d3d3eb"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Earlier work found that harmine relaxed blood vessels more strongly than harmaline did. This describes an effect on the body, not a feeling.",
+     "text": "This is from a review, not a direct study of the two.",
      "rests_on": [
       {
        "label": "DA",
-       "ref": "moloudizargari_2013",
+       "ref": "britodacosta_2020",
        "where": "Abstract",
-       "quote": "This article reviews the traditional uses and pharmacological effects of total extract and individual active alkaloids of P. harmala (Syrian rue).",
-       "sha": "103c8444364e1bae"
-      },
-      {
-       "label": "F1",
-       "ref": "moloudizargari_2013",
-       "where": "CARDIOVASCULAR EFFECTS › Vasorelaxant and antihypertensive effects",
-       "quote": "One study on the cardiovascular effects of harmine, harmaline and harmalol indicated that these three alkaloids have vasorelaxant effects with rank order of relaxation potency of harmine >harmaline >harmalol.",
-       "sha": "7f09ec9348daef40"
+       "quote": "Herein, the toxicokinetics and toxicodynamics of the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, are comprehensively covered, particularly emphasizing the psychological, physiological, and toxic effects deriving from their concomitant intake.",
+       "sha": "b381384127e8a55a"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: its source gives this as a reputation or a belief (“traditional uses”), and the sentence says it as what the drug does: say that it is a reputation, a traditional use or a belief, as the source does, or leave it out"
+     "by": "the second reader",
+     "said": "The passage identifies the material as reviewed and discussed, but does not state that it was not a direct study of harmine and harmaline."
     },
     {
-     "part": "how2",
-     "text": "In rats, mice and healthy volunteers, the body can turn harmaline into harmine, and harmine levels in blood were usually higher than harmaline levels.",
+     "part": "how1",
+     "text": "Harmaline's effects were found in high doses, including tremor and convulsion.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "cao_2022",
-       "where": "Abstract",
-       "quote": "The exposure levels of βCBs and of neurotransmitters in plasma and tissues of pup rats, aging rats, mice of different physiological states, and healthy volunteers were detected by using UPLC-MS/MS.",
-       "sha": "aa874f1bdce731c7"
-      },
-      {
-       "label": "F3",
-       "ref": "cao_2022",
-       "where": "Discussion",
-       "quote": "Harmaline could turn to harmine in vivo with the presence of heme peroxidase, which might explain the contents of harmine were higher than that of harmaline under normal conditions.",
-       "sha": "221954e136d3d3eb"
+       "label": "F1",
+       "ref": "britodacosta_2020",
+       "where": "10. Toxicological Effects",
+       "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine, inducing tremor, convulsion, respiratory paralysis, hypothermia, CNS depression, visual trouble, delirium, loss of coordination, paralysis, and sometimes hallucinations, when consumed in high doses.",
+       "sha": "6bdf06ebc38e9fcb"
       }
      ],
      "ok": true
