@@ -575,7 +575,7 @@ def site_left(P):
     if cap <= 0: return 0.0
     try: days = (json.load(open(SITE_COUNTS, encoding="utf-8")).get("days") or {})
     except (OSError, ValueError, AttributeError): days = {}
-    ym = today()[:7]; spent = sum(float((v or {}).get("usd") or 0) for k, v in days.items() if str(k).startswith(ym) and isinstance(v, dict))
+    ym = today()[:7]; spent = sum(float((v or {}).get("usd") or 0) + float((v or {}).get("jusd") or 0) for k, v in days.items() if str(k).startswith(ym) and isinstance(v, dict))   # (2.34.3) jusd: the papers list read by a model
     return max(0.0, cap - spent)
 
 

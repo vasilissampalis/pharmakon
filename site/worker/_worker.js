@@ -146,7 +146,10 @@ export const FIND_TITLES = /\b(pregnan\w*|breast-?feed\w*|lactat\w*|child|childr
 const FIND_GEN_NAMES = new Set(["drug use", "substance use", "addiction", "substance use disorder", "drug overdose", "overdose"]);   // (2.22: overdose, where no drug is named)
 const FIND_NOT_RESEARCH = /^(?:legal\w*|illegal\w*|law|laws|lawful|police|arrest\w*|prison|jail|court|customs|border|airport|price|prices|cost|costs|cheap\w*|buy|buying|bought|order\w*|dealers?|vendors?|urine|test|tests|tested|testing|screen\w*|detect\w*)$/i;
 const findName = s => { s = clean(s).toLowerCase(); return /^[a-z0-9][a-z0-9 ,.'+()\-]{1,58}[a-z0-9)]$/.test(s) && !/["\\:]/.test(s) ? s : ""; };
-const findWord = s => { s = clean(s).toLowerCase(); return /^[a-z]{3,24}$/.test(s) ? s : ""; };
+// (2.34.3) a key word may also be a phrase of two or three words, as papers write the thing ("visual hallucinations", "myocardial infarction", "teeth grinding"):
+// searched as words in a row. The senior author's question on ketamine and visual hallucinations was searched as "visual" AND "hallucinations" anywhere in a
+// summary, and found reviews of ketamine for pain ("visual analogue scale" ... "hallucinations")
+const findWord = s => { s = clean(s).toLowerCase(); return /^[a-z]{3,24}$/.test(s) || (/^[a-z][a-z-]{1,23}(?: [a-z][a-z-]{1,23}){1,2}$/.test(s) && s.length <= 40) ? s : ""; };
 // a key word may come with the word papers use for it, as one entry: "appetite|hungry". The two are one thing asked for, in two ways.
 // def: the question asks what the drug is ("what is phenibut"); noq: papers are listed and no words of them are shown: its key words are about the law, prices or
 // drug tests, or about pregnancy or children, or the page asked for titles only (t: 1: a question that names no single drug)
@@ -221,15 +224,16 @@ export function findQueries(names, groups) {
    their summaries saying "visual analogue scale" in one sentence and "hallucinations" in another. */
 export function findFocus(p, stems) {
   if (!stems || !stems.length) return { tier: 2, hits: [] };
-  const words = t => iaFlat(t).split(/[^a-z0-9-]+/).filter(Boolean);
-  const has = (ws, st) => st.some(x => ws.some(w => (x.includes("-") ? w.startsWith(x) : w.split("-").some(y => y.startsWith(x)))));
-  const tw = words(p && p.t), tg = stems.filter(st => has(tw, st)).length;
+  // (2.34.3) a key word's other senses do not count for it ("sex differences" for a question on sex; "respiratory depression" for one on depression: iaOtherOf)
+  const words = (t, st) => iaFlat(st && st.other ? iaFlat(t).replace(st.other, " ") : t).split(/[^a-z0-9-]+/).filter(Boolean);
+  const has = (t, st) => { const ws = words(t, st); return st.some(x => iaHasIn(x, ws)); };
+  const tg = stems.filter(st => has(p && p.t, st)).length;
   if (tg === stems.length) return { tier: 3, hits: [] };
   const hits = [], sents = iaSents(String((p && p.ab) || "").replace(/<[^>]+>/g, " ")); let strong = 0, late = 0, listed = 0;
   sents.forEach((sen, i) => {
-    const ws = words(sen); if (!stems.every(st => has(ws, st))) return;
+    if (!stems.every(st => has(sen, st))) return;
     // an item of a list: the sentence lists three things or more, and each key word stands in a piece of three words or fewer between its commas and "and"s
-    if ((sen.match(/,/g) || []).length >= 2 && stems.every(st => sen.split(/,|;|\band\b|\bor\b/i).some(seg => { const sw = words(seg); return sw.length && sw.length <= 3 && has(sw, st); }))) { listed++; return; }
+    if ((sen.match(/,/g) || []).length >= 2 && stems.every(st => sen.split(/,|;|\band\b|\bor\b/i).some(seg => { const sw = words(seg, st); return sw.length && sw.length <= 3 && st.some(x => iaHasIn(x, sw)); }))) { listed++; return; }
     strong++; if (i >= sents.length / 2) late++; hits.push(sen);
   });
   // two key words or more in one sentence, not as items of a list, say the paper speaks of the question; one key word alone says so where it comes back, or
@@ -286,6 +290,39 @@ const IA_NEAR = { addiction: "addict dependence dependency dependent misuse abus
   vomiting: "vomit emesis emetic nausea", academic: "academ scholast exam grade learning", students: "student academ" };
 const iaStem = f => (f.length > 8 ? f.slice(0, f.length - 2) : f.length > 5 ? f.slice(0, f.length - 1) : f);
 export const iaNearStems = w => (IA_NEAR[w] ? IA_NEAR[w].split(" ") : [...new Set(findForms(w).map(iaStem))]);
+// (2.34.3) a stem of a phrase holds a space: it stands in a text as words in a row (all but its last word whole; the last begins with what is left of it)
+const iaPhr = st => st.includes(" ");
+export const iaHasIn = (st, toks) => (iaPhr(st) ? iaAt(st, toks) >= 0 : toks.some(t => (st.includes("-") ? t.startsWith(st) : t.split(/[-/]/).some(x => x.startsWith(st)))));
+// where a stem first stands among a text's words (-1: nowhere); for a phrase, where its first word does
+export function iaAt(st, toks) {
+  if (!iaPhr(st)) return toks.findIndex(t => (st.includes("-") ? t.startsWith(st) : t.split(/[-/]/).some(x => x.startsWith(st))));
+  const ws = st.split(" "), m = ws.length - 1;
+  for (let k = 0; k + m < toks.length; k++) if (ws.every((w, j) => (j < m ? toks[k + j] === w : String(toks[k + j]).startsWith(w)))) return k;
+  return -1;
+}
+/* (2.34.3; the senior author, 2 December 2026, 13:38: "can we do further hardcoding so that every page that Pharmakon Insight proposes is relevant?") The other
+   senses of a key word, in which papers often use it and which a question about drugs does not mean. Where a key word stands only in such a sense, it does not
+   count for it (findFocus, the title's test, iaPick). From the papers trial of 2 December (instant-0048): "Does cannabis make sex better?" got six papers on SEX
+   DIFFERENCES; "Does nicotine help with focus?" one on young people's visual attention to e-cigarette adverts; "Can LSD cause flashbacks?" two papers that
+   use the word as a figure ("Flashback to the 1960s: LSD in the treatment of autism"). Kept by a key word of the group (its ways are one key word). */
+const IA_OTHER = {
+  sex: "\\bsex(?:es)?[- ](?:differences?|differ\\w*|dependent|specific|related|based|ratios?|hormones?|steroids?|chromosomes?|workers?|work|trafficking)\\b|\\b(?:by|across|between|of both|and|or)\\s+sex(?:es)?\\b|\\bsex(?:es)?,?\\s+(?:and|or)\\s+(?:age|gender|race|ethnicity)\\b|\\bbiological sex\\b",
+  sexual: "\\bsexual(?:ly)?\\s+(?:minorit(?:y|ies)|orientation|identit(?:y|ies)|dimorphi\\w*|abuse|assault|violence|harassment|exploitation|transmi\\w*)\\b|\\bsex-dependent\\b",
+  attention: "\\battention\\s+to\\b|\\bvisual\\s+attention\\b|\\b(?:medical|clinical|public|media|research|scientific|growing|increasing|increased|particular|special|considerable|renewed|little|less|more|much)\\s+attention\\b|\\b(?:draw|draws|drew|drawn|drawing|pay|paid|paying|attract\\w*|receiv\\w*|gain\\w*|deserv\\w*|requir\\w*|merit\\w*|warrant\\w*|need\\w*)\\s+(?:\\w+\\s+){0,2}attention\\b",
+  focus: "\\bfocus(?:es|ed|ing)?\\s+(?:on|upon)\\b|\\b(?:the|a|this|our|its|their|main|primary|special|particular|central|major)\\s+focus\\b|\\bfocus\\s+(?:groups?|of)\\b|\\bfocused\\b|\\bfocal\\b",
+  depression: "\\b(?:respiratory|cns|central nervous system|ventilatory|breathing|cardiac|myocardial|cardiovascular|circulatory|bone marrow|marrow|synaptic|long-term|spreading|cortical)\\s+depression\\b|\\bdepressants?\\b",
+  tolerance: "\\b(?:glucose|immune|immunological|zero|drought|stress|exercise|heat|cold|salt|pain|treatment)\\s+tolerance\\b|\\btolerance\\s+(?:tests?|testing)\\b",
+  memory: "\\b(?:immun\\w*|t[- ]cells?|b[- ]cells?|muscle|cellular|immunological)\\s+memory\\b|\\bmemory\\s+(?:t|b)[- ]?cells?\\b",
+  withdrawal: "\\bwithdrawal\\s+of\\s+(?:consent|treatment|care|support|life)\\b|\\bwithdr(?:ew|awn|awal)\\s+from\\s+(?:the\\s+)?(?:study|trial)\\b|\\bsocial\\s+withdrawal\\b",
+  visual: "\\bvisual\\s+analog(?:ue)?\\s+scales?\\b",
+  flashbacks: "^\\s*flashbacks?\\s*(?::|to\\b)", flashback: "^\\s*flashbacks?\\s*(?::|to\\b)",
+  heart: "\\b(?:at\\s+)?the\\s+heart\\s+of\\b" };
+// a group of key words as stems, with the other senses of its words (other: a regular expression to blank them out of a text first)
+export function iaGroupStems(g) {
+  const st = [...new Set((g || []).flatMap(iaNearStems))], o = (g || []).map(w => IA_OTHER[w]).filter(Boolean);
+  if (o.length) st.other = new RegExp(o.join("|"), "gi");
+  return st;
+}
 // a sentence about what the paper set out to do, or how it was done: not one that says what it found
 const IA_AIM = /\b(?:aims?|aimed|objectives?|purpose|goal) (?:of|was|were|is|are|to)\b|\bwe (?:aimed|sought|set out|hypothesi[sz]ed)\b|\b(?:this|the present|the current|our) (?:study|paper|article|review|report|trial|work|chapter|analysis|survey|meta-analysis|systematic review|scoping review|narrative review) (?:might|may|could|should|aim|seek|sought|investigat|examin|explor|assess|evaluat|review|summari|describ|discuss|present|provid|focus|address|compar|test|was designed|is intended|will|outlin|synthesi|collat|map)\w*|\bto (?:determine|investigate|examine|assess|evaluate|explore|test|compare|characteri[sz]e|describe|review|summari[sz]e|identify|study|establish|clarify|elucidate) (?:whether|if|the|how|a|an)\b|\b(?:was|were) to\b|\bwe (?:also |then |further |first |next |finally |here |therefore |thus |now |briefly )?(?:investigated|examined|explored|assessed|evaluated|tested|studied|conducted|performed|reviewed|searched|surveyed|recruited|measured|compared|analy[sz]ed|estimated|genotyped|sequenced|calculated|computed|quantified|collected|obtained|applied|employed|randomi[sz]ed|assigned|administered|enrolled|included|excluded|selected|screened|interviewed|used|describe|present|discuss|summari[sz]e|review|outline|highlight|report (?:a|an|the|on|two|three|four|\d))\b/i;
 const IA_HOW = /\b(?:manuscript|erratum|corrigendum|correction to|retract\w*|editors?|reviewers?|published online|interprofessional|this activity|continuing education)\b|\b(?:has|have) been (?:conducted|performed|reviewed|searched|summari[sz]ed|described|discussed|undertaken|carried out|collated|compiled)\b|\b(?:is|are) (?:also |then |further |briefly )?(?:reviewed|discussed|described|summari[sz]ed|presented|outlined|provided|highlighted|considered|addressed|explored)\b|\b(?:were|was) (?:also |then |subsequently |additionally )?(?:undertaken|carried out|genotyped|recruited|enrolled|randomi[sz]ed|randomly|assigned|allocated|administered|collected|measured|assessed|evaluated|analy[sz]ed|performed|conducted|searched|included|extracted|screened|obtained|recorded|interviewed|surveyed|asked|quantified|monitored|calculated)\b|\bparticipants (?:completed|received|underwent)\b|\b(?:pubmed|medline|embase|scopus|web of science|psycinfo|cochrane (?:library|central)|prisma|prospero|clinicaltrials\.gov|inclusion criteria|exclusion criteria|search strateg\w*|trial registration|funded by|copyright|all rights reserved)\b/i;
@@ -353,7 +390,8 @@ export function iaWindow(toks, a, b, opt) {
   const cUneven = cum(i => many(i)), paren = (s, e) => { let d = 0; for (let i = s; i <= e; i++) { for (const ch of toks[i]) { if (ch === "(" || ch === "[") d++; else if (ch === ")" || ch === "]") { d--; if (d < 0) return false; } } } return d === 0; };
   // (a word that most likely says what happened: "reduced", "was", "may", "did"; a run of words without one is a piece of a sentence, not a finding)
   const cVerb = cum(i => /^(?:is|are|was|were|be|been|has|have|had|did|does|do|may|might|can|could|will|would|found|shows?|shown|suggests?|indicates?|reveals?|reports?|links?|leads?|led|results?|yields?|prevents?|predicts?|alters?|affects?|remains?|appears?|seems?|occurs?|differs?|rose|fell|lowers?|exerts?|supports?|confirms?|persists?|develops?|reduces?|increases?|decreases?|improves?|impairs?|causes?|produces?|induces?|changes?|raises?|declines?|drops?|falls?|rises?|lasts?|acts?|binds?|blocks?|releases?|depletes?|damages?|protects?|worsens?|eases?|relieves?|triggers?|poses?|plays?|carr(?:y|ies)|helps?|works?|makes?|gives?|takes?|provides?|exhibits?|displays?|possess(?:es)?|represents?|contributes?|mediates?|modulates?|enhances?|inhibits?|activates?|stimulates?|elevates?|disrupts?|promotes?|exacerbates?|mitigates?|facilitates?|[a-z]{3,}ed)$/.test(low[i]));
-  const cKey = cum(i => { const parts = low[i].split(/[-/]/); return stems.some(st => (st.includes("-") ? low[i].startsWith(st) : parts.some(p => p.startsWith(st)))); }), cName = cum(i => { const x = low[i].replace(/'s$/, ""); return names.includes(x) || x.split(/[-/]/).some(p => names.includes(p)); });   // ("MDMA-assisted", "caffeine-containing": the name in a joined word)
+  const phr = (o.stems || []).filter(s => /\s/.test(s));   // (2.34.3) a phrase key word: its first word counts as the key word's place
+  const cKey = cum(i => { const parts = low[i].split(/[-/]/); return stems.some(st => (st.includes("-") ? low[i].startsWith(st) : parts.some(p => p.startsWith(st)))) || phr.some(st => iaAt(st, low.slice(i)) === 0); }), cName = cum(i => { const x = low[i].replace(/'s$/, ""); return names.includes(x) || x.split(/[-/]/).some(p => names.includes(p)); });   // ("MDMA-assisted", "caffeine-containing": the name in a joined word)
   // where the sentence says the drug without its name: [where that begins, its noun] ("the extract", "this compound", "its use", "regular consumption"; "Use ..." at the start)
   const refs = []; for (let i = 0; i < n; i++) { const p1 = low[i - 1] || "", p2 = low[i - 2] || "", det = /^(?:the|this|these|its|their|such)$/, own = /^(?:its|their)$/;
     if (/^(?:extracts?|drugs?|compounds?|substances?|plants?|herbs?|medications?|medicines?|supplements?)$/.test(low[i])) { if (det.test(p1)) refs.push([i - 1, i]); else if (det.test(p2)) refs.push([i - 2, i]); }
@@ -438,9 +476,9 @@ export function iaPick(p, groups, names, def, note) {
   const say = typeof note === "function" ? note : () => {};
   const parts = iaParts(p && p.ab), n = parts.length; if (!n) { say("its summary is empty"); return null; }
   const forms = (names || []).flatMap(nameForms), nameRe = forms.length ? new RegExp("(?:^|[^a-z0-9])(?:" + forms.map(iaRe).join("|") + ")(?:$|[^a-z0-9])") : /$^/;
-  const G = (groups || []).map(g => [...new Set(g.flatMap(iaNearStems))]).filter(s => s.length), allStems = [...new Set(G.flat())];
+  const G = (groups || []).map(iaGroupStems).filter(s => s.length), allStems = [...new Set(G.flat())];
   if (!def && !G.length) { say("the question has no key word (only the drug's name)"); return null; }
-  const has = (st, lowToks) => lowToks.some(t => (st.includes("-") ? t.startsWith(st) : t.split(/[-/]/).some(x => x.startsWith(st))));
+  const has = (st, lowToks) => iaHasIn(st, lowToks);   // (2.34.3: a phrase as words in a row)
   const lows = s => s.toLowerCase().replace(/[‐-―−]/g, "-").split(/\s+/).map(t => t.replace(/’/g, "'").replace(/[^a-z0-9'/-]/g, "").replace(/^['-]+|['-]+$/g, ""));
   const flatT = iaFlat(p.t), titleLow = lows(p.t), titleNamed = nameRe.test(flatT), flatAll = iaFlat(p.t + ". " + parts.map(x => x.s).join(" ")), pa = IA_ANIMAL.test(flatAll), pp = IA_PEOPLE.test(flatAll) || IA_SURE.test(flatAll), ta = IA_ANIMAL.test(flatT) && !IA_SURE.test(flatT);   // (ta: the title says animals or cells, and names no people)
   if (FIND_HELD.test(flatT)) { say("its title is about dying, overdose, amounts, pregnancy or children"); return null; }   // (the paper as a whole is about what waits for a person)
@@ -454,10 +492,12 @@ export function iaPick(p, groups, names, def, note) {
       cands.push({ i, x, fs, lt, score: -i });
       return;
     }
-    const hit = G.filter(st => st.some(s => has(s, lt))); if (!hit.length) return;                        // it holds a key word
+    // (2.34.3) a key word only in one of its other senses ("sex differences" for a question on sex) is not in it
+    const ltOf = st => (st.other ? lows(x.s.replace(st.other, " ")) : lt), tlOf = st => (st.other ? lows(String(p.t).replace(st.other, " ")) : titleLow);
+    const hit = G.filter(st => st.some(s => has(s, ltOf(st)))); if (!hit.length) return;                  // it holds a key word
     why.key++;
     if (aim || IA_MORE.test(fs)) { why.aim++; return; }                                                   // it says what was found: not what was set out, how it was done, or that more research is needed
-    if (!G.every(st => st.some(s => has(s, lt) || has(s, titleLow)))) { why.all++; return; }              // every key word stands in it or in the title
+    if (!G.every(st => st.some(s => has(s, ltOf(st)) || has(s, tlOf(st))))) { why.all++; return; }        // every key word stands in it or in the title
     const where = x.sec === "c" ? 6 : x.sec === "r" ? 4 : labelled ? -1 : i >= n - 2 ? 5 : i >= (n <= 4 ? 1 : Math.floor(n / 2)) ? 3 : -1; if (where < 0) { why.early++; return; }   // where papers say what they found (a summary of four sentences or fewer: anywhere after its first)
     // it names the drug; or the paper is about the drug (its name in the title) and the sentence says "the extract", "this compound", "its use". (After the sixth
     // trial: of twelve sentences that named neither, ten were about something else: the other drug of a comparison, a patient, a method.)
@@ -470,9 +510,10 @@ export function iaPick(p, groups, names, def, note) {
     const sa = IA_ANIMAL.test(c.fs), sp = IA_SURE.test(c.fs); if (sa && sp) { say("a sentence with the key word speaks of animals or cells and of people at once"); continue; }
     const toks = c.x.s.split(/\s+/), lt = c.lt, spans = []; if (lt.length !== toks.length) continue;
     if (def) { const first = forms.map(f => f.split(" ")[0]), k = lt.findIndex(t => first.includes(t) || first.includes(t.replace(/[^a-z0-9-].*$/, ""))); if (k >= 0) spans.push([k, k, 0]); }
-    else { const firsts = []; for (const st of G) { const k = lt.findIndex(t => st.some(s => has(s, [t]))); if (k >= 0) firsts.push(k); }
-      if (firsts.length > 1 && Math.max(...firsts) - Math.min(...firsts) <= 14) spans.push([Math.min(...firsts), Math.max(...firsts), 3]);   // every key word of the question in one run, where they stand close enough
-      lt.forEach((t, k) => { if (spans.length < 6 && allStems.some(s => has(s, [t]))) spans.push([k, k, 0]); }); }   // (a key word may stand more than once in the sentence)
+    else { const firsts = [], lasts = [], len = s => (iaPhr(s) ? s.split(" ").length : 1);   // (2.34.3) a phrase stands from its first word to its last
+      for (const st of G) { let k = -1, e = -1; for (const s of st) { const i = iaAt(s, lt); if (i >= 0 && (k < 0 || i < k)) { k = i; e = i + len(s) - 1; } } if (k >= 0) { firsts.push(k); lasts.push(e); } }
+      if (firsts.length > 1 && Math.max(...lasts) - Math.min(...firsts) <= 14) spans.push([Math.min(...firsts), Math.max(...lasts), 3]);   // every key word of the question in one run, where they stand close enough
+      lt.forEach((t, k) => { if (spans.length >= 6) return; const s = allStems.find(s => (iaPhr(s) ? iaAt(s, lt.slice(k)) === 0 : has(s, [t]))); if (s) spans.push([k, k + len(s) - 1, 0]); }); }   // (a key word may stand more than once in the sentence)
     let w = null; for (const [a, b, more] of spans) { const got = iaWindow(toks, a, b, { stems: allStems, names, head: !!def }); if (got && (!w || got[2] + more > w[2])) w = [got[0], got[1], got[2] + more]; }
     if (!w) { say("a sentence with the key word (" + (c.x.sec || "no label") + ", " + toks.length + " words) has no 15 words in a row that pass the rules: a word it turns on, an amount, a held word", c.i); continue; }
     const q = (w[0] > 0 ? "…" : "") + toks.slice(w[0], w[1] + 1).join(" ").replace(/^[,;:\s]+|[,;:.\s]+$/g, "") + (w[1] < toks.length - 1 ? "…" : "");
@@ -551,8 +592,8 @@ async function findPapers(env, r, most, ctx, stop) {
   };
   const got = s => (s.done && s.v) || [];   // (not back yet, or refused: nothing)
   const seen = new Set(), out = [], add = list => { for (const p of list) { if (!p) continue; const k = p.doi || p.pmid; if (!seen.has(k)) { seen.add(k); out.push(p); } } };
-  const all = r.names.concat(r.also || []), stems = r.groups.map(g => [...new Set(g.flatMap(iaNearStems))]);
-  const onTopic = p => { const lt = iaFlat(p.t).split(/[^a-z0-9-]+/); return stems.every(st => st.some(s => lt.some(w => (s.includes("-") ? w.startsWith(s) : w.split("-").some(x => x.startsWith(s)))))); };
+  const all = r.names.concat(r.also || []), stems = r.groups.map(iaGroupStems);
+  const onTopic = p => stems.every(st => { const lt = iaFlat(st.other ? iaFlat(p.t).replace(st.other, " ") : p.t).split(/[^a-z0-9-]+/); return st.some(s => iaHasIn(s, lt)); });   // (2.34.3: a phrase as words in a row; a key word's other senses do not count)
   let more = false, down = false, ms = null, again = 0, won = [], own = [], kept = 0;
   /* Three searches are asked together: the most cited papers with the drug in their title that hold the key words (in the title, or as a review); the
      newest papers with drug and key words in the title; and, as what is there when those two are slow or find little, the papers that hold the drug and
@@ -615,10 +656,58 @@ async function findPapers(env, r, most, ctx, stop) {
   // (2.34.2) every paper in the order of how much it is about the question (3, 2, then those that only mention it), each kept in the order the searches gave it
   // within its own; a paper that only mentions the question's subject (1 or 0) is near the question, not on it, and is given only where fewer than three are on it
   if (r.groups.length && !r.gen) { const on = out.filter(p => tierOf(p) >= 2).sort((a, b) => tierOf(b) - tierOf(a)), off = out.filter(p => tierOf(p) < 2).map(p => Object.assign(p, { near: 1 }));
-    out.length = 0; on.concat(on.length >= 3 ? [] : off.sort((a, b) => tierOf(b) - tierOf(a))).forEach(p => out.push(p)); }
+    // (2.34.3, decision 60) where a model reads whether each paper is about the question (r.judge: the list the page shows; findJudge), the near ones are read too:
+    // it may find one of them on the question, and one the rules put first off it
+    out.length = 0; on.concat(on.length >= 3 && !r.judge ? [] : off.sort((a, b) => tierOf(b) - tierOf(a))).forEach(p => out.push(p)); }
+  let judged = null;
+  if (r.judge && r.groups.length && !r.gen && out.length) {
+    judged = await findJudge(env, r, out.slice(0, FIND_JUDGE.max), focusOf).catch(() => null);
+    if (judged && judged.v) {   // its verdict decides; a paper it gave none for keeps what the rules said of it
+      const isOn = p => { const v = judged.v.get(p.doi || p.pmid); return v === undefined ? tierOf(p) >= 2 && !p.near : v; };
+      const on = out.filter(isOn).map(p => { delete p.near; return p; }), off = out.filter(p => !isOn(p)).map(p => Object.assign(p, { near: 1 }));
+      out.length = 0; on.concat(on.length >= 3 ? [] : off).forEach(p => out.push(p)); }
+    else { const on = out.filter(p => !p.near); if (on.length >= 3) { out.length = 0; on.forEach(p => out.push(p)); } }   // (no verdict: the rules' list, as without it)
+  }
   const papers = out.slice(0, most).map(p => { let pick = null; try { pick = r.noq ? null : iaPick(p, r.groups, all, r.def); } catch (e) { pick = null; }
     const o = { t: p.t, a: p.a, j: p.j, y: p.y, doi: p.doi, pmid: p.pmid, oa: p.oa, kind: p.kind }; if (p.near) o.n = 1; if (pick) { o.q = pick.q; if (pick.an) o.an = pick.an; } if (r.ab) { o.ab = p.ab; const f = focusOf.get(p.doi || p.pmid); if (f && f.hits.length) o.hits = f.hits.slice(0, 3); } return o; });   // (2.30) ab: the summary itself, only for this server's own use (answer, below): never given to a page; (2.34.2) hits: its sentences that hold every key word, for the same use
-  return { papers, more, down, ms: ms || [], again, won, own, kept };
+  // (2.34.3) what the model said: its money and time for the counts; in a trial, each paper's verdict too (ids only)
+  const jo = judged ? Object.assign({ usd: judged.usd, ms: judged.ms, asked: judged.asked }, judged.err ? { err: judged.err } : {}, env.TRIAL && judged.v ? { v: [...judged.v].map(([id, on]) => [id, on === true ? 1 : on === false ? 0 : null]) } : {}) : null;
+  return Object.assign({ papers, more, down, ms: ms || [], again, won, own, kept }, jo ? { judge: jo } : {});
+}
+/* (2.34.3, decision 60; the senior author, 2 December 2026, 13:38: "should we connect our ai tokens to the 'Published research on this, found just now' so that
+   everything is relevant?", and 14:10: "do whatever is perfect") A model reads, for the list the page shows, whether each paper is ABOUT the question: the drug
+   and the very thing asked of it. It writes nothing a reader sees: it only says which papers are on the question; the rules still choose and order them and
+   still pick each paper's own words. It is told the drug's names and the question's key words (never the reader's sentence) and, of each paper, its title and
+   one sentence of its summary. Its verdicts are kept a day at the edge (by the names, the key words and the paper), so that the page's later askings cost
+   nothing. Where it does not answer within FIND_JUDGE.ms, or money may not be spent now (anMoney), the rules' list is given as before. On only where
+   FIND_JUDGE.on is (its exam first: docs/AUTOMATION.md, decision 60). */
+export const FIND_JUDGE = { on: false, model: "openai/gpt-6-luna", ms: 3500, max: 10 };
+const FIND_JUDGE_SYS = "You choose which research papers a drug encyclopedia shows under a reader's question while its answer is being written. JSON only.\n" +
+  "You get the SUBJECT of the question (a drug, and what is asked about it) and numbered PAPERS: each a title and, where there is one, a sentence of the paper's summary.\n" +
+  "For each paper say on: true ONLY if the paper itself is about that subject: it studies, reviews or reports that drug (or a form of it) together with that very effect, use or harm, so that a person who asked would find it about their question.\n" +
+  "on: false if the paper is about another drug, about drugs in general, about the drug for another purpose or another effect, if it names the subject only in passing or as one item of a list, or if a word of the subject is used there in another sense (sex differences for sex; respiratory depression for depression; attention to adverts for focus). When you are not sure, on: false.\n" +
+  "Form: {\"v\": [{\"i\": 1, \"on\": true}]}";
+const FIND_JUDGE_KEPT = "https://pharmakon.world/__find-judge?";
+async function findJudge(env, r, list, focusOf) {
+  if (!String((env && env.OPENROUTER_API_KEY) || "").trim()) return null;
+  let cache = env.CACHE || null; if (!cache) { try { cache = (typeof caches !== "undefined" && caches.default) || null; } catch (e) { cache = null; } }
+  const subject = r.names.join(" / ") + ": " + r.groups.map(g => g.join(" or ")).join("; and ");
+  const key = FIND_JUDGE_KEPT + await keyOf("fj|" + FIND_JUDGE.model + "|" + AN_GEN + "|" + subject);
+  let kept = {}; try { const had = cache ? await cache.match(key) : null; if (had) kept = (await had.json()) || {}; } catch (e) { kept = {}; }
+  const idOf = p => String(p.doi || p.pmid), todo = list.filter(p => !(idOf(p) in kept));
+  let usd = 0, ms = 0, err = "";
+  if (todo.length) {
+    const money = await anMoney(env, cache); if (!money.ok) return null;
+    const sent = p => { const f = focusOf && focusOf.get(p.doi || p.pmid), hit = f && f.hits && f.hits[0]; if (hit) return hit; const ps = iaParts(p.ab); return ps.length ? ps[ps.length - 1].s : ""; };
+    const lines = todo.map((p, i) => (i + 1) + ". " + p.t + (sent(p) ? " | " + clean(sent(p)).slice(0, 280) : "")).join("\n");
+    const a = await anAsk(env, env.FIND_JUDGE_MODEL || FIND_JUDGE.model, FIND_JUDGE_SYS, "SUBJECT: " + subject + "\n\nPAPERS:\n" + lines, 500, FIND_JUDGE.ms);
+    usd = a.usd || 0; ms = a.ms || 0;
+    if (a.error) err = String(a.error).slice(0, 80);
+    else { for (const v of Array.isArray(a.out.v) ? a.out.v : []) { const i = (parseInt(v && v.i, 10) || 0) - 1; if (todo[i] && typeof v.on === "boolean") kept[idOf(todo[i])] = v.on ? 1 : 0; }
+      if (cache) { try { const w = cache.put(key, new Response(JSON.stringify(kept), { headers: { "content-type": "application/json", "cache-control": "max-age=86400" } })); await w; } catch (e) { /* not kept: asked again next time */ } } }
+  }
+  if (!list.some(p => idOf(p) in kept)) return err ? { v: null, usd, ms, asked: todo.length, err } : null;
+  return { v: new Map(list.map(p => [p.doi || p.pmid, idOf(p) in kept ? kept[idOf(p)] === 1 : undefined])), usd, ms, asked: todo.length, err };
 }
 async function find(request, url, env, ctx) {
   if (request.method !== "POST") return json({ ok: false, error: "method" }, 405);
@@ -628,7 +717,11 @@ async function find(request, url, env, ctx) {
   try { const t = await request.text(); if (t.length > 2000) return json({ ok: false, error: "too long" }, 413); body = JSON.parse(t); } catch (e) { return json({ ok: false, error: "json" }, 400); }
   const r = readFind(body); if (r.error) return json({ ok: false, error: r.error }, 422);
   if (r.held) return json({ ok: true, held: true, papers: [] });
-  try { const f = await findPapers(env, r, 6, ctx); return json(Object.assign({ ok: true, papers: f.papers }, f.more ? { more: 1 } : {}, f.down ? { down: 1 } : {}, r.noq ? { titles: 1 } : {}, { ms: f.ms, again: f.again, won: f.won, own: f.own, kept: f.kept })); }
+  // (2.34.3, decision 60) a model reads whether each paper is about the question, where it is on (FIND_JUDGE) and the question has key words of its own
+  const judge = (FIND_JUDGE.on || env.FIND_JUDGE === "1") && r.groups.length > 0 && !r.gen && !r.noq && !r.def;
+  try { const f = await findPapers(env, judge ? Object.assign({}, r, { judge: true }) : r, 6, ctx);
+    if (f.judge && f.judge.asked && !env.TRIAL) anCount(env, ctx, { judge: 1, usd: f.judge.usd || 0 });   // (its money and how often: the server's day counts)
+    return json(Object.assign({ ok: true, papers: f.papers }, f.more ? { more: 1 } : {}, f.down ? { down: 1 } : {}, r.noq ? { titles: 1 } : {}, { ms: f.ms, again: f.again, won: f.won, own: f.own, kept: f.kept }, f.judge && env.TRIAL ? { judge: f.judge } : {})); }
   catch (e) { return json({ ok: false, error: "search" }, 502); }
 }
 /* (site 2.21, 18 November 2026; the senior author, 13:34 Athens: "can the answers get ... answered by themselves? and can they get answered almost instantly?
@@ -982,7 +1075,7 @@ export const AN_CHECKED = { on: false };   // (its exam, instant-ans-0009, 1 Dec
 // 22:54. It can only spare a call where no official page passage was chosen and no summary holds a key word: such a call gave nothing in every exam read.)
 export const AN_SPARE = { on: true };
 // (2.34.1) the generation of the gates and of what the server asks of the models: changed with every change of either, so that the edge's kept answers follow
-export const AN_GEN = "2.34.2";
+export const AN_GEN = "2.34.3";
 const AN_CHECKED_MEM = new WeakMap();
 async function anCheckedData(env, url) {
   const A = env && env.ASSETS; if (!A || typeof A.fetch !== "function") return null;
@@ -1015,8 +1108,9 @@ async function anCount(env, ctx, o) {
   if (!env || !env.QUESTIONS || env.TRIAL) return;
   const go = (async () => {
     const k = "am:" + new Date().toISOString().slice(0, 10), m = (await env.QUESTIONS.get(k, "json")) || {};
-    if ((m.asked || 0) + (m.held || 0) >= AN_COUNT_MAX) return;
-    if (o.held) m.held = (m.held || 0) + 1;
+    if ((m.asked || 0) + (m.held || 0) + (m.judged || 0) >= AN_COUNT_MAX) return;
+    if (o.judge) { m.judged = (m.judged || 0) + 1; if (o.usd > 0) m.jusd = Math.round(((m.jusd || 0) + o.usd) * 1e6) / 1e6; }   // (2.34.3) the papers list read by a model: how often, and its money
+    else if (o.held) m.held = (m.held || 0) + 1;
     else {
       m.asked = (m.asked || 0) + 1;
       if (o.a) m.answered = (m.answered || 0) + 1;
@@ -1116,8 +1210,9 @@ async function answer(request, url, env, ctx) {
   const ckP = ckOn ? anCheckedData(env, url).catch(() => null) : null;
   const pages = await Promise.all(r.off.slice(0, AN.PAGES + 2).map(a => anPage(env, cache, a, left)));
   const stems = [...new Set(r.find.groups.flat().flatMap(iaNearStems))], names = r.find.names.concat(r.find.also || []).flatMap(n => nameForms(n.split(" ")[0]));
+  const anHas = (ws, st) => (iaPhr(st) ? iaAt(st, ws) >= 0 : ws.some(x => x.startsWith(st)));   // (2.34.3) a phrase key word: its words in a row
   const score = (head, text) => { const w = anWords((head + " " + text).toLowerCase()), hw = anWords(String(head).toLowerCase());
-    let s = 0; for (const st of stems) { if (w.some(x => x.startsWith(st))) s += 2; if (hw.some(x => x.startsWith(st))) s += 1; } if (names.some(n => w.includes(n))) s += 0.5; return s; };
+    let s = 0; for (const st of stems) { if (anHas(w, st)) s += 2; if (anHas(hw, st)) s += 1; } if (names.some(n => w.includes(n))) s += 0.5; return s; };
   // what kind of thing the question asks for, and the headings official pages put that under: a passage under such a heading is nearer the question
   const wide = kind || ((AN_TRY2.on || env.AN_TRY2 === "1") && anKind(r.q, r.find));   // (2.33.2) a broad question's passages, by its headings, whether or not it is written by its parts: "What does ketamine do?" got no passage of three pages
   const hint = AN_HEADS.filter((h, i) => h[0].test(r.q) || (wide && (i === 0 || i === 1 || i === 5))).map(h => h[1]), under = head => (hint.some(h => h.test(String(head))) ? 2 : 0);   // (2.33: a broad question: what it feels like, its risks, what it is)
@@ -1162,7 +1257,7 @@ async function answer(request, url, env, ctx) {
   // finds that no passage can answer: every passage is a paper's summary (an official page's passage was chosen by the question's words or by a heading of what
   // it asks: "show up in a urine sample" under "How long does LSD last" answers a question searched as "excretion"), and none holds a key word of the question.
   // A question with no key word ("what does LSD do") is about the drug itself: any passage may answer it. Nothing is spent then; the page shows what was found.
-  const holds = x => anWords((x.head + " " + x.text).toLowerCase()).some(w => stems.some(st => w.startsWith(st)));
+  const holds = x => { const ws = anWords((x.head + " " + x.text).toLowerCase()); return stems.some(st => anHas(ws, st)); };
   const can = !stems.length || use.some(x => refs[x.ri].k === "page" || (refs[x.ri].k === "checked" && r.c.includes(refs[x.ri].id)) || holds(x));
   say("key words: " + (stems.length ? use.filter(holds).length + " of " + use.length + " passage(s) hold one" : "none in the question") + (can ? "" : "; no passage can answer"));
   if (use.length && !can && (AN_SPARE.on || env.AN_SPARE === "1")) { say("no model asked: no passage holds a key word of the question"); return fin(Object.assign({ ok: true, none: "no source holds it" }, more, trial ? { notes } : {})); }

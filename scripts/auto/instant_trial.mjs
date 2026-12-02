@@ -191,7 +191,11 @@ for (const f of files) {
     asked = []; const body = JSON.stringify(Object.assign({ names: q.names, words: q.words }, Array.isArray(q.also) && q.also.length ? { also: q.also } : {}, q.def ? { def: 1 } : {}, q.t ? { t: 1 } : {})), rf = readFind(JSON.parse(body));   // (t: titles only, as the page asks for a question about pregnancy or children or one that names no single drug)
     const W = await workerFor(q), post = env => W.fetch(new Request("https://pharmakon.world/api/find", { method: "POST", headers: { "content-type": "application/json", origin: "https://pharmakon.world" }, body }), env);
     const kept = W === worker ? CACHE : CACHE_NEXT;
-    const t0 = Date.now(), mine = asked, live = { ASSETS: { fetch: async () => new Response("", { status: 404 }) }, FETCH: viaNet, CACHE: kept }; let reply = null, status = 0;
+    // (2.34.3, decision 60) "judge": true in the request: a model reads whether each paper is about the question (FIND_JUDGE), as the site's server would with it on;
+    // the stand-in for Europe PMC passes its calls to OpenRouter through, and what they cost is counted in the tests' pot
+    const jkey = req.judge ? String(process.env.OPENROUTER_API_KEY || "").trim() : "", jRoom = jkey ? examRoom() : 0;
+    const viaJ = async (u, o) => (/^https:\/\/openrouter\.ai\//.test(String(u)) ? fetch(u, o) : viaNet(u, o));
+    const t0 = Date.now(), mine = asked, live = Object.assign({ ASSETS: { fetch: async () => new Response("", { status: 404 }) }, FETCH: jkey && jRoom > 0.002 ? viaJ : viaNet, CACHE: kept }, jkey && jRoom > 0.002 ? { OPENROUTER_API_KEY: jkey, AN_MONEY: { ok: true }, FIND_JUDGE: "1", TRIAL: 1 } : {}); let reply = null, status = 0;
     try { const r = await post(live); status = r.status; reply = await r.json(); } catch (e) { reply = { error: String(e && e.message).slice(0, 200) }; }
     const ms = Date.now() - t0, firstReply = reply; let asks = 1, wholeMs = ms;
     // as the page does (since site 2.21.1: six more askings over some forty seconds): where a search is still out, ask again; the newer list takes the place of the
@@ -199,12 +203,19 @@ for (const f of files) {
     for (const wait of [500, 2000, 3000, 4000, 5000, 6000]) { if (!(reply && reply.more)) break; await new Promise(r => setTimeout(r, wait)); let r2 = null; try { r2 = await (await post(live)).json(); } catch (e) { r2 = null; } asks++;
       if (r2 && r2.ok && ((r2.papers || []).length || !((reply.papers || []).length))) { reply = r2; wholeMs = Date.now() - t0; } else if (!(r2 && r2.ok && r2.more)) break; }
     const idOf = p => p.doi || p.pmid, firstIds = ((firstReply && firstReply.papers) || []).map(idOf);
+    // (2.34.3) with the model's reading: its verdict on each paper it read, its money and time; and the list the rules alone would give (asked again from memory)
+    let judgeRec = null;
+    if (live.FIND_JUDGE) { const js = [firstReply, reply].filter(x => x && x.judge); const usdJ = js.reduce((a, x) => a + (+x.judge.usd || 0), 0); examCount(usdJ);
+      const v = new Map(); for (const x of js) for (const [id, on] of x.judge.v || []) v.set(id, on);
+      let rules = null; try { rules = await (await post({ ASSETS: {}, FETCH: fromMemory, CACHE: kept })).json(); } catch (e) { rules = null; }
+      judgeRec = { usd: Math.round(usdJ * 1e6) / 1e6, ms: js.map(x => x.judge.ms), err: js.map(x => x.judge.err).filter(Boolean), verdicts: [...v].map(([id, on]) => ({ id, on })),
+        rules_only: ((rules && rules.papers) || []).map(p => Object.assign({ title: p.t, id: idOf(p) }, p.n ? { near: true } : {})) }; }
     // the server's own computing time: the same request again, from memory (the middle one of five)
     const again = []; for (let i = 0; i < 5; i++) { const c0 = performance.now(); try { await (await post({ ASSETS: {}, FETCH: fromMemory, CACHE: kept })).json(); } catch (e) { /* not timed */ } again.push(performance.now() - c0); } again.sort((a, b) => a - b);
     const papers = ((reply && reply.papers) || []).map(p => Object.assign({ title: p.t, kind: p.kind, y: p.y, j: p.j, free: !!p.oa, id: p.doi || p.pmid }, p.n ? { near: true } : {}, p.q ? { shown: p.q, about: p.an === 1 ? "animals or cells" : p.an === 2 ? "its summary covers animals or cells too" : "", around: around(p) } : Object.assign({ shown: null }, rf.error ? { why: "" } : whyNone(p, rf))));
     items.push(Object.assign({ q: q.q, worker: W === worker ? "site" : "next", names: q.names, also: q.also || [], words: q.words, def: !!q.def, titles_only: !!(firstReply && firstReply.titles), status, ms, more: !!(firstReply && firstReply.more), search_ms: (firstReply && firstReply.ms) || [], asked_twice: (firstReply && firstReply.again) || 0, which_asking_answered: (firstReply && firstReply.won) || [], its_own_ms: (firstReply && firstReply.own) || [], from_kept: (firstReply && firstReply.kept) || 0 },
       firstReply && firstReply.more ? { asks, whole_ms: wholeMs, still_more: !!(reply && reply.more), first_list: firstIds.length, of_them_in_the_whole_list: firstIds.filter(i => ((reply && reply.papers) || []).some(p => idOf(p) === i)).length } : {},
-      { server_ms: Math.round(again[2] * 10) / 10, held: !!(reply && reply.held), papers, searches: mine }));
+      { server_ms: Math.round(again[2] * 10) / 10, held: !!(reply && reply.held), papers, searches: mine }, judgeRec ? { judge: judgeRec } : {}));
     await new Promise(r => setTimeout(r, 400));   // (one question after another, with a breath between: Europe PMC is a shared service)
     console.log("instant trial: " + JSON.stringify(q.q) + ": " + papers.length + " paper(s), " + papers.filter(p => p.shown).length + " with their own words, first list after " + ms + " ms" + (firstReply && firstReply.more ? ", the whole list after " + wholeMs + " ms (" + asks + " askings)" : "") + " (the server's own share " + (Math.round(again[2] * 10) / 10) + " ms)");
   }

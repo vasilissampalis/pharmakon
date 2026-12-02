@@ -158,7 +158,7 @@ COUNTS_NOTE = ("The site's own server, each day: how many short answers at once 
                "(site/worker/_worker.js, anCount, keys am:<day>; docs/AUTOMATION.md, decision 55). Numbers only: never a question or anything of a reader. Read here by "
                "scripts/auto/fetch_questions.py --counts (every Auto run); used by scripts/editor/metrics.py and by the background lane, which keeps the website's own share "
                "of the credit out of what it spends (scripts/auto/llm.py, site_left).")
-COUNT_KEYS = ("asked", "answered", "kept", "held", "ms", "ms_a", "usd")
+COUNT_KEYS = ("asked", "answered", "kept", "held", "ms", "ms_a", "usd", "judged", "jusd")   # (2.34.3) judged, jusd: the papers list read by a model, and its money
 
 
 def clean_counts(key, v):
@@ -166,7 +166,7 @@ def clean_counts(key, v):
     m = re.fullmatch(r"am:(\d{4}-\d{2}-\d{2})", str(key))
     if not m or not isinstance(v, dict): return None
     num = lambda x: x if isinstance(x, (int, float)) and not isinstance(x, bool) and 0 <= x < 1e9 else 0
-    out = {k: num(v.get(k)) for k in COUNT_KEYS}; out["usd"] = round(float(out["usd"]), 6)
+    out = {k: num(v.get(k)) for k in COUNT_KEYS}; out["usd"] = round(float(out["usd"]), 6); out["jusd"] = round(float(out["jusd"]), 6)
     none = v.get("none") if isinstance(v.get("none"), dict) else {}
     out["none"] = {re.sub(r"[^a-z ']", "", str(k).lower())[:24]: num(n) for k, n in list(none.items())[:12] if re.sub(r"[^a-z ']", "", str(k).lower())[:24]}
     return m.group(1), out

@@ -2315,7 +2315,41 @@ const FIND_STOP = new Set(("what when where which while with would could should 
   // (2.22) how often is no subject ("how many people die from it each year in greece" is about deaths, and Greece)
   "each year years yearly annual annually per").split(" "));
 // an everyday word and the word papers use for it: the search asks for both
+/* (2.34.3, decision 60; the senior author, 2 December 2026, 13:38: "can we do further hardcoding so that every page that Pharmakon Insight proposes is relevant?")
+   Things people name in two or three words, and the words papers use for them, each searched as words in a row (site/worker/_worker.js, findWord): at most three
+   ways, the first what papers say most. A phrase found takes its words out of the rest of the question ("high blood pressure" before "blood pressure"). */
+const FIND_PHRASES = [
+  [/\bheart\s+attacks?\b/, "myocardial infarction|heart attack"],
+  [/\b(?:teeth|tooth)\s+grind\w*|\bgrind\w*\s+(?:(?:your|my|their|his|her|the|of)\s+)?teeth\b|\bjaws?\s+clench\w*|\bclench\w*\s+(?:(?:your|my|their|his|her|the)\s+)?(?:jaws?|teeth)\b|\bbruxism\b/, "bruxism|teeth grinding|jaw clenching"],
+  [/\bvisual\s+hallucinations?\b/, "visual hallucinations|visual distortions"],
+  [/\bauditory\s+hallucinations?\b|\bhear(?:ing)?\s+voices\b/, "auditory hallucinations|hearing voices"],
+  [/\bbrain\s+damage\b|\bdamag\w*\s+(?:(?:your|my|the|their|his|her)\s+)?brains?\b/, "brain damage|neurotoxicity|brain injury"],
+  [/\bliver\s+damage\b|\bdamag\w*\s+(?:(?:your|my|the|their|his|her)\s+)?liver\b/, "liver injury|hepatotoxicity|liver damage"],
+  [/\bkidney\s+damage\b|\bdamag\w*\s+(?:(?:your|my|the|their|his|her)\s+)?kidneys?\b/, "kidney injury|nephrotoxicity|kidney damage"],
+  [/\bnerve\s+damage\b/, "neuropathy|nerve damage"],
+  [/\bmemory\s+loss\b|\blos[et]\w*\s+(?:(?:your|my|their|his|her)\s+)?memory\b/, "memory loss|memory impairment|amnesia"],
+  [/\bsex\s+drive\b|\blibido\b/, "libido|sexual desire|sex drive"],
+  [/\b(?:better|good|great|enhanc\w*|improv\w*|intens\w*)\s+sex\b|\bsex\s+(?:feel\s+)?(?:better|good|great)\b|\bsex(?:ual)?\s+(?:pleasure|experience|performance|satisfaction|function(?:ing)?)\b/, "sexual function|sexual pleasure|sexual satisfaction"],
+  [/\bpanic\s+attacks?\b/, "panic attacks|panic disorder"],
+  [/\bhigh\s+blood\s+pressure\b/, "hypertension|high blood pressure"],
+  [/\bblood\s+pressure\b/, "blood pressure|hypertension"],
+  [/\bheart\s+rate\b|\bheart\s+rac\w*|\bracing\s+heart\b|\bpalpitations?\b/, "heart rate|tachycardia|palpitations"],
+  [/\bhair\s+loss\b|\blos[et]\w*\s+(?:(?:your|my|their|his|her)\s+)?hair\b/, "hair loss|alopecia"],
+  [/\bweight\s+loss\b|\blos[et]\w*\s+weight\b/, "weight loss"],
+  [/\bweight\s+gain\b|\bgain\w*\s+weight\b/, "weight gain"],
+  [/\berectile\s+dysfunction\b|\berections?\b/, "erectile dysfunction|erectile function"],
+  [/\bserotonin\s+syndrome\b/, "serotonin syndrome"],
+  [/\bsleep\s+paralysis\b/, "sleep paralysis"],
+  [/\b(?:dry|cotton)\s+mouth\b/, "dry mouth|xerostomia"],
+  [/\bchest\s+pains?\b/, "chest pain"],
+  [/\bheat\s*stroke\b|\boverheat\w*/, "hyperthermia|heat stroke|overheating"],
+  [/\bego\s+(?:death|dissolution|loss)\b/, "ego dissolution|ego death"],
+  [/\bbirth\s+defects?\b/, "birth defects|congenital malformations|congenital anomalies"],
+  [/\bshort[- ]term\s+memory\b/, "short-term memory|working memory"],
+  [/\bstomach\s+(?:pains?|aches?|cramps?)\b|\bbelly\s+(?:pains?|aches?)\b/, "abdominal pain|stomach pain"]];
 const FIND_SAY = { twice: "repeated|frequent|frequency of use",
+  // (2.34.3) lasting harm, as papers say it ("permanent" stands in few summaries: "persistent", "lasting")
+  permanent: "persistent|lasting", permanently: "persistent|lasting", irreversible: "persistent|lasting",
   // (2.28.26) a medicine by its brand, as papers name it; driving as papers say it
   advil: "ibuprofen", motrin: "ibuprofen", nurofen: "ibuprofen", tylenol: "paracetamol|acetaminophen", panadol: "paracetamol|acetaminophen", aleve: "naproxen",
   benadryl: "diphenhydramine", drive: "driving", high: "psychoactive", addictive: "addiction", addicted: "addiction", addicting: "addiction", dangerous: "adverse", harmful: "adverse", legal: "legal", illegal: "legal", anxious: "anxiety", depressed: "depression", sleepy: "sleep", effects: "effects", effect: "effects",
@@ -2510,7 +2544,13 @@ function insFindTerms(res) {
   if (bodyq) words.push("effects|physiological");
   const metals = /\bheavy\s+metals?\b/.test(masked);   // (2.28.0, trial 18: "heavy" and "metals" were two key words, and every search with both found nothing) one thing, as papers name it
   if (metals) words.push("heavy metals|arsenic|cadmium|mercury|nickel");   // (not "lead": "can lead to" stands in every summary)
+  // (2.34.3, decision 60) a thing people name in two or three words is searched as papers name it, as words in a row (FIND_PHRASES); its words are then no key
+  // words of their own. "Can you have visual hallucinations from ketamine?" was searched as "visual" and "hallucinations" anywhere in a summary, and found reviews
+  // of ketamine for pain ("visual analogue scale"); "teeth grinding" found nothing (papers say bruxism); "heart attack", a rabbit heart's "membrane attack complex"
+  const phr = new Set(); let rest = masked;
+  for (const [re, ways] of FIND_PHRASES) { const m = rest.match(re); if (!m) continue; rest = rest.replace(re, " "); (m[0].match(/[a-z]+/g) || []).forEach(x => phr.add(x)); if (!words.includes(ways) && words.length < 5) words.push(ways); }
   for (const w1 of masked.match(/[a-z]{3,}/g) || []) { const w0 = inName.has(w1) ? w1 : insFixWord(w1); let say = FIND_SAY[w0];   // (2.33.1) a slip is read as the word it is one slip from (insFixWord)
+    if (phr.has(w1) || phr.has(w0)) continue;                                                 // (2.34.3) a word of a phrase above
     if (/^kill/.test(w0)) { if (!death) continue; say = FIND_SAY.die; }                        // (2.22) "kill" said of people: asked as papers say it; said of a thing: no key word
     if (/^lasts?$/.test(w0)) { if (!/\bhow\s+long\b/.test(masked)) continue; say = "duration"; }   // (2.26.4, trial 16) "how long does it last": papers say duration; "the last year" is no key word
     if (od && /^overdos/.test(w0)) continue;                                                   // (2.22) the subject itself is no key word
