@@ -19,41 +19,38 @@
  "made": {
   "on": "2026-12-02",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
+   "reader": "openrouter:openai/gpt-oss-120b",
+   "writer": "openrouter:anthropic/claude-haiku-5.5",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "gemini:gemma-4-31b-it",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "46871506405",
+  "run": "46888977993",
   "read_by": {
    "gemini-3.5-flash-lite": 3,
-   "gpt-oss-20b": 1
+   "gpt-oss-120b": 2
   },
-  "read_seconds": 37,
+  "read_seconds": 150,
   "from": {
-   "papers": 2,
+   "papers": 1,
    "summaries": 0,
    "official": 2
   },
   "neurons": 0.0,
-  "seconds": 159
+  "seconds": 216
  },
  "status": "published",
  "why": "passed every gate",
  "gates": {
-  "read": "6 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
-  "rules": "2 How-do-we-know line(s) left out for a rule (how1: it repeats 10 words of the short answer (“people who use ketamine may experience visual and auditory”): each line of How adds something the short answer does not already say; how3: words that are not person-first (“abuse”); how3: it copies 22 words of its source in a row (“ketamine can cause s)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.91, but 0.98, how2 0.94",
-  "check": "every sentence kept was accepted by the second reader (openrouter:openai/gpt-6-luna) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash; it also found that the short answer answers the question and that the But is about that answer",
-  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 3 of 3; gemini-3.6-flash accepted 3 of 3",
-  "checked": "set beside the checked claims of the same page: nothing against them; 3 sentence(s) say what a checked claim says"
+  "time": "2 source(s) were not read: the time this run has for reading one question (150 seconds) was over",
+  "read": "5 findings kept from 3 sources (1 papers read in full, 2 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how3: it repeats 8 words of the short answer (“ketamine can cause hallucinations along with dissociation dizziness”): each line of How adds something the short answer does not already say; how3: words that are not person-first (“abuse”))",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.25, but 0.07, how1 0.82, how2 0.61",
+  "check": "every sentence kept was accepted by the second reader (openrouter:openai/gpt-6-luna); 1 How-do-we-know line(s) dropped; it also found that the short answer answers the question and that the But is about that answer",
+  "checked": "set beside the checked claims of the same page: nothing against them; 2 sentence(s) say what a checked claim says"
  },
  "sources": [
   {
@@ -101,189 +98,34 @@
    "journal": "European archives of psychiatry and clinical neuroscience",
    "kind": "review",
    "people": true,
-   "near": 0.707,
+   "near": 0.664,
    "money": [],
    "design": {
     "passage": 6,
     "where": "Introduction",
     "quote": "In this review, the author explores the relationships between the robust antidepressant effects of ketamine and psychedelics and the mystical experiences that accompany their application in the treatment of depression.",
-    "text": "a review article exploring relationships between antidepressant effects and mystical experiences of ketamine and psychedelics"
+    "text": "A review article exploring the relationships between the antidepressant effects of ketamine and psychedelics and the associated mystical experiences."
    },
    "findings": [
     {
      "passage": 4,
      "where": "Introduction",
      "quote": "Nonetheless, it is important to note that ketamine can cause side effects including dissociation, hallucinations, dizziness, elevated blood pressure during administration, and the potential for abuse with repeated use.",
-     "text": "Ketamine can cause side effects including hallucinations.",
+     "text": "Ketamine can cause side effects including hallucinations, along with dissociation, dizziness, elevated blood pressure during administration, and the potential for abuse with repeated use.",
      "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 37,
+     "where": "Conclusion remarks and future directions",
+     "quote": "First, ketamine and psychedelics can induce significant side effects, including psychotomimetic and dissociative symptoms, and hallucinogenic effects during the acute phase of the experience.",
+     "text": "Ketamine and psychedelics can induce hallucinogenic effects during the acute phase of the experience.",
+     "id": "F2",
      "second_hand": ""
     }
    ],
    "limits": [],
    "tag": "A"
-  },
-  {
-   "read": "full",
-   "ref": {
-    "id": "yavi_2022",
-    "type": "article-journal",
-    "title": "Ketamine treatment for depression: A review",
-    "author": [
-     {
-      "family": "Yavi",
-      "given": "Mani"
-     },
-     {
-      "family": "Lee",
-      "given": "Holim"
-     },
-     {
-      "family": "Henter",
-      "given": "Ioline D."
-     },
-     {
-      "family": "Park",
-      "given": "Lawrence T."
-     },
-     {
-      "family": "Zarate",
-      "given": "Carlos A.",
-      "suffix": "Jr"
-     }
-    ],
-    "container-title": "Discover Mental Health",
-    "issued": {
-     "date-parts": [
-      [
-       2022
-      ]
-     ]
-    },
-    "DOI": "10.1007/s44192-022-00012-3",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-02",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-12-02"
-     }
-    },
-    "volume": "2",
-    "issue": "1",
-    "number": "9",
-    "PMCID": "PMC9010394"
-   },
-   "doi": "10.1007/s44192-022-00012-3",
-   "pmcid": "PMC9010394",
-   "title": "Ketamine treatment for depression: a review",
-   "year": 2022,
-   "journal": "Discover mental health",
-   "kind": "review",
-   "people": true,
-   "near": 0.647,
-   "money": [
-    "Open Access funding provided by the National Institutes of Health (NIH). Funding for this work was provided by the Intramural Research Program at the National Institute of Mental Health, National Institutes of Health (IRP-NIMH-NIH; ZIAMH002857). The work was completed as part of the authors’ official duties as Government employees. The views expressed do not necessarily reflect the views of the NIH, the Department of Health and Human Services, or the United States Government."
-   ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "This manuscript reviews the clinical evidence regarding single‑dose intravenous (IV) administration of the novel glutamatergic modulator racemic (R,S)-ketamine (hereafter referred to as ketamine) as well as its S‑enantiomer, intranasal esketamine, for the treatment of major depressive disorder (MDD).",
-    "text": "Review of clinical evidence for single‑dose IV ketamine and intranasal esketamine in treating major depressive disorder and other psychiatric conditions"
-   },
-   "findings": [
-    {
-     "passage": 37,
-     "where": "Adverse effects of ketamine",
-     "quote": "Commonly reported side effects associated with single‑dose IV ketamine infusion for TRD include psychotomimetic symptoms (e.g. dissociation, hallucinations), sympathomimetic symptoms (e.g. hypertension, tachycardia), and vestibular symptoms (e.g. nausea, vomiting, headache, dizziness).",
-     "text": "People who use ketamine may experience hallucinations as a psychotomimetic side effect of a single‑dose IV infusion.",
-     "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 37,
-     "where": "Adverse effects of ketamine",
-     "quote": "Commonly reported side effects associated with single‑dose IV ketamine infusion for TRD include psychotomimetic symptoms (e.g. dissociation, hallucinations), sympathomimetic symptoms (e.g. hypertension, tachycardia), and vestibular symptoms (e.g. nausea, vomiting, headache, dizziness).",
-     "text": "Hallucinations are reported as part of the psychotomimetic symptoms that can occur during the infusion.",
-     "id": "F3",
-     "second_hand": ""
-    }
-   ],
-   "limits": [
-    {
-     "passage": 37,
-     "where": "Adverse effects of ketamine",
-     "quote": "Commonly reported side effects associated with single‑dose IV ketamine infusion for TRD include psychotomimetic symptoms (e.g. dissociation, hallucinations), sympathomimetic symptoms (e.g. hypertension, tachycardia), and vestibular symptoms (e.g. nausea, vomiting, headache, dizziness). While these effects traditionally occur during infusion and are usually transient, the psychotomimetic symptoms may be distressing for some individuals who experience significant dissociative symptoms.",
-     "text": "Hallucinations and other psychotomimetic effects are typically transient and occur only during the infusion period.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
-   "tag": "B"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "healthcanada_ketamine",
-    "type": "webpage",
-    "title": "Ketamine",
-    "author": [
-     {
-      "literal": "Health Canada"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      [
-       2026,
-       6,
-       19
-      ]
-     ]
-    },
-    "URL": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/ketamine.html",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       12,
-       2
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-02"
-    },
-    "publisher": "Government of Canada"
-   },
-   "title": "Ketamine",
-   "year": 2026,
-   "kind": "official",
-   "people": true,
-   "near": 0.717,
-   "name": "Health Canada",
-   "short": "Health Canada",
-   "tier": 1,
-   "address": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/ketamine.html",
-   "money": [],
-   "label": false,
-   "design": null,
-   "findings": [
-    {
-     "passage": 3,
-     "where": "About ketamine",
-     "quote": "It also alters how you experience sight and sound.",
-     "text": "Ketamine alters how you experience sight and sound.",
-     "id": "F4",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "C"
   },
   {
    "read": "page",
@@ -335,40 +177,103 @@
    "design": null,
    "findings": [
     {
-     "passage": 5,
-     "where": "Effects of ketamine",
-     "quote": "The following effects may be experienced: feeling happy and relaxed; feeling detached from your body; lowered sensitivity to pain; visual and auditory hallucinations; confusion and clumsiness;",
-     "text": "People who use ketamine may experience visual and auditory hallucinations.",
-     "id": "F5",
-     "second_hand": ""
-    },
-    {
      "passage": 1,
      "where": "What is ketamine?",
      "quote": "Dissociatives are similar to psychedelics, they can cause hallucinations and other changes in thoughts, emotions and consciousness.",
-     "text": "Because ketamine is a dissociative drug, it can cause hallucinations and other changes in thoughts, emotions and consciousness.",
-     "id": "F6",
+     "text": "Ketamine, as a dissociative drug, can cause hallucinations.",
+     "id": "F3",
+     "second_hand": ""
+    },
+    {
+     "passage": 5,
+     "where": "Effects of ketamine",
+     "quote": "visual and auditory hallucinations; confusion and clumsiness; increased heart rate and blood pressure; drowsiness; slurred speech and blurred vision; anxiety and panic; vomiting;",
+     "text": "People who use ketamine may experience visual hallucinations.",
+     "id": "F4",
      "second_hand": ""
     }
    ],
    "limits": [],
-   "tag": "D"
+   "tag": "B"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "label_ketamine-hydrochloride",
+    "type": "webpage",
+    "title": "Ketamine hydrochloride",
+    "author": [
+     {
+      "literal": "Amneal Pharmaceuticals LLC"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       11,
+       13
+      ]
+     ]
+    },
+    "URL": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=64a483f2-eb08-4993-84ce-9d8ddc757f2c",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       2
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-02"
+    },
+    "publisher": "DailyMed",
+    "genre": "Drug label"
+   },
+   "title": "Ketamine hydrochloride",
+   "year": 2026,
+   "kind": "official",
+   "people": true,
+   "near": 0.666,
+   "name": "U.S. Food and Drug Administration",
+   "short": "the US label for ketamine",
+   "tier": 1,
+   "address": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=64a483f2-eb08-4993-84ce-9d8ddc757f2c",
+   "money": [],
+   "label": true,
+   "design": null,
+   "findings": [
+    {
+     "passage": 13,
+     "where": "Warnings and precautions",
+     "quote": "The neuropsychological manifestations vary in severity between pleasant dream-like states, vivid imagery, hallucinations, and emergence delirium.",
+     "text": "Neuropsychological manifestations during the recovery period vary in severity between pleasant dream-like states, vivid imagery, hallucinations, and emergence delirium.",
+     "id": "F5",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "C"
   }
  ],
  "parts": [
   {
    "part": "short",
-   "text": "Yes. People who use ketamine may experience visual and auditory hallucinations. Ketamine can cause side effects including hallucinations.",
+   "text": "Yes. People who use ketamine may see things that are not there, and ketamine can cause hallucinations along with dissociation, dizziness and raised blood pressure during use.",
    "uses": [
-    "F5",
+    "F4",
     "F1"
    ],
    "rests_on": [
     {
-     "label": "F5",
+     "label": "F4",
      "ref": "adf_ketamine",
      "where": "Effects of ketamine",
-     "quote": "The following effects may be experienced: feeling happy and relaxed; feeling detached from your body; lowered sensitivity to pain; visual and auditory hallucinations; confusion and clumsiness;",
+     "quote": "visual and auditory hallucinations; confusion and clumsiness; increased heart rate and blood pressure; drowsiness; slurred speech and blurred vision; anxiety and panic; vomiting;",
      "sha": "9204c53d44933df5"
     },
     {
@@ -382,37 +287,45 @@
   },
   {
    "part": "but",
-   "text": "These effects traditionally occur during the infusion and are usually transient.",
+   "text": "This describes effects during the recovery period, so it does not show how often visual hallucinations happen or whether they occur at other times.",
    "uses": [
-    "L1"
+    "F5"
    ],
    "rests_on": [
     {
-     "label": "L1",
-     "ref": "yavi_2022",
-     "where": "Adverse effects of ketamine",
-     "quote": "Commonly reported side effects associated with single‑dose IV ketamine infusion for TRD include psychotomimetic symptoms (e.g. dissociation, hallucinations), sympathomimetic symptoms (e.g. hypertension, tachycardia), and vestibular symptoms (e.g. nausea, vomiting, headache, dizziness). While these effects traditionally occur during infusion and are usually transient, the psychotomimetic symptoms may be distressing for some individuals who experience significant dissociative symptoms.",
-     "sha": "15f9b2c2dbf5b473"
+     "label": "F5",
+     "ref": "label_ketamine-hydrochloride",
+     "where": "Warnings and precautions",
+     "quote": "The neuropsychological manifestations vary in severity between pleasant dream-like states, vivid imagery, hallucinations, and emergence delirium.",
+     "sha": "02fcd9dbda2f9095"
     }
    ]
   },
   {
-   "part": "how2",
-   "text": "Ketamine alters how you experience sight and sound.",
+   "part": "how1",
+   "text": "People who use ketamine may experience visual hallucinations, and as a dissociative drug it can cause hallucinations and changes in thoughts, emotions and consciousness.",
    "uses": [
-    "F4"
+    "F4",
+    "F3"
    ],
    "rests_on": [
     {
      "label": "F4",
-     "ref": "healthcanada_ketamine",
-     "where": "About ketamine",
-     "quote": "It also alters how you experience sight and sound.",
-     "sha": "24792350e0f87268"
+     "ref": "adf_ketamine",
+     "where": "Effects of ketamine",
+     "quote": "visual and auditory hallucinations; confusion and clumsiness; increased heart rate and blood pressure; drowsiness; slurred speech and blurred vision; anxiety and panic; vomiting;",
+     "sha": "9204c53d44933df5"
+    },
+    {
+     "label": "F3",
+     "ref": "adf_ketamine",
+     "where": "What is ketamine?",
+     "quote": "Dissociatives are similar to psychedelics, they can cause hallucinations and other changes in thoughts, emotions and consciousness.",
+     "sha": "28bf3f46fa0c6718"
     }
    ],
-   "quote": "It also alters how you experience sight and sound",
-   "quote_ref": "healthcanada_ketamine"
+   "quote": "visual and auditory hallucinations; confusion and clumsiness; increased heart rate and blood pressure; drowsiness",
+   "quote_ref": "adf_ketamine"
   }
  ],
  "complete": false,
@@ -421,23 +334,23 @@
   {
    "doi": "10.1002/nau.25148",
    "apa": "Zhou, J., Scott, C., Miab, Z. R., & Lehmann, C. (2023). Current approaches for the treatment of ketamine-induced cystitis. Neurourology and Urodynamics, 42(3), 680–689. https://doi.org/10.1002/nau.25148",
-   "near": 0.868,
-   "why": "a review or meta-analysis; nearness to the question 0.87; cited 13 times; its full text is not open",
+   "near": 0.822,
+   "why": "a review or meta-analysis; nearness to the question 0.82; cited 13 times; its full text is not open",
    "file": "zhou_2023_nau_25148.pdf"
   },
   {
    "doi": "10.1016/j.jad.2019.12.023",
    "apa": "Mathai, D. S., Meyer, M. J., Storch, E. A., & Kosten, T. R. (2020). The relationship between subjective effects induced by a single dose of ketamine and treatment response in patients with major depressive disorder: A systematic review. Journal of Affective Disorders, 264, 123–129. https://doi.org/10.1016/j.jad.2019.12.023",
-   "near": 0.707,
-   "why": "a review or meta-analysis in people; nearness to the question 0.71; cited 70 times; its full text is not open",
+   "near": 0.627,
+   "why": "a review or meta-analysis in people; nearness to the question 0.63; cited 70 times; its full text is not open",
    "file": "mathai_2020_j_jad_2019_12_023.pdf"
   },
   {
-   "doi": "10.1016/j.psychres.2021.114231",
-   "apa": "Le, T. T., Di Vincenzo, J. D., Teopiz, K. M., Lee, Y., Cha, D. S., Lui, L. M. W., Rodrigues, N. B., Ho, R. C., Cao, B., Lin, K., Nasri, F., Gill, H., Lipsitz, O., Subramaniapillai, M., Mansur, R. B., Rosenblat, J. D., & McIntyre, R. S. (2021). Ketamine for psychotic depression: An overview of the glutamatergic system and ketamine's mechanisms associated with antidepressant and psychotomimetic effects. Psychiatry Research, 306, Article 114231. https://doi.org/10.1016/j.psychres.2021.114231",
-   "near": 0.681,
-   "why": "a review or meta-analysis in people; nearness to the question 0.68; cited 20 times; its full text is not open",
-   "file": "le_2021_j_psychres_2021_114231.pdf"
+   "doi": "10.1111/bph.13222",
+   "apa": "Lodge, D., & Mercier, M. S. (2015). Ketamine and phencyclidine: The good, the bad and the unexpected. British Journal of Pharmacology, 172(17), 4254–4276. https://doi.org/10.1111/bph.13222",
+   "near": 0.633,
+   "why": "a review or meta-analysis; nearness to the question 0.63; cited 135 times; its full text is not open",
+   "file": "lodge_2015_bph_13222.pdf"
   }
  ],
  "person": null,
@@ -449,38 +362,93 @@
    "why": "no draft passed: not accepted at try 2: a second reader did not accept but (The passage says the effects occur during infusion and are usually transient; it does not say hallucinations last only during infusion or that they pass soon after.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-02",
+   "lane": 19,
+   "status": "published",
+   "why": "passed every gate",
+   "short": "Yes. People who use ketamine may experience visual and auditory hallucinations. Ketamine can cause side effects including hallucinations.",
+   "complete": false
   }
  ],
  "looked": [
+  {
+   "title": "Drug-induced musical hallucination",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3389/fphar.2024.1401237",
+   "kept": 0,
+   "thrown": [],
+   "fault": "its full text could not be fetched (HTTPError)"
+  },
+  {
+   "title": "Efficacy and safety of esketamine for sedation among patients undergoing gastrointestinal endoscopy: a systematic review and meta-analysis",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1186/s12871-023-02167-0",
+   "kept": 0,
+   "thrown": [],
+   "fault": "its full text could not be fetched (HTTPError)"
+  },
   {
    "title": "Are \"mystical experiences\" essential for antidepressant actions of ketamine and the classic psychedelics?",
    "read": "full",
    "kind": "review",
    "at": "10.1007/s00406-024-01770-7",
-   "kept": 1,
+   "kept": 2,
    "thrown": []
   },
   {
-   "title": "Ketamine treatment for depression: a review",
+   "title": "Efficacy and safety of ketamine and esketamine in reducing the incidence of postpartum depression: an updated systematic review and meta-analysis",
    "read": "full",
    "kind": "review",
-   "at": "10.1007/s44192-022-00012-3",
-   "kept": 2,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "The occurrence of hallucinations is mainly associated with higher, illicit doses rather than the lower, sub‑anesthetic doses used for depression treatment.",
-     "quote": "At the higher doses often associated with illicit use, ketamine can induce a condition termed the “K‑hole”, in which the individual may be non‑communicative due to dissociative symptoms, lack of aware",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "at": "10.1186/s12884-025-07186-y",
+   "kept": 0,
+   "thrown": [],
+   "fault": "its full text could not be fetched (HTTPError)"
+  },
+  {
+   "title": "Emerging Illicit Drug \"2C\": A Case Report on Its Hallucinogenic and Stimulant Properties",
+   "read": "full",
+   "kind": "case",
+   "at": "10.7759/cureus.69407",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Prediction error, ketamine and psychosis: An updated model",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1177/0269881116650087",
+   "kept": 0,
+   "thrown": [],
+   "fault": "its full text could not be fetched (HTTPError)"
+  },
+  {
+   "title": "Practical application of the neuroregenerative properties of ketamine: real world treatment experience",
+   "read": "full",
+   "kind": "review",
+   "at": "10.4103/1673-5374.177708",
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
+  },
+  {
+   "title": "Effects of NMDA-receptor blockade by ketamine on mentalizing and its neural correlates in humans: a randomized control trial",
+   "read": "full",
+   "kind": "study",
+   "at": "10.1038/s41598-023-44443-6",
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   },
   {
    "title": "Ketamine",
    "read": "page",
    "kind": "official",
    "at": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/ketamine.html",
-   "kept": 1,
+   "kept": 0,
    "thrown": []
   },
   {
@@ -489,38 +457,53 @@
    "kind": "official",
    "at": "https://adf.org.au/drug-facts/ketamine/",
    "kept": 2,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The effects of ketamine, including hallucinations, vary among people who use ketamine depending on size, weight, health, tolerance, other drugs, dose, and batch strength.",
+     "quote": "Ketamine affects everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
+  },
+  {
+   "title": "Ketamine hydrochloride",
+   "read": "page",
+   "kind": "official",
+   "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=64a483f2-eb08-4993-84ce-9d8ddc757f2c",
+   "kept": 1,
    "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "F5",
+   "F4",
    "F1"
   ],
   "direct": "Yes",
   "but": [
-   "L1"
+   "F5"
   ],
   "how": [
    [
-    "F5",
-    "F6"
+    "F4",
+    "F3"
    ],
    [
-    "F4"
+    "F5"
    ],
    [
     "DA",
     "F1"
    ]
   ],
-  "unanswered": "frequency of visual hallucinations"
+  "unanswered": ""
  },
  "dropped": [
   {
    "try": 1,
    "part": "how3",
-   "text": "Ketamine can cause side effects including dissociation, hallucinations, dizziness, elevated blood pressure during administration, and the potential for abuse with repeated use.",
+   "text": "Ketamine can cause side effects including hallucinations, dissociation, dizziness, and raised blood pressure during use, and it can be abused with repeated use.",
    "rests_on": [
     {
      "label": "DA",
@@ -538,35 +521,12 @@
     }
    ],
    "by": "a rule",
-   "said": "a rule: words that are not person-first (“abuse”); it copies 22 words of its source in a row (“ketamine can cause side effects including dissociation hallucinations …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
-  },
-  {
-   "try": 2,
-   "part": "how1",
-   "text": "People who use ketamine may experience visual and auditory hallucinations. As a dissociative drug, it can cause hallucinations and other changes in thoughts, emotions and consciousness.",
-   "rests_on": [
-    {
-     "label": "F5",
-     "ref": "adf_ketamine",
-     "where": "Effects of ketamine",
-     "quote": "The following effects may be experienced: feeling happy and relaxed; feeling detached from your body; lowered sensitivity to pain; visual and auditory hallucinations; confusion and clumsiness;",
-     "sha": "9204c53d44933df5"
-    },
-    {
-     "label": "F6",
-     "ref": "adf_ketamine",
-     "where": "What is ketamine?",
-     "quote": "Dissociatives are similar to psychedelics, they can cause hallucinations and other changes in thoughts, emotions and consciousness.",
-     "sha": "28bf3f46fa0c6718"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it repeats 10 words of the short answer (“people who use ketamine may experience visual and auditory”): each line of How adds something the short answer does not already say"
+   "said": "a rule: words that are not person-first (“abused”)"
   },
   {
    "try": 2,
    "part": "how3",
-   "text": "Ketamine can cause side effects including dissociation, hallucinations, dizziness, elevated blood pressure during administration, and the potential for abuse with repeated use.",
+   "text": "Ketamine can cause hallucinations along with dissociation, dizziness, raised blood pressure during administration, and a potential for abuse with repeated use.",
    "rests_on": [
     {
      "label": "DA",
@@ -584,7 +544,23 @@
     }
    ],
    "by": "a rule",
-   "said": "a rule: words that are not person-first (“abuse”); it copies 22 words of its source in a row (“ketamine can cause side effects including dissociation hallucinations …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+   "said": "a rule: it repeats 8 words of the short answer (“ketamine can cause hallucinations along with dissociation dizziness”): each line of How adds something the short answer does not already say; words that are not person-first (“abuse”)"
+  },
+  {
+   "try": 2,
+   "part": "how2",
+   "text": "During the recovery period, effects vary in strength from pleasant dream-like states and vivid imagery to hallucinations and emergence delirium, a confused state as a person wakes.",
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "label_ketamine-hydrochloride",
+     "where": "Warnings and precautions",
+     "quote": "The neuropsychological manifestations vary in severity between pleasant dream-like states, vivid imagery, hallucinations, and emergence delirium.",
+     "sha": "02fcd9dbda2f9095"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage describes emergence delirium as postoperative confusion or agitation during recovery, but does not say it is a confused state as a person wakes."
   }
  ],
  "panel_gap": [],
@@ -592,14 +568,16 @@
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.9053,
-   "but": 0.9766,
-   "how2": 0.9386
+   "short": 0.2508,
+   "but": 0.0727,
+   "how1": 0.821,
+   "how2": 0.6116
   },
   "scores_quotes_alone": {
-   "short": 0.9644,
-   "but": 0.9817,
-   "how2": 0.9232
+   "short": 0.1218,
+   "but": 0.0065,
+   "how1": 0.5627,
+   "how2": 0.0964
   }
  },
  "tries": [
@@ -609,13 +587,13 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes. People who use ketamine may experience visual and auditory hallucinations. Ketamine can cause side effects including hallucinations.",
+     "text": "Yes. Ketamine can cause visual hallucinations, meaning seeing things that are not there. People who use ketamine may experience visual hallucinations, and it can also cause dissociation (feeling detached from yourself or your surroundings).",
      "rests_on": [
       {
-       "label": "F5",
+       "label": "F4",
        "ref": "adf_ketamine",
        "where": "Effects of ketamine",
-       "quote": "The following effects may be experienced: feeling happy and relaxed; feeling detached from your body; lowered sensitivity to pain; visual and auditory hallucinations; confusion and clumsiness;",
+       "quote": "visual and auditory hallucinations; confusion and clumsiness; increased heart rate and blood pressure; drowsiness; slurred speech and blurred vision; anxiety and panic; vomiting;",
        "sha": "9204c53d44933df5"
       },
       {
@@ -626,105 +604,77 @@
        "sha": "f04129efe54a0496"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages mention visual hallucinations but do not define them as seeing things that are not there."
     },
     {
      "part": "but",
-     "text": "Hallucinations are typically transient and occur only during the infusion period.",
+     "text": "The items do not say how often these visions happen or how strong they are, and they do not say how the effects differ between medical use and recreational use.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "yavi_2022",
-       "where": "Adverse effects of ketamine",
-       "quote": "Commonly reported side effects associated with single‑dose IV ketamine infusion for TRD include psychotomimetic symptoms (e.g. dissociation, hallucinations), sympathomimetic symptoms (e.g. hypertension, tachycardia), and vestibular symptoms (e.g. nausea, vomiting, headache, dizziness). While these effects traditionally occur during infusion and are usually transient, the psychotomimetic symptoms may be distressing for some individuals who experience significant dissociative symptoms.",
-       "sha": "15f9b2c2dbf5b473"
+       "label": "F5",
+       "ref": "label_ketamine-hydrochloride",
+       "where": "Warnings and precautions",
+       "quote": "The neuropsychological manifestations vary in severity between pleasant dream-like states, vivid imagery, hallucinations, and emergence delirium.",
+       "sha": "02fcd9dbda2f9095"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage says these effects traditionally occur during infusion and are usually transient; it does not say they occur only during the infusion period."
+     "said": "The FDA passage says the neuropsychological manifestations vary in severity, including hallucinations, so it does provide some information about how strong they can be. It does not give a specific rate or severity for hallucinations."
     },
     {
      "part": "how1",
-     "text": "Because ketamine is a dissociative drug, it can cause hallucinations and other changes in thoughts, emotions and consciousness.",
+     "text": "Ketamine, a dissociative drug, can cause hallucinations, and people who use it may see or hear things that are not there.",
      "rests_on": [
       {
-       "label": "F5",
-       "ref": "adf_ketamine",
-       "where": "Effects of ketamine",
-       "quote": "The following effects may be experienced: feeling happy and relaxed; feeling detached from your body; lowered sensitivity to pain; visual and auditory hallucinations; confusion and clumsiness;",
-       "sha": "9204c53d44933df5"
-      },
-      {
-       "label": "F6",
+       "label": "F3",
        "ref": "adf_ketamine",
        "where": "What is ketamine?",
        "quote": "Dissociatives are similar to psychedelics, they can cause hallucinations and other changes in thoughts, emotions and consciousness.",
        "sha": "28bf3f46fa0c6718"
+      },
+      {
+       "label": "F4",
+       "ref": "adf_ketamine",
+       "where": "Effects of ketamine",
+       "quote": "visual and auditory hallucinations; confusion and clumsiness; increased heart rate and blood pressure; drowsiness; slurred speech and blurred vision; anxiety and panic; vomiting;",
+       "sha": "9204c53d44933df5"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages mention visual and auditory hallucinations but do not say these mean seeing or hearing things that are not there."
     },
     {
      "part": "how2",
-     "text": "Ketamine alters how you experience sight and sound.",
+     "text": "After the drug wears off, people can have pleasant dream-like states, vivid imagery, hallucinations, or emergence delirium (a confused, agitated state as they wake).",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "healthcanada_ketamine",
-       "where": "About ketamine",
-       "quote": "It also alters how you experience sight and sound.",
-       "sha": "24792350e0f87268"
+       "label": "F5",
+       "ref": "label_ketamine-hydrochloride",
+       "where": "Warnings and precautions",
+       "quote": "The neuropsychological manifestations vary in severity between pleasant dream-like states, vivid imagery, hallucinations, and emergence delirium.",
+       "sha": "02fcd9dbda2f9095"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage places emergence reactions during the recovery period; it does not say they occur after the drug wears off or describe emergence delirium as happening as people wake."
     }
    ]
   }
  ],
- "panel": {
-  "gemini:gemini-3.5-flash-lite": {
-   "short": [
-    true,
-    ""
-   ],
-   "but": [
-    true,
-    ""
-   ],
-   "how2": [
-    true,
-    ""
-   ]
-  },
-  "gemini:gemini-3.6-flash": {
-   "short": [
-    true,
-    ""
-   ],
-   "but": [
-    true,
-    ""
-   ],
-   "how2": [
-    true,
-    ""
-   ]
-  }
- },
  "with_checked": {
   "differs": [],
   "same": [
    {
+    "part": "how1",
+    "claim": "cl_ket_motivations"
+   },
+   {
     "part": "short",
-    "claim": "cl_ket_enantiomers"
-   },
-   {
-    "part": "how2",
-    "claim": "cl_ket_enantiomers"
-   },
-   {
-    "part": "how2",
     "claim": "cl_ket_motivations"
    }
   ]
