@@ -17,41 +17,37 @@
  "made": {
   "on": "2026-12-02",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
    "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "gemini:gemma-4-31b-it",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "writer_first": "openrouter:anthropic/claude-haiku-5.5"
+   "planner": "groq:openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:openai/gpt-oss-120b"
   },
   "run": "46775787880",
   "read_by": {
-   "gemini-3.5-flash-lite": 1,
+   "llama-4-scout-17b-16e-instruct": 2,
    "gemini-3.1-flash-lite": 1,
-   "gpt-oss-120b": 1
+   "gemini-3.5-flash-lite": 1
   },
-  "read_seconds": 40,
+  "read_seconds": 19,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
-  "neurons": 0.0,
-  "seconds": 94
+  "neurons": 514.6,
+  "seconds": 97
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 1: a second reader did not accept short (The passage says vivid autobiographical visual memories; this omits that they are visual. It also repeats the claim with “It can” and “can cause,” contrary to the editor’s instruction to say each thing once, and does not give how long the e); but (The passage attributes the poor understanding to complex pharmacology, not to the drug’s chemistry; those are not stated to be the same thing.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes, ibogaine produces intense visions and dissociative effects.”: the checker gave no clear verdict | the But “The mechanisms by which ibogaine produces its effects are not well understood.”: the checker gave no clear verdict",
-  "rules": "broken at try 2: short: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.57, but 0.99, how1 0.08",
-  "check": "not accepted at try 1: a second reader did not accept short (The passage says vivid autobiographical visual memories; this omits that they are visual. It also repeats the claim with “It can” and “can cause,” contrary to the editor’s instruction to say each thing once, and does not give how long the e); but (The passage attributes the poor understanding to complex pharmacology, not to the drug’s chemistry; those are not stated to be the same thing.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
-  "writer": "try 3: no JSON (how the reply ended: length; reasoned 2178 characters, wrote 831) claude-haiku-5.5 gave no answer in the form asked for: llama-3.3-70b-instruct-fp8-fast wrote from there."
+  "rules": "1 How-do-we-know line(s) left out for a rule (how2: a word a 14-year-old would not know (“agonist”): say it in everyday words, or explain it in brackets right after it)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.84, but 0.99, how1 0.57",
+  "check": "short: NOT accepted: The passage limits these effects to higher doses, but the sentence omits that qualification. It also uses technical wording and does not give the duration or specify in whom, as the editor requires.; but: NOT accepted: it is about something else than the short answer (Yes is fair: the passages describe ibogaine as producing psychedelic effects, including hallucinations and altered states of consciousness, at higher doses. The trial limitation concerns therapeutic efficacy and safety, not whether ibogaine); how1: NOT accepted: The passage describes these effects at higher doses; the sentence omits that qualification and presents the statement as a finding of the review. It also repeats sentence 1, uses technical wording, and does not give the duration or specify "
  },
  "sources": [
   {
@@ -102,66 +98,106 @@
    "money": [
     "None."
    ],
-   "design": {
-    "passage": 3,
-    "where": "INTRODUCTION",
-    "quote": "This short clinical review gives an update on ibogaine, the psychoactive agent in iboga, its therapeutic potential, mechanism of action and its rare (but relevant) side effects on the cardiovascular system.",
-    "text": "a short clinical review of ibogaine"
-   },
+   "design": null,
    "findings": [
     {
      "passage": 6,
      "where": "IBOGAINE: MECHANISM OF ACTION",
-     "quote": "Ibogaine and noribogaine also interact with serotonin and dopaminergic transporters, which are believed to play a role in the visual and introspective effects.",
-     "text": "Ibogaine and noribogaine interact with serotonin and dopaminergic transporters, which are believed to play a role in visual and introspective effects.",
+     "quote": "ibogaine and noribogaine act as agonists of the κ opioid receptor, responsible for the hallucinatory states reached by ibogaine.",
+     "text": "Ibogaine produces hallucinatory states in people.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 6,
-     "where": "IBOGAINE: MECHANISM OF ACTION",
-     "quote": "Furthermore, ibogaine is a competitive antagonist of N‐methyl‐D‐aspartate (NMDA) receptor at micromolar concentrations, which is mainly responsible for its dissociative and dreamlike effects.",
-     "text": "Ibogaine is a competitive antagonist of the N-methyl-D-aspartate (NMDA) receptor at micromolar concentrations, which is mainly responsible for its dissociative and dreamlike effects.",
+     "passage": 7,
+     "where": "COMPLICATIONS OF IBOGAINE USE",
+     "quote": "Main acute adverse events consisted out of gastrointestinal (nausea, vomiting), but several studies also described ataxia, muscle weakness, diaphoresis, akathisia or tremors.",
+     "text": "People who use ibogaine may experience acute adverse events such as nausea, vomiting, ataxia, muscle weakness, diaphoresis, akathisia, or tremors.",
      "id": "F2",
-     "second_hand": ""
+     "second_hand": "Main acute adverse events consisted out of gastrointestinal (nausea, vomiting), but several studies also described ataxia, muscle weakness, diaphoresis, akathisia or tremors."
     },
     {
-     "passage": 6,
-     "where": "IBOGAINE: MECHANISM OF ACTION",
-     "quote": "Both ibogaine and its metabolite noribogaine are psychoactive, but their mechanism of action is complex and runs through simultaneous action at various neurotransmitter systems and via inducing neurotrophic factors.",
-     "text": "Both ibogaine and its metabolite noribogaine are psychoactive, and their mechanism of action runs through simultaneous action at various neurotransmitter systems and via inducing neurotrophic factors.",
+     "passage": 7,
+     "where": "COMPLICATIONS OF IBOGAINE USE",
+     "quote": "Prolonged adverse events (after 3–13 days; mean = 7.8 days) included psychiatric complications, such as insomnia, alterations in speech, delusions, aggressiveness, irritability, dissociation and hallucinations.",
+     "text": "People who use ibogaine may experience prolonged adverse events such as insomnia, alterations in speech, delusions, aggressiveness, irritability, dissociation, and hallucinations.",
      "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 4,
+     "where": "THERAPEUTIC APPLICATIONS: ANTI‐ADDICTIVE PROPERTIES",
+     "quote": "However, prevalence of use in the general population is not known.",
+     "text": "The prevalence of ibogaine use in the general population is not known.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "A"
   },
   {
    "read": "full",
    "ref": {
-    "id": "koenig_2015",
+    "id": "mosca_2023",
     "type": "article-journal",
-    "title": "The anti-addiction drug ibogaine and the heart: A delicate relation",
+    "title": "Ibogaine/noribogaine in the treatment of substance use disorders: A systematic review of the current literature",
     "author": [
      {
-      "family": "Koenig",
-      "given": "Xaver"
+      "family": "Mosca",
+      "given": "Alessio"
      },
      {
-      "family": "Hilber",
-      "given": "Karlheinz"
+      "family": "Chiappini",
+      "given": "Stefania"
+     },
+     {
+      "family": "Miuli",
+      "given": "Andrea"
+     },
+     {
+      "family": "Mancusi",
+      "given": "Gianluca"
+     },
+     {
+      "family": "Santovito",
+      "given": "Maria Chiara"
+     },
+     {
+      "family": "Di Carlo",
+      "given": "Francesco"
+     },
+     {
+      "family": "Pettorruso",
+      "given": "Mauro"
+     },
+     {
+      "family": "Corkery",
+      "given": "John M."
+     },
+     {
+      "family": "Canessa",
+      "given": "Carlos"
+     },
+     {
+      "family": "Martinotti",
+      "given": "Giovanni"
+     },
+     {
+      "family": "Di Giannantonio",
+      "given": "Massimo"
      }
     ],
-    "container-title": "Molecules",
+    "container-title": "Current Neuropharmacology",
     "issued": {
      "date-parts": [
       [
-       2015
+       2023
       ]
      ]
     },
-    "DOI": "10.3390/molecules20022208",
+    "DOI": "10.2174/1570159x21666221017085612",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
@@ -173,53 +209,53 @@
       "checked_on": "2026-12-02"
      }
     },
-    "volume": "20",
-    "issue": "2",
-    "page": "2208-2228",
-    "PMCID": "PMC4382526"
+    "volume": "21",
+    "issue": "11",
+    "page": "2178-2194",
+    "PMCID": "PMC10556383"
    },
-   "doi": "10.3390/molecules20022208",
-   "pmcid": "PMC4382526",
-   "title": "The anti-addiction drug ibogaine and the heart: a delicate relation",
-   "year": 2015,
-   "journal": "Molecules (Basel, Switzerland)",
+   "doi": "10.2174/1570159x21666221017085612",
+   "pmcid": "PMC10556383",
+   "title": "Ibogaine/Noribogaine in the Treatment of Substance Use Disorders: A Systematic Review of the Current Literature",
+   "year": 2023,
+   "journal": "Current neuropharmacology",
    "kind": "review",
-   "people": false,
-   "near": 0.765,
+   "people": true,
+   "near": 0.74,
    "money": [
-    "The authors declare no conflict of interest. The founding sponsors had no role in the design of the study; in the collection, analyses, or interpretation of data; in the writing of the manuscript, and in the decision to publish the results."
+    "ACKNOWLEDGEMENTSDeclared none."
    ],
    "design": {
-    "passage": 1,
+    "passage": 2,
     "where": "Abstract",
-    "quote": "The aim of this review is to recapitulate the current knowledge about ibogaine’s effects on the heart and the cardiovascular system, and to assess the cardiac risks associated with the use of this drug in anti‑ addiction therapy.",
-    "text": "review article summarizing ibogaine's cardiac effects and risks"
+    "quote": "This review aims to assess the anti-addictive role of ibogaine and evaluate its side effects.",
+    "text": "a systematic review of current literature on ibogaine"
    },
    "findings": [
     {
-     "passage": 3,
-     "where": "1. Introduction",
-     "quote": "Ibogaine ingestion can lead to intense visions with closed eyes reminding of a waking dream, often accompanied by a vivid recall of autobiographical visual memories.",
-     "text": "Ibogaine ingestion can cause intense visions that feel like a waking dream.",
+     "passage": 6,
+     "where": "INTRODUCTION",
+     "quote": "At low doses (5 mg/kg body weight), ibogaine has a mild stimulant effect; when used in higher doses, it produces psychedelic effects, including hallucinations and altered states of consciousness such as an intense dream-like state while awake.",
+     "text": "Ibogaine produces psychedelic effects including hallucinations and altered states of consciousness in people.",
      "id": "F4",
      "second_hand": ""
     },
     {
-     "passage": 3,
-     "where": "1. Introduction",
-     "quote": "Ibogaine is a naturally occurring, psychoactive indole alkaloid derived from the root bark of the African shrub Tabernanthe iboga.",
-     "text": "Ibogaine is described as a psychoactive indole alkaloid.",
+     "passage": 14,
+     "where": "RESULTS › Survey",
+     "quote": "They reported reduction in withdrawal symptoms and cravings. Regarding side effects, hallucinations and other non-specific side effects (e.g., dizziness, nausea, and diarrhoea) were reported.",
+     "text": "Hallucinations were reported in a survey of people who took ibogaine.",
      "id": "F5",
-     "second_hand": ""
+     "second_hand": "One article was a survey describing 27 subjects with an average age of 35 years (gender not reported) suffering from SUD (alcohol or drugs-not specified) taking ibogaine in a home/"
     }
    ],
    "limits": [
     {
-     "passage": 3,
-     "where": "1. Introduction",
-     "quote": "The mechanisms by which ibogaine exerts its psychoactive effects in the brain are only poorly understood, which is attributable to the alkaloid’s complex pharmacology.",
-     "text": "The mechanisms of ibogaine’s psychoactive effects are only poorly understood.",
-     "id": "L1",
+     "passage": 19,
+     "where": "CONCLUSION",
+     "quote": "Unfortunately, only two Double-Blind Placebo-Controlled Studies emerged from our investigation. The lack of adequate controlled clinical trials does not allow a definitive answer about the therapeutic efficacy of ibogaine and its safety.",
+     "text": "The review was limited by the lack of adequate controlled clinical trials.",
+     "id": "L2",
      "second_hand": ""
     }
    ],
@@ -254,14 +290,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-18",
-   "lane": 18,
-   "status": "published",
-   "why": "passed every gate",
-   "short": "Yes. Ibogaine is psychoactive. At low doses it can have a mild stimulant effect. At higher doses it produces psychedelic effects, including hallucinations and waking dreamlike states.",
-   "complete": false
-  },
   {
    "on": "2026-11-29",
    "lane": 19,
@@ -301,6 +329,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-02",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 1: a second reader did not accept short (The passage says vivid autobiographical visual memories; this omits that they are visual. It also repeats the claim with “It can” and “can cause,” contrary to the editor’s instruction to say each thing once, and does not give how long the e); but (The passage attributes the poor understanding to complex pharmacology, not to the drug’s chemistry; those are not stated to be the same thing.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -312,16 +348,16 @@
    "kept": 3,
    "thrown": [
     {
-     "kind": "limit",
-     "text": "",
-     "quote": "However, prevalence of use in the general population is not known.",
-     "why": "no sentence"
+     "kind": "text",
+     "text": "a research paper on ibogaine",
+     "quote": "Revived interest in psychedelic‐assisted therapies has also renewed focus on ibogaine, a psychoactive alkaloid, for its notable anti‐addictive potential.",
+     "why": "the sentence is not carried by its quote and passage"
     },
     {
-     "kind": "limit",
-     "text": "",
-     "quote": "Most of these study populations were generally small.",
-     "why": "no sentence"
+     "kind": "finding",
+     "text": "Ibogaine has anti-addictive effects in people.",
+     "quote": "ibogaine and its metabolite noribogaine act as weak antagonists of the μ opioid receptor, thereby also explaining some of its anti‐addictive potential.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
   },
@@ -338,28 +374,43 @@
    "read": "full",
    "kind": "review",
    "at": "10.3390/molecules20022208",
-   "kept": 2,
+   "kept": 0,
    "thrown": []
+  },
+  {
+   "title": "Ibogaine/Noribogaine in the Treatment of Substance Use Disorders: A Systematic Review of the Current Literature",
+   "read": "full",
+   "kind": "review",
+   "at": "10.2174/1570159x21666221017085612",
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Visual hallucinations were reported in people who took ibogaine.",
+     "quote": "side effects were visual hallucinations without cardiovascular events",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   }
  ],
  "plan": {
   "short": [
-   "F5",
-   "F4"
+   "F4",
+   "F1",
+   "F5"
   ],
   "direct": "Yes",
   "but": [
-   "L1"
+   "L2"
   ],
   "how": [
    [
-    "DA",
-    "F3"
+    "DB",
+    "F4",
+    "F5"
    ],
    [
-    "DB",
-    "F5",
-    "F4"
+    "F1"
    ]
   ],
   "unanswered": ""
@@ -368,25 +419,71 @@
   {
    "try": 1,
    "part": "how2",
-   "text": "Ibogaine can cause intense visions with closed eyes, like a waking dream, often with vivid recall of autobiographical visual memories.",
+   "text": "Hallucinations were reported in a survey of people who took ibogaine, and in people, ibogaine acts as an agonist of the κ opioid receptor, causing hallucinatory states.",
    "rests_on": [
     {
-     "label": "DB",
-     "ref": "koenig_2015",
-     "where": "Abstract",
-     "quote": "The aim of this review is to recapitulate the current knowledge about ibogaine’s effects on the heart and the cardiovascular system, and to assess the cardiac risks associated with the use of this drug in anti‑ addiction therapy.",
-     "sha": "793bcfb8d083556f"
+     "label": "F5",
+     "ref": "mosca_2023",
+     "where": "RESULTS › Survey",
+     "quote": "They reported reduction in withdrawal symptoms and cravings. Regarding side effects, hallucinations and other non-specific side effects (e.g., dizziness, nausea, and diarrhoea) were reported.",
+     "sha": "bd181993dbea397a"
     },
     {
-     "label": "F4",
-     "ref": "koenig_2015",
-     "where": "1. Introduction",
-     "quote": "Ibogaine ingestion can lead to intense visions with closed eyes reminding of a waking dream, often accompanied by a vivid recall of autobiographical visual memories.",
-     "sha": "a3fb0baf8779eb8e"
+     "label": "F1",
+     "ref": "brunt_2026",
+     "where": "IBOGAINE: MECHANISM OF ACTION",
+     "quote": "ibogaine and noribogaine act as agonists of the κ opioid receptor, responsible for the hallucinatory states reached by ibogaine.",
+     "sha": "4df293a4da7ca72b"
     }
    ],
    "by": "a rule",
-   "said": "a rule: a word a 14-year-old would not know (“autobiographical”): say it in everyday words, or explain it in brackets right after it"
+   "said": "a rule: a word a 14-year-old would not know (“agonist”): say it in everyday words, or explain it in brackets right after it"
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "Hallucinations were reported in a survey of people who took ibogaine, and in people, ibogaine acts as an agonist of the κ opioid receptor, causing hallucinatory states.",
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "mosca_2023",
+     "where": "RESULTS › Survey",
+     "quote": "They reported reduction in withdrawal symptoms and cravings. Regarding side effects, hallucinations and other non-specific side effects (e.g., dizziness, nausea, and diarrhoea) were reported.",
+     "sha": "bd181993dbea397a"
+    },
+    {
+     "label": "F1",
+     "ref": "brunt_2026",
+     "where": "IBOGAINE: MECHANISM OF ACTION",
+     "quote": "ibogaine and noribogaine act as agonists of the κ opioid receptor, responsible for the hallucinatory states reached by ibogaine.",
+     "sha": "4df293a4da7ca72b"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: a word a 14-year-old would not know (“agonist”): say it in everyday words, or explain it in brackets right after it"
+  },
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "In a systematic review of current literature, ibogaine produced psychedelic effects in people, including hallucinations and altered states of consciousness.",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "mosca_2023",
+     "where": "Abstract",
+     "quote": "This review aims to assess the anti-addictive role of ibogaine and evaluate its side effects.",
+     "sha": "1b98077b40c9634a"
+    },
+    {
+     "label": "F4",
+     "ref": "mosca_2023",
+     "where": "INTRODUCTION",
+     "quote": "At low doses (5 mg/kg body weight), ibogaine has a mild stimulant effect; when used in higher doses, it produces psychedelic effects, including hallucinations and altered states of consciousness such as an intense dream-like state while awake.",
+     "sha": "e9de0a2b989ed08e"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage describes these effects at higher doses; the sentence omits that qualification and presents the statement as a finding of the review. It also repeats sentence 1, uses technical wording, and does not give the duration or specify "
   }
  ],
  "panel_gap": [],
@@ -394,14 +491,14 @@
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.574,
-   "but": 0.9874,
-   "how1": 0.0835
+   "short": 0.8427,
+   "but": 0.9853,
+   "how1": 0.5652
   },
   "scores_quotes_alone": {
-   "short": 0.5506,
-   "but": 0.9458,
-   "how1": 0.0149
+   "short": 0.8838,
+   "but": 0.9797,
+   "how1": 0.6035
   }
  },
  "tries": [
@@ -411,157 +508,245 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, it can. Ibogaine, a drug from the root bark of an African shrub, can cause intense visions with eyes closed that feel like a waking dream, often with vivid memories from the person's own life.",
+     "text": "Yes, ibogaine produces hallucinatory states and psychedelic effects, including hallucinations and altered states of consciousness, in people.",
      "rests_on": [
       {
        "label": "F4",
-       "ref": "koenig_2015",
-       "where": "1. Introduction",
-       "quote": "Ibogaine ingestion can lead to intense visions with closed eyes reminding of a waking dream, often accompanied by a vivid recall of autobiographical visual memories.",
-       "sha": "a3fb0baf8779eb8e"
+       "ref": "mosca_2023",
+       "where": "INTRODUCTION",
+       "quote": "At low doses (5 mg/kg body weight), ibogaine has a mild stimulant effect; when used in higher doses, it produces psychedelic effects, including hallucinations and altered states of consciousness such as an intense dream-like state while awake.",
+       "sha": "e9de0a2b989ed08e"
+      },
+      {
+       "label": "F1",
+       "ref": "brunt_2026",
+       "where": "IBOGAINE: MECHANISM OF ACTION",
+       "quote": "ibogaine and noribogaine act as agonists of the κ opioid receptor, responsible for the hallucinatory states reached by ibogaine.",
+       "sha": "4df293a4da7ca72b"
       },
       {
        "label": "F5",
-       "ref": "koenig_2015",
-       "where": "1. Introduction",
-       "quote": "Ibogaine is a naturally occurring, psychoactive indole alkaloid derived from the root bark of the African shrub Tabernanthe iboga.",
-       "sha": "a3fb0baf8779eb8e"
+       "ref": "mosca_2023",
+       "where": "RESULTS › Survey",
+       "quote": "They reported reduction in withdrawal symptoms and cravings. Regarding side effects, hallucinations and other non-specific side effects (e.g., dizziness, nausea, and diarrhoea) were reported.",
+       "sha": "bd181993dbea397a"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage says vivid autobiographical visual memories; this omits that they are visual. It also repeats the claim with “It can” and “can cause,” contrary to the editor’s instruction to say each thing once, and does not give how long the e"
+     "said": "The passage says these effects occur at higher doses, but the sentence omits that condition. It also repeats the hallucination claim and uses technical phrasing, contrary to the editor’s instruction to say each thing once in plain language."
     },
     {
      "part": "but",
-     "text": "The mechanisms of ibogaine's psychoactive effects in the brain are only poorly understood, because the drug's chemistry is complex.",
+     "text": "The answer holds despite a lack of adequate controlled clinical trials.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "koenig_2015",
-       "where": "1. Introduction",
-       "quote": "The mechanisms by which ibogaine exerts its psychoactive effects in the brain are only poorly understood, which is attributable to the alkaloid’s complex pharmacology.",
-       "sha": "a3fb0baf8779eb8e"
+       "label": "L2",
+       "ref": "mosca_2023",
+       "where": "CONCLUSION",
+       "quote": "Unfortunately, only two Double-Blind Placebo-Controlled Studies emerged from our investigation. The lack of adequate controlled clinical trials does not allow a definitive answer about the therapeutic efficacy of ibogaine and its safety.",
+       "sha": "e9b85ed2c93382a2"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage attributes the poor understanding to complex pharmacology, not to the drug’s chemistry; those are not stated to be the same thing."
+     "said": "The passage’s caveat concerns the review’s conclusions about ibogaine’s therapeutic efficacy and safety, not whether it produces a high. It also does not say that the answer holds despite the lack of trials."
     },
     {
      "part": "how1",
-     "text": "Ibogaine and its breakdown product noribogaine both act on several brain messenger systems at once, and they can also raise levels of brain growth factors (proteins that help brain cells grow and connect).",
+     "text": "In a systematic review of current literature, ibogaine produced psychedelic effects, including hallucinations, in people.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "brunt_2026",
-       "where": "INTRODUCTION",
-       "quote": "This short clinical review gives an update on ibogaine, the psychoactive agent in iboga, its therapeutic potential, mechanism of action and its rare (but relevant) side effects on the cardiovascular system.",
-       "sha": "f90d590b047ba88e"
+       "label": "DB",
+       "ref": "mosca_2023",
+       "where": "Abstract",
+       "quote": "This review aims to assess the anti-addictive role of ibogaine and evaluate its side effects.",
+       "sha": "1b98077b40c9634a"
       },
       {
-       "label": "F3",
-       "ref": "brunt_2026",
-       "where": "IBOGAINE: MECHANISM OF ACTION",
-       "quote": "Both ibogaine and its metabolite noribogaine are psychoactive, but their mechanism of action is complex and runs through simultaneous action at various neurotransmitter systems and via inducing neurotrophic factors.",
-       "sha": "4df293a4da7ca72b"
+       "label": "F4",
+       "ref": "mosca_2023",
+       "where": "INTRODUCTION",
+       "quote": "At low doses (5 mg/kg body weight), ibogaine has a mild stimulant effect; when used in higher doses, it produces psychedelic effects, including hallucinations and altered states of consciousness such as an intense dream-like state while awake.",
+       "sha": "e9de0a2b989ed08e"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage does not say neurotrophic factors are proteins that help brain cells grow and connect. That added explanation is not supported by the passage."
+     "said": "The passage says psychedelic effects occur at higher doses, a qualifier omitted here. It is an introductory description, not a finding that ibogaine produced these effects in people in the review. This also repeats sentence 1 and uses techn"
     }
    ]
   },
   {
    "try": 2,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Ibogaine is a psychoactive drug made from the root bark of an African shrub, Tabernanthe iboga. It can bring intense visions with the eyes closed, like a waking dream.",
+     "text": "Yes, ibogaine produces psychedelic effects including hallucinations and altered states of consciousness in people.",
      "rests_on": [
       {
-       "label": "F5",
-       "ref": "koenig_2015",
-       "where": "1. Introduction",
-       "quote": "Ibogaine is a naturally occurring, psychoactive indole alkaloid derived from the root bark of the African shrub Tabernanthe iboga.",
-       "sha": "a3fb0baf8779eb8e"
+       "label": "F4",
+       "ref": "mosca_2023",
+       "where": "INTRODUCTION",
+       "quote": "At low doses (5 mg/kg body weight), ibogaine has a mild stimulant effect; when used in higher doses, it produces psychedelic effects, including hallucinations and altered states of consciousness such as an intense dream-like state while awake.",
+       "sha": "e9de0a2b989ed08e"
       },
       {
-       "label": "F4",
-       "ref": "koenig_2015",
-       "where": "1. Introduction",
-       "quote": "Ibogaine ingestion can lead to intense visions with closed eyes reminding of a waking dream, often accompanied by a vivid recall of autobiographical visual memories.",
-       "sha": "a3fb0baf8779eb8e"
+       "label": "F1",
+       "ref": "brunt_2026",
+       "where": "IBOGAINE: MECHANISM OF ACTION",
+       "quote": "ibogaine and noribogaine act as agonists of the κ opioid receptor, responsible for the hallucinatory states reached by ibogaine.",
+       "sha": "4df293a4da7ca72b"
+      },
+      {
+       "label": "F5",
+       "ref": "mosca_2023",
+       "where": "RESULTS › Survey",
+       "quote": "They reported reduction in withdrawal symptoms and cravings. Regarding side effects, hallucinations and other non-specific side effects (e.g., dizziness, nausea, and diarrhoea) were reported.",
+       "sha": "bd181993dbea397a"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words"
+     "by": "the second reader",
+     "said": "The passage says psychedelic effects occur at higher doses; the sentence drops that condition. It also uses technical, general wording rather than plainly describing what people experience, for whom, and how long, as the editor requires."
     },
     {
      "part": "but",
-     "text": "The paper says how ibogaine produces its effects in the brain is only poorly understood, so this answer describes what it is reported to do, not why it does it.",
+     "text": "The answer is limited by the lack of adequate controlled clinical trials.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "koenig_2015",
-       "where": "1. Introduction",
-       "quote": "The mechanisms by which ibogaine exerts its psychoactive effects in the brain are only poorly understood, which is attributable to the alkaloid’s complex pharmacology.",
-       "sha": "a3fb0baf8779eb8e"
+       "label": "L2",
+       "ref": "mosca_2023",
+       "where": "CONCLUSION",
+       "quote": "Unfortunately, only two Double-Blind Placebo-Controlled Studies emerged from our investigation. The lack of adequate controlled clinical trials does not allow a definitive answer about the therapeutic efficacy of ibogaine and its safety.",
+       "sha": "e9b85ed2c93382a2"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The source limits conclusions about ibogaine’s therapeutic efficacy and safety, not whether it produces a high."
     },
     {
      "part": "how1",
-     "text": "Ibogaine and its breakdown product noribogaine both act on the brain, working on several chemical messenger systems at once and raising proteins that help brain cells grow.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "brunt_2026",
-       "where": "INTRODUCTION",
-       "quote": "This short clinical review gives an update on ibogaine, the psychoactive agent in iboga, its therapeutic potential, mechanism of action and its rare (but relevant) side effects on the cardiovascular system.",
-       "sha": "f90d590b047ba88e"
-      },
-      {
-       "label": "F3",
-       "ref": "brunt_2026",
-       "where": "IBOGAINE: MECHANISM OF ACTION",
-       "quote": "Both ibogaine and its metabolite noribogaine are psychoactive, but their mechanism of action is complex and runs through simultaneous action at various neurotransmitter systems and via inducing neurotrophic factors.",
-       "sha": "4df293a4da7ca72b"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "In a review of ibogaine's heart effects, the visions often came with vivid memories of the person's own past sights.",
+     "text": "In a systematic review of current literature, ibogaine produced psychedelic effects in people, including hallucinations and altered states of consciousness.",
      "rests_on": [
       {
        "label": "DB",
-       "ref": "koenig_2015",
+       "ref": "mosca_2023",
        "where": "Abstract",
-       "quote": "The aim of this review is to recapitulate the current knowledge about ibogaine’s effects on the heart and the cardiovascular system, and to assess the cardiac risks associated with the use of this drug in anti‑ addiction therapy.",
-       "sha": "793bcfb8d083556f"
-      },
-      {
-       "label": "F5",
-       "ref": "koenig_2015",
-       "where": "1. Introduction",
-       "quote": "Ibogaine is a naturally occurring, psychoactive indole alkaloid derived from the root bark of the African shrub Tabernanthe iboga.",
-       "sha": "a3fb0baf8779eb8e"
+       "quote": "This review aims to assess the anti-addictive role of ibogaine and evaluate its side effects.",
+       "sha": "1b98077b40c9634a"
       },
       {
        "label": "F4",
-       "ref": "koenig_2015",
-       "where": "1. Introduction",
-       "quote": "Ibogaine ingestion can lead to intense visions with closed eyes reminding of a waking dream, often accompanied by a vivid recall of autobiographical visual memories.",
-       "sha": "a3fb0baf8779eb8e"
+       "ref": "mosca_2023",
+       "where": "INTRODUCTION",
+       "quote": "At low doses (5 mg/kg body weight), ibogaine has a mild stimulant effect; when used in higher doses, it produces psychedelic effects, including hallucinations and altered states of consciousness such as an intense dream-like state while awake.",
+       "sha": "e9de0a2b989ed08e"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says the effects occur at higher doses, but the sentence omits that condition. It also presents the introductory statement as a finding of the review and uses general technical wording instead of the plain, specific description "
+    },
+    {
+     "part": "how2",
+     "text": "Hallucinations were reported in a survey of people who took ibogaine, and in people, ibogaine produces hallucinatory states.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "mosca_2023",
+       "where": "RESULTS › Survey",
+       "quote": "They reported reduction in withdrawal symptoms and cravings. Regarding side effects, hallucinations and other non-specific side effects (e.g., dizziness, nausea, and diarrhoea) were reported.",
+       "sha": "bd181993dbea397a"
+      },
+      {
+       "label": "F1",
+       "ref": "brunt_2026",
+       "where": "IBOGAINE: MECHANISM OF ACTION",
+       "quote": "ibogaine and noribogaine act as agonists of the κ opioid receptor, responsible for the hallucinatory states reached by ibogaine.",
+       "sha": "4df293a4da7ca72b"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The survey passage reports hallucinations among 27 people with substance use disorders, but the sentence leaves out who they were and repeats the hallucination claim in its second clause. It also does not give the plain description or durat"
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes, ibogaine produces hallucinations and altered states of consciousness in people, including an intense dream-like state while awake.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "mosca_2023",
+       "where": "INTRODUCTION",
+       "quote": "At low doses (5 mg/kg body weight), ibogaine has a mild stimulant effect; when used in higher doses, it produces psychedelic effects, including hallucinations and altered states of consciousness such as an intense dream-like state while awake.",
+       "sha": "e9de0a2b989ed08e"
+      },
+      {
+       "label": "F1",
+       "ref": "brunt_2026",
+       "where": "IBOGAINE: MECHANISM OF ACTION",
+       "quote": "ibogaine and noribogaine act as agonists of the κ opioid receptor, responsible for the hallucinatory states reached by ibogaine.",
+       "sha": "4df293a4da7ca72b"
+      },
+      {
+       "label": "F5",
+       "ref": "mosca_2023",
+       "where": "RESULTS › Survey",
+       "quote": "They reported reduction in withdrawal symptoms and cravings. Regarding side effects, hallucinations and other non-specific side effects (e.g., dizziness, nausea, and diarrhoea) were reported.",
+       "sha": "bd181993dbea397a"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage limits these effects to higher doses, but the sentence omits that qualification. It also uses technical wording and does not give the duration or specify in whom, as the editor requires."
+    },
+    {
+     "part": "but",
+     "text": "The answer is limited by a lack of controlled clinical trials.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "mosca_2023",
+       "where": "CONCLUSION",
+       "quote": "Unfortunately, only two Double-Blind Placebo-Controlled Studies emerged from our investigation. The lack of adequate controlled clinical trials does not allow a definitive answer about the therapeutic efficacy of ibogaine and its safety.",
+       "sha": "e9b85ed2c93382a2"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (Yes is fair: the passages describe ibogaine as producing psychedelic effects, including hallucinations and altered states of consciousness, at higher doses. The trial limitation concerns therapeutic efficacy and safety, not whether ibogaine)"
+    },
+    {
+     "part": "how1",
+     "text": "In a systematic review of current literature, ibogaine produced psychedelic effects in people, including hallucinations and altered states of consciousness.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "mosca_2023",
+       "where": "Abstract",
+       "quote": "This review aims to assess the anti-addictive role of ibogaine and evaluate its side effects.",
+       "sha": "1b98077b40c9634a"
+      },
+      {
+       "label": "F4",
+       "ref": "mosca_2023",
+       "where": "INTRODUCTION",
+       "quote": "At low doses (5 mg/kg body weight), ibogaine has a mild stimulant effect; when used in higher doses, it produces psychedelic effects, including hallucinations and altered states of consciousness such as an intense dream-like state while awake.",
+       "sha": "e9de0a2b989ed08e"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage describes these effects at higher doses; the sentence omits that qualification and presents the statement as a finding of the review. It also repeats sentence 1, uses technical wording, and does not give the duration or specify "
     }
    ]
   }

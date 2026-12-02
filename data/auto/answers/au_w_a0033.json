@@ -19,63 +19,126 @@
  "made": {
   "on": "2026-12-02",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
    "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "gemini:gemma-4-31b-it",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "writer_first": "openrouter:anthropic/claude-haiku-5.5"
+   "planner": "groq:openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:openai/gpt-oss-120b"
   },
   "run": "46775787880",
   "read_by": {
    "gemini-3.5-flash-lite": 5,
-   "llama-4-scout-17b-16e-instruct": 5,
-   "gemini-3.1-flash-lite": 4
+   "gemini-3.1-flash-lite": 4,
+   "llama-4-scout-17b-16e-instruct": 4
   },
-  "read_seconds": 44,
+  "read_seconds": 64,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
-  "neurons": 417.1,
-  "seconds": 79
+  "neurons": 709.1,
+  "seconds": 102
  },
  "status": "none",
  "why": "the second reader did not accept the answer",
  "gates": {
-  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "rules": "broken at try 1: short: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself",
-  "writer": "try 2: no JSON (how the reply ended: length; reasoned 2236 characters, wrote 849) claude-haiku-5.5 gave no answer in the form asked for: llama-3.3-70b-instruct-fp8-fast wrote from there.",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.16, but 0.86, how1 0.95, how2 0.94, how3 0.98",
-  "check": "short: NOT accepted: The passages do not state the effect of exactly two drinks on blood alcohol concentration; they discuss how BAC relates to body water and weight.; but: NOT accepted: The passage says heavy drinking can accelerate BAC clearance, not that it always does.; how1: accepted; how2: NOT accepted: The passage says women typically reach a higher BAC than men; the sentence omits that qualification.; how3: NOT accepted: The passage reports that Roberts and Robinson found this; the sentence presents it as an unqualified general fact."
+  "read": "2 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 7 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Two drinks affect blood alcohol concentration, which depends on body water and weight.”: The passages do not state the effect of exactly two drinks on blood alcohol concentration; they discuss how BAC relates to body water and weight. | the But “Heavy drinking accelerates blood alc",
+  "rules": "1 How-do-we-know line(s) say only what the short answer says: kept in the record, never shown",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.94, but 0.38, how1 0.96",
+  "check": "short: NOT accepted: it does not answer the question itself (Sentence 1 states a sex difference after the same amount of alcohol, but does not directly say what two drinks do to blood alcohol concentration. Sentence 2 describes the study of glycemic control in Japanese individuals with type 2 diabete); but: NOT accepted: it is about something else than the short answer (Sentence 1 states a sex difference after the same amount of alcohol, but does not directly say what two drinks do to blood alcohol concentration. Sentence 2 describes the study of glycemic control in Japanese individuals with type 2 diabete); how1: accepted"
  },
  "sources": [
   {
    "read": "full",
    "ref": {
-    "id": "jnsson_2026",
+    "id": "arecco_2026",
     "type": "article-journal",
-    "title": "Assessing alcohol consumption in an era of direct alcohol markers",
+    "title": "Association between alcohol consumption and breast cancer incidence and prognosis: A systematic review and meta-analysis",
     "author": [
      {
-      "family": "Jönsson",
-      "given": "Cecilia"
+      "family": "Arecco",
+      "given": "Luca"
      },
      {
-      "family": "Ekstedt",
-      "given": "Mattias"
+      "family": "Cacilhas",
+      "given": "Pedro M."
      },
      {
-      "family": "Nasr",
-      "given": "Patrik"
+      "family": "Bobato Lara Gismondi",
+      "given": "Camila"
+     },
+     {
+      "family": "Bruzzone",
+      "given": "Marco"
+     },
+     {
+      "family": "Gentile",
+      "given": "Gabriella"
+     },
+     {
+      "family": "Gerosa",
+      "given": "Riccardo"
+     },
+     {
+      "family": "Blondeaux",
+      "given": "Eva"
+     },
+     {
+      "family": "Agostinetto",
+      "given": "Elisa"
+     },
+     {
+      "family": "Dauccia",
+      "given": "Chiara"
+     },
+     {
+      "family": "Lobo-Martins",
+      "given": "Soraia"
+     },
+     {
+      "family": "Grochot",
+      "given": "Rafael"
+     },
+     {
+      "family": "Saini",
+      "given": "Kamal S."
+     },
+     {
+      "family": "Azim",
+      "given": "Hatem A.",
+      "suffix": "Jr."
+     },
+     {
+      "family": "Debiasi",
+      "given": "Marcio"
+     },
+     {
+      "family": "De Caluwé",
+      "given": "Alex"
+     },
+     {
+      "family": "Buisseret",
+      "given": "Laurence"
+     },
+     {
+      "family": "Del Mastro",
+      "given": "Lucia"
+     },
+     {
+      "family": "Lambertini",
+      "given": "Matteo"
+     },
+     {
+      "family": "de Azambuja",
+      "given": "Evandro"
      }
     ],
-    "container-title": "JHEP Reports",
+    "container-title": "The Breast",
     "issued": {
      "date-parts": [
       [
@@ -83,7 +146,7 @@
       ]
      ]
     },
-    "DOI": "10.1016/j.jhepr.2026.101906",
+    "DOI": "10.1016/j.breast.2026.104719",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
@@ -95,62 +158,44 @@
       "checked_on": "2026-12-02"
      }
     },
-    "volume": "8",
-    "issue": "9",
-    "number": "101906",
-    "PMCID": "PMC13471211"
+    "volume": "86",
+    "number": "104719",
+    "PMCID": "PMC12925132"
    },
-   "doi": "10.1016/j.jhepr.2026.101906",
-   "pmcid": "PMC13471211",
-   "title": "Assessing alcohol consumption in an era of direct alcohol markers",
+   "doi": "10.1016/j.breast.2026.104719",
+   "pmcid": "PMC12925132",
+   "title": "Association between alcohol consumption and breast cancer incidence and prognosis: A systematic review and meta-analysis",
    "year": 2026,
-   "journal": "JHEP reports : innovation in hepatology",
+   "journal": "Breast (Edinburgh, Scotland)",
    "kind": "review",
-   "people": false,
-   "near": 0.611,
+   "people": true,
+   "near": 0.583,
    "money": [
-    "PN was supported by ALF Grants (RÖ-1033510), Region Östergötland, the Wallenberg Center for Molecular Medicine, Linköping University, Mag-Tarmfonden, and the Lion's Research Grant, Linköping, Sweden, Bengt Ihre Foundation, Sweden (SLS-959713), 10.13039/501100007687Swedish Society of Medicine Project Grant (SLS-960925). ME was supported by ALF Grants, Region Östergötland, (RÖ-962520), Bengt Ihre Foundation, Sweden (SLS-960485), 10.13039/100010805Medical Research Council of Southeast Sweden (FORSS-995187), and Ruth and Richard Juhlin Foundation (2024-00262, 2025-00330).",
-    "PN has served as an advisory board member for Boehringer Ingelheim. ME has received lecture fees from Novo Nordisk, Mediplast, served as an advisory board member for Ipsen and received research grants from AstraZeneca and Takeda Pharmaceutical.",
-    "Please refer to the accompanying ICMJE disclosure forms for further details."
+    "This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.",
+    "The authors declare the following financial interests/personal relationships which may be considered as potential competing interests: Luca Arecco reports travel grants from AstraZeneca and institutional research funding from Gilead Sciences. Eva Blondeaux reports speaker fees from Eli Lilly and research grants from Gilead Sciences.Elisa Agostinetto reports advisory role and/or honoraria from Eli Lilly, AstraZeneca, Bayer, Abscint, Gilead, Novartis; research grant to her institution from Gilead BeLux; meeting/travel grants from Novartis, Roche, Eli Lilly, Daiichi Sankyo, AstraZeneca, Abscint, Menarini, Gilead (all outside the submitted work). Soraia Lobo-Martins reports honoraria and/or advisory board fees from Roche, Novartis, Pfizer, Bristol Myers Squibb (BMS), AstraZeneca, MSD, and Gilead Sciences; conference support from Roche, Novartis, Daiichi Sankyo, AstraZeneca, BMS, Pierre Fabre, MSD, Lilly, Pfizer, Sanofi, Amgen, and Gilead Sciences; and fellowship participation in research funded institutionally by AstraZeneca, Novartis, and F. Hoffmann-La Roche Ltd at Institut Jules Bordet. Riccardo Gerosa Meeting/travel grants from Novartis and Daiichi Sankyo. Kamal S. Saini reports consulting fees from the European Commission and stock/ownership interests in Fortrea Inc. and Quantum Health Analytics (UK) Ltd, all outside the submitted work. Hatem A. Azim Jr. reports speaker fees from AstraZeneca and Roche and consultancy for PEP Therapy and Linkinvax. Marcio Debiasi reports speaker and/or consultancy fees from Roche, Lilly, Novartis, AstraZeneca, and Daiichi Sankyo; conference support from Roche, Gilead, Lilly, AstraZeneca, and Daiichi Sankyo; and an institutional research grant from MSD. Alex De Caluwé reports an institutional grant from AstraZeneca. Laurence Buisseret reports research funding to her institution from AstraZeneca, travel grants from Gilead, AstraZeneca, and Roche, and advisory roles for Domain Therapeutics, iTeos Therapeutics, AstraZeneca, and Roche. Lucia Del Mastro reports research grants from Eli Lilly, Novartis, Roche, Daiichi Sankyo, Seagen, AstraZeneca, Gilead, and Pierre Fabre; consulting fees from Eli Lilly, Gilead, and Daiichi Sankyo; speaker honoraria from multiple companies including Roche, Novartis, Pfizer, Eli Lilly, AstraZeneca, MSD, Seagen, Gilead, Pierre Fabre, Eisai, Exact Sciences, Ipsen, GSK, and Agendia-Stemline; travel grants from Roche, Pfizer, Eisai, Daiichi Sankyo, and AstraZeneca; and advisory roles for Novartis, Roche, Eli Lilly, Pfizer, Daiichi Sankyo, Exact Sciences, Gilead, Pierre Fabre, Eisai, AstraZeneca, Agendia, GSK, and Seagen. Matteo Lambertini reports advisory roles for Roche, Lilly, Novartis, AstraZeneca, Pfizer, Seagen, Gilead, MSD, Pierre Fabre, Exact Sciences, Menarini, and Nordic Pharma; speaker honoraria from Roche, Lilly, Novartis, Pfizer, Sandoz, Libbs, Daiichi Sankyo, Takeda, Knight, Ipsen, AstraZeneca, and Menarini; travel grants from Gilead, Roche, and Daiichi Sankyo; research funding to his institution from Gilead; and non-financial interests as a member of the National Council of the Italian Association of Medical Oncology. Evandro de Azambuja reports honoraria and/or advisory board participation from Roche/GNE, Novartis, Seagen, Zodiac, Libbs, Pierre Fabre, Lilly, AstraZeneca, MSD, and Gilead Sciences; travel grants from AstraZeneca and Gilead; institutional research grants from Roche/GNE, AstraZeneca, GSK/Novartis, Gilead Sciences, and Seagen/Pfizer; and non-financial roles as ESMO Director of Membership (2023–2025) and BSMO President (2023–2026). All remaining authors declare no competing interests. If there are other authors, they declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper."
    ],
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "In this review, we summarise current knowledge on direct alcohol biomarkers, with particular focus on phosphatidylethanol (PEth), the most widely used alcohol marker in hepatology.",
-    "text": "a review of direct alcohol biomarkers in hepatology"
+    "quote": "This meta-analysis aimed to explore the association between alcohol consumption on both BC incidence and outcomes.",
+    "text": "A systematic review and meta-analysis of studies on women with a history of alcohol consumption"
    },
    "findings": [
     {
-     "passage": 21,
-     "where": "Assessing alcohol consumption › Modulators of PEth concentration",
-     "quote": "Eating before or during alcohol consumption slows gastric emptying and reduces peak BAC. Peak BAC depends on the amount of total body water available for alcohol dilution.",
-     "text": "Eating before or during alcohol consumption slows gastric emptying and reduces peak blood alcohol concentration, which depends on the amount of total body water available for alcohol dilution.",
+     "passage": 24,
+     "where": "Results › Association between alcohol consumption and BC incidence (cohort 1)",
+     "quote": "Alcohol consumption was associated with a statistically significant increased risk of BC incidence compared to no alcohol consumption (RR 1.17, 95% CI 1.09–1.26; p < 0.001).",
+     "text": "Alcohol consumption is associated with a statistically significant increased risk of breast cancer incidence compared to no alcohol consumption.",
      "id": "F1",
-     "second_hand": ""
-    },
-    {
-     "passage": 21,
-     "where": "Assessing alcohol consumption › Modulators of PEth concentration",
-     "quote": "In theory, individuals with higher body weight reach lower BAC levels after an equivalent alcohol dose. However, two people with identical body weight but different BMI may reach different BAC values",
-     "text": "In theory, individuals with higher body weight reach lower blood alcohol concentration levels after an equivalent alcohol dose, though two people with identical body weight but different BMI may reach different blood alcohol concentration values.",
-     "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 21,
-     "where": "Assessing alcohol consumption › Modulators of PEth concentration",
-     "quote": "Women typically have less total body water than men, reach a higher BAC and could theoretically produce more PEth.",
-     "text": "Women typically have less total body water than men, reach a higher blood alcohol concentration and could theoretically produce more phosphatidylethanol.",
-     "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 21,
-     "where": "Assessing alcohol consumption › Modulators of PEth concentration",
-     "quote": "BAC clearance depends on oxidative ethanol metabolism, and heavy drinking can upregulate CYP2E1, accelerating BAC clearance and potentially reducing PEth formation.",
-     "text": "Heavy drinking can upregulate CYP2E1, which accelerates blood alcohol concentration clearance and may reduce phosphatidylethanol formation.",
+     "passage": 34,
+     "where": "Discussion",
+     "quote": "Generally, light drinking is defined as consuming up to 10–12 g of pure alcohol per day (approximately equivalent to one standard drink), moderate intake ranges from 12 to 24 g per day, and heavy drinking exceeds 24–30 g daily.",
+     "text": "The categorization of alcohol consumption into light, moderate, and heavy consumption is not fully standardized.",
      "id": "L1",
      "second_hand": ""
     }
@@ -160,40 +205,40 @@
   {
    "read": "full",
    "ref": {
-    "id": "stragierowicz_2026",
+    "id": "ohkuma_2025",
     "type": "article-journal",
-    "title": "An assessment of the suitability of online blood alcohol concentration calculators",
+    "title": "Alcohol consumption, alcohol-metabolizing enzyme genotypes, and glycemic control in type 2 diabetes: Sex-specific findings from the fukuoka diabetes registry",
     "author": [
      {
-      "family": "Stragierowicz",
-      "given": "Joanna"
+      "family": "Ohkuma",
+      "given": "Toshiaki"
      },
      {
-      "family": "Jońska",
-      "given": "Natalia"
+      "family": "Iwase",
+      "given": "Masanori"
      },
      {
-      "family": "Szydłowska",
-      "given": "Gabriela"
+      "family": "Oshiro",
+      "given": "Ayaka"
      },
      {
-      "family": "Raczyńska",
-      "given": "Weronika"
+      "family": "Higashi",
+      "given": "Taiki"
      },
      {
-      "family": "Kilanowicz",
-      "given": "Anna"
+      "family": "Kitazono",
+      "given": "Takanari"
      }
     ],
-    "container-title": "International Journal of Occupational Medicine and Environmental Health",
+    "container-title": "Journal of Diabetes Investigation",
     "issued": {
      "date-parts": [
       [
-       2026
+       2025
       ]
      ]
     },
-    "DOI": "10.13075/ijomeh.1896.02802",
+    "DOI": "10.1111/jdi.70122",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
@@ -205,50 +250,46 @@
       "checked_on": "2026-12-02"
      }
     },
-    "volume": "39",
-    "issue": "3",
-    "page": "245-269",
-    "PMCID": "PMC13420427"
+    "volume": "16",
+    "issue": "10",
+    "page": "1941-1949",
+    "PMCID": "PMC12489336"
    },
-   "doi": "10.13075/ijomeh.1896.02802",
-   "pmcid": "PMC13420427",
-   "title": "An assessment of the suitability of online blood alcohol concentration calculators",
-   "year": 2026,
-   "journal": "International journal of occupational medicine and environmental health",
-   "kind": "other",
+   "doi": "10.1111/jdi.70122",
+   "pmcid": "PMC12489336",
+   "title": "Alcohol consumption, alcohol-metabolizing enzyme genotypes, and glycemic control in type 2 diabetes: Sex-specific findings from the Fukuoka Diabetes Registry",
+   "year": 2025,
+   "journal": "Journal of diabetes investigation",
+   "kind": "study",
    "people": true,
-   "near": 0.647,
-   "money": [],
+   "near": 0.644,
+   "money": [
+    "The authors declare that they have no competing interests.",
+    "Approval of the research protocol: The Kyushu University institutional review board.",
+    "Informed consent: Written informed consent was obtained from all the participants."
+   ],
    "design": {
-    "passage": 1,
+    "passage": 2,
     "where": "Abstract",
-    "quote": "The aim of this study is to assess the accuracy and usability of 36 online BAC calculators in Polish and English.",
-    "text": "assessment of online blood alcohol concentration calculators"
+    "quote": "In total, 4,923 Japanese individuals with type 2 diabetes were included. Participants were classified based on alcohol drinking status, alcohol consumption amount (<20, 20–39, or ≥40 g/day), and ADH1B (rs1229984) and ALDH2 (rs671) genotype",
+    "text": "A cross-sectional study of 4,923 Japanese individuals with type 2 diabetes."
    },
    "findings": [
     {
-     "passage": 56,
+     "passage": 19,
      "where": "DISCUSSION",
-     "quote": "A consistent pattern observed across the majority of analyzed online BAC calculators was the systematic overestimation of alcohol concentration in comparison to reference values.",
-     "text": "Most online BAC calculators systematically overestimate alcohol concentration compared to reference values.",
-     "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 50,
-     "where": "DISCUSSION",
-     "quote": "Roberts and Robinson report that alcoholic beverages with a moderate strength, i.e., ranging 10–20%, are absorbed most rapidly,",
-     "text": "Alcoholic beverages with 10–20% strength are absorbed most rapidly.",
-     "id": "F5",
+     "quote": "The lower first‐pass metabolism of alcohol and smaller volume of distribution in women than men result in higher blood alcohol concentrations after consuming the same amount of alcohol.",
+     "text": "Women have higher blood alcohol concentrations than men after consuming the same amount of alcohol due to lower first-pass metabolism and a smaller volume of distribution.",
+     "id": "F2",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 48,
+     "passage": 19,
      "where": "DISCUSSION",
-     "quote": "online breathalyzers take limited account of this variation when determining alcohol concentration.",
-     "text": "Online breathalyzers have limited ability to account for individual variation in ethanol metabolism.",
+     "quote": "The reason for the inconsistencies with the previous findings was unclear, but it may be due to sex differences in alcohol pharmacokinetics.",
+     "text": "The reason for inconsistencies with previous findings regarding alcohol and glycemic levels is unclear.",
      "id": "L2",
      "second_hand": ""
     }
@@ -258,7 +299,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "precise numeric BAC rise from two drinks",
+ "missing": "exact BAC increase for two drinks",
  "wanted": [
   {
    "doi": "10.1080/02791072.2026.2661581",
@@ -315,6 +356,14 @@
    "why": "no source that can be read gave a finding for this question",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-02",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -339,16 +388,54 @@
    "read": "full",
    "kind": "review",
    "at": "10.1016/j.breast.2026.104719",
-   "kept": 0,
-   "thrown": []
+   "kept": 1,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "The risk of breast cancer incidence increases proportionally with levels of alcohol consumption.",
+     "quote": "The risk of BC incidence increased proportionally according to the levels of alcohol consumption: light alcohol consumption versus no consumption: RR 1.13 (95% CI 1.05–1.23; p = 0.002)​, intermediate ",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "Assessing alcohol consumption in an era of direct alcohol markers",
    "read": "full",
    "kind": "review",
    "at": "10.1016/j.jhepr.2026.101906",
-   "kept": 3,
-   "thrown": []
+   "kept": 0,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "In 12 people, one drink (19-45g alcohol) did not produce detectable levels of PEth.",
+     "quote": "In one study by Stöth et al. of 12 individuals (6 men and 6 women), consumption of a single alcoholic drink (19–45 g alcohol) designed to reach a BAC of 0.5 g/kg did not produce detectable levels of P",
+     "why": "it holds an amount or a time between uses"
+    },
+    {
+     "kind": "finding",
+     "text": "In 9 people, one drink (34-72g alcohol) resulted in PEth levels of 35-120 ng/ml.",
+     "quote": "another study of nine volunteers (4 men and 5 women) found that one drink containing 34–72 g of alcohol (targeting a BAC of 1 g/kg) resulted in PEth levels ranging from 35–120 ng/ml.",
+     "why": "a number of the sentence is not in its quote"
+    },
+    {
+     "kind": "finding",
+     "text": "In 21 people, two glasses of wine (32g alcohol) daily for 2 weeks resulted in mean PEth levels of 37 ng/ml.",
+     "quote": "Walther et al. assigned 21 individuals to either one glass of wine daily (i.e. 16 g of alcohol) or two glasses of wine daily (i.e. 32 g). After 2 weeks, mean PEth levels were 17 ng/ml (range 7–30 ng/m",
+     "why": "it holds an amount or a time between uses"
+    },
+    {
+     "kind": "finding",
+     "text": "In 62 people, self-reported consumption of two units per day did not exceed a PEth value of 70 ng/ml.",
+     "quote": "On average, those with self-reported alcohol consumption equivalent to two units per day did not exceed a PEth value of 70 ng/ml.",
+     "why": "a number of the sentence is not in its quote"
+    },
+    {
+     "kind": "limit",
+     "text": "The studies had different proportions of female participants, which may have influenced results.",
+     "quote": "The study by Kechagias et al. included a higher proportion of female participants compared with the study by Walther et al. (approximately 70% vs. 50%).",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Alcohol and Hypertension-A Fresh Look on the Mechanistic Aspects of a Fatal Epidemiologic Relationship",
@@ -363,27 +450,13 @@
    "read": "full",
    "kind": "study",
    "at": "10.1111/jdi.70122",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "An assessment of the suitability of online blood alcohol concentration calculators",
-   "read": "full",
-   "kind": "other",
-   "at": "10.13075/ijomeh.1896.02802",
-   "kept": 2,
+   "kept": 1,
    "thrown": [
     {
-     "kind": "finding",
-     "text": "Reference BAC values have a large spread of 0.2–0.9 g/l for Cmax, 60 min, and 120 min.",
-     "quote": "the reference Cmax, 60 min and 120 min values are characterized by a large spread (0.2–0.9 g/l),",
-     "why": "it holds an amount or a time between uses"
-    },
-    {
-     "kind": "finding",
-     "text": "Consuming alcohol on an empty stomach leads to a higher BAC in a shorter period.",
-     "quote": "Consuming alcohol on an empty stomach leads to a higher BAC in a shorter period.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+     "kind": "limit",
+     "text": "Further studies are required to confirm the hypothesis regarding the management of alcohol consumption in patients with type 2 diabetes.",
+     "quote": "Further studies will be required to confirm this hypothesis.",
+     "why": "a number of the sentence is not in its quote"
     }
    ]
   },
@@ -446,114 +519,131 @@
  ],
  "plan": {
   "short": [
-   "F1",
-   "F2",
-   "F3",
-   "F5"
+   "F2"
   ],
   "direct": "",
-  "but": [
-   "L1"
-  ],
+  "but": [],
   "how": [
    [
-    "F1",
-    "F2",
-    "F3"
-   ],
-   [
-    "F5"
+    "F2"
    ]
   ],
-  "unanswered": "precise numeric BAC rise from two drinks"
+  "unanswered": "exact BAC increase for two drinks"
+ },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.9392,
+   "but": 0.3792,
+   "how1": 0.957
+  },
+  "scores_quotes_alone": {
+   "short": 0.6706,
+   "but": 0.2883,
+   "how1": 0.6181
+  }
  },
  "tries": [
   {
    "try": 1,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "The sources do not say how much two drinks raise blood alcohol concentration. They show that eating slows the rise and lowers the peak, and that people with more body water, such as heavier people and men, reach a lower peak after the same dose.",
+     "text": "Women have higher blood alcohol concentrations than men after consuming the same amount of alcohol.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "jnsson_2026",
-       "where": "Assessing alcohol consumption › Modulators of PEth concentration",
-       "quote": "Eating before or during alcohol consumption slows gastric emptying and reduces peak BAC. Peak BAC depends on the amount of total body water available for alcohol dilution.",
-       "sha": "bcbc1e504638302c"
-      },
-      {
        "label": "F2",
-       "ref": "jnsson_2026",
-       "where": "Assessing alcohol consumption › Modulators of PEth concentration",
-       "quote": "In theory, individuals with higher body weight reach lower BAC levels after an equivalent alcohol dose. However, two people with identical body weight but different BMI may reach different BAC values",
-       "sha": "bcbc1e504638302c"
-      },
-      {
-       "label": "F3",
-       "ref": "jnsson_2026",
-       "where": "Assessing alcohol consumption › Modulators of PEth concentration",
-       "quote": "Women typically have less total body water than men, reach a higher BAC and could theoretically produce more PEth.",
-       "sha": "bcbc1e504638302c"
+       "ref": "ohkuma_2025",
+       "where": "DISCUSSION",
+       "quote": "The lower first‐pass metabolism of alcohol and smaller volume of distribution in women than men result in higher blood alcohol concentrations after consuming the same amount of alcohol.",
+       "sha": "1c46909dc3b6dae4"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
+     "by": "the second reader",
+     "said": "it does not answer the question itself (Sentence 1 is supported, but it compares women and men after the same amount of alcohol; it does not state the effect of two drinks on blood alcohol concentration. Sentence 2 identifies the study as single, but this does not limit or cast d)"
     },
     {
      "part": "but",
-     "text": "The paper notes that heavy drinking can speed up how fast the body clears alcohol, which may also lower the markers it uses to track drinking.",
+     "text": "This is a single study.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "jnsson_2026",
-       "where": "Assessing alcohol consumption › Modulators of PEth concentration",
-       "quote": "BAC clearance depends on oxidative ethanol metabolism, and heavy drinking can upregulate CYP2E1, accelerating BAC clearance and potentially reducing PEth formation.",
-       "sha": "bcbc1e504638302c"
+       "label": "DB",
+       "ref": "ohkuma_2025",
+       "where": "Abstract",
+       "quote": "In total, 4,923 Japanese individuals with type 2 diabetes were included. Participants were classified based on alcohol drinking status, alcohol consumption amount (<20, 20–39, or ≥40 g/day), and ADH1B (rs1229984) and ALDH2 (rs671) genotype",
+       "sha": "15c7a99a5c950df3"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (Sentence 1 is supported, but it compares women and men after the same amount of alcohol; it does not state the effect of two drinks on blood alcohol concentration. Sentence 2 identifies the study as single, but this does not limit or cast d)"
     },
     {
      "part": "how1",
-     "text": "Eating before or during drinking slows stomach emptying and lowers the peak level. Peak level depends on total body water. Women have less body water than men and reach a higher level.",
+     "text": "Women have higher blood alcohol concentrations than men after consuming the same amount of alcohol due to lower first-pass metabolism and a smaller volume of distribution.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "jnsson_2026",
-       "where": "Assessing alcohol consumption › Modulators of PEth concentration",
-       "quote": "Eating before or during alcohol consumption slows gastric emptying and reduces peak BAC. Peak BAC depends on the amount of total body water available for alcohol dilution.",
-       "sha": "bcbc1e504638302c"
-      },
-      {
        "label": "F2",
-       "ref": "jnsson_2026",
-       "where": "Assessing alcohol consumption › Modulators of PEth concentration",
-       "quote": "In theory, individuals with higher body weight reach lower BAC levels after an equivalent alcohol dose. However, two people with identical body weight but different BMI may reach different BAC values",
-       "sha": "bcbc1e504638302c"
-      },
-      {
-       "label": "F3",
-       "ref": "jnsson_2026",
-       "where": "Assessing alcohol consumption › Modulators of PEth concentration",
-       "quote": "Women typically have less total body water than men, reach a higher BAC and could theoretically produce more PEth.",
-       "sha": "bcbc1e504638302c"
+       "ref": "ohkuma_2025",
+       "where": "DISCUSSION",
+       "quote": "The lower first‐pass metabolism of alcohol and smaller volume of distribution in women than men result in higher blood alcohol concentrations after consuming the same amount of alcohol.",
+       "sha": "1c46909dc3b6dae4"
       }
      ],
      "ok": true
-    },
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
     {
-     "part": "how2",
-     "text": "Drinks with 10 to 20% alcohol are absorbed the fastest.",
+     "part": "short",
+     "text": "Women have higher blood alcohol concentrations than men after consuming the same amount of alcohol.",
      "rests_on": [
       {
-       "label": "F5",
-       "ref": "stragierowicz_2026",
+       "label": "F2",
+       "ref": "ohkuma_2025",
        "where": "DISCUSSION",
-       "quote": "Roberts and Robinson report that alcoholic beverages with a moderate strength, i.e., ranging 10–20%, are absorbed most rapidly,",
-       "sha": "5df72aa9f36d0e0c"
+       "quote": "The lower first‐pass metabolism of alcohol and smaller volume of distribution in women than men result in higher blood alcohol concentrations after consuming the same amount of alcohol.",
+       "sha": "1c46909dc3b6dae4"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it does not answer the question itself (Sentence 1 compares women's and men's blood alcohol concentrations after the same amount of alcohol, but does not say what two drinks do. Sentence 2 is not stated in the passage and does not qualify the blood-alcohol claim.)"
+    },
+    {
+     "part": "but",
+     "text": "It was a single study.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "ohkuma_2025",
+       "where": "Abstract",
+       "quote": "In total, 4,923 Japanese individuals with type 2 diabetes were included. Participants were classified based on alcohol drinking status, alcohol consumption amount (<20, 20–39, or ≥40 g/day), and ADH1B (rs1229984) and ALDH2 (rs671) genotype",
+       "sha": "15c7a99a5c950df3"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage describes a cross-sectional analysis but does not state that it was a single study."
+    },
+    {
+     "part": "how1",
+     "text": "Women have higher blood alcohol concentrations than men after consuming the same amount of alcohol due to lower first-pass metabolism and a smaller volume of distribution.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "ohkuma_2025",
+       "where": "DISCUSSION",
+       "quote": "The lower first‐pass metabolism of alcohol and smaller volume of distribution in women than men result in higher blood alcohol concentrations after consuming the same amount of alcohol.",
+       "sha": "1c46909dc3b6dae4"
       }
      ],
      "ok": true
@@ -566,143 +656,51 @@
    "parts": [
     {
      "part": "short",
-     "text": "Two drinks affect blood alcohol concentration, which depends on body water and weight.",
+     "text": "Women have higher blood alcohol concentrations than men after the same amount of alcohol.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "jnsson_2026",
-       "where": "Assessing alcohol consumption › Modulators of PEth concentration",
-       "quote": "Eating before or during alcohol consumption slows gastric emptying and reduces peak BAC. Peak BAC depends on the amount of total body water available for alcohol dilution.",
-       "sha": "bcbc1e504638302c"
-      },
-      {
        "label": "F2",
-       "ref": "jnsson_2026",
-       "where": "Assessing alcohol consumption › Modulators of PEth concentration",
-       "quote": "In theory, individuals with higher body weight reach lower BAC levels after an equivalent alcohol dose. However, two people with identical body weight but different BMI may reach different BAC values",
-       "sha": "bcbc1e504638302c"
+       "ref": "ohkuma_2025",
+       "where": "DISCUSSION",
+       "quote": "The lower first‐pass metabolism of alcohol and smaller volume of distribution in women than men result in higher blood alcohol concentrations after consuming the same amount of alcohol.",
+       "sha": "1c46909dc3b6dae4"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passages do not state the effect of exactly two drinks on blood alcohol concentration; they discuss how BAC relates to body water and weight."
+     "said": "it does not answer the question itself (Sentence 1 states a sex difference after the same amount of alcohol, but does not directly say what two drinks do to blood alcohol concentration. Sentence 2 describes the study of glycemic control in Japanese individuals with type 2 diabete)"
     },
     {
      "part": "but",
-     "text": "Heavy drinking accelerates blood alcohol concentration clearance.",
+     "text": "This was a single study.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "jnsson_2026",
-       "where": "Assessing alcohol consumption › Modulators of PEth concentration",
-       "quote": "BAC clearance depends on oxidative ethanol metabolism, and heavy drinking can upregulate CYP2E1, accelerating BAC clearance and potentially reducing PEth formation.",
-       "sha": "bcbc1e504638302c"
+       "label": "DB",
+       "ref": "ohkuma_2025",
+       "where": "Abstract",
+       "quote": "In total, 4,923 Japanese individuals with type 2 diabetes were included. Participants were classified based on alcohol drinking status, alcohol consumption amount (<20, 20–39, or ≥40 g/day), and ADH1B (rs1229984) and ALDH2 (rs671) genotype",
+       "sha": "15c7a99a5c950df3"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage says heavy drinking can accelerate BAC clearance, not that it always does."
+     "said": "it is about something else than the short answer (Sentence 1 states a sex difference after the same amount of alcohol, but does not directly say what two drinks do to blood alcohol concentration. Sentence 2 describes the study of glycemic control in Japanese individuals with type 2 diabete)"
     },
     {
      "part": "how1",
-     "text": "Eating before drinking reduces peak blood alcohol concentration.",
+     "text": "Women have higher blood alcohol concentrations than men after the same amount of alcohol due to lower first-pass metabolism and a smaller volume of distribution.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "jnsson_2026",
-       "where": "Assessing alcohol consumption › Modulators of PEth concentration",
-       "quote": "Eating before or during alcohol consumption slows gastric emptying and reduces peak BAC. Peak BAC depends on the amount of total body water available for alcohol dilution.",
-       "sha": "bcbc1e504638302c"
+       "label": "F2",
+       "ref": "ohkuma_2025",
+       "where": "DISCUSSION",
+       "quote": "The lower first‐pass metabolism of alcohol and smaller volume of distribution in women than men result in higher blood alcohol concentrations after consuming the same amount of alcohol.",
+       "sha": "1c46909dc3b6dae4"
       }
      ],
      "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "Women reach higher blood alcohol concentration than men.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "jnsson_2026",
-       "where": "Assessing alcohol consumption › Modulators of PEth concentration",
-       "quote": "Women typically have less total body water than men, reach a higher BAC and could theoretically produce more PEth.",
-       "sha": "bcbc1e504638302c"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says women typically reach a higher BAC than men; the sentence omits that qualification."
-    },
-    {
-     "part": "how3",
-     "text": "Drinks with 10-20% strength are absorbed most rapidly.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "stragierowicz_2026",
-       "where": "DISCUSSION",
-       "quote": "Roberts and Robinson report that alcoholic beverages with a moderate strength, i.e., ranging 10–20%, are absorbed most rapidly,",
-       "sha": "5df72aa9f36d0e0c"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage reports that Roberts and Robinson found this; the sentence presents it as an unqualified general fact."
     }
    ]
-  }
- ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.1642,
-   "but": 0.8646,
-   "how1": 0.9549,
-   "how2": 0.9446,
-   "how3": 0.984
-  },
-  "scores_quotes_alone": {
-   "short": 0.0213,
-   "but": 0.8989,
-   "how1": 0.9234,
-   "how2": 0.9121,
-   "how3": 0.9576
-  }
- },
- "dropped": [
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "Women reach higher blood alcohol concentration than men.",
-   "rests_on": [
-    {
-     "label": "F3",
-     "ref": "jnsson_2026",
-     "where": "Assessing alcohol consumption › Modulators of PEth concentration",
-     "quote": "Women typically have less total body water than men, reach a higher BAC and could theoretically produce more PEth.",
-     "sha": "bcbc1e504638302c"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The passage says women typically reach a higher BAC than men; the sentence omits that qualification."
-  },
-  {
-   "try": 3,
-   "part": "how3",
-   "text": "Drinks with 10-20% strength are absorbed most rapidly.",
-   "rests_on": [
-    {
-     "label": "F5",
-     "ref": "stragierowicz_2026",
-     "where": "DISCUSSION",
-     "quote": "Roberts and Robinson report that alcoholic beverages with a moderate strength, i.e., ranging 10–20%, are absorbed most rapidly,",
-     "sha": "5df72aa9f36d0e0c"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The passage reports that Roberts and Robinson found this; the sentence presents it as an unqualified general fact."
   }
  ],
  "place": {
