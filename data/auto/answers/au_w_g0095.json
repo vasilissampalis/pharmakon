@@ -15,34 +15,40 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-23",
+  "on": "2026-12-02",
   "models": {
-   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "checker": "@cf/openai/gpt-oss-120b",
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "groq:openai/gpt-oss-120b",
    "planner": "groq:openai/gpt-oss-120b",
-   "team": "team B",
-   "reader_2": "groq:openai/gpt-oss-20b"
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "45089884083",
-  "read_seconds": 100,
+  "run": "46877019754",
+  "read_by": {
+   "gpt-oss-20b": 1,
+   "gemini-3.5-flash-lite": 1
+  },
+  "read_seconds": 11,
   "from": {
-   "papers": 1,
+   "papers": 2,
    "summaries": 0,
    "official": 0
   },
-  "neurons": 435.1,
-  "seconds": 132
+  "neurons": 0.0,
+  "seconds": 76
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "no draft passed: broken at try 3: but: words that are not person-first (“abuse”); how1: it says “no one”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so",
  "gates": {
-  "time": "3 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "2 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 official page(s), 0 paper(s) read in summary only",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how2: words that are not person-first (“abuse”))",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.09, but 0.10, how1 0.98, how3 0.56",
-  "check": "short: NOT accepted: The passage does not state that heart problems are a risk; it reports no significant increase in heart rate/BP.; but: accepted; how1: accepted; how3: NOT accepted: Heart problems are not listed among the common side effects in the passage."
+  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “No, phentermine can cause side effects like dry mouth and insomnia, but it may not get people high. Risks include heart problems.”: The passage does not state that heart problems are a risk; it reports no significant increase in heart rate/BP.",
+  "rules": "broken at try 3: but: words that are not person-first (“abuse”); how1: it says “no one”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so"
  },
  "sources": [
   {
@@ -91,10 +97,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-23",
+     "verified_on": "2026-12-02",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-23"
+      "checked_on": "2026-12-02"
      }
     },
     "volume": "32",
@@ -114,15 +120,15 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "This review summarizes and evaluates the cardiovascular risk/benefit profile associated with phentermine and topiramate, individually and in combination.",
-    "text": "review of the cardiovascular risk/benefit profile associated with phentermine and topiramate, individually and in combination"
+    "quote": "Cardiovascular data associated with long-term use of phentermine and topiramate extended-release indicate that this combination may be a safe and effective option for reducing weight in overweight/obese patients at low-to-intermediate cardiovascular risk.",
+    "text": "Review of cardiovascular effects of phentermine and topiramate in obesity treatment"
    },
    "findings": [
     {
      "passage": 8,
      "where": "PHENTERMINE › Treatment of obesity and associated cardiovascular effects",
      "quote": "A study of patients taking phentermine for weight loss (n = 269) found no abuse potential or amphetamine-like withdrawal upon abrupt cessation of long-term treatment, even at doses higher than that commonly recommended and after treatment duration of up to 21 years.",
-     "text": "A study of patients taking phentermine for weight loss found no abuse potential or amphetamine-like withdrawal upon abrupt cessation of long-term treatment, even at doses higher than that commonly recommended and after treatment duration of up to 21 years.",
+     "text": "In a study of 269 patients, long-term phentermine use showed no abuse potential or amphetamine-like withdrawal even at high doses and up to 21 years of treatment.",
      "id": "F1",
      "second_hand": "A study of patients taking phentermine for weight loss (n = 269) found no abuse potential or amphetamine-like withdrawal upon abrupt cessation of long-term treatment, even at doses"
     },
@@ -130,40 +136,126 @@
      "passage": 8,
      "where": "PHENTERMINE › Treatment of obesity and associated cardiovascular effects",
      "quote": "Common side effects, as described in the phentermine-prescribing information, for short-term (12–14 weeks) use include dry mouth, insomnia, headache, dizziness, fatigue, tachycardia, and palpitations.",
-     "text": "Common side effects, as described in the phentermine-prescribing information, for short-term use include dry mouth, insomnia, headache, dizziness, fatigue, tachycardia, and palpitations.",
+     "text": "Short-term phentermine use (12–14 weeks) commonly causes dry mouth, insomnia, headache, dizziness, fatigue, tachycardia, and palpitations.",
      "id": "F2",
      "second_hand": ""
-    }
-   ],
-   "limits": [
+    },
     {
-     "passage": 7,
-     "where": "PHENTERMINE › Treatment of obesity and associated cardiovascular effects",
-     "quote": "Although no published studies describing long-term, randomized, controlled weight-loss trial data for phentermine are currently available, Hendricks et al. in 2011 observed that patients (n = 300) treated with phentermine monotherapy",
-     "text": "No published studies describing long-term, randomized, controlled weight-loss trial data for phentermine are currently available.",
-     "id": "L1",
+     "passage": 24,
+     "where": "CLINICAL PERSPECTIVE",
+     "quote": "Although small, usually transient, increases in heart rate were observed in some patients, there were concurrent reductions in BP and rate pressure product, suggesting that, when used in conjunction with lifestyle modifications, PHEN/TPM-ER may represent a safe and effective therapy for the management of obesity in t",
+     "text": "With PHEN/TPM-ER, small transient heart rate increases were accompanied by reductions in blood pressure and rate pressure product, indicating overall cardiovascular safety when combined with lifestyle changes.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
+   "limits": [],
    "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "uwaifo_2013",
+    "type": "article-journal",
+    "title": "Phentermine and topiramate for the management of obesity: A review",
+    "author": [
+     {
+      "family": "Uwaifo",
+      "given": "Gabriel"
+     },
+     {
+      "family": "Cosentino",
+      "given": ""
+     },
+     {
+      "family": "Conrad",
+      "given": "Ariane"
+     }
+    ],
+    "container-title": "Drug Design, Development and Therapy",
+    "issued": {
+     "date-parts": [
+      [
+       2013
+      ]
+     ]
+    },
+    "DOI": "10.2147/dddt.s31443",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-02",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-02"
+     }
+    },
+    "page": "267",
+    "PMCID": "PMC3623549"
+   },
+   "doi": "10.2147/dddt.s31443",
+   "pmcid": "PMC3623549",
+   "title": "Phentermine and topiramate for the management of obesity: a review",
+   "year": 2013,
+   "journal": "Drug design, development and therapy",
+   "kind": "review",
+   "people": true,
+   "near": 0.684,
+   "money": [],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "This review details the history and clinical trial basis for the use of both phentermine and topiramate in obesity therapeutics as w",
+    "text": "a review of the history and clinical trial basis for using phentermine and topiramate in obesity therapeutics"
+   },
+   "findings": [
+    {
+     "passage": 13,
+     "where": "Introduction › Drug overview of phentermine",
+     "quote": "None of these patients exhibited cravings for phentermine or typical withdrawal symptoms that would be expected in a patient abruptly stopping therapy with an amphetamine related medication.",
+     "text": "None of the evaluated patients exhibited cravings for phentermine or typical withdrawal symptoms expected when abruptly stopping an amphetamine-related medication.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 13,
+     "where": "Introduction › Drug overview of phentermine",
+     "quote": "Based on this information, it could be concluded that this agent probably has a very low potential for actual physical/physiologic dependency.",
+     "text": "It can be concluded that phentermine probably has a very low potential for actual physical or physiologic dependency.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 12,
+     "where": "Introduction › Drug overview of phentermine",
+     "quote": "Other contraindications for phentermine therapy include use with monoamine oxidase inhibitors, hyperthyroidism, glaucoma, agitation states, pregnancy, and use in patients with known history of drug abuse.",
+     "text": "Phentermine therapy is contraindicated in patients with a known history of drug abuse.",
+     "id": "F6",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "B"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "long‑term cardiovascular safety data",
+ "missing": "long‑term cardiovascular risks",
  "wanted": [
   {
    "doi": "10.18553/jmcp.2013.19.8.642",
    "apa": "Kelly, E. M., Tungol, A. A., & Wesolowicz, L. A. (2013). Formulary management of 2 New agents: Lorcaserin and phentermine/topiramate for weight loss. Journal of Managed Care Pharmacy, 19(8), 642–654. https://doi.org/10.18553/jmcp.2013.19.8.642",
-   "near": 0.645,
-   "why": "a review or meta-analysis in people; nearness to the question 0.65; cited 12 times; its full text is not open",
+   "near": 0.639,
+   "why": "a review or meta-analysis in people; nearness to the question 0.64; cited 12 times; its full text is not open",
    "file": "kelly_2013_jmcp_2013_19_8_642.pdf"
   },
   {
    "doi": "10.1517/14656566.2015.1041505",
    "apa": "Alfaris, N., Minnick, A. M., Hopkins, C. M., Berkowitz, R. I., & Wadden, T. A. (2015). Combination phentermine and topiramate extended release in the management of obesity. Expert Opinion on Pharmacotherapy, 16(8), 1263–1274. https://doi.org/10.1517/14656566.2015.1041505",
-   "near": 0.621,
-   "why": "a review or meta-analysis in people; nearness to the question 0.62; cited 23 times; its full text is not open",
+   "near": 0.614,
+   "why": "a review or meta-analysis in people; nearness to the question 0.61; cited 25 times; its full text is not open",
    "file": "alfaris_2015_14656566_2015_1041505.pdf"
   },
   {
@@ -175,122 +267,86 @@
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-23",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "Cardiovascular effects of phentermine and topiramate: a new drug combination for the treatment of obesity",
    "read": "full",
    "kind": "review",
    "at": "10.1097/hjh.0000000000000145",
-   "kept": 2,
-   "thrown": []
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "In a 92-week observational study, long-term phentermine use did not increase heart rate and actually reduced systolic and diastolic blood pressure in normotensive, prehypertensive, and hypertensive pa",
+     "quote": "The belief that phentermine increases heart rate and BP may be due to the assumption of amphetamine-like side effects based on similarities in drug pharmacology. However, in the observational study by",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "The reported side effects are limited to short-term use (12–14 weeks) and may differ with longer treatment durations.",
+     "quote": "Common side effects, as described in the phentermine-prescribing information, for short-term (12–14 weeks) use include dry mouth, insomnia, headache, dizziness, fatigue, tachycardia, and palpitations.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The observational study’s findings may not generalize to all patient populations, as it included only patients with varying baseline blood pressure statuses and did not assess other cardiovascular out",
+     "quote": "The belief that phentermine increases heart rate and BP may be due to the assumption of amphetamine-like side effects based on similarities in drug pharmacology. However, in the observational study by",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "Phentermine and topiramate for the management of obesity: a review",
    "read": "full",
    "kind": "review",
    "at": "10.2147/dddt.s31443",
-   "kept": 0,
-   "thrown": [],
-   "fault": "its full text could not be fetched (OSError)"
-  },
-  {
-   "title": "Phentermine, sibutramine and affective disorders",
-   "read": "full",
-   "kind": "other",
-   "at": "10.9758/cpn.2013.11.1.7",
-   "kept": 0,
+   "kept": 3,
    "thrown": [
     {
-     "kind": "finding",
-     "text": "The prescription information for Adipex-P includes euphoria and dysphoria as possible adverse effects.",
-     "quote": "additionally, the prescription information for Adipex-P® (Teva Pharmaceuticals USA, Sellersville, PA, USA) also includes euphoria and dysphoria as possible adverse effects",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+     "kind": "limit",
+     "text": "",
+     "quote": "However, this may not necessarily be the case for a patient treated with phentermine for long term therapy (>1 year, for example).",
+     "why": "no sentence"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "Also, this may not be the case for a patient with a history of dependency issues so caution and appropriate clinical judgment is still warranted.",
+     "why": "no sentence"
     }
    ]
-  },
-  {
-   "title": "Phentermine and topiramate extended-release: a new treatment for obesity and its role in a complications-centric approach to obesity medical management",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1517/14740338.2013.806481",
-   "kept": 0,
-   "thrown": [],
-   "fault": "its full text could not be fetched (HTTPError)"
-  },
-  {
-   "title": "A Narrative Review: Phentermine and Topiramate for the Treatment of Pediatric Obesity",
-   "read": "full",
-   "kind": "review",
-   "at": "10.2147/ahmt.s383454",
-   "kept": 0,
-   "thrown": [],
-   "fault": "its full text could not be fetched (HTTPError)"
-  },
-  {
-   "title": "Management of obesity and cardiometabolic risk - role of phentermine/extended release topiramate",
-   "read": "full",
-   "kind": "review",
-   "at": "10.2147/dmso.s38979",
-   "kept": 0,
-   "thrown": [],
-   "fault": "its full text could not be fetched (HTTPError)"
-  },
-  {
-   "title": "Intensive management of obesity in people with Prader-Willi syndrome",
-   "read": "full",
-   "kind": "other",
-   "at": "10.1007/s12020-022-03064-1",
-   "kept": 0,
-   "thrown": [],
-   "fault": "its full text could not be fetched (HTTPError)"
-  },
-  {
-   "title": "Comparative Effectiveness of Semaglutide, Liraglutide, Orlistat, and Phentermine for Weight Loss in Obese Individuals: A Systematic Review",
-   "read": "full",
-   "kind": "review",
-   "at": "10.7759/cureus.80321",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
-  },
-  {
-   "title": "A randomized, double-blind, placebo-controlled, crossover study to evaluate the human abuse liability of solriamfetol, a selective dopamine and norepinephrine reuptake inhibitor",
-   "read": "full",
-   "kind": "study",
-   "at": "10.1177/0269881118796814",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
-  },
-  {
-   "title": "Evaluation of the abuse potential of pitolisant, a selective H3-receptor antagonist/inverse agonist, for the treatment of adult patients with narcolepsy with or without cataplexy",
-   "read": "full",
-   "kind": "study",
-   "at": "10.1093/sleep/zsz252",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
   }
  ],
  "plan": {
   "short": [
-   "F1",
-   "F2",
-   "DA"
+   "F5",
+   "F2"
   ],
-  "direct": "No",
+  "direct": "It can",
   "but": [
-   "L1"
+   "F1"
   ],
   "how": [
    [
-    "DA",
     "F1",
     "F2"
+   ],
+   [
+    "F5",
+    "F4"
    ]
   ],
-  "unanswered": "long‑term cardiovascular safety data"
+  "unanswered": "long‑term cardiovascular risks"
  },
  "tries": [
   {
@@ -299,14 +355,14 @@
    "parts": [
     {
      "part": "short",
-     "text": "No, phentermine can cause side effects like dry mouth and insomnia, but no abuse potential was found. It may have risks like tachycardia and palpitations.",
+     "text": "It can be concluded that phentermine probably has a very low potential for physical dependency. Short-term use commonly causes dry mouth, insomnia, headache, dizziness, fatigue, fast heart rate, and palpitations.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "jordan_2014",
-       "where": "PHENTERMINE › Treatment of obesity and associated cardiovascular effects",
-       "quote": "A study of patients taking phentermine for weight loss (n = 269) found no abuse potential or amphetamine-like withdrawal upon abrupt cessation of long-term treatment, even at doses higher than that commonly recommended and after treatment duration of up to 21 years.",
-       "sha": "9c85289694e3c256"
+       "label": "F5",
+       "ref": "uwaifo_2013",
+       "where": "Introduction › Drug overview of phentermine",
+       "quote": "Based on this information, it could be concluded that this agent probably has a very low potential for actual physical/physiologic dependency.",
+       "sha": "b11129fa1e5ea96a"
       },
       {
        "label": "F2",
@@ -314,13 +370,20 @@
        "where": "PHENTERMINE › Treatment of obesity and associated cardiovascular effects",
        "quote": "Common side effects, as described in the phentermine-prescribing information, for short-term (12–14 weeks) use include dry mouth, insomnia, headache, dizziness, fatigue, tachycardia, and palpitations.",
        "sha": "9c85289694e3c256"
-      },
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "In a study of 269 patients, long-term use showed no abuse potential or withdrawal, even at high doses and up to 21 years of treatment.",
+     "rests_on": [
       {
-       "label": "DA",
+       "label": "F1",
        "ref": "jordan_2014",
-       "where": "Abstract",
-       "quote": "This review summarizes and evaluates the cardiovascular risk/benefit profile associated with phentermine and topiramate, individually and in combination.",
-       "sha": "26b4f08411659a2c"
+       "where": "PHENTERMINE › Treatment of obesity and associated cardiovascular effects",
+       "quote": "A study of patients taking phentermine for weight loss (n = 269) found no abuse potential or amphetamine-like withdrawal upon abrupt cessation of long-term treatment, even at doses higher than that commonly recommended and after treatment duration of up to 21 years.",
+       "sha": "9c85289694e3c256"
       }
      ],
      "ok": false,
@@ -328,36 +391,8 @@
      "said": "a rule: words that are not person-first (“abuse”)"
     },
     {
-     "part": "but",
-     "text": "This holds for short-term use, but no long-term data are available.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "jordan_2014",
-       "where": "PHENTERMINE › Treatment of obesity and associated cardiovascular effects",
-       "quote": "Although no published studies describing long-term, randomized, controlled weight-loss trial data for phentermine are currently available, Hendricks et al. in 2011 observed that patients (n = 300) treated with phentermine monotherapy",
-       "sha": "52bd1fa8f4ca03ea"
-      }
-     ],
-     "ok": true
-    },
-    {
      "part": "how1",
-     "text": "A review of phentermine and topiramate studied their cardiovascular risk.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "jordan_2014",
-       "where": "Abstract",
-       "quote": "This review summarizes and evaluates the cardiovascular risk/benefit profile associated with phentermine and topiramate, individually and in combination.",
-       "sha": "26b4f08411659a2c"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "A study of 269 patients taking phentermine found no abuse potential.",
+     "text": "In a study of 269 patients, long-term phentermine use showed no abuse potential or amphetamine-like withdrawal, even at high doses and up to 21 years of treatment.",
      "rests_on": [
       {
        "label": "F1",
@@ -369,11 +404,11 @@
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: words that are not person-first (“abuse”); it says its source found (“A study of 269 patients taking phentermine found”) what that source only reports from another study (F1): say that the source reports or cites that earlier work, called what the passage calls it (“an earlier meta-analysis”"
+     "said": "a rule: words that are not person-first (“abuse”)"
     },
     {
-     "part": "how3",
-     "text": "Common side effects include dry mouth, insomnia, and palpitations.",
+     "part": "how2",
+     "text": "Short-term phentermine use (12–14 weeks) commonly causes dry mouth, insomnia, headache, dizziness, fatigue, fast heart rate, and palpitations.",
      "rests_on": [
       {
        "label": "F2",
@@ -383,7 +418,39 @@
        "sha": "9c85289694e3c256"
       }
      ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it repeats 13 words of the short answer (“commonly causes dry mouth insomnia headache dizziness fatigue fast”): each line of How adds something the short answer does not already say"
+    },
+    {
+     "part": "how3",
+     "text": "None of the evaluated patients exhibited cravings for phentermine or typical withdrawal symptoms expected when abruptly stopping an amphetamine-related medication.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "uwaifo_2013",
+       "where": "Introduction › Drug overview of phentermine",
+       "quote": "None of these patients exhibited cravings for phentermine or typical withdrawal symptoms that would be expected in a patient abruptly stopping therapy with an amphetamine related medication.",
+       "sha": "b11129fa1e5ea96a"
+      }
+     ],
      "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "It can be concluded that phentermine probably has a very low potential for actual physical or physiologic dependency.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "uwaifo_2013",
+       "where": "Introduction › Drug overview of phentermine",
+       "quote": "Based on this information, it could be concluded that this agent probably has a very low potential for actual physical/physiologic dependency.",
+       "sha": "b11129fa1e5ea96a"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it repeats 13 words of the short answer (“it can be concluded that phentermine probably has a”): each line of How adds something the short answer does not already say"
     }
    ]
   },
@@ -393,14 +460,14 @@
    "parts": [
     {
      "part": "short",
-     "text": "No, phentermine can cause side effects like dry mouth and insomnia, but one study reported no abuse potential.",
+     "text": "It can be concluded that phentermine probably has a very low potential for actual physical or physiologic dependency. Short-term use commonly causes dry mouth, insomnia, headache, dizziness, fatigue, tachycardia, and palpitations.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "jordan_2014",
-       "where": "PHENTERMINE › Treatment of obesity and associated cardiovascular effects",
-       "quote": "A study of patients taking phentermine for weight loss (n = 269) found no abuse potential or amphetamine-like withdrawal upon abrupt cessation of long-term treatment, even at doses higher than that commonly recommended and after treatment duration of up to 21 years.",
-       "sha": "9c85289694e3c256"
+       "label": "F5",
+       "ref": "uwaifo_2013",
+       "where": "Introduction › Drug overview of phentermine",
+       "quote": "Based on this information, it could be concluded that this agent probably has a very low potential for actual physical/physiologic dependency.",
+       "sha": "b11129fa1e5ea96a"
       },
       {
        "label": "F2",
@@ -408,13 +475,20 @@
        "where": "PHENTERMINE › Treatment of obesity and associated cardiovascular effects",
        "quote": "Common side effects, as described in the phentermine-prescribing information, for short-term (12–14 weeks) use include dry mouth, insomnia, headache, dizziness, fatigue, tachycardia, and palpitations.",
        "sha": "9c85289694e3c256"
-      },
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "In a study of 269 patients, long-term phentermine use showed no abuse potential or amphetamine-like withdrawal even at high doses and up to 21 years of treatment.",
+     "rests_on": [
       {
-       "label": "DA",
+       "label": "F1",
        "ref": "jordan_2014",
-       "where": "Abstract",
-       "quote": "This review summarizes and evaluates the cardiovascular risk/benefit profile associated with phentermine and topiramate, individually and in combination.",
-       "sha": "26b4f08411659a2c"
+       "where": "PHENTERMINE › Treatment of obesity and associated cardiovascular effects",
+       "quote": "A study of patients taking phentermine for weight loss (n = 269) found no abuse potential or amphetamine-like withdrawal upon abrupt cessation of long-term treatment, even at doses higher than that commonly recommended and after treatment duration of up to 21 years.",
+       "sha": "9c85289694e3c256"
       }
      ],
      "ok": false,
@@ -422,36 +496,97 @@
      "said": "a rule: words that are not person-first (“abuse”)"
     },
     {
-     "part": "but",
-     "text": "No long-term studies are available.",
+     "part": "how1",
+     "text": "In a study of 269 patients, long-term phentermine use showed no abuse potential or amphetamine-like withdrawal even at high doses and up to 21 years of treatment.",
      "rests_on": [
       {
-       "label": "L1",
+       "label": "F1",
        "ref": "jordan_2014",
        "where": "PHENTERMINE › Treatment of obesity and associated cardiovascular effects",
-       "quote": "Although no published studies describing long-term, randomized, controlled weight-loss trial data for phentermine are currently available, Hendricks et al. in 2011 observed that patients (n = 300) treated with phentermine monotherapy",
-       "sha": "52bd1fa8f4ca03ea"
+       "quote": "A study of patients taking phentermine for weight loss (n = 269) found no abuse potential or amphetamine-like withdrawal upon abrupt cessation of long-term treatment, even at doses higher than that commonly recommended and after treatment duration of up to 21 years.",
+       "sha": "9c85289694e3c256"
       }
      ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "A review of phentermine and topiramate studied their cardiovascular risk.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "jordan_2014",
-       "where": "Abstract",
-       "quote": "This review summarizes and evaluates the cardiovascular risk/benefit profile associated with phentermine and topiramate, individually and in combination.",
-       "sha": "26b4f08411659a2c"
-      }
-     ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“abuse”)"
     },
     {
      "part": "how2",
-     "text": "One study reported no abuse potential in 269 people who use phentermine.",
+     "text": "Short-term phentermine use (12–14 weeks) commonly causes dry mouth, insomnia, headache, dizziness, fatigue, tachycardia, and palpitations.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "jordan_2014",
+       "where": "PHENTERMINE › Treatment of obesity and associated cardiovascular effects",
+       "quote": "Common side effects, as described in the phentermine-prescribing information, for short-term (12–14 weeks) use include dry mouth, insomnia, headache, dizziness, fatigue, tachycardia, and palpitations.",
+       "sha": "9c85289694e3c256"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it repeats 11 words of the short answer (“commonly causes dry mouth insomnia headache dizziness fatigue tachycardia”): each line of How adds something the short answer does not already say"
+    },
+    {
+     "part": "how3",
+     "text": "None of the evaluated patients exhibited cravings for phentermine or typical withdrawal symptoms expected when abruptly stopping an amphetamine-related medication.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "uwaifo_2013",
+       "where": "Introduction › Drug overview of phentermine",
+       "quote": "None of these patients exhibited cravings for phentermine or typical withdrawal symptoms that would be expected in a patient abruptly stopping therapy with an amphetamine related medication.",
+       "sha": "b11129fa1e5ea96a"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "It can be concluded that phentermine probably has a very low potential for actual physical or physiologic dependency.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "uwaifo_2013",
+       "where": "Introduction › Drug overview of phentermine",
+       "quote": "Based on this information, it could be concluded that this agent probably has a very low potential for actual physical/physiologic dependency.",
+       "sha": "b11129fa1e5ea96a"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 18 words of the short answer (“it can be concluded that phentermine probably has a”): each line of How adds something"
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "It can be concluded that phentermine probably has a very low potential for actual physical or physiologic dependency. Short-term use commonly causes dry mouth, insomnia, headache, dizziness, fatigue, tachycardia, and palpitations.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "uwaifo_2013",
+       "where": "Introduction › Drug overview of phentermine",
+       "quote": "Based on this information, it could be concluded that this agent probably has a very low potential for actual physical/physiologic dependency.",
+       "sha": "b11129fa1e5ea96a"
+      },
+      {
+       "label": "F2",
+       "ref": "jordan_2014",
+       "where": "PHENTERMINE › Treatment of obesity and associated cardiovascular effects",
+       "quote": "Common side effects, as described in the phentermine-prescribing information, for short-term (12–14 weeks) use include dry mouth, insomnia, headache, dizziness, fatigue, tachycardia, and palpitations.",
+       "sha": "9c85289694e3c256"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "In a study of 269 patients, long-term phentermine use showed no abuse potential or amphetamine-like withdrawal even at high doses and up to 21 years of treatment.",
      "rests_on": [
       {
        "label": "F1",
@@ -466,28 +601,8 @@
      "said": "a rule: words that are not person-first (“abuse”)"
     },
     {
-     "part": "how3",
-     "text": "Common side effects include dry mouth and insomnia.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "jordan_2014",
-       "where": "PHENTERMINE › Treatment of obesity and associated cardiovascular effects",
-       "quote": "Common side effects, as described in the phentermine-prescribing information, for short-term (12–14 weeks) use include dry mouth, insomnia, headache, dizziness, fatigue, tachycardia, and palpitations.",
-       "sha": "9c85289694e3c256"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "No, phentermine can cause side effects like dry mouth and insomnia, but it may not get people high. Risks include heart problems.",
+     "part": "how1",
+     "text": "In 269 patients taking phentermine for weight loss, no one showed signs of wanting the drug or suffering withdrawal when stopping after up to 21 years.",
      "rests_on": [
       {
        "label": "F1",
@@ -495,124 +610,29 @@
        "where": "PHENTERMINE › Treatment of obesity and associated cardiovascular effects",
        "quote": "A study of patients taking phentermine for weight loss (n = 269) found no abuse potential or amphetamine-like withdrawal upon abrupt cessation of long-term treatment, even at doses higher than that commonly recommended and after treatment duration of up to 21 years.",
        "sha": "9c85289694e3c256"
-      },
-      {
-       "label": "F2",
-       "ref": "jordan_2014",
-       "where": "PHENTERMINE › Treatment of obesity and associated cardiovascular effects",
-       "quote": "Common side effects, as described in the phentermine-prescribing information, for short-term (12–14 weeks) use include dry mouth, insomnia, headache, dizziness, fatigue, tachycardia, and palpitations.",
-       "sha": "9c85289694e3c256"
-      },
-      {
-       "label": "DA",
-       "ref": "jordan_2014",
-       "where": "Abstract",
-       "quote": "This review summarizes and evaluates the cardiovascular risk/benefit profile associated with phentermine and topiramate, individually and in combination.",
-       "sha": "26b4f08411659a2c"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passage does not state that heart problems are a risk; it reports no significant increase in heart rate/BP."
+     "by": "a rule",
+     "said": "a rule: it says “no one”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so"
     },
     {
-     "part": "but",
-     "text": "This holds for short-term use, but no long-term studies are available.",
+     "part": "how2",
+     "text": "None of the evaluated patients exhibited cravings for phentermine or typical withdrawal symptoms expected when abruptly stopping an amphetamine-related medication.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "jordan_2014",
-       "where": "PHENTERMINE › Treatment of obesity and associated cardiovascular effects",
-       "quote": "Although no published studies describing long-term, randomized, controlled weight-loss trial data for phentermine are currently available, Hendricks et al. in 2011 observed that patients (n = 300) treated with phentermine monotherapy",
-       "sha": "52bd1fa8f4ca03ea"
+       "label": "F4",
+       "ref": "uwaifo_2013",
+       "where": "Introduction › Drug overview of phentermine",
+       "quote": "None of these patients exhibited cravings for phentermine or typical withdrawal symptoms that would be expected in a patient abruptly stopping therapy with an amphetamine related medication.",
+       "sha": "b11129fa1e5ea96a"
       }
      ],
      "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "A review of phentermine and topiramate studied their cardiovascular risk.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "jordan_2014",
-       "where": "Abstract",
-       "quote": "This review summarizes and evaluates the cardiovascular risk/benefit profile associated with phentermine and topiramate, individually and in combination.",
-       "sha": "26b4f08411659a2c"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "Common side effects include dry mouth, insomnia, and heart problems.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "jordan_2014",
-       "where": "PHENTERMINE › Treatment of obesity and associated cardiovascular effects",
-       "quote": "Common side effects, as described in the phentermine-prescribing information, for short-term (12–14 weeks) use include dry mouth, insomnia, headache, dizziness, fatigue, tachycardia, and palpitations.",
-       "sha": "9c85289694e3c256"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "Heart problems are not listed among the common side effects in the passage."
     }
    ]
   }
  ],
- "dropped": [
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "It reports a study of 269 people taking phentermine found no abuse potential.",
-   "rests_on": [
-    {
-     "label": "F1",
-     "ref": "jordan_2014",
-     "where": "PHENTERMINE › Treatment of obesity and associated cardiovascular effects",
-     "quote": "A study of patients taking phentermine for weight loss (n = 269) found no abuse potential or amphetamine-like withdrawal upon abrupt cessation of long-term treatment, even at doses higher than that commonly recommended and after treatment duration of up to 21 years.",
-     "sha": "9c85289694e3c256"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: words that are not person-first (“abuse”)"
-  },
-  {
-   "try": 3,
-   "part": "how3",
-   "text": "Common side effects include dry mouth, insomnia, and heart problems.",
-   "rests_on": [
-    {
-     "label": "F2",
-     "ref": "jordan_2014",
-     "where": "PHENTERMINE › Treatment of obesity and associated cardiovascular effects",
-     "quote": "Common side effects, as described in the phentermine-prescribing information, for short-term (12–14 weeks) use include dry mouth, insomnia, headache, dizziness, fatigue, tachycardia, and palpitations.",
-     "sha": "9c85289694e3c256"
-    }
-   ],
-   "by": "the second reader",
-   "said": "Heart problems are not listed among the common side effects in the passage."
-  }
- ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.0936,
-   "but": 0.1028,
-   "how1": 0.9845,
-   "how3": 0.5622
-  },
-  "scores_quotes_alone": {
-   "short": 0.0328,
-   "but": 0.0516,
-   "how1": 0.9803,
-   "how3": 0.3686
-  }
- },
  "place": {
   "home": "new:Phentermine",
   "also": [],

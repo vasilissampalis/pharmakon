@@ -15,40 +15,44 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-23",
+  "on": "2026-12-02",
   "models": {
    "reader": "gemini:gemini-3.5-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "@cf/openai/gpt-oss-120b",
+   "checker": "groq:openai/gpt-oss-120b",
    "planner": "groq:openai/gpt-oss-120b",
    "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3-flash-preview",
+   "also2": "gemini:gemini-3.6-flash",
    "team": "team I",
    "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also2_else": "gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "45090911816",
+  "run": "46877019754",
   "read_by": {
-   "gemini-3.5-flash-lite": 4,
-   "gpt-oss-20b": 2
+   "gemini-3.5-flash-lite": 3,
+   "gpt-oss-20b": 1,
+   "gemini-3.1-flash-lite": 1
   },
-  "read_seconds": 100,
+  "read_seconds": 63,
   "from": {
-   "papers": 1,
+   "papers": 2,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 126
+  "seconds": 136
  },
- "status": "none",
- "why": "no draft passed: broken at try 3: short: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself; but: a clinical word where an everyday one exists (“pharmacology”): say it plainly",
+ "status": "published",
+ "why": "passed every gate",
  "gates": {
-  "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "1 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 official page(s), 0 paper(s) read in summary only",
-  "rules": "broken at try 3: short: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself; but: a clinical word where an everyday one exists (“pharmacology”): say it plainly"
+  "read": "4 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "rules": "broken at try 1: but: a clinical word where an everyday one exists (“pharmacology”): say it plainly; written again, then nothing against it",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.81, but 0.06, how1 0.97, how2 0.98",
+  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash",
+  "but": "the writer's But was not accepted (The passages do not state that the sources are not studies testing drug-test detection; this claim is not present in the text.): the code wrote the But itself, from what this answer rests on",
+  "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
   {
@@ -77,10 +81,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-23",
+     "verified_on": "2026-12-02",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-23"
+      "checked_on": "2026-12-02"
      }
     },
     "volume": "12",
@@ -103,14 +107,14 @@
     "passage": 2,
     "where": "Abstract",
     "quote": "This review describes the pharmacology and clinical trials data for phentermine/topiramate ER and its role in a complications-centric approach to medical care of the overweight and obese patient.",
-    "text": "review of the pharmacology and clinical trials data for phentermine/topiramate ER"
+    "text": "A review describing the pharmacology and clinical trials data for phentermine/topiramate ER"
    },
    "findings": [
     {
      "passage": 16,
      "where": "Pharmacokinetics and metabolism › Phentermine",
      "quote": "When dosed alone, phentermine distribution was 17.5% plasma protein bound, with 70 – 80% of the dose unchanged in urine, and the mean terminal half-life was ∼ 20 h.",
-     "text": "When dosed alone, phentermine distribution was 17.5% plasma protein bound, with 70 to 80% of the dose unchanged in urine, and the mean terminal half-life was approximately 20 hours.",
+     "text": "When dosed alone, the mean terminal half-life of phentermine was approximately 20 hours.",
      "id": "F1",
      "second_hand": ""
     }
@@ -120,17 +124,239 @@
      "passage": 33,
      "where": "Conclusion",
      "quote": "The third point is that while efficacy of phentermine/topiramate ER was demonstrated for 2 years, longer-term results are unknown.",
-     "text": "While the efficacy of phentermine/topiramate ER was demonstrated for 2 years, longer-term results are unknown.",
+     "text": "While efficacy of phentermine/topiramate ER was demonstrated for 2 years, longer-term results are unknown.",
      "id": "L1",
      "second_hand": ""
     }
    ],
    "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "kim_2023",
+    "type": "article-journal",
+    "title": "A narrative review: Phentermine and topiramate for the treatment of pediatric obesity",
+    "author": [
+     {
+      "family": "Kim",
+      "given": "Anthony"
+     },
+     {
+      "family": "Nguyen",
+      "given": "Jennifer"
+     },
+     {
+      "family": "Babaei",
+      "given": "Mahsa"
+     },
+     {
+      "family": "Kim",
+      "given": "Ahlee"
+     },
+     {
+      "family": "Geller",
+      "given": "David H"
+     },
+     {
+      "family": "Vidmar",
+      "given": "Alaina P"
+     }
+    ],
+    "container-title": "Adolescent Health, Medicine and Therapeutics",
+    "issued": {
+     "date-parts": [
+      [
+       2023
+      ]
+     ]
+    },
+    "DOI": "10.2147/ahmt.s383454",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-02",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-02"
+     }
+    },
+    "volume": "Volume 14",
+    "page": "125-140",
+    "PMCID": "PMC10460571"
+   },
+   "doi": "10.2147/ahmt.s383454",
+   "pmcid": "PMC10460571",
+   "title": "A Narrative Review: Phentermine and Topiramate for the Treatment of Pediatric Obesity",
+   "year": 2023,
+   "journal": "Adolescent health, medicine and therapeutics",
+   "kind": "review",
+   "people": false,
+   "near": 0.472,
+   "money": [
+    "This work was supported by grants 1) K23DK134801 NIH NIDDK, 2) Sacchi Foundation Research Scientist, 3) Supported by American Diabetes Association grant #11-22-ICTSN-32, 4) The Southern California Center for Latino Health Pilot Award 2022, 5) UL1TR001855 and UL1TR000130 from the National Center for Advancing Translational Science (NCATS) of the US National Institutes of Health. The content is solely the responsibility of the authors and does not necessarily represent the official views of the National Institutes of Health.",
+    "Dr Alaina P Vidmar reports non-financial support from Dexcom Inc., personal fees for product from Hippo Education Inc., personal fees for advisory board member in 2022 from Rythym Pharmaceutical, personal fees for educational consultant from Guidepoint, outside the submitted work. The authors report no other conflicts of interest relevant to this article."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "The objectives of this narrative review are to: (1) Review the mechanism of action of phentermine and topiramate, (2) Summarize the safety and efficacy data of topiramate and phentermine use as both mon",
+    "text": "A narrative review of pediatric obesity treatment using phentermine and topiramate"
+   },
+   "findings": [
+    {
+     "passage": 7,
+     "where": "Phentermine Monotherapy › Side Effect Profile and Prescribing Considerations",
+     "quote": "Phentermine is well absorbed from the gastrointestinal tract and 80% is excreted in the urine intact (unmetabolized).",
+     "text": "Phentermine is well absorbed from the gastrointestinal tract and 80% is excreted in the urine intact and unmetabolized.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 7,
+     "where": "Phentermine Monotherapy › Side Effect Profile and Prescribing Considerations",
+     "quote": "Phentermine is metabolized by cytochrome P450 (CYP) 3A4 and has a half-life of 20 h.",
+     "text": "Phentermine has a half-life of 20 hours.",
+     "id": "F3",
+     "second_hand": ""
+    },
+    {
+     "passage": 20,
+     "where": "Phentermine/Topiramate Extended-Release Combination Therapy › Pharmacokinetics and Pharmacodynamics",
+     "quote": "The phentermine terminal half-life is about 20 hours, and the mean topiramate ER half-life is about 65 hours.",
+     "text": "The phentermine terminal half-life is about 20 hours.",
+     "id": "F4",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 11,
+     "where": "Phentermine Monotherapy › Phentermine Monotherapy as Treatment of Obesity in Pediatric Populations",
+     "quote": "Although there clearly exists a paucity of studies investigating the use of phentermine monotherapy in youth cohorts, these two retrospective studies provide support for its use as adjunct to lifestyle modification.",
+     "text": "There is a paucity of studies investigating the use of phentermine monotherapy in youth cohorts.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
+   "tag": "B"
   }
  ],
- "parts": [],
+ "parts": [
+  {
+   "part": "short",
+   "text": "Phentermine has a half-life of about 20 hours, and 70 to 80% leaves the body unchanged in urine.",
+   "uses": [
+    "F1",
+    "F2"
+   ],
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "garvey_2013",
+     "where": "Pharmacokinetics and metabolism › Phentermine",
+     "quote": "When dosed alone, phentermine distribution was 17.5% plasma protein bound, with 70 – 80% of the dose unchanged in urine, and the mean terminal half-life was ∼ 20 h.",
+     "sha": "1c218774fb8f7aee"
+    },
+    {
+     "label": "F2",
+     "ref": "kim_2023",
+     "where": "Phentermine Monotherapy › Side Effect Profile and Prescribing Considerations",
+     "quote": "Phentermine is well absorbed from the gastrointestinal tract and 80% is excreted in the urine intact (unmetabolized).",
+     "sha": "b7e586810a907fbd"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "This rests on 2 reviews.",
+   "uses": [
+    "DA",
+    "DB"
+   ],
+   "fixed": true,
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "garvey_2013",
+     "where": "Abstract",
+     "quote": "This review describes the pharmacology and clinical trials data for phentermine/topiramate ER and its role in a complications-centric approach to medical care of the overweight and obese patient.",
+     "sha": "5490517a49db2e9b"
+    },
+    {
+     "label": "DB",
+     "ref": "kim_2023",
+     "where": "Abstract",
+     "quote": "The objectives of this narrative review are to: (1) Review the mechanism of action of phentermine and topiramate, (2) Summarize the safety and efficacy data of topiramate and phentermine use as both mon",
+     "sha": "0c2aa11091b9d8bb"
+    }
+   ]
+  },
+  {
+   "part": "how1",
+   "text": "When taken alone, phentermine has a mean terminal half-life of about 20 hours.",
+   "uses": [
+    "DA",
+    "F1"
+   ],
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "garvey_2013",
+     "where": "Abstract",
+     "quote": "This review describes the pharmacology and clinical trials data for phentermine/topiramate ER and its role in a complications-centric approach to medical care of the overweight and obese patient.",
+     "sha": "5490517a49db2e9b"
+    },
+    {
+     "label": "F1",
+     "ref": "garvey_2013",
+     "where": "Pharmacokinetics and metabolism › Phentermine",
+     "quote": "When dosed alone, phentermine distribution was 17.5% plasma protein bound, with 70 – 80% of the dose unchanged in urine, and the mean terminal half-life was ∼ 20 h.",
+     "sha": "1c218774fb8f7aee"
+    }
+   ],
+   "quote": "When dosed alone, phentermine distribution was 17.5% plasma protein bound",
+   "quote_ref": "garvey_2013"
+  },
+  {
+   "part": "how2",
+   "text": "Phentermine is well absorbed from the gut, and 80% is excreted in urine intact and unmetabolized.",
+   "uses": [
+    "DB",
+    "F2",
+    "F3"
+   ],
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "kim_2023",
+     "where": "Abstract",
+     "quote": "The objectives of this narrative review are to: (1) Review the mechanism of action of phentermine and topiramate, (2) Summarize the safety and efficacy data of topiramate and phentermine use as both mon",
+     "sha": "0c2aa11091b9d8bb"
+    },
+    {
+     "label": "F2",
+     "ref": "kim_2023",
+     "where": "Phentermine Monotherapy › Side Effect Profile and Prescribing Considerations",
+     "quote": "Phentermine is well absorbed from the gastrointestinal tract and 80% is excreted in the urine intact (unmetabolized).",
+     "sha": "b7e586810a907fbd"
+    },
+    {
+     "label": "F3",
+     "ref": "kim_2023",
+     "where": "Phentermine Monotherapy › Side Effect Profile and Prescribing Considerations",
+     "quote": "Phentermine is metabolized by cytochrome P450 (CYP) 3A4 and has a half-life of 20 h.",
+     "sha": "b7e586810a907fbd"
+    }
+   ],
+   "quote": "well absorbed from the gastrointestinal tract and 80% is excreted in the urine intact (unmetabolized)",
+   "quote_ref": "kim_2023"
+  }
+ ],
  "complete": false,
- "missing": "whether a drug test can detect phentermine",
+ "missing": "whether a drug test can find it",
  "wanted": [
   {
    "doi": "10.1097/sap.0000000000001478",
@@ -149,13 +375,22 @@
   {
    "doi": "10.1007/s12325-023-02586-y",
    "apa": "Pearl, N. Z., Babin, C. P., Catalano, N. T., Blake, J. C., Ahmadzadeh, S., Shekoohi, S., & Kaye, A. D. (2023). Narrative review of topiramate: Clinical uses and pharmacological considerations. Advances in Therapy, 40(9), 3626–3638. https://doi.org/10.1007/s12325-023-02586-y",
-   "near": 0.422,
+   "near": 0.421,
    "why": "a review or meta-analysis in people; nearness to the question 0.42; cited 60 times; its full text is not open",
    "file": "pearl_2023_s12325_023_02586_y.pdf"
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-23",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: broken at try 3: short: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself; but: a clinical word where an everyday one exists (“pharmacology”): say it plainly",
+   "short": "",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "Cardiovascular effects of phentermine and topiramate: a new drug combination for the treatment of obesity",
@@ -163,7 +398,14 @@
    "kind": "review",
    "at": "10.1097/hjh.0000000000000145",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "Review article on cardiovascular effects of phentermine and topiramate",
+     "quote": "Current licensed pharmacotherapies include phentermine hydrochloride (HCl), a sympathomimetic appetite-suppressant approved in the US for short-term (up to 12 weeks) treatment of obesity in conjunctio",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Phentermine, sibutramine and affective disorders",
@@ -187,71 +429,21 @@
    "kind": "review",
    "at": "10.1517/14740338.2013.806481",
    "kept": 1,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "On oral administration of a single dose of phentermine 15 mg/topiramate ER 92 mg, the time to maximum phentermine concentration was 6 hours.",
-     "quote": "On oral administration of a single dose of phentermine 15 mg/topiramate ER 92 mg, the time to maximum phentermine concentration (Cmax; Tmax) was 6 h.",
-     "why": "it holds an amount or a time between uses"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "A Narrative Review: Phentermine and Topiramate for the Treatment of Pediatric Obesity",
    "read": "full",
    "kind": "review",
    "at": "10.2147/ahmt.s383454",
-   "kept": 0,
-   "thrown": [],
-   "fault": "its full text could not be fetched (HTTPError)"
-  },
-  {
-   "title": "Management of obesity and cardiometabolic risk - role of phentermine/extended release topiramate",
-   "read": "full",
-   "kind": "review",
-   "at": "10.2147/dmso.s38979",
-   "kept": 0,
-   "thrown": [],
-   "fault": "its full text could not be fetched (HTTPError)"
-  },
-  {
-   "title": "Comparative Effectiveness of Semaglutide, Liraglutide, Orlistat, and Phentermine for Weight Loss in Obese Individuals: A Systematic Review",
-   "read": "full",
-   "kind": "review",
-   "at": "10.7759/cureus.80321",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Refractory uric acid nephrolithiasis dissolution using phentermine/topiramate: A case report",
-   "read": "full",
-   "kind": "case",
-   "at": "10.1016/j.eucr.2024.102748",
-   "kept": 0,
-   "thrown": [],
-   "fault": "its full text could not be fetched (HTTPError)"
-  },
-  {
-   "title": "Efficacy and safety of anti-obesity drugs in metabolic dysfunction-associated steatotic liver disease: An updated review",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3748/wjg.v31.i37.111435",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
-  },
-  {
-   "title": "Progress in Anti-Obesity Drug Development: A Pharmacodynamics Perspective",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3390/pharmaceutics18101281",
-   "kept": 0,
+   "kept": 3,
    "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "F1"
+   "F1",
+   "F2"
   ],
   "direct": "",
   "but": [],
@@ -259,9 +451,14 @@
    [
     "DA",
     "F1"
+   ],
+   [
+    "DB",
+    "F2",
+    "F3"
    ]
   ],
-  "unanswered": "whether a drug test can detect phentermine"
+  "unanswered": "can a drug test detect phentermine"
  },
  "tries": [
   {
@@ -270,7 +467,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Phentermine has a mean terminal half-life of about 20 hours. The sources do not say if a drug test can find it.",
+     "text": "Phentermine has a half-life of about 20 hours. About 80% leaves the body unchanged in urine.",
      "rests_on": [
       {
        "label": "F1",
@@ -278,15 +475,20 @@
        "where": "Pharmacokinetics and metabolism › Phentermine",
        "quote": "When dosed alone, phentermine distribution was 17.5% plasma protein bound, with 70 – 80% of the dose unchanged in urine, and the mean terminal half-life was ∼ 20 h.",
        "sha": "1c218774fb8f7aee"
+      },
+      {
+       "label": "F2",
+       "ref": "kim_2023",
+       "where": "Phentermine Monotherapy › Side Effect Profile and Prescribing Considerations",
+       "quote": "Phentermine is well absorbed from the gastrointestinal tract and 80% is excreted in the urine intact (unmetabolized).",
+       "sha": "b7e586810a907fbd"
       }
      ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
+     "ok": true
     },
     {
      "part": "but",
-     "text": "This is a review of pharmacology and clinical trial data, not a study of drug test results.",
+     "text": "These figures come from a review of pharmacology data, not from direct drug test accuracy studies.",
      "rests_on": [
       {
        "label": "DA",
@@ -302,71 +504,7 @@
     },
     {
      "part": "how1",
-     "text": "A 2013 review of pharmacology and clinical trials for phentermine/topiramate ER.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "garvey_2013",
-       "where": "Abstract",
-       "quote": "This review describes the pharmacology and clinical trials data for phentermine/topiramate ER and its role in a complications-centric approach to medical care of the overweight and obese patient.",
-       "sha": "5490517a49db2e9b"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "It says phentermine has a mean terminal half-life of about 20 hours when dosed alone.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "garvey_2013",
-       "where": "Pharmacokinetics and metabolism › Phentermine",
-       "quote": "When dosed alone, phentermine distribution was 17.5% plasma protein bound, with 70 – 80% of the dose unchanged in urine, and the mean terminal half-life was ∼ 20 h.",
-       "sha": "1c218774fb8f7aee"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Phentermine has a mean half-life of about 20 hours. The sources do not say if a drug test can find it.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "garvey_2013",
-       "where": "Pharmacokinetics and metabolism › Phentermine",
-       "quote": "When dosed alone, phentermine distribution was 17.5% plasma protein bound, with 70 – 80% of the dose unchanged in urine, and the mean terminal half-life was ∼ 20 h.",
-       "sha": "1c218774fb8f7aee"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
-    },
-    {
-     "part": "but",
-     "text": "This is from a review of drug data, not a study of people taking tests.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "garvey_2013",
-       "where": "Abstract",
-       "quote": "This review describes the pharmacology and clinical trials data for phentermine/topiramate ER and its role in a complications-centric approach to medical care of the overweight and obese patient.",
-       "sha": "5490517a49db2e9b"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "A 2013 review of drug data says phentermine stays in the body with a 20-hour half-life.",
+     "text": "When taken alone, phentermine has a mean terminal half-life of approximately 20 hours.",
      "rests_on": [
       {
        "label": "DA",
@@ -384,16 +522,44 @@
       }
      ],
      "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Phentermine is well absorbed from the gut, and 80% is excreted in urine intact and unmetabolized.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "kim_2023",
+       "where": "Abstract",
+       "quote": "The objectives of this narrative review are to: (1) Review the mechanism of action of phentermine and topiramate, (2) Summarize the safety and efficacy data of topiramate and phentermine use as both mon",
+       "sha": "0c2aa11091b9d8bb"
+      },
+      {
+       "label": "F2",
+       "ref": "kim_2023",
+       "where": "Phentermine Monotherapy › Side Effect Profile and Prescribing Considerations",
+       "quote": "Phentermine is well absorbed from the gastrointestinal tract and 80% is excreted in the urine intact (unmetabolized).",
+       "sha": "b7e586810a907fbd"
+      },
+      {
+       "label": "F3",
+       "ref": "kim_2023",
+       "where": "Phentermine Monotherapy › Side Effect Profile and Prescribing Considerations",
+       "quote": "Phentermine is metabolized by cytochrome P450 (CYP) 3A4 and has a half-life of 20 h.",
+       "sha": "b7e586810a907fbd"
+      }
+     ],
+     "ok": true
     }
    ]
   },
   {
-   "try": 3,
-   "why": "a rule was broken: written again",
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Phentermine has a mean terminal half-life of about 20 hours. The sources do not say if a drug test can find it.",
+     "text": "Phentermine stays in the body for about 20 hours. Most of it leaves through urine, so a urine test can find it.",
      "rests_on": [
       {
        "label": "F1",
@@ -401,31 +567,22 @@
        "where": "Pharmacokinetics and metabolism › Phentermine",
        "quote": "When dosed alone, phentermine distribution was 17.5% plasma protein bound, with 70 – 80% of the dose unchanged in urine, and the mean terminal half-life was ∼ 20 h.",
        "sha": "1c218774fb8f7aee"
+      },
+      {
+       "label": "F2",
+       "ref": "kim_2023",
+       "where": "Phentermine Monotherapy › Side Effect Profile and Prescribing Considerations",
+       "quote": "Phentermine is well absorbed from the gastrointestinal tract and 80% is excreted in the urine intact (unmetabolized).",
+       "sha": "b7e586810a907fbd"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
+     "by": "the second reader",
+     "said": "The passages state the half‑life (~20 h) and that 70‑80 % is excreted unchanged in urine, but they do not say that a urine test can detect phentermine."
     },
     {
      "part": "but",
-     "text": "This is from a review of pharmacology and clinical trials, not a study of drug tests.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "garvey_2013",
-       "where": "Abstract",
-       "quote": "This review describes the pharmacology and clinical trials data for phentermine/topiramate ER and its role in a complications-centric approach to medical care of the overweight and obese patient.",
-       "sha": "5490517a49db2e9b"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: a clinical word where an everyday one exists (“pharmacology”): say it plainly"
-    },
-    {
-     "part": "how1",
-     "text": "A 2013 review of pharmacology and clinical trials for phentermine/topiramate ER.",
+     "text": "These details come from a review of drug data, not from a study testing how long it stays in specific people.",
      "rests_on": [
       {
        "label": "DA",
@@ -438,15 +595,50 @@
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "It says phentermine has a mean terminal half-life of about 20 hours when dosed alone.",
+     "part": "how1",
+     "text": "When taken alone, phentermine has a half-life of about 20 hours, and 70 to 80% leaves the body unchanged in urine.",
      "rests_on": [
+      {
+       "label": "DA",
+       "ref": "garvey_2013",
+       "where": "Abstract",
+       "quote": "This review describes the pharmacology and clinical trials data for phentermine/topiramate ER and its role in a complications-centric approach to medical care of the overweight and obese patient.",
+       "sha": "5490517a49db2e9b"
+      },
       {
        "label": "F1",
        "ref": "garvey_2013",
        "where": "Pharmacokinetics and metabolism › Phentermine",
        "quote": "When dosed alone, phentermine distribution was 17.5% plasma protein bound, with 70 – 80% of the dose unchanged in urine, and the mean terminal half-life was ∼ 20 h.",
        "sha": "1c218774fb8f7aee"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Phentermine is well absorbed from the gut, and 80% is excreted in urine intact. It has a half-life of 20 hours.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "kim_2023",
+       "where": "Abstract",
+       "quote": "The objectives of this narrative review are to: (1) Review the mechanism of action of phentermine and topiramate, (2) Summarize the safety and efficacy data of topiramate and phentermine use as both mon",
+       "sha": "0c2aa11091b9d8bb"
+      },
+      {
+       "label": "F2",
+       "ref": "kim_2023",
+       "where": "Phentermine Monotherapy › Side Effect Profile and Prescribing Considerations",
+       "quote": "Phentermine is well absorbed from the gastrointestinal tract and 80% is excreted in the urine intact (unmetabolized).",
+       "sha": "b7e586810a907fbd"
+      },
+      {
+       "label": "F3",
+       "ref": "kim_2023",
+       "where": "Phentermine Monotherapy › Side Effect Profile and Prescribing Considerations",
+       "quote": "Phentermine is metabolized by cytochrome P450 (CYP) 3A4 and has a half-life of 20 h.",
+       "sha": "b7e586810a907fbd"
       }
      ],
      "ok": true
@@ -454,6 +646,45 @@
    ]
   }
  ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.8099,
+   "but": 0.0649,
+   "how1": 0.9739,
+   "how2": 0.9835
+  },
+  "scores_quotes_alone": {
+   "short": 0.6964,
+   "but": 0.0412,
+   "how1": 0.9822,
+   "how2": 0.6887
+  }
+ },
+ "dropped": [
+  {
+   "try": 3,
+   "part": "but",
+   "text": "These are reviews of drug data, not studies testing whether drug tests can detect phentermine.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "garvey_2013",
+     "where": "Abstract",
+     "quote": "This review describes the pharmacology and clinical trials data for phentermine/topiramate ER and its role in a complications-centric approach to medical care of the overweight and obese patient.",
+     "sha": "5490517a49db2e9b"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passages do not state that the sources are not studies testing drug-test detection; this claim is not present in the text."
+  }
+ ],
+ "with_checked": {
+  "differs": [],
+  "same": []
+ },
  "place": {
   "home": "new:Phentermine",
   "also": [],
