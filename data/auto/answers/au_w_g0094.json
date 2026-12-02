@@ -15,17 +15,25 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-27",
+  "on": "2026-12-02",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "openrouter:openai/gpt-oss-120b",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "45959105965",
+  "run": "46875465956",
+  "read_by": {
+   "gemini-3.5-flash-lite": 3,
+   "gemini-3.1-flash-lite": 3,
+   "gpt-oss-20b": 1
+  },
   "read_seconds": 18,
   "from": {
    "papers": 2,
@@ -33,16 +41,18 @@
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 90
+  "seconds": 160
  },
  "status": "none",
  "why": "the second reader did not accept the answer",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-120b read from there",
-  "read": "4 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "3 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "1 review(s) or meta-analyses, 0 single studies in people, 1 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.73, but 0.23, how1 0.80, how2 0.93",
-  "check": "short: NOT accepted: The passages say loperamide’s half-life is 9 to 30 hours and that cardiac electrical disturbances can persist for several days; they do not say the drug stays in the body for several days. This also repeats the editor’s warned-against confu; but: accepted; how1: accepted; how2: accepted"
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Loperamide can stay in the body for several days due to its cardiac effects, and routine drug tests may not find it.”: The passages say loperamide’s half-life is 9 to 30 hours and that cardiac electrical disturbances can persist for several days; they do not say the drug stays in t",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.02, but 0.02, how1 0.97, how2 0.02",
+  "check": "short: NOT accepted: Adds explanatory clause \"meaning half leaves the body in that time\" which is not stated in the passages.; but: NOT accepted: The causal link \"so a negative routine test does not rule it out\" is inferred, not explicitly stated in the passages.; how1: accepted; how2: NOT accepted: Passages report toxicology studies were negative, but do not explicitly say routine opiate screens were negative; the sentence infers this.",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 2 of 4"
  },
  "sources": [
   {
@@ -107,10 +117,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-27",
+     "verified_on": "2026-12-02",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-27"
+      "checked_on": "2026-12-02"
      }
     },
     "volume": "9",
@@ -132,28 +142,29 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "Thus, the aim of this study was to perform an integrative review of the available evidence in the recent literature on the cardiac risks of acute and chronic use of loperamide.",
-    "text": "integrative review of cardiac risks of acute and chronic loperamide use"
+    "quote": "the aim of this study was to perform an integrative review of the available evidence in the recent literature on the cardiac risks of acute and chronic use of loperamide.",
+    "text": "An integrative review of the literature on the cardiac risks of loperamide use."
    },
    "findings": [
     {
      "passage": 27,
      "where": "6. Discussion",
      "quote": "The half-life of loperamide is relatively long, between 9 and 30 h, and the electrical disturbances that lead to the onset of cardiac arrhythmias due to the actions of loperamide persist for several days.",
-     "text": "Loperamide has a half-life of 9 to 30 hours, and its cardiac electrical disturbances can persist for several days.",
+     "text": "The half-life of loperamide is between 9 and 30 hours, and electrical disturbances caused by the drug can persist for several days.",
      "id": "F1",
-     "second_hand": ""
-    },
-    {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "until metabolized by intestinal and hepatic CYP3A4 and CYP2C8 into inactive metabolites.",
-     "text": "Loperamide is metabolized by intestinal and hepatic CYP3A4 and CYP2C8 into inactive metabolites.",
-     "id": "F2",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 26,
+     "where": "6. Discussion",
+     "quote": "as of now, there are no effective evidence-based strategies to promote the elimination of loperamide.",
+     "text": "There are currently no evidence-based strategies to promote the elimination of loperamide from the body.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "A"
   },
   {
@@ -198,10 +209,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-27",
+     "verified_on": "2026-12-02",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-27"
+      "checked_on": "2026-12-02"
      }
     },
     "volume": "3",
@@ -216,24 +227,29 @@
    "journal": "European heart journal. Case reports",
    "kind": "case",
    "people": true,
-   "near": 0.687,
+   "near": 0.688,
    "money": [],
-   "design": null,
+   "design": {
+    "passage": 2,
+    "where": "Abstract",
+    "quote": "A 23-year-old woman was found to be in pulseless ventricular fibrillation with a QTc of 554 ms and received multiple defibrillations and IV lidocaine. Her toxicology studies were negative.",
+    "text": "a case report of a 23-year-old woman with loperamide intoxication"
+   },
    "findings": [
     {
      "passage": 18,
      "where": "Discussion",
-     "quote": "routine opiate screens do not include loperamide and loperamide-specific testing may not be available at all institutions.",
-     "text": "Routine opiate screens do not include loperamide, and loperamide-specific testing may not be available at all institutions.",
-     "id": "F3",
+     "quote": "Importantly, routine opiate screens do not include loperamide and loperamide-specific testing may not be available at all institutions.",
+     "text": "Routine opiate screens do not include loperamide and loperamide-specific testing may not be available at all institutions.",
+     "id": "F2",
      "second_hand": ""
     },
     {
      "passage": 18,
      "where": "Discussion",
      "quote": "Additionally, large doses may lead to higher levels and a significantly prolonged half-life.",
-     "text": "Large doses may lead to higher levels and a significantly prolonged half-life.",
-     "id": "F4",
+     "text": "Large doses of loperamide may lead to higher levels and a significantly prolonged half-life.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
@@ -241,9 +257,9 @@
     {
      "passage": 18,
      "where": "Discussion",
-     "quote": "routine opiate screens do not include loperamide and loperamide-specific testing may not be available at all institutions.",
-     "text": "Loperamide cannot be detected by routine opiate screens, and specific testing may not be available at all institutions.",
-     "id": "L1",
+     "quote": "Importantly, routine opiate screens do not include loperamide and loperamide-specific testing may not be available at all institutions.",
+     "text": "Loperamide-specific testing may not be available at all institutions.",
+     "id": "L2",
      "second_hand": ""
     }
    ],
@@ -252,28 +268,28 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "exact detection window after use",
+ "missing": "",
  "wanted": [
   {
    "doi": "10.1016/s0889-8553(21)00554-9",
    "apa": "Friedman, G. (1991). Treatment of the irritable bowel syndrome. Gastroenterology Clinics of North America, 20(2), 325–333. https://doi.org/10.1016/s0889-8553(21)00554-9",
-   "near": 0.566,
+   "near": 0.567,
    "why": "a review or meta-analysis in people; nearness to the question 0.57; cited 10 times; its full text is not open",
    "file": "friedman_1991_s0889_8553_21_00554_9.pdf"
   },
   {
-   "doi": "10.1159/000445265",
-   "apa": "Tack, J., Vanuytsel, T., & Corsetti, M. (2016). Modern management of irritable bowel syndrome: More than motility. Digestive Diseases, 34(5), 566–573. https://doi.org/10.1159/000445265",
-   "near": 0.541,
-   "why": "a review or meta-analysis in people; nearness to the question 0.54; cited 13 times; its full text is not open",
-   "file": "tack_2016_000445265.pdf"
-  },
-  {
    "doi": "10.2165/00003088-199019010-00002",
    "apa": "Lauritsen, K., Laursen, L. S., & Rask-Madsen, J. (1990). Clinical pharmacokinetics of drugs used in the treatment of gastrointestinal diseases (part I)1. Clinical Pharmacokinetics, 19(1), 11–31. https://doi.org/10.2165/00003088-199019010-00002",
-   "near": 0.562,
+   "near": 0.561,
    "why": "a review or meta-analysis; nearness to the question 0.56; cited 28 times; its full text is not open",
    "file": "lauritsen_1990_00003088_199019010_00002.pdf"
+  },
+  {
+   "doi": "10.1159/000445265",
+   "apa": "Tack, J., Vanuytsel, T., & Corsetti, M. (2016). Modern management of irritable bowel syndrome: More than motility. Digestive Diseases, 34(5), 566–573. https://doi.org/10.1159/000445265",
+   "near": 0.539,
+   "why": "a review or meta-analysis in people; nearness to the question 0.54; cited 13 times; its full text is not open",
+   "file": "tack_2016_000445265.pdf"
   }
  ],
  "person": null,
@@ -285,6 +301,14 @@
    "why": "passed every gate",
    "short": "It can stay 9 to 30 hours, and routine drug tests may not find it.",
    "complete": true
+  },
+  {
+   "on": "2026-11-27",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -302,43 +326,15 @@
    "kind": "review",
    "at": "10.2147/jpr.s196927",
    "kept": 0,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "The observation is based on only one patient over a short period.",
-     "quote": "Following a period of 3 days of open test application with loperamide 5% cream, ... the patient did not report nor experience any side effects from the topical application of loperamide 5% cream.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "limit",
-     "text": "Efficacy and safety have not been confirmed in larger controlled studies.",
-     "quote": "Well-designed double-blinded randomized controlled trials will further elucidate the role of topical loperamide as an option for the management of LNP.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Risk of Cardiac Lesion with Chronic and Acute Use of Loperamide-An Integrative Review",
    "read": "full",
    "kind": "review",
    "at": "10.3390/jcdd9120431",
-   "kept": 2,
+   "kept": 1,
    "thrown": []
-  },
-  {
-   "title": "Managing Drug-Drug Interactions Involving the Non-Prescription Opioid Loperamide Through Physiologically Based Pharmacokinetic Modeling",
-   "read": "full",
-   "kind": "other",
-   "at": "10.1002/psp4.70148",
-   "kept": 0,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "Several knowledge gaps remain, including the need to assess nonlinearities and adapt the model to specific populations.",
-     "quote": "However, several knowledge gaps remain. Future studies include (1) assessing nonlinearities in the loperamide dose‑exposure relationship by incorporating robust kinetic parameters (Vmax, Km) for loper",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
   },
   {
    "title": "Loperamide overdose causing torsades de pointes and requiring Impella temporary mechanical support: a case report",
@@ -346,14 +342,7 @@
    "kind": "case",
    "at": "10.1093/ehjcr/ytz150",
    "kept": 2,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "Case report of a single patient with loperamide overdose",
-     "quote": "A 23-year-old woman was found to be in pulseless ventricular fibrillation with a QTc of 554 ms and received multiple defibrillations and IV lidocaine.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "How and when to take loperamide Brand name: Imodium",
@@ -383,11 +372,11 @@
  "plan": {
   "short": [
    "F1",
-   "F3"
+   "F2"
   ],
-  "direct": "",
+  "direct": "No",
   "but": [
-   "L1"
+   "L2"
   ],
   "how": [
    [
@@ -395,26 +384,83 @@
     "F1"
    ],
    [
+    "DB",
+    "F2",
     "F3"
    ]
   ],
-  "unanswered": "exact detection window after use"
+  "unanswered": ""
  },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how1",
+   "text": "Loperamide has a half-life of 9 to 30 hours, and the electrical disturbances it causes can persist for several days.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "lammoglia_2022",
+     "where": "Abstract",
+     "quote": "the aim of this study was to perform an integrative review of the available evidence in the recent literature on the cardiac risks of acute and chronic use of loperamide.",
+     "sha": "1d143e023e3974cc"
+    },
+    {
+     "label": "F1",
+     "ref": "lammoglia_2022",
+     "where": "6. Discussion",
+     "quote": "The half-life of loperamide is relatively long, between 9 and 30 h, and the electrical disturbances that lead to the onset of cardiac arrhythmias due to the actions of loperamide persist for several days.",
+     "sha": "499fe2fbb0a8c27b"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "In one case of a 23-year-old woman, routine opiate screens were negative, and large doses can prolong the half-life.",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "cicci_2019",
+     "where": "Abstract",
+     "quote": "A 23-year-old woman was found to be in pulseless ventricular fibrillation with a QTc of 554 ms and received multiple defibrillations and IV lidocaine. Her toxicology studies were negative.",
+     "sha": "0003478aad5c5a18"
+    },
+    {
+     "label": "F2",
+     "ref": "cicci_2019",
+     "where": "Discussion",
+     "quote": "Importantly, routine opiate screens do not include loperamide and loperamide-specific testing may not be available at all institutions.",
+     "sha": "87f5e35967f2fae3"
+    },
+    {
+     "label": "F3",
+     "ref": "cicci_2019",
+     "where": "Discussion",
+     "quote": "Additionally, large doses may lead to higher levels and a significantly prolonged half-life.",
+     "sha": "87f5e35967f2fae3"
+    }
+   ],
+   "by": "the second reader",
+   "said": "Passages report toxicology studies were negative, but do not explicitly say routine opiate screens were negative; the sentence infers this."
+  }
+ ],
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.7281,
-   "but": 0.2313,
-   "how1": 0.7962,
-   "how2": 0.9306
+   "short": 0.0216,
+   "but": 0.0247,
+   "how1": 0.9665,
+   "how2": 0.0206
   },
   "scores_quotes_alone": {
-   "short": 0.4921,
-   "but": 0.3622,
-   "how1": 0.9309,
-   "how2": 0.87
+   "short": 0.0215,
+   "but": 0.0251,
+   "how1": 0.5134,
+   "how2": 0.2312
   }
  },
  "tries": [
@@ -424,7 +470,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Loperamide can stay in the body for several days, and routine drug tests may not find it.",
+     "text": "No, routine opiate screens do not include loperamide. Its half-life is 9 to 30 hours, and electrical disturbances can last several days.",
      "rests_on": [
       {
        "label": "F1",
@@ -434,65 +480,60 @@
        "sha": "499fe2fbb0a8c27b"
       },
       {
-       "label": "F3",
+       "label": "F2",
        "ref": "cicci_2019",
        "where": "Discussion",
-       "quote": "routine opiate screens do not include loperamide and loperamide-specific testing may not be available at all institutions.",
+       "quote": "Importantly, routine opiate screens do not include loperamide and loperamide-specific testing may not be available at all institutions.",
        "sha": "87f5e35967f2fae3"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passages say electrical disturbances can persist for several days, not that loperamide stays in the body that long. The half-life of 9–30 hours is not the same as how long the drug stays in the body. The testing passage refers specifica"
+     "said": "Uses half‑life to answer how long the drug stays in the body; the passages give half‑life but do not state the total duration the drug remains detectable, which the editor notes is insufficient."
     },
     {
      "part": "but",
-     "text": "Loperamide cannot be detected by routine opiate screens, and specific testing may not be available.",
+     "text": "Loperamide-specific testing may not be available at all institutions.",
      "rests_on": [
       {
-       "label": "L1",
+       "label": "L2",
        "ref": "cicci_2019",
        "where": "Discussion",
-       "quote": "routine opiate screens do not include loperamide and loperamide-specific testing may not be available at all institutions.",
+       "quote": "Importantly, routine opiate screens do not include loperamide and loperamide-specific testing may not be available at all institutions.",
        "sha": "87f5e35967f2fae3"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "A review of cardiac risks found loperamide's half-life is 9 to 30 hours.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "lammoglia_2022",
-       "where": "Abstract",
-       "quote": "Thus, the aim of this study was to perform an integrative review of the available evidence in the recent literature on the cardiac risks of acute and chronic use of loperamide.",
-       "sha": "1d143e023e3974cc"
-      },
-      {
-       "label": "F1",
-       "ref": "lammoglia_2022",
-       "where": "6. Discussion",
-       "quote": "The half-life of loperamide is relatively long, between 9 and 30 h, and the electrical disturbances that lead to the onset of cardiac arrhythmias due to the actions of loperamide persist for several days.",
-       "sha": "499fe2fbb0a8c27b"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "A case report noted routine opiate screens do not include loperamide.",
+     "text": "In one 23-year-old woman, routine opiate screens were negative. Large doses may lead to higher levels and a longer half-life.",
      "rests_on": [
+      {
+       "label": "DB",
+       "ref": "cicci_2019",
+       "where": "Abstract",
+       "quote": "A 23-year-old woman was found to be in pulseless ventricular fibrillation with a QTc of 554 ms and received multiple defibrillations and IV lidocaine. Her toxicology studies were negative.",
+       "sha": "0003478aad5c5a18"
+      },
+      {
+       "label": "F2",
+       "ref": "cicci_2019",
+       "where": "Discussion",
+       "quote": "Importantly, routine opiate screens do not include loperamide and loperamide-specific testing may not be available at all institutions.",
+       "sha": "87f5e35967f2fae3"
+      },
       {
        "label": "F3",
        "ref": "cicci_2019",
        "where": "Discussion",
-       "quote": "routine opiate screens do not include loperamide and loperamide-specific testing may not be available at all institutions.",
+       "quote": "Additionally, large doses may lead to higher levels and a significantly prolonged half-life.",
        "sha": "87f5e35967f2fae3"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "First clause not supported: passages state toxicology studies were negative, not specifically that routine opiate screens were negative."
     }
    ]
   },
@@ -502,7 +543,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Loperamide can stay in the body for several days, and routine opiate screens may not find it.",
+     "text": "No, routine opiate screens do not find loperamide. Its half-life is 9 to 30 hours, and electrical heart changes can last several days.",
      "rests_on": [
       {
        "label": "F1",
@@ -512,26 +553,26 @@
        "sha": "499fe2fbb0a8c27b"
       },
       {
-       "label": "F3",
+       "label": "F2",
        "ref": "cicci_2019",
        "where": "Discussion",
-       "quote": "routine opiate screens do not include loperamide and loperamide-specific testing may not be available at all institutions.",
+       "quote": "Importantly, routine opiate screens do not include loperamide and loperamide-specific testing may not be available at all institutions.",
        "sha": "87f5e35967f2fae3"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passages say loperamide’s half-life is 9 to 30 hours and that cardiac electrical disturbances can persist for several days; they do not say the drug stays in the body for several days. The editor’s note specifically warns against treati"
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: A half-life is not how long a drug stays: say what it is in plain words, and give how long it can be found only where a source says so."
     },
     {
      "part": "but",
      "text": "Loperamide-specific testing may not be available at all institutions.",
      "rests_on": [
       {
-       "label": "L1",
+       "label": "L2",
        "ref": "cicci_2019",
        "where": "Discussion",
-       "quote": "routine opiate screens do not include loperamide and loperamide-specific testing may not be available at all institutions.",
+       "quote": "Importantly, routine opiate screens do not include loperamide and loperamide-specific testing may not be available at all institutions.",
        "sha": "87f5e35967f2fae3"
       }
      ],
@@ -539,13 +580,13 @@
     },
     {
      "part": "how1",
-     "text": "A review of cardiac risks found loperamide has a half-life of 9 to 30 hours.",
+     "text": "Loperamide has a half-life of 9 to 30 hours, and the electrical disturbances it causes can persist for several days.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "lammoglia_2022",
        "where": "Abstract",
-       "quote": "Thus, the aim of this study was to perform an integrative review of the available evidence in the recent literature on the cardiac risks of acute and chronic use of loperamide.",
+       "quote": "the aim of this study was to perform an integrative review of the available evidence in the recent literature on the cardiac risks of acute and chronic use of loperamide.",
        "sha": "1d143e023e3974cc"
       },
       {
@@ -560,17 +601,33 @@
     },
     {
      "part": "how2",
-     "text": "A case report noted routine opiate screens do not include loperamide.",
+     "text": "In one 23-year-old woman, routine opiate screens were negative, and large doses can lead to higher levels and a longer half-life.",
      "rests_on": [
+      {
+       "label": "DB",
+       "ref": "cicci_2019",
+       "where": "Abstract",
+       "quote": "A 23-year-old woman was found to be in pulseless ventricular fibrillation with a QTc of 554 ms and received multiple defibrillations and IV lidocaine. Her toxicology studies were negative.",
+       "sha": "0003478aad5c5a18"
+      },
+      {
+       "label": "F2",
+       "ref": "cicci_2019",
+       "where": "Discussion",
+       "quote": "Importantly, routine opiate screens do not include loperamide and loperamide-specific testing may not be available at all institutions.",
+       "sha": "87f5e35967f2fae3"
+      },
       {
        "label": "F3",
        "ref": "cicci_2019",
        "where": "Discussion",
-       "quote": "routine opiate screens do not include loperamide and loperamide-specific testing may not be available at all institutions.",
+       "quote": "Additionally, large doses may lead to higher levels and a significantly prolonged half-life.",
        "sha": "87f5e35967f2fae3"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "First clause not supported: passages do not state that routine opiate screens were negative in the 23‑year‑old woman case."
     }
    ]
   },
@@ -580,7 +637,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Loperamide can stay in the body for several days due to its cardiac effects, and routine drug tests may not find it.",
+     "text": "No, routine opiate screens do not find loperamide. Its half-life is 9 to 30 hours, meaning half leaves the body in that time.",
      "rests_on": [
       {
        "label": "F1",
@@ -590,40 +647,42 @@
        "sha": "499fe2fbb0a8c27b"
       },
       {
-       "label": "F3",
+       "label": "F2",
        "ref": "cicci_2019",
        "where": "Discussion",
-       "quote": "routine opiate screens do not include loperamide and loperamide-specific testing may not be available at all institutions.",
+       "quote": "Importantly, routine opiate screens do not include loperamide and loperamide-specific testing may not be available at all institutions.",
        "sha": "87f5e35967f2fae3"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passages say loperamide’s half-life is 9 to 30 hours and that cardiac electrical disturbances can persist for several days; they do not say the drug stays in the body for several days. This also repeats the editor’s warned-against confu"
+     "said": "Adds explanatory clause \"meaning half leaves the body in that time\" which is not stated in the passages."
     },
     {
      "part": "but",
-     "text": "Loperamide cannot be detected by routine opiate screens, and specific testing may not be available at all institutions.",
+     "text": "Loperamide-specific testing may not be available at all institutions, so a negative routine test does not rule it out.",
      "rests_on": [
       {
-       "label": "L1",
+       "label": "L2",
        "ref": "cicci_2019",
        "where": "Discussion",
-       "quote": "routine opiate screens do not include loperamide and loperamide-specific testing may not be available at all institutions.",
+       "quote": "Importantly, routine opiate screens do not include loperamide and loperamide-specific testing may not be available at all institutions.",
        "sha": "87f5e35967f2fae3"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The causal link \"so a negative routine test does not rule it out\" is inferred, not explicitly stated in the passages."
     },
     {
      "part": "how1",
-     "text": "A review of cardiac risks found loperamide's half-life is 9 to 30 hours.",
+     "text": "Loperamide has a half-life of 9 to 30 hours, and electrical disturbances it causes can persist for several days.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "lammoglia_2022",
        "where": "Abstract",
-       "quote": "Thus, the aim of this study was to perform an integrative review of the available evidence in the recent literature on the cardiac risks of acute and chronic use of loperamide.",
+       "quote": "the aim of this study was to perform an integrative review of the available evidence in the recent literature on the cardiac risks of acute and chronic use of loperamide.",
        "sha": "1d143e023e3974cc"
       },
       {
@@ -638,21 +697,57 @@
     },
     {
      "part": "how2",
-     "text": "A case report noted routine opiate screens do not include loperamide.",
+     "text": "In one case of a 23-year-old woman, routine opiate screens were negative, and large doses can prolong the half-life.",
      "rests_on": [
+      {
+       "label": "DB",
+       "ref": "cicci_2019",
+       "where": "Abstract",
+       "quote": "A 23-year-old woman was found to be in pulseless ventricular fibrillation with a QTc of 554 ms and received multiple defibrillations and IV lidocaine. Her toxicology studies were negative.",
+       "sha": "0003478aad5c5a18"
+      },
+      {
+       "label": "F2",
+       "ref": "cicci_2019",
+       "where": "Discussion",
+       "quote": "Importantly, routine opiate screens do not include loperamide and loperamide-specific testing may not be available at all institutions.",
+       "sha": "87f5e35967f2fae3"
+      },
       {
        "label": "F3",
        "ref": "cicci_2019",
        "where": "Discussion",
-       "quote": "routine opiate screens do not include loperamide and loperamide-specific testing may not be available at all institutions.",
+       "quote": "Additionally, large doses may lead to higher levels and a significantly prolonged half-life.",
        "sha": "87f5e35967f2fae3"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "Passages report toxicology studies were negative, but do not explicitly say routine opiate screens were negative; the sentence infers this."
     }
    ]
   }
  ],
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    false,
+    "A half-life is not how long a drug stays: say what it is in plain words, and give how long it can be found only where a source says so."
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    true,
+    ""
+   ],
+   "how2": [
+    false,
+    "A half-life is not how long a drug stays: say what it is in plain words, and give how long it can be found only where a source says so."
+   ]
+  }
+ },
  "place": {
   "home": "new:Loperamide",
   "also": [],

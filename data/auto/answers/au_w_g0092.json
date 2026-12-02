@@ -15,7 +15,7 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-23",
+  "on": "2026-12-02",
   "models": {
    "reader": "gemini:gemini-3.5-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
@@ -25,27 +25,34 @@
    "also2": "gemini:gemini-3.6-flash",
    "team": "team I",
    "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
    "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "45204328220",
-  "read_seconds": 100,
+  "run": "46875465956",
+  "read_by": {
+   "gemini-3.5-flash-lite": 4,
+   "gpt-oss-20b": 1
+  },
+  "read_seconds": 19,
   "from": {
    "papers": 1,
    "summaries": 0,
-   "official": 0
+   "official": 1
   },
   "neurons": 0.0,
-  "seconds": 169
+  "seconds": 87
  },
- "status": "none",
- "why": "the second reader did not accept the answer",
+ "status": "published",
+ "why": "passed every gate",
  "gates": {
-  "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "1 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 official page(s), 0 paper(s) read in summary only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.98, but 0.06, how1 0.01, how2 0.99",
-  "check": "short: NOT accepted: the word it opens with (“Yes”) is not the answer the passages bear out: The passages only report that loperamide has been used for recreational effects, which is less certain than a definitive 'Yes' that it gets you high; thus the opening w; but: NOT accepted: The passage does not state that the review summarizes reports rather than testing the drug in people.; how1: NOT accepted: The abstract passage does not mention loperamide, so the claim that the review included loperamide is not supported by the given text.; how2: accepted",
-  "rules": "broken at try 2: short: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
+  "read": "3 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 6 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes, loperamide has been reported as being used to achieve recreational effects.”: the word it opens with (“Yes”) is not the answer the passages bear out: The passages only report that loperamide has been used for recreational effects, which is less certain than a definitive 'Yes' ",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how2: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how2: it repeats 11 words of the short answer (“can cause serious heart problems including a fast or”): each line of How adds some)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.88, but 0.83, how1 0.99",
+  "but": "the writer's But was not accepted (it is about something else than the short answer): the code wrote the But itself, from what this answer rests on",
+  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash",
+  "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
   {
@@ -86,10 +93,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-23",
+     "verified_on": "2026-12-02",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-23"
+      "checked_on": "2026-12-02"
      }
     },
     "volume": "8",
@@ -112,25 +119,171 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "This paper provides a systematic review of the topic, focusing on a range of medications which have emerged as being used recreationally, either on their own or in combination with NPS.",
-    "text": "a systematic review focusing on a range of medications emerging as used recreationally"
+    "text": "a systematic review focusing on a range of medications which have emerged as being used recreationally"
    },
    "findings": [
     {
      "passage": 13,
      "where": "3. Results › 3.5. Over-The-Counter (OTC) Medicines—Loperamide",
      "quote": "Over previous years, the OTC antidiarrhoeal medicine loperamide has increasingly been reported as being diverted and used to achieve recreational effects.",
-     "text": "Over previous years, the over-the-counter antidiarrhoeal medicine loperamide has increasingly been reported as being diverted and used to achieve recreational effects.",
-     "id": "F1",
+     "text": "Over previous years, the OTC antidiarrhoeal medicine loperamide has increasingly been reported as being diverted and used to achieve recreational effects.",
+     "id": "F2",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 13,
+     "where": "3. Results › 3.5. Over-The-Counter (OTC) Medicines—Loperamide",
+     "quote": "The EU introduced a strong legal framework for the licensing, manufacturing and distribution of medicines, but no measures have been taken so far for the distribution of OTC drugs, and it is hence, difficult to quantify their actual misuse and abuse.",
+     "text": "Because no measures have been taken so far for the distribution of OTC drugs under the EU legal framework, it is difficult to quantify their actual misuse and abuse.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
+   "tag": "B"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "nhs_about-loperamide",
+    "type": "webpage",
+    "title": "About loperamide Brand name: Imodium",
+    "author": [
+     {
+      "literal": "NHS"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       8,
+       24
+      ]
+     ]
+    },
+    "URL": "https://www.nhs.uk/medicines/loperamide/about-loperamide/",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       2
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-02"
+    }
+   },
+   "title": "About loperamide Brand name: Imodium",
+   "year": 2026,
+   "kind": "official",
+   "people": true,
+   "near": 0.67,
+   "name": "NHS",
+   "short": "the NHS",
+   "tier": 1,
+   "address": "https://www.nhs.uk/medicines/loperamide/about-loperamide/",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 3,
+     "where": "Key facts",
+     "quote": "Too much loperamide can cause serious heart problems (including a fast or irregular heartbeat).",
+     "text": "Too much loperamide can cause serious heart problems, including a fast or irregular heartbeat.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [],
-   "tag": "A"
+   "tag": "C"
   }
  ],
- "parts": [],
+ "parts": [
+  {
+   "part": "short",
+   "text": "Yes, loperamide has been reported as being used to achieve recreational effects. Too much can cause serious heart problems, including a fast or irregular heartbeat.",
+   "uses": [
+    "F2",
+    "F3"
+   ],
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "schifano_2018",
+     "where": "3. Results › 3.5. Over-The-Counter (OTC) Medicines—Loperamide",
+     "quote": "Over previous years, the OTC antidiarrhoeal medicine loperamide has increasingly been reported as being diverted and used to achieve recreational effects.",
+     "sha": "85474b04b7316959"
+    },
+    {
+     "label": "F3",
+     "ref": "nhs_about-loperamide",
+     "where": "Key facts",
+     "quote": "Too much loperamide can cause serious heart problems (including a fast or irregular heartbeat).",
+     "sha": "79e7e427f738280a"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "This rests on 1 review and 1 official page.",
+   "uses": [
+    "DB",
+    "F3"
+   ],
+   "fixed": true,
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "schifano_2018",
+     "where": "Abstract",
+     "quote": "This paper provides a systematic review of the topic, focusing on a range of medications which have emerged as being used recreationally, either on their own or in combination with NPS.",
+     "sha": "ba31917cc3ba57a4"
+    },
+    {
+     "label": "F3",
+     "ref": "nhs_about-loperamide",
+     "where": "Key facts",
+     "quote": "Too much loperamide can cause serious heart problems (including a fast or irregular heartbeat).",
+     "sha": "79e7e427f738280a"
+    }
+   ]
+  },
+  {
+   "part": "how1",
+   "text": "Loperamide, an over-the-counter antidiarrhoeal medicine, has increasingly been reported as being diverted and used to achieve recreational effects.",
+   "uses": [
+    "DB",
+    "F2"
+   ],
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "schifano_2018",
+     "where": "Abstract",
+     "quote": "This paper provides a systematic review of the topic, focusing on a range of medications which have emerged as being used recreationally, either on their own or in combination with NPS.",
+     "sha": "ba31917cc3ba57a4"
+    },
+    {
+     "label": "F2",
+     "ref": "schifano_2018",
+     "where": "3. Results › 3.5. Over-The-Counter (OTC) Medicines—Loperamide",
+     "quote": "Over previous years, the OTC antidiarrhoeal medicine loperamide has increasingly been reported as being diverted and used to achieve recreational effects.",
+     "sha": "85474b04b7316959"
+    }
+   ],
+   "quote": "medicine loperamide has increasingly been reported as being diverted and used to achieve recreational effects",
+   "quote_ref": "schifano_2018"
+  }
+ ],
  "complete": false,
- "missing": "Risks",
+ "missing": "a paper that stands nearer the question could not be read",
  "wanted": [
   {
    "doi": "10.1016/0002-9343(90)90269-j",
@@ -163,6 +316,14 @@
    "why": "no source that can be read gave a finding for this question (3 source(s) could not be fetched just now, 3 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-23",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -171,8 +332,39 @@
    "read": "full",
    "kind": "review",
    "at": "10.2147/jpr.s196927",
-   "kept": 0,
-   "thrown": []
+   "kept": 1,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Oral loperamide has a bioavailability of only about 0.3%, meaning very little drug reaches systemic circulation.",
+     "quote": "After oral intake, loperamide is well absorbed from the gastrointestinal tract and is almost completely extracted and metabolized by cytochrome P450 (particularly CYP3A4) in the liver. As a result, th",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "finding",
+     "text": "Loperamide is actively pumped out of the central nervous system, so it does not readily cross the blood–brain barrier.",
+     "quote": "Although loperamide is highly lipophilic, the efflux membrane transporter in the blood–brain barrier, P-glycoprotein, actively extrudes loperamide from the CNS.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "finding",
+     "text": "Topical loperamide 5% cream provides pain relief for approximately 2.5 hours per application.",
+     "quote": "The pain-reducing effect lasted for about 2.5 hrs following each application.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "The evidence is limited to a single case report and may not generalize to other patients.",
+     "quote": "The authors feel that to the best of our knowledge, we have described the first case of LNP treated successfully with topical loperamide 5% cream as a single agent.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The study did not include a placebo-controlled comparison, so placebo effects cannot be ruled out.",
+     "quote": "When testing the effect in naïve patients with topical analgesics, SIBRET with placebo cream is preferable to rule out initial placebo responders.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Abuse of Prescription Drugs in the Context of Novel Psychoactive Substances (NPS): A Systematic Review",
@@ -180,99 +372,115 @@
    "kind": "review",
    "at": "10.3390/brainsci8040073",
    "kept": 1,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "In the 2 to 16 mg daily dosage, loperamide is considered safe and devoid of misuse abuse potential because of its rapid metabolism and poor blood-brain barrier penetration.",
+     "quote": "In the 2–16 mg daily dosage, loperamide is considered safe and devoid of misuse abuse potential because of its rapid metabolism and poor blood–brain barrier (BBB) penetration.",
+     "why": "it holds an amount or a time between uses"
+    }
+   ]
+  },
+  {
+   "title": "How and when to take loperamide Brand name: Imodium",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.nhs.uk/medicines/loperamide/how-and-when-to-take-loperamide/",
+   "kept": 0,
    "thrown": []
   },
   {
-   "title": "Risk of Cardiac Lesion with Chronic and Acute Use of Loperamide-An Integrative Review",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3390/jcdd9120431",
+   "title": "Who can and cannot take loperamide Brand name: Imodium",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.nhs.uk/medicines/loperamide/who-can-and-cannot-take-loperamide/",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
+  },
+  {
+   "title": "About loperamide Brand name: Imodium",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.nhs.uk/medicines/loperamide/about-loperamide/",
+   "kept": 1,
+   "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "F1"
+   "F2",
+   "F3"
   ],
   "direct": "Yes",
-  "but": [],
+  "but": [
+   "L1"
+  ],
   "how": [
    [
-    "DA",
-    "F1"
+    "DB",
+    "F2"
+   ],
+   [
+    "F3"
    ]
   ],
-  "unanswered": "Risks"
- },
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.9784,
-   "but": 0.0643,
-   "how1": 0.0098,
-   "how2": 0.9864
-  },
-  "scores_quotes_alone": {
-   "short": 0.9729,
-   "but": 0.0155,
-   "how1": 0.0054,
-   "how2": 0.9842
-  }
+  "unanswered": "other health risks"
  },
  "tries": [
   {
    "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Yes, loperamide has increasingly been reported as being diverted and used to achieve recreational effects.",
+     "text": "Yes, loperamide has been reported as being used to achieve recreational effects. Too much can cause serious heart problems, including a fast or irregular heartbeat.",
      "rests_on": [
       {
-       "label": "F1",
+       "label": "F2",
        "ref": "schifano_2018",
        "where": "3. Results › 3.5. Over-The-Counter (OTC) Medicines—Loperamide",
        "quote": "Over previous years, the OTC antidiarrhoeal medicine loperamide has increasingly been reported as being diverted and used to achieve recreational effects.",
        "sha": "85474b04b7316959"
+      },
+      {
+       "label": "F3",
+       "ref": "nhs_about-loperamide",
+       "where": "Key facts",
+       "quote": "Too much loperamide can cause serious heart problems (including a fast or irregular heartbeat).",
+       "sha": "79e7e427f738280a"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: Passages show loperamide is used recreationally, but they do not provide information on the risks; therefore a simple “Yes” does not fairly answer the full question ask"
+     "ok": true
     },
     {
      "part": "but",
-     "text": "This is a systematic review of reports, not a study that tested if it works or how risky it is.",
+     "text": "It is difficult to quantify how often people use loperamide recreationally because no measures have been taken for its distribution.",
      "rests_on": [
       {
-       "label": "DA",
+       "label": "L1",
        "ref": "schifano_2018",
-       "where": "Abstract",
-       "quote": "This paper provides a systematic review of the topic, focusing on a range of medications which have emerged as being used recreationally, either on their own or in combination with NPS.",
-       "sha": "ba31917cc3ba57a4"
+       "where": "3. Results › 3.5. Over-The-Counter (OTC) Medicines—Loperamide",
+       "quote": "The EU introduced a strong legal framework for the licensing, manufacturing and distribution of medicines, but no measures have been taken so far for the distribution of OTC drugs, and it is hence, difficult to quantify their actual misuse and abuse.",
+       "sha": "85474b04b7316959"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passage does not state that the paper is not a study testing efficacy or risk; it only describes it as a systematic review."
+     "by": "a rule",
+     "said": "a rule: it says “often”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so"
     },
     {
      "part": "how1",
-     "text": "A 2018 systematic review looked at medications used recreationally. It says loperamide is increasingly reported for recreational use.",
+     "text": "Loperamide, an over-the-counter antidiarrhoeal medicine, has increasingly been reported as being diverted and used to achieve recreational effects.",
      "rests_on": [
       {
-       "label": "DA",
+       "label": "DB",
        "ref": "schifano_2018",
        "where": "Abstract",
        "quote": "This paper provides a systematic review of the topic, focusing on a range of medications which have emerged as being used recreationally, either on their own or in combination with NPS.",
        "sha": "ba31917cc3ba57a4"
       },
       {
-       "label": "F1",
+       "label": "F2",
        "ref": "schifano_2018",
        "where": "3. Results › 3.5. Over-The-Counter (OTC) Medicines—Loperamide",
        "quote": "Over previous years, the OTC antidiarrhoeal medicine loperamide has increasingly been reported as being diverted and used to achieve recreational effects.",
@@ -280,6 +488,22 @@
       }
      ],
      "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Too much loperamide can cause serious heart problems, including a fast or irregular heartbeat.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "nhs_about-loperamide",
+       "where": "Key facts",
+       "quote": "Too much loperamide can cause serious heart problems (including a fast or irregular heartbeat).",
+       "sha": "79e7e427f738280a"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 11 words of the short answer (“can cause serious heart problems including a fast or”): each line of How adds somethin"
     }
    ]
   },
@@ -289,126 +513,72 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, loperamide is used to get high. The sources do not say what the risks are.",
+     "text": "Yes, loperamide has been reported as being used to achieve recreational effects. Too much can cause serious heart problems, including a fast or irregular heartbeat.",
      "rests_on": [
       {
-       "label": "F1",
+       "label": "F2",
        "ref": "schifano_2018",
        "where": "3. Results › 3.5. Over-The-Counter (OTC) Medicines—Loperamide",
        "quote": "Over previous years, the OTC antidiarrhoeal medicine loperamide has increasingly been reported as being diverted and used to achieve recreational effects.",
+       "sha": "85474b04b7316959"
+      },
+      {
+       "label": "F3",
+       "ref": "nhs_about-loperamide",
+       "where": "Key facts",
+       "quote": "Too much loperamide can cause serious heart problems (including a fast or irregular heartbeat).",
+       "sha": "79e7e427f738280a"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "It is difficult to quantify actual misuse because no measures have been taken for the distribution of over-the-counter drugs.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "schifano_2018",
+       "where": "3. Results › 3.5. Over-The-Counter (OTC) Medicines—Loperamide",
+       "quote": "The EU introduced a strong legal framework for the licensing, manufacturing and distribution of medicines, but no measures have been taken so far for the distribution of OTC drugs, and it is hence, difficult to quantify their actual misuse and abuse.",
        "sha": "85474b04b7316959"
       }
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
-    },
-    {
-     "part": "but",
-     "text": "This is a systematic review, not a study that tested the drug in people.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "schifano_2018",
-       "where": "Abstract",
-       "quote": "This paper provides a systematic review of the topic, focusing on a range of medications which have emerged as being used recreationally, either on their own or in combination with NPS.",
-       "sha": "ba31917cc3ba57a4"
-      }
-     ],
-     "ok": true
+     "said": "a rule: words that are not person-first (“misuse”)"
     },
     {
      "part": "how1",
-     "text": "A 2018 systematic review looked at medications used recreationally.",
+     "text": "Loperamide is an over-the-counter antidiarrhoeal medicine that has increasingly been diverted for recreational use.",
      "rests_on": [
       {
-       "label": "DA",
+       "label": "DB",
        "ref": "schifano_2018",
        "where": "Abstract",
        "quote": "This paper provides a systematic review of the topic, focusing on a range of medications which have emerged as being used recreationally, either on their own or in combination with NPS.",
        "sha": "ba31917cc3ba57a4"
+      },
+      {
+       "label": "F2",
+       "ref": "schifano_2018",
+       "where": "3. Results › 3.5. Over-The-Counter (OTC) Medicines—Loperamide",
+       "quote": "Over previous years, the OTC antidiarrhoeal medicine loperamide has increasingly been reported as being diverted and used to achieve recreational effects.",
+       "sha": "85474b04b7316959"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "It says loperamide is increasingly reported as being used to achieve recreational effects.",
+     "text": "Taking too much loperamide can lead to a fast or irregular heartbeat.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "schifano_2018",
-       "where": "3. Results › 3.5. Over-The-Counter (OTC) Medicines—Loperamide",
-       "quote": "Over previous years, the OTC antidiarrhoeal medicine loperamide has increasingly been reported as being diverted and used to achieve recreational effects.",
-       "sha": "85474b04b7316959"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes, loperamide has been reported as being used to achieve recreational effects.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "schifano_2018",
-       "where": "3. Results › 3.5. Over-The-Counter (OTC) Medicines—Loperamide",
-       "quote": "Over previous years, the OTC antidiarrhoeal medicine loperamide has increasingly been reported as being diverted and used to achieve recreational effects.",
-       "sha": "85474b04b7316959"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The passages only report that loperamide has been used for recreational effects, which is less certain than a definitive 'Yes' that it gets you high; thus the opening w"
-    },
-    {
-     "part": "but",
-     "text": "This is a systematic review, so it summarizes reports rather than testing the drug in people.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "schifano_2018",
-       "where": "Abstract",
-       "quote": "This paper provides a systematic review of the topic, focusing on a range of medications which have emerged as being used recreationally, either on their own or in combination with NPS.",
-       "sha": "ba31917cc3ba57a4"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage does not state that the review summarizes reports rather than testing the drug in people."
-    },
-    {
-     "part": "how1",
-     "text": "A 2018 systematic review looked at medications used recreationally, including loperamide.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "schifano_2018",
-       "where": "Abstract",
-       "quote": "This paper provides a systematic review of the topic, focusing on a range of medications which have emerged as being used recreationally, either on their own or in combination with NPS.",
-       "sha": "ba31917cc3ba57a4"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The abstract passage does not mention loperamide, so the claim that the review included loperamide is not supported by the given text."
-    },
-    {
-     "part": "how2",
-     "text": "It found loperamide is increasingly reported as being diverted for recreational use.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "schifano_2018",
-       "where": "3. Results › 3.5. Over-The-Counter (OTC) Medicines—Loperamide",
-       "quote": "Over previous years, the OTC antidiarrhoeal medicine loperamide has increasingly been reported as being diverted and used to achieve recreational effects.",
-       "sha": "85474b04b7316959"
+       "label": "F3",
+       "ref": "nhs_about-loperamide",
+       "where": "Key facts",
+       "quote": "Too much loperamide can cause serious heart problems (including a fast or irregular heartbeat).",
+       "sha": "79e7e427f738280a"
       }
      ],
      "ok": true
@@ -419,21 +589,56 @@
  "dropped": [
   {
    "try": 3,
-   "part": "how1",
-   "text": "A 2018 systematic review looked at medications used recreationally, including loperamide.",
+   "part": "how2",
+   "text": "Too much loperamide can cause serious heart problems, including a fast or irregular heartbeat.",
    "rests_on": [
     {
-     "label": "DA",
+     "label": "F3",
+     "ref": "nhs_about-loperamide",
+     "where": "Key facts",
+     "quote": "Too much loperamide can cause serious heart problems (including a fast or irregular heartbeat).",
+     "sha": "79e7e427f738280a"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 11 words of the short answer (“can cause serious heart problems including a fast or”): each line of How adds somethin"
+  },
+  {
+   "try": 3,
+   "part": "but",
+   "text": "It is difficult to quantify how many people use loperamide recreationally because no measures have been taken for its distribution.",
+   "rests_on": [
+    {
+     "label": "L1",
      "ref": "schifano_2018",
-     "where": "Abstract",
-     "quote": "This paper provides a systematic review of the topic, focusing on a range of medications which have emerged as being used recreationally, either on their own or in combination with NPS.",
-     "sha": "ba31917cc3ba57a4"
+     "where": "3. Results › 3.5. Over-The-Counter (OTC) Medicines—Loperamide",
+     "quote": "The EU introduced a strong legal framework for the licensing, manufacturing and distribution of medicines, but no measures have been taken so far for the distribution of OTC drugs, and it is hence, difficult to quantify their actual misuse and abuse.",
+     "sha": "85474b04b7316959"
     }
    ],
    "by": "the second reader",
-   "said": "The abstract passage does not mention loperamide, so the claim that the review included loperamide is not supported by the given text."
+   "said": "it is about something else than the short answer"
   }
  ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.8756,
+   "but": 0.835,
+   "how1": 0.9864
+  },
+  "scores_quotes_alone": {
+   "short": 0.8634,
+   "but": 0.0062,
+   "how1": 0.9577
+  }
+ },
+ "with_checked": {
+  "differs": [],
+  "same": []
+ },
  "place": {
   "home": "new:Loperamide",
   "also": [],
