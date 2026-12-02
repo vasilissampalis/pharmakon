@@ -15,19 +15,25 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-24",
+  "on": "2026-12-02",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
+   "reader": "gemini:gemini-3.5-flash-lite",
    "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "gemini:gemini-3.5-flash-lite",
+   "checker": "groq:openai/gpt-oss-120b",
    "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.1-flash-lite",
-   "team": "team Z",
-   "reader_2": "gemini:gemini-3.1-flash-lite",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also1_else": "gemini:gemma-4-31b-it"
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team K",
+   "reader_2": "gemini:gemini-3.5-flash-lite",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "45363966092",
+  "run": "46889695887",
+  "read_by": {
+   "gemini-3.5-flash-lite": 4,
+   "gemini-3.1-flash-lite": 3
+  },
   "read_seconds": 100,
   "from": {
    "papers": 0,
@@ -38,10 +44,11 @@
   "seconds": 100
  },
  "status": "none",
- "why": "no source that can be read gave a finding for this question (4 source(s) could not be fetched just now, 4 of them for want of time: tried again in the next run)",
+ "why": "no source that can be read gave a finding for this question (6 source(s) could not be fetched just now, 4 of them for want of time: tried again in the next run)",
  "gates": {
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
   "time": "4 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)"
  },
  "sources": [],
  "parts": [],
@@ -79,6 +86,14 @@
    "why": "no source that can be read gave a finding for this question (6 source(s) could not be fetched just now, 3 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-24",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question (4 source(s) could not be fetched just now, 4 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -88,8 +103,7 @@
    "kind": "review",
    "at": "10.1007/s00702-025-03017-8",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
   },
   {
    "title": "Memantine in neurological disorders - schizophrenia and depression",
@@ -97,8 +111,7 @@
    "kind": "review",
    "at": "10.1007/s00109-020-01982-z",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
   },
   {
    "title": "Memantine for the Treatment of Dementia: A Review on its Current and Future Applications",
@@ -106,8 +119,7 @@
    "kind": "review",
    "at": "10.3233/jad-170672",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
   },
   {
    "title": "Predictors of discontinuation, efficacy, and safety of memantine treatment for Alzheimer's disease: meta-analysis and meta-regression of 18 randomized clinical trials involving 5004 patients",
@@ -115,8 +127,92 @@
    "kind": "review",
    "at": "10.1186/s12877-018-0857-5",
    "kept": 0,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The study notes that adverse events may be underreported by patients with Alzheimer's disease, and that the low number of patients and short trial duration may have prevented the detection of differen",
+     "quote": "It could be argued that patients with AD may underreport AE, leading to an overestimation of memantine safety. In addition, differences in the incidence of SAE could be not detected. This was probably",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
+  },
+  {
+   "title": "Memantine-Assisted Treatment of N-Methyl-D-Aspartate Receptor Antibody Encephalitis: A Mini Review",
+   "read": "full",
+   "kind": "review",
+   "at": "10.2147/ndt.s457591",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Basic information about memantine and its treatment of Alzheimer's disease and other clinical applications",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1002/ibra.12098",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Update on the use of memantine in Alzheimer's disease",
+   "read": "full",
+   "kind": "other",
+   "at": "10.2147/ndt.s4048",
+   "kept": 0,
+   "thrown": [],
+   "fault": "its full text could not be fetched (HTTPError)"
+  },
+  {
+   "title": "Memantine in the Prevention of Radiation-Induced Brain Damage: A Narrative Review",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3390/cancers14112736",
+   "kept": 0,
+   "thrown": [],
+   "fault": "its full text could not be fetched (HTTPError)"
+  },
+  {
+   "title": "Memantine monotherapy for Alzheimer's disease: a systematic review and meta-analysis",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1371/journal.pone.0123289",
+   "kept": 0,
    "thrown": [],
    "fault": "it was not read: the time this run has for reading was over"
+  },
+  {
+   "title": "Effect of memantine combined with citalopram on cognition of BPSD and moderate Alzheimer's disease: A clinical trial",
+   "read": "full",
+   "kind": "other",
+   "at": "10.3892/etm.2018.7124",
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
+  },
+  {
+   "title": "Role of memantine in adult migraine: a systematic review and network meta-analysis to compare memantine with existing migraine preventive medications",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3389/fphar.2024.1496621",
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
+  },
+  {
+   "title": "Synthesis and comparison of the meta-analyses evaluating the efficacy of memantine in moderate to severe stages of Alzheimer's disease",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1007/s40263-013-0074-x",
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
+  },
+  {
+   "title": "Memantine",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.nhs.uk/medicines/memantine/",
+   "kept": 0,
+   "thrown": []
   }
  ],
  "soft": "a source could not be fetched",
