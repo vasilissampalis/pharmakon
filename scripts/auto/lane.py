@@ -112,6 +112,8 @@ QUESTION_SECONDS = 420  # what one question may take in all: past it no model is
                         # not what an answer takes: with the fast models about two minutes; where only Google's slower ones have room, four to six. On the clock a strong
                         # further reader with 20 calls a day is waited for 80 seconds, not 170: one that does not answer is "could not be asked", as before.)
 BEGIN_WITH = 240        # a question is begun only where the pass still has this many seconds
+AGAIN_WITH = 180        # (2 December 2026, decision 60) a question a person waits for whose answer did not pass is tried again AT ONCE by another team only where this many
+                        # seconds of its seven minutes are left (in the run that answered his ketamine question: 80 seconds the first try, 159 the second)
 PASSAGE_CHARS = 1400    # a passage is shown up to this length
 TODAY = datetime.date.today().isoformat()
 
@@ -2549,6 +2551,15 @@ def turn_of(w, done):
     return None
 
 
+def again_at_once(w, rec, done, left):
+    """(2 December 2026, decision 60; the senior author, 13:38 Athens: "it has been like this '... A first try did not pass the checks. Writing again.' for seven
+    minutes!!!!") Is a question a person waits for, whose answer did not pass, tried again AT ONCE by another team, in the same pass? Only where the day's rule
+    already gives it a second try by another team (turn 2.5: no try is added, it only comes sooner), the fault was the answer's (a fault of the moment has its
+    own way back), and at least AGAIN_WITH seconds of its seven minutes are left (left). Until now that second try waited for the run's second pass, behind the
+    system's own steps: 3.5 minutes between his question's two tries on 2 December, three of them the teachers'."""
+    return rec.get("status") == "none" and not rec.get("soft") and rec.get("for") != "again" and turn_of(w, done) == 2.5 and left >= AGAIN_WITH
+
+
 def changed_since(w, s):
     """(1 December 2026) Has anything changed since the question's last try that could change its outcome: the teams' models, or people asking it again? A try
     recorded before this rule (no "tried_models") counts as changed once."""
@@ -2843,11 +2854,15 @@ def run(ids=None, limit=3, again=False, chat=None, enc=None, only_team=None, tri
                                      "tries": int(was.get("tries") or 0) + 1, "n": (int(was.get("n") or 1) if same_day else 0) + 1, "teams": ((was.get("teams") or []) if same_day else []) + ([models.get("team")] if models.get("team") else []), "had": found_now(w), "had_key": sources_key(w), "tried_models": models_mark(), "tried_asked": int(w.get("asked") or 0)}, **more)
         json.dump(st, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     cut = 0
-    for w in order[:limit]:
+    # (2 December 2026, decision 60) a queue, not a list: a question a person waits for whose answer did not pass comes straight back, once, for another team
+    # (again_at_once), with what is left of its own seven minutes (again_now: the end of its clock)
+    work, again_now, tried_now = list(order[:limit]), {}, set()
+    while work:
+        w = work.pop(0); retry = again_now.pop(w["id"], None)
         gone_by = (datetime.datetime.now() - began).total_seconds()
-        if minutes and begun and 60 * minutes - gone_by < BEGIN_WITH: print(f"lane: {minutes} minutes are nearly over: the rest waits for the next run"); break      # (lane 19) a run is short, so that what it wrote is published soon
-        # the clock for this question: what one question may take, and never much past the end of the pass
-        if real: llm.STOP_AT = P.STOP_AT = time.time() + (min(QUESTION_SECONDS, max(BEGIN_WITH, 60 * minutes - gone_by + 30)) if minutes else QUESTION_SECONDS)
+        if minutes and begun and not retry and 60 * minutes - gone_by < BEGIN_WITH: print(f"lane: {minutes} minutes are nearly over: the rest waits for the next run"); break      # (lane 19) a run is short, so that what it wrote is published soon
+        # the clock for this question: what one question may take, and never much past the end of the pass (a question tried again at once keeps its own)
+        if real: llm.STOP_AT = P.STOP_AT = retry or time.time() + (min(QUESTION_SECONDS, max(BEGIN_WITH, 60 * minutes - gone_by + 30)) if minutes else QUESTION_SECONDS)
         if real: llm.GIVE_WAY = give_way if (give_way and not urgent(w, by_id)) else None; llm._gave[:] = [time.time(), False]      # one of the system's own gives way in the middle too (asked every 25 seconds)
         begun += 1
         llm.FOR = "visitor" if w.get("from") == "a question visitors sent" else "list"      # (21 November 2026) whose money at Groq it may spend, before its team is chosen (data/auto/lane/pay.json)
@@ -2936,6 +2951,10 @@ def run(ids=None, limit=3, again=False, chat=None, enc=None, only_team=None, tri
         made.append(rec)
         f = rec["made"].get("from") or {}
         print(f"lane: {w['id']} {w['q'][:56]!r}: {rec['status']} ({rec['why']}); {f.get('papers', 0)} papers, {f.get('official', 0)} official pages, {f.get('summaries', 0)} summaries; {rec['made'].get('neurons', 0)} neurons; {rec['made'].get('seconds', 0)} seconds, {rec['made'].get('read_seconds', 0)} of them reading" + (f" ({', '.join(f'{m} {k}' for m, k in rec['made']['read_by'].items())})" if rec["made"].get("read_by") else ""))
+        # (2 December 2026, decision 60) a person waits for it: its second try of the day comes now, by another team, not after the system's own steps
+        if real and only_sent and w["id"] not in tried_now and again_at_once(w, rec, st["items"], (llm.STOP_AT or 0) - time.time()):
+            tried_now.add(w["id"]); again_now[w["id"]] = llm.STOP_AT; work.insert(0, w)
+            print(f"lane: {w['id']}: tried again at once by another team ({int(llm.STOP_AT - time.time())} seconds of its seven minutes left)")
     llm.STOP_AT = P.STOP_AT = None; llm.GIVE_WAY = None
     json.dump({"_note": "Papers the machine lane wants and cannot read (their full text is not open), with the questions they are wanted for. References from Crossref, made by scripts/build_references.py. For the senior author's list of papers to save.",
                "made_on": TODAY, "papers": wanted_list()}, open(WANTED, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -3766,6 +3785,12 @@ def selftest():
     assert turn_of(sent, S(status="waiting", **{"for": "again"})) == 0.5 and turn_of(sent, S(status="waiting", **{"for": "editor"})) is None and turn_of(sent, S(status="waiting", **{"for": "editor"}, lane=LANE - 1)) is None
     assert turn_of(sent, S(status="none", why="the second reader did not accept the answer")) == 2.5 and turn_of(sent, S(status="none", why="x", n=2)) is None      # the same day, by another team: two tries for a question a person sent
     assert turn_of(own_q, S(status="none", why="x")) is None                                                                                                                                              # one for the system's own
+    # (2 December 2026, decision 60) a question a person waits for whose answer did not pass: its second try of the day comes AT ONCE, by another team, within its seven minutes
+    no = {"status": "none", "why": "the second reader did not accept the answer"}
+    assert again_at_once(sent, no, S(**no), 300) and not again_at_once(sent, no, S(**no), AGAIN_WITH - 1), "time left on its clock: at once; too little: the next pass, with a clock of its own"
+    assert not again_at_once(sent, no, S(**no, n=2), 300) and not again_at_once(own_q, no, S(**no), 300), "the day's tries are the same as before: none is added"
+    assert not again_at_once(sent, dict(no, soft="a fault of the network"), S(**no, soft="a fault of the network"), 300) and not again_at_once(sent, {"status": "published"}, S(status="published"), 300), "a fault of the moment has its own way back; an answer that passed is not written again"
+    assert not again_at_once(sent, {"status": "none", "why": "no source that can be read gave a finding"}, S(status="none", why="no source that can be read gave a finding"), 300), "nothing to write from: another team would find the same"
     # (1 December 2026, 22:54) on another day only where something changed: the teams' models, or people asked it again since the last try
     same = dict(tried_models=models_mark(), tried_asked=0)
     assert turn_of(sent, S(status="none", why="x", last=yday, tries=3, **same)) is None and turn_of(dict(sent, asked=1), S(status="none", why="x", last=yday, tries=3, **same)) == 3 \
