@@ -2469,6 +2469,43 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
       refused it. Also: where the papers were late the page asks again up to three times over about twenty seconds, saying so, and the
       server asks no model again unless a paper is among the passages now (what was there before was written from, or found wanting,
       the first time).
+60. **Papers about the very thing asked, the second try at once, specific answers, and each source's own words (2 December 2026, 13:38 to 14:10
+    Athens; site 2.34.3, protocol 0.7.1).** His words, 13:38, of "Can you have visual hallucinations from ketamine?": the research found "is irrelevant";
+    "should we connect our ai tokens to the 'Published research on this, found just now' so that everything is relevant? can we do further hardcoding so that
+    every page that Pharmakon Insight proposes is relevant?"; "it has been like this '... A first try did not pass the checks. Writing again.' for seven
+    minutes!!!!"; 13:48, of the answer that came: "what kinds of hallucinations do users more often experience? our ai should be able to understand what
+    specifically ... the user would want to know", and of the sources' own words under it: "either give exact quotes from all sources which would be better or
+    don't give exact quotes at all if it's not all the sources"; 14:10: "do whatever is perfect, and if i can do anything you can't do then ask it from me".
+    - **Why the papers were not about his question.** The page searched "visual" AND "hallucinations" anywhere in a summary, and Europe PMC's most cited such
+      papers with ketamine in the title are reviews of ketamine for pain: their summaries say "visual analogue scale" in one sentence and "hallucinations" in
+      another. The lane's own finder ranked its twelve candidates by nearness in meaning to the question, and every one of them names ketamine: all were 0.60 to
+      0.71 near, endoscopy and pain among them, so the drug's name decided and the question's subject did not.
+    - **Where his seven minutes went (the run's own notes, 2 December, UTC).** Official pages and papers 11:29:36 to 11:31:03; the first try 80 seconds (the
+      second reader rightly refused a But that said more than its passage); then 3.5 minutes of the system's own steps (three of them Insight's teachers)
+      before the second try began at 11:36:01; it passed at 11:38:42 (159 seconds), and the page showed it after the run's last record. The second try was
+      always allowed the same day by another team (turn 2.5); it only came late.
+    - **Done.**
+      (1) How much a paper is about the question, by fixed rules from its title and summary (`findFocus`): every key word in the title; a sentence that holds
+      every key word, not as an item of a list; one key word: twice, or in the summary's second half, or once beside the title. Papers only mentioning the
+      subject are near it and left out where three are on it; the widest search (the drug and the key words anywhere, in Europe PMC's own order of relevance)
+      is asked for ten and counts; the short answer at once reads first the summary's sentences that hold every key word.
+      (2) A thing people name in two or three words is searched as papers name it, as words in a row (`FIND_PHRASES` on the page; the server takes such a key
+      word, `findWord`, and finds it as words in a row everywhere it matches key words): "heart attack" as myocardial infarction, "teeth grinding" as bruxism,
+      "visual hallucinations" as such, about thirty in all.
+      (3) A key word's other senses do not count for it (`IA_OTHER`): "sex differences" and "sexual minority" for sex; "respiratory depression" and depressants
+      for depression; attention to adverts and "focus on" for focus; "flashback" as a figure in a title; a visual analogue scale for visual.
+      (4) A model's reading of the list (`FIND_JUDGE`): [RESULT]
+      (5) The lane's finder ranks its candidates by the question's SUBJECT, the drug's names taken out ("the drug"), reads 8 papers, not 12, and leaves out those
+      no nearer than 0.30 where four or more are nearer.
+      (6) A question a person waits for whose answer did not pass is tried again AT ONCE by another team, within the same seven minutes, where the day's rule
+      already gives it that try and 180 seconds are left (`again_at_once`): no try is added, it comes about four minutes sooner.
+      (7) Specific answers: the lane's readers prefer the specifics a person asking would want next (which kinds or forms, which most common, how often, how
+      long, for whom), its planner prefers lines of How that add them, and the short answer at once is told the same.
+      (8) Each source's own words stand in the list of sources under the answer, at most 15 for each source, for every source or for none (`srcq`); the block
+      "The sources' own words", which repeated a line above it and came from one source of four, is gone; a later sentence of a short answer that says again
+      what was said is not shown (`sayOnce`). (9) The found list in the dropdown runs across the whole box (its links had been laid out as a grid with a
+      110-pixel column).
+    - **Measured.** [TRIALS]
 
 ## The machine lane: what must be true before a machine-written claim is shown
 
