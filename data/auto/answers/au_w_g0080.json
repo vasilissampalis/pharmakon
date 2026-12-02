@@ -17,36 +17,37 @@
   "methadone-buprenorphine"
  ],
  "made": {
-  "on": "2026-11-22",
+  "on": "2026-12-02",
   "models": {
    "reader": "gemini:gemini-3.5-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
    "checker": "groq:openai/gpt-oss-120b",
-   "planner": "groq:openai/gpt-oss-120b",
+   "planner": "@cf/openai/gpt-oss-120b",
    "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3-flash-preview",
+   "also2": "gemini:gemini-3.6-flash",
    "team": "team I",
    "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "also2_else": "gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "45079398839",
-  "read_seconds": 28,
+  "run": "46795775739",
+  "read_seconds": 30,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
-  "neurons": 0.0,
-  "seconds": 104
+  "neurons": 97.6,
+  "seconds": 112
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 2: a second reader did not accept short (it does not answer the question itself); but (it is about something else than the short answer). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (the word it opens with (“Yes”) is not the answer the passages bear out: The passages provide evidence that tolerance develops to methadone, but they contain no information about buprenorphine (Suboxone). Therefore answering the combined que). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
   "read": "5 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 2 official page(s), 0 paper(s) read in summary only",
-  "rules": "broken at try 3: short: words that are not person-first (“users”); how4: words that are not person-first (“users”)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.86, but 0.93, how1 0.97, how2 0.84, how3 0.78, how4 0.85",
-  "check": "not accepted at try 2: a second reader did not accept short (it does not answer the question itself); but (it is about something else than the short answer). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
+  "rules": "broken at try 3: short: words that are not person-first (“users”); how2: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how2: it repeats 10 words of the short answer (“people can build a tolerance to methadone needing higher”): each line of How adds something the short answer does not already say; how4: words that are not person-first (“users”)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.80, but 0.33, how1 0.95, how2 0.98, how3 0.29, how4 0.98",
+  "check": "not accepted at try 2: a second reader did not accept short (the word it opens with (“Yes”) is not the answer the passages bear out: The passages provide evidence that tolerance develops to methadone, but they contain no information about buprenorphine (Suboxone). Therefore answering the combined que). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
  },
  "sources": [
   {
@@ -103,10 +104,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-22",
+     "verified_on": "2026-12-02",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-22"
+      "checked_on": "2026-12-02"
      }
     },
     "volume": "12",
@@ -130,15 +131,23 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "This narrative review explores the intersection of methadone pharmacology, pharmacogenomic (PGx)-guided opioid prescribing, and their potential to reduce PPOU and optimize perioperative pain control in children.",
-    "text": "a narrative review exploring methadone pharmacology and pharmacogenomic-guided opioid prescribing in children"
+    "text": "a narrative review on methadone and pharmacogenomic-guided opioid prescribing in children"
    },
    "findings": [
     {
      "passage": 22,
      "where": "4. Reduced Central Sensitization and Lower Opioid Use",
      "quote": "By blocking NMDA receptors, methadone reduces central sensitization and delays the development of opioid tolerance, which are two key components of escalating opioid requirements after surgery.",
-     "text": "By blocking NMDA receptors, methadone reduces central sensitization and delays the development of opioid tolerance, which are two key components of escalating opioid requirements after surgery.",
+     "text": "By blocking NMDA receptors, methadone reduces central sensitization and delays the development of opioid tolerance.",
      "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 5,
+     "where": "1. Introduction",
+     "quote": "Methadone acts as an NMDA receptor antagonist, has a long half-life providing sustained analgesia, and produces less euphoria than many other opioids, which may help reduce the risk of persistent use and tolerance development.",
+     "text": "Methadone acts as an NMDA receptor antagonist, has a long half-life providing sustained analgesia, and produces less euphoria than many other opioids, which may help reduce the risk of persistent use and tolerance development.",
+     "id": "F2",
      "second_hand": ""
     }
    ],
@@ -199,10 +208,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-22",
+     "verified_on": "2026-12-02",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-22"
+      "checked_on": "2026-12-02"
      },
      "online_first_year": 2025
     },
@@ -226,7 +235,7 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "A systematic literature review was conducted to retrieve and analyze publications on methadone-related deaths that included post-mortem toxicological analyses.",
-    "text": "systematic literature review on methadone-related deaths"
+    "text": "A systematic literature review on methadone-related deaths"
    },
    "findings": [
     {
@@ -234,28 +243,11 @@
      "where": "Introduction",
      "quote": "Habitual users–whether following a maintenance prescription or because of habitual abuse–develop a much higher tolerance than individuals using methadone recreationally",
      "text": "Habitual users, whether following a maintenance prescription or because of habitual abuse, develop a much higher tolerance than individuals using methadone recreationally.",
-     "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "Determining methadone’s role in drug-related deaths is often challenging due to its pharmacological properties, such as tolerance, and the co-consumption of psychotropic substances.",
-     "text": "Determining methadone’s role in drug-related deaths is often challenging due to its pharmacological properties, such as tolerance, and the co-consumption of psychotropic substances.",
      "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 21,
-     "where": "Discussion",
-     "quote": "However, this finding will need to be further investigated by quantitatively analyzing the other detected substances to determine whether methadone played a primary role in the death or if it was caused by other compounds.",
-     "text": "This finding will need to be further investigated by quantitatively analyzing the other detected substances to determine whether methadone played a primary role in the death or if it was caused by other compounds.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "B"
   },
   {
@@ -283,15 +275,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       22
+       12,
+       2
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-22"
+     "verified_on": "2026-12-02"
     },
     "publisher": "DailyMed",
     "genre": "Drug label"
@@ -312,8 +304,8 @@
     {
      "passage": 80,
      "where": "Drug abuse and dependence",
-     "quote": "Both tolerance and physical dependence can develop during use of opioid therapy. Tolerance is a physiological state characterized by a reduced response to a drug after repeated administration",
-     "text": "Tolerance and physical dependence can develop during use of opioid therapy, where tolerance is a physiological state characterized by a reduced response to a drug after repeated administration.",
+     "quote": "Both tolerance and physical dependence can develop during use of opioid therapy. Tolerance is a physiological state characterized by a reduced response to a drug after repeated administration (i.e., a higher dose of a drug is required to produce the same effect that was once obtained at a lower dose).",
+     "text": "Both tolerance and physical dependence can develop during use of opioid therapy, where tolerance is a physiological state characterized by a reduced response to a drug after repeated administration.",
      "id": "F4",
      "second_hand": ""
     }
@@ -342,15 +334,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       22
+       12,
+       2
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-22"
+     "verified_on": "2026-12-02"
     }
    },
    "title": "Methadone",
@@ -370,7 +362,7 @@
      "passage": 10,
      "where": "Mixing methadone with other drugs / Can you get addicted?",
      "quote": "You can build a tolerance to it, needing higher doses to get the same effects; and can develop marked withdrawals, particularly if its use is stopped suddenly.",
-     "text": "People can build a tolerance to methadone, needing higher doses to get the same effects.",
+     "text": "People can build a tolerance to methadone, which means they need higher doses to get the same effects.",
      "id": "F5",
      "second_hand": ""
     }
@@ -387,7 +379,7 @@
    "doi": "10.1111/acps.13088",
    "apa": "Bahji, A., Cheng, B., Gray, S., & Stuart, H. (2019). Reduction in mortality risk with opioid agonist therapy: A systematic review and meta-analysis. Acta Psychiatrica Scandinavica, 140(4), 313–339. https://doi.org/10.1111/acps.13088",
    "near": 0.654,
-   "why": "a review or meta-analysis in people; nearness to the question 0.65; cited 47 times; its full text is not open",
+   "why": "a review or meta-analysis in people; nearness to the question 0.65; cited 52 times; its full text is not open",
    "file": "bahji_2019_acps_13088.pdf"
   },
   {
@@ -414,6 +406,14 @@
    "why": "no source that can be read gave a finding for this question (8 source(s) could not be fetched just now, 4 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-22",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (it does not answer the question itself); but (it is about something else than the short answer). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -422,7 +422,7 @@
    "read": "full",
    "kind": "review",
    "at": "10.3390/children12121660",
-   "kept": 1,
+   "kept": 2,
    "thrown": []
   },
   {
@@ -430,7 +430,7 @@
    "read": "full",
    "kind": "review",
    "at": "10.1007/s00414-025-03620-0",
-   "kept": 2,
+   "kept": 1,
    "thrown": []
   },
   {
@@ -453,18 +453,18 @@
  "plan": {
   "short": [
    "F5",
-   "F2"
+   "F3"
   ],
-  "direct": "It depends",
+  "direct": "Yes",
   "but": [
    "F1"
   ],
   "how": [
    [
-    "F5"
+    "F4"
    ],
    [
-    "F4"
+    "F5"
    ],
    [
     "DA",
@@ -472,7 +472,7 @@
    ],
    [
     "DB",
-    "F2"
+    "F3"
    ]
   ],
   "unanswered": "tolerance to buprenorphine (Suboxone)"
@@ -484,7 +484,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "It depends. People can build a tolerance to methadone, needing higher doses for the same effects. Habitual users develop much higher tolerance than recreational users.",
+     "text": "Yes, people can build a tolerance to methadone, needing higher doses for the same effects. Habitual users develop much higher tolerance than recreational users.",
      "rests_on": [
       {
        "label": "F5",
@@ -494,7 +494,7 @@
        "sha": "575cd4e6f8c9ae3c"
       },
       {
-       "label": "F2",
+       "label": "F3",
        "ref": "pelletti_2026",
        "where": "Introduction",
        "quote": "Habitual users–whether following a maintenance prescription or because of habitual abuse–develop a much higher tolerance than individuals using methadone recreationally",
@@ -507,7 +507,7 @@
     },
     {
      "part": "but",
-     "text": "Methadone delays the development of opioid tolerance by blocking NMDA receptors, which reduces central sensitization.",
+     "text": "Methadone blocks NMDA receptors, which reduces central sensitization and delays the development of opioid tolerance.",
      "rests_on": [
       {
        "label": "F1",
@@ -521,7 +521,21 @@
     },
     {
      "part": "how1",
-     "text": "FRANK says people can build a tolerance to methadone, needing higher doses to get the same effects.",
+     "text": "Tolerance is a physiological state where a reduced response to a drug occurs after repeated administration, requiring higher doses for the same effect.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "label_methadone-hydrochloride",
+       "where": "Drug abuse and dependence",
+       "quote": "Both tolerance and physical dependence can develop during use of opioid therapy. Tolerance is a physiological state characterized by a reduced response to a drug after repeated administration (i.e., a higher dose of a drug is required to produce the same effect that was once obtained at a lower dose).",
+       "sha": "257f09b650972562"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "People can build a tolerance to methadone, meaning they need higher doses to get the same effects, and can develop marked withdrawals if stopped suddenly.",
      "rests_on": [
       {
        "label": "F5",
@@ -534,22 +548,8 @@
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "The US label for methadone says tolerance and physical dependence can develop during use of opioid therapy.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "label_methadone-hydrochloride",
-       "where": "Drug abuse and dependence",
-       "quote": "Both tolerance and physical dependence can develop during use of opioid therapy. Tolerance is a physiological state characterized by a reduced response to a drug after repeated administration",
-       "sha": "257f09b650972562"
-      }
-     ],
-     "ok": true
-    },
-    {
      "part": "how3",
-     "text": "A 2025 review of children's opioid use says methadone delays the development of opioid tolerance by blocking NMDA receptors.",
+     "text": "By blocking NMDA receptors, methadone reduces central sensitization and delays the development of opioid tolerance, which are key components of escalating opioid requirements.",
      "rests_on": [
       {
        "label": "DA",
@@ -566,11 +566,13 @@
        "sha": "defceacd11fbbe15"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it copies 17 words of its source in a row (“by blocking nmda receptors methadone reduces central sensitization …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
     },
     {
      "part": "how4",
-     "text": "A 2026 review of methadone deaths says habitual users develop much higher tolerance than individuals using it recreationally.",
+     "text": "Habitual users, whether following a maintenance prescription or because of habitual abuse, develop a much higher tolerance than individuals using methadone recreationally.",
      "rests_on": [
       {
        "label": "DB",
@@ -580,7 +582,7 @@
        "sha": "90b9f18b01f95bca"
       },
       {
-       "label": "F2",
+       "label": "F3",
        "ref": "pelletti_2026",
        "where": "Introduction",
        "quote": "Habitual users–whether following a maintenance prescription or because of habitual abuse–develop a much higher tolerance than individuals using methadone recreationally",
@@ -589,7 +591,7 @@
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: words that are not person-first (“users”)"
+     "said": "a rule: words that are not person-first (“users”); it copies 22 words of its source in a row (“habitual users whether following a maintenance prescription or …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
     }
    ]
   },
@@ -599,7 +601,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "It depends. People can build a tolerance to methadone, needing higher doses for the same effects. Habitual use leads to much higher tolerance than recreational use.",
+     "text": "Yes, people can build a tolerance to methadone, needing higher doses for the same effects. People who use it regularly develop much higher tolerance than those using it recreationally.",
      "rests_on": [
       {
        "label": "F5",
@@ -609,7 +611,7 @@
        "sha": "575cd4e6f8c9ae3c"
       },
       {
-       "label": "F2",
+       "label": "F3",
        "ref": "pelletti_2026",
        "where": "Introduction",
        "quote": "Habitual users–whether following a maintenance prescription or because of habitual abuse–develop a much higher tolerance than individuals using methadone recreationally",
@@ -618,11 +620,11 @@
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it does not answer the question itself"
+     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The passages provide evidence that tolerance develops to methadone, but they contain no information about buprenorphine (Suboxone). Therefore answering the combined que"
     },
     {
      "part": "but",
-     "text": "Methadone delays the development of opioid tolerance by blocking NMDA receptors, which reduces central sensitization after surgery.",
+     "text": "Methadone blocks a brain docking point called the NMDA receptor, which can slow down how quickly tolerance builds up.",
      "rests_on": [
       {
        "label": "F1",
@@ -632,13 +634,25 @@
        "sha": "defceacd11fbbe15"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer"
+     "ok": true
     },
     {
      "part": "how1",
-     "text": "FRANK says people can build a tolerance to methadone, needing higher doses to get the same effects.",
+     "text": "Tolerance is a body state where a drug works less after repeated use, so a higher dose is needed for the same effect.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "label_methadone-hydrochloride",
+       "where": "Drug abuse and dependence",
+       "quote": "Both tolerance and physical dependence can develop during use of opioid therapy. Tolerance is a physiological state characterized by a reduced response to a drug after repeated administration (i.e., a higher dose of a drug is required to produce the same effect that was once obtained at a lower dose).",
+       "sha": "257f09b650972562"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "People can build a tolerance to methadone, meaning they need higher doses to get the same effects.",
      "rests_on": [
       {
        "label": "F5",
@@ -651,22 +665,8 @@
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "The US label for methadone says tolerance and physical dependence can develop during use of opioid therapy.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "label_methadone-hydrochloride",
-       "where": "Drug abuse and dependence",
-       "quote": "Both tolerance and physical dependence can develop during use of opioid therapy. Tolerance is a physiological state characterized by a reduced response to a drug after repeated administration",
-       "sha": "257f09b650972562"
-      }
-     ],
-     "ok": true
-    },
-    {
      "part": "how3",
-     "text": "A 2025 review of children's opioid prescribing notes methadone delays opioid tolerance development by blocking NMDA receptors.",
+     "text": "Methadone blocks a brain docking point called the NMDA receptor, which reduces the brain's sensitivity and delays the start of tolerance.",
      "rests_on": [
       {
        "label": "DA",
@@ -687,7 +687,7 @@
     },
     {
      "part": "how4",
-     "text": "A 2026 review of methadone deaths says people who habitually use methadone develop much higher tolerance than those using it recreationally.",
+     "text": "People who use methadone regularly, whether for maintenance or other reasons, develop much higher tolerance than people who use it recreationally.",
      "rests_on": [
       {
        "label": "DB",
@@ -697,16 +697,14 @@
        "sha": "90b9f18b01f95bca"
       },
       {
-       "label": "F2",
+       "label": "F3",
        "ref": "pelletti_2026",
        "where": "Introduction",
        "quote": "Habitual users–whether following a maintenance prescription or because of habitual abuse–develop a much higher tolerance than individuals using methadone recreationally",
        "sha": "426c8cec7852434d"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage does not describe the source as a review; the sentence calls it a \"2026 review\" which is not supported."
+     "ok": true
     }
    ]
   },
@@ -716,7 +714,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "It depends. People can build a tolerance to methadone, needing higher doses for the same effects. Habitual users develop much higher tolerance than recreational users.",
+     "text": "Yes, people can build a tolerance to methadone, needing higher doses for the same effects. Habitual users develop much higher tolerance than recreational users.",
      "rests_on": [
       {
        "label": "F5",
@@ -726,7 +724,7 @@
        "sha": "575cd4e6f8c9ae3c"
       },
       {
-       "label": "F2",
+       "label": "F3",
        "ref": "pelletti_2026",
        "where": "Introduction",
        "quote": "Habitual users–whether following a maintenance prescription or because of habitual abuse–develop a much higher tolerance than individuals using methadone recreationally",
@@ -739,7 +737,7 @@
     },
     {
      "part": "but",
-     "text": "Methadone delays the development of opioid tolerance by blocking NMDA receptors, which reduces central sensitization.",
+     "text": "Methadone blocks NMDA receptors, which delays the development of opioid tolerance.",
      "rests_on": [
       {
        "label": "F1",
@@ -753,7 +751,21 @@
     },
     {
      "part": "how1",
-     "text": "FRANK says people can build a tolerance to methadone, needing higher doses to get the same effects.",
+     "text": "Tolerance is a reduced response to a drug after repeated administration, requiring higher doses for the same effect.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "label_methadone-hydrochloride",
+       "where": "Drug abuse and dependence",
+       "quote": "Both tolerance and physical dependence can develop during use of opioid therapy. Tolerance is a physiological state characterized by a reduced response to a drug after repeated administration (i.e., a higher dose of a drug is required to produce the same effect that was once obtained at a lower dose).",
+       "sha": "257f09b650972562"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "People can build a tolerance to methadone, needing higher doses to get the same effects.",
      "rests_on": [
       {
        "label": "F5",
@@ -763,25 +775,13 @@
        "sha": "575cd4e6f8c9ae3c"
       }
      ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "The US label for methadone says tolerance and physical dependence can develop during use of opioid therapy.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "label_methadone-hydrochloride",
-       "where": "Drug abuse and dependence",
-       "quote": "Both tolerance and physical dependence can develop during use of opioid therapy. Tolerance is a physiological state characterized by a reduced response to a drug after repeated administration",
-       "sha": "257f09b650972562"
-      }
-     ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 10 words of the short answer (“people can build a tolerance to methadone needing higher”): each line of How adds some"
     },
     {
      "part": "how3",
-     "text": "A 2025 review of children's opioid use says methadone delays the development of opioid tolerance by blocking NMDA receptors.",
+     "text": "By blocking NMDA receptors, methadone reduces central sensitization and delays the development of opioid tolerance.",
      "rests_on": [
       {
        "label": "DA",
@@ -802,7 +802,7 @@
     },
     {
      "part": "how4",
-     "text": "A 2026 review of methadone deaths says habitual users develop much higher tolerance than individuals using it recreationally.",
+     "text": "Habitual users, whether on maintenance or using habitually, develop much higher tolerance than recreational users.",
      "rests_on": [
       {
        "label": "DB",
@@ -812,7 +812,7 @@
        "sha": "90b9f18b01f95bca"
       },
       {
-       "label": "F2",
+       "label": "F3",
        "ref": "pelletti_2026",
        "where": "Introduction",
        "quote": "Habitual users–whether following a maintenance prescription or because of habitual abuse–develop a much higher tolerance than individuals using methadone recreationally",
@@ -831,20 +831,20 @@
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.8634,
-   "but": 0.9337,
-   "how1": 0.9739,
-   "how2": 0.8428,
-   "how3": 0.7791,
-   "how4": 0.8497
+   "short": 0.7953,
+   "but": 0.3328,
+   "how1": 0.953,
+   "how2": 0.9798,
+   "how3": 0.2889,
+   "how4": 0.9799
   },
   "scores_quotes_alone": {
-   "short": 0.8022,
-   "but": 0.6446,
-   "how1": 0.9589,
-   "how2": 0.6497,
-   "how3": 0.1449,
-   "how4": 0.7784
+   "short": 0.8202,
+   "but": 0.3242,
+   "how1": 0.7657,
+   "how2": 0.9481,
+   "how3": 0.2553,
+   "how4": 0.9611
   }
  },
  "place": {
