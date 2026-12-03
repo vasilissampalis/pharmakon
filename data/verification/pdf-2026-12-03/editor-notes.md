@@ -1,0 +1,60 @@
+# Editor's notes for the myth papers (rounds `pdf-2026-12-03`, `-03b`, `-03c`): what to do at merge and install
+
+Kept as the writers' and readers' reports come in, so that nothing they flagged is lost between checking and publishing.
+
+## Round 2 (blind checks), by writer
+
+| Writer | Answers | Round-2 readers |
+|---|---|---|
+| 848 | adrenochrome, cocaethylene (patch), benzodiazepine dependence, how alcohol kills | 867 (with the cards of readers 833, 834) |
+| 849 | brain disease (contested), dopamine | 874 (anchors only) |
+| 850 | Vietnam (patch), remission (patch), rats' choice, heroin and ordinary lives | 871, 872 (with the cards of readers 830, 835, 836) |
+| 851 | 1980 letter, Halloween candy, scare campaigns, harm ranking (patch) | 869 (with the cards of readers 837, 838) |
+| 853 | cannabis: IQ, brain size, motivation, thinking while high | (writing) |
+| 854 | schizophrenia trends, lungs, cancer (patches), legal cannabis and young people | 870 (with the cards of readers 839, 840) |
+| 855 | psychedelics and mental health, bad trips (patches), trial blinding, ecstasy research | 873 (with the cards of reader 841) |
+| 856 | flashbacks (patch), LSD in the body, LSD toxicity | 866 (with the cards of reader 842) |
+| 857 | mushrooms addictive, mushroom harms, peyote, ayahuasca | 868 (with the cards of reader 843) |
+| 858 | "crack babies", PCP and violence, meth on a night shift | (writing) |
+| 859 | needle programmes, supervised sites and crime, naloxone and risk | 877, 878 (with the cards of readers 844, 845) |
+| 860 | hangover cures, coffee and heart rhythm, nicotine and cancer, vapes for quitting (patch) | 875, 876 (with the cards of readers 846, 847) |
+
+## Held for the senior author (Section 7: shown only in a version he approved, `data/verification/senior-gate.json`)
+
+- `cl_can_smoked_lungs` and `cl_can_smoked_cancer` (writer 854's patches): applying them takes his approved versions off the site until he
+  approves the new ones. Hold; send him the new wording once checked. Hold the cancer patch also until Hashibe et al. (2006) is read
+  (round `pdf-2026-12-03d`, reader 865): it should replace Tashkin's second-hand Los Angeles figures. Writer 854 notes his to-do page lists
+  the cancer answer at 0.5.3 while the file is 0.5.2: check.
+- `cl_nic_vapes_stopping` (writer 860's patch, 0.1.2 to 0.2.0): Section 7 and not in the gate: stays off until he approves.
+
+## To mend at merge
+
+- `cl_xc_flashbacks`: section 5 holds persisting perception changes, which belong in 9; its question may take the myth's wording ("Do
+  flashbacks happen to everyone after LSD?"). (Writer 856.)
+- The site's two existing recovery myth-or-fact items define recovery as "not counting as dependent for a year": right for the survey-wide
+  figure, not for the figures by drug: reword when re-stamped. The Vietnam picture now shows 2, 7 and 12 in 100. (Writer 850.)
+- Existing myth-or-fact items of patched claims still hold and only need their version raised: `cl_gen_harm_ranking` (0.7.0),
+  `cl_xc_psychedelics_mental_health` (0.4.0), `cl_xc_difficult_how_common` (0.3.0). (Writers 851, 855.)
+- `cl_nic_smoke_or_nicotine` repeats the report's 3,220 people followed; Murray et al. (2009) analysed 3,320: say whose figure it is, or
+  correct. (Writer 860.)
+- `cl_opi_supervised_injection` gives the Vancouver opening as 21 September 2003; Wood et al. (2006) says 22 September: check the source of
+  the 21st. (Writer 859.)
+- New answers need their places in `data/site/questions.json` (topic on each page in `pages`), and the questions of revised answers whose
+  `q` changed (writer 855: claim 26).
+- Writers' page choices to confirm: `amphetamine` added to the dopamine answer (849); `ketamine` added and `mdma` kept for the trial-blinding
+  answer though the review holds no MDMA trial (855); `general` added to the naloxone answer (859).
+- `cl_mix_cocaine_alcohol` could join the myths page (writer 848's suggestion; not a myth as worded).
+- Hart et al. (2000b) anchors were removed on 12 November under the stopped-readings decision; its card is first-pass: not re-added
+  (writer 848).
+
+## Card points the writers found (for the round-2 adjudication)
+
+- `sc_moss_2018`: the College's members reviewed the statement and the two boards approved it (the card says the membership approved it).
+- `sc_frisher_2009`: the model figures are in the Introduction's 3rd paragraph (p. 124), not the 2nd.
+- `sc_passie_2008`: the chromosome and birth-defect findings are in "Toxicological Data", 3rd paragraph (p. 297), not the 4th.
+- `sc_dolder_2016`: "effects lasted up to 12 h, up to 16 h in some" is in the Discussion (PDF p. 14), not the Results.
+- `sc_robins_1974`: misses that the paper's "more than two-thirds" contradicts its own Table 3 (65% and 61%).
+- `sc_lopez_quintero_2011b`: misses a one-year offset between Figure 1 and the decade values in the text.
+- `sc_cole_2014`: the essay calls its 97-person survey unpublished, not the pooled data on 72 people.
+- `sc_mclellan_2000`: paragraph locators on pp. 1691 and 1693 are one off (numbers match).
+- `sc_wodak_2006` leaves out the hepatitis C paragraph; `sc_tse_2022` leaves out the second Jones subgroup.
