@@ -5,7 +5,8 @@ one takes every anchor of a round that no second reader has checked yet (the new
 data/claims/_incoming/, and the new anchors of the revision patches matched by --patches, at the index each will take when its
 patch is applied) and every first-pass card written by the first readers named in --cards-by (a range such as 731-745), groups
 them by SOURCE, so that a reader opens each PDF once and checks its anchors before its card, and shares the sources among N
-readers numbered from FIRST, the heaviest first (an anchor weighs 1, a card 5). Writes data/verification/DIR/round2/
+readers numbered from FIRST, the heaviest first (an anchor weighs 1, a card 5). --skip-assigned leaves out what a task file of
+the round already holds. Writes data/verification/DIR/round2/
 tasks_reader<N>.json in make_round2.py's form ({"anchors": [...], "cards": [...]}), so that adj_r2.py and apply_r2.sh read them.
 """
 import glob, json, os, pathlib, re, sys
@@ -43,6 +44,14 @@ for fp in sorted(glob.glob("data/study-cards/_incoming/*/sc_*.json")):
     m = re.search(r"agent (\d+)", str(v.get("extracted_by") or v.get("first_pass_by") or ""))
     if v.get("status") == "first-pass" and m and lo <= int(m.group(1)) <= hi:
         C.append({"card": c["id"], "file": fp, "reference": c.get("reference"), "pdf_path": pdfp(c.get("reference"))})
+# --skip-assigned (3 December 2026, rounds checked writer by writer): leave out the cards and anchors that a task file of this
+# round already holds, so that one wide range of first readers can be named without giving a card to two second readers
+if "--skip-assigned" in sys.argv:
+    have_c, have_a = set(), set()
+    for tf in glob.glob(str(ROOT / "data" / "verification" / d / "round2" / "tasks_reader*.json")):
+        t = json.load(open(tf, encoding="utf-8"))
+        have_c |= {x["card"] for x in t.get("cards", [])}; have_a |= {(x["claim_id"], x["anchor_index"]) for x in t.get("anchors", [])}
+    A = [a for a in A if (a["claim_id"], a["anchor_index"]) not in have_a]; C = [c for c in C if c["card"] not in have_c]
 by = {}
 for a in A: by.setdefault(a["reference"], {"anchors": [], "cards": []})["anchors"].append(a)
 for c in C: by.setdefault(c["reference"], {"anchors": [], "cards": []})["cards"].append(c)
