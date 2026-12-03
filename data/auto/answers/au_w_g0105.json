@@ -17,45 +17,144 @@
   "caffeine"
  ],
  "made": {
-  "on": "2026-11-23",
+  "on": "2026-12-03",
   "models": {
    "reader": "gemini:gemini-3.5-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "@cf/openai/gpt-oss-120b",
+   "checker": "groq:openai/gpt-oss-120b",
    "planner": "groq:openai/gpt-oss-120b",
    "also1": "gemini:gemini-3.5-flash-lite",
    "also2": "gemini:gemini-3.6-flash",
    "team": "team I",
    "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
    "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
    "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "45147342007",
+  "run": "47159359070",
   "read_by": {
-   "gemini-3.5-flash-lite": 1,
-   "gemini-3.1-flash-lite": 1
+   "gemini-3.5-flash-lite": 3,
+   "gpt-oss-20b": 2
   },
-  "read_seconds": 100,
+  "read_seconds": 67,
   "from": {
-   "papers": 1,
+   "papers": 2,
    "summaries": 0,
-   "official": 0
+   "official": 2
   },
-  "neurons": 120.8,
-  "seconds": 127
+  "neurons": 0.0,
+  "seconds": 208
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 1: a second reader did not accept short (it does not answer the question itself); but (the sentence claims that the case does not show how long caffeine stays in most people, a limitation not mentioned in the passage). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "the answer was not accepted: a further reader (gemini-3.5-flash-lite) did not accept it: The passage from the case report states that 'Urine toxicology screening was positive for caffeine', but it does not generalize that 'Urine tests can find caffeine' in a general sense.",
  "gates": {
-  "time": "4 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "1 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 official page(s), 0 paper(s) read in summary only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.98, but 0.02, how1 0.97",
-  "check": "not accepted at try 1: a second reader did not accept short (it does not answer the question itself); but (the sentence claims that the case does not show how long caffeine stays in most people, a limitation not mentioned in the passage). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
-  "rules": "broken at try 3: how1: an amount of a drug (“10.8 g”)",
-  "mended": "the item that holds a number of a sentence was added to what the sentence rests on: short + DA (16)"
+  "read": "8 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how3: timing between uses (“120 minutes after taking”))",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 4 of 5",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.98, but 0.86, how1 0.94, how2 0.97, how4 0.99",
+  "check": "short: NOT accepted: a further reader (gemini-3.5-flash-lite) did not accept it: The passage from the case report states that 'Urine toxicology screening was positive for caffeine', but it does not generalize that 'Urine tests can find caffeine' in a general sense.; but: accepted; how1: accepted; how2: accepted; how4: accepted"
  },
  "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "song_2024",
+    "type": "article-journal",
+    "title": "Caffeine: A multifunctional efficacious molecule with diverse health implications and emerging delivery systems",
+    "author": [
+     {
+      "family": "Song",
+      "given": "Xinjie"
+     },
+     {
+      "family": "Singh",
+      "given": "Mahendra"
+     },
+     {
+      "family": "Lee",
+      "given": "Kyung Eun"
+     },
+     {
+      "family": "Vinayagam",
+      "given": "Ramachandran"
+     },
+     {
+      "family": "Kang",
+      "given": "Sang Gu"
+     }
+    ],
+    "container-title": "International Journal of Molecular Sciences",
+    "issued": {
+     "date-parts": [
+      [
+       2024
+      ]
+     ]
+    },
+    "DOI": "10.3390/ijms252212003",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-03",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-03"
+     }
+    },
+    "volume": "25",
+    "issue": "22",
+    "number": "12003",
+    "PMCID": "PMC11593559"
+   },
+   "doi": "10.3390/ijms252212003",
+   "pmcid": "PMC11593559",
+   "title": "Caffeine: A Multifunctional Efficacious Molecule with Diverse Health Implications and Emerging Delivery Systems",
+   "year": 2024,
+   "journal": "International journal of molecular sciences",
+   "kind": "review",
+   "people": true,
+   "near": 0.612,
+   "money": [
+    "This research received no external funding."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "This paper reviewed the results of meta-studies on caffeine’s effects on chronic diseases.",
+    "text": "Review paper on caffeine pharmacokinetics and health effects"
+   },
+   "findings": [
+    {
+     "passage": 5,
+     "where": "1. Introduction",
+     "quote": "the peak plasma concentration is reached within 15–120 min following oral administration.",
+     "text": "The peak plasma concentration of caffeine is reached within 15 to 120 minutes after oral ingestion.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 10,
+     "where": "2. Pharmacokinetics of Caffeine",
+     "quote": "After oral administration, it takes 45 min for the small intestine to absorb almost all of the caffeine, and it has a bioavailability of 99% with no noticeable first-pass effects.",
+     "text": "After oral ingestion, caffeine is almost fully absorbed within 45 minutes and has a bioavailability of 99%.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 10,
+     "where": "2. Pharmacokinetics of Caffeine",
+     "quote": "Caffeine does not accumulate in any tissue, and its distribution is 0.5 to 0.75 L/kg.",
+     "text": "Caffeine does not accumulate in tissues and distributes at a volume of 0.5 to 0.75 L/kg.",
+     "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "A"
+  },
   {
    "read": "full",
    "ref": {
@@ -102,10 +201,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-23",
+     "verified_on": "2026-12-03",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-23"
+      "checked_on": "2026-12-03"
      }
     },
     "volume": "20",
@@ -128,15 +227,15 @@
     "passage": 2,
     "where": "Abstract",
     "quote": "We report the case of a previously healthy 16-year-old Iranian adolescent girl who intentionally ingested 10.8 g of caffeine in a suicide attempt.",
-    "text": "A case report of a 16-year-old adolescent girl who ingested a massive amount of caffeine."
+    "text": "a case report of an adolescent girl who ingested caffeine"
    },
    "findings": [
     {
      "passage": 2,
      "where": "Abstract",
      "quote": "Urine toxicology screening was positive for caffeine, supporting the diagnosis in conjunction with the clear ingestion history and subsequent patient confirmation.",
-     "text": "Urine toxicology screening can detect caffeine.",
-     "id": "F1",
+     "text": "Urine toxicology screening can be positive for caffeine.",
+     "id": "F4",
      "second_hand": ""
     }
    ],
@@ -144,21 +243,186 @@
     {
      "passage": 13,
      "where": "Introduction › Case presentation",
-     "quote": "Although serum caffeine concentration was not measured for quantitative toxicokinetic confirmation because of the patient’s critical and unstable presentation, urine toxicology screening was positive for caffeine",
-     "text": "Serum caffeine concentration was not measured for quantitative toxicokinetic confirmation due to the patient's critical and unstable presentation.",
+     "quote": "Although serum caffeine concentration was not measured for quantitative toxicokinetic confirmation because of the patient’s critical and unstable presentation, urine toxicology screening was positive for caffeine, supporting the diagnosis in conjunction with the clinical history and presentation.",
+     "text": "Serum caffeine concentration was not measured for quantitative toxicokinetic confirmation because of the patient's critical and unstable presentation.",
      "id": "L1",
      "second_hand": ""
     }
    ],
-   "tag": "A"
+   "tag": "B"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "camh_caffeine",
+    "type": "webpage",
+    "title": "Caffeine",
+    "author": [
+     {
+      "literal": "Centre for Addiction and Mental Health"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      []
+     ]
+    },
+    "URL": "https://www.camh.ca/en/health-info/mental-illness-and-addiction-index/caffeine",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       3
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-03"
+    }
+   },
+   "title": "Caffeine",
+   "year": null,
+   "kind": "official",
+   "people": true,
+   "near": 0.688,
+   "name": "Centre for Addiction and Mental Health",
+   "short": "Canada's Centre for Addiction and Mental Health, a teaching hospital",
+   "tier": 2,
+   "address": "https://www.camh.ca/en/health-info/mental-illness-and-addiction-index/caffeine",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 9,
+     "where": "How long does the feeling last?",
+     "quote": "It takes about four hours for half of a given dose of caffeine to be metabolized by the body.",
+     "text": "It takes about four hours for half of a given dose of caffeine to be metabolized by the body.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 9,
+     "where": "How long does the feeling last?",
+     "quote": "Normally, almost all ingested caffeine is metabolized, and there is no day-to-day accumulation of the drug in the body.",
+     "text": "Normally, almost all ingested caffeine is metabolized, and there is no day-to-day accumulation of the drug in the body.",
+     "id": "F6",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "C"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "adf_caffeine",
+    "type": "webpage",
+    "title": "Caffeine",
+    "author": [
+     {
+      "literal": "Alcohol and Drug Foundation"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       5,
+       18
+      ]
+     ]
+    },
+    "URL": "https://adf.org.au/drug-facts/caffeine/",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       3
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-03"
+    }
+   },
+   "title": "Caffeine",
+   "year": 2025,
+   "kind": "official",
+   "people": true,
+   "near": 0.666,
+   "name": "Alcohol and Drug Foundation",
+   "short": "Australia's Alcohol and Drug Foundation",
+   "tier": 2,
+   "address": "https://adf.org.au/drug-facts/caffeine/",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 8,
+     "where": "Effects of caffeine / Onset and duration of effects",
+     "quote": "When drunk or consumed as food, the effects of caffeine are usually experienced within 5 – 10 minutes, and can last for up to 6 hours.",
+     "text": "When caffeine is drunk or consumed as food, its effects can last for up to 6 hours.",
+     "id": "F7",
+     "second_hand": ""
+    },
+    {
+     "passage": 8,
+     "where": "Effects of caffeine / Onset and duration of effects",
+     "quote": "The body can usually break down small to moderate amounts of caffeine quickly. Larger amounts can take longer to leave the body.",
+     "text": "The body usually breaks down small to moderate amounts of caffeine quickly, while larger amounts take longer to leave the body.",
+     "id": "F8",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "D"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "how long caffeine stays in the body",
- "wanted": [],
+ "missing": "duration of detectable caffeine in urine after typical use",
+ "wanted": [
+  {
+   "doi": "10.1124/pr.117.014407",
+   "apa": "Nehlig, A. (2018). Interindividual differences in caffeine metabolism and factors driving caffeine consumption. Pharmacological Reviews, 70(2), 384–411. https://doi.org/10.1124/pr.117.014407",
+   "near": 0.604,
+   "why": "a review or meta-analysis in people; nearness to the question 0.60; cited 387 times; its full text is not open",
+   "file": "nehlig_2018_pr_117_014407.pdf"
+  },
+  {
+   "doi": "10.2165/00007256-200131110-00002",
+   "apa": "Graham, T. E. (2001). Caffeine and exercise: Metabolism, endurance and performance. Sports Medicine, 31(11), 785–807. https://doi.org/10.2165/00007256-200131110-00002",
+   "near": 0.558,
+   "why": "a review or meta-analysis in people; nearness to the question 0.56; cited 445 times; its full text is not open",
+   "file": "graham_2001_00007256_200131110_00002.pdf"
+  },
+  {
+   "doi": "10.3238/arztebl.m2025.0113",
+   "apa": "Uehlein, S., Dechant, K., Stahl, K., Schneider, R., Wedemeyer, H., & Schäfer, A. (2025). Caffeine intoxication. Deutsches Ärzteblatt international. Advance online publication. https://doi.org/10.3238/arztebl.m2025.0113",
+   "near": 0.614,
+   "why": "a review or meta-analysis; nearness to the question 0.61; cited 2 times; its full text is not open",
+   "file": "uehlein_2025_arztebl_m2025_0113.pdf"
+  }
+ ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-23",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 1: a second reader did not accept short (it does not answer the question itself); but (the sentence claims that the case does not show how long caffeine stays in most people, a limitation not mentioned in the passage). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "Pharmacokinetics of Caffeine: A Systematic Analysis of Reported Data for Application in Metabolic Phenotyping and Liver Function Testing",
@@ -173,9 +437,27 @@
    "read": "full",
    "kind": "review",
    "at": "10.3390/ijms252212003",
-   "kept": 0,
-   "thrown": [],
-   "fault": "its full text could not be fetched (HTTPError)"
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "The maximal plasma concentration (Cmax) of caffeine is 8 to 10 mg/L, reached 30 to 75 minutes after a dose of 5–8 mg/kg.",
+     "quote": "The maximal plasma concentration (Cmax) level, which is equivalent to 8 to 10 mg/L, is reached by caffeine dosages of 5–8 mg/kg after around 30–75 min (tmax).",
+     "why": "it holds an amount or a time between uses"
+    },
+    {
+     "kind": "limit",
+     "text": "The exact elimination half‑life of caffeine is not specified in the paper.",
+     "quote": "Due to rapid distribution and elimination rate, the peak plasma concentration is reached within 15–120 min following oral administration.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "The paper does not provide data on how long caffeine remains detectable in a drug test.",
+     "quote": "This illustrates the need to continuously consume caffeine throughout the day to sustain an adequate blood concentration.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Refractory ventricular tachyarrhythmia following a suicidal massive caffeine overdose: a case report and review of emergency management",
@@ -186,80 +468,172 @@
    "thrown": []
   },
   {
-   "title": "Unraveling the complexities of caffeine: metabolism, genetics, evolution, and health",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1186/s41065-026-00648-z",
-   "kept": 0,
-   "thrown": [],
-   "fault": "its full text could not be fetched (HTTPError)"
+   "title": "Caffeine",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.camh.ca/en/health-info/mental-illness-and-addiction-index/caffeine",
+   "kept": 2,
+   "thrown": []
   },
   {
-   "title": "An Exploration of the Interplay Between Caffeine and Antidepressants Through the Lens of Pharmacokinetics and Pharmacodynamics",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1007/s13318-024-00928-x",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
-  },
-  {
-   "title": "The Caffeinated Brain Part 3: The Effect of Caffeine on Electroencephalography (EEG) During Wakefulness-A Systematic and Mechanistic Review",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3390/nu18172898",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
-  },
-  {
-   "title": "Caffeine in Aging Brains: Cognitive Enhancement, Neurodegeneration, and Emerging Concerns About Addiction",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3390/ijerph22081171",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
-  },
-  {
-   "title": "Acute caffeine supplementation as a nutrition-based strategy to mitigate sleep-loss-related cognitive and operational performance impairments in military personnel: a systematic review and meta-analysis",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3389/fnut.2026.1893033",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "title": "Caffeine",
+   "read": "page",
+   "kind": "official",
+   "at": "https://adf.org.au/drug-facts/caffeine/",
+   "kept": 2,
+   "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "F1"
+   "F5",
+   "F4"
   ],
   "direct": "",
   "but": [
-   "L1"
+   "F8"
   ],
   "how": [
    [
-    "DA",
+    "F5",
+    "F6"
+   ],
+   [
+    "F7",
+    "F8"
+   ],
+   [
     "F1"
+   ],
+   [
+    "F4"
    ]
   ],
-  "unanswered": "how long caffeine stays in the body"
+  "unanswered": "duration of detectable caffeine in urine after typical use"
+ },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how1",
+   "text": "It takes about four hours for half of a given dose of caffeine to be metabolized by the body.",
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "camh_caffeine",
+     "where": "How long does the feeling last?",
+     "quote": "It takes about four hours for half of a given dose of caffeine to be metabolized by the body.",
+     "sha": "6a7033728474eb03"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 9 words of the short answer (“it takes about four hours for half of a”): each line of How adds something the short answer does not already say; it copies 19 words of its source in a row (“it takes about four hours for half of …”): say it in your own plain words; a source's words s"
+  },
+  {
+   "try": 1,
+   "part": "how2",
+   "text": "Normally, almost all ingested caffeine is metabolized, and there is no day-to-day accumulation of the drug in the body.",
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "camh_caffeine",
+     "where": "How long does the feeling last?",
+     "quote": "Normally, almost all ingested caffeine is metabolized, and there is no day-to-day accumulation of the drug in the body.",
+     "sha": "6a7033728474eb03"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it copies 21 words of its source in a row (“normally almost all ingested caffeine is metabolized and …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+  },
+  {
+   "try": 2,
+   "part": "how1",
+   "text": "It takes about four hours for half of a given dose of caffeine to be metabolized by the body.",
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "camh_caffeine",
+     "where": "How long does the feeling last?",
+     "quote": "It takes about four hours for half of a given dose of caffeine to be metabolized by the body.",
+     "sha": "6a7033728474eb03"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 9 words of the short answer (“it takes about four hours for half of a”): each line of How adds something the short answer does not already say; it copies 19 words of its source in a row (“it takes about four hours for half of …”): say it in your own plain words; a source's words s"
+  },
+  {
+   "try": 2,
+   "part": "how2",
+   "text": "Normally, almost all ingested caffeine is metabolized, and there is no day-to-day accumulation of the drug in the body.",
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "camh_caffeine",
+     "where": "How long does the feeling last?",
+     "quote": "Normally, almost all ingested caffeine is metabolized, and there is no day-to-day accumulation of the drug in the body.",
+     "sha": "6a7033728474eb03"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it copies 21 words of its source in a row (“normally almost all ingested caffeine is metabolized and …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+  },
+  {
+   "try": 3,
+   "part": "how3",
+   "text": "Peak blood levels of caffeine are reached within 15 to 120 minutes after taking it by mouth.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "song_2024",
+     "where": "1. Introduction",
+     "quote": "the peak plasma concentration is reached within 15–120 min following oral administration.",
+     "sha": "4726aab6b582ba8a"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: timing between uses (“120 minutes after taking”)"
+  }
+ ],
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    false,
+    "The passage from the case report states that 'Urine toxicology screening was positive for caffeine', but it does not generalize that 'Urine tests can find caffeine' in a general sense."
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    true,
+    ""
+   ],
+   "how2": [
+    true,
+    ""
+   ],
+   "how4": [
+    true,
+    ""
+   ]
+  }
  },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.9814,
-   "but": 0.0173,
-   "how1": 0.9695
+   "short": 0.9843,
+   "but": 0.8639,
+   "how1": 0.9411,
+   "how2": 0.9715,
+   "how4": 0.9886
   },
   "scores_quotes_alone": {
-   "short": 0.9365,
-   "but": 0.0341,
-   "how1": 0.9785
+   "short": 0.9112,
+   "but": 0.9353,
+   "how1": 0.5523,
+   "how2": 0.9002,
+   "how4": 0.9863
   }
  },
  "tries": [
@@ -269,10 +643,17 @@
    "parts": [
     {
      "part": "short",
-     "text": "Urine tests can find caffeine. In one case, a test was positive after a person took a large amount.",
+     "text": "It takes about four hours for half of a dose of caffeine to be metabolized. Urine tests can find caffeine.",
      "rests_on": [
       {
-       "label": "F1",
+       "label": "F5",
+       "ref": "camh_caffeine",
+       "where": "How long does the feeling last?",
+       "quote": "It takes about four hours for half of a given dose of caffeine to be metabolized by the body.",
+       "sha": "6a7033728474eb03"
+      },
+      {
+       "label": "F4",
        "ref": "negahdari_2026",
        "where": "Abstract",
        "quote": "Urine toxicology screening was positive for caffeine, supporting the diagnosis in conjunction with the clear ingestion history and subsequent patient confirmation.",
@@ -280,58 +661,145 @@
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "it does not answer the question itself"
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passages do not mention that urine tests can find caffeine (the case report mentions urine toxicology screening was positive for caffeine in this specific patient, but does not state the general fact that urine tests can find caffeine a"
     },
     {
      "part": "but",
-     "text": "This was one person in a critical state, so it does not show how long caffeine stays in most people.",
+     "text": "The body usually breaks down small to moderate amounts quickly, while larger amounts take longer to leave the body.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "negahdari_2026",
-       "where": "Introduction › Case presentation",
-       "quote": "Although serum caffeine concentration was not measured for quantitative toxicokinetic confirmation because of the patient’s critical and unstable presentation, urine toxicology screening was positive for caffeine",
-       "sha": "bcd9945f5161ed61"
+       "label": "F8",
+       "ref": "adf_caffeine",
+       "where": "Effects of caffeine / Onset and duration of effects",
+       "quote": "The body can usually break down small to moderate amounts of caffeine quickly. Larger amounts can take longer to leave the body.",
+       "sha": "990a41ac0ff89b2a"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "When caffeine is drunk or consumed as food, its effects can last for up to 6 hours.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "adf_caffeine",
+       "where": "Effects of caffeine / Onset and duration of effects",
+       "quote": "When drunk or consumed as food, the effects of caffeine are usually experienced within 5 – 10 minutes, and can last for up to 6 hours.",
+       "sha": "990a41ac0ff89b2a"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "The body usually breaks down small to moderate amounts of caffeine quickly, while larger amounts take longer to leave the body.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "adf_caffeine",
+       "where": "Effects of caffeine / Onset and duration of effects",
+       "quote": "The body can usually break down small to moderate amounts of caffeine quickly. Larger amounts can take longer to leave the body.",
+       "sha": "990a41ac0ff89b2a"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "the sentence claims that the case does not show how long caffeine stays in most people, a limitation not mentioned in the passage"
-    },
-    {
-     "part": "how1",
-     "text": "A case report of a 16-year-old girl who took a large amount of caffeine found urine tests were positive.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "negahdari_2026",
-       "where": "Abstract",
-       "quote": "We report the case of a previously healthy 16-year-old Iranian adolescent girl who intentionally ingested 10.8 g of caffeine in a suicide attempt.",
-       "sha": "5f4a3674c7ac4169"
-      },
-      {
-       "label": "F1",
-       "ref": "negahdari_2026",
-       "where": "Abstract",
-       "quote": "Urine toxicology screening was positive for caffeine, supporting the diagnosis in conjunction with the clear ingestion history and subsequent patient confirmation.",
-       "sha": "5f4a3674c7ac4169"
-      }
-     ],
-     "ok": true
+     "said": "Turns the passage's 'can take longer' into a definite statement; removes the modal uncertainty."
     }
    ]
   },
   {
    "try": 2,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Urine tests can find caffeine. The sources do not say how long it stays in the body.",
+     "text": "It takes about four hours for half of a dose of caffeine to be metabolized. In one reported case, urine toxicology screening was positive for caffeine.",
      "rests_on": [
       {
-       "label": "F1",
+       "label": "F5",
+       "ref": "camh_caffeine",
+       "where": "How long does the feeling last?",
+       "quote": "It takes about four hours for half of a given dose of caffeine to be metabolized by the body.",
+       "sha": "6a7033728474eb03"
+      },
+      {
+       "label": "F4",
+       "ref": "negahdari_2026",
+       "where": "Abstract",
+       "quote": "Urine toxicology screening was positive for caffeine, supporting the diagnosis in conjunction with the clear ingestion history and subsequent patient confirmation.",
+       "sha": "5f4a3674c7ac4169"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "The body usually breaks down small to moderate amounts quickly, while larger amounts take longer to leave the body.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "adf_caffeine",
+       "where": "Effects of caffeine / Onset and duration of effects",
+       "quote": "The body can usually break down small to moderate amounts of caffeine quickly. Larger amounts can take longer to leave the body.",
+       "sha": "990a41ac0ff89b2a"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Sentence uses 'usually' whereas passage says 'can' (strength mismatch)."
+    },
+    {
+     "part": "how3",
+     "text": "When caffeine is drunk or consumed as food, its effects can last for up to 6 hours.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "adf_caffeine",
+       "where": "Effects of caffeine / Onset and duration of effects",
+       "quote": "When drunk or consumed as food, the effects of caffeine are usually experienced within 5 – 10 minutes, and can last for up to 6 hours.",
+       "sha": "990a41ac0ff89b2a"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "The body usually breaks down small to moderate amounts of caffeine quickly, while larger amounts take longer to leave the body.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "adf_caffeine",
+       "where": "Effects of caffeine / Onset and duration of effects",
+       "quote": "The body can usually break down small to moderate amounts of caffeine quickly. Larger amounts can take longer to leave the body.",
+       "sha": "990a41ac0ff89b2a"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Sentence uses 'usually' whereas passage says 'can' (strength mismatch)."
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "It takes about four hours for half of a dose of caffeine to be metabolized. Urine tests can find caffeine.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "camh_caffeine",
+       "where": "How long does the feeling last?",
+       "quote": "It takes about four hours for half of a given dose of caffeine to be metabolized by the body.",
+       "sha": "6a7033728474eb03"
+      },
+      {
+       "label": "F4",
        "ref": "negahdari_2026",
        "where": "Abstract",
        "quote": "Urine toxicology screening was positive for caffeine, supporting the diagnosis in conjunction with the clear ingestion history and subsequent patient confirmation.",
@@ -339,114 +807,78 @@
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passage from the case report states that 'Urine toxicology screening was positive for caffeine', but it does not generalize that 'Urine tests can find caffeine' in a general sense."
     },
     {
      "part": "but",
-     "text": "This was one case where blood levels were not measured because the patient was unstable.",
+     "text": "Larger amounts of caffeine can take longer to leave the body than small to moderate amounts.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "negahdari_2026",
-       "where": "Introduction › Case presentation",
-       "quote": "Although serum caffeine concentration was not measured for quantitative toxicokinetic confirmation because of the patient’s critical and unstable presentation, urine toxicology screening was positive for caffeine",
-       "sha": "bcd9945f5161ed61"
+       "label": "F8",
+       "ref": "adf_caffeine",
+       "where": "Effects of caffeine / Onset and duration of effects",
+       "quote": "The body can usually break down small to moderate amounts of caffeine quickly. Larger amounts can take longer to leave the body.",
+       "sha": "990a41ac0ff89b2a"
       }
      ],
      "ok": true
     },
     {
      "part": "how1",
-     "text": "A case report of a 16-year-old girl who took a large amount of caffeine.",
+     "text": "Almost all ingested caffeine is metabolized, with no day-to-day accumulation in the body.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "negahdari_2026",
-       "where": "Abstract",
-       "quote": "We report the case of a previously healthy 16-year-old Iranian adolescent girl who intentionally ingested 10.8 g of caffeine in a suicide attempt.",
-       "sha": "5f4a3674c7ac4169"
+       "label": "F5",
+       "ref": "camh_caffeine",
+       "where": "How long does the feeling last?",
+       "quote": "It takes about four hours for half of a given dose of caffeine to be metabolized by the body.",
+       "sha": "6a7033728474eb03"
+      },
+      {
+       "label": "F6",
+       "ref": "camh_caffeine",
+       "where": "How long does the feeling last?",
+       "quote": "Normally, almost all ingested caffeine is metabolized, and there is no day-to-day accumulation of the drug in the body.",
+       "sha": "6a7033728474eb03"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "Her urine test was positive for caffeine, which helped confirm the diagnosis.",
+     "text": "Effects from drinking or eating caffeine can last for up to 6 hours.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "negahdari_2026",
-       "where": "Abstract",
-       "quote": "Urine toxicology screening was positive for caffeine, supporting the diagnosis in conjunction with the clear ingestion history and subsequent patient confirmation.",
-       "sha": "5f4a3674c7ac4169"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Urine tests can find caffeine. This was seen in one 16-year-old girl who took a large amount.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "negahdari_2026",
-       "where": "Abstract",
-       "quote": "Urine toxicology screening was positive for caffeine, supporting the diagnosis in conjunction with the clear ingestion history and subsequent patient confirmation.",
-       "sha": "5f4a3674c7ac4169"
+       "label": "F7",
+       "ref": "adf_caffeine",
+       "where": "Effects of caffeine / Onset and duration of effects",
+       "quote": "When drunk or consumed as food, the effects of caffeine are usually experienced within 5 – 10 minutes, and can last for up to 6 hours.",
+       "sha": "990a41ac0ff89b2a"
       },
       {
-       "label": "DA",
-       "ref": "negahdari_2026",
-       "where": "Abstract",
-       "quote": "We report the case of a previously healthy 16-year-old Iranian adolescent girl who intentionally ingested 10.8 g of caffeine in a suicide attempt.",
-       "sha": "5f4a3674c7ac4169"
+       "label": "F8",
+       "ref": "adf_caffeine",
+       "where": "Effects of caffeine / Onset and duration of effects",
+       "quote": "The body can usually break down small to moderate amounts of caffeine quickly. Larger amounts can take longer to leave the body.",
+       "sha": "990a41ac0ff89b2a"
       }
      ],
      "ok": true
     },
     {
-     "part": "but",
-     "text": "Blood levels were not measured because the patient was too unstable for that test.",
+     "part": "how4",
+     "text": "In one reported case, urine toxicology screening was positive for caffeine.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "negahdari_2026",
-       "where": "Introduction › Case presentation",
-       "quote": "Although serum caffeine concentration was not measured for quantitative toxicokinetic confirmation because of the patient’s critical and unstable presentation, urine toxicology screening was positive for caffeine",
-       "sha": "bcd9945f5161ed61"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "A case report of a 16-year-old girl who took 10.8 g of caffeine. Her urine test was positive.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "negahdari_2026",
-       "where": "Abstract",
-       "quote": "We report the case of a previously healthy 16-year-old Iranian adolescent girl who intentionally ingested 10.8 g of caffeine in a suicide attempt.",
-       "sha": "5f4a3674c7ac4169"
-      },
-      {
-       "label": "F1",
+       "label": "F4",
        "ref": "negahdari_2026",
        "where": "Abstract",
        "quote": "Urine toxicology screening was positive for caffeine, supporting the diagnosis in conjunction with the clear ingestion history and subsequent patient confirmation.",
        "sha": "5f4a3674c7ac4169"
       }
      ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: an amount of a drug (“10.8 g”)"
+     "ok": true
     }
    ]
   }

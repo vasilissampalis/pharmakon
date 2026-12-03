@@ -17,35 +17,108 @@
   "synthetic-cathinones"
  ],
  "made": {
-  "on": "2026-11-25",
+  "on": "2026-12-03",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "gemini:gemini-3.5-flash-lite",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.1-flash-lite",
-   "team": "team Z",
-   "reader_2": "gemini:gemini-3.1-flash-lite",
-   "writer_2": "groq:qwen/qwen3.8-27b",
-   "also1_else": "gemini:gemma-4-31b-it"
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "45578988316",
+  "run": "47159359070",
+  "read_by": {
+   "gemini-3.5-flash-lite": 4,
+   "gpt-oss-20b": 3
+  },
   "read_seconds": 100,
   "from": {
    "papers": 0,
    "summaries": 0,
-   "official": 0
+   "official": 1
   },
   "neurons": 0.0,
-  "seconds": 100
+  "seconds": 169
  },
  "status": "none",
- "why": "no source that can be read gave a finding for this question (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
+ "why": "the second reader did not accept the answer",
  "gates": {
   "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "read": "1 findings kept from 1 sources (0 papers read in full, 1 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
+  "rules": "1 How-do-we-know line(s) say only what the short answer says: kept in the record, never shown",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.71, but 0.03, how1 0.81",
+  "check": "short: NOT accepted: it does not answer the question itself; but: NOT accepted: The passage does not state that the information only covers effect duration and excludes information about drug persistence in the body or detection.; how1: accepted"
  },
- "sources": [],
+ "sources": [
+  {
+   "read": "page",
+   "ref": {
+    "id": "healthcanada_bath-salts",
+    "type": "webpage",
+    "title": "Bath salts",
+    "author": [
+     {
+      "literal": "Health Canada"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2023,
+       2,
+       8
+      ]
+     ]
+    },
+    "URL": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/bath-salts.html",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       3
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-03"
+    },
+    "publisher": "Government of Canada"
+   },
+   "title": "Bath salts",
+   "year": 2023,
+   "kind": "official",
+   "people": true,
+   "near": 0.684,
+   "name": "Health Canada",
+   "short": "Health Canada",
+   "tier": 1,
+   "address": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/bath-salts.html",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 5,
+     "where": "Short-term effects of \"bath salts\"",
+     "quote": "You usually feel the effects of “bath salts” quickly, within several minutes to an hour. The effects can last for several hours.",
+     "text": "You usually feel the effects of bath salts within several minutes to an hour, and the effects can last for several hours.",
+     "id": "F1",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "A"
+  }
+ ],
  "parts": [],
  "complete": false,
  "missing": "",
@@ -75,6 +148,14 @@
    "why": "no source that can be read gave a finding for this question (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-25",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -84,8 +165,14 @@
    "kind": "review",
    "at": "10.3390/medicina60030466",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "Review article summarizing pharmacological, clinical, and toxicological data on metaphedrone (3‑Methylmethcathinone, 3‑MMC).",
+     "quote": "The aim: The collection, analysis, and review of relevant research on the subject of metaphedrone in order to present information about the pharmacological, clinical, and toxicological profile of this",
+     "why": "a number of the sentence is not in its quote"
+    }
+   ]
   },
   {
    "title": "Integrated Approach for Synthetic Cathinone Drug Prioritization and Risk Assessment: In Silico Approach and Sub-Chronic Studies in Daphnia magna and Tetrahymena thermophila",
@@ -94,9 +181,245 @@
    "at": "10.3390/molecules28072899",
    "kept": 0,
    "thrown": []
+  },
+  {
+   "title": "Low to moderate doses of 3-methylmethcathinone (3-MMC) produce analgesic effects in healthy volunteers: a proof of principle study with a designer drug",
+   "read": "full",
+   "kind": "study",
+   "at": "10.1007/s00213-025-06798-8",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Safety and cognitive pharmacodynamics following dose escalations with 3-methylmethcathinone (3-MMC): a first in human, designer drug study",
+   "read": "full",
+   "kind": "study",
+   "at": "10.1038/s41386-024-02042-7",
+   "kept": 0,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Across all participants and all dose conditions maximum concentration was reached between 0.75 and 3 hours after ingestion, while the elimination half-life varied between 1.5 and 6.0 hours.",
+     "quote": "Across all participants and all dose conditions Cmax was reached between 0.75 and 3 (median 1.5) hours after ingestion, while t½ varied between 1.5 and 6.0 (median 3.0, interquartile range 2.5–3.6) ho",
+     "why": "a number of the sentence is not in its quote"
+    }
+   ]
+  },
+  {
+   "title": "From emergence to replacement: The evolution of 3-methylmethcathinone (3-MMC) and its substitutes in the Dutch drug market (2012-2024)",
+   "read": "full",
+   "kind": "study",
+   "at": "10.1111/add.70538",
+   "kept": 0,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "Observational study of Dutch 3‑MMC market using drug‑checking data",
+     "quote": "Observational study using drug checking data collected from 2012 to 2024 through DIMS, a national network of 33 drug checking services operating throughout the Netherlands.",
+     "why": "a number of the sentence is not in its quote"
+    }
+   ]
+  },
+  {
+   "title": "Integrative treatment approach to problematic sexualized drug use (Chemsex) of 3-methylmethcathinone: a case report",
+   "read": "full",
+   "kind": "case",
+   "at": "10.1186/s13256-025-05492-9",
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
+  },
+  {
+   "title": "Bath salts",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/bath-salts.html",
+   "kept": 1,
+   "thrown": []
+  },
+  {
+   "title": "Synthetic cathinones",
+   "read": "page",
+   "kind": "official",
+   "at": "https://adf.org.au/drug-facts/synthetic-cathinones/",
+   "kept": 0,
+   "thrown": []
   }
  ],
- "soft": "a source could not be fetched",
+ "plan": "the planner gave no plan that could be used: the writer chose the items itself",
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.7079,
+   "but": 0.0334,
+   "how1": 0.8145
+  },
+  "scores_quotes_alone": {
+   "short": 0.7251,
+   "but": 0.0691,
+   "how1": 0.7994
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Bath salt effects usually start within minutes to an hour and can last for several hours. It is not known how long they stay in the body or if a drug test finds them.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "healthcanada_bath-salts",
+       "where": "Short-term effects of \"bath salts\"",
+       "quote": "You usually feel the effects of “bath salts” quickly, within several minutes to an hour. The effects can last for several hours.",
+       "sha": "b8b8dc9d9dfe6929"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Adds statements about unknown body retention time and drug test detection that are not present in the passage."
+    },
+    {
+     "part": "but",
+     "text": "The information only covers how long the effects last, not how long the drug stays in the body or if tests detect it.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "healthcanada_bath-salts",
+       "where": "Short-term effects of \"bath salts\"",
+       "quote": "You usually feel the effects of “bath salts” quickly, within several minutes to an hour. The effects can last for several hours.",
+       "sha": "b8b8dc9d9dfe6929"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Claims the passage only covers effect duration and excludes other information, which the passage does not state."
+    },
+    {
+     "part": "how1",
+     "text": "People usually feel the effects of bath salts within several minutes to an hour, and the effects can last for several hours.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "healthcanada_bath-salts",
+       "where": "Short-term effects of \"bath salts\"",
+       "quote": "You usually feel the effects of “bath salts” quickly, within several minutes to an hour. The effects can last for several hours.",
+       "sha": "b8b8dc9d9dfe6929"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Bath salt effects usually start within minutes to an hour and can last for several hours.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "healthcanada_bath-salts",
+       "where": "Short-term effects of \"bath salts\"",
+       "quote": "You usually feel the effects of “bath salts” quickly, within several minutes to an hour. The effects can last for several hours.",
+       "sha": "b8b8dc9d9dfe6929"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it does not answer the question itself"
+    },
+    {
+     "part": "but",
+     "text": "The information only covers how long the effects last, not how long the drug stays in the body or if tests find it.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "healthcanada_bath-salts",
+       "where": "Short-term effects of \"bath salts\"",
+       "quote": "You usually feel the effects of “bath salts” quickly, within several minutes to an hour. The effects can last for several hours.",
+       "sha": "b8b8dc9d9dfe6929"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "adds claim about scope (only covers duration, not metabolism or detection) not stated in the passage"
+    },
+    {
+     "part": "how1",
+     "text": "People usually feel bath salt effects within several minutes to an hour, and these effects can last for several hours.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "healthcanada_bath-salts",
+       "where": "Short-term effects of \"bath salts\"",
+       "quote": "You usually feel the effects of “bath salts” quickly, within several minutes to an hour. The effects can last for several hours.",
+       "sha": "b8b8dc9d9dfe6929"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Bath salt effects usually start within minutes to an hour and can last for several hours.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "healthcanada_bath-salts",
+       "where": "Short-term effects of \"bath salts\"",
+       "quote": "You usually feel the effects of “bath salts” quickly, within several minutes to an hour. The effects can last for several hours.",
+       "sha": "b8b8dc9d9dfe6929"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it does not answer the question itself"
+    },
+    {
+     "part": "but",
+     "text": "The information only covers how long the effects last, not how long the drug stays in the body or if tests find it.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "healthcanada_bath-salts",
+       "where": "Short-term effects of \"bath salts\"",
+       "quote": "You usually feel the effects of “bath salts” quickly, within several minutes to an hour. The effects can last for several hours.",
+       "sha": "b8b8dc9d9dfe6929"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not state that the information only covers effect duration and excludes information about drug persistence in the body or detection."
+    },
+    {
+     "part": "how1",
+     "text": "People usually feel the effects of bath salts within several minutes to an hour, and the effects can last for several hours.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "healthcanada_bath-salts",
+       "where": "Short-term effects of \"bath salts\"",
+       "quote": "You usually feel the effects of “bath salts” quickly, within several minutes to an hour. The effects can last for several hours.",
+       "sha": "b8b8dc9d9dfe6929"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
  "place": {
   "home": "synthetic-cathinones",
   "also": [],
