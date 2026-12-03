@@ -39,7 +39,20 @@ def main(argv):
     try: have = {n.split("/")[-1] for n in json.load(open(ROOT / "data/verification/papers-2026-12-03/on-computer.json", encoding="utf-8"))["pdfs"]}
     except (OSError, ValueError, KeyError): have = set()
     gone = [x for x in rows + old if x["doi"].lower() in site]
-    out = [dict({k: v for k, v in x.items() if k != "have"}, **({"have": 1} if x["file"] in have else {})) for x in rows + old if x["doi"].lower() not in site]
+    # (21:26) a paper he saved for the list has its reference record now: its APA from that record (corrected from the article where Crossref was wrong:
+    # Brecher's names in capitals, Frank's first page only), and it counts as saved where the record's PDF is in his folders (Brecher's file has another name)
+    sys.path.insert(0, str(ROOT / "scripts" / "auto")); import papers as P
+    rec = {x["DOI"].lower(): x for f in glob.glob(str(ROOT / "data/references/*.json")) for x in json.load(open(f, encoding="utf-8")) if isinstance(x, dict) and x.get("DOI")}
+    havepath = {n for n in (json.load(open(ROOT / "data/verification/papers-2026-12-03/on-computer.json", encoding="utf-8")).get("pdfs") or [])} if have else set()
+    def fix(x):
+        r = rec.get(x["doi"].lower()); y = {k: v for k, v in x.items() if k != "have"}
+        if r and x.get("g") == "H":
+            try: y["apa"] = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", P.apa(r)))).strip()
+            except Exception: pass
+        p = str(((r or {}).get("verification") or {}).get("pdf_path") or "").replace("PDFs/", "", 1)
+        if x["file"] in have or (p and p in havepath): y["have"] = 1
+        return y
+    out = [fix(x) for x in rows + old if x["doi"].lower() not in site]
     for f in [p] + ([pathlib.Path(argv[1]) / "papers.json"] if len(argv) > 1 else []):
         json.dump(out, open(f, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"hart: {sum(1 for x in out if x['g'] == 'H')} papers shown first, {sum(1 for x in out if x['g'] != 'H')} after them; left out as already in the encyclopedia: {len(gone)} ({sum(1 for x in gone if x['g'] == 'H')} of the first tab); marked as on his computer: {sum(1 for x in out if x.get('have'))}; waiting: {len(waiting)}")

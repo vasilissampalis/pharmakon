@@ -82,7 +82,7 @@ button:focus-visible, .tab:focus-visible, input:focus-visible { outline: 3px sol
       var apa = document.createElement("p"); apa.className = "apa"; apa.textContent = (r.k ? r.k + ". " : "") + r.apa;
       var f = document.createElement("p"); f.className = "for"; f.textContent = "For: " + r.q.join(" · ") + (r.n > r.q.length ? " (and " + (r.n - r.q.length) + " more)" : "");
       var dir = document.createElement("p"); dir.className = "dir"; dir.appendChild(document.createTextNode("Save in: ")); var code = document.createElement("code"); code.textContent = "DrugEncyclopedia/PDFs/" + r.dir + "/"; dir.appendChild(code);
-      if (r["new"]) { var nw = document.createElement("span"); nw.className = "new"; nw.textContent = "new folder"; dir.appendChild(nw); }
+      if (r["new"] && !r.have) { var nw = document.createElement("span"); nw.className = "new"; nw.textContent = "new folder"; dir.appendChild(nw); }
       if (r.have) { var hv = document.createElement("span"); hv.className = "new"; hv.textContent = "already in your folder"; dir.appendChild(hv); }
       var b = document.createElement("div"); b.className = "btns";
       [["Copy DOI", "https://doi.org/" + r.doi], ["Copy file name", r.file]].forEach(function (x) { var bt = document.createElement("button"); bt.type = "button"; bt.textContent = x[0]; bt.addEventListener("click", function () { copy(x[1], bt, x[0]); }); b.appendChild(bt); });
