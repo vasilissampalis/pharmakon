@@ -74,3 +74,42 @@ below are the editor's notes of them, made the same evening.
     +0.47) differ from Figure 2 (about +0.72 and +0.64 by pixel); 21 experts are thanked (one an author) against a stated
     panel of 19.
   - `lachenmeier_2015`: no card (an automatic filter stopped the reader; not retried).
+- Reader 844 (`cross-cutting/sc_wodak_2006`, `cross-cutting/sc_wood_2006b`, `cocaine/sc_betancourt_2011`, `pcp/sc_mccarron_1981`;
+  the editors' calculations in `data/verification/pdf-2026-12-03b/844_calculations.py`):
+  - Wodak and Cooney (2006): filed as a narrative review: it calls itself systematic but reports no search, criteria or
+    appraisal. "No increase in drug use" rests on one paragraph citing 12 studies, with no numbers; the only figure is from
+    Watters (1994): injections fell from 1.9 to 0.7 a day. A pointer only. The abstract says six added criteria where the body
+    has five, and it swaps Hurley's 52/29 city counts. The record's "online first 2009" was the year Crossref dates the copy
+    online, not a first appearance: removed (from every record where it came after the issue year).
+  - Wood et al. (2006): the methods put both the "before" and the "after" years after the site opened on 22 September 2003.
+    The outcome is police charges. "No rise in trafficking" rests on a crackdown spike in the comparison year; outside that
+    spike, charges were higher after the opening; the 95% interval reaches +48%. ROBINS-I critical.
+  - Betancourt et al. (2011): no detectable differences in inhibitory control, working memory or vocabulary, but the
+    intervals reach about half a standard deviation worse. The abstract's memory "effects" are p = 0.055 and one adjusted
+    result, out of 30 tests. Exposed babies were born earlier and smaller; prenatal tobacco (96% of exposed babies) cannot be
+    separated from cocaine; both groups scored below national norms. Power is given as 0.04 and 0.4 SD; one p value for three
+    tests; face-memory p values that do not fit their standard errors.
+  - McCarron et al. (1981): the abstract says emergency department, but 850 of the 1,000 cases were on prison wards.
+    "Violent" (35%) is undefined; 152 of the 354 violent episodes are never described, and self-injury is counted. Violence
+    was as common with PCP alone. "Superhuman strength" is an impression with no count. Percentages use mismatched
+    denominators.
+  - Companions not on file: Guydish et al. (1993), AIDS 7:871-876; Gibson et al. (2001), AIDS 15:1329-1341; Freeman et al.
+    (2005), Drug and Alcohol Review 24:173-184 (DOIs to be confirmed with Crossref).
+- Reader 840 (`cannabis/sc_tashkin_2013`, `cannabis/sc_melchior_2019`, `mdma/sc_cole_2014`):
+  - Tashkin (2013), a narrative review: bronchitis symptoms and airway inflammation, but not the tobacco-type loss of airflow
+    (FEV1 fell 30.8 ml a year against 25.3 in people who smoked nothing and 56.5 with tobacco); no raised cancer risk at light
+    or moderate use; heavy use unresolved (the one positive estimate, RR 5.7, rests on 14 cases). The abstract's "causes"
+    rests on small cross-sectional bronchoscopy studies; the summary says "imply ... pneumonia" where the body says "unclear";
+    "far lower than tobacco" compares typical amounts smoked, not equal amounts. 19 of 89 references are the author's own.
+    Three ratio intervals look misprinted (1.5, 2.59, 8.2); two sample sizes for one cohort.
+  - Melchior et al. (2019), AMSTAR 2 critically low: the "small increase" after recreational legalisation is SMD 0.03 (-0.01
+    to 0.07), too small to tell from no change, pooled after dropping the only very-low-risk study (Cerda 2017: a rise in
+    Washington, none in Colorado), while the text says the high-risk study stayed in. The abstract's claim that low-risk
+    studies showed no change contradicts its results. Tables contradict the text for six studies; several d values are
+    implausible (-1.72, 1.71) or outside their own intervals (Kerr, Pacula). Companions: Cerda et al. (2017), JAMA
+    Pediatrics 171:142-149; Sarvet et al. (2018), Addiction 113:1003-1016; Tan et al. (2009), CMAJ 180:814-820.
+  - Cole (2014), a narrative essay-review: a useful list of research flaws (only 59 of 100 people reporting use had MDMA in
+    their hair; tablet content unknown; no study measured people before they started), but "few are harmed" is asserted
+    without data, and nothing after 2008 is cited; works cited are missing from the reference list (Morgan 1999, others).
+    The PDF opens with a cover page: printed p. 44 is PDF page 2 (added to `data/access/pdf-page-basis.json`).
+

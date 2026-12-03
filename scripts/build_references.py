@@ -136,7 +136,7 @@ def record(rid, cr, where):
     if rec.get("number") and rec.get("page"): del rec["page"]  # an article with an article number has no page range to print (APA 7: "Article 390")
     if rec.get("issue") and re.search(r"[a-z]{3}\d", rec["issue"]): del rec["issue"]  # BMJ's Crossref 'issue' is a date code ("jun10 9"), not an issue
     if re.fullmatch(r"[a-z]\d+", rec.get("page", "")) and not rec.get("number"): rec["number"] = rec.pop("page")  # an e-locator (BMJ h2698, e536): APA prints "Article h2698"
-    if online and online != yr: rec["verification"]["online_first_year"] = int(online)
+    if online and yr and int(online) < int(yr): rec["verification"]["online_first_year"] = int(online)  # only an EARLIER online year: Crossref's online date for an old article put online years later is not "online first" (3 December 2026: 1980 papers shown as "online first 2012")
     upd = [u for u in cr.get("upd", []) if not u.startswith("to:")]
     if any("retraction" in u for u in upd):
         rec["verification"]["retraction_check"] = {"status": "retracted", "checked_on": TODAY, "note": "Crossref lists a retraction notice for this DOI."}
