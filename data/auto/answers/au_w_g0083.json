@@ -15,142 +15,164 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-22",
+  "on": "2026-12-03",
   "models": {
    "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "groq:openai/gpt-oss-120b",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3-flash-preview",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
-   "writer_2": "groq:qwen/qwen3.8-27b",
-   "also2_else": "gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "gemini:gemma-4-31b-it",
-   "writer_first": "gemini:gemma-4-26b-a4b-it"
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "@cf/openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
   },
-  "run": "45085493738",
-  "read_seconds": 100,
+  "run": "47007624329",
+  "read_by": {
+   "gemini-3.5-flash-lite": 10,
+   "llama-4-scout-17b-16e-instruct": 1
+  },
+  "read_seconds": 66,
   "from": {
    "papers": 1,
    "summaries": 0,
    "official": 1
   },
-  "neurons": 0.0,
-  "seconds": 219
+  "neurons": 712.3,
+  "seconds": 122
  },
- "status": "none",
- "why": "the second reader did not accept the answer",
+ "status": "published",
+ "why": "passed every gate",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
-  "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "5 findings kept from 2 sources (1 papers read in full, 1 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 official page(s), 0 paper(s) read in summary only",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 7717) gemma-4-26b-a4b-it gave no answer in the form asked for: qwen3.8-27b wrote from there.",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.51, but 0.08, how1 0.34, how2 0.65",
-  "check": "short: NOT accepted: it does not answer the question itself; but: NOT accepted: Passage discusses variability of effects, not variability of how long kava stays in the body.; how1: accepted; how2: accepted"
+  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gemini-3.5-flash-lite read from there",
+  "read": "4 findings kept from 2 sources (1 papers read in full, 1 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Kava can stay in the body for more than 24 hours. It leaves through urine and feces, with a half-life of about 9 hours.”: it does not answer the question itself | the But “How long it stays varies by size, weight, health, previous use, other drugs, amount, strength, and environment",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it repeats 8 words of the short answer (“in the body for more than 24 hours”): each line of How adds something the short answer does not already say)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.96, but 0.96, how2 0.99",
+  "check": "every sentence kept was accepted by the second reader (@cf/openai/gpt-oss-120b)",
+  "but": "the writer's But was not accepted (The passages do not contain the statement \"This is based on a review of research.\"): the code wrote the But itself, from what this answer rests on",
+  "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
   {
    "read": "full",
    "ref": {
-    "id": "wang_2021",
+    "id": "bian_2020",
     "type": "article-journal",
-    "title": "Biological activity, hepatotoxicity, and structure-activity relationship of kavalactones and flavokavins, the two main bioactive components in kava (piper methysticum)",
+    "title": "Kava as a clinical nutrient: Promises and challenges",
     "author": [
      {
+      "family": "Bian",
+      "given": "Tengfei"
+     },
+     {
+      "family": "Corral",
+      "given": "Pedro"
+     },
+     {
       "family": "Wang",
-      "given": "Yingli"
+      "given": "Yuzhi"
      },
      {
-      "family": "Su",
-      "given": "Chao"
+      "family": "Botello",
+      "given": "Jordy"
      },
      {
-      "family": "Zhang",
-      "given": "Bo"
+      "family": "Kingston",
+      "given": "Rick"
      },
      {
-      "family": "Niu",
-      "given": "Yang"
+      "family": "Daniels",
+      "given": "Tyler"
      },
      {
-      "family": "Ren",
-      "given": "Ruru"
+      "family": "Salloum",
+      "given": "Ramzi G."
      },
      {
-      "family": "Zhao",
-      "given": "Xiaojun"
+      "family": "Johnston",
+      "given": "Edward"
      },
      {
-      "family": "Yang",
-      "given": "Lingling"
+      "family": "Huo",
+      "given": "Zhiguang"
      },
      {
-      "family": "Zhang",
-      "given": "Wannian"
+      "family": "Lu",
+      "given": "Junxuan"
      },
      {
-      "family": "Ma",
-      "given": "Xueqin"
+      "family": "Liu",
+      "given": "Andrew C."
+     },
+     {
+      "family": "Xing",
+      "given": "Chengguo"
      }
     ],
-    "container-title": "Evidence-Based Complementary and Alternative Medicine",
+    "container-title": "Nutrients",
     "issued": {
      "date-parts": [
       [
-       2021
+       2020
       ]
      ]
     },
-    "DOI": "10.1155/2021/6851798",
+    "DOI": "10.3390/nu12103044",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-22",
+     "verified_on": "2026-12-03",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-22"
+      "checked_on": "2026-12-03"
      }
     },
-    "volume": "2021",
-    "page": "1-14",
-    "PMCID": "PMC8405297"
+    "volume": "12",
+    "issue": "10",
+    "number": "3044",
+    "PMCID": "PMC7600512"
    },
-   "doi": "10.1155/2021/6851798",
-   "pmcid": "PMC8405297",
-   "title": "Biological Activity, Hepatotoxicity, and Structure-Activity Relationship of Kavalactones and Flavokavins, the Two Main Bioactive Components in Kava (Piper methysticum)",
-   "year": 2021,
-   "journal": "Evidence-based complementary and alternative medicine : eCAM",
+   "doi": "10.3390/nu12103044",
+   "pmcid": "PMC7600512",
+   "title": "Kava as a Clinical Nutrient: Promises and Challenges",
+   "year": 2020,
+   "journal": "Nutrients",
    "kind": "review",
-   "people": false,
-   "near": 0.518,
+   "people": true,
+   "near": 0.653,
    "money": [
-    "The authors have no conflicts of interest."
+    "The research data cited from our own publications were partly supported by NIH R01CA193278 (C.X.) and R61AT009988 (C.X. and Carol Mathews), the College of Pharmacy Frank Duckworth Endowment (C.X.), and the University of Florida Health Cancer Center Startup fund (C.X.) and R01 AT007395 (J.L. and C.X.). The content is solely the responsibility of the authors and does not necessarily represent the official views of the National Institutes of Health.",
+    "The authors declare no conflict of interest."
    ],
-   "design": null,
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "This review aims to provide the scientific community and consumers, as well as regulatory agencies, with a broad overview on kava use and its related research.",
+    "text": "a review of kava use and related research"
+   },
    "findings": [
     {
-     "passage": 19,
-     "where": "6. Kava Metabolism",
-     "quote": "In humans, kavalactones as well as their metabolites were generally eliminated in the urine and feces, and the peak plasma levels usually occur around 2 h after ingestion, with a half-life of about 9 h.",
-     "text": "In humans, kavalactones and their metabolites are generally eliminated in the urine and feces, with peak plasma levels occurring around 2 h after ingestion and a half-life of about 9 h.",
+     "passage": 45,
+     "where": "6. Safety of Kava and Its Hepatotoxic Risk › 6.6. Safety Issues of Kava with No or Limited Knowledge of Composition",
+     "quote": "Kava exposure was confirmed in two of the four cases based on the detection of yangonin and methysticin in the urine.",
+     "text": "Kava exposure was confirmed in two of four cases based on the detection of yangonin and methysticin in the urine.",
      "id": "F1",
-     "second_hand": ""
-    },
-    {
-     "passage": 19,
-     "where": "6. Kava Metabolism",
-     "quote": "Orally administered kava water extracts were excreted mostly unchanged into urine.",
-     "text": "Orally administered kava water extracts are excreted mostly unchanged into urine.",
-     "id": "F2",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 53,
+     "where": "7. Conclusions and Future Directions",
+     "quote": "There is very limited pharmacokinetic information.",
+     "text": "There is very limited pharmacokinetic information.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "A"
   },
   {
@@ -178,15 +200,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       22
+       12,
+       3
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-22"
+     "verified_on": "2026-12-03"
     }
    },
    "title": "Kava",
@@ -207,7 +229,7 @@
      "where": "Effects of kava / Onset and duration of effects",
      "quote": "It can remain in the body for more than 24 hours.",
      "text": "Kava can remain in the body for more than 24 hours.",
-     "id": "F3",
+     "id": "F2",
      "second_hand": ""
     },
     {
@@ -215,34 +237,101 @@
      "where": "Effects of kava / Onset and duration of effects",
      "quote": "Kava is quickly absorbed by the body, reaching peak effects about 2 to 3 hours after use.",
      "text": "Kava is quickly absorbed by the body, reaching peak effects about 2 to 3 hours after use.",
-     "id": "F4",
+     "id": "F3",
      "second_hand": ""
     },
     {
      "passage": 7,
      "where": "Effects of kava / Onset and duration of effects",
-     "quote": "​How fast a drug takes effect and how long it lasts can vary depending on how it's taken - for example, whether it's drunk or taken as a tablet.",
-     "text": "How fast kava takes effect and how long it lasts can vary depending on whether it is drunk or taken as a tablet.",
-     "id": "F5",
+     "quote": "How fast a drug takes effect and how long it lasts can vary depending on how it's taken - for example, whether it's drunk or taken as a tablet.",
+     "text": "How fast kava takes effect and how long it lasts can vary depending on how it is taken, such as whether it is drunk or taken as a tablet.",
+     "id": "F4",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 6,
-     "where": "Effects of kava",
-     "quote": "Kava can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of the drug (varies from batch to batch); the environment (where the drug is taken).",
-     "text": "Kava can affect everyone differently based on size, weight, health, previous use, other drugs taken, amount taken, drug strength, and the environment.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "B"
   }
  ],
- "parts": [],
+ "parts": [
+  {
+   "part": "short",
+   "text": "Kava can stay in the body for more than 24 hours. Kava exposure was confirmed in urine.",
+   "uses": [
+    "F2",
+    "F1"
+   ],
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "adf_kava",
+     "where": "Effects of kava / Onset and duration of effects",
+     "quote": "It can remain in the body for more than 24 hours.",
+     "sha": "20f8d5fd982dc36f"
+    },
+    {
+     "label": "F1",
+     "ref": "bian_2020",
+     "where": "6. Safety of Kava and Its Hepatotoxic Risk › 6.6. Safety Issues of Kava with No or Limited Knowledge of Composition",
+     "quote": "Kava exposure was confirmed in two of the four cases based on the detection of yangonin and methysticin in the urine.",
+     "sha": "e209aad4507b4d9e"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "This rests on 1 review and 1 official page.",
+   "uses": [
+    "DA",
+    "F2"
+   ],
+   "fixed": true,
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "bian_2020",
+     "where": "Abstract",
+     "quote": "This review aims to provide the scientific community and consumers, as well as regulatory agencies, with a broad overview on kava use and its related research.",
+     "sha": "110f456eca120509"
+    },
+    {
+     "label": "F2",
+     "ref": "adf_kava",
+     "where": "Effects of kava / Onset and duration of effects",
+     "quote": "It can remain in the body for more than 24 hours.",
+     "sha": "20f8d5fd982dc36f"
+    }
+   ]
+  },
+  {
+   "part": "how2",
+   "text": "In two of four cases, kava exposure was confirmed in urine.",
+   "uses": [
+    "F1",
+    "DA"
+   ],
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "bian_2020",
+     "where": "6. Safety of Kava and Its Hepatotoxic Risk › 6.6. Safety Issues of Kava with No or Limited Knowledge of Composition",
+     "quote": "Kava exposure was confirmed in two of the four cases based on the detection of yangonin and methysticin in the urine.",
+     "sha": "e209aad4507b4d9e"
+    },
+    {
+     "label": "DA",
+     "ref": "bian_2020",
+     "where": "Abstract",
+     "quote": "This review aims to provide the scientific community and consumers, as well as regulatory agencies, with a broad overview on kava use and its related research.",
+     "sha": "110f456eca120509"
+    }
+   ],
+   "quote": "Kava exposure was confirmed in two of the four cases based on the detection",
+   "quote_ref": "bian_2020"
+  }
+ ],
  "complete": false,
- "missing": "whether a drug test can find it",
+ "missing": "a paper that stands nearer the question could not be read",
  "wanted": [
   {
    "doi": "10.1002/jcph.1263",
@@ -267,14 +356,23 @@
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-22",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "Kava as a Clinical Nutrient: Promises and Challenges",
    "read": "full",
    "kind": "review",
    "at": "10.3390/nu12103044",
-   "kept": 0,
+   "kept": 1,
    "thrown": []
   },
   {
@@ -322,15 +420,8 @@
    "read": "full",
    "kind": "review",
    "at": "10.1155/2021/6851798",
-   "kept": 2,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "A systematic review of kavalactones and flavokavins in kava focusing on biological activities, structure-activity relationships, and toxicities.",
-     "quote": "Therefore, our aim is to conduct a systematic review of kavalactones and flavokavins in kava including their biological activities, structure-activity relationships, and toxicities",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
+   "kept": 0,
+   "thrown": []
   },
   {
    "title": "Case Report: Something Is Brewing",
@@ -352,14 +443,6 @@
    "title": "Kava",
    "read": "page",
    "kind": "official",
-   "at": "https://www.drugscience.org.uk/drugs/kava",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Kava",
-   "read": "page",
-   "kind": "official",
    "at": "https://www.betterhealth.vic.gov.au/health/healthyliving/kava",
    "kept": 0,
    "thrown": []
@@ -370,57 +453,205 @@
    "kind": "official",
    "at": "https://www.nccih.nih.gov/health/kava",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "F3",
+   "F2",
    "F1"
   ],
   "direct": "",
-  "but": [
-   "L1"
-  ],
+  "but": [],
   "how": [
    [
-    "F3"
+    "F2",
+    "F4"
    ],
    [
+    "DA",
     "F1"
    ]
   ],
-  "unanswered": "whether a drug test can find it"
+  "unanswered": ""
  },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how1",
+   "text": "Kava can remain in the body for more than 24 hours, and its effect and duration vary by how it is taken.",
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "adf_kava",
+     "where": "Effects of kava / Onset and duration of effects",
+     "quote": "It can remain in the body for more than 24 hours.",
+     "sha": "20f8d5fd982dc36f"
+    },
+    {
+     "label": "F4",
+     "ref": "adf_kava",
+     "where": "Effects of kava / Onset and duration of effects",
+     "quote": "How fast a drug takes effect and how long it lasts can vary depending on how it's taken - for example, whether it's drunk or taken as a tablet.",
+     "sha": "20f8d5fd982dc36f"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 8 words of the short answer (“in the body for more than 24 hours”): each line of How adds something the short answer does not already say"
+  },
+  {
+   "try": 2,
+   "part": "how1",
+   "text": "Kava can remain in the body for more than 24 hours, and how long it lasts varies by how it is taken.",
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "adf_kava",
+     "where": "Effects of kava / Onset and duration of effects",
+     "quote": "It can remain in the body for more than 24 hours.",
+     "sha": "20f8d5fd982dc36f"
+    },
+    {
+     "label": "F4",
+     "ref": "adf_kava",
+     "where": "Effects of kava / Onset and duration of effects",
+     "quote": "How fast a drug takes effect and how long it lasts can vary depending on how it's taken - for example, whether it's drunk or taken as a tablet.",
+     "sha": "20f8d5fd982dc36f"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 8 words of the short answer (“in the body for more than 24 hours”): each line of How adds something the short answer does not already say"
+  },
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "Kava can remain in the body for more than 24 hours, and its effect time varies by how it is taken.",
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "adf_kava",
+     "where": "Effects of kava / Onset and duration of effects",
+     "quote": "It can remain in the body for more than 24 hours.",
+     "sha": "20f8d5fd982dc36f"
+    },
+    {
+     "label": "F4",
+     "ref": "adf_kava",
+     "where": "Effects of kava / Onset and duration of effects",
+     "quote": "How fast a drug takes effect and how long it lasts can vary depending on how it's taken - for example, whether it's drunk or taken as a tablet.",
+     "sha": "20f8d5fd982dc36f"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 8 words of the short answer (“in the body for more than 24 hours”): each line of How adds something the short answer does not already say"
+  },
+  {
+   "try": 3,
+   "part": "but",
+   "text": "This is based on a review of research.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "bian_2020",
+     "where": "Abstract",
+     "quote": "This review aims to provide the scientific community and consumers, as well as regulatory agencies, with a broad overview on kava use and its related research.",
+     "sha": "110f456eca120509"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passages do not contain the statement \"This is based on a review of research.\""
+  }
+ ],
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.5057,
-   "but": 0.0821,
-   "how1": 0.3356,
-   "how2": 0.6506
+   "short": 0.9598,
+   "but": 0.9598,
+   "how2": 0.9888
   },
   "scores_quotes_alone": {
-   "short": 0.4366,
-   "but": 0.0957,
-   "how1": 0.1145,
-   "how2": 0.4099
+   "short": 0.7921,
+   "but": 0.9315,
+   "how2": 0.9885
   }
  },
  "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Kava can stay in the body for more than 24 hours. Kava exposure was confirmed in urine.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "adf_kava",
+       "where": "Effects of kava / Onset and duration of effects",
+       "quote": "It can remain in the body for more than 24 hours.",
+       "sha": "20f8d5fd982dc36f"
+      },
+      {
+       "label": "F1",
+       "ref": "bian_2020",
+       "where": "6. Safety of Kava and Its Hepatotoxic Risk › 6.6. Safety Issues of Kava with No or Limited Knowledge of Composition",
+       "quote": "Kava exposure was confirmed in two of the four cases based on the detection of yangonin and methysticin in the urine.",
+       "sha": "e209aad4507b4d9e"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "It is a review of research.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "bian_2020",
+       "where": "Abstract",
+       "quote": "This review aims to provide the scientific community and consumers, as well as regulatory agencies, with a broad overview on kava use and its related research.",
+       "sha": "110f456eca120509"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (All three sentences are directly stated in the provided passages. Sentence 1 matches the passage that says kava can remain in the body for more than 24 hours and that kava exposure was confirmed in urine. Sentence 2 is supported because the)"
+    },
+    {
+     "part": "how2",
+     "text": "In two of four cases, kava exposure was confirmed in urine.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "bian_2020",
+       "where": "6. Safety of Kava and Its Hepatotoxic Risk › 6.6. Safety Issues of Kava with No or Limited Knowledge of Composition",
+       "quote": "Kava exposure was confirmed in two of the four cases based on the detection of yangonin and methysticin in the urine.",
+       "sha": "e209aad4507b4d9e"
+      },
+      {
+       "label": "DA",
+       "ref": "bian_2020",
+       "where": "Abstract",
+       "quote": "This review aims to provide the scientific community and consumers, as well as regulatory agencies, with a broad overview on kava use and its related research.",
+       "sha": "110f456eca120509"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
   {
    "try": 2,
    "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Kava can stay in the body for more than 24 hours. A drug test can find it because it leaves the body through urine and feces.",
+     "text": "Kava can stay in the body for more than 24 hours. Kava exposure was confirmed in urine.",
      "rests_on": [
       {
-       "label": "F3",
+       "label": "F2",
        "ref": "adf_kava",
        "where": "Effects of kava / Onset and duration of effects",
        "quote": "It can remain in the body for more than 24 hours.",
@@ -428,129 +659,47 @@
       },
       {
        "label": "F1",
-       "ref": "wang_2021",
-       "where": "6. Kava Metabolism",
-       "quote": "In humans, kavalactones as well as their metabolites were generally eliminated in the urine and feces, and the peak plasma levels usually occur around 2 h after ingestion, with a half-life of about 9 h.",
-       "sha": "8ef25ae3e8b2a6ba"
+       "ref": "bian_2020",
+       "where": "6. Safety of Kava and Its Hepatotoxic Risk › 6.6. Safety Issues of Kava with No or Limited Knowledge of Composition",
+       "quote": "Kava exposure was confirmed in two of the four cases based on the detection of yangonin and methysticin in the urine.",
+       "sha": "e209aad4507b4d9e"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages confirm that kava can remain in the body >24 h and is eliminated in urine and feces, but they do not state that a drug test can detect it."
+     "ok": true
     },
     {
      "part": "but",
-     "text": "How long it stays varies by size, weight, health, previous use, other drugs, amount, strength, and environment.",
+     "text": "This is based on a review of research.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "adf_kava",
-       "where": "Effects of kava",
-       "quote": "Kava can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of the drug (varies from batch to batch); the environment (where the drug is taken).",
-       "sha": "45fe6f8ebf23df86"
+       "label": "DA",
+       "ref": "bian_2020",
+       "where": "Abstract",
+       "quote": "This review aims to provide the scientific community and consumers, as well as regulatory agencies, with a broad overview on kava use and its related research.",
+       "sha": "110f456eca120509"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage lists factors that affect how kava affects individuals, not specifically how the duration it stays in the body varies by those factors."
-    },
-    {
-     "part": "how1",
-     "text": "Australia's Alcohol and Drug Foundation says kava can remain in the body for more than 24 hours.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "adf_kava",
-       "where": "Effects of kava / Onset and duration of effects",
-       "quote": "It can remain in the body for more than 24 hours.",
-       "sha": "20f8d5fd982dc36f"
-      }
-     ],
-     "ok": true
+     "said": "The passage does not state that the claim is based on a review of research."
     },
     {
      "part": "how2",
-     "text": "A 2021 review says kavalactones leave the body in urine and feces, with peak levels around 2 hours and a half-life of about 9 hours.",
+     "text": "In two of four cases, kava exposure was confirmed in urine.",
      "rests_on": [
       {
        "label": "F1",
-       "ref": "wang_2021",
-       "where": "6. Kava Metabolism",
-       "quote": "In humans, kavalactones as well as their metabolites were generally eliminated in the urine and feces, and the peak plasma levels usually occur around 2 h after ingestion, with a half-life of about 9 h.",
-       "sha": "8ef25ae3e8b2a6ba"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Kava can stay in the body for more than 24 hours. It leaves through urine and feces, with a half-life of about 9 hours.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "adf_kava",
-       "where": "Effects of kava / Onset and duration of effects",
-       "quote": "It can remain in the body for more than 24 hours.",
-       "sha": "20f8d5fd982dc36f"
+       "ref": "bian_2020",
+       "where": "6. Safety of Kava and Its Hepatotoxic Risk › 6.6. Safety Issues of Kava with No or Limited Knowledge of Composition",
+       "quote": "Kava exposure was confirmed in two of the four cases based on the detection of yangonin and methysticin in the urine.",
+       "sha": "e209aad4507b4d9e"
       },
       {
-       "label": "F1",
-       "ref": "wang_2021",
-       "where": "6. Kava Metabolism",
-       "quote": "In humans, kavalactones as well as their metabolites were generally eliminated in the urine and feces, and the peak plasma levels usually occur around 2 h after ingestion, with a half-life of about 9 h.",
-       "sha": "8ef25ae3e8b2a6ba"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it does not answer the question itself"
-    },
-    {
-     "part": "but",
-     "text": "How long it stays varies by size, weight, health, previous use, other drugs, amount, strength, and environment.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "adf_kava",
-       "where": "Effects of kava",
-       "quote": "Kava can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of the drug (varies from batch to batch); the environment (where the drug is taken).",
-       "sha": "45fe6f8ebf23df86"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "Passage discusses variability of effects, not variability of how long kava stays in the body."
-    },
-    {
-     "part": "how1",
-     "text": "Australia's Alcohol and Drug Foundation says kava can remain in the body for more than 24 hours.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "adf_kava",
-       "where": "Effects of kava / Onset and duration of effects",
-       "quote": "It can remain in the body for more than 24 hours.",
-       "sha": "20f8d5fd982dc36f"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "A 2021 review says kavalactones leave in urine and feces, peaking at 2 hours with a 9-hour half-life.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "wang_2021",
-       "where": "6. Kava Metabolism",
-       "quote": "In humans, kavalactones as well as their metabolites were generally eliminated in the urine and feces, and the peak plasma levels usually occur around 2 h after ingestion, with a half-life of about 9 h.",
-       "sha": "8ef25ae3e8b2a6ba"
+       "label": "DA",
+       "ref": "bian_2020",
+       "where": "Abstract",
+       "quote": "This review aims to provide the scientific community and consumers, as well as regulatory agencies, with a broad overview on kava use and its related research.",
+       "sha": "110f456eca120509"
       }
      ],
      "ok": true
@@ -558,6 +707,10 @@
    ]
   }
  ],
+ "with_checked": {
+  "differs": [],
+  "same": []
+ },
  "place": {
   "home": "new:Kava",
   "also": [],

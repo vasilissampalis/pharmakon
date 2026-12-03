@@ -15,37 +15,142 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-22",
+  "on": "2026-12-03",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "groq:openai/gpt-oss-120b",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
-   "writer_2": "groq:qwen/qwen3.8-27b",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "@cf/openai/gpt-oss-120b",
+   "planner": "@cf/openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
   },
-  "run": "45053089843",
-  "read_seconds": 68,
+  "run": "47007624329",
+  "read_by": {
+   "gemini-3.5-flash-lite": 2,
+   "llama-4-scout-17b-16e-instruct": 1
+  },
+  "read_seconds": 40,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
-  "neurons": 0.0,
-  "seconds": 224
+  "neurons": 619.9,
+  "seconds": 89
  },
  "status": "none",
- "why": "no draft passed: broken at try 3: short: a clinical word where an everyday one exists (“intoxication”): say it plainly",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (Passages do not mention baclofen getting you high; they only discuss sedation and drowsiness.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 official page(s), 0 paper(s) read in summary only",
-  "rules": "broken at try 3: short: a clinical word where an everyday one exists (“intoxication”): say it plainly"
+  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gemini-3.5-flash-lite read from there",
+  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "rules": "broken at try 3: short: a clinical word where an everyday one exists (“intoxication”): say it plainly; short: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.41, but 0.30, how1 0.98, how2 0.97",
+  "check": "not accepted at try 2: a second reader did not accept short (Passages do not mention baclofen getting you high; they only discuss sedation and drowsiness.). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
  },
  "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "romito_2021",
+    "type": "article-journal",
+    "title": "Baclofen therapeutics, toxicity, and withdrawal: A narrative review",
+    "author": [
+     {
+      "family": "Romito",
+      "given": "Jia W"
+     },
+     {
+      "family": "Turner",
+      "given": "Emily R"
+     },
+     {
+      "family": "Rosener",
+      "given": "John A"
+     },
+     {
+      "family": "Coldiron",
+      "given": "Landon"
+     },
+     {
+      "family": "Udipi",
+      "given": "Ashutosh"
+     },
+     {
+      "family": "Nohrn",
+      "given": "Linsey"
+     },
+     {
+      "family": "Tausiani",
+      "given": "Jacob"
+     },
+     {
+      "family": "Romito",
+      "given": "Bryan T"
+     }
+    ],
+    "container-title": "SAGE Open Medicine",
+    "issued": {
+     "date-parts": [
+      [
+       2021
+      ]
+     ]
+    },
+    "DOI": "10.1177/20503121211022197",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-03",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-03"
+     }
+    },
+    "volume": "9",
+    "number": "20503121211022197",
+    "PMCID": "PMC8182184"
+   },
+   "doi": "10.1177/20503121211022197",
+   "pmcid": "PMC8182184",
+   "title": "Baclofen therapeutics, toxicity, and withdrawal: A narrative review",
+   "year": 2021,
+   "journal": "SAGE open medicine",
+   "kind": "review",
+   "people": false,
+   "near": 0.824,
+   "money": [],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "This narrative review provides an overview of the historical and emerging uses of baclofen, offers practical dosing recommendations for both oral and intrathecal routes of administration, and reviews the diagnosis and management of both baclofen toxicity and withdrawal.",
+    "text": "narrative review of baclofen therapeutics, toxicity, and withdrawal"
+   },
+   "findings": [
+    {
+     "passage": 23,
+     "where": "Baclofen toxicity › Variation in baclofen toxicity presentation",
+     "quote": "Hypotension, hypotonia, bradycardia, and respiratory depression are expected signs of baclofen toxicity, although the clinical presentation can vary dramatically.",
+     "text": "Hypotension, hypotonia, bradycardia, and respiratory depression are expected signs of baclofen toxicity.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 12,
+     "where": "Oral baclofen › Oral baclofen pharmacokinetics and pharmacodynamics",
+     "quote": "Accordingly, oral baclofen may require higher doses to achieve a therapeutic effect and have an increased potential for unwanted side effects, such as somnolence and sedation.",
+     "text": "Oral baclofen may have an increased potential for unwanted side effects, such as somnolence and sedation.",
+     "id": "F2",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "A"
+  },
   {
    "read": "full",
    "ref": {
@@ -80,10 +185,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-22",
+     "verified_on": "2026-12-03",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-22"
+      "checked_on": "2026-12-03"
      }
     },
     "volume": "9",
@@ -103,31 +208,31 @@
     "passage": 7,
     "where": "Introduction",
     "quote": "This focused narrative review thus addresses the main pharmacoepidemiological and pharmacovigilance studies published on the off-label use of baclofen for AUD.",
-    "text": "A focused narrative review of pharmacoepidemiological and pharmacovigilance studies on the off-label use of baclofen for alcohol use disorder."
+    "text": "a focused narrative review of pharmacoepidemiological and pharmacovigilance studies on the off-label use of baclofen for alcohol use disorder"
    },
    "findings": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "The GABA-B-related pharmacology of baclofen expose patients to a specific profile of neuropsychiatric adverse drug reactions (ADRs), primarily some frequent sedative symptoms",
-     "text": "The pharmacology of baclofen exposes patients to neuropsychiatric adverse drug reactions, which primarily include frequent sedative symptoms.",
-     "id": "F1",
+     "passage": 19,
+     "where": "Discussion",
+     "quote": "Among the different ADRs induced by baclofen in AUD patients, the most frequent types surely pertain to sedation and the associated symptoms, e.g., drowsiness, dizziness, or confusion.",
+     "text": "The most frequent adverse drug reactions induced by baclofen in alcohol use disorder patients pertain to sedation and associated symptoms such as drowsiness, dizziness, or confusion.",
+     "id": "F3",
      "second_hand": ""
     },
     {
      "passage": 16,
      "where": "Adverse drug reactions with unclear baclofen causality",
      "quote": "The sedative effects of baclofen may theoretically expose the treated patients to an increased risk of intoxication and coma.",
-     "text": "The sedative effects of baclofen may theoretically expose patients to an increased risk of intoxication and coma.",
-     "id": "F2",
+     "text": "The sedative effects of baclofen may theoretically expose treated patients to an increased risk of intoxication and coma.",
+     "id": "F4",
      "second_hand": ""
     },
     {
      "passage": 1,
      "where": "Abstract",
-     "quote": "Other frequent neuropsychiatric ADRs can occur, i.e., tinnitus, insomnia, or dizziness. More rarely, other serious ADRs have been reported, like seizures, manic symptoms, or sleep apnea.",
-     "text": "Other frequent neuropsychiatric adverse drug reactions include tinnitus, insomnia, or dizziness, while more rare serious reactions include seizures, manic symptoms, or sleep apnea.",
-     "id": "F3",
+     "quote": "Other frequent neuropsychiatric ADRs can occur, i.e., tinnitus, insomnia, or dizziness.",
+     "text": "Other frequent neuropsychiatric adverse drug reactions that can occur include tinnitus, insomnia, or dizziness.",
+     "id": "F5",
      "second_hand": ""
     }
    ],
@@ -135,106 +240,18 @@
     {
      "passage": 22,
      "where": "Discussion",
-     "quote": "baclofen tolerability has been questioned by some pharmacovigilance signals, but no well-designed unbiased study has ever demonstrated that baclofen could be clearly harmful for AUD patients.",
-     "text": "No well-designed unbiased study has demonstrated that baclofen is clearly harmful for patients with alcohol use disorder.",
+     "quote": "Similarly, baclofen tolerability has been questioned by some pharmacovigilance signals, but no well-designed unbiased study has ever demonstrated that baclofen could be clearly harmful for AUD patients.",
+     "text": "No well-designed unbiased study has ever demonstrated that baclofen could be clearly harmful for alcohol use disorder patients, even though tolerability has been questioned by some pharmacovigilance signals.",
      "id": "L1",
      "second_hand": ""
     }
    ],
-   "tag": "A"
-  },
-  {
-   "read": "full",
-   "ref": {
-    "id": "debeaurepaire_2024",
-    "type": "article-journal",
-    "title": "Baclofen in the treatment of alcohol use disorder: Tailored doses matter",
-    "author": [
-     {
-      "family": "de Beaurepaire",
-      "given": "Renaud"
-     },
-     {
-      "family": "Jaury",
-      "given": "Philippe"
-     }
-    ],
-    "container-title": "Alcohol and Alcoholism",
-    "issued": {
-     "date-parts": [
-      [
-       2024
-      ]
-     ]
-    },
-    "DOI": "10.1093/alcalc/agad090",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-22",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-11-22"
-     }
-    },
-    "volume": "59",
-    "issue": "2",
-    "number": "agad090",
-    "PMCID": "PMC10807704"
-   },
-   "doi": "10.1093/alcalc/agad090",
-   "pmcid": "PMC10807704",
-   "title": "Baclofen in the treatment of alcohol use disorder: tailored doses matter",
-   "year": 2024,
-   "journal": "Alcohol and alcoholism (Oxford, Oxfordshire)",
-   "kind": "review",
-   "people": true,
-   "near": 0.789,
-   "money": [
-    "P.J. has received fees from Ethypharm Laboratories. R.B. has no conflicts of interest.",
-    "No funding."
-   ],
-   "design": {
-    "passage": 2,
-    "where": "Abstract",
-    "quote": "A narrative review of the results of randomized controlled trials (RCTs) and observational studies that used tailored baclofen prescribing and of the severe adverse effects of baclofen that have been reported in the literature.",
-    "text": "A narrative review of randomized controlled trials and observational studies on tailored baclofen prescribing for alcohol use disorder."
-   },
-   "findings": [
-    {
-     "passage": 22,
-     "where": "Safety concerns that might limit the use of high-dose baclofen in alcohol use disorder › Sleep-disordered breathing",
-     "quote": "baclofen and alcohol strongly interact. At a molecular level, both directly alter GABA-B function and indirectly alter the activity of many common receptors and pathways. In clinical practice, both baclofen and alcohol produce sedation, dizziness, unsteady gait, sensory alterations, confusion, impairment in attention and memory, and sleep disorders",
-     "text": "Baclofen and alcohol interact to produce sedation, dizziness, unsteady gait, sensory alterations, confusion, impairment in attention and memory, and sleep disorders.",
-     "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 14,
-     "where": "Safety concerns that might limit the use of high-dose baclofen in alcohol use disorder",
-     "quote": "other than initial mild sedation, baclofen has few side effects",
-     "text": "Baclofen causes initial mild sedation.",
-     "id": "F5",
-     "second_hand": "According to the 1993 edition of the Physicians' Desk Reference: \"other than initial mild sedation, baclofen has few side effects\"."
-    },
-    {
-     "passage": 14,
-     "where": "Safety concerns that might limit the use of high-dose baclofen in alcohol use disorder",
-     "quote": "serious side effects of baclofen are rare and happen in less than 1 in 10,000 people",
-     "text": "Serious side effects of baclofen occur in less than 1 in 10,000 people.",
-     "id": "F6",
-     "second_hand": "According to the: \"serious side effects of baclofen are rare and happen in less than 1 in 10,000 people\"."
-    }
-   ],
-   "limits": [],
    "tag": "B"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "whether baclofen can produce a euphoric high",
  "wanted": [
   {
    "doi": "10.1080/17425255.2020.1740681",
@@ -247,7 +264,7 @@
    "doi": "10.1016/j.forsciint.2020.110541",
    "apa": "Drevin, G., Briet, M., Ghamrawi, S., Beloncle, F., & Abbara, C. (2020). Baclofen overdose following recreational use in adolescents and young adults: A case report and review of the literature. Forensic Science International, 316, Article 110541. https://doi.org/10.1016/j.forsciint.2020.110541",
    "near": 0.853,
-   "why": "a review or meta-analysis in people; nearness to the question 0.85; cited 10 times; its full text is not open",
+   "why": "a review or meta-analysis in people; nearness to the question 0.85; cited 11 times; its full text is not open",
    "file": "drevin_2020_j_forsciint_2020_110541.pdf"
   },
   {
@@ -259,16 +276,43 @@
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-22",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: broken at try 3: short: a clinical word where an everyday one exists (“intoxication”): say it plainly",
+   "short": "",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "Baclofen therapeutics, toxicity, and withdrawal: A narrative review",
    "read": "full",
    "kind": "review",
    "at": "10.1177/20503121211022197",
-   "kept": 0,
-   "thrown": [],
-   "fault": "its full text could not be fetched (HTTPError)"
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Coma, delirium, and clinical seizures only occurred with oral baclofen regimens over 200 mg/day in a published case series.",
+     "quote": "In the same series, coma, delirium, and clinical seizures only occurred with oral baclofen regimens over 200 mg/day.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "While this may provide some rough dosing guidance, the patients’ weights were not described in this series.",
+     "why": "no sentence"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "Despite this physiologic basis, there is no consistent evidence for the use of baclofen as an effective treatment for AUD.",
+     "why": "no sentence"
+    }
+   ]
   },
   {
    "title": "Safety Challenges of Using High Dose Baclofen for Alcohol Use Disorder: A Focused Review",
@@ -279,76 +323,38 @@
    "thrown": []
   },
   {
-   "title": "The Use of Baclofen as a Treatment for Alcohol Use Disorder: A Clinical Practice Perspective",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3389/fpsyt.2018.00708",
-   "kept": 0,
-   "thrown": [],
-   "fault": "its full text could not be fetched (HTTPError)"
-  },
-  {
-   "title": "Baclofen in the treatment of alcohol use disorder: tailored doses matter",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1093/alcalc/agad090",
-   "kept": 3,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "A study showed an increased risk of hospitalization and death in patients taking baclofen doses greater than 80 mg/day.",
-     "quote": "the ANSM, with other sponsors, conducted a study of the adverse effects of baclofen, which showed that there is an increased risk of hospitalization and death in patients taking doses >80 mg/day.",
-     "why": "it holds an amount or a time between uses"
-    },
-    {
-     "kind": "limit",
-     "text": "The study results may be biased because the physicians who included participants were likely interested in using baclofen for alcohol use disorder.",
-     "quote": "A limitation of the TRU might have been bias in the selection and follow-up of participants, as it is likely that most of the physicians who included subjects in the TRU cohort were interested in the ",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
-  },
-  {
    "title": "Baclofen Common brands: Lioresal, Lyflex",
    "read": "page",
    "kind": "official",
    "at": "https://www.nhs.uk/medicines/baclofen/",
    "kept": 0,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "The provided text does not contain a complete list of all possible side effects of baclofen.",
-     "quote": "These are not all the side effects of baclofen. For a full list, see the leaflet that came with your medicine",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "F5",
    "F1",
    "F2",
-   "F3"
+   "F3",
+   "F4"
   ],
-  "direct": "It can",
+  "direct": "",
   "but": [
-   "F6"
+   "L1"
   ],
   "how": [
    [
-    "DB",
-    "F5",
-    "F4"
+    "F1",
+    "F2"
    ],
    [
-    "DA",
-    "F1",
-    "F2",
-    "F3"
+    "F3",
+    "F4",
+    "F5",
+    "L1"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "whether baclofen can produce a euphoric high"
  },
  "tries": [
   {
@@ -357,113 +363,92 @@
    "parts": [
     {
      "part": "short",
-     "text": "It can cause initial mild sedation. This may theoretically increase the risk of intoxication and coma. Other frequent effects include tinnitus, insomnia, or dizziness, while more rare serious reactions include seizures, manic symptoms, or sleep apnea.",
+     "text": "Baclofen can cause sedation and drowsiness, and may lead to intoxication and coma. It can also cause hypotension, hypotonia, bradycardia, and respiratory depression.",
      "rests_on": [
       {
-       "label": "F5",
-       "ref": "debeaurepaire_2024",
-       "where": "Safety concerns that might limit the use of high-dose baclofen in alcohol use disorder",
-       "quote": "other than initial mild sedation, baclofen has few side effects",
-       "sha": "fa687cbf25492746"
-      },
-      {
        "label": "F1",
-       "ref": "rolland_2018",
-       "where": "Abstract",
-       "quote": "The GABA-B-related pharmacology of baclofen expose patients to a specific profile of neuropsychiatric adverse drug reactions (ADRs), primarily some frequent sedative symptoms",
-       "sha": "5ca5041eff4f4792"
+       "ref": "romito_2021",
+       "where": "Baclofen toxicity › Variation in baclofen toxicity presentation",
+       "quote": "Hypotension, hypotonia, bradycardia, and respiratory depression are expected signs of baclofen toxicity, although the clinical presentation can vary dramatically.",
+       "sha": "60565495a08797bb"
       },
       {
        "label": "F2",
-       "ref": "rolland_2018",
-       "where": "Adverse drug reactions with unclear baclofen causality",
-       "quote": "The sedative effects of baclofen may theoretically expose the treated patients to an increased risk of intoxication and coma.",
-       "sha": "d521974643a1da7d"
+       "ref": "romito_2021",
+       "where": "Oral baclofen › Oral baclofen pharmacokinetics and pharmacodynamics",
+       "quote": "Accordingly, oral baclofen may require higher doses to achieve a therapeutic effect and have an increased potential for unwanted side effects, such as somnolence and sedation.",
+       "sha": "e7e756c82b087797"
       },
       {
        "label": "F3",
        "ref": "rolland_2018",
-       "where": "Abstract",
-       "quote": "Other frequent neuropsychiatric ADRs can occur, i.e., tinnitus, insomnia, or dizziness. More rarely, other serious ADRs have been reported, like seizures, manic symptoms, or sleep apnea.",
-       "sha": "5ca5041eff4f4792"
+       "where": "Discussion",
+       "quote": "Among the different ADRs induced by baclofen in AUD patients, the most frequent types surely pertain to sedation and the associated symptoms, e.g., drowsiness, dizziness, or confusion.",
+       "sha": "673d3f939466c246"
+      },
+      {
+       "label": "F4",
+       "ref": "rolland_2018",
+       "where": "Adverse drug reactions with unclear baclofen causality",
+       "quote": "The sedative effects of baclofen may theoretically expose the treated patients to an increased risk of intoxication and coma.",
+       "sha": "d521974643a1da7d"
       }
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: a clinical word where an everyday one exists (“intoxication”): say it plainly"
+     "said": "a rule: a clinical word where an everyday one exists (“intoxication”): say it plainly; the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words"
     },
     {
      "part": "but",
-     "text": "A 2024 review reports that serious side effects of baclofen occur in less than 1 in 10,000 people.",
+     "text": "No well-designed unbiased study has shown baclofen is clearly harmful for alcohol use disorder patients.",
      "rests_on": [
       {
-       "label": "F6",
-       "ref": "debeaurepaire_2024",
-       "where": "Safety concerns that might limit the use of high-dose baclofen in alcohol use disorder",
-       "quote": "serious side effects of baclofen are rare and happen in less than 1 in 10,000 people",
-       "sha": "fa687cbf25492746"
+       "label": "L1",
+       "ref": "rolland_2018",
+       "where": "Discussion",
+       "quote": "Similarly, baclofen tolerability has been questioned by some pharmacovigilance signals, but no well-designed unbiased study has ever demonstrated that baclofen could be clearly harmful for AUD patients.",
+       "sha": "12ac4992bda65738"
       }
      ],
      "ok": true
     },
     {
      "part": "how1",
-     "text": "A 2024 narrative review of randomized controlled trials and observational studies says baclofen causes initial mild sedation and interacts with alcohol to cause dizziness, confusion, and sleep disorders.",
+     "text": "Oral baclofen may cause somnolence and sedation in people taking it.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "debeaurepaire_2024",
-       "where": "Abstract",
-       "quote": "A narrative review of the results of randomized controlled trials (RCTs) and observational studies that used tailored baclofen prescribing and of the severe adverse effects of baclofen that have been reported in the literature.",
-       "sha": "a2dcceaebfae24a9"
-      },
-      {
-       "label": "F5",
-       "ref": "debeaurepaire_2024",
-       "where": "Safety concerns that might limit the use of high-dose baclofen in alcohol use disorder",
-       "quote": "other than initial mild sedation, baclofen has few side effects",
-       "sha": "fa687cbf25492746"
-      },
-      {
-       "label": "F4",
-       "ref": "debeaurepaire_2024",
-       "where": "Safety concerns that might limit the use of high-dose baclofen in alcohol use disorder › Sleep-disordered breathing",
-       "quote": "baclofen and alcohol strongly interact. At a molecular level, both directly alter GABA-B function and indirectly alter the activity of many common receptors and pathways. In clinical practice, both baclofen and alcohol produce sedation, dizziness, unsteady gait, sensory alterations, confusion, impairment in attention and memory, and sleep disorders",
-       "sha": "6ec6d7bcc185276f"
+       "label": "F2",
+       "ref": "romito_2021",
+       "where": "Oral baclofen › Oral baclofen pharmacokinetics and pharmacodynamics",
+       "quote": "Accordingly, oral baclofen may require higher doses to achieve a therapeutic effect and have an increased potential for unwanted side effects, such as somnolence and sedation.",
+       "sha": "e7e756c82b087797"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "A 2018 focused narrative review of studies on the off-label use of baclofen for alcohol use disorder says it can cause sedative symptoms, tinnitus, insomnia, dizziness, seizures, or sleep apnea.",
+     "text": "Baclofen causes sedation, drowsiness, dizziness, or confusion in alcohol use disorder patients.",
      "rests_on": [
-      {
-       "label": "DA",
-       "ref": "rolland_2018",
-       "where": "Introduction",
-       "quote": "This focused narrative review thus addresses the main pharmacoepidemiological and pharmacovigilance studies published on the off-label use of baclofen for AUD.",
-       "sha": "2f5ad75d75185bf2"
-      },
-      {
-       "label": "F1",
-       "ref": "rolland_2018",
-       "where": "Abstract",
-       "quote": "The GABA-B-related pharmacology of baclofen expose patients to a specific profile of neuropsychiatric adverse drug reactions (ADRs), primarily some frequent sedative symptoms",
-       "sha": "5ca5041eff4f4792"
-      },
-      {
-       "label": "F2",
-       "ref": "rolland_2018",
-       "where": "Adverse drug reactions with unclear baclofen causality",
-       "quote": "The sedative effects of baclofen may theoretically expose the treated patients to an increased risk of intoxication and coma.",
-       "sha": "d521974643a1da7d"
-      },
       {
        "label": "F3",
        "ref": "rolland_2018",
+       "where": "Discussion",
+       "quote": "Among the different ADRs induced by baclofen in AUD patients, the most frequent types surely pertain to sedation and the associated symptoms, e.g., drowsiness, dizziness, or confusion.",
+       "sha": "673d3f939466c246"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Other frequent adverse reactions include tinnitus, insomnia, or dizziness.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "rolland_2018",
        "where": "Abstract",
-       "quote": "Other frequent neuropsychiatric ADRs can occur, i.e., tinnitus, insomnia, or dizziness. More rarely, other serious ADRs have been reported, like seizures, manic symptoms, or sleep apnea.",
+       "quote": "Other frequent neuropsychiatric ADRs can occur, i.e., tinnitus, insomnia, or dizziness.",
        "sha": "5ca5041eff4f4792"
       }
      ],
@@ -473,117 +458,98 @@
   },
   {
    "try": 2,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "It can cause mild sedation. The sedative effects may theoretically increase the risk of being intoxicated or in a coma. Other frequent effects include dizziness, insomnia, or tinnitus, while rare serious reactions include seizures, manic symptoms, or sleep apnea.",
+     "text": "It can get you high, causing drowsiness and sedation.",
      "rests_on": [
       {
-       "label": "F5",
-       "ref": "debeaurepaire_2024",
-       "where": "Safety concerns that might limit the use of high-dose baclofen in alcohol use disorder",
-       "quote": "other than initial mild sedation, baclofen has few side effects",
-       "sha": "fa687cbf25492746"
-      },
-      {
-       "label": "F1",
-       "ref": "rolland_2018",
-       "where": "Abstract",
-       "quote": "The GABA-B-related pharmacology of baclofen expose patients to a specific profile of neuropsychiatric adverse drug reactions (ADRs), primarily some frequent sedative symptoms",
-       "sha": "5ca5041eff4f4792"
-      },
-      {
        "label": "F2",
-       "ref": "rolland_2018",
-       "where": "Adverse drug reactions with unclear baclofen causality",
-       "quote": "The sedative effects of baclofen may theoretically expose the treated patients to an increased risk of intoxication and coma.",
-       "sha": "d521974643a1da7d"
+       "ref": "romito_2021",
+       "where": "Oral baclofen › Oral baclofen pharmacokinetics and pharmacodynamics",
+       "quote": "Accordingly, oral baclofen may require higher doses to achieve a therapeutic effect and have an increased potential for unwanted side effects, such as somnolence and sedation.",
+       "sha": "e7e756c82b087797"
       },
       {
        "label": "F3",
        "ref": "rolland_2018",
-       "where": "Abstract",
-       "quote": "Other frequent neuropsychiatric ADRs can occur, i.e., tinnitus, insomnia, or dizziness. More rarely, other serious ADRs have been reported, like seizures, manic symptoms, or sleep apnea.",
-       "sha": "5ca5041eff4f4792"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "A 1993 edition of the Physicians' Desk Reference reports that serious side effects occur in less than 1 in 10,000 people.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "debeaurepaire_2024",
-       "where": "Safety concerns that might limit the use of high-dose baclofen in alcohol use disorder",
-       "quote": "serious side effects of baclofen are rare and happen in less than 1 in 10,000 people",
-       "sha": "fa687cbf25492746"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: a number that is not in the paper's words it rests on (1993)"
-    },
-    {
-     "part": "how1",
-     "text": "A narrative review of randomized controlled trials and observational studies reports that baclofen causes initial mild sedation and interacts with alcohol to cause dizziness, confusion, and sleep disorders.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "debeaurepaire_2024",
-       "where": "Abstract",
-       "quote": "A narrative review of the results of randomized controlled trials (RCTs) and observational studies that used tailored baclofen prescribing and of the severe adverse effects of baclofen that have been reported in the literature.",
-       "sha": "a2dcceaebfae24a9"
-      },
-      {
-       "label": "F5",
-       "ref": "debeaurepaire_2024",
-       "where": "Safety concerns that might limit the use of high-dose baclofen in alcohol use disorder",
-       "quote": "other than initial mild sedation, baclofen has few side effects",
-       "sha": "fa687cbf25492746"
+       "where": "Discussion",
+       "quote": "Among the different ADRs induced by baclofen in AUD patients, the most frequent types surely pertain to sedation and the associated symptoms, e.g., drowsiness, dizziness, or confusion.",
+       "sha": "673d3f939466c246"
       },
       {
        "label": "F4",
-       "ref": "debeaurepaire_2024",
-       "where": "Safety concerns that might limit the use of high-dose baclofen in alcohol use disorder › Sleep-disordered breathing",
-       "quote": "baclofen and alcohol strongly interact. At a molecular level, both directly alter GABA-B function and indirectly alter the activity of many common receptors and pathways. In clinical practice, both baclofen and alcohol produce sedation, dizziness, unsteady gait, sensory alterations, confusion, impairment in attention and memory, and sleep disorders",
-       "sha": "6ec6d7bcc185276f"
+       "ref": "rolland_2018",
+       "where": "Adverse drug reactions with unclear baclofen causality",
+       "quote": "The sedative effects of baclofen may theoretically expose the treated patients to an increased risk of intoxication and coma.",
+       "sha": "d521974643a1da7d"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Passages do not mention baclofen getting you high; they only discuss sedation and drowsiness."
+    },
+    {
+     "part": "but",
+     "text": "No study has shown clear harm in alcohol use disorder patients.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "rolland_2018",
+       "where": "Discussion",
+       "quote": "Similarly, baclofen tolerability has been questioned by some pharmacovigilance signals, but no well-designed unbiased study has ever demonstrated that baclofen could be clearly harmful for AUD patients.",
+       "sha": "12ac4992bda65738"
       }
      ],
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "A focused narrative review of studies on the off-label use of baclofen for alcohol use disorder says it can cause sedative symptoms, dizziness, or rare serious reactions like seizures.",
+     "part": "how1",
+     "text": "Oral baclofen causes somnolence and sedation in people.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "rolland_2018",
-       "where": "Introduction",
-       "quote": "This focused narrative review thus addresses the main pharmacoepidemiological and pharmacovigilance studies published on the off-label use of baclofen for AUD.",
-       "sha": "2f5ad75d75185bf2"
-      },
-      {
        "label": "F1",
-       "ref": "rolland_2018",
-       "where": "Abstract",
-       "quote": "The GABA-B-related pharmacology of baclofen expose patients to a specific profile of neuropsychiatric adverse drug reactions (ADRs), primarily some frequent sedative symptoms",
-       "sha": "5ca5041eff4f4792"
+       "ref": "romito_2021",
+       "where": "Baclofen toxicity › Variation in baclofen toxicity presentation",
+       "quote": "Hypotension, hypotonia, bradycardia, and respiratory depression are expected signs of baclofen toxicity, although the clinical presentation can vary dramatically.",
+       "sha": "60565495a08797bb"
       },
       {
        "label": "F2",
+       "ref": "romito_2021",
+       "where": "Oral baclofen › Oral baclofen pharmacokinetics and pharmacodynamics",
+       "quote": "Accordingly, oral baclofen may require higher doses to achieve a therapeutic effect and have an increased potential for unwanted side effects, such as somnolence and sedation.",
+       "sha": "e7e756c82b087797"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Passages use tentative language (may have increased potential) whereas the sentence states a definite causation."
+    },
+    {
+     "part": "how2",
+     "text": "Baclofen patients with alcohol use disorder often feel drowsy, dizzy, or confused.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "rolland_2018",
+       "where": "Discussion",
+       "quote": "Among the different ADRs induced by baclofen in AUD patients, the most frequent types surely pertain to sedation and the associated symptoms, e.g., drowsiness, dizziness, or confusion.",
+       "sha": "673d3f939466c246"
+      },
+      {
+       "label": "F4",
        "ref": "rolland_2018",
        "where": "Adverse drug reactions with unclear baclofen causality",
        "quote": "The sedative effects of baclofen may theoretically expose the treated patients to an increased risk of intoxication and coma.",
        "sha": "d521974643a1da7d"
       },
       {
-       "label": "F3",
+       "label": "F5",
        "ref": "rolland_2018",
        "where": "Abstract",
-       "quote": "Other frequent neuropsychiatric ADRs can occur, i.e., tinnitus, insomnia, or dizziness. More rarely, other serious ADRs have been reported, like seizures, manic symptoms, or sleep apnea.",
+       "quote": "Other frequent neuropsychiatric ADRs can occur, i.e., tinnitus, insomnia, or dizziness.",
        "sha": "5ca5041eff4f4792"
       }
      ],
@@ -597,113 +563,92 @@
    "parts": [
     {
      "part": "short",
-     "text": "It can cause initial mild sedation. This may theoretically increase the risk of intoxication and coma. Other frequent effects include tinnitus, insomnia, or dizziness, while more rare serious reactions include seizures, manic symptoms, or sleep apnea.",
+     "text": "Baclofen can cause sedation and drowsiness, and its sedative effects may expose patients to an increased risk of intoxication and coma.",
      "rests_on": [
       {
-       "label": "F5",
-       "ref": "debeaurepaire_2024",
-       "where": "Safety concerns that might limit the use of high-dose baclofen in alcohol use disorder",
-       "quote": "other than initial mild sedation, baclofen has few side effects",
-       "sha": "fa687cbf25492746"
-      },
-      {
-       "label": "F1",
-       "ref": "rolland_2018",
-       "where": "Abstract",
-       "quote": "The GABA-B-related pharmacology of baclofen expose patients to a specific profile of neuropsychiatric adverse drug reactions (ADRs), primarily some frequent sedative symptoms",
-       "sha": "5ca5041eff4f4792"
-      },
-      {
        "label": "F2",
-       "ref": "rolland_2018",
-       "where": "Adverse drug reactions with unclear baclofen causality",
-       "quote": "The sedative effects of baclofen may theoretically expose the treated patients to an increased risk of intoxication and coma.",
-       "sha": "d521974643a1da7d"
+       "ref": "romito_2021",
+       "where": "Oral baclofen › Oral baclofen pharmacokinetics and pharmacodynamics",
+       "quote": "Accordingly, oral baclofen may require higher doses to achieve a therapeutic effect and have an increased potential for unwanted side effects, such as somnolence and sedation.",
+       "sha": "e7e756c82b087797"
       },
       {
        "label": "F3",
        "ref": "rolland_2018",
-       "where": "Abstract",
-       "quote": "Other frequent neuropsychiatric ADRs can occur, i.e., tinnitus, insomnia, or dizziness. More rarely, other serious ADRs have been reported, like seizures, manic symptoms, or sleep apnea.",
-       "sha": "5ca5041eff4f4792"
+       "where": "Discussion",
+       "quote": "Among the different ADRs induced by baclofen in AUD patients, the most frequent types surely pertain to sedation and the associated symptoms, e.g., drowsiness, dizziness, or confusion.",
+       "sha": "673d3f939466c246"
+      },
+      {
+       "label": "F4",
+       "ref": "rolland_2018",
+       "where": "Adverse drug reactions with unclear baclofen causality",
+       "quote": "The sedative effects of baclofen may theoretically expose the treated patients to an increased risk of intoxication and coma.",
+       "sha": "d521974643a1da7d"
       }
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: a clinical word where an everyday one exists (“intoxication”): say it plainly"
+     "said": "a rule: a clinical word where an everyday one exists (“intoxication”): say it plainly; the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words"
     },
     {
      "part": "but",
-     "text": "A 2024 review reports that serious side effects of baclofen occur in less than 1 in 10,000 people.",
+     "text": "No well-designed unbiased study has shown baclofen is clearly harmful for alcohol use disorder patients.",
      "rests_on": [
       {
-       "label": "F6",
-       "ref": "debeaurepaire_2024",
-       "where": "Safety concerns that might limit the use of high-dose baclofen in alcohol use disorder",
-       "quote": "serious side effects of baclofen are rare and happen in less than 1 in 10,000 people",
-       "sha": "fa687cbf25492746"
+       "label": "L1",
+       "ref": "rolland_2018",
+       "where": "Discussion",
+       "quote": "Similarly, baclofen tolerability has been questioned by some pharmacovigilance signals, but no well-designed unbiased study has ever demonstrated that baclofen could be clearly harmful for AUD patients.",
+       "sha": "12ac4992bda65738"
       }
      ],
      "ok": true
     },
     {
      "part": "how1",
-     "text": "A 2024 narrative review of randomized controlled trials and observational studies says baclofen causes initial mild sedation and interacts with alcohol to cause dizziness, confusion, and sleep disorders.",
+     "text": "Oral baclofen may have increased potential for unwanted side effects, such as somnolence and sedation.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "debeaurepaire_2024",
-       "where": "Abstract",
-       "quote": "A narrative review of the results of randomized controlled trials (RCTs) and observational studies that used tailored baclofen prescribing and of the severe adverse effects of baclofen that have been reported in the literature.",
-       "sha": "a2dcceaebfae24a9"
-      },
-      {
-       "label": "F5",
-       "ref": "debeaurepaire_2024",
-       "where": "Safety concerns that might limit the use of high-dose baclofen in alcohol use disorder",
-       "quote": "other than initial mild sedation, baclofen has few side effects",
-       "sha": "fa687cbf25492746"
-      },
-      {
-       "label": "F4",
-       "ref": "debeaurepaire_2024",
-       "where": "Safety concerns that might limit the use of high-dose baclofen in alcohol use disorder › Sleep-disordered breathing",
-       "quote": "baclofen and alcohol strongly interact. At a molecular level, both directly alter GABA-B function and indirectly alter the activity of many common receptors and pathways. In clinical practice, both baclofen and alcohol produce sedation, dizziness, unsteady gait, sensory alterations, confusion, impairment in attention and memory, and sleep disorders",
-       "sha": "6ec6d7bcc185276f"
+       "label": "F2",
+       "ref": "romito_2021",
+       "where": "Oral baclofen › Oral baclofen pharmacokinetics and pharmacodynamics",
+       "quote": "Accordingly, oral baclofen may require higher doses to achieve a therapeutic effect and have an increased potential for unwanted side effects, such as somnolence and sedation.",
+       "sha": "e7e756c82b087797"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "A 2018 focused narrative review of studies on the off-label use of baclofen for alcohol use disorder says it can cause sedative symptoms, tinnitus, insomnia, dizziness, seizures, or sleep apnea.",
+     "text": "In alcohol use disorder patients, baclofen induced sedation and associated symptoms like drowsiness, dizziness, or confusion.",
      "rests_on": [
       {
-       "label": "DA",
+       "label": "F3",
        "ref": "rolland_2018",
-       "where": "Introduction",
-       "quote": "This focused narrative review thus addresses the main pharmacoepidemiological and pharmacovigilance studies published on the off-label use of baclofen for AUD.",
-       "sha": "2f5ad75d75185bf2"
-      },
+       "where": "Discussion",
+       "quote": "Among the different ADRs induced by baclofen in AUD patients, the most frequent types surely pertain to sedation and the associated symptoms, e.g., drowsiness, dizziness, or confusion.",
+       "sha": "673d3f939466c246"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Baclofen's sedative effects may increase the risk of intoxication and coma, and other frequent neuropsychiatric adverse reactions can occur.",
+     "rests_on": [
       {
-       "label": "F1",
-       "ref": "rolland_2018",
-       "where": "Abstract",
-       "quote": "The GABA-B-related pharmacology of baclofen expose patients to a specific profile of neuropsychiatric adverse drug reactions (ADRs), primarily some frequent sedative symptoms",
-       "sha": "5ca5041eff4f4792"
-      },
-      {
-       "label": "F2",
+       "label": "F4",
        "ref": "rolland_2018",
        "where": "Adverse drug reactions with unclear baclofen causality",
        "quote": "The sedative effects of baclofen may theoretically expose the treated patients to an increased risk of intoxication and coma.",
        "sha": "d521974643a1da7d"
       },
       {
-       "label": "F3",
+       "label": "F5",
        "ref": "rolland_2018",
        "where": "Abstract",
-       "quote": "Other frequent neuropsychiatric ADRs can occur, i.e., tinnitus, insomnia, or dizziness. More rarely, other serious ADRs have been reported, like seizures, manic symptoms, or sleep apnea.",
+       "quote": "Other frequent neuropsychiatric ADRs can occur, i.e., tinnitus, insomnia, or dizziness.",
        "sha": "5ca5041eff4f4792"
       }
      ],
@@ -712,6 +657,23 @@
    ]
   }
  ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.409,
+   "but": 0.3024,
+   "how1": 0.9807,
+   "how2": 0.9704
+  },
+  "scores_quotes_alone": {
+   "short": 0.6385,
+   "but": 0.6047,
+   "how1": 0.9665,
+   "how2": 0.9663
+  }
+ },
  "place": {
   "home": "new:Baclofen",
   "also": [],
