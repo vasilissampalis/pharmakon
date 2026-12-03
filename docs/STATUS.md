@@ -668,3 +668,18 @@ page states the same in public terms. The project's history is in the GitHub rep
   reader (METHODS §12.1).
 - The shell cannot reach Crossref, PubMed Central or publishers (proxy policy). PubMed Central pages and PubChem return
   bot checks to WebFetch; Europe PMC rate-limits it.
+
+- **Site 2.35.0, protocol 0.7.3: what official pages say, at once, in their own words** (3 December 2026, 21:10 Athens; decision 62, METHODS point 29;
+  deploy-0381). The senior author's words of 18:19 ("it should be as fast as the ai in google"). For a question the site cannot answer, the page shows within
+  about a second the one sentence of each official page about the drug that holds the question's key words (at most 15 words, fixed rules, no model, nothing
+  spent), each with its page as a link; the short answer written from the sources takes their place when it passes. Two trials of 81 of our questions read
+  line by line (own-0001: 11 wrong of 37; own-0002: 4 wrong of 30; each a rule and a test; 296 checks). The live check of the publishing: "does cannabis cause
+  psychosis": 1 quote in 1.7 s (FRANK), and a short answer written in 8.6 s. A first version went live with the lane's own publishing at 18:57, before the
+  second trial was read (the editor's code was on `main`): the editor's mistake, mended within the hour; CLAUDE.md now says a new feature stays off until its
+  trial is read.
+- **Papers to save, Carl Hart's view first** (3 December 2026, his words of 20:15 to 20:21): a first tab of 160 papers, each on a drug myth, every DOI and
+  reference from Crossref, none the encyclopedia already holds (72 of the first 193 were: the editor's mistake; six of them he saved again) and none already
+  in his folders (`scripts/editor/todo_papers_hart.py`, `data/verification/papers-2026-12-03/hart.tsv`, `on-computer.json`). Round `pdf-2026-12-03`: twenty
+  PDFs he saved today with reference records from Crossref; five first readers. Automatic filters stopped readers 831 (NBOMes and 2C drugs: five papers),
+  832 (alcohol withdrawal and its treatment: three papers) and 830 at Brecher (1988, PCP and violence): not retried (CLAUDE.md). Moss (2018) and Frank (2001)
+  went to reader 835.
