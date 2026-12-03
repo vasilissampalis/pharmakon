@@ -15,18 +15,21 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-25",
+  "on": "2026-12-03",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
+   "reader": "groq:openai/gpt-oss-20b",
    "writer": "groq:qwen/qwen3.8-27b",
    "checker": "gemini:gemini-3.5-flash-lite",
    "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.6-flash",
+   "also1": "gemini:gemini-3-flash-preview",
    "team": "team L",
    "reader_2": "groq:openai/gpt-oss-20b",
-   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "also1_else": "gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "45581954215",
+  "run": "47170734726",
   "read_seconds": 100,
   "from": {
    "papers": 1,
@@ -37,11 +40,12 @@
   "seconds": 100
  },
  "status": "none",
- "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
+ "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (3 source(s) could not be fetched just now, 3 of them for want of time: tried again in the next run)",
  "gates": {
-  "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "3 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 0 official page(s), 0 paper(s) read in summary only"
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-20b read from there",
+  "time": "3 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
+  "read": "2 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 0 official page(s), 0 paper(s) read in summary only"
  },
  "sources": [
   {
@@ -82,10 +86,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-25",
+     "verified_on": "2026-12-03",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-25"
+      "checked_on": "2026-12-03"
      }
     },
     "volume": "48",
@@ -102,48 +106,26 @@
    "people": true,
    "near": 0.699,
    "money": [],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "we report the analytical results obtained from systematic forensic toxicological analysis of body-fluid samples collected from three individuals suspected of drug-impaired driving after HHC consumption.",
-    "text": "A forensic toxicological analysis of body-fluid samples from three individuals suspected of HHC consumption."
-   },
+   "design": null,
    "findings": [
     {
-     "passage": 18,
+     "passage": 23,
      "where": "Results and discussion",
-     "quote": "Both urine samples tested positive using the CEDIA THC immunoassay, which primarily targets THC-COOH. Another plausible explanation for the observed results is the cross-reactivity of HHC metabolites.",
-     "text": "Urine samples from people who consumed HHC tested positive in a THC immunoassay, likely due to the cross-reactivity of HHC metabolites.",
+     "quote": "HHC was detected only in the analyzed plasma samples, suggesting that it may have undergone metabolic modifications before being excreted in urine.",
+     "text": "HHC is detectable only in plasma, not in urine, after consumption.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "Notably, HHC itself was only detectable in plasma samples, not in urine samples.",
-     "text": "HHC itself was detectable in plasma samples but was not detectable in urine samples.",
+     "passage": 18,
+     "where": "Results and discussion",
+     "quote": "Both urine samples tested positive using the CEDIA THC immunoassay, which primarily targets THC-COOH. Another plausible explanation for the observed results is the cross‑reactivity of HHC metabolites.",
+     "text": "Urine THC immunoassays can give positive results for HHC due to cross‑reactivity of its metabolites.",
      "id": "F2",
      "second_hand": ""
-    },
-    {
-     "passage": 19,
-     "where": "Results and discussion",
-     "quote": "The analysis of the three plasma samples yielded negative results for THC and 11-OH-THC. However, the results for THC-COOH were indeterminate.",
-     "text": "Analysis of plasma samples from people who consumed HHC yielded negative results for THC and 11-OH-THC, while results for THC-COOH were indeterminate.",
-     "id": "F3",
-     "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "The lack of information on human pharmacokinetics hinders the development and application of presumptive and confirmatory tests for reliably detecting HHC consumption.",
-     "text": "The current lack of information on human pharmacokinetics makes it difficult to develop reliable tests for detecting HHC consumption.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "A"
   }
  ],
@@ -174,15 +156,43 @@
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-25",
+   "lane": 19,
+   "status": "none",
+   "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "Insights into the human metabolism of hexahydrocannabinol by non-targeted liquid chromatography-high-resolution tandem mass spectrometry",
    "read": "full",
    "kind": "other",
    "at": "10.1093/jat/bkae022",
-   "kept": 3,
-   "thrown": []
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "Forensic toxicological analysis of body‑fluid samples from three individuals suspected of drug‑impaired driving after HHC consumption",
+     "quote": "Hexahydrocannabinol (HHC)... was only detectable in plasma samples, not in urine samples.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "The study examined only three individuals, so the findings may not generalize to all users.",
+     "quote": "The results provided evidence that HHC undergoes biotransformation reactions similar to other well‑characterized cannabinoids, such as ∆9‑tetrahydrocannabinol or cannabidiol.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The exact metabolites causing cross‑reactivity in immunoassays remain unidentified.",
+     "quote": "The occurrence of interfering ions related to one or more THC‑related compounds (i.e., HHC metabolites) likely contributed to these deviations, though their exact origin remains speculative.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "A Sustainable Air-Assisted Liquid-Liquid Microextraction Procedure Coupled to Liquid Chromatography-Tandem Mass Spectrometry for the Determination of 11-Nor-9-carboxy-Δ<sup>9</sup>-tetrahydrocannabinol and Hexahydrocannabinol Metabolites in Urine",
@@ -190,8 +200,49 @@
    "kind": "other",
    "at": "10.3390/jox16040143",
    "kept": 0,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "Validation study of a liquid‑chromatography‑tandem‑mass spectrometry method for detecting hexahydrocannabinol metabolites in urine",
+     "quote": "Hexahydrocannabinol (HHC) is a semi‑synthetic cannabinoid that has recently emerged in the European market, raising concerns regarding its detection in forensic toxicology.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
+  },
+  {
+   "title": "Preliminary pharmacokinetic and psychophysical investigations after controlled oral and inhalative consumption of hexahydrocannabinol (HHC)",
+   "read": "full",
+   "kind": "other",
+   "at": "10.1038/s41598-025-93931-4",
+   "kept": 0,
    "thrown": [],
    "fault": "it was not read: the time this run has for reading was over"
+  },
+  {
+   "title": "Identifying Leprosy and Those at Risk of Developing Leprosy by Detection of Antibodies against LID-1 and LID-NDO",
+   "read": "full",
+   "kind": "other",
+   "at": "10.1371/journal.pntd.0004934",
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
+  },
+  {
+   "title": "Disposition of Hexahydrocannabinol Epimers and Their Metabolites in Biological Matrices following a Single Administration of Smoked Hexahydrocannabinol: A Preliminary Study",
+   "read": "full",
+   "kind": "other",
+   "at": "10.3390/ph17020249",
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
+  },
+  {
+   "title": "Quantitative PCR for leprosy diagnosis and monitoring in household contacts: A follow-up study, 2011-2018",
+   "read": "full",
+   "kind": "other",
+   "at": "10.1038/s41598-019-52640-5",
+   "kept": 0,
+   "thrown": []
   }
  ],
  "soft": "a source could not be fetched",
