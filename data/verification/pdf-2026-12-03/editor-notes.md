@@ -15,7 +15,7 @@ Kept as the writers' and readers' reports come in, so that nothing they flagged 
 | 855 | psychedelics and mental health, bad trips (patches), trial blinding, ecstasy research | 873 (with the cards of reader 841) |
 | 856 | flashbacks (patch), LSD in the body, LSD toxicity | 866 (with the cards of reader 842) |
 | 857 | mushrooms addictive, mushroom harms, peyote, ayahuasca | 868 (with the cards of reader 843) |
-| 858 | "crack babies", PCP and violence, meth on a night shift (asked as "Does meth help people get through a night shift?") | 879 (anchors only) |
+| 858 | "crack babies", PCP and violence, meth on a night shift (asked as "Does meth help people get through a night shift?") | 879 (anchors only): STOPPED by an automatic filter before any PDF was opened; not retried (CLAUDE.md). The three answers stay staged and unpublished: no second reader has checked them |
 | 859 | needle programmes, supervised sites and crime, naloxone and risk | 877, 878 (with the cards of readers 844, 845) |
 | 860 | hangover cures, coffee and heart rhythm, nicotine and cancer, vapes for quitting (patch) | 875, 876 (with the cards of readers 846, 847) |
 
