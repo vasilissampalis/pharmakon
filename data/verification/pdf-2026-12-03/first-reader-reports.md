@@ -169,4 +169,24 @@ below are the editor's notes of them, made the same evening.
     impossible. Authors from the funding organizations designed the study.
   - Records corrected: johnson_2018 (the Controlled Substances Act) and halpern_2005 (Native Americans) titles as printed;
     van-amsterdam_2011 authors as the byline (van Amsterdam, J.; van den Brink, W.).
+- Reader 841 (`cross-cutting/sc_johansen_2015`, `cross-cutting/sc_hendricks_2015`, `cross-cutting/sc_muthukumaraswamy_2021`,
+  `psilocybin/sc_carbonaro_2016`):
+  - Johansen and Krebs (2015): the abstract's "no associations" holds only after adjustment; the paper shows no unadjusted
+    figures. From its own counts (editors' unweighted calculation), every problem was 1.6 to 3.1 times as common among people
+    who had used psychedelics. "Suicidal behaviour" means self-reported thoughts, plans and attempts; deaths were not studied;
+    psychosis and flashbacks were not measured. The abstract's claims about brain harm, addiction and prohibition were not
+    tested. Table 2's last column has copied values; three significant cells in Table 4 are not bold. Gap substantial.
+  - Hendricks et al. (2015), online-first PDF: the title's "reduced" and the "protective effect" wording are not supported by a
+    single survey; no crude comparison is shown, and only 240 of 27,235 people in the psychedelic group had used no other
+    illicit drug. Johansen's analysis of overlapping years found no significant drop in suicidality. Gap substantial.
+    Companion: Hendricks, Johnson and Griffiths (2015), Journal of Psychopharmacology 29:1041-1043.
+  - Muthukumaraswamy et al. (2021), accepted manuscript: 30 of the 43 trials are of ketamine; no trial measured expectancy, and
+    blinding mostly failed where it was checked. The paper does not measure how much effects are inflated, yet the body says
+    "all" trials overestimate. Guess rates differ between text and table; Table 4's "mg/kg" units are wrong; one randomized
+    trial is listed among the open-label ones. Companion: its supplement (search, criteria, flowcharts). The record keeps the
+    published title's spelling ("randomized"; the manuscript has "randomised"). Gap minor.
+  - Carbonaro et al. (2016): the figures are self-selected people's worst trips, so no risk per use can be drawn from them. The
+    "risk factors" are correlations of 0.07 to 0.16; the weighed amount of mushrooms was not linked to risky behaviour. 84%
+    said they benefited. Table 2 prints +0.18 where Table 3 implies -0.18; the Discussion describes the 7.6% who sought
+    treatment as having symptoms "lasting >1 year", which the Results do not say. Gap minor.
 
