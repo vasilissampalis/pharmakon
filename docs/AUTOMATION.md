@@ -2602,6 +2602,18 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
    each after its trial: the same for the summaries of reviews (the papers' words are already shown under their titles), and a model that only points at the
    answering sentence (its exam waits for the tests' money).
 
+63. **The site's purpose: drug myths taken apart, in Carl Hart's view (3 December 2026, 20:15 to 21:16 Athens).** His words: "i want every paper we will add
+   from now on to debunk drug myths and stop the vilifying of drugs. like Carl Hart would make the website, with a critical objective scientific view on the
+   studies' methodology and everything" (20:15); "the myth debunking list should become a priority. all the papers from now on should be focused on that list.
+   this is the purpose of the website from now on" (21:13); "the Carl Hart objective scientific non vilifying of drugs point of view. this website has to be a
+   revolution. make the complete list of all pdfs we need and build build build simultaneously" (21:16). What follows: (1) his papers page asks only for papers
+   on the myth list (`scripts/editor/todo_papers_hart.py`, `data/verification/papers-2026-12-03/hart.tsv`; every DOI and reference from Crossref, a paper shown
+   only where Crossref's title is the paper meant, never one the site holds, nothing he already has); (2) the complete inventory of myths and the papers that
+   test them (`myth-inventory.json`), checked against Crossref before it reaches his page; (3) each paper he saves is read at once by first readers (rounds
+   `pdf-2026-12-03`, `pdf-2026-12-03b`), written into every page it bears on and as a question of its own in people's words, through the usual checks. The
+   reading is critical both ways: weak research behind a scare is named as weak, and so is weak research behind hype (microdosing, CBD labels, cannabis as a
+   cure-all, "moderate drinking is good for you"); a real harm the data show is stated plainly. No evidence rule changes.
+
 ## The machine lane: what must be true before a machine-written claim is shown
 
 Five gates, all of them hard-coded (no model's opinion can open a gate that the code has shut):

@@ -15,6 +15,13 @@ co-editor decides and he reviews. Site version and protocol version: `data/site/
 
 ## Demand first (senior author, 13 November 2026)
 
+- The site's purpose, from 3 December 2026 (his words, 21:13 and 21:16: "the myth debunking list should become a priority. all the papers from now on
+  should be focused on that list. this is the purpose of the website from now on"; "the Carl Hart objective scientific non vilifying of drugs point of
+  view. this website has to be a revolution"; `docs/AUTOMATION.md`, decision 63): take apart drug myths and stop the vilifying of drugs and of the people
+  who use them, in Carl Hart's critical, objective view. Every popular claim is tested against its data, scare stories and hype alike; where the data show a
+  real harm, it is stated as plainly as the rest. Every paper asked of him is for the myth list (`data/verification/papers-2026-12-03/hart.tsv`, the first
+  and only tab of his papers page), never one the site already holds; each myth becomes a question in people's words. The evidence rules do not change.
+
 - Prioritize what people actually want to learn, not what we think they want: questions come from real sources (Reddit
   pages and forums he pastes, search questions, the site's own visitors), ranked by how much people ask them
   (`data/verification/questions-*/`, scores in `data/site/demand.json`). Safety facts go inside the answers people ask for.

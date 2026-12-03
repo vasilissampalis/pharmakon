@@ -33,7 +33,9 @@ def main(argv):
     p = pathlib.Path(argv[0]); old = [x for x in json.load(open(p, encoding="utf-8")) if x.get("g") != "H"]
     # (20:40) never a paper the encyclopedia already holds (its DOI among data/references), in any group: 72 of the first 193 were (the editor's mistake),
     # and the senior author had saved six of them again. A row whose file is already in his folders (on-computer.json) is marked as saved.
-    site = {x["DOI"].lower() for f in glob.glob(str(ROOT / "data/references/*.json")) for x in json.load(open(f, encoding="utf-8")) if isinstance(x, dict) and x.get("DOI")}
+    # (a reference built today from a PDF he saved for this list, metadata_record crossref-hart-*/crossref-saved-*, is his saving, not a paper the site held before)
+    site = {x["DOI"].lower() for f in glob.glob(str(ROOT / "data/references/*.json")) for x in json.load(open(f, encoding="utf-8")) if isinstance(x, dict) and x.get("DOI")
+            and not str((x.get("verification") or {}).get("metadata_record") or "").startswith("data/auto/papers/crossref-")}
     try: have = {n.split("/")[-1] for n in json.load(open(ROOT / "data/verification/papers-2026-12-03/on-computer.json", encoding="utf-8"))["pdfs"]}
     except (OSError, ValueError, KeyError): have = set()
     gone = [x for x in rows + old if x["doi"].lower() in site]

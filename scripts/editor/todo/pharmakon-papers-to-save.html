@@ -47,12 +47,10 @@ button:focus-visible, .tab:focus-visible, input:focus-visible { outline: 3px sol
 <div class="wrap">
   <h1>Papers to save</h1>
   <p class="lead">Papers for the site, most important first. <b id="sum">Loading the list…</b></p>
-  <p class="note">Start with the first tab: research in Carl Hart's critical, evidence-first view, each paper on a drug myth people believe, in order. The other tabs: reviews the system found for the questions on our list, folder by folder. Save each PDF into the folder shown on its row, inside <b>DrugEncyclopedia/PDFs/</b>, under the file name its button copies. A folder marked <b>new</b> does not exist yet: create it with exactly that name. References are APA 7, made from Crossref's records.</p>
+  <p class="note">Every paper here is for the myth list: research in Carl Hart's critical, evidence-first view, each on a drug myth people believe, in order. Save each PDF into the folder shown on its row, inside <b>DrugEncyclopedia/PDFs/</b>, under the file name its button copies. A folder marked <b>new</b> does not exist yet: create it with exactly that name. References are APA 7, made from Crossref's records.</p>
   <div class="tabs" role="group" aria-label="Which papers to show">
-    <button class="tab" type="button" data-g="H" aria-pressed="true">First: myths, Carl Hart's view<span class="c" id="cH"></span></button>
-    <button class="tab" type="button" data-g="A" aria-pressed="false">No answer yet<span class="c" id="cA"></span></button>
-    <button class="tab" type="button" data-g="B" aria-pressed="false">More for those questions<span class="c" id="cB"></span></button>
-    <button class="tab" type="button" data-g="C" aria-pressed="false">For answers we have<span class="c" id="cC"></span></button>
+    <button class="tab" type="button" data-g="H" aria-pressed="true">Myths, Carl Hart's view<span class="c" id="cH"></span></button>
+
   </div>
   <div class="bar"><span id="left"></span><label><input type="checkbox" id="hide"> Hide the ones I saved</label></div>
   <p class="state" id="state" role="status">Loading…</p>
@@ -97,8 +95,9 @@ button:focus-visible, .tab:focus-visible, input:focus-visible { outline: 3px sol
   hide.addEventListener("change", draw); $("more").addEventListener("click", function () { shown += 50; draw(); });
   fetch("papers.json").then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then(function (d) {
     rows = d; var n = function (g) { return rows.filter(function (r) { return r.g === g; }).length; };
-    $("cH").textContent = n("H"); $("cA").textContent = n("A"); $("cB").textContent = n("B"); $("cC").textContent = n("C");
-    $("sum").textContent = n("H") + " papers against drug myths first, then " + (rows.length - n("H")) + " for the 347 questions on our list (3 December 2026). Papers the encyclopedia already holds are not listed."; draw();
+    rows = rows.filter(function (r) { return r.g === "H"; });   // (his decision of 21:13: every paper is for the myth list)
+    $("cH").textContent = n("H");
+    $("sum").textContent = n("H") + " papers on drug myths, none the encyclopedia already holds (3 December 2026)."; draw();
   }).catch(function () { $("state").hidden = false; $("state").textContent = "The list could not be loaded. Reload the page to try again."; $("sum").textContent = ""; });
 })();
 </script>
