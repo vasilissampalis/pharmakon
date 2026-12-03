@@ -15,7 +15,7 @@ flat = lambda s: re.sub(r"\s+", " ", re.sub(r"[\u2010-\u2015\u2212]", "-", unico
 def main(argv):
     if not argv: sys.exit(__doc__)
     res = {}
-    for f in sorted(glob.glob(str(ROOT / "data/auto/papers/crossref-hart-myths-*.json"))):
+    for f in sorted(glob.glob(str(ROOT / "data/auto/papers/crossref-*.json"))):   # (3 December 2026, 22:50) every lookup: a DOI of the myth list may have been looked up for another list first
         for r in json.load(open(f, encoding="utf-8")).get("results") or []:
             if r.get("doi") and r.get("ok"): res[r["doi"].lower()] = r
     rows, waiting = [], []
@@ -24,10 +24,11 @@ def main(argv):
         k, doi, folder, q, t = line.rstrip("\n").split("\t")
         r = res.get(doi.lower())
         title = flat(((r or {}).get("crossref") or {}).get("title") or "")
-        bare = lambda x: re.sub(r"[^a-z0-9]+", "", flat(html.unescape(re.sub(r"<[^>]+>", "", x))))   # (Crossref's own markup and entities: "<i>N,N</i>", "&amp;")
+        tags = lambda x: re.sub(r"<[^>]+>", "", html.unescape(re.sub(r"<[^>]+>", "", x)))   # markup, and markup written as entities ("&lt;i&gt;Mitragyna&lt;/i&gt;")
+        bare = lambda x: re.sub(r"[^a-z0-9]+", "", flat(html.unescape(tags(x))))   # (Crossref's own markup and entities: "<i>N,N</i>", "&amp;")
         if not r or not bare(title).startswith(bare(t)): waiting.append(f"{k} {doi}: " + ("no Crossref record yet" if not r else "Crossref's title is another paper's: " + title[:70])); continue
         file = re.sub(r"[^A-Za-z0-9]+", "_", f"{r['id']}_{doi.split('/')[-1]}")[:80] + ".pdf"
-        apa = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", r["apa"]))).strip()   # (Crossref's own markup in a title: "5-HT<sub>2A</sub>")
+        apa = re.sub(r"\s+", " ", html.unescape(tags(r["apa"]))).strip()   # (Crossref's own markup in a title: "5-HT<sub>2A</sub>")
         rows.append(dict({"g": "H", "k": int(k), "dir": folder, "doi": doi, "apa": apa, "file": file, "n": 1, "q": [q]}, **({"new": 1} if folder not in SUBS and folder != "General" else {})))
     rows.sort(key=lambda x: x["k"])
     p = pathlib.Path(argv[0]); old = [x for x in json.load(open(p, encoding="utf-8")) if x.get("g") != "H"]
