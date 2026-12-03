@@ -37,6 +37,9 @@ Kept as the writers' and readers' reports come in, so that nothing they flagged 
   `cl_xc_psychedelics_mental_health` (0.4.0), `cl_xc_difficult_how_common` (0.3.0). (Writers 851, 855.)
 - `cl_nic_smoke_or_nicotine` repeats the report's 3,220 people followed; Murray et al. (2009) analysed 3,320: say whose figure it is, or
   correct. (Writer 860.)
+  Editor, 3 December 23:50: the answer is Section 7 (approved version 0.2.0): a patch would take it off the site until he approves the
+  new wording, so the mend ("75 lung cancers among 3,220 people followed, by the report's count; the study's own paper analysed 3,320") goes
+  to him with the other Section 7 revisions; `cl_nic_cancer` already says it.
 - `cl_opi_supervised_injection` gives the Vancouver opening as 21 September 2003; Wood et al. (2006) says 22 September: check the source of
   the 21st. (Writer 859.)
 - New answers need their places in `data/site/questions.json` (topic on each page in `pages`), and the questions of revised answers whose
@@ -73,3 +76,14 @@ cross-cutting, benzodiazepines, alcohol, interactions, pcp) after 860; 855 (lsd,
 after 856 and 857; 853 (cannabis) after 854; then one after another, because they share `general.json` and the cross-cutting cards: 850,
 851, 849, 859. After each: install the plain lines and myth-or-fact items (`install_lines.py`, `install_quiz.py`), blind check
 (`make_check.py`), apply, place new answers in `questions.json`, build, publish.
+
+## Old myth-or-fact cards left out as out of date (editor, 3 December 23:50)
+
+Re-stamped, every word still carried by the current lines: `cl_gen_release_deaths` (lines and three items, 0.2.4), one item each of
+`cl_can_schizophrenia_trends`, `cl_fent_police_beliefs`, `cl_fent_touch`, `cl_xc_flashbacks`. Still left out, to rewrite through a blind check
+if wanted: `cl_xc_flashbacks` "reliving the whole trip for hours" (its why says "mostly in the days after" and "no drug-free group", which the
+lines no longer say) and its quiz on what a flashback was like; `cl_fent_police_beliefs` Indiana item (Indiana is not in the lines);
+`cl_fent_touch` lab item (the seized drugs' lab result is not in the lines); `cl_opi_supervised_injection` quiz (12 and 5 in 100 not in the
+lines); `cl_mdma_pill_content` quiz ("tests end around 2002"). Duplicates of newer items stay out: `cl_can_schizophrenia_trends`
+"tenfold" true item, `cl_mdma_hyponatremia` (0.5.0), `cl_mix_opioid_tolerance_loss` (0.1.2). Multiple-choice items are not shown on the site
+(only myth-or-fact cards are).
