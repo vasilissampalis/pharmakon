@@ -1,21 +1,21 @@
-# Claim writer 860 (pdf-2026-12-03): hangover cures, coffee and heart rhythm, nicotine and cancer, vapes
+# Claim writer 860 (pdf-2026-12-03)
 
-All five PDFs read in full; editors' arithmetic in `860_calculations.py`.
+PDFs read in full; arithmetic in `860_calculations.py`.
 
 ## Claims
 
 **43. `cl_alc_hangover_cures`** (new; section 12; alcohol). Pittler et al. (2005), searched to January 2005: 8 single-day
 trials, one per remedy, 340 people. Five null; three positive, each with a weakness the review leaves out (tolfenamic
-acid: intake unmeasured; borage: unpublished, 18 of 40 analysed; yeast: 3 single symptoms, though the abstract groups it
-with overall scores). None of the 38 remedies in its internet box was tested. **Very low** (high −1 bias −1 indirectness
-−2 imprecision); insufficient evidence. Links the NAC answer without counting it. Would update it: Jayawardena et al.
-(2017) https://doi.org/10.1002/hup.2600; Roberts et al. (2022) https://doi.org/10.1111/add.15786.
+acid: intake unmeasured; borage: unpublished, 18 of 40 analysed; yeast: 3 single symptoms, grouped with overall scores
+in the abstract). None of the 38 remedies in its internet box was tested. **Very low** (high −1 bias −1 indirectness
+−2 imprecision); insufficient evidence. Links the NAC answer, uncounted. Would update it: https://doi.org/10.1002/hup.2600
+(Jayawardena 2017), https://doi.org/10.1111/add.15786 (Roberts 2022).
 
 **44. `cl_caf_heart_rhythm`** (new; section 6; caffeine). Marcus et al. (2023): premature atrial beats 58 against 53 a day
 (primary, null); premature ventricular 154 against 102 (secondary, unadjusted, means only); more steps, less sleep. Kim et
 al. (2021): HR 0.97 per step of coffee, mostly atrial fibrillation; coded premature beats null. **Low** (trial: high −1
-bias −1 imprecision); the cohort alone would be very low, labelled an association. One research group: not replication.
-Neither measured felt palpitations: said plainly. Not read: the trial's supplement; Dixit et al. (2016)
+bias −1 imprecision); the cohort part alone very low. One research group: not replication.
+Neither measured felt palpitations: said plainly. Not read: the trial's supplement; Dixit 2016,
 https://doi.org/10.1161/JAHA.115.002503.
 
 **45. `cl_nic_cancer`** (new; section 9; nicotine), not a patch: `cl_nic_smoke_or_nicotine` asks a broader question, rests
@@ -41,10 +41,9 @@ Eight: alcohol 3, caffeine 2, nicotine 3 (one new for the vape patch).
   its cross-reference may point to an answer not yet shown.
 - `pittler_2005` is an Online First PDF (pages 1–4; anchors "PDF p. N"), not in `data/access/pdf-page-basis.json`.
 - `cl_nic_smoke_or_nicotine` repeats the report's 3,220 followed; the paper analysed 3,320.
-- `check_anchor_numbers.py` flags five Kim numbers only because JAMA prints thousands with thin spaces.
-- Marcus's as-treated result by number of coffees was left out: it breaks randomisation and would read as an amount.
+- `check_anchor_numbers.py` flags five Kim numbers only for JAMA's thin-space thousands. Marcus's as-treated result by
+  number of coffees was left out (it breaks randomisation and would read as an amount).
 
 ## Cards and records against the PDFs
 
-No disagreement in the five cards: every reporting issue they list was confirmed at its stated place. Reference records
-match the PDFs.
+No disagreement in the five cards; their reporting issues confirmed at the stated places. Records match the PDFs.
