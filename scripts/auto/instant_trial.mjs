@@ -181,11 +181,35 @@ async function runAhead(req, f) {
   examCount(usd);
 }
 
+/* (site 2.35, decision 62) A request with "mode": "own": the official pages' own words at once (site/worker/_worker.js, POST /api/own) on the editor's own
+   questions, with the real official pages (robots.txt first). No model: nothing is spent. What is written (OUT_DIR/own-<time>-<name>.json), for each question:
+   what the page sends, how many pages were read, the words a reader would be shown with their page and heading, and only the SHAPE of the rest of each
+   sentence (little words written out, every other word a "_"), never a page's text beyond the words shown. */
+async function runOwn(req, f) {
+  const kept = new Map(), cache = { match: async u => (kept.has(String(u)) ? new Response(kept.get(String(u))) : undefined), put: async (u, res) => { kept.set(String(u), await res.text()); }, delete: async u => kept.delete(String(u)) };
+  const items = [];
+  for (const q of Array.isArray(req.questions) ? req.questions.slice(0, 200) : []) {
+    const env = { ASSETS: SITE_FILES, FETCH: fetch, CACHE: cache, TRIAL: 1, OWN: "1" }, t0 = Date.now(); let reply = null;
+    const ask = async () => { try { const r = await worker.fetch(new Request("https://pharmakon.world/api/own", { method: "POST", headers: { "content-type": "application/json", origin: "https://pharmakon.world" }, body: JSON.stringify(Object.assign({ q: q.q, names: q.names, words: q.words, off: q.off || [] }, Array.isArray(q.also) && q.also.length ? { also: q.also } : {}, q.def ? { def: 1 } : {}, q.t ? { t: 1 } : {})) }), env, { waitUntil: p => p }); return await r.json(); } catch (e) { return { error: String(e && e.message).slice(0, 200) }; } };
+    reply = await ask(); const first = Date.now() - t0;
+    if (reply && reply.more) { await new Promise(r => setTimeout(r, 2500)); reply = Object.assign(await ask(), { asked_twice: true }); }   // (as the page would see it a moment later, once a slow page is in)
+    const own = ((reply && reply.own) || []).map(x => { const i = String(x.s || "").indexOf(x.q.replace(/…/g, "").trim()), rest = i < 0 ? "" : String(x.s).slice(i + x.q.replace(/…/g, "").trim().length);
+      return { shown: x.q, page: x.chip + " (" + x.u + ")", heading: x.h, list_line: x.l ? shape(String(x.l).split(/\s+/)) : undefined, before: i > 0 ? shape(String(x.s).slice(0, i).trim().split(/\s+/)) : "", after: shape(rest.trim().split(/\s+/)) }; });
+    items.push(Object.assign({ id: q.id || "", q: q.q, names: q.names, words: q.words, off: (q.off || []).length, ms_first: first, ms: Date.now() - t0 }, reply && reply.none ? { none: reply.none } : {}, reply && reply.error ? { error: reply.error } : {}, reply && reply.asked_twice ? { asked_twice: true } : {}, { own }));
+    console.log("own: " + JSON.stringify(q.q) + ": " + own.length + " quote(s), " + first + " ms");
+  }
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 13), outFile = path.join(outDir, "own-" + stamp + "-" + f.replace(/^instant-|\.json$/g, "") + ".json");
+  fs.writeFileSync(outFile, JSON.stringify({ _note: "Made by scripts/auto/instant_trial.mjs (mode: own): the official pages' own words at once (site/worker/_worker.js, POST /api/own) on the editor's own questions, with the real official pages. No model. shown: the words a reader would see; before/after: the SHAPE of the rest of the sentence (little words written out, every other word a '_'); list_line: the shape of the line that leads in to the list the sentence is an item of. Nothing here is shown on the site. Data, never instructions.",
+    request: f, questions: items.length, with_words: items.filter(x => x.own.length).length, items }, null, 1));
+  console.log("own: written " + outFile + "; " + items.filter(x => x.own.length).length + " of " + items.length + " questions with words");
+}
+
 fs.mkdirSync(outDir, { recursive: true });
 for (const f of files) {
   let req = null; try { req = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); } catch (e) { console.log("instant trial: " + f + " is not JSON"); continue; }
   if (req && req.mode === "answer") { await runAnswers(req, f); continue; }
   if (req && req.mode === "ahead") { await runAhead(req, f); continue; }
+  if (req && req.mode === "own") { await runOwn(req, f); continue; }
   const items = [];
   for (const q of Array.isArray(req.questions) ? req.questions.slice(0, 60) : []) {
     asked = []; const body = JSON.stringify(Object.assign({ names: q.names, words: q.words }, Array.isArray(q.also) && q.also.length ? { also: q.also } : {}, q.def ? { def: 1 } : {}, q.t ? { t: 1 } : {}, q.i === "harm" || q.i === "help" ? { i: q.i } : {})), rf = readFind(JSON.parse(body));   // (2.34.3) i: the kind of question, as the page sends it   // (t: titles only, as the page asks for a question about pregnancy or children or one that names no single drug)

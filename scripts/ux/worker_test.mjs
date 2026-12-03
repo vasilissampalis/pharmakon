@@ -661,4 +661,35 @@ ok("readQuestion keeps Greek", readQuestion({ q: "είναι ασφαλές το
   const g = await call({ ASSETS: assets, QUESTIONS: kv(), OPENROUTER_API_KEY: "sk-test" }, "GET"), g0 = await call({ ASSETS: assets, QUESTIONS: kv() }, "GET");
   ok("the server says whether it can write an answer at once (never the key itself)", g.j.quick === true && g0.j.quick === false && !JSON.stringify(g.j).includes("sk-test"));
 }
+// (2.35, decision 62) the official pages' own words at once, by fixed rules: anOwn on pages read by pageRead
+{ const { anOwn, pageRead, readFind } = await import("../../site/worker/_worker.js");
+  const frank = pageRead(`<main><h1>PCP</h1><p>An anaesthetic that can stop people feeling pain, but also cause hallucinations</p><h2>How it feels</h2><h3>How does it make you feel?</h3><p>PCP is an anaesthetic and painkiller, which means that it can produce dreamlike and ‘floaty’ or numb feelings.</p><p>It has a number of effects:</p><ul><li>It can change how people see reality.</li><li>Some people become more aggressive and violent.</li><li>aggressive</li></ul><h3>Myths about PCP</h3><p>Some people become violent and incredibly strong on PCP, so they say.</p><h2>Mixing</h2><p>Mixing PCP with alcohol can:</p><ul><li>make people more violent and aggressive than usual.</li></ul><h2>The risks</h2><p>Taking 10mg of PCP can make people violent.</p><p>Violent behaviour can follow an overdose of PCP.</p><h2>What is PCP</h2><p>PCP is a dissociative drug that was first made as an anaesthetic.</p></main>`);
+  const page = { chip: "FRANK", u: "https://www.talktofrank.com/drug/pcp", title: "PCP", tier: 1, parts: frank.parts, us: frank.us };
+  const f = readFind({ names: ["phencyclidine", "pcp"], words: ["violence|violent"] }), got = anOwn([page], f, null);
+  ok("own: (2.35) the page's own sentence that holds the key word, an item of a list read from its first word, with its page", got.length === 1 && got[0].q === "Some people become more aggressive and violent" && got[0].chip === "FRANK" && got[0].u === page.u, JSON.stringify(got));
+  ok("own: (2.35) never a sentence under a heading about myths, an item of a list about mixing, an amount or an overdose", !got.some(x => /strong|than usual|10mg|overdose/.test(x.q)), JSON.stringify(got));
+  const none = anOwn([page], readFind({ names: ["pcp"], words: ["teeth"] }), null);
+  ok("own: (2.35) no sentence holds the key word: nothing is given", none.length === 0, JSON.stringify(none));
+  const what = anOwn([page], readFind({ names: ["pcp"], def: 1 }), /\b(?:what is|what are|about|overview|summary|background)\b/i);
+  ok("own: (2.35) what a drug is: the first sentence under the page's heading for it", what.length === 1 && /^PCP is a dissociative drug that was first made as an anaesthetic$/.test(what[0].q), JSON.stringify(what));
+  const two = anOwn([page, Object.assign({}, page, { chip: "Health Canada", u: "https://www.canada.ca/x" })], f, null);
+  ok("own: (2.35) the same words on two pages are given once", two.length === 1, JSON.stringify(two));
+  const old = anOwn([{ chip: "NHS", u: "https://www.nhs.uk/x", parts: frank.parts }], f, null);
+  ok("own: (2.35) a page kept before its sentences were kept with their place gives nothing (it is read again behind the reply)", old.length === 0);
+  // the endpoint: held questions get nothing; a page in the store gives its words at once; nothing is counted of the reader's words
+  const store = kv(), day = new Date().toISOString().slice(0, 10), FR = "https://www.talktofrank.com/drug/pcp", html = `<html><head><title>PCP | FRANK</title></head><body>${"<main><h2>How it feels</h2><p>Some people become more aggressive and violent on it.</p><p>PCP can make people feel detached from their body and from the world around them for a while.</p></main>"}</body></html>`;
+  const fetchPages = async u => { const s = String(u); if (/robots\.txt$/.test(s)) return new Response("User-agent: *\nAllow: /", { status: 200 }); if (s === FR) return new Response(html, { status: 200, headers: { "content-type": "text/html" } }); return new Response("", { status: 404 }); };
+  const mem = () => { const m = new Map(); return { match: async u => (m.has(String(u)) ? new Response(m.get(String(u))) : undefined), put: async (u, r) => { m.set(String(u), await r.text()); }, delete: async u => m.delete(String(u)) }; };
+  const envO = { ASSETS: assets, QUESTIONS: store, FETCH: fetchPages, CACHE: mem() };
+  let o = await call(envO, "POST", { q: "does pcp make people violent", names: ["pcp"], words: ["violence|violent"], off: [FR] }, { origin: "https://pharmakon.world" }, "/api/own");
+  ok("own: (2.35) the endpoint gives the page's own words, with no model and no key", o.status === 200 && o.j.ok === true && o.j.own.length === 1 && /aggressive and violent/.test(o.j.own[0].q) && o.j.own[0].u === FR, JSON.stringify(o.j));
+  o = await call(envO, "POST", { q: "how much pcp is too much", names: ["pcp"], words: ["violence|violent"], off: [FR] }, { origin: "https://pharmakon.world" }, "/api/own");
+  ok("own: (2.35) a question about amounts gets nothing", o.status === 200 && o.j.own.length === 0 && o.j.none === "held", JSON.stringify(o.j));
+  o = await call(envO, "POST", { q: "does pcp make people violent", names: ["pcp"], words: ["violence|violent"], off: [FR] }, { origin: "https://evil.example" }, "/api/own");
+  ok("own: (2.35) another site's page cannot ask", o.status === 403);
+  await new Promise(r => setTimeout(r, 30)); const m = JSON.parse(store.m.get("am:" + day) || "{}");
+  ok("own: (2.35) counted by number only: asked, given, the time", m.own >= 2 && m.owng >= 1 && !/pcp|violent/i.test(store.m.get("am:" + day) || ""), JSON.stringify(m));
+  const g = await call({ ASSETS: assets, QUESTIONS: kv() }, "GET");
+  ok("own: (2.35) the server says it can give the pages' own words", g.j.own === true);
+}
 console.log(fail ? fail + " of " + (pass + fail) + " checks failed" : "All " + pass + " checks passed"); process.exit(fail ? 1 : 0);

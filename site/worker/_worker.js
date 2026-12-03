@@ -1256,6 +1256,84 @@ async function warm(request, url, env, ctx) {
   const got = await Promise.all(off.slice(0, AN.PAGES + 2).map(a => anPage(env, cache, a, () => 0, ctx, true)));
   return json({ ok: true, had: got.filter(x => x && x.parts).length, pending: got.filter(x => x && x.pending).length });
 }
+/* (2.35, decision 62; the senior author, 3 December 2026, 18:19: "it should be as fast as the ai in google") The official pages' OWN WORDS, at once, by FIXED
+   RULES: no model is asked, nothing is spent, nothing is written by us. From 1 to 3 December readers asked for a short answer at once 30 times and got none:
+   two models in a row take seconds and half their drafts fall to the gates. The pages, though, are in the server's store before the question (AN_PG, warm.py).
+   For each official page about the drug, the one sentence (or the 15 words of it the rules allow: iaWindow) that holds every key word of the question, read
+   as the page itself sets it out (pageRead: under which heading, as an item of which list); one a page, three pages at most, the health services first.
+   Never a sentence about amounts, advice or safety, ways of taking, dying, overdose, pregnancy, children, self-harm or drugs together (the bar of the answer
+   written at once: AN_AMOUNT, AN_ADVICE, AN_WAY, AN_STAKES, AN_MIX), nor a word for people the site does not use (AN_PERSON), nor one under a heading or a
+   list about myths or what people believe. A question about what a drug is or does, with no key word: the first sentence under the page's heading for it.
+   The page shows the words at once, each with its page as a link, and the short answer written from the sources takes their place when it has passed every
+   gate. Nothing of the reader's is kept: the drug's names and key words come in, as for the papers. */
+export const OWN = { on: true, PAGES: 3, MS: 1500 };
+const OWN_VERBS = /^(?:feel|feels|felt|get|gets|got|become|becomes|became|see|sees|hear|hears|happen|happens|happened|stop|stops|start|starts|keep|keeps|go|goes|come|comes|cause|lead|last|lasted|stay|stays|stayed|show|shows|make|made|give|gave|reduce|raise|increase|harm|harms|damage|affect|affected|change|changed|feel|depend|depends|include|includes|contain|contains|mean|means|need|needs|act|acts|work|works|slow|slows|speed|speeds|lower|lowers|bring|brings|tend|tends|report|reported)$/;
+const OWN_NOT = /\b(?:myths?|misconceptions?|rumou?rs?|not true|false|fake news|people (?:think|believe|say)|some say|you may have heard|it(?:'|’)s often said|claims?)\b/i;
+export function anOwn(pages, find, kindHint) {
+  const G = (find.groups || []).map(iaGroupStems).filter(g => g.length), all = [...new Set(G.flat())], names = (find.names || []).concat(find.also || []);
+  const lows = t => String(t).toLowerCase().replace(/[‐-―−]/g, "-").split(/\s+/).map(x => x.replace(/’/g, "'").replace(/[^a-z0-9'/-]/g, "").replace(/^['-]+|['-]+$/g, ""));
+  const out = [], seen = new Set();
+  pages.forEach((pg, pi) => {
+    if (out.length >= OWN.PAGES || !pg || !Array.isArray(pg.us)) return;
+    let best = null;
+    pg.us.forEach((g, gi) => {
+      if (!g || !Array.isArray(g.u) || OWN_NOT.test(String(g.h || "") + " " + String(g.b || "") + " " + String(g.l || ""))) return;
+      const under = kindHint && (kindHint.test(String(g.h || "")) || kindHint.test(String(g.b || "")));
+      g.u.forEach((x, ui) => {
+        const text = String(x[0] || ""), item = x[1] === 1;
+        if (!text || AN_AMOUNT.test(text) || AN_ADVICE.test(text) || AN_WAY.test(text) || AN_STAKES.test(text) || AN_MIX.test(text) || AN_PERSON.test(text) || OWN_NOT.test(text) || /\?\s*$/.test(text)) return;
+        if (item && (AN_STAKES.test(String(g.l || "")) || AN_MIX.test(String(g.l || "")) || AN_AMOUNT.test(String(g.l || "")))) return;   // (an item of a list about overdose or mixing is about that)
+        const toks = text.split(/\s+/).filter(Boolean), lt = lows(text); if (lt.length !== toks.length || toks.length < 4) return;
+        let spans = [];
+        if (G.length) {
+          const ltOf = st => (st.other ? lows(text.replace(st.other, " ")) : lt);
+          if (!G.every(st => st.some(sm => iaHasIn(sm, ltOf(st))))) return;                                  // every key word of the question stands in it
+          const firsts = [], lasts = [];
+          for (const st of G) { let k = -1, e = -1; for (const sm of st) { const i = iaAt(sm, ltOf(st)); if (i >= 0 && (k < 0 || i < k)) { k = i; e = i + (sm.includes(" ") ? sm.split(" ").length - 1 : 0); } } if (k >= 0) { firsts.push(k); lasts.push(e); } }
+          if (!firsts.length) return;
+          spans = [[Math.min(...firsts), Math.max(...lasts)]];
+        } else {
+          if (!under || ui > 0 || x[2] !== 1) return;                                                            // what it is or does: the first sentence under its heading
+          spans = [[0, Math.min(3, toks.length - 1)]];
+        }
+        const w = iaWindow(toks, spans[0][0], spans[0][1], { stems: all, names, any: true, verbs: OWN_VERBS, from0: item, head: !G.length });
+        if (!w) return;
+        const q = (w[0] > 0 ? "…" : "") + toks.slice(w[0], w[1] + 1).join(" ").replace(/^[,;:\s]+|[,;:.\s]+$/g, "") + (w[1] < toks.length - 1 ? "…" : "");
+        const score = w[2] + (under ? 6 : 0) + (x[2] === 1 ? 2 : 0) - gi * 0.05;
+        if (!best || score > best.score) best = { score, q, h: String(g.h || "").slice(0, 80), s: text, l: item ? String(g.l || "") : "" };
+      });
+    });
+    const key = best ? best.q.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() : "";
+    if (best && !seen.has(key)) { seen.add(key); out.push({ q: best.q, h: best.h, chip: pg.chip, u: pg.u, t: pg.title, s: best.s, l: best.l }); }
+  });
+  return out;
+}
+/* POST /api/own: the drug's names and key words (as for /api/answer), the official pages about the drug; the pages' own words by the rules above, in about a
+   second. A question the short answer never answers at once (amounts, dying, pregnancy, children, self-harm, drugs together, the law, prices) gets nothing. */
+async function own(request, url, env, ctx) {
+  if (request.method !== "POST") return json({ ok: true, on: OWN.on || env.OWN === "1" });
+  if (!(OWN.on || env.OWN === "1")) return json({ ok: true, off: true });
+  const origin = request.headers.get("origin");
+  if (origin) { let host = ""; try { host = new URL(origin).host; } catch (e) { host = ""; } if (host !== url.host) return json({ ok: false, error: "origin" }, 403); }
+  let body = null;
+  try { const t = await request.text(); if (t.length > 4000) return json({ ok: false, error: "too long" }, 413); body = JSON.parse(t); } catch (e) { return json({ ok: false, error: "json" }, 400); }
+  const r = readAnswer(body); if (r.error) return json({ ok: false, error: r.error }, 422);
+  const check = /^publishing/.test(String(request.headers.get("x-pharmakon-check") || "")), began = Date.now();
+  const tally = o => (check || !env.QUESTIONS || env.TRIAL ? null : (async () => { const k = "am:" + new Date().toISOString().slice(0, 10), m = (await env.QUESTIONS.get(k, "json")) || {};
+    if ((m.asked || 0) + (m.held || 0) + (m.judged || 0) + (m.own || 0) >= AN_COUNT_MAX) return; m.own = (m.own || 0) + 1; if (o.n) m.owng = (m.owng || 0) + 1; m.ownms = (m.ownms || 0) + o.ms;
+    await env.QUESTIONS.put(k, JSON.stringify(m), { expirationTtl: AN_COUNT_S }); })().catch(() => null));
+  const done = o => { const p = tally({ n: (o.own || []).length, ms: Date.now() - began }); if (p && ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(p); return json(Object.assign(o, check ? { ms: Date.now() - began } : {})); };
+  if (r.held || r.noq) return done({ ok: true, own: [], none: "held" });
+  let cache = env.CACHE || null; if (!cache) { try { cache = (typeof caches !== "undefined" && caches.default) || null; } catch (e) { cache = null; } }
+  if (r.off.length < 2) { const n = (r.find.names.find(x => /^[a-z]{5,24}$/.test(x)) || ""); if (n) for (const a of ["about-" + n, "side-effects-of-" + n, "common-questions-about-" + n]) r.off.push("https://www.nhs.uk/medicines/" + n + "/" + a + "/"); }
+  const left = () => OWN.MS - (Date.now() - began);
+  const got = await Promise.all(r.off.slice(0, AN.PAGES + 2).map(a => anPage(env, cache, a, left, ctx)));
+  const pages = got.filter(x => x && x.parts), pending = got.filter(x => x && x.pending).length;
+  pages.sort((a, b) => (a.tier || 9) - (b.tier || 9));
+  const kind = anKind(r.q, r.find), hint = !r.find.groups.length ? (kind && kind.kind === "effects" ? AN_HEADS[0][1] : AN_HEADS[5][1]) : null;
+  const list = anOwn(pages, r.find, hint).map(x => (env.TRIAL ? x : { q: x.q, h: x.h, chip: x.chip, u: x.u, t: x.t }));   // (the whole sentence and its list's line: for a trial's own reading only, never to a reader)
+  return done(Object.assign({ ok: true, own: list }, pending ? { more: 1 } : {}, check ? { pg: [Math.min(r.off.length, AN.PAGES + 2), pages.length, pending] } : {}));
+}
 export function readAnswer(body) {
   const rq = readQuestion(body); if (rq.error) return { error: rq.error };
   const rf = readFind(body); if (rf.error) return { error: rf.error };
@@ -1446,12 +1524,13 @@ export default {
     if (at === "/api/find") return find(request, url, env, ctx);
     if (at === "/api/asked") return asked(request, url, env);
     if (at === "/api/warm") return warm(request, url, env, ctx);       // (2.34.4) a drug's official pages, asked for ahead of the question
+    if (at === "/api/own") return own(request, url, env, ctx);         // (2.35) the official pages' own words on the question, at once, by fixed rules (no model)
     if (at === "/api/answer") return answer(request, url, env, ctx);   // (2.30) an answer written at once, only where the senior author gave this server a key for it; without the key: {"off": true}, as since 2.20
     if (at !== "/api/ask" && at !== "/api/want") return url.pathname.startsWith("/api/") ? json({ ok: false, error: "not found" }, 404) : env.ASSETS.fetch(request);
     const store = env.QUESTIONS;
     if (at === "/api/want") return want(request, url, store);
     if (request.method === "GET") {   // what this server can do. 200 either way: a missing store is a state, not an error in the reader's console
-      const can = { ok: !!store, find: true, auto: !!store, quick: !!String((env && env.OPENROUTER_API_KEY) || "").trim(), live: true, start: !!String((env && env.GH_RUN_TOKEN) || "").trim() };   // (2.23) live: GET /api/asked says what the system is doing for a sent question   // (2.21.3) start: is the key there that starts the work when a question arrives (never the key itself)
+      const can = { ok: !!store, find: true, auto: !!store, quick: !!String((env && env.OPENROUTER_API_KEY) || "").trim(), own: !!(OWN.on || (env && env.OWN === "1")), live: true, start: !!String((env && env.GH_RUN_TOKEN) || "").trim() };   // (2.23) live: GET /api/asked says what the system is doing for a sent question   // (2.21.3) start: is the key there that starts the work when a question arrives (never the key itself)
       if (store && url.searchParams.get("run") === "1") { try { const s = await store.get(RUN_LAST, "json"); if (s && s.what) can.started = { what: String(s.what).slice(0, 40), since: String(s.since || "").slice(0, 24) }; } catch (e) { /* no note */ } }   // asked for by the publishing's check only: a page's own look reads nothing from the store
       return json(can);
     }

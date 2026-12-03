@@ -1810,11 +1810,13 @@ function autoSendOn() { return ASK_ON === true && AUTO_SRV && autoOn(); }
 // (2.30) QUICK_ON: the site's server can write an answer at once (POST api/answer): only where the senior author gave it a key for that. Never kept between visits
 // (what is kept, since 2.32: a short answer shown under a question this reader sent, with that question on this device: QUICK_BY_Q, quickKeep).
 let QUICK_ON = false;
+// (2.35, decision 62) OWN_ON: the server gives the official pages' own words on a question at once, by fixed rules (POST api/own; no model, no key)
+let OWN_ON = false;
 // (2.18) The server is asked once on every opening of the page, not once per tab: what it can do changes with a publishing, and a tab left open must not
 // go on believing yesterday's answer. Until its reply is in, the page starts from what the tab learned before.
 function askProbe() {
   if (askProbe.p) return askProbe.p;
-  return (askProbe.p = fetch(ASK_API, { headers: { accept: "application/json" } }).then(r => r.ok ? r.json() : null).then(j => { FIND_ON = !!(j && j.find === true); AUTO_SRV = !!(j && j.auto === true); LIVE_ON = !!(j && j.live === true); QUICK_ON = !!(j && j.quick === true); return !!(j && j.ok === true); }, () => { FIND_ON = false; AUTO_SRV = false; LIVE_ON = false; QUICK_ON = false; return false; })
+  return (askProbe.p = fetch(ASK_API, { headers: { accept: "application/json" } }).then(r => r.ok ? r.json() : null).then(j => { FIND_ON = !!(j && j.find === true); AUTO_SRV = !!(j && j.auto === true); LIVE_ON = !!(j && j.live === true); QUICK_ON = !!(j && j.quick === true); OWN_ON = !!(j && j.own === true); return !!(j && j.ok === true); }, () => { FIND_ON = false; AUTO_SRV = false; LIVE_ON = false; QUICK_ON = false; OWN_ON = false; return false; })
     .then(on => { const was = ASK_ON; ASK_ON = on; try { sessionStorage.setItem("pk-ask-on", on ? "1" : "0"); sessionStorage.setItem("pk-find-on", FIND_ON ? "1" : "0"); sessionStorage.setItem("pk-auto-on", AUTO_SRV ? "1" : "0"); sessionStorage.removeItem("pk-quick-on"); } catch (e) { /* this page only */ }   // (pk-quick-on: sites 2.18 and 2.19 kept it; it is cleared)
       if (was !== on && typeof askedBox === "function") askedBox(); if (LIVE_ON && typeof liveKick === "function") liveKick(true); return on; }));
 }
@@ -2842,8 +2844,17 @@ function quickKeep(res, a) {
    in five of those do not answer in full): the short answer stands right under that match, before what was found in case it is not what was asked. Nothing is
    sent to our system for such a question (the reader says so with "Search wider"), so its last line promises no fuller answer. */
 const QUICK_UNSURE = true;
+/* (2.35, decision 62; the senior author, 3 December 2026, 18:19: "it should be as fast as the ai in google") What official pages say on the question, in
+   their own words, at once (api/own: fixed rules on the pages the server already holds; no model). It stands where the short answer will stand, and gives way
+   to it when one has passed every gate; where none can be written, the pages' words stay. Each with its page as a link. */
+const OWN_API = "api/own";
+function ownOk(list) { return Array.isArray(list) && list.length > 0 && list.length <= 3 && list.every(x => x && typeof x.q === "string" && x.q.length > 3 && x.q.length < 400 && typeof x.chip === "string" && x.chip.length < 60 && /^https:\/\/[^\s"'<>]+$/.test(String(x.u || ""))); }
+function insOwnHtml(list, more) {
+  return '<p class="ins-found-h">What official pages say</p><ul class="ask-howl own-l">' + list.map(x => '<li><q class="src-q">' + esc(x.q) + '</q><span class="howsrc"><a class="evcite' + (x.chip.length > 26 ? " long" : "") + '" href="' + esc(x.u) + '" target="_blank" rel="noopener" title="' + esc((x.t ? x.t + ", " : "") + x.chip) + '" aria-label="Source: ' + esc(x.chip) + '">' + esc(x.chip) + "</a></span></li>").join("") + "</ul>" +
+    '<p class="auto-l">Each page\u2019s own words, picked by fixed rules, not written by us.' + (more ? " A short answer written from the sources follows." : "") + "</p>";
+}
 function insQuick(after, res, unsure) {
-  if (!QUICK_ON || !autoOn() || res.emergency || res.note === "other" || (unsure ? !(QUICK_UNSURE && res.unsure && !res.note) : (!insOpen(res) || res.unsure))) return;
+  if (!(QUICK_ON || OWN_ON) || !autoOn() || res.emergency || res.note === "other" || (unsure ? !(QUICK_UNSURE && res.unsure && !res.note) : (!insOpen(res) || res.unsure))) return;
   const where = unsure ? "beforebegin" : "afterend", next = () => (unsure ? after.previousElementSibling : after.nextElementSibling), put = box => after.insertAdjacentElement(where, box);
   { const it = quickItem(res); if (it && quickOkKept(it.qa)) { if (next() && next().classList.contains("ins-quick")) return;   // kept on this device under the reader's own question: shown at once, nothing is asked
       const box = document.createElement("div"); box.className = "ins-quick"; box.innerHTML = insQuickHtml(it.qa.a, it.qa.on, !unsure); box.addEventListener("click", e => e.stopPropagation()); put(box); return; } }
@@ -2852,10 +2863,18 @@ function insQuick(after, res, unsure) {
   const box = document.createElement("div"); box.className = "ins-quick"; box.setAttribute("aria-live", "polite");
   const show = a => { if (!after.isConnected || !quickOk(a)) { box.remove(); return; } box.innerHTML = insQuickHtml(a, undefined, !unsure); if (!box.isConnected) put(box); if (typeof insJump === "function") insJump(box.closest(".sr-fit, .ins")); };
   box.addEventListener("click", e => e.stopPropagation());                               // a source opens in its own tab: the question and its results stay as they are
-  if (QUICK_MEM.has(body)) { const a = QUICK_MEM.get(body); if (a) show(a); return; }
-  box.innerHTML = '<p class="ins-found-n">Writing a short answer from our checked answers, official pages and published research\u2026</p>'; put(box);
+  if (QUICK_MEM.has(body)) { const a = QUICK_MEM.get(body); if (a) { show(a); return; } if (!OWN_ON) return; }   // (2.35: nothing could be written before: the pages' own words may still stand)
+  const asking = QUICK_ON && !QUICK_MEM.has(body);
+  box.innerHTML = '<p class="ins-found-n">' + (asking ? "Writing a short answer from our checked answers, official pages and published research\u2026" : "Looking at official pages\u2026") + "</p>"; put(box);
+  // (2.35) the pages' own words first, in about a second; the written answer takes their place when it comes
+  let owned = false, answered = false;
+  if (OWN_ON) fetch(OWN_API, { method: "POST", headers: { "content-type": "application/json" }, body }).then(r => (r.ok ? r.json() : null)).catch(() => null).then(d => {
+    if (answered || !after.isConnected || !d || !d.ok || !ownOk(d.own)) { if (!asking && !answered) box.remove(); return; }
+    owned = true; box.innerHTML = insOwnHtml(d.own, asking); if (!box.isConnected) put(box); if (typeof insJump === "function") insJump(box.closest(".sr-fit, .ins")); });
+  if (!asking) return;
   const ask = () => fetch(QUICK_API, { method: "POST", headers: { "content-type": "application/json" }, body }).then(r => (r.ok ? r.json() : null)).catch(() => null);
-  const done = d => { const a = d && d.ok && d.a && quickOk(d.a) ? d.a : null; QUICK_MEM.set(body, a); if (QUICK_MEM.size > 40) QUICK_MEM.delete(QUICK_MEM.keys().next().value); if (a) { show(a); quickKeep(res, a); } else box.remove(); };
+  const done = d => { const a = d && d.ok && d.a && quickOk(d.a) ? d.a : null; QUICK_MEM.set(body, a); if (QUICK_MEM.size > 40) QUICK_MEM.delete(QUICK_MEM.keys().next().value);
+    if (a) { answered = true; show(a); quickKeep(res, a); } else if (owned) { const n = box.querySelector(".auto-l"); if (n) n.textContent = "Each page\u2019s own words, picked by fixed rules, not written by us."; } else box.remove(); };
   // where the papers were not back in time and nothing could be written, the page asks again a little later, up to three times over about twenty seconds (the
   // search is kept by then); (2.34) saying so ("again"), so that the server asks no model while the papers are still out: nothing is spent on what was there before
   const again = JSON.stringify(Object.assign(JSON.parse(body), { again: 1 })), later = [2500, 6000, 12000];
