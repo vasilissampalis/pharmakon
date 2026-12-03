@@ -166,6 +166,14 @@ co-editor decides and he reviews. Site version and protocol version: `data/site/
   papers about it than it did (8 of 54 in `instant-0050`). The lane's finder ranks by the subject with the drug's name taken out and reads eight; a question a
   person waits for gets its second try at once (`lane.py`, `again_at_once`); readers and writers prefer the specifics a person would want next; each source's
   own words stand under it, for every source or none (`srcq`), and a sentence said twice is not shown (`sayOnce`).
+- The sources are ready before the question, and the LIVE site is what is measured (decision 61, his words of 3 December 2026, 18:19: "it should be as fast as
+  the ai in google ... you don't make progress in the instant faster procedure"; METHODS §12.2 point 28). From 1 to 3 December readers asked for a short answer
+  at once 30 times and got none, while the exams (on GitHub's machines) answered half: read `data/auto/instant/counts.json` (asked, answered, "none" by reason,
+  the official pages asked for, there and still being read) and every publishing's line "a short answer WRITTEN NOW" before saying that the short answer works;
+  an exam says what the gates and models do, never what a reader gets. Official pages are kept in the server's own store (`anPage`, `AN_PG`: three weeks, read
+  again behind a reply after five days, a slow read finished behind the reply and kept; a robots.txt refusal takes a copy out) and asked for ahead by every look
+  of the Auto run (`scripts/auto/warm.py`, `/api/warm`, `data/auto/official/warm-list.json`). Still to do, each after its exam: passages where no key word
+  stands in a page, passages by meaning, the pages' own verb, the first sentence shown as soon as it has passed.
 - What Insight takes for THE answer (site 2.22, his words of 18 November 2026, 22:15: "it think it knows but it does not ... we have
   to make this function as accurate as it gets"; `docs/AUTOMATION.md`, decision 33). A program on the reader's device judges it and is
   often wrong (measured: 24 of 40 best matches answer in full): so a part of the Big questions page is never the answer, only a place

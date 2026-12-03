@@ -2538,6 +2538,38 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
       gate passed: "People who use ketamine may see things that are not there, and ketamine can cause hallucinations along with dissociation, dizziness and
       raised blood pressure during use", with a But that the source describes the recovery period and does not say how often. What the sources say of which
       kinds are most common is little: none of them gives how often each kind comes.
+61. **The sources are ready before the question (3 December 2026, 18:19 to 18:25 Athens; site 2.34.4, protocol 0.7.2).** His words, with a picture of "does pcp
+    make people have superhuman powers?" still unanswered: "this is too slow it takes fucking minutes to get a fucking response nobody would want to use the
+    website if this goes on ... it should be as fast as the ai in google ... what's the best design we can do to fix this you don't make progress in the instant
+    faster procedure"; 18:25, with the page saying that no answer had passed the checks: "nearly 10 minutes have fucking passed we waste our api tokens and the
+    user's time".
+    - **What the live site's own counts say** (`data/auto/instant/counts.json`): from 1 to 3 December readers asked for a short answer at once 30 times and got
+      it 0 times. On 3 December, 25 askings: 15 ended "sources" (no usable source), 5 "nothing written", 4 "papers not back", 1 "nothing new"; 3.2 seconds each
+      on average, which is the whole time the sources are given. The exams of decisions 50 to 60 answered 4 to 5 questions in 10 because they ran on GitHub's
+      machines, where every source came in time and stayed for the run. **The editor measured in the wrong place**: no exam and no publishing's check asked
+      the live server a question it had not kept.
+    - **Why.** (1) Each official page was read from its own site at the moment of the question (robots.txt first, then the page) within 2.6 seconds, and kept
+      only at the one place of the network that had read it, for a day: a reader in Athens paid for FRANK, Health Canada and the Australian ADF anew. (2) An
+      official page's passage is chosen only where it holds a key word of the question or stands under a heading of what a broad question asks: "superhuman
+      powers" stands in no page, so no passage was chosen and no model was asked. (3) Where nothing is written at once, the reader's only other way is the lane
+      (minutes), and for this question nothing of it passed its gates either.
+    - **The design** (his question: "what's the best design"): an answer in seconds needs its sources BEFORE the question, passages chosen by MEANING, something
+      true shown at once even where nothing can be written, and answers written AHEAD for what people ask. Four parts:
+      (a) **done here**: official pages kept in the server's own store (`anPage`, `AN_PG`: every place of the network, three weeks; read again behind a reply
+      when older than five days; a page not held is read within the answer's time and, where that is not enough, FINISHED BEHIND THE REPLY and kept, the reply
+      saying more is coming, so that the page's next asking 2.5 seconds later has it; robots.txt kept a day per host; a refusal takes a kept copy out; at most
+      200 pages a day written, since the store also holds readers' questions). Every look of the Auto run asks the server for the next 18 official pages of
+      the site's own list of 260 (`scripts/auto/warm.py`, `/api/warm`: addresses only, by the clock, no state). The page's later asking writes where official
+      pages have come in since a model was last asked. The day's counts now hold the pages asked for, there, and still being read, and every publishing asks
+      one question so that no kept answer is given ("publishing fresh") and prints what a reader with a new question gets.
+      (b) **waiting for an exam** (it changes what the models are asked; December's tests' pot is spent, and the editor may not move money: his word asked
+      18:27): where no passage holds the question's words, the passages under the pages' headings for effects and risks; then passages by meaning (vectors
+      made when a page is kept); the writer told to keep the page's own verb ("may experience", not "cause"); the first sentence shown as soon as it has passed
+      both readers; a faster provider for the same models.
+      (c) **next, no model**: the page shows at once, above everything, what is there (the nearest answers we have about the drug, the sources' own words),
+      and the lane's work as one quiet line under it: never a board of a machine at work, never a dead end.
+      (d) **next**: short answers written ahead for the questions of forums (decision 52's way, each read by the editor before it is shown).
+    - No gate changed, and no model is asked anything it was not asked before: the passages are the same pages', made by the same reader of pages.
 
 ## The machine lane: what must be true before a machine-written claim is shown
 
