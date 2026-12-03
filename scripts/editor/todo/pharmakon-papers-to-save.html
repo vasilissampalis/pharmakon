@@ -32,6 +32,11 @@ li.done { background: var(--ok-soft); border-color: transparent; }
 li input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--ok); }
 .apa { margin: 0; overflow-wrap: anywhere; }
 .for { margin: 0; color: var(--muted); font-size: 0.9rem; grid-column: 2; }
+.dir { margin: 0; grid-column: 2; font-size: 0.92rem; }
+.dir code { font: 600 0.92rem var(--font-body); background: var(--surface-2); padding: 2px 6px; border-radius: 5px; overflow-wrap: anywhere; user-select: all; }
+.dir .new { color: var(--accent); font-weight: 700; margin-left: 6px; }
+li.fh { display: block; background: none; border: 0; padding: 14px 2px 0; font: 800 1.05rem var(--font-display); }
+li.fh span { font: 400 0.9rem var(--font-body); color: var(--muted); margin-left: 8px; }
 .btns { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
 .btns button { font: 600 0.9rem var(--font-display); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-soft-ink); cursor: pointer; }
 .btns button.ok { background: var(--ok); color: var(--surface); border-color: var(--ok); }
@@ -42,7 +47,7 @@ button:focus-visible, .tab:focus-visible, input:focus-visible { outline: 3px sol
 <div class="wrap">
   <h1>Papers to save</h1>
   <p class="lead">Reviews the system found for the questions on our list and cannot read, because their full text is not open. <b id="sum">Loading the list…</b></p>
-  <p class="note">Start with the first group: one review for each question that has no answer yet. Save each PDF under the file name its button copies. References are APA 7, made from Crossref's records.</p>
+  <p class="note">Start with the first group: one review for each question that has no answer yet. The list goes folder by folder: save each PDF into the folder shown on its row, inside <b>DrugEncyclopedia/PDFs/</b>, under the file name its button copies. A folder marked <b>new</b> does not exist yet: create it with exactly that name. References are APA 7, made from Crossref's records.</p>
   <div class="tabs" role="group" aria-label="Which papers to show">
     <button class="tab" type="button" data-g="A" aria-pressed="true">First: no answer yet<span class="c" id="cA"></span></button>
     <button class="tab" type="button" data-g="B" aria-pressed="false">More for those questions<span class="c" id="cB"></span></button>
@@ -68,15 +73,19 @@ button:focus-visible, .tab:focus-visible, input:focus-visible { outline: 3px sol
     var all = rows.filter(function (r) { return r.g === group; }), todo = all.filter(function (r) { return !saved[r.doi]; }), view = (hide.checked ? todo : all);
     $("left").textContent = todo.length + " of " + all.length + " still to save in this group";
     list.textContent = "";
+    var inDir = {}, last = null; view.forEach(function (r) { inDir[r.dir] = (inDir[r.dir] || 0) + 1; });
     view.slice(0, shown).forEach(function (r) {
+      if (r.dir !== last) { last = r.dir; var h = document.createElement("li"); h.className = "fh"; h.textContent = "Folder: " + r.dir; var c = document.createElement("span"); c.textContent = inDir[r.dir] + (inDir[r.dir] === 1 ? " paper" : " papers") + (r["new"] ? " · new folder" : ""); h.appendChild(c); list.appendChild(h); }
       var li = document.createElement("li"); if (saved[r.doi]) li.className = "done";
       var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!saved[r.doi]; cb.setAttribute("aria-label", "Saved: " + r.file);
       cb.addEventListener("change", function () { if (cb.checked) saved[r.doi] = 1; else delete saved[r.doi]; keep(); draw(); });
       var apa = document.createElement("p"); apa.className = "apa"; apa.textContent = r.apa;
       var f = document.createElement("p"); f.className = "for"; f.textContent = "For: " + r.q.join(" · ") + (r.n > r.q.length ? " (and " + (r.n - r.q.length) + " more)" : "");
+      var dir = document.createElement("p"); dir.className = "dir"; dir.appendChild(document.createTextNode("Save in: ")); var code = document.createElement("code"); code.textContent = "DrugEncyclopedia/PDFs/" + r.dir + "/"; dir.appendChild(code);
+      if (r["new"]) { var nw = document.createElement("span"); nw.className = "new"; nw.textContent = "new folder"; dir.appendChild(nw); }
       var b = document.createElement("div"); b.className = "btns";
       [["Copy DOI", "https://doi.org/" + r.doi], ["Copy file name", r.file]].forEach(function (x) { var bt = document.createElement("button"); bt.type = "button"; bt.textContent = x[0]; bt.addEventListener("click", function () { copy(x[1], bt, x[0]); }); b.appendChild(bt); });
-      li.appendChild(cb); li.appendChild(apa); li.appendChild(f); li.appendChild(b); list.appendChild(li);
+      li.appendChild(cb); li.appendChild(apa); li.appendChild(f); li.appendChild(dir); li.appendChild(b); list.appendChild(li);
     });
     $("more").hidden = view.length <= shown; $("more").textContent = "Show 50 more (" + (view.length - shown) + " left)";
     $("state").hidden = view.length > 0; $("state").textContent = all.length ? "Every paper in this group is ticked as saved." : "No paper in this group.";
