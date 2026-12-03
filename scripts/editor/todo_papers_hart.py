@@ -9,7 +9,7 @@ import glob, json, pathlib, re, sys, unicodedata
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 TSV = ROOT / "data/verification/papers-2026-12-03/hart.tsv"
 SUBS = {s.get("folder") for s in json.load(open(ROOT / "data/site/substances.json", encoding="utf-8")) if s.get("folder")}
-flat = lambda s: re.sub(r"\s+", " ", re.sub(r"[\u2010-\u2015\u2212]", "-", unicodedata.normalize("NFKC", str(s or "")).replace("“", '"').replace("”", '"').replace("’", "'"))).strip().lower()
+flat = lambda s: re.sub(r"\s+", " ", re.sub(r"[\u2010-\u2015\u2212]", "-", unicodedata.normalize("NFKC", str(s or "")).replace("“", '"').replace("”", '"').replace("’", "'").replace("‘", "'"))).strip().lower()
 
 
 def main(argv):
@@ -26,7 +26,8 @@ def main(argv):
         title = flat(((r or {}).get("crossref") or {}).get("title") or "")
         if not r or not title.startswith(flat(t)): waiting.append(f"{k} {doi}: " + ("no Crossref record yet" if not r else "Crossref's title is another paper's: " + title[:70])); continue
         file = re.sub(r"[^A-Za-z0-9]+", "_", f"{r['id']}_{doi.split('/')[-1]}")[:80] + ".pdf"
-        rows.append(dict({"g": "H", "k": int(k), "dir": folder, "doi": doi, "apa": r["apa"], "file": file, "n": 1, "q": [q]}, **({"new": 1} if folder not in SUBS and folder != "General" else {})))
+        apa = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", r["apa"])).strip()   # (Crossref's own markup in a title: "5-HT<sub>2A</sub>")
+        rows.append(dict({"g": "H", "k": int(k), "dir": folder, "doi": doi, "apa": apa, "file": file, "n": 1, "q": [q]}, **({"new": 1} if folder not in SUBS and folder != "General" else {})))
     rows.sort(key=lambda x: x["k"])
     p = pathlib.Path(argv[0]); old = [x for x in json.load(open(p, encoding="utf-8")) if x.get("g") != "H"]
     out = rows + old
