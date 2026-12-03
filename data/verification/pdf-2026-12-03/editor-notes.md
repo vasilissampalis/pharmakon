@@ -10,7 +10,7 @@ Kept as the writers' and readers' reports come in, so that nothing they flagged 
 | 849 | brain disease (contested), dopamine | 874 (anchors only) |
 | 850 | Vietnam (patch), remission (patch), rats' choice, heroin and ordinary lives | 871, 872 (with the cards of readers 830, 835, 836) |
 | 851 | 1980 letter, Halloween candy, scare campaigns, harm ranking (patch) | 869 (with the cards of readers 837, 838) |
-| 853 | cannabis: IQ, brain size, motivation, thinking while high | (writing) |
+| 853 | cannabis: IQ (patch), motivation (patch, now contested), brain size, thinking while high | 880 (anchors only) |
 | 854 | schizophrenia trends, lungs, cancer (patches), legal cannabis and young people | 870 (with the cards of readers 839, 840) |
 | 855 | psychedelics and mental health, bad trips (patches), trial blinding, ecstasy research | 873 (with the cards of reader 841) |
 | 856 | flashbacks (patch), LSD in the body, LSD toxicity | 866 (with the cards of reader 842) |
@@ -43,6 +43,9 @@ Kept as the writers' and readers' reports come in, so that nothing they flagged 
   `q` changed (writer 855: claim 26).
 - Writers' page choices to confirm: `amphetamine` added to the dopamine answer (849); `ketamine` added and `mdma` kept for the trial-blinding
   answer though the review holds no MDMA trial (855); `general` added to the naloxone answer (859).
+- The existing motivation myth-or-fact item (false, v0.3.1) now reads firmer than the contested claim: its why should mention the mixed review.
+  `cl_can_teen_iq` anchor 28 (Curran 2016, Box 1) gives 72 teenagers in the heaviest-use group; Mokrysz's PDF gives 74 (Curran's PDF not on
+  file). (Writer 853.)
 - `cl_mix_cocaine_alcohol` could join the myths page (writer 848's suggestion; not a myth as worded).
 - Hart et al. (2000b) anchors were removed on 12 November under the stopped-readings decision; its card is first-pass: not re-added
   (writer 848).
