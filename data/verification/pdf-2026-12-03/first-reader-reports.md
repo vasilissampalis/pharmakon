@@ -40,3 +40,37 @@ below are the editor's notes of them, made the same evening.
 ## Rounds `pdf-2026-12-03b` and `-03c` (readers 836 to 847)
 
 (Added as each reader reports.)
+
+- Reader 842 (LSD; `lsd/sc_halpern_2003`, `sc_dolder_2016`, `sc_nichols_2018`, `sc_passie_2008`):
+  - Halpern and Pope (2003): reported rates of flashbacks run from about 0 (4 cases among about 5,000 research participants;
+    2% of 247) to 77%, under definitions that cannot be compared; the paper says prevalence "cannot be estimated even
+    crudely"; people who never took a hallucinogen reported the same symptoms, and every symptom appeared in at least one
+    control group. The screening counts do not add up (27 against 29), and Frosch (1965) is both excluded and included.
+  - Dolder et al. (2016): nothing was measured past 24 hours, and no tissue or spinal fluid at all (a figure for spinal
+    fluid is inferred from 1957 work in cats). Half-life 3.6 hours; 1% excreted unchanged. Table 1 prints renal clearance as
+    79 where the text says 1.32 ml/min (the table is in ml/h). The file is the accepted manuscript of 2015: anchors use
+    "PDF p. N". Companion not on file: Schmid et al. (2015), Biological Psychiatry 78(8):544-553,
+    https://doi.org/10.1016/j.biopsych.2014.11.015 (Dolder's effects data).
+  - Nichols and Grob (2018): case by case the argument holds (deaths in restraint, a massive overdose, drugs never tested);
+    the abstract's "non-toxic and medically safe" goes beyond a review without a search. Gap rated substantial.
+  - Passie et al. (2008): how LSD spreads through human tissue was never measured; animal data show the lowest levels in
+    fat and brain levels below plasma. It gives the plasma levels of the Klock case series as 1000-7000 µg/100 mL, about a
+    thousand times the 26 ng/mL reported elsewhere (probably a stomach value: Klock et al. 1975, Clinical Toxicology
+    8(2):191-203, would settle it; no DOI printed). Passie says no overdose death is documented; Nichols disagrees. Passie
+    gives the human half-life twice (175 minutes; 3.6 hours).
+  - Reference record: `halpern_2003` listed one author; corrected to the byline (John H. Halpern, Harrison G. Pope, Jr).
+- Reader 838 (`prescription-opioids/sc_leung_2017`, `cross-cutting/sc_best_1985`, `cross-cutting/sc_van_amsterdam_2010`):
+  - Leung et al. (2017): Figure 1, measured by pixel, matches the text (608 citations, 439 of them affirmational); citations
+    had already tripled in 1989, six years before OxyContin. The link to the opioid crisis is the authors' belief, not shown
+    by their data. The index searched and the coders' agreement are only in the online supplement (not on file). Companion:
+    Porter and Jick (1980), New England Journal of Medicine 302:123 (DOI to be confirmed with Crossref).
+  - Best and Horiuchi (1985): newspapers reported 76 incidents up to 1984; none showed a stranger causing a death or a
+    life-threatening injury. Of the two deaths, the heroin came from the child's uncle's home and the cyanide was put in by
+    the child's father. Only two hoaxes were established; the rest of the evidence on hoaxes is second-hand (a trade
+    magazine, an industry paper). The abstract, the Methods and Table 1 give three different date ranges.
+  - van Amsterdam et al. (2010): the abstract reports no results; the stated aim (checking the ranking against Dutch law) is
+    never analysed (Appendix I missing), yet the paper calls for reclassification; no score has a spread; the text
+    contradicts Table 1 on ecstasy, and its groups leave out cocaine and methadone; the text's LSD and ketamine gaps (+0.55,
+    +0.47) differ from Figure 2 (about +0.72 and +0.64 by pixel); 21 experts are thanked (one an author) against a stated
+    panel of 19.
+  - `lachenmeier_2015`: no card (an automatic filter stopped the reader; not retried).

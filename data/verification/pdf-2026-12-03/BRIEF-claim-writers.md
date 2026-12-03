@@ -165,7 +165,7 @@ Cards: `heroin/sc_robins_1974`, `cross-cutting/sc_lopez-quintero_2011b` (the car
     how often, what they reported of health, work and dependence, and what such a sample can and cannot show about everyone
     who uses heroin.
 
-### Writer 851: scare stories and legends (cards of readers 835, 837, 838)
+### Writer 851: scare stories and legends, and item 17 (cards of readers 835, 837, 838)
 
 Cards: `fentanyl-and-analogues/sc_moss_2018`, `prescription-opioids/sc_leung_2017`, `cross-cutting/sc_best_1985`,
 `cross-cutting/sc_werb_2011`, `methamphetamine/sc_anderson_2010`; older: `sc_moss_2017`, `sc_beletsky_2020`
@@ -186,18 +186,15 @@ Cards: `fentanyl-and-analogues/sc_moss_2018`, `prescription-opioids/sc_leung_201
     pages `general`, `methamphetamine`; "Do scary anti-drug ads stop people using drugs?") if the question differs. What
     each found on use and on intentions, and the design behind it.
 
-### Writer 852: ranking drugs by harm (cards of reader 838)
+### Writer 852: ranking drugs by harm (taken by writer 851)
 
-Cards: `cross-cutting/sc_van-amsterdam_2010`, `cross-cutting/sc_lachenmeier_2015` (list the folder for the exact ids);
-older: the cards behind `cl_gen_harm_ranking` (`nutt_2010`, `caulkins_2011`).
+Lachenmeier and Rehm (2015) has no card (an automatic filter stopped its reader), so item 18 is not written. Item 17 is
+writer 851's.
 
-17. **Patch `cl_gen_harm_ranking`** with van Amsterdam et al. (2010): how the Dutch experts scored, which drugs ranked where,
-    how far it agrees with the UK ranking, and the same limits (experts' judgements, not measurements).
-18. **`cl_gen_toxicity_margin`** (file `general`, section 6; pages `general`, `alcohol`, `nicotine`, `cocaine`, `heroin`,
-    `cannabis`, `mdma`, as the paper's data fit). "Which drugs are most toxic for the amounts people take?" Lachenmeier and
-    Rehm (2015): what a margin of exposure is (in plain words), which drugs had the smallest margins, the data behind each
-    (animal toxicity figures, estimated intakes), and what the method leaves out (dependence, accidents, mixing).
-    Findings only: nothing that reads as a safe amount.
+17. **Patch `cl_gen_harm_ranking`** with van Amsterdam et al. (2010) (card `cross-cutting/sc_van_amsterdam_2010`): how the
+    Dutch experts scored, which drugs ranked where, how far it agrees with the UK ranking, and the same limits (experts'
+    judgements, not measurements; the reader's points: no score with a spread, the text against Table 1 and Figure 2, the
+    panel's size).
 
 ### Writer 853: cannabis, the brain and the mind (cards of readers 839 and 845)
 
