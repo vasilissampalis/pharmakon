@@ -1,8 +1,7 @@
 # Claim writer 857: mushrooms, peyote and ayahuasca (items 33–36), 3 December 2026
 
-Four new claims in `data/claims/_incoming/pdf1203_w857.json` (schema valid; grade arithmetic and language checked); plain lines and
-nine myth-or-fact items in `857_simple.json`. No existing answer asked these questions, so nothing was patched. Every number was
-checked on the PDF page; tables on rendered pages.
+Four new claims in `data/claims/_incoming/pdf1203_w857.json` (schema valid); plain lines and nine myth-or-fact items in
+`857_simple.json`. No existing answer asked these questions, so nothing was patched. Every number was checked on the PDF page.
 
 ## Claims
 
@@ -10,13 +9,11 @@ checked on the PDF page; tables on rendered pages.
 its PDF: 4.9% (SE 0.7) of US people aged 15–54 who had ever used psychedelics (examples LSD, peyote, mescaline; mushrooms not named)
 had ever met DSM-III-R dependence criteria, against cannabis 9.1, alcohol 15.4, cocaine 16.7, heroin 23.1 (1990–92). Low start,
 indirectness −1 (class, not mushrooms; era). Johnson et al. (2018) adds, second-hand: 4 monkeys, old volunteer studies, tolerance, no
-withdrawal documented, hallucinogens 0.1% of US treatment admissions. Its "few uses are the norm", "daily use rare" and Schedule IV
-comparison have no data behind them; authors tied to Heffter and Usona.
+withdrawal, 0.1% of US treatment admissions; its "few uses are the norm" and Schedule IV comparison have no data behind them.
 
 **34. `cl_psi_harms_overall`** (section 6; `psilocybin`). **Very low**, draft resting only on two narrative reviews (van Amsterdam 2011;
 Johnson 2018, which quotes it). Low start, risk of bias −2, indirectness −1. UK 1993–2000: 1 mushroom poisoning death against 5,737
-heroin; the Dutch death list is not a count (a heroin overdose, a child not described as dying, cases without toxicology, newspaper
-sources); Amsterdam ambulance and US emergency and poison-centre counts, all without denominators. Left out: magazine, newspaper-only
+heroin; the Dutch death list is not a count; all counts lack denominators. Left out: magazine, newspaper-only
 and personal-communication figures, and lethal-dose numbers. The paper does not name mistaking poisonous mushrooms as a risk: the
 brief asked for it "as the paper names them", so it is not in the answer.
 
@@ -33,8 +30,7 @@ adjustment, two separate cross-sectional analyses, 40% lost, funders' members ra
   figures. Confirm or remove its four anchors. Its psychedelic figure would also fit the LSD and mescaline pages.
 - All four ids are already on the myths list (`pages.json`). Cross-links worth adding: `cl_psi_emergency` and `cl_xc_difficult_how_common`
   to item 34; `cl_xc_psychedelics_mental_health` (on the mescaline page) to item 35.
-- Cards and records against the PDFs: no disagreement in any number used; the cards' editors' calculations (Halpern intervals, Bouso
-  standardized differences, Johnson sums) recompute exactly. Records match the bylines and pages.
+- Cards and records against the PDFs: no disagreement in any number used; the cards' calculations recompute exactly.
 
 ## Not on file (no DOI printed unless given)
 
