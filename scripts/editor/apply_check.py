@@ -32,7 +32,9 @@ for r in o.get("quiz", []):
             for j, x in enumerate(items):
                 if x.get("claim") == key[0] and x.get("statement", x.get("q")) == old: items[j] = None; print("replaced on", pg, "|", old, "->", item.get("statement"))
             S[q["kind"]][pg] = [x for x in items if x is not None]
-    if any(x.get("claim") == item["claim"] and x.get("statement", x.get("q")) == item.get("statement", item.get("q")) for x in S[q["kind"]].get(q["page"], [])): continue
+    same = [j for j, x in enumerate(S[q["kind"]].get(q["page"], [])) if x.get("claim") == item["claim"] and x.get("statement", x.get("q")) == item.get("statement", item.get("q"))]
+    if same:   # (4 December) the same card written again for a new version of its answer: the checked one takes the old one's place
+        S[q["kind"]][q["page"]][same[0]] = item; print("updated on", q["page"], "|", str(item.get("statement", item.get("q")))[:90]); continue
     S[q["kind"]].setdefault(q["page"], []).append(item)
 for r in o.get("lines", []):
     v = r["verdict"]; cnt["lines"][v] = cnt["lines"].get(v, 0) + 1
