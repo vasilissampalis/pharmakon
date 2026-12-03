@@ -189,4 +189,22 @@ below are the editor's notes of them, made the same evening.
     "risk factors" are correlations of 0.07 to 0.16; the weighed amount of mushrooms was not linked to risky behaviour. 84%
     said they benefited. Table 2 prints +0.18 where Table 3 implies -0.18; the Discussion describes the 7.6% who sought
     treatment as having symptoms "lasting >1 year", which the Results do not say. Gap minor.
+- Reader 836 (`cross-cutting/sc_venniro_2018`, `sc_lopez_quintero_2011b`, `sc_lewis_2018`, `sc_hall_2015b`):
+  - Venniro et al. (2018), SYRCLE high: the abstract says social reward "prevented drug self-administration", but that holds
+    only inside choice trials where the rat could have one or the other; in drug-only sessions the rats took about 45 to 60
+    methamphetamine infusions in 6 hours. They switched toward the drug when the peer was delayed by 60 to 120 seconds or when
+    choosing the peer meant a shock. "Independent of addiction score" rests on null correlations in 24 rats whose choices were
+    near the maximum. The title's "prevents addiction" was never tested. Several printed P values do not reproduce (for
+    example F3,40 = 7.0 printed as P = 0.01); Figure 2j's axis is mislabelled "Food reward". Companion: its Supplementary
+    Information (full statistics).
+  - Lopez-Quintero et al. (2011, remission), JBI moderate: the lifetime figures of 84 to 99% are life-table projections with
+    no intervals, pushed up by late steps in the curves. "Half of cases remitted at 26 and 14 years" (nicotine, alcohol) means
+    half of the PROJECTED remissions; the curves cross 50% at about 30 and 16 years. Remission means no dependence symptoms,
+    not abstinence. No treatment data. Figures 4 and 5 are the same plot (cocaine values): the cannabis curves by race are
+    missing. Record corrected (the survey's name, Pérez de los Cobos).
+  - Lewis (2018), narrative: cites Lopez-Quintero for recovery "without professional treatment", which that paper does not
+    measure; infers that prefrontal changes rebound from a correlation across people, not over time; overgeneralizes Rat Park.
+  - Hall et al. (2015), narrative: a search is mentioned but never reported; the recovery argument is second-hand from books;
+    it admits chronic use may make stopping harder for some people. Record: online first 12 December 2014 (added from the PDF).
+  - Companion: Volkow, Koob and McLellan (2016), https://doi.org/10.1056/NEJMra1511480 (the brain disease model's own case).
 
