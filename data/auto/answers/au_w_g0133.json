@@ -15,133 +15,265 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-25",
+  "on": "2026-12-03",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
+   "reader": "groq:openai/gpt-oss-20b",
    "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "groq:openai/gpt-oss-120b",
+   "checker": "gemini:gemini-3.5-flash-lite",
    "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
-   "writer_2": "groq:qwen/qwen3.8-27b",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "writer_first": "gemini:gemma-4-26b-a4b-it"
+   "also1": "gemini:gemini-3-flash-preview",
+   "team": "team L",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "also1_else": "gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "45611433149",
-  "read_seconds": 23,
+  "run": "47183851829",
+  "read_seconds": 100,
   "from": {
-   "papers": 0,
+   "papers": 2,
    "summaries": 0,
-   "official": 1
+   "official": 0
   },
   "neurons": 0.0,
-  "seconds": 175
+  "seconds": 308
  },
  "status": "none",
- "why": "after the second reader's check the answer rests on too few sources",
+ "why": "no draft passed: the form was wrong: no JSON",
  "gates": {
-  "read": "9 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8814) gemma-4-26b-a4b-it gave no answer in the form asked for: qwen3.8-27b wrote from there.",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how2: it says “is known to”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so)",
-  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 1 of 4",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.74, but 0.56, how1 0.11, how3 0.86",
-  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash",
-  "but": "the writer's But was not accepted (it is about something else than the short answer): the code wrote the But itself, from what this answer rests on"
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-20b read from there",
+  "time": "3 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
+  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the But “The long-term effects of PMA and PMMA have not yet been established.”: a further reader (gemini-3.5-flash-lite) did not accept it: The sentence leaves out the second part of the passage which states that research indicates they may have similar long-term effects to ecstasy.",
+  "writer": "try 1: no JSON (how the reply ended: stop; reasoned 0 characters, wrote 4210) try 2: no JSON (how the reply ended: stop; reasoned 0 characters, wrote 4210)"
  },
  "sources": [
   {
-   "read": "page",
+   "read": "full",
    "ref": {
-    "id": "adf_pma-and-pmma",
-    "type": "webpage",
-    "title": "PMA and PMMA",
+    "id": "forte_2021",
+    "type": "article-journal",
+    "title": "Is poly(methyl methacrylate) (PMMA) a suitable substrate for ALD?: A review",
     "author": [
      {
-      "literal": "Alcohol and Drug Foundation"
+      "family": "Forte",
+      "given": "Marta Adriana"
+     },
+     {
+      "family": "Silva",
+      "given": "Ricardo Manuel"
+     },
+     {
+      "family": "Tavares",
+      "given": "Carlos José"
+     },
+     {
+      "family": "Silva",
+      "given": "Rui Ferreira e"
      }
     ],
+    "container-title": "Polymers",
     "issued": {
      "date-parts": [
       [
-       2025,
-       3,
-       6
+       2021
       ]
      ]
     },
-    "URL": "https://adf.org.au/drug-facts/pma-and-pmma/",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       11,
-       25
-      ]
-     ]
-    },
+    "DOI": "10.3390/polym13081346",
     "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-25"
-    }
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-03",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-03"
+     }
+    },
+    "volume": "13",
+    "issue": "8",
+    "number": "1346",
+    "PMCID": "PMC8074321"
    },
-   "title": "PMA and PMMA",
-   "year": 2025,
-   "kind": "official",
-   "people": true,
-   "near": 0.692,
-   "name": "Alcohol and Drug Foundation",
-   "short": "Australia's Alcohol and Drug Foundation",
-   "tier": 2,
-   "address": "https://adf.org.au/drug-facts/pma-and-pmma/",
-   "money": [],
-   "label": false,
-   "design": null,
+   "doi": "10.3390/polym13081346",
+   "pmcid": "PMC8074321",
+   "title": "Is Poly(methyl methacrylate) (PMMA) a Suitable Substrate for ALD?: A Review",
+   "year": 2021,
+   "journal": "Polymers",
+   "kind": "review",
+   "people": false,
+   "near": 0.594,
+   "money": [
+    "AcknowledgmentsMarta Forte acknowledges the PhD grant from Fundação para a Ciência e Tecnologia (FCT) with the reference: PD/BD/12849/2017."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Poly (methyl methacrylate) (PMMA) is a thermoplastic synthetic polymer, which displays superior characteristics such as transparency, good tensile strength, and processability.",
+    "text": "Review paper on the suitability of Poly(methyl methacrylate) (PMMA) as a substrate for atomic layer deposition (ALD)."
+   },
    "findings": [
     {
      "passage": 2,
-     "where": "What are PMA and PMMA? / What does PMA/PMMA look like?",
-     "quote": "PMA/PMMA looks like, and is often sold as MDMA (ecstasy). Which means they are often found in tablet or capsule form and will come in different colours and sizes",
-     "text": "PMA and PMMA are often sold as MDMA and appear in tablet or capsule form in various colors and sizes.",
-     "id": "F7",
+     "where": "1. Introduction",
+     "quote": "One of the main advantages of PMMA is that it contains less potentially harmful subunits from the synthesis, like bisphenol-A, commonly found in other types of polymers such as polycarbonates, polysulfones, and epoxy resins.",
+     "text": "PMMA contains fewer potentially harmful subunits such as bisphenol‑A compared with many other polymers.",
+     "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 12,
-     "where": "Reducing harm",
-     "quote": "Avoid taking higher does of PMA/PMMA. This has been known to be lethal.",
-     "text": "Taking higher doses of PMA or PMMA is known to be lethal.",
-     "id": "F8",
+     "passage": 2,
+     "where": "1. Introduction",
+     "quote": "It is a superior polymeric material for analytical separation, sensing, biomedical and medical applications due to biocompatibility, and is used for electrolysis, polymer conductivity, viscosity measurements, solar nano/micro concentrator lens for solar cells.",
+     "text": "PMMA is biocompatible and is used in biomedical, sensing, and various analytical applications.",
+     "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 8,
-     "where": "Overdose / Coming down",
-     "quote": "In the days after using PMA/PMMA, you may experience: difficulty concentrating; anxiety, irritability and depression; restless sleep and exhaustion; loss of appetite; paranoia (feeling suspicious and frightened).",
-     "text": "People who use PMA or PMMA may experience difficulty concentrating, anxiety, depression, exhaustion, and paranoia in the days following use.",
-     "id": "F9",
+     "passage": 13,
+     "where": "3. Coatings on PMMA by Thermal Atomic Layer Deposition › 3.1. PMMA Challenges for ALD",
+     "quote": "The PMMA polymer is a very stable material; in other words, inert, consisting in strong chemical bonds, which hinder the modification of the chain.",
+     "text": "PMMA is a very stable, inert polymer whose strong chemical bonds hinder surface modification.",
+     "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "pituru_2020",
+    "type": "article-journal",
+    "title": "A review on the biocompatibility of PMMA-based dental materials for interim prosthetic restorations with a glimpse into their modern manufacturing techniques",
+    "author": [
+     {
+      "family": "Pituru",
+      "given": "Silviu Mirel"
+     },
+     {
+      "family": "Greabu",
+      "given": "Maria"
+     },
+     {
+      "family": "Totan",
+      "given": "Alexandra"
+     },
+     {
+      "family": "Imre",
+      "given": "Marina"
+     },
+     {
+      "family": "Pantea",
+      "given": "Mihaela"
+     },
+     {
+      "family": "Spinu",
+      "given": "Tudor"
+     },
+     {
+      "family": "Tancu",
+      "given": "Ana Maria Cristina"
+     },
+     {
+      "family": "Popoviciu",
+      "given": "Nicoleta Olivia"
+     },
+     {
+      "family": "Stanescu",
+      "given": "Iulia-Ioana"
+     },
+     {
+      "family": "Ionescu",
+      "given": "Ecaterina"
+     }
+    ],
+    "container-title": "Materials",
+    "issued": {
+     "date-parts": [
+      [
+       2020
+      ]
+     ]
+    },
+    "DOI": "10.3390/ma13132894",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-03",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-03"
+     }
+    },
+    "volume": "13",
+    "issue": "13",
+    "number": "2894",
+    "PMCID": "PMC7372356"
+   },
+   "doi": "10.3390/ma13132894",
+   "pmcid": "PMC7372356",
+   "title": "A Review on the Biocompatibility of PMMA-Based Dental Materials for Interim Prosthetic Restorations with a Glimpse into their Modern Manufacturing Techniques",
+   "year": 2020,
+   "journal": "Materials (Basel, Switzerland)",
+   "kind": "review",
+   "people": false,
+   "near": 0.577,
+   "money": [],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "This paper’s primary aim is to outline relevant aspects regarding the biocompatibility of PMMA (poly(methyl methacrylate))-based materials used for obtaining interim prosthetic restorations, such as the interaction with oral epithelial cells, fibroblasts or dental pulp cells, the salivary oxidative stress response, and monomer release.",
+    "text": "Review paper on the biocompatibility of PMMA-based dental materials used for interim prosthetic restorations"
+   },
+   "findings": [
+    {
+     "passage": 7,
+     "where": "1. Introduction",
+     "quote": "self-curing PMMA monomers can have a deleterious effect on the oral mucosa and the skin, especially when direct techniques for obtaining interim prosthetic restorations are used; its contraction and exothermic reaction during polymerization could also interfere with the oral status.",
+     "text": "Self‑curing PMMA monomers can damage oral mucosa and skin, and their contraction and exothermic reaction during polymerization can interfere with oral tissues.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 7,
+     "where": "1. Introduction",
+     "quote": "PMMA-based dental materials promote bacterial contamination.",
+     "text": "PMMA-based dental materials promote bacterial contamination.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 7,
+     "where": "1. Introduction",
+     "quote": "in certain circumstances, such as parafunctions or specific anatomic structures, the mechanical behavior of PMMA-based materials is not impressive, which may cause fissures and fractures to occur.",
+     "text": "In some situations, the mechanical behavior of PMMA-based materials is inadequate, leading to fissures and fractures.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 9,
-     "where": "Long term effects",
-     "quote": "The long-term effects of PMA and PMMA have not yet been established but some research indicates they may have similar long-term effects to ecstasy.",
-     "text": "The long-term effects of PMA and PMMA have not yet been established.",
-     "id": "L3",
-     "second_hand": "The long-term effects of PMA and PMMA have not yet been established but some research indicates they may have similar long-term effects to ecstasy."
+     "passage": 10,
+     "where": "2. PMMA Chemistry",
+     "quote": "the non-polymerized monomers may accompany the polymer molecule, exposing humans via contact or inhalation (if the monomers are volatile).",
+     "text": "The paper indicates that non‑polymerized monomers can remain with the polymer and expose humans through contact or inhalation.",
+     "id": "L1",
+     "second_hand": ""
     }
    ],
-   "tag": "C"
+   "tag": "B"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "Information about PMA",
  "wanted": [
   {
    "doi": "10.1615/jlongtermeffmedimplants.v15.i6.60",
@@ -166,230 +298,109 @@
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-25",
+   "lane": 19,
+   "status": "none",
+   "why": "after the second reader's check the answer rests on too few sources",
+   "short": "",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "Prosthodontic Applications of Polymethyl Methacrylate (PMMA): An Update",
    "read": "full",
    "kind": "review",
    "at": "10.3390/polym12102299",
-   "kept": 3,
-   "thrown": []
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   },
   {
    "title": "Neutrophil Activated by the Famous and Potent PMA (Phorbol Myristate Acetate)",
    "read": "full",
    "kind": "review",
    "at": "10.3390/cells11182889",
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
+  },
+  {
+   "title": "Is Poly(methyl methacrylate) (PMMA) a Suitable Substrate for ALD?: A Review",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3390/polym13081346",
    "kept": 3,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "The ester groups in PMMA increase polarity and limit ALD coating because most ALD precursors are nonpolar.",
+     "quote": "The ester’s presence, R-COOR’, in, raises the polarity and limits the ALD coating because, generally, the precursors are nonpolar.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "Because PMMA has a low glass transition temperature, only a limited set of ALD precursors can be used at the low temperatures required for coating.",
+     "quote": "the requirement of a low deposition temperature due to its low Tg raises another limitation: the known ALD precursors for thin film formation at low temperatures are very limited.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
+  },
+  {
+   "title": "A Review on the Biocompatibility of PMMA-Based Dental Materials for Interim Prosthetic Restorations with a Glimpse into their Modern Manufacturing Techniques",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3390/ma13132894",
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The paper notes that human exposure to MMA monomers poses serious health concerns.",
+     "quote": "there is a risk associated with human exposure, leading to serious concerns about the negative effects it has on health.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "PMA and PMMA",
    "read": "page",
    "kind": "official",
    "at": "https://adf.org.au/drug-facts/pma-and-pmma/",
-   "kept": 3,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "Effects of PMA and PMMA can include stimulation, sensory changes, dizziness, dehydration, increased body temperature, teeth grinding, and elevated heart rate and blood pressure.",
-     "quote": "Effects may include: moderate stimulation; seeing colours and shapes; heightened senses (sight, hearing and touch); dizziness; dry mouth and dehydration; increased bodily temperature; teeth grinding; ",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   }
  ],
  "plan": {
   "short": [
-   "F7",
-   "F8",
-   "F9"
+   "F2",
+   "F4",
+   "F5",
+   "F1"
   ],
   "direct": "",
   "but": [
-   "L3"
+   "L1"
   ],
   "how": [
    [
-    "F7",
-    "F8",
-    "F9"
+    "DB",
+    "F4",
+    "F5",
+    "F6"
+   ],
+   [
+    "DA",
+    "F1",
+    "F2",
+    "F3"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "Information about PMA"
  },
- "dropped": [
-  {
-   "try": 2,
-   "part": "how2",
-   "text": "The Foundation says taking higher doses of PMA or PMMA is known to be lethal.",
-   "rests_on": [
-    {
-     "label": "F8",
-     "ref": "adf_pma-and-pmma",
-     "where": "Reducing harm",
-     "quote": "Avoid taking higher does of PMA/PMMA. This has been known to be lethal.",
-     "sha": "090cefa6fecb9000"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it says “is known to”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so"
-  },
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "The Foundation says taking higher doses of PMA or PMMA is known to be lethal.",
-   "rests_on": [
-    {
-     "label": "F8",
-     "ref": "adf_pma-and-pmma",
-     "where": "Reducing harm",
-     "quote": "Avoid taking higher does of PMA/PMMA. This has been known to be lethal.",
-     "sha": "090cefa6fecb9000"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it says “is known to”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so"
-  },
-  {
-   "try": 3,
-   "part": "but",
-   "text": "Long-term effects are not yet established, though some research indicates they may have similar long-term effects to ecstasy.",
-   "rests_on": [
-    {
-     "label": "L3",
-     "ref": "adf_pma-and-pmma",
-     "where": "Long term effects",
-     "quote": "The long-term effects of PMA and PMMA have not yet been established but some research indicates they may have similar long-term effects to ecstasy.",
-     "sha": "31a27ea87ab84e97"
-    }
-   ],
-   "by": "the second reader",
-   "said": "it is about something else than the short answer"
-  }
- ],
- "panel": {
-  "gemini:gemini-3.5-flash-lite": {
-   "short": [
-    true,
-    ""
-   ],
-   "but": [
-    false,
-    "The sentence leaves out the second part of the passage which states that research indicates they may have similar long-term effects to ecstasy."
-   ],
-   "how1": [
-    false,
-    "The passage does not mention Australia's Alcohol and Drug Foundation."
-   ],
-   "how3": [
-    false,
-    "The passage does not mention the Foundation saying this."
-   ]
-  }
- },
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.7409,
-   "but": 0.5595,
-   "how1": 0.1095,
-   "how3": 0.8622
-  },
-  "scores_quotes_alone": {
-   "short": 0.6292,
-   "but": 0.6986,
-   "how1": 0.3077,
-   "how3": 0.6585
-  }
- },
- "tries": [
-  {
-   "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "PMA and PMMA look like MDMA tablets. Higher doses can be lethal. People may feel anxious, depressed, and paranoid for days after use.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "adf_pma-and-pmma",
-       "where": "What are PMA and PMMA? / What does PMA/PMMA look like?",
-       "quote": "PMA/PMMA looks like, and is often sold as MDMA (ecstasy). Which means they are often found in tablet or capsule form and will come in different colours and sizes",
-       "sha": "cf49f214cecc349c"
-      },
-      {
-       "label": "F8",
-       "ref": "adf_pma-and-pmma",
-       "where": "Reducing harm",
-       "quote": "Avoid taking higher does of PMA/PMMA. This has been known to be lethal.",
-       "sha": "090cefa6fecb9000"
-      },
-      {
-       "label": "F9",
-       "ref": "adf_pma-and-pmma",
-       "where": "Overdose / Coming down",
-       "quote": "In the days after using PMA/PMMA, you may experience: difficulty concentrating; anxiety, irritability and depression; restless sleep and exhaustion; loss of appetite; paranoia (feeling suspicious and frightened).",
-       "sha": "81a9c9dc9c168af3"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "The long-term effects of PMA and PMMA have not yet been established.",
-     "rests_on": [
-      {
-       "label": "L3",
-       "ref": "adf_pma-and-pmma",
-       "where": "Long term effects",
-       "quote": "The long-term effects of PMA and PMMA have not yet been established but some research indicates they may have similar long-term effects to ecstasy.",
-       "sha": "31a27ea87ab84e97"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The sentence leaves out the second part of the passage which states that research indicates they may have similar long-term effects to ecstasy."
-    },
-    {
-     "part": "how1",
-     "text": "Australia's Alcohol and Drug Foundation says PMA and PMMA are often sold as MDMA in tablets or capsules of various colors and sizes.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "adf_pma-and-pmma",
-       "where": "What are PMA and PMMA? / What does PMA/PMMA look like?",
-       "quote": "PMA/PMMA looks like, and is often sold as MDMA (ecstasy). Which means they are often found in tablet or capsule form and will come in different colours and sizes",
-       "sha": "cf49f214cecc349c"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passage does not mention Australia's Alcohol and Drug Foundation."
-    },
-    {
-     "part": "how3",
-     "text": "The Foundation says people who use PMA or PMMA may experience anxiety, depression, exhaustion, and paranoia in the days following use.",
-     "rests_on": [
-      {
-       "label": "F9",
-       "ref": "adf_pma-and-pmma",
-       "where": "Overdose / Coming down",
-       "quote": "In the days after using PMA/PMMA, you may experience: difficulty concentrating; anxiety, irritability and depression; restless sleep and exhaustion; loss of appetite; paranoia (feeling suspicious and frightened).",
-       "sha": "81a9c9dc9c168af3"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passage does not mention the Foundation saying this."
-    }
-   ]
-  }
- ],
+ "soft": "the writer's reply was not in the form asked for",
  "place": {
   "home": "new:PMA and PMMA",
   "also": [],
