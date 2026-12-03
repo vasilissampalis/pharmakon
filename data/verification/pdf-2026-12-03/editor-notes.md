@@ -63,3 +63,13 @@ Kept as the writers' and readers' reports come in, so that nothing they flagged 
 - `sc_wodak_2006` leaves out the hepatitis C paragraph; `sc_tse_2022` leaves out the second Jones subgroup.
 - `sc_frank_2001` says "largest" where p. 1616 says "oldest" cohort; `sc_mccarron_1981`'s count of described violent episodes is 202 or 204, not
   certain. (Writer 858.)
+
+## Adjudication (brief: `round2/BRIEF-adjudication.md`), groups that share no claim or card file may run together
+
+All second readers are done (879 stopped by a filter: writer 858's three answers stay unpublished). Started 3 December, 23:20 Athens:
+856 (LSD: lsd files), then together 857 (psilocybin, mescaline, dmt-ayahuasca), 860 (alcohol, caffeine, nicotine, cocaine cards) and 854
+(cannabis, mdma cards). Next, each when the groups sharing its files are done: 848 (general, benzodiazepines, alcohol, interactions; cards
+cross-cutting, benzodiazepines, alcohol, interactions, pcp) after 860; 855 (lsd, psilocybin, mdma claims; cross-cutting and psilocybin cards)
+after 856 and 857; 853 (cannabis) after 854; then one after another, because they share `general.json` and the cross-cutting cards: 850,
+851, 849, 859. After each: install the plain lines and myth-or-fact items (`install_lines.py`, `install_quiz.py`), blind check
+(`make_check.py`), apply, place new answers in `questions.json`, build, publish.
