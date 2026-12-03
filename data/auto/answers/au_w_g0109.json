@@ -15,42 +15,45 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-23",
+  "on": "2026-12-03",
   "models": {
    "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "gemini:gemma-4-26b-a4b-it",
+   "writer": "groq:qwen/qwen3.8-27b",
    "checker": "groq:openai/gpt-oss-120b",
-   "planner": "gemini:gemma-4-31b-it",
+   "planner": "groq:openai/gpt-oss-120b",
    "also1": "gemini:gemini-3.5-flash-lite",
    "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "45175070701",
-  "read_seconds": 93,
+  "run": "47161568078",
+  "read_by": {
+   "gemini-3.5-flash-lite": 2,
+   "gpt-oss-20b": 1
+  },
+  "read_seconds": 92,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 1
   },
   "neurons": 0.0,
-  "seconds": 378
+  "seconds": 418
  },
- "status": "none",
- "why": "about dying: written, but it does not meet the stricter bar for such an answer (no further reader read it): no answer yet",
+ "status": "waiting",
+ "why": "passed every reader that could be asked, but a further reader of its team could not be (gemini-3.6-flash): it is worked on again by itself when that reader can be asked",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
-  "read": "9 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how2: words that are not person-first (“misuse”))",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.55, but 0.98, how1 0.36, how3 0.42",
-  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash",
-  "writer": "try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8718)",
-  "but": "the writer's But was not accepted (it is about something else than the short answer (All four sentences are fully supported by the provided passages. Sentence 1 accurately reflects statements tha): the code wrote the But itself, from what this answer rests on",
-  "checked": "set beside the checked claims of the same page: nothing against them",
-  "stakes": "about dying: the stricter bar for such an answer: NOT met: no further reader read it"
+  "read": "8 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the But “There are no randomized clinical trials involving people who take tianeptine for recreational or non-indicated reasons.”: it is about something else than the short answer",
+  "rules": "broken at try 2: short: words that are not person-first (“Misusing”); how1: it copies 18 words of its source in a row (“agitation drowsiness confusion sweating rapid heartbeat high blood …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most; how3: a word a 14-year-old would not know (“agonist”): say it in everyday words, or explain it in brackets right after it; how4: a word a 14-year-old would not know (“agonist”): say it in everyday words, or explain it in brackets right after it; how4: words that are not person-first (“Misuse”); how4: it copies 16 words of its source in a row (“as a full agonist it produces a euphoric …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most; written again, then nothing against it",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 5 of 6; gemini-3.6-flash could not be asked: the time for this question was over before gemini-3.6-flash again (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experienc; gemini-3-flash-preview could not be asked: the time for this question was over before gemini-3-flash-preview could be asked; gemini-4-hydrogen could not be asked: the time for this question was over before gemini-4-hydrogen could be asked; gemini-3.8-flash could not be asked: the time for this question was over before gemini-3.8-flash could be asked",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.76, but 0.59, how1 0.57, how2 0.14, how3 0.96, how4 0.94",
+  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash; 2 How-do-we-know line(s) dropped; it also found that the short answer answers the question and that the But is about that answer",
+  "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
   {
@@ -95,10 +98,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-23",
+     "verified_on": "2026-12-03",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-23"
+      "checked_on": "2026-12-03"
      }
     },
     "PMCID": "PMC10359047"
@@ -114,44 +117,31 @@
    "money": [
     "The authors have declared that no competing interests exist."
    ],
-   "design": {
-    "passage": 30,
-    "where": "Review",
-    "quote": "This narrative review has several limitations. It is based partly on scientific, peer-reviewed literature but partly on journalistic sources, news articles, websites, and social media because of the nature of the subject.",
-    "text": "A narrative review of the antidepressant tianeptine based partly on scientific, peer-reviewed literature, journalistic sources, news articles, websites, and social media"
-   },
+   "design": null,
    "findings": [
     {
      "passage": 1,
      "where": "Abstract",
-     "quote": "Tianeptine is often incorrectly described as a selective serotonin reuptake inhibitor, but it actually is a µ-opioid receptor agonist with anxiolytic effects.",
-     "text": "Tianeptine is actually a µ-opioid receptor agonist with anxiolytic effects rather than a selective serotonin reuptake inhibitor.",
+     "quote": "Tianeptine is often incorrectly described as a selective serotonin reuptake inhibitor, but it actually is a µ‑opioid receptor agonist with anxiolytic effects.",
+     "text": "Tianeptine is a µ‑opioid receptor agonist, not a selective serotonin reuptake inhibitor.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 22,
+     "passage": 14,
      "where": "Review",
-     "quote": "Among the adverse effects described are agitation, confusion, drowsiness, sweating, rapid heart rate, hypertension, nausea, vomiting, respiratory depression, and coma.",
-     "text": "Adverse effects described include agitation, confusion, drowsiness, sweating, rapid heart rate, hypertension, nausea, vomiting, respiratory depression, and coma.",
+     "quote": "Of 114 tianeptine‑only exposures reporting only toxicity and not withdrawal‑related symptoms, 48% had neurologic, 33% cardiovascular, and 11% gastrointestinal symptoms. Of those who reported tianeptine toxicity, 24% were admitted to a critical care unit.",
+     "text": "Among 114 isolated tianeptine toxicity cases, 48% had neurologic, 33% cardiovascular, and 11% gastrointestinal symptoms, and 24% required critical‑care admission.",
      "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "Tianeptine is associated with multiple side effects at high doses along with dependence, withdrawal symptoms, toxicity, respiratory depression, and even mortality.",
-     "text": "Tianeptine is associated with multiple side effects at high doses along with dependence, withdrawal symptoms, toxicity, respiratory depression, and even mortality.",
-     "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 30,
+     "passage": 14,
      "where": "Review",
-     "quote": "The experiences of individuals with tianeptine have been published in case reports, but there are no randomized clinical trials involving subjects who take tianeptine for recreational or non-indicated reasons.",
-     "text": "There are no randomized clinical trials involving subjects who take tianeptine for recreational or non-indicated reasons.",
+     "quote": "Reports of tianeptine toxicity made from 2000 to 2017 to poison control centers often involve polysubstance abuse, so it is challenging to determine the specific effects of tianeptine versus the other substances and their potential interactions.",
+     "text": "The toxicity data come from poison‑control reports that frequently involve polysubstance use, making it hard to isolate tianeptine’s specific effects.",
      "id": "L1",
      "second_hand": ""
     }
@@ -224,10 +214,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-23",
+     "verified_on": "2026-12-03",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-23"
+      "checked_on": "2026-12-03"
      }
     },
     "volume": "12",
@@ -248,7 +238,7 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "This manuscript is a narrative review, highlighting the dangers of tianeptine and other gas station drug",
-    "text": "a narrative review highlighting the dangers of tianeptine"
+    "text": "a narrative review of tianeptine and its literature"
    },
    "findings": [
     {
@@ -256,7 +246,7 @@
      "where": "Abstract",
      "quote": "Misuse of tianeptine can lead to euphoric, opioid-like highs with the potential for chronic users to develop dependence and tolerance.",
      "text": "Misuse of tianeptine can lead to euphoric, opioid-like highs with the potential for chronic users to develop dependence and tolerance.",
-     "id": "F4",
+     "id": "F3",
      "second_hand": ""
     },
     {
@@ -264,15 +254,15 @@
      "where": "Introduction",
      "quote": "As a full agonist, it produces a euphoric high and carries a significant risk of overdose.",
      "text": "As a full agonist, it produces a euphoric high and carries a significant risk of overdose.",
-     "id": "F5",
+     "id": "F4",
      "second_hand": ""
     },
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "Overdose and use in suicide attempts have also been documented.",
-     "text": "Overdose and use in suicide attempts have also been documented.",
-     "id": "F6",
+     "passage": 29,
+     "where": "Tianeptine › Adverse Effects in Case Reports",
+     "quote": "Unregulated tianeptine is at a higher risk of contamination with adulterants, which may cause additional or atypical side effects.",
+     "text": "Unregulated tianeptine is at a higher risk of contamination with adulterants, which may cause additional or atypical side effects.",
+     "id": "F5",
      "second_hand": ""
     }
    ],
@@ -311,15 +301,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       23
+       12,
+       3
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-23"
+     "verified_on": "2026-12-03"
     }
    },
    "title": "Tianeptine Products Linked to Serious Harm, Overdoses, Death",
@@ -336,27 +326,27 @@
    "design": null,
    "findings": [
     {
-     "passage": 1,
-     "where": "Top of the page",
-     "quote": "Tianeptine, a drug, is not approved by the U.S. Food and Drug Administration for any medical use.",
-     "text": "Tianeptine is not approved by the U.S. Food and Drug Administration for any medical use.",
-     "id": "F7",
+     "passage": 4,
+     "where": "Tianeptine Has Safety Risks and Can Be Abused",
+     "quote": "These effects included agitation, drowsiness, confusion, sweating, rapid heartbeat, high blood pressure, nausea, vomiting, slowed or stopped breathing, coma and death.",
+     "text": "Harmful effects of tianeptine can include agitation, drowsiness, confusion, sweating, rapid heartbeat, high blood pressure, nausea, vomiting, slowed or stopped breathing, coma and death.",
+     "id": "F6",
      "second_hand": ""
     },
     {
      "passage": 3,
      "where": "Tianeptine Has Safety Risks and Can Be Abused",
      "quote": "Some people may have difficulty stopping using tianeptine and may experience withdrawal symptoms.",
-     "text": "Some people may have difficulty stopping using tianeptine and may experience withdrawal symptoms.",
-     "id": "F8",
+     "text": "Some people may have difficulty stopping tianeptine use and may experience withdrawal symptoms.",
+     "id": "F7",
      "second_hand": ""
     },
     {
-     "passage": 4,
-     "where": "Tianeptine Has Safety Risks and Can Be Abused",
-     "quote": "These effects included agitation, drowsiness, confusion, sweating, rapid heartbeat, high blood pressure, nausea, vomiting, slowed or stopped breathing, coma and death.",
-     "text": "Effects of tianeptine included agitation, drowsiness, confusion, sweating, rapid heartbeat, high blood pressure, nausea, vomiting, slowed or stopped breathing, coma and death.",
-     "id": "F9",
+     "passage": 1,
+     "where": "Top of the page",
+     "quote": "The FDA is aware that tianeptine has been sold online – in pill, liquid and powder forms.",
+     "text": "Tianeptine has been sold online in pill, liquid and powder forms.",
+     "id": "F8",
      "second_hand": ""
     }
    ],
@@ -367,152 +357,87 @@
  "parts": [
   {
    "part": "short",
-   "text": "Tianeptine can produce a euphoric, opioid-like high. It carries a significant risk of overdose, dependence, and withdrawal symptoms.",
+   "text": "Tianeptine can cause a high similar to opioids. It can also lead to serious harm, including stopped breathing, coma, and death.",
    "uses": [
-    "F1",
-    "F4",
-    "F5",
-    "F9"
+    "F6",
+    "F3"
    ],
    "rests_on": [
     {
-     "label": "F1",
-     "ref": "wagner_2023",
-     "where": "Abstract",
-     "quote": "Tianeptine is often incorrectly described as a selective serotonin reuptake inhibitor, but it actually is a µ-opioid receptor agonist with anxiolytic effects.",
-     "sha": "b57d62463a499aa4"
+     "label": "F6",
+     "ref": "fdaconsumer_tianeptine-products-linked-serious-harm-",
+     "where": "Tianeptine Has Safety Risks and Can Be Abused",
+     "quote": "These effects included agitation, drowsiness, confusion, sweating, rapid heartbeat, high blood pressure, nausea, vomiting, slowed or stopped breathing, coma and death.",
+     "sha": "d64810562f96ae42"
     },
     {
-     "label": "F4",
+     "label": "F3",
+     "ref": "edinoff_2023",
+     "where": "Abstract",
+     "quote": "Misuse of tianeptine can lead to euphoric, opioid-like highs with the potential for chronic users to develop dependence and tolerance.",
+     "sha": "ea271947b5629e54"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "Poison control reports often involve people using other drugs, so it is hard to tell which effects came from tianeptine alone.",
+   "uses": [
+    "L1"
+   ],
+   "rests_on": [
+    {
+     "label": "L1",
+     "ref": "wagner_2023",
+     "where": "Review",
+     "quote": "Reports of tianeptine toxicity made from 2000 to 2017 to poison control centers often involve polysubstance abuse, so it is challenging to determine the specific effects of tianeptine versus the other substances and their potential interactions.",
+     "sha": "4765686a46941ac2"
+    }
+   ]
+  },
+  {
+   "part": "how3",
+   "text": "In 114 cases of tianeptine toxicity, 48% had nervous system problems and 24% needed critical care.",
+   "uses": [
+    "F2"
+   ],
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "wagner_2023",
+     "where": "Review",
+     "quote": "Of 114 tianeptine‑only exposures reporting only toxicity and not withdrawal‑related symptoms, 48% had neurologic, 33% cardiovascular, and 11% gastrointestinal symptoms. Of those who reported tianeptine toxicity, 24% were admitted to a critical care unit.",
+     "sha": "4765686a46941ac2"
+    }
+   ],
+   "quote": "Of those who reported tianeptine toxicity, 24% were admitted to a critical care unit",
+   "quote_ref": "wagner_2023"
+  },
+  {
+   "part": "how4",
+   "text": "People who use tianeptine can feel a euphoric high and may become dependent or tolerant over time.",
+   "uses": [
+    "F3",
+    "F4"
+   ],
+   "rests_on": [
+    {
+     "label": "F3",
      "ref": "edinoff_2023",
      "where": "Abstract",
      "quote": "Misuse of tianeptine can lead to euphoric, opioid-like highs with the potential for chronic users to develop dependence and tolerance.",
      "sha": "ea271947b5629e54"
     },
     {
-     "label": "F5",
+     "label": "F4",
      "ref": "edinoff_2023",
      "where": "Introduction",
      "quote": "As a full agonist, it produces a euphoric high and carries a significant risk of overdose.",
      "sha": "b61e63ebd995d76e"
-    },
-    {
-     "label": "F9",
-     "ref": "fdaconsumer_tianeptine-products-linked-serious-harm-",
-     "where": "Tianeptine Has Safety Risks and Can Be Abused",
-     "quote": "These effects included agitation, drowsiness, confusion, sweating, rapid heartbeat, high blood pressure, nausea, vomiting, slowed or stopped breathing, coma and death.",
-     "sha": "d64810562f96ae42"
-    }
-   ]
-  },
-  {
-   "part": "but",
-   "text": "This rests on 2 reviews and 1 official page.",
-   "uses": [
-    "DA",
-    "DB",
-    "F7"
-   ],
-   "fixed": true,
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "wagner_2023",
-     "where": "Review",
-     "quote": "This narrative review has several limitations. It is based partly on scientific, peer-reviewed literature but partly on journalistic sources, news articles, websites, and social media because of the nature of the subject.",
-     "sha": "84fca4f52d4ec9e6"
-    },
-    {
-     "label": "DB",
-     "ref": "edinoff_2023",
-     "where": "Abstract",
-     "quote": "This manuscript is a narrative review, highlighting the dangers of tianeptine and other gas station drug",
-     "sha": "ea271947b5629e54"
-    },
-    {
-     "label": "F7",
-     "ref": "fdaconsumer_tianeptine-products-linked-serious-harm-",
-     "where": "Top of the page",
-     "quote": "Tianeptine, a drug, is not approved by the U.S. Food and Drug Administration for any medical use.",
-     "sha": "0c9c3d5fc7a1a339"
-    }
-   ]
-  },
-  {
-   "part": "how1",
-   "text": "The US Food and Drug Administration says tianeptine is not approved for medical use and can cause symptoms like rapid heartbeat, vomiting, and death.",
-   "uses": [
-    "F7",
-    "F8",
-    "F9"
-   ],
-   "rests_on": [
-    {
-     "label": "F7",
-     "ref": "fdaconsumer_tianeptine-products-linked-serious-harm-",
-     "where": "Top of the page",
-     "quote": "Tianeptine, a drug, is not approved by the U.S. Food and Drug Administration for any medical use.",
-     "sha": "0c9c3d5fc7a1a339"
-    },
-    {
-     "label": "F8",
-     "ref": "fdaconsumer_tianeptine-products-linked-serious-harm-",
-     "where": "Tianeptine Has Safety Risks and Can Be Abused",
-     "quote": "Some people may have difficulty stopping using tianeptine and may experience withdrawal symptoms.",
-     "sha": "eb599fbbbe3df6e7"
-    },
-    {
-     "label": "F9",
-     "ref": "fdaconsumer_tianeptine-products-linked-serious-harm-",
-     "where": "Tianeptine Has Safety Risks and Can Be Abused",
-     "quote": "These effects included agitation, drowsiness, confusion, sweating, rapid heartbeat, high blood pressure, nausea, vomiting, slowed or stopped breathing, coma and death.",
-     "sha": "d64810562f96ae42"
     }
    ],
-   "quote": "Food and Drug Administration for any medical use",
-   "quote_ref": "fdaconsumer_tianeptine-products-linked-serious-harm-"
-  },
-  {
-   "part": "how3",
-   "text": "A 2023 narrative review based partly on scientific literature and social media says tianeptine is an opioid receptor agonist that can cause toxicity and mortality.",
-   "uses": [
-    "DA",
-    "F1",
-    "F2",
-    "F3"
-   ],
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "wagner_2023",
-     "where": "Review",
-     "quote": "This narrative review has several limitations. It is based partly on scientific, peer-reviewed literature but partly on journalistic sources, news articles, websites, and social media because of the nature of the subject.",
-     "sha": "84fca4f52d4ec9e6"
-    },
-    {
-     "label": "F1",
-     "ref": "wagner_2023",
-     "where": "Abstract",
-     "quote": "Tianeptine is often incorrectly described as a selective serotonin reuptake inhibitor, but it actually is a µ-opioid receptor agonist with anxiolytic effects.",
-     "sha": "b57d62463a499aa4"
-    },
-    {
-     "label": "F2",
-     "ref": "wagner_2023",
-     "where": "Review",
-     "quote": "Among the adverse effects described are agitation, confusion, drowsiness, sweating, rapid heart rate, hypertension, nausea, vomiting, respiratory depression, and coma.",
-     "sha": "1b5310c4c5ecbad5"
-    },
-    {
-     "label": "F3",
-     "ref": "wagner_2023",
-     "where": "Abstract",
-     "quote": "Tianeptine is associated with multiple side effects at high doses along with dependence, withdrawal symptoms, toxicity, respiratory depression, and even mortality.",
-     "sha": "b57d62463a499aa4"
-    }
-   ],
-   "quote": "but it actually is a μ-opioid receptor agonist with anxiolytic effects",
-   "quote_ref": "wagner_2023"
+   "quote": "it produces a euphoric high and carries a significant risk of overdose",
+   "quote_ref": "edinoff_2023"
   }
  ],
  "complete": true,
@@ -541,19 +466,46 @@
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-23",
+   "lane": 19,
+   "status": "none",
+   "why": "about dying: written, but it does not meet the stricter bar for such an answer (no further reader read it): no answer yet",
+   "short": "Tianeptine can produce a euphoric, opioid-like high. It carries a significant risk of overdose, dependence, and withdrawal symptoms.",
+   "complete": true
+  }
+ ],
  "looked": [
   {
    "title": "From Antidepressant Tianeptine to Street Drug ZaZa: A Narrative Review",
    "read": "full",
    "kind": "review",
    "at": "10.7759/cureus.40688",
-   "kept": 3,
+   "kept": 2,
    "thrown": [
     {
+     "kind": "text",
+     "text": "Narrative review of tianeptine use and toxicity",
+     "quote": "From Antidepressant Tianeptine to Street Drug ZaZa: A Narrative Review",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
      "kind": "finding",
-     "text": "The drug offers an initial and highly pleasurable euphoria, making it appealing to people who use drugs who may combine it with other drugs.",
-     "quote": "The drug offers an initial and highly pleasurable euphoria, and this psychoactive effect makes it appealing to drug abusers who may combine it with other drugs in a “collection\"...",
+     "text": "The therapeutic dose is 25‑50 mg/day, but abusers may take up to 100 times that amount.",
+     "quote": "While the therapeutic dose range is about 25 to 50 mg/day, tianeptine abusers may take 100 times that amount.",
+     "why": "it holds an amount or a time between uses"
+    },
+    {
+     "kind": "finding",
+     "text": "Tolerance develops rapidly, requiring progressively higher doses to achieve the same euphoric effect.",
+     "quote": "Tolerance occurs rapidly and users who seek to recapture the short‑lived euphoric effects of the drug have to take more and more.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "No randomized clinical trials exist for recreational or non‑indicated tianeptine use.",
+     "quote": "There are no randomized clinical trials involving subjects who take tianeptine for recreational or non‑indicated reasons.",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
@@ -564,14 +516,7 @@
    "kind": "review",
    "at": "10.1007/s40122-023-00539-5",
    "kept": 3,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "He ultimately increased use to a dose of 150 mg three or four times daily, noting a brief sensation of euphoria after administration.",
-     "quote": "He ultimately increased use to a dose of 150 mg three or four times daily, noting a brief sensation of euphoria after administration.",
-     "why": "it holds an amount or a time between uses"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Tianeptine Products Linked to Serious Harm, Overdoses, Death",
@@ -584,10 +529,8 @@
  ],
  "plan": {
   "short": [
-   "F5",
-   "F9",
-   "F1",
-   "F4"
+   "F6",
+   "F3"
   ],
   "direct": "",
   "but": [
@@ -595,132 +538,160 @@
   ],
   "how": [
    [
-    "F7",
-    "F8",
-    "F9"
+    "F6",
+    "F7"
    ],
    [
-    "DB",
-    "F4",
-    "F5",
-    "F6"
-   ],
-   [
-    "DA",
     "F1",
-    "F2",
-    "F3"
+    "F2"
+   ],
+   [
+    "F3",
+    "F4"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "prevalence of use"
  },
  "dropped": [
   {
    "try": 1,
-   "part": "how2",
-   "text": "A narrative review highlighting the dangers of tianeptine says misuse can lead to opioid-like highs, dependence, and a significant risk of overdose.",
+   "part": "how1",
+   "text": "Harmful effects include agitation, drowsiness, confusion, sweating, rapid heartbeat, high blood pressure, nausea, vomiting, slowed or stopped breathing, coma, and death.",
    "rests_on": [
     {
-     "label": "DB",
-     "ref": "edinoff_2023",
-     "where": "Abstract",
-     "quote": "This manuscript is a narrative review, highlighting the dangers of tianeptine and other gas station drug",
-     "sha": "ea271947b5629e54"
-    },
+     "label": "F6",
+     "ref": "fdaconsumer_tianeptine-products-linked-serious-harm-",
+     "where": "Tianeptine Has Safety Risks and Can Be Abused",
+     "quote": "These effects included agitation, drowsiness, confusion, sweating, rapid heartbeat, high blood pressure, nausea, vomiting, slowed or stopped breathing, coma and death.",
+     "sha": "d64810562f96ae42"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it copies 18 words of its source in a row (“agitation drowsiness confusion sweating rapid heartbeat high blood …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+  },
+  {
+   "try": 1,
+   "part": "how4",
+   "text": "Misuse can lead to euphoric, opioid-like highs. As a full agonist, it carries a significant risk of overdose and can cause dependence and tolerance in chronic users.",
+   "rests_on": [
     {
-     "label": "F4",
+     "label": "F3",
      "ref": "edinoff_2023",
      "where": "Abstract",
      "quote": "Misuse of tianeptine can lead to euphoric, opioid-like highs with the potential for chronic users to develop dependence and tolerance.",
      "sha": "ea271947b5629e54"
     },
     {
-     "label": "F5",
-     "ref": "edinoff_2023",
-     "where": "Introduction",
-     "quote": "As a full agonist, it produces a euphoric high and carries a significant risk of overdose.",
-     "sha": "b61e63ebd995d76e"
-    },
-    {
-     "label": "F6",
-     "ref": "edinoff_2023",
-     "where": "Abstract",
-     "quote": "Overdose and use in suicide attempts have also been documented.",
-     "sha": "ea271947b5629e54"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: words that are not person-first (“misuse”)"
-  },
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "A 2023 narrative review says misuse can lead to euphoric highs, dependence, and a significant risk of overdose or suicide attempts.",
-   "rests_on": [
-    {
-     "label": "DB",
-     "ref": "edinoff_2023",
-     "where": "Abstract",
-     "quote": "This manuscript is a narrative review, highlighting the dangers of tianeptine and other gas station drug",
-     "sha": "ea271947b5629e54"
-    },
-    {
      "label": "F4",
      "ref": "edinoff_2023",
-     "where": "Abstract",
-     "quote": "Misuse of tianeptine can lead to euphoric, opioid-like highs with the potential for chronic users to develop dependence and tolerance.",
-     "sha": "ea271947b5629e54"
-    },
-    {
-     "label": "F5",
-     "ref": "edinoff_2023",
      "where": "Introduction",
      "quote": "As a full agonist, it produces a euphoric high and carries a significant risk of overdose.",
      "sha": "b61e63ebd995d76e"
-    },
-    {
-     "label": "F6",
-     "ref": "edinoff_2023",
-     "where": "Abstract",
-     "quote": "Overdose and use in suicide attempts have also been documented.",
-     "sha": "ea271947b5629e54"
     }
    ],
    "by": "a rule",
-   "said": "a rule: words that are not person-first (“misuse”)"
+   "said": "a rule: a word a 14-year-old would not know (“agonist”): say it in everyday words, or explain it in brackets right after it; words that are not person-first (“Misuse”)"
   },
   {
    "try": 3,
-   "part": "but",
-   "text": "There are no randomized clinical trials involving people who take tianeptine for recreational or non-indicated reasons.",
+   "part": "how1",
+   "text": "Harmful effects reported include feeling restless, sleepy, confused, sweaty, and having a fast heartbeat, high blood pressure, or trouble breathing.",
    "rests_on": [
     {
-     "label": "L1",
-     "ref": "wagner_2023",
-     "where": "Review",
-     "quote": "The experiences of individuals with tianeptine have been published in case reports, but there are no randomized clinical trials involving subjects who take tianeptine for recreational or non-indicated reasons.",
-     "sha": "84fca4f52d4ec9e6"
+     "label": "F6",
+     "ref": "fdaconsumer_tianeptine-products-linked-serious-harm-",
+     "where": "Tianeptine Has Safety Risks and Can Be Abused",
+     "quote": "These effects included agitation, drowsiness, confusion, sweating, rapid heartbeat, high blood pressure, nausea, vomiting, slowed or stopped breathing, coma and death.",
+     "sha": "d64810562f96ae42"
+    },
+    {
+     "label": "F7",
+     "ref": "fdaconsumer_tianeptine-products-linked-serious-harm-",
+     "where": "Tianeptine Has Safety Risks and Can Be Abused",
+     "quote": "Some people may have difficulty stopping using tianeptine and may experience withdrawal symptoms.",
+     "sha": "eb599fbbbe3df6e7"
     }
    ],
    "by": "the second reader",
-   "said": "it is about something else than the short answer (All four sentences are fully supported by the provided passages. Sentence 1 accurately reflects statements that tianeptine is a µ‑opioid receptor agonist producing a euphoric, opioid‑like high and that it carries a significant risk of overd)"
+   "said": "uses 'restless' and 'trouble breathing' which are not explicitly stated in the passages"
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "Tianeptine works by binding to opioid receptors in the brain, not by changing serotonin levels as often thought.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "wagner_2023",
+     "where": "Abstract",
+     "quote": "Tianeptine is often incorrectly described as a selective serotonin reuptake inhibitor, but it actually is a µ‑opioid receptor agonist with anxiolytic effects.",
+     "sha": "b57d62463a499aa4"
+    },
+    {
+     "label": "F2",
+     "ref": "wagner_2023",
+     "where": "Review",
+     "quote": "Of 114 tianeptine‑only exposures reporting only toxicity and not withdrawal‑related symptoms, 48% had neurologic, 33% cardiovascular, and 11% gastrointestinal symptoms. Of those who reported tianeptine toxicity, 24% were admitted to a critical care unit.",
+     "sha": "4765686a46941ac2"
+    }
+   ],
+   "by": "a further reader",
+   "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passage says it is a mu-opioid receptor agonist and is often incorrectly described as a selective serotonin reuptake inhibitor, but it does not state that it works by binding to opioid receptors 'not by changing serotonin levels'."
   }
  ],
- "panel_gap": [],
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    true,
+    ""
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    true,
+    ""
+   ],
+   "how2": [
+    false,
+    "The passage says it is a mu-opioid receptor agonist and is often incorrectly described as a selective serotonin reuptake inhibitor, but it does not state that it works by binding to opioid receptors 'not by changing serotonin levels'."
+   ],
+   "how3": [
+    true,
+    ""
+   ],
+   "how4": [
+    true,
+    ""
+   ]
+  },
+  "gemini:gemini-3.6-flash": "could not be asked: the time for this question was over before gemini-3.6-flash again (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experienc",
+  "gemini:gemini-3-flash-preview": "could not be asked: the time for this question was over before gemini-3-flash-preview could be asked",
+  "gemini:gemini-4-hydrogen": "could not be asked: the time for this question was over before gemini-4-hydrogen could be asked",
+  "gemini:gemini-3.8-flash": "could not be asked: the time for this question was over before gemini-3.8-flash could be asked"
+ },
+ "panel_gap": [
+  "gemini-3.6-flash"
+ ],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.5519,
-   "but": 0.9771,
-   "how1": 0.3648,
-   "how3": 0.4236
+   "short": 0.7608,
+   "but": 0.5945,
+   "how1": 0.5683,
+   "how2": 0.1386,
+   "how3": 0.9602,
+   "how4": 0.9396
   },
   "scores_quotes_alone": {
-   "short": 0.1246,
-   "but": 0.952,
-   "how1": 0.6694,
-   "how3": 0.7456
+   "short": 0.6355,
+   "but": 0.8856,
+   "how1": 0.5491,
+   "how2": 0.1303,
+   "how3": 0.9443,
+   "how4": 0.8407
   }
  },
  "tries": [
@@ -730,117 +701,198 @@
    "parts": [
     {
      "part": "short",
-     "text": "Tianeptine can produce a euphoric, opioid-like high. It carries a significant risk of overdose, dependence, and withdrawal symptoms.",
+     "text": "Tianeptine can cause opioid-like highs and dependence. It can also lead to slowed breathing, coma, and death.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "wagner_2023",
-       "where": "Abstract",
-       "quote": "Tianeptine is often incorrectly described as a selective serotonin reuptake inhibitor, but it actually is a µ-opioid receptor agonist with anxiolytic effects.",
-       "sha": "b57d62463a499aa4"
-      },
-      {
-       "label": "F4",
+       "label": "F3",
        "ref": "edinoff_2023",
        "where": "Abstract",
        "quote": "Misuse of tianeptine can lead to euphoric, opioid-like highs with the potential for chronic users to develop dependence and tolerance.",
        "sha": "ea271947b5629e54"
       },
       {
-       "label": "F5",
-       "ref": "edinoff_2023",
-       "where": "Introduction",
-       "quote": "As a full agonist, it produces a euphoric high and carries a significant risk of overdose.",
-       "sha": "b61e63ebd995d76e"
-      },
-      {
-       "label": "F9",
+       "label": "F6",
        "ref": "fdaconsumer_tianeptine-products-linked-serious-harm-",
        "where": "Tianeptine Has Safety Risks and Can Be Abused",
        "quote": "These effects included agitation, drowsiness, confusion, sweating, rapid heartbeat, high blood pressure, nausea, vomiting, slowed or stopped breathing, coma and death.",
        "sha": "d64810562f96ae42"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3-flash-preview) did not accept it: The sentence leaves out narrowing phrases from the passages such as 'misuse', 'abusing or misusing', and 'at high doses', which specify the conditions under which these effects occur."
     },
     {
      "part": "but",
-     "text": "There are no randomized clinical trials involving people who take tianeptine for recreational or non-indicated reasons.",
+     "text": "Toxicity reports often involve other drugs, making it hard to tell which effects came from tianeptine alone.",
      "rests_on": [
       {
        "label": "L1",
        "ref": "wagner_2023",
        "where": "Review",
-       "quote": "The experiences of individuals with tianeptine have been published in case reports, but there are no randomized clinical trials involving subjects who take tianeptine for recreational or non-indicated reasons.",
-       "sha": "84fca4f52d4ec9e6"
+       "quote": "Reports of tianeptine toxicity made from 2000 to 2017 to poison control centers often involve polysubstance abuse, so it is challenging to determine the specific effects of tianeptine versus the other substances and their potential interactions.",
+       "sha": "4765686a46941ac2"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer"
+     "by": "a further reader",
+     "said": "a further reader (gemini-3-flash-preview) did not accept it: The sentence turns a specific finding from one study (reports made to poison control centers from 2000 to 2017) into a general fact about all toxicity reports, and it leaves out the words that narrow the scope of those reports."
     },
     {
-     "part": "how1",
-     "text": "The US Food and Drug Administration says tianeptine is not approved for medical use and can cause symptoms like rapid heartbeat, vomiting, and death.",
+     "part": "how2",
+     "text": "Some people may have difficulty stopping use and may experience withdrawal symptoms.",
      "rests_on": [
       {
        "label": "F7",
        "ref": "fdaconsumer_tianeptine-products-linked-serious-harm-",
-       "where": "Top of the page",
-       "quote": "Tianeptine, a drug, is not approved by the U.S. Food and Drug Administration for any medical use.",
-       "sha": "0c9c3d5fc7a1a339"
-      },
-      {
-       "label": "F8",
-       "ref": "fdaconsumer_tianeptine-products-linked-serious-harm-",
        "where": "Tianeptine Has Safety Risks and Can Be Abused",
        "quote": "Some people may have difficulty stopping using tianeptine and may experience withdrawal symptoms.",
        "sha": "eb599fbbbe3df6e7"
-      },
-      {
-       "label": "F9",
-       "ref": "fdaconsumer_tianeptine-products-linked-serious-harm-",
-       "where": "Tianeptine Has Safety Risks and Can Be Abused",
-       "quote": "These effects included agitation, drowsiness, confusion, sweating, rapid heartbeat, high blood pressure, nausea, vomiting, slowed or stopped breathing, coma and death.",
-       "sha": "d64810562f96ae42"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "A narrative review based partly on scientific literature and social media says tianeptine is a µ-opioid receptor agonist that can cause agitation, confusion, and mortality.",
+     "text": "Tianeptine works by activating opioid receptors in the brain, not by affecting serotonin. In 114 toxicity cases, 48% had neurologic symptoms and 24% needed critical care.",
      "rests_on": [
-      {
-       "label": "DA",
-       "ref": "wagner_2023",
-       "where": "Review",
-       "quote": "This narrative review has several limitations. It is based partly on scientific, peer-reviewed literature but partly on journalistic sources, news articles, websites, and social media because of the nature of the subject.",
-       "sha": "84fca4f52d4ec9e6"
-      },
       {
        "label": "F1",
        "ref": "wagner_2023",
        "where": "Abstract",
-       "quote": "Tianeptine is often incorrectly described as a selective serotonin reuptake inhibitor, but it actually is a µ-opioid receptor agonist with anxiolytic effects.",
+       "quote": "Tianeptine is often incorrectly described as a selective serotonin reuptake inhibitor, but it actually is a µ‑opioid receptor agonist with anxiolytic effects.",
        "sha": "b57d62463a499aa4"
       },
       {
        "label": "F2",
        "ref": "wagner_2023",
        "where": "Review",
-       "quote": "Among the adverse effects described are agitation, confusion, drowsiness, sweating, rapid heart rate, hypertension, nausea, vomiting, respiratory depression, and coma.",
-       "sha": "1b5310c4c5ecbad5"
-      },
+       "quote": "Of 114 tianeptine‑only exposures reporting only toxicity and not withdrawal‑related symptoms, 48% had neurologic, 33% cardiovascular, and 11% gastrointestinal symptoms. Of those who reported tianeptine toxicity, 24% were admitted to a critical care unit.",
+       "sha": "4765686a46941ac2"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passages do not state that tianeptine does not affect serotonin; they state it is often incorrectly described as a selective serotonin reuptake inhibitor but is actually a mu-opioid receptor agonist."
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Misusing tianeptine can cause opioid-like highs and dependence. Harmful effects include slowed breathing, coma, and death.",
+     "rests_on": [
       {
        "label": "F3",
-       "ref": "wagner_2023",
+       "ref": "edinoff_2023",
        "where": "Abstract",
-       "quote": "Tianeptine is associated with multiple side effects at high doses along with dependence, withdrawal symptoms, toxicity, respiratory depression, and even mortality.",
-       "sha": "b57d62463a499aa4"
+       "quote": "Misuse of tianeptine can lead to euphoric, opioid-like highs with the potential for chronic users to develop dependence and tolerance.",
+       "sha": "ea271947b5629e54"
+      },
+      {
+       "label": "F6",
+       "ref": "fdaconsumer_tianeptine-products-linked-serious-harm-",
+       "where": "Tianeptine Has Safety Risks and Can Be Abused",
+       "quote": "These effects included agitation, drowsiness, confusion, sweating, rapid heartbeat, high blood pressure, nausea, vomiting, slowed or stopped breathing, coma and death.",
+       "sha": "d64810562f96ae42"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“Misusing”)"
+    },
+    {
+     "part": "but",
+     "text": "Poison-control reports from 2000 to 2017 often involved other drugs, making it hard to isolate tianeptine’s specific effects.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "wagner_2023",
+       "where": "Review",
+       "quote": "Reports of tianeptine toxicity made from 2000 to 2017 to poison control centers often involve polysubstance abuse, so it is challenging to determine the specific effects of tianeptine versus the other substances and their potential interactions.",
+       "sha": "4765686a46941ac2"
       }
      ],
      "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "Harmful effects can include agitation, drowsiness, confusion, sweating, rapid heartbeat, high blood pressure, nausea, vomiting, slowed or stopped breathing, coma, and death.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "fdaconsumer_tianeptine-products-linked-serious-harm-",
+       "where": "Tianeptine Has Safety Risks and Can Be Abused",
+       "quote": "These effects included agitation, drowsiness, confusion, sweating, rapid heartbeat, high blood pressure, nausea, vomiting, slowed or stopped breathing, coma and death.",
+       "sha": "d64810562f96ae42"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it copies 18 words of its source in a row (“agitation drowsiness confusion sweating rapid heartbeat high blood …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+    },
+    {
+     "part": "how2",
+     "text": "Some people may have difficulty stopping tianeptine use and may experience withdrawal symptoms.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "fdaconsumer_tianeptine-products-linked-serious-harm-",
+       "where": "Tianeptine Has Safety Risks and Can Be Abused",
+       "quote": "Some people may have difficulty stopping using tianeptine and may experience withdrawal symptoms.",
+       "sha": "eb599fbbbe3df6e7"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Tianeptine is a µ‑opioid receptor agonist, not a selective serotonin reuptake inhibitor. In 114 toxicity cases, 48% had neurologic and 33% cardiovascular symptoms.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "wagner_2023",
+       "where": "Abstract",
+       "quote": "Tianeptine is often incorrectly described as a selective serotonin reuptake inhibitor, but it actually is a µ‑opioid receptor agonist with anxiolytic effects.",
+       "sha": "b57d62463a499aa4"
+      },
+      {
+       "label": "F2",
+       "ref": "wagner_2023",
+       "where": "Review",
+       "quote": "Of 114 tianeptine‑only exposures reporting only toxicity and not withdrawal‑related symptoms, 48% had neurologic, 33% cardiovascular, and 11% gastrointestinal symptoms. Of those who reported tianeptine toxicity, 24% were admitted to a critical care unit.",
+       "sha": "4765686a46941ac2"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a word a 14-year-old would not know (“agonist”): say it in everyday words, or explain it in brackets right after it"
+    },
+    {
+     "part": "how4",
+     "text": "Misuse can lead to euphoric, opioid-like highs. As a full agonist, it produces a euphoric high and carries a significant risk of overdose.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "edinoff_2023",
+       "where": "Abstract",
+       "quote": "Misuse of tianeptine can lead to euphoric, opioid-like highs with the potential for chronic users to develop dependence and tolerance.",
+       "sha": "ea271947b5629e54"
+      },
+      {
+       "label": "F4",
+       "ref": "edinoff_2023",
+       "where": "Introduction",
+       "quote": "As a full agonist, it produces a euphoric high and carries a significant risk of overdose.",
+       "sha": "b61e63ebd995d76e"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a word a 14-year-old would not know (“agonist”): say it in everyday words, or explain it in brackets right after it; words that are not person-first (“Misuse”); it copies 16 words of its source in a row (“as a full agonist it produces a euphoric …”): say it in your own plain words; a source'"
     }
    ]
   }
@@ -850,6 +902,8 @@
   "differs": [],
   "same": []
  },
+ "for": "again",
+ "soft": "a further reader could not be asked",
  "place": {
   "home": "new:Tianeptine",
   "also": [],
