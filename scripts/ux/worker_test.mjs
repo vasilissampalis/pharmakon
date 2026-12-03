@@ -670,11 +670,28 @@ ok("readQuestion keeps Greek", readQuestion({ q: "είναι ασφαλές το
   ok("own: (2.35) never a sentence under a heading about myths, an item of a list about mixing, an amount or an overdose", !got.some(x => /strong|than usual|10mg|overdose/.test(x.q)), JSON.stringify(got));
   const none = anOwn([page], readFind({ names: ["pcp"], words: ["teeth"] }), null);
   ok("own: (2.35) no sentence holds the key word: nothing is given", none.length === 0, JSON.stringify(none));
-  const what = anOwn([page], readFind({ names: ["pcp"], def: 1 }), /\b(?:what is|what are|about|overview|summary|background)\b/i);
+  const what = anOwn([page], readFind({ names: ["pcp"], def: 1 }), "what");
   ok("own: (2.35) what a drug is: the first sentence under the page's heading for it", what.length === 1 && /^PCP is a dissociative drug that was first made as an anaesthetic$/.test(what[0].q), JSON.stringify(what));
   const two = anOwn([page, Object.assign({}, page, { chip: "Health Canada", u: "https://www.canada.ca/x" })], f, null);
   ok("own: (2.35) the same words on two pages are given once", two.length === 1, JSON.stringify(two));
   const old = anOwn([{ chip: "NHS", u: "https://www.nhs.uk/x", parts: frank.parts }], f, null);
+  // (own-0001, read by the editor) a page about another drug gives only a sentence that names the one asked about; a piece of a list stands with its lead-in;
+  // a page's furniture, boilerplate and a key word in another sense or of another drug give nothing
+  const codeine = pageRead(`<main><h1>Codeine</h1><h2>Side effects of codeine</h2><p>Like all medicines, codeine can cause side effects, although not everyone gets them.</p><p>Codeine can cause constipation and drowsiness in many people who take it.</p></main>`);
+  const tram = anOwn([{ chip: "NHS", u: "https://www.nhs.uk/medicines/codeine/", title: "Codeine", us: codeine.us, parts: codeine.parts }], readFind({ names: ["tramadol"], also: ["prescription opioids"], words: ["side", "effects"] }), null);
+  ok("own: (2.35) a page about another drug (codeine, for tramadol) gives nothing that does not name the drug asked about", tram.length === 0, JSON.stringify(tram));
+  const can = pageRead(`<main><h1>Cannabis</h1><h2>Mental health risks</h2><p>Using cannabis can:</p><ul><li>cause a serious relapse for people with psychotic illnesses like schizophrenia</li></ul><p>Last published: October 23, 2026.</p><p>Learn more about cannabis and psychosis here.</p></main>`);
+  const cp = anOwn([{ chip: "FRANK", u: "https://www.talktofrank.com/drug/cannabis", title: "Cannabis", us: can.us, parts: can.parts }], readFind({ names: ["cannabis"], words: ["psychosis"] }), null);
+  ok("own: (2.35) a piece of a list with its lead-in, in the page's own order", cp.length === 1 && cp[0].q === "Using cannabis can … cause a serious relapse for people with psychotic illnesses like schizophrenia", JSON.stringify(cp));
+  const ket = pageRead(`<main><h1>Ketamine</h1><p>If misused, it can cause harmful and long-lasting effects.</p><p>Last published: October 23, 2026.</p><h2>How does it make you feel?</h2><p>Ketamine can make people feel detached and dreamy for a while.</p><h2>What is ketamine cut with?</h2><p>Street ketamine is usually sold as a white powder.</p></main>`);
+  const kp = { chip: "FRANK", u: "https://www.talktofrank.com/drug/ketamine", title: "Ketamine", us: ket.us, parts: ket.parts };
+  const kl = anOwn([kp], readFind({ names: ["ketamine"], words: ["duration|last"] }), null);
+  ok("own: (2.35) a key word in another sense (long-lasting, last published) gives nothing", kl.length === 0, JSON.stringify(kl));
+  const kf = anOwn([kp], readFind({ names: ["ketamine"] }), "feel");
+  ok("own: (2.35) how it feels: the first sentence under the page's heading for it, not what it is cut with", kf.length === 1 && /^Ketamine can make people feel detached/.test(kf[0].q), JSON.stringify(kf));
+  const kr = pageRead(`<main><h1>Kratom</h1><h2>Bottom line</h2><p>People have reported using kratom to manage opioid withdrawal symptoms and cravings.</p></main>`);
+  const kw = anOwn([{ chip: "NCCIH", u: "https://www.nccih.nih.gov/health/kratom", title: "Kratom", us: kr.us, parts: kr.parts }], readFind({ names: ["kratom"], words: ["addiction|addicted", "withdrawal"] }), null);
+  ok("own: (2.35) a key word about another drug (opioid withdrawal, for kratom's own) gives nothing", kw.length === 0, JSON.stringify(kw));
   ok("own: (2.35) a page kept before its sentences were kept with their place gives nothing (it is read again behind the reply)", old.length === 0);
   // the endpoint: held questions get nothing; a page in the store gives its words at once; nothing is counted of the reader's words
   const store = kv(), day = new Date().toISOString().slice(0, 10), FR = "https://www.talktofrank.com/drug/pcp", html = `<html><head><title>PCP | FRANK</title></head><body>${"<main><h2>How it feels</h2><p>Some people become more aggressive and violent on it.</p><p>PCP can make people feel detached from their body and from the world around them for a while.</p></main>"}</body></html>`;

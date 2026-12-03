@@ -1267,40 +1267,67 @@ async function warm(request, url, env, ctx) {
    The page shows the words at once, each with its page as a link, and the short answer written from the sources takes their place when it has passed every
    gate. Nothing of the reader's is kept: the drug's names and key words come in, as for the papers. */
 export const OWN = { on: true, PAGES: 3, MS: 1500 };
-const OWN_VERBS = /^(?:feel|feels|felt|get|gets|got|become|becomes|became|see|sees|hear|hears|happen|happens|happened|stop|stops|start|starts|keep|keeps|go|goes|come|comes|cause|lead|last|lasted|stay|stays|stayed|show|shows|make|made|give|gave|reduce|raise|increase|harm|harms|damage|affect|affected|change|changed|feel|depend|depends|include|includes|contain|contains|mean|means|need|needs|act|acts|work|works|slow|slows|speed|speeds|lower|lowers|bring|brings|tend|tends|report|reported)$/;
+const OWN_VERBS = /^(?:feel|feels|felt|get|gets|got|become|becomes|became|see|sees|hear|hears|happen|happens|happened|stop|stops|start|starts|keep|keeps|go|goes|come|comes|cause|lead|last|lasted|stay|stays|stayed|show|shows|make|made|give|gave|reduce|raise|increase|harm|harms|damage|affect|affected|change|changed|depend|depends|include|includes|contain|contains|mean|means|need|needs|act|acts|work|works|slow|slows|speed|speeds|lower|lowers|bring|brings|tend|tends|report|reported)$/;
+// (read in the first trial, own-0001) never: what people believe, myths; a page's own furniture (a date, "learn more", a list of its sections or references);
+// a medicine leaflet's boilerplate or advice to see a doctor; a sentence that names no effect ("a variety of side effects have been reported")
 const OWN_NOT = /\b(?:myths?|misconceptions?|rumou?rs?|not true|false|fake news|people (?:think|believe|say)|some say|you may have heard|it(?:'|’)s often said|claims?)\b/i;
-export function anOwn(pages, find, kindHint) {
-  const G = (find.groups || []).map(iaGroupStems).filter(g => g.length), all = [...new Set(G.flat())], names = (find.names || []).concat(find.also || []);
+const OWN_META = /\b(?:last (?:published|updated|reviewed|modified)|page last|updated on|published on|date modified|learn more|read more|find out more|click here|download|sign up|subscribe)\b|^(?:learn|read|find out|see|visit|click|download|watch|sign up|call|contact|get help|search)\b/i;
+const OWN_SKIP_HEAD = /\b(?:on this page|contents|in this section|related(?: links| pages| content)?|see also|page details|references?|sources?|bibliography|further reading|citations?|path2help|resources|help and support|get help|find help|support services|contact us|feedback|share)\b/i;
+const OWN_BOILER = /\b(?:like all medicines|not everyone gets them|these are not all the side effects|talk to (?:a|your)|speak to (?:a|your)|ask (?:a|your) (?:doctor|pharmacist)|call (?:111|999|911|112|000|a doctor|your doctor)|see (?:a|your) (?:doctor|gp)|seek (?:medical )?(?:help|advice|attention)|if you(?:'re| are) worried)\b/i;
+const OWN_EMPTY = /^(?:a\s+(?:number|range|variety)\s+of|various|several|many|some|other)\s+(?:\w+\s+){0,2}(?:effects|problems|symptoms|risks|harms|dangers)\s+(?:of\s+[\w-]+\s+)?(?:have been|has been|are|can be|may be)\s+(?:reported|described|seen|possible|found)\s*\.?$/i;
+// a key word in another sense ("long-lasting", "last published"; "driving when high", "high doses"), or about another drug ("opioid withdrawal" on a page
+// about kratom): it does not count
+const OWN_OTHER = { last: /\blong-lasting\b|\blast(?:ing)? (?:published|updated|reviewed|modified|year|month|week|time|night)\b|\bthe last\b|\bat last\b|\blast resort\b/gi,
+  duration: /\blong-lasting\b/gi,
+  high: /\b(?:driv\w*|drove)\s+(?:when|while)\s+high\b|\bhigh(?:er)?[- ](?:risk|doses?|levels?|blood|amounts?|concentrations?|temperature|pressure|potency|quality|school|strength)\b/gi };
+const OWN_DRUGS = /\b(opioid|opiate|alcohol|nicotine|tobacco|benzodiazepine|heroin|cocaine|methamphetamine|amphetamine|cannabis|caffeine)s?\s+(withdrawal|addiction|dependence|use disorder|overdoses?|cravings?)\b/gi;
+const OWN_FEEL = /^(?!.*\bside effects?\b).*\b(?:feel|feels|feeling|effects?|what it does|how it works|high|trip)\b/i;
+const OWN_LEAD_IN = /^(?:however|but|also|moreover|furthermore|additionally|so|and|thus|therefore|in addition),?$/i;
+export function anOwn(pages, find, hint) {
+  const G0 = (find.groups || []).filter(g => g && g.length), G = G0.map(iaGroupStems), all = [...new Set(G.flat())], names = (find.names || []).concat(find.also || []);
+  // the drug's own names, and the short ones papers and pages also use for it ("pcp" for "phencyclidine": FIND_CTX)
+  const own = [...new Set((find.names || []).flatMap(n => [n].concat(Object.keys(FIND_CTX).filter(k => FIND_CTX[k].split(" ").includes(n)))).map(x => String(x).toLowerCase()))];
+  const ownRe = own.length ? new RegExp("(?:^|[^a-z0-9])(?:" + own.map(iaRe).join("|") + ")(?:$|[^a-z0-9])", "i") : /$^/;
+  const otherDrug = t => String(t).replace(OWN_DRUGS, (m, d) => (names.some(n => String(n).toLowerCase().startsWith(d.toLowerCase())) ? m : " "));
   const lows = t => String(t).toLowerCase().replace(/[‐-―−]/g, "-").split(/\s+/).map(x => x.replace(/’/g, "'").replace(/[^a-z0-9'/-]/g, "").replace(/^['-]+|['-]+$/g, ""));
+  const bad = t => AN_AMOUNT.test(t) || AN_ADVICE.test(t) || AN_WAY.test(t) || AN_STAKES.test(t) || AN_MIX.test(t) || AN_PERSON.test(t) || OWN_NOT.test(t) || OWN_META.test(t) || OWN_BOILER.test(t) || OWN_EMPTY.test(t) || AN_VAGUE.test(t) || AN_EMPTY.test(t) || /\?\s*$/.test(t);
+  const leadBad = t => AN_AMOUNT.test(t) || AN_ADVICE.test(t) || AN_WAY.test(t) || AN_STAKES.test(t) || AN_MIX.test(t) || AN_PERSON.test(t) || OWN_NOT.test(t) || OWN_META.test(t) || OWN_BOILER.test(t);   // (a list's lead-in sets what its items are about: "It has a number of effects:" is a fine one)
+  const words = t => String(t).split(/\s+/).filter(Boolean).length;
   const out = [], seen = new Set();
-  pages.forEach((pg, pi) => {
+  pages.forEach(pg => {
     if (out.length >= OWN.PAGES || !pg || !Array.isArray(pg.us)) return;
+    const about = ownRe.test(String(pg.title || "")) || ownRe.test(decodeURIComponent(String(pg.u || "").replace(/^https:\/\/[^/]+/, "")).replace(/[-_/]+/g, " "));   // (a page about the drug itself, by its title or address)
     let best = null;
     pg.us.forEach((g, gi) => {
-      if (!g || !Array.isArray(g.u) || OWN_NOT.test(String(g.h || "") + " " + String(g.b || "") + " " + String(g.l || ""))) return;
-      const under = kindHint && (kindHint.test(String(g.h || "")) || kindHint.test(String(g.b || "")));
+      const head = String(g && g.h || ""), sub = String(g && g.b || ""), lead = String(g && g.l || "");
+      if (!g || !Array.isArray(g.u) || OWN_NOT.test(head + " " + sub + " " + lead) || OWN_SKIP_HEAD.test(head) || OWN_SKIP_HEAD.test(sub)) return;
+      // what it is or does, asked with no key word: only under the page's own heading for it ("How does it make you feel?", "Effects"; "What is ketamine?", "About PCP")
+      const under = !!hint && (hint === "what" ? [head, sub].some(h => { const left = lows(h).filter(w => w && !/^(?:what|is|are|about|the|a|an)$/.test(w) && !own.some(n => w === n || w === n + "s")); return /^(?:what (?:is|are)|about)\b/i.test(h.trim()) && ownRe.test(h) && !left.length; })
+        : OWN_FEEL.test(head) || OWN_FEEL.test(sub));
       g.u.forEach((x, ui) => {
-        const text = String(x[0] || ""), item = x[1] === 1;
-        if (!text || AN_AMOUNT.test(text) || AN_ADVICE.test(text) || AN_WAY.test(text) || AN_STAKES.test(text) || AN_MIX.test(text) || AN_PERSON.test(text) || OWN_NOT.test(text) || /\?\s*$/.test(text)) return;
-        if (item && (AN_STAKES.test(String(g.l || "")) || AN_MIX.test(String(g.l || "")) || AN_AMOUNT.test(String(g.l || "")))) return;   // (an item of a list about overdose or mixing is about that)
-        const toks = text.split(/\s+/).filter(Boolean), lt = lows(text); if (lt.length !== toks.length || toks.length < 4) return;
-        let spans = [];
+        let text = String(x[0] || ""); const item = x[1] === 1, frag = item && /^[a-z]/.test(text);
+        if (!text || bad(text) || (item && lead && leadBad(lead))) return;
+        if (frag && (!lead || words(lead) > 10)) return;                                                           // (a piece of a list stands only with the short line that leads in to it)
+        if (!about && !ownRe.test(text)) return;                                                                    // (a page about another drug: only a sentence that names this one)
+        const toks = text.split(/\s+/).filter(Boolean), lt = lows(otherDrug(text)); if (lt.length !== toks.length || toks.length < 3) return;
+        let span = null;
         if (G.length) {
-          const ltOf = st => (st.other ? lows(text.replace(st.other, " ")) : lt);
-          if (!G.every(st => st.some(sm => iaHasIn(sm, ltOf(st))))) return;                                  // every key word of the question stands in it
+          const ltOf = (st, gw) => { let t = otherDrug(text); if (st.other) t = t.replace(st.other, " "); for (const w of gw) if (OWN_OTHER[w]) t = t.replace(OWN_OTHER[w], " "); return lows(t); };
+          if (!G.every((st, i) => st.some(sm => iaHasIn(sm, ltOf(st, G0[i]))))) return;                             // every key word of the question stands in it, in its own sense
           const firsts = [], lasts = [];
-          for (const st of G) { let k = -1, e = -1; for (const sm of st) { const i = iaAt(sm, ltOf(st)); if (i >= 0 && (k < 0 || i < k)) { k = i; e = i + (sm.includes(" ") ? sm.split(" ").length - 1 : 0); } } if (k >= 0) { firsts.push(k); lasts.push(e); } }
-          if (!firsts.length) return;
-          spans = [[Math.min(...firsts), Math.max(...lasts)]];
+          G.forEach((st, i) => { const l2 = ltOf(st, G0[i]); let k = -1, e = -1; for (const sm of st) { const j = iaAt(sm, l2); if (j >= 0 && (k < 0 || j < k)) { k = j; e = j + (sm.includes(" ") ? sm.split(" ").length - 1 : 0); } } if (k >= 0) { firsts.push(k); lasts.push(e); } });
+          if (!firsts.length) return; span = [Math.min(...firsts), Math.max(...lasts)];
         } else {
-          if (!under || ui > 0 || x[2] !== 1) return;                                                            // what it is or does: the first sentence under its heading
-          spans = [[0, Math.min(3, toks.length - 1)]];
+          if (!under || ui > 0 || x[2] !== 1 || (hint === "what" && !ownRe.test(text))) return;                     // the first sentence under that heading
+          span = [0, Math.min(3, toks.length - 1)];
         }
-        const w = iaWindow(toks, spans[0][0], spans[0][1], { stems: all, names, any: true, verbs: OWN_VERBS, from0: item, head: !G.length });
-        if (!w) return;
-        const q = (w[0] > 0 ? "…" : "") + toks.slice(w[0], w[1] + 1).join(" ").replace(/^[,;:\s]+|[,;:.\s]+$/g, "") + (w[1] < toks.length - 1 ? "…" : "");
-        const score = w[2] + (under ? 6 : 0) + (x[2] === 1 ? 2 : 0) - gi * 0.05;
-        if (!best || score > best.score) best = { score, q, h: String(g.h || "").slice(0, 80), s: text, l: item ? String(g.l || "") : "" };
+        const w = iaWindow(toks, span[0], span[1], { stems: all, names, any: true, verbs: OWN_VERBS, from0: item, head: !G.length }); if (!w) return;
+        let ws = toks.slice(w[0], w[1] + 1), pre = w[0] > 0;
+        if (ws.length > 3 && OWN_LEAD_IN.test(ws[0])) { ws = ws.slice(1); pre = true; }                            // ("However, people have ...": the word that points back is left out)
+        let q = (pre ? "…" : "") + ws.join(" ").replace(/^[,;:\s]+|[,;:.\s]+$/g, "") + (w[1] < toks.length - 1 ? "…" : "");
+        if (frag) { const lq = lead.replace(/[:\s]+$/, ""); if (words(lq) + ws.length > 15) return; q = lq + " … " + q.replace(/^…/, ""); }   // (the page's own lead-in, then the item: its words in its order)
+        const score = w[2] + (under ? 6 : 0) + (x[2] === 1 ? 2 : 0) + (about ? 1 : 0) - gi * 0.05;
+        if (!best || score > best.score) best = { score, q, h: head.slice(0, 80), s: text, l: item ? lead : "" };
       });
     });
     const key = best ? best.q.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim() : "";
@@ -1330,7 +1357,8 @@ async function own(request, url, env, ctx) {
   const got = await Promise.all(r.off.slice(0, AN.PAGES + 2).map(a => anPage(env, cache, a, left, ctx)));
   const pages = got.filter(x => x && x.parts), pending = got.filter(x => x && x.pending).length;
   pages.sort((a, b) => (a.tier || 9) - (b.tier || 9));
-  const kind = anKind(r.q, r.find), hint = !r.find.groups.length ? (kind && kind.kind === "effects" ? AN_HEADS[0][1] : AN_HEADS[5][1]) : null;
+  // (own-0001: "what does ketamine feel like" got the page's lines on what it is cut with and on the law) a question with no key word: how it feels, or what it is
+  const hint = r.find.groups.length ? null : /\b(?:feel|feels|like|high|effects?|do to you|does it do|trip)\b/i.test(r.q) ? "feel" : /\b(?:what is|what are|what's|whats)\b/i.test(r.q) ? "what" : null;
   const list = anOwn(pages, r.find, hint).map(x => (env.TRIAL ? x : { q: x.q, h: x.h, chip: x.chip, u: x.u, t: x.t }));   // (the whole sentence and its list's line: for a trial's own reading only, never to a reader)
   return done(Object.assign({ ok: true, own: list }, pending ? { more: 1 } : {}, check ? { pg: [Math.min(r.off.length, AN.PAGES + 2), pages.length, pending] } : {}));
 }
