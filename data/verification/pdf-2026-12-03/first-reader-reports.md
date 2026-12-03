@@ -239,4 +239,21 @@ below are the editor's notes of them, made the same evening.
     reads that many studies matched comparison groups but samples were small and often lacked statistical control, and Table
     6's sixth entry gains its controls. Use the corrected text. Largest sample printed as 1,056 against 1,388 in Table 4;
     reference 20 points to a different 2005 paper; Bada et al. (2007) is cited wrongly (DOI not printed).
+- Reader 845 (`cross-cutting/sc_tse_2022`, `cannabis/sc_hart_2001b`, `methamphetamine/sc_hart_2003`):
+  - Tse et al. (2022): the full text does not weaken the abstract's answer but shrinks it: the 2,578 participants include 1,226
+    people who never received naloxone; the five studies on the primary outcome (heroin) enrolled 442 (the printed n of 2,403
+    is the other-substances total); follow-up data come from 15, 95 and about 34 people in the three cohorts carrying most
+    findings. The review answers the question for individuals only; the population-level "moral hazard" study that started
+    the argument is excluded by its own design criteria. Seal's baseline is 87% in Table 2 and 89% in the text; Jones's
+    cannabis cell prints chi-squared 6.66 with p = 0.10. Its search strategy and per-study exclusions (supplement) were not on
+    file: AMSTAR 2 item 7 "no information"; the moderate rating is provisional.
+  - Hart et al. (2001): the abstract's "minimal effects" covers consistent slowing (mental calculation about 21 to 27 seconds;
+    reading about 32 to 42 seconds), more premature responses (about 0.5 to 1.0 of 5) and lower digit-recall accuracy, which
+    contradicts the paper's own summary that accuracy was unaffected. The null holds only for near-daily smokers; the authors
+    attribute it to tolerance. Only 14 of 50 rating items are tabulated, and no accuracy value is printed anywhere. Record:
+    five authors restored from the byline (Crossref held "Hart, C" alone).
+  - Hart et al. (2003): not sleep deprivation but a simulated night shift with an 8.25-hour sleep opportunity. "Few adverse
+    effects" sits beside "anxious" ratings rising from 8.29 to 145.00 at 10 mg. It prints df = 1,24 throughout for seven people:
+    with 6 denominator df, 39 of the 74 comparisons marked significant fall below its own P < 0.01 threshold, and four printed F
+    values contradict their significance marks.
 
