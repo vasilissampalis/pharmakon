@@ -223,4 +223,20 @@ below are the editor's notes of them, made the same evening.
     text but "per category" in Figure 2; 16,369 against 16,979 events; Table 1 contradicts the text on hypertension and kidney
     disease; one HR lies outside its own interval; when follow-up starts is unclear. "Prohibitions are unwarranted" is about
     patients with arrhythmias, whom the cohort excluded. Record: pages 1185-1193 (Crossref had the first only): corrected.
+- Reader 847 (`nicotine/sc_murray_2009`, `nicotine/sc_hajek_2019`, `cocaine/sc_ackerman_2010`):
+  - Murray et al. (2009), ROBINS-I serious: nicotine gum was not linked to cancer (lung cancer HR 1.02, 0.95 to 1.09; any
+    cancer HR 1.00, 0.96 to 1.05). The abstract does not show that cancers during the 5 years of gum use were excluded, that
+    doses were low (about 2 pieces a day; the authors call this "a serious limitation"), or that in 820 people who stayed quit
+    gum reached p = .045 with no estimate or direction given. The abstract gives p = .57 (Table 2: .67); 133 + 90 events do not
+    make 203; text and tables disagree on how gum use was coded. Record: the Lung Health Study's name restored in the title.
+  - Hajek et al. (2019), RoB 2 some concerns: quit at one year 18.0% with e-cigarettes against 9.9% with nicotine replacement
+    (RR 1.83, 1.30 to 2.58); most people in both groups did not quit, and 80% of the e-cigarette group's quitters were still
+    vaping. The claimed respiratory benefits rest on self-reports and on the first author's own survey and case reports. The PDF
+    is the online-first version (pp. 1-9; added to the page basis). Companion: the Supplementary Appendix (Tables S2 to S11).
+  - Ackerman et al. (2010), AMSTAR 2 critically low: the text says 6 of 8 behaviour studies found differences; Table 4 shows a
+    direct effect in only 2, one on the child's self-report alone; the attention evidence is narrower than the text says. The
+    PDF includes a 2011 ERRATUM (https://doi.org/10.1542/peds.2011-1619, PDF p. 13): the review's last sentence on p. 563 now
+    reads that many studies matched comparison groups but samples were small and often lacked statistical control, and Table
+    6's sixth entry gains its controls. Use the corrected text. Largest sample printed as 1,056 against 1,388 in Table 4;
+    reference 20 points to a different 2005 paper; Bada et al. (2007) is cited wrongly (DOI not printed).
 
