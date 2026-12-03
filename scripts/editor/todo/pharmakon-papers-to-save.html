@@ -1,0 +1,92 @@
+<title>Pharmakon papers to save</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Overpass:wght@600;800&display=swap">
+<style>
+/* Layout: one column; a short head with what the list is, three groups to switch between, then one row a paper: tick, reference, the question it is for, two buttons */
+:root {
+  --bg: #f2f5f1; --surface: #ffffff; --surface-2: #e7ece6; --fg: #101813; --muted: #535f58; --line: #d3dad2;
+  --accent: #0a6a5b; --accent-ink: #ffffff; --accent-soft: #d2e9e3; --accent-soft-ink: #084a40; --ok: #246b40; --ok-soft: #dbeee2;
+  --font-display: "Overpass", "Arial Narrow", Arial, sans-serif; --font-body: "Atkinson Hyperlegible", Verdana, "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1311; --surface: #151d1a; --surface-2: #1d2824; --fg: #e5ede8; --muted: #9aa9a1; --line: #27332e;
+  --accent: #58c9b3; --accent-ink: #06231d; --accent-soft: #143a33; --accent-soft-ink: #a8e6d8; --ok: #7fd09b; --ok-soft: #173424; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0d1311; --surface: #151d1a; --surface-2: #1d2824; --fg: #e5ede8; --muted: #9aa9a1; --line: #27332e;
+  --accent: #58c9b3; --accent-ink: #06231d; --accent-soft: #143a33; --accent-soft-ink: #a8e6d8; --ok: #7fd09b; --ok-soft: #173424; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 16px/1.5 var(--font-body); padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+h1 { font: 800 1.7rem/1.15 var(--font-display); margin: 0; text-wrap: balance; }
+.lead { margin: 0; color: var(--muted); max-width: 65ch; }
+.lead b { color: var(--fg); }
+.note { margin: 0; padding: 12px 14px; background: var(--surface-2); border-radius: 8px; font-size: 0.95rem; max-width: 70ch; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tab { font: 600 0.95rem var(--font-display); padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); cursor: pointer; }
+.tab[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.tab .c { font-variant-numeric: tabular-nums; opacity: 0.8; margin-left: 6px; }
+.bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; color: var(--muted); font-size: 0.92rem; }
+.bar label { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; }
+li.done { background: var(--ok-soft); border-color: transparent; }
+li input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--ok); }
+.apa { margin: 0; overflow-wrap: anywhere; }
+.for { margin: 0; color: var(--muted); font-size: 0.9rem; grid-column: 2; }
+.btns { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.btns button { font: 600 0.9rem var(--font-display); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-soft-ink); cursor: pointer; }
+.btns button.ok { background: var(--ok); color: var(--surface); border-color: var(--ok); }
+button:focus-visible, .tab:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.more { align-self: center; font: 600 0.95rem var(--font-display); padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.state { color: var(--muted); margin: 0; }
+</style>
+<div class="wrap">
+  <h1>Papers to save</h1>
+  <p class="lead">Reviews the system found for the questions on our list and cannot read, because their full text is not open. <b id="sum">Loading the list…</b></p>
+  <p class="note">Start with the first group: one review for each question that has no answer yet. Save each PDF under the file name its button copies. References are APA 7, made from Crossref's records.</p>
+  <div class="tabs" role="group" aria-label="Which papers to show">
+    <button class="tab" type="button" data-g="A" aria-pressed="true">First: no answer yet<span class="c" id="cA"></span></button>
+    <button class="tab" type="button" data-g="B" aria-pressed="false">More for those questions<span class="c" id="cB"></span></button>
+    <button class="tab" type="button" data-g="C" aria-pressed="false">For answers we have<span class="c" id="cC"></span></button>
+  </div>
+  <div class="bar"><span id="left"></span><label><input type="checkbox" id="hide"> Hide the ones I saved</label></div>
+  <p class="state" id="state" role="status">Loading…</p>
+  <ol id="list"></ol>
+  <button class="more" type="button" id="more" hidden>Show 50 more</button>
+</div>
+<script>
+(function () {
+  var KEY = "pk-papers-saved-1203", rows = [], group = "A", shown = 50, saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+  var $ = function (id) { return document.getElementById(id); }, list = $("list"), hide = $("hide");
+  function keep() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* the ticks then last only while the page is open */ } }
+  function copy(text, btn, label) {
+    var done = function () { btn.textContent = "Copied"; btn.classList.add("ok"); setTimeout(function () { btn.textContent = label; btn.classList.remove("ok"); }, 1400); };
+    var fallback = function () { var t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (e) { btn.textContent = text; } t.remove(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  }
+  function draw() {
+    var all = rows.filter(function (r) { return r.g === group; }), todo = all.filter(function (r) { return !saved[r.doi]; }), view = (hide.checked ? todo : all);
+    $("left").textContent = todo.length + " of " + all.length + " still to save in this group";
+    list.textContent = "";
+    view.slice(0, shown).forEach(function (r) {
+      var li = document.createElement("li"); if (saved[r.doi]) li.className = "done";
+      var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!saved[r.doi]; cb.setAttribute("aria-label", "Saved: " + r.file);
+      cb.addEventListener("change", function () { if (cb.checked) saved[r.doi] = 1; else delete saved[r.doi]; keep(); draw(); });
+      var apa = document.createElement("p"); apa.className = "apa"; apa.textContent = r.apa;
+      var f = document.createElement("p"); f.className = "for"; f.textContent = "For: " + r.q.join(" · ") + (r.n > r.q.length ? " (and " + (r.n - r.q.length) + " more)" : "");
+      var b = document.createElement("div"); b.className = "btns";
+      [["Copy DOI", "https://doi.org/" + r.doi], ["Copy file name", r.file]].forEach(function (x) { var bt = document.createElement("button"); bt.type = "button"; bt.textContent = x[0]; bt.addEventListener("click", function () { copy(x[1], bt, x[0]); }); b.appendChild(bt); });
+      li.appendChild(cb); li.appendChild(apa); li.appendChild(f); li.appendChild(b); list.appendChild(li);
+    });
+    $("more").hidden = view.length <= shown; $("more").textContent = "Show 50 more (" + (view.length - shown) + " left)";
+    $("state").hidden = view.length > 0; $("state").textContent = all.length ? "Every paper in this group is ticked as saved." : "No paper in this group.";
+  }
+  document.querySelectorAll(".tab").forEach(function (t) { t.addEventListener("click", function () { group = t.dataset.g; shown = 50; document.querySelectorAll(".tab").forEach(function (x) { x.setAttribute("aria-pressed", String(x === t)); }); draw(); }); });
+  hide.addEventListener("change", draw); $("more").addEventListener("click", function () { shown += 50; draw(); });
+  fetch("papers.json").then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then(function (d) {
+    rows = d; var n = function (g) { return rows.filter(function (r) { return r.g === g; }).length; };
+    $("cA").textContent = n("A"); $("cB").textContent = n("B"); $("cC").textContent = n("C");
+    $("sum").textContent = rows.length + " papers for 347 questions, 277 of them with no answer yet (3 December 2026)."; draw();
+  }).catch(function () { $("state").hidden = false; $("state").textContent = "The list could not be loaded. Reload the page to try again."; $("sum").textContent = ""; });
+})();
+</script>
