@@ -17,45 +17,221 @@
   "lsd"
  ],
  "made": {
-  "on": "2026-11-29",
+  "on": "2026-12-03",
   "models": {
-   "reader": "gemini:gemini-3.1-flash-lite",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "groq:openai/gpt-oss-120b",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "openrouter:openai/gpt-6-luna",
+   "planner": "groq:openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
   },
-  "run": "46298458594",
+  "run": "47004564557",
   "read_by": {
-   "gemini-3.1-flash-lite": 9,
-   "gemini-3.5-flash-lite": 7,
-   "gpt-oss-20b": 2
+   "gemini-3.5-flash-lite": 17,
+   "llama-4-scout-17b-16e-instruct": 1
   },
-  "read_seconds": 71,
+  "read_seconds": 95,
   "from": {
    "papers": 0,
    "summaries": 0,
-   "official": 0
+   "official": 1
   },
-  "neurons": 0.0,
-  "seconds": 71
+  "neurons": 379.5,
+  "seconds": 136
  },
- "status": "none",
- "why": "no source that can be read gave a finding for this question",
+ "status": "published",
+ "why": "passed every gate",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gemini-3.5-flash-lite read from there",
+  "read": "3 findings kept from 1 sources (0 papers read in full, 1 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how1: it repeats 11 words of the short answer (“may see hear or feel things that are not”): each line of How adds something the sh)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.44, but 0.07, how2 0.97, how3 0.98",
+  "check": "every sentence kept was accepted by the second reader (openrouter:openai/gpt-6-luna)",
+  "but": "the writer's But was not accepted (The passage says psychedelic events can be frequent or overly intense in certain cases, but does not say their frequency or intensity is not well characterized.): the code wrote the But itself, from what this answer rests on",
+  "checked": "set beside the checked claims of the same page: nothing against them; 1 sentence(s) say what a checked claim says"
  },
- "sources": [],
- "parts": [],
+ "sources": [
+  {
+   "read": "page",
+   "ref": {
+    "id": "healthcanada_lsd",
+    "type": "webpage",
+    "title": "LSD",
+    "author": [
+     {
+      "literal": "Health Canada"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2023,
+       2,
+       8
+      ]
+     ]
+    },
+    "URL": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/lsd.html",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       3
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-03"
+    },
+    "publisher": "Government of Canada"
+   },
+   "title": "LSD",
+   "year": 2023,
+   "kind": "official",
+   "people": true,
+   "near": 0.686,
+   "name": "Health Canada",
+   "short": "Health Canada",
+   "tier": 1,
+   "address": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/lsd.html",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 6,
+     "where": "Short-term effects of LSD / Mental effects",
+     "quote": "On LSD you may see, hear or feel things that are not really there (hallucinations).",
+     "text": "People who use LSD may see, hear, or feel things that are not really there.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 6,
+     "where": "Short-term effects of LSD / Mental effects",
+     "quote": "LSD produces vivid visual effects called pseudo-hallucinations. You are aware that these things are not real.",
+     "text": "LSD can produce pseudo-hallucinations, which people who use it know are not real.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 6,
+     "where": "Short-term effects of LSD / Mental effects",
+     "quote": "Whether or not you experience actual hallucinations is related to: the amount of LSD you take; your mood, thoughts and surroundings",
+     "text": "The experience of actual hallucinations on LSD is related to the amount taken, mood, thoughts, and surroundings.",
+     "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 10,
+     "where": "Risks related to LSD use",
+     "quote": "In certain cases you may experience frequent or overly intense psychedelic events.",
+     "text": "The frequency and intensity of psychedelic events on LSD are not well characterized.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
+   "tag": "A"
+  }
+ ],
+ "parts": [
+  {
+   "part": "short",
+   "text": "Not known if people on LSD see the same things. People may see, hear, or feel things that are not really there.",
+   "uses": [
+    "F1",
+    "F2",
+    "F3"
+   ],
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "healthcanada_lsd",
+     "where": "Short-term effects of LSD / Mental effects",
+     "quote": "On LSD you may see, hear or feel things that are not really there (hallucinations).",
+     "sha": "8070a04a063a2628"
+    },
+    {
+     "label": "F2",
+     "ref": "healthcanada_lsd",
+     "where": "Short-term effects of LSD / Mental effects",
+     "quote": "LSD produces vivid visual effects called pseudo-hallucinations. You are aware that these things are not real.",
+     "sha": "8070a04a063a2628"
+    },
+    {
+     "label": "F3",
+     "ref": "healthcanada_lsd",
+     "where": "Short-term effects of LSD / Mental effects",
+     "quote": "Whether or not you experience actual hallucinations is related to: the amount of LSD you take; your mood, thoughts and surroundings",
+     "sha": "8070a04a063a2628"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "This rests on 1 official page.",
+   "uses": [
+    "F1"
+   ],
+   "fixed": true,
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "healthcanada_lsd",
+     "where": "Short-term effects of LSD / Mental effects",
+     "quote": "On LSD you may see, hear or feel things that are not really there (hallucinations).",
+     "sha": "8070a04a063a2628"
+    }
+   ]
+  },
+  {
+   "part": "how2",
+   "text": "LSD can produce pseudo-hallucinations that people know are not real.",
+   "uses": [
+    "F2"
+   ],
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "healthcanada_lsd",
+     "where": "Short-term effects of LSD / Mental effects",
+     "quote": "LSD produces vivid visual effects called pseudo-hallucinations. You are aware that these things are not real.",
+     "sha": "8070a04a063a2628"
+    }
+   ],
+   "quote": "You are aware that these things are not real",
+   "quote_ref": "healthcanada_lsd"
+  },
+  {
+   "part": "how3",
+   "text": "Actual hallucinations on LSD are related to the amount taken, mood, thoughts, and surroundings.",
+   "uses": [
+    "F3"
+   ],
+   "rests_on": [
+    {
+     "label": "F3",
+     "ref": "healthcanada_lsd",
+     "where": "Short-term effects of LSD / Mental effects",
+     "quote": "Whether or not you experience actual hallucinations is related to: the amount of LSD you take; your mood, thoughts and surroundings",
+     "sha": "8070a04a063a2628"
+    }
+   ],
+   "quote": "the amount of LSD you take; your mood, thoughts and surroundings",
+   "quote_ref": "healthcanada_lsd"
+  }
+ ],
  "complete": false,
- "missing": "",
+ "missing": "whether people on LSD see the same things",
  "wanted": [
   {
    "doi": "10.1007/7854_2016_461",
@@ -81,22 +257,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-19",
-   "lane": 19,
-   "status": "none",
-   "why": "no source that can be read gave a finding for this question (3 source(s) could not be fetched just now, 3 of them for want of time: tried again in the next run)",
-   "short": "",
-   "complete": false
-  },
-  {
-   "on": "2026-11-19",
-   "lane": 19,
-   "status": "none",
-   "why": "no source that can be read gave a finding for this question (4 source(s) could not be fetched just now, 4 of them for want of time: tried again in the next run)",
-   "short": "",
-   "complete": false
-  },
   {
    "on": "2026-11-19",
    "lane": 19,
@@ -128,6 +288,22 @@
    "why": "passed every gate",
    "short": "No, LSD feeds off your imagination so every person's experience is unique.",
    "complete": false
+  },
+  {
+   "on": "2026-11-29",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question",
+   "short": "",
+   "complete": false
+  },
+  {
+   "on": "2026-12-03",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (the checker gave no clear verdict); but (the checker gave no clear verdict). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -145,14 +321,7 @@
    "kind": "review",
    "at": "10.3390/ph18040499",
    "kept": 0,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "Methodological, regulatory, and translational challenges hinder the generalizability of the findings.",
-     "quote": "These limitations hinder the generalizability of findings and the development of standardized therapeutic protocols.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Psycholytic Therapy Using LSD: a Realist Review",
@@ -200,14 +369,7 @@
    "kind": "review",
    "at": "10.1177/02698811251412012",
    "kept": 0,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "A systematic review of 32 placebo-controlled studies on the effects of LSD, DMT, and psilocybin on cognitive and psychological functions in healthy volunteers.",
-     "quote": "We carried out a systematic review of modern-era (1990–2025) placebo-controlled studies assessing the acute and post-acute effects of lysergic acid diethylamide, dimethyltryptamine and psilocybin on c",
-     "why": "a number of the sentence is not in its quote"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Synergistic, multi-level understanding of psychedelics: three systematic reviews and meta-analyses of their pharmacology, neuroimaging and phenomenology",
@@ -254,8 +416,15 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/lsd.html",
-   "kept": 0,
-   "thrown": []
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The relationship between LSD and hallucinations depends on factors not fully specified.",
+     "quote": "Whether or not you experience actual hallucinations is related to: the amount of LSD you take; your mood, thoughts and surroundings",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "LSD",
@@ -271,7 +440,14 @@
    "kind": "review",
    "at": "10.1007/7854_2016_461",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "A research paper summary discussing visual perceptual alterations induced by serotonergic hallucinogens.",
+     "quote": "Serotonergic Hallucinogen-Induced Visual Perceptual Alterations (2018), Current topics in behavioral neurosciences.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "Lysergic acid diethylamide: a drug of 'use'?",
@@ -290,6 +466,275 @@
    "thrown": []
   }
  ],
+ "plan": {
+  "short": [
+   "F1",
+   "F2",
+   "F3"
+  ],
+  "direct": "Not known",
+  "but": [
+   "L1"
+  ],
+  "how": [
+   [
+    "F1",
+    "F2",
+    "F3"
+   ]
+  ],
+  "unanswered": "shared hallucinations"
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Not known if LSD causes shared hallucinations among users.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "healthcanada_lsd",
+       "where": "Short-term effects of LSD / Mental effects",
+       "quote": "On LSD you may see, hear or feel things that are not really there (hallucinations).",
+       "sha": "8070a04a063a2628"
+      },
+      {
+       "label": "F2",
+       "ref": "healthcanada_lsd",
+       "where": "Short-term effects of LSD / Mental effects",
+       "quote": "LSD produces vivid visual effects called pseudo-hallucinations. You are aware that these things are not real.",
+       "sha": "8070a04a063a2628"
+      },
+      {
+       "label": "F3",
+       "ref": "healthcanada_lsd",
+       "where": "Short-term effects of LSD / Mental effects",
+       "quote": "Whether or not you experience actual hallucinations is related to: the amount of LSD you take; your mood, thoughts and surroundings",
+       "sha": "8070a04a063a2628"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“users”)"
+    },
+    {
+     "part": "but",
+     "text": "The frequency and intensity of psychedelic events on LSD are not well characterized.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "healthcanada_lsd",
+       "where": "Risks related to LSD use",
+       "quote": "In certain cases you may experience frequent or overly intense psychedelic events.",
+       "sha": "78c0cb14e897d890"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "People who use LSD may see, hear, or feel things that are not really there.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "healthcanada_lsd",
+       "where": "Short-term effects of LSD / Mental effects",
+       "quote": "On LSD you may see, hear or feel things that are not really there (hallucinations).",
+       "sha": "8070a04a063a2628"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "LSD can produce pseudo-hallucinations, which people who use it know are not real.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "healthcanada_lsd",
+       "where": "Short-term effects of LSD / Mental effects",
+       "quote": "LSD produces vivid visual effects called pseudo-hallucinations. You are aware that these things are not real.",
+       "sha": "8070a04a063a2628"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "The experience of actual hallucinations on LSD is related to the amount taken, mood, thoughts, and surroundings.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "healthcanada_lsd",
+       "where": "Short-term effects of LSD / Mental effects",
+       "quote": "Whether or not you experience actual hallucinations is related to: the amount of LSD you take; your mood, thoughts and surroundings",
+       "sha": "8070a04a063a2628"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Not known if people who use LSD see the same things. People who use LSD may see, hear, or feel things that are not really there.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "healthcanada_lsd",
+       "where": "Short-term effects of LSD / Mental effects",
+       "quote": "On LSD you may see, hear or feel things that are not really there (hallucinations).",
+       "sha": "8070a04a063a2628"
+      },
+      {
+       "label": "F2",
+       "ref": "healthcanada_lsd",
+       "where": "Short-term effects of LSD / Mental effects",
+       "quote": "LSD produces vivid visual effects called pseudo-hallucinations. You are aware that these things are not real.",
+       "sha": "8070a04a063a2628"
+      },
+      {
+       "label": "F3",
+       "ref": "healthcanada_lsd",
+       "where": "Short-term effects of LSD / Mental effects",
+       "quote": "Whether or not you experience actual hallucinations is related to: the amount of LSD you take; your mood, thoughts and surroundings",
+       "sha": "8070a04a063a2628"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not say whether people on LSD see the same things; it describes possible effects and says actual hallucinations relate to several factors."
+    },
+    {
+     "part": "but",
+     "text": "The frequency and intensity of psychedelic events on LSD are not well characterized.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "healthcanada_lsd",
+       "where": "Risks related to LSD use",
+       "quote": "In certain cases you may experience frequent or overly intense psychedelic events.",
+       "sha": "78c0cb14e897d890"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says frequent or overly intense psychedelic events may occur in certain cases, but does not say their frequency or intensity is not well characterized."
+    },
+    {
+     "part": "how2",
+     "text": "LSD can produce pseudo-hallucinations, which people who use it know are not real.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "healthcanada_lsd",
+       "where": "Short-term effects of LSD / Mental effects",
+       "quote": "LSD produces vivid visual effects called pseudo-hallucinations. You are aware that these things are not real.",
+       "sha": "8070a04a063a2628"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "The experience of actual hallucinations on LSD is related to the amount taken, mood, thoughts, and surroundings.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "healthcanada_lsd",
+       "where": "Short-term effects of LSD / Mental effects",
+       "quote": "Whether or not you experience actual hallucinations is related to: the amount of LSD you take; your mood, thoughts and surroundings",
+       "sha": "8070a04a063a2628"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "try": 2,
+   "part": "how1",
+   "text": "People who use LSD may see, hear, or feel things that are not really there.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "healthcanada_lsd",
+     "where": "Short-term effects of LSD / Mental effects",
+     "quote": "On LSD you may see, hear or feel things that are not really there (hallucinations).",
+     "sha": "8070a04a063a2628"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 15 words of the short answer (“people who use lsd may see hear or feel”): each line of How adds something the short a"
+  },
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "People who use LSD may see, hear, or feel things that are not really there.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "healthcanada_lsd",
+     "where": "Short-term effects of LSD / Mental effects",
+     "quote": "On LSD you may see, hear or feel things that are not really there (hallucinations).",
+     "sha": "8070a04a063a2628"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 11 words of the short answer (“may see hear or feel things that are not”): each line of How adds something the short "
+  },
+  {
+   "try": 3,
+   "part": "but",
+   "text": "The frequency and intensity of psychedelic events are not well characterized.",
+   "rests_on": [
+    {
+     "label": "L1",
+     "ref": "healthcanada_lsd",
+     "where": "Risks related to LSD use",
+     "quote": "In certain cases you may experience frequent or overly intense psychedelic events.",
+     "sha": "78c0cb14e897d890"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage says psychedelic events can be frequent or overly intense in certain cases, but does not say their frequency or intensity is not well characterized."
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.4399,
+   "but": 0.0738,
+   "how2": 0.9691,
+   "how3": 0.9752
+  },
+  "scores_quotes_alone": {
+   "short": 0.3433,
+   "but": 0.0579,
+   "how2": 0.9149,
+   "how3": 0.8755
+  }
+ },
+ "with_checked": {
+  "differs": [],
+  "same": [
+   {
+    "part": "how3",
+    "claim": "cl_lsd_response_predictors"
+   }
+  ]
+ },
  "place": {
   "home": "lsd",
   "also": [],
