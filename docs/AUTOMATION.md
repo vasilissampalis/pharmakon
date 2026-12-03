@@ -2570,6 +2570,14 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
       and the lane's work as one quiet line under it: never a board of a machine at work, never a dead end.
       (d) **next**: short answers written ahead for the questions of forums (decision 52's way, each read by the editor before it is shown).
     - No gate changed, and no model is asked anything it was not asked before: the passages are the same pages', made by the same reader of pages.
+    - **Published 18:45 Athens (deploy-0380), and what the live site then did** (the publishing's own asking that takes no kept answer): "does cannabis cause
+      psychosis": the official page was there, a draft was written, the second reader refused it, and nothing was shown, in 9.0 seconds. So the sources no
+      longer fail; what stands between a reader and an answer in seconds now is how often a draft passes (about half in the exams) and the time of two models
+      in a row, twice where the first sentence falls. The design for that, for his word and an exam: THE SOURCES' OWN WORDS FIRST. A fast model only CHOOSES
+      the sentence of a passage that answers (it writes nothing, so it cannot say more than its source), and the page shows those words (at most 15, with the
+      source) in about a second; the written short answer follows where it passes, and the full answer after it. Also prepared and switched off: passages
+      for a question whose words stand in no official page (`AN_ANYWORD`). The papers he asked for (18:18): `scripts/editor/todo_papers_1203.py`, 732 reviews
+      the lane wants and cannot read for 347 listed questions (277 with no answer shown), 215 of them the nearest review for a question with no answer.
 
 ## The machine lane: what must be true before a machine-written claim is shown
 
