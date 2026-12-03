@@ -1281,6 +1281,12 @@ const OWN_OTHER = { last: /\blong-lasting\b|\blast(?:ing)? (?:published|updated|
   duration: /\blong-lasting\b/gi,
   high: /\b(?:driv\w*|drove)\s+(?:when|while)\s+high\b|\bhigh(?:er)?[- ](?:risk|doses?|levels?|blood|amounts?|concentrations?|temperature|pressure|potency|quality|school|strength)\b/gi };
 const OWN_DRUGS = /\b(opioid|opiate|alcohol|nicotine|tobacco|benzodiazepine|heroin|cocaine|methamphetamine|amphetamine|cannabis|caffeine)s?\s+(withdrawal|addiction|dependence|use disorder|overdoses?|cravings?)\b/gi;
+// (own-0002) never: making a high stronger ("can intensify the highs of ... opioids"); a way of taking compared ("effects are much slower if you take it by
+// mouth"); a section about mixing, overdose, amounts or ways of taking (its items are about that, whatever their own words)
+const OWN_BOOST = /\b(?:intensif\w*|increas\w*|enhanc\w*|boost\w*|strengthen\w*|amplif\w*|prolong\w*)\s+(?:the\s+)?(?:high|highs|effects?|buzz)\s+of\b/i;
+const OWN_ROUTE = /\b(?:by mouth|orally|swallow\w*|snort\w*|sniff\w*|inject\w*|smok\w*|vap(?:e|es|ed|ing)|inhal\w*|intraven\w*|intranasal\w*|rectal\w*|sublingual\w*|plug(?:ged|ging)?|boof\w*)\b/i;
+const OWN_CMP = /\b(?:faster|slower|quicker|sooner|stronger|weaker|longer|shorter|than|much (?:more|less))\b|\bif you (?:take|use|smoke|snort|inject|swallow|sniff|vape)\b/i;
+const OWN_SECTION = /\b(?:mix\w*|combin\w*|together|dos(?:e|es|ing|age)|how to take|how (?:do )?people take|taking it|ways? (?:of|to) tak\w*|routes?|overdos\w*|emergenc\w*)\b/i;
 const OWN_FEEL = /^(?!.*\bside effects?\b).*\b(?:feel|feels|feeling|effects?|what it does|how it works|high|trip)\b/i;
 const OWN_LEAD_IN = /^(?:however|but|also|moreover|furthermore|additionally|so|and|thus|therefore|in addition),?$/i;
 export function anOwn(pages, find, hint) {
@@ -1290,7 +1296,7 @@ export function anOwn(pages, find, hint) {
   const ownRe = own.length ? new RegExp("(?:^|[^a-z0-9])(?:" + own.map(iaRe).join("|") + ")(?:$|[^a-z0-9])", "i") : /$^/;
   const otherDrug = t => String(t).replace(OWN_DRUGS, (m, d) => (names.some(n => String(n).toLowerCase().startsWith(d.toLowerCase())) ? m : " "));
   const lows = t => String(t).toLowerCase().replace(/[‐-―−]/g, "-").split(/\s+/).map(x => x.replace(/’/g, "'").replace(/[^a-z0-9'/-]/g, "").replace(/^['-]+|['-]+$/g, ""));
-  const bad = t => AN_AMOUNT.test(t) || AN_ADVICE.test(t) || AN_WAY.test(t) || AN_STAKES.test(t) || AN_MIX.test(t) || AN_PERSON.test(t) || OWN_NOT.test(t) || OWN_META.test(t) || OWN_BOILER.test(t) || OWN_EMPTY.test(t) || AN_VAGUE.test(t) || AN_EMPTY.test(t) || /\?\s*$/.test(t);
+  const bad = t => OWN_BOOST.test(t) || (OWN_ROUTE.test(t) && OWN_CMP.test(t)) || AN_AMOUNT.test(t) || AN_ADVICE.test(t) || AN_WAY.test(t) || AN_STAKES.test(t) || AN_MIX.test(t) || AN_PERSON.test(t) || OWN_NOT.test(t) || OWN_META.test(t) || OWN_BOILER.test(t) || OWN_EMPTY.test(t) || AN_VAGUE.test(t) || AN_EMPTY.test(t) || /\?\s*$/.test(t);
   const leadBad = t => AN_AMOUNT.test(t) || AN_ADVICE.test(t) || AN_WAY.test(t) || AN_STAKES.test(t) || AN_MIX.test(t) || AN_PERSON.test(t) || OWN_NOT.test(t) || OWN_META.test(t) || OWN_BOILER.test(t);   // (a list's lead-in sets what its items are about: "It has a number of effects:" is a fine one)
   const words = t => String(t).split(/\s+/).filter(Boolean).length;
   const out = [], seen = new Set();
@@ -1301,6 +1307,7 @@ export function anOwn(pages, find, hint) {
     pg.us.forEach((g, gi) => {
       const head = String(g && g.h || ""), sub = String(g && g.b || ""), lead = String(g && g.l || "");
       if (!g || !Array.isArray(g.u) || OWN_NOT.test(head + " " + sub + " " + lead) || OWN_SKIP_HEAD.test(head) || OWN_SKIP_HEAD.test(sub)) return;
+      if (OWN_SECTION.test(head + " " + sub) || AN_STAKES.test(head + " " + sub) || AN_MIX.test(head + " " + sub) || AN_AMOUNT.test(head + " " + sub)) return;
       // what it is or does, asked with no key word: only under the page's own heading for it ("How does it make you feel?", "Effects"; "What is ketamine?", "About PCP")
       const under = !!hint && (hint === "what" ? [head, sub].some(h => { const left = lows(h).filter(w => w && !/^(?:what|is|are|about|the|a|an)$/.test(w) && !own.some(n => w === n || w === n + "s")); return /^(?:what (?:is|are)|about)\b/i.test(h.trim()) && ownRe.test(h) && !left.length; })
         : OWN_FEEL.test(head) || OWN_FEEL.test(sub));
@@ -1358,6 +1365,9 @@ async function own(request, url, env, ctx) {
   const pages = got.filter(x => x && x.parts), pending = got.filter(x => x && x.pending).length;
   pages.sort((a, b) => (a.tier || 9) - (b.tier || 9));
   // (own-0001: "what does ketamine feel like" got the page's lines on what it is cut with and on the law) a question with no key word: how it feels, or what it is
+  // (own-0002: "what is 2c-b-fly" was sent as 2C-B, a name inside a longer one, and got 2C-B's page) a name the question holds only inside a longer name: nothing
+  const qt = String(r.q).toLowerCase().match(/[a-z0-9][a-z0-9-]*/g) || [];
+  if (r.find.names.length && r.find.names.every(n => { const hits = qt.filter(t => t === n || t.startsWith(n + "-")); return hits.length && hits.every(t => t !== n); })) return done({ ok: true, own: [] });
   const hint = r.find.groups.length ? null : /\b(?:feel|feels|like|high|effects?|do to you|does it do|trip)\b/i.test(r.q) ? "feel" : /\b(?:what is|what are|what's|whats)\b/i.test(r.q) ? "what" : null;
   const list = anOwn(pages, r.find, hint).map(x => (env.TRIAL ? x : { q: x.q, h: x.h, chip: x.chip, u: x.u, t: x.t }));   // (the whole sentence and its list's line: for a trial's own reading only, never to a reader)
   return done(Object.assign({ ok: true, own: list }, pending ? { more: 1 } : {}, check ? { pg: [Math.min(r.off.length, AN.PAGES + 2), pages.length, pending] } : {}));

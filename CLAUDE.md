@@ -174,6 +174,11 @@ co-editor decides and he reviews. Site version and protocol version: `data/site/
   again behind a reply after five days, a slow read finished behind the reply and kept; a robots.txt refusal takes a copy out) and asked for ahead by every look
   of the Auto run (`scripts/auto/warm.py`, `/api/warm`, `data/auto/official/warm-list.json`). Still to do, each after its exam: passages where no key word
   stands in a page, passages by meaning, the pages' own verb, the first sentence shown as soon as it has passed.
+- The official pages' own words at once (decision 62, his words of 3 December 2026, 18:19; METHODS §12.2 point 29). `/api/own` (`anOwn`): no model, nothing
+  spent; per page the one sentence holding every key word in its own sense (at most 15 words, `iaWindow`), three pages at most, each with its link, under
+  "What official pages say"; the written answer takes their place when it passes. Its rules are code and are not loosened to show more; before changing one,
+  run the trial (`instant-own-*.json`, mode `own`) and read every line. Code on `main` can go live with the lane's own publishing: a new feature stays off
+  (`OWN.on`-style switch) until its trial is read.
 - What Insight takes for THE answer (site 2.22, his words of 18 November 2026, 22:15: "it think it knows but it does not ... we have
   to make this function as accurate as it gets"; `docs/AUTOMATION.md`, decision 33). A program on the reader's device judges it and is
   often wrong (measured: 24 of 40 best matches answer in full): so a part of the Big questions page is never the answer, only a place

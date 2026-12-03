@@ -116,6 +116,20 @@ def fresh_line(opener, base, d, day=None):
     return [one_answer(opener, base, ANSWER_QS[((day if day is not None else time.gmtime().tm_wday) + 3) % len(ANSWER_QS)], fresh=True)]
 
 
+def own_line(opener, base, d, day=None):
+    """(site 2.35, decision 62) What official pages say at once on the live site, in their own words (POST /api/own: fixed rules, no model): one of our
+    questions, the number of quotes, the time, and the first quote with its page."""
+    if d.get("own") is not True: return []
+    q, names, words, off = ANSWER_QS[((day if day is not None else time.gmtime().tm_wday) + 3) % len(ANSWER_QS)]
+    head, t0 = "server: what official pages say at once, in their own words (" + q + "): ", time.time()
+    try: j = ask(opener, base, "/api/own", {"q": q, "names": names, "words": words, "off": [off]}, {"x-pharmakon-check": "publishing"})
+    except Exception as e: return [head + "/api/own did not answer (" + type(e).__name__ + ")"]
+    own = [x for x in (j.get("own") if isinstance(j, dict) and isinstance(j.get("own"), list) else []) if isinstance(x, dict) and isinstance(x.get("q"), str)]
+    took = time.time() - t0
+    if not own: return [head + f"NOTHING in {took:.1f} s" + (" (a page still being read)" if isinstance(j, dict) and j.get("more") else "")]
+    return [head + f"{len(own)} quote" + ("s" if len(own) != 1 else "") + f" in {took:.1f} s: \u201C" + own[0]["q"][:160] + "\u201D (" + str(own[0].get("chip", ""))[:40] + ")"]
+
+
 def one_answer(opener, base, item, again=False, fresh=False):
     q, names, words, off = item
     head = ("server: a short answer WRITTEN NOW, as for a reader's new question (" + q + "): ") if fresh else "server: a short answer at once, for " + ("one more " if again else "") + "a question of ours (" + q + "): "
@@ -179,6 +193,7 @@ def lines(opener=urllib.request.urlopen, base=BASE, emit=None):
     out.append(starts)
     out.append(live_line(opener, base, d))
     for fl in fresh_line(opener, base, d): out.append(fl)
+    for ol in own_line(opener, base, d): out.append(ol)
     return out
 
 

@@ -692,6 +692,9 @@ ok("readQuestion keeps Greek", readQuestion({ q: "είναι ασφαλές το
   const kr = pageRead(`<main><h1>Kratom</h1><h2>Bottom line</h2><p>People have reported using kratom to manage opioid withdrawal symptoms and cravings.</p></main>`);
   const kw = anOwn([{ chip: "NCCIH", u: "https://www.nccih.nih.gov/health/kratom", title: "Kratom", us: kr.us, parts: kr.parts }], readFind({ names: ["kratom"], words: ["addiction|addicted", "withdrawal"] }), null);
   ok("own: (2.35) a key word about another drug (opioid withdrawal, for kratom's own) gives nothing", kw.length === 0, JSON.stringify(kw));
+  const k2 = pageRead(`<main><h1>Ketamine</h1><h2>Short-term effects of ketamine</h2><p>Effects are much slower if you take ketamine by mouth.</p><h2>Mixing ketamine with other drugs</h2><p>Ketamine and alcohol: can increase the risk of heart strain.</p><h2>Common questions</h2><p>Ketamine can intensify the highs of recreational drugs like heroin and other opioids.</p></main>`);
+  const kp2 = { chip: "Health Canada", u: "https://www.canada.ca/ketamine.html", title: "Ketamine", us: k2.us, parts: k2.parts };
+  ok("own: (2.35) never a way of taking compared, a section about mixing, or a stronger high", anOwn([kp2], readFind({ names: ["ketamine"] }), "feel").length === 0 && anOwn([kp2], readFind({ names: ["ketamine"], words: ["cardiac|heart"] }), null).length === 0 && anOwn([kp2], readFind({ names: ["ketamine"], words: ["psychoactive|high"] }), null).length === 0);
   ok("own: (2.35) a page kept before its sentences were kept with their place gives nothing (it is read again behind the reply)", old.length === 0);
   // the endpoint: held questions get nothing; a page in the store gives its words at once; nothing is counted of the reader's words
   const store = kv(), day = new Date().toISOString().slice(0, 10), FR = "https://www.talktofrank.com/drug/pcp", html = `<html><head><title>PCP | FRANK</title></head><body>${"<main><h2>How it feels</h2><p>Some people become more aggressive and violent on it.</p><p>PCP can make people feel detached from their body and from the world around them for a while.</p></main>"}</body></html>`;
@@ -700,6 +703,8 @@ ok("readQuestion keeps Greek", readQuestion({ q: "είναι ασφαλές το
   const envO = { ASSETS: assets, QUESTIONS: store, FETCH: fetchPages, CACHE: mem() };
   let o = await call(envO, "POST", { q: "does pcp make people violent", names: ["pcp"], words: ["violence|violent"], off: [FR] }, { origin: "https://pharmakon.world" }, "/api/own");
   ok("own: (2.35) the endpoint gives the page's own words, with no model and no key", o.status === 200 && o.j.ok === true && o.j.own.length === 1 && /aggressive and violent/.test(o.j.own[0].q) && o.j.own[0].u === FR, JSON.stringify(o.j));
+  o = await call(envO, "POST", { q: "what is pcp-x", names: ["pcp"], words: ["violence|violent"], off: [FR] }, { origin: "https://pharmakon.world" }, "/api/own");
+  ok("own: (2.35) a name the question holds only inside a longer one gets nothing", o.status === 200 && o.j.own.length === 0, JSON.stringify(o.j));
   o = await call(envO, "POST", { q: "how much pcp is too much", names: ["pcp"], words: ["violence|violent"], off: [FR] }, { origin: "https://pharmakon.world" }, "/api/own");
   ok("own: (2.35) a question about amounts gets nothing", o.status === 200 && o.j.own.length === 0 && o.j.none === "held", JSON.stringify(o.j));
   o = await call(envO, "POST", { q: "does pcp make people violent", names: ["pcp"], words: ["violence|violent"], off: [FR] }, { origin: "https://evil.example" }, "/api/own");

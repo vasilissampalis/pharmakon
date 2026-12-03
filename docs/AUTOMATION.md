@@ -2579,6 +2579,29 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
       for a question whose words stand in no official page (`AN_ANYWORD`). The papers he asked for (18:18): `scripts/editor/todo_papers_1203.py`, 732 reviews
       the lane wants and cannot read for 347 listed questions (277 with no answer shown), 215 of them the nearest review for a question with no answer.
 
+62. **The official pages' own words, at once, by fixed rules (3 December 2026; site 2.35.0, protocol 0.7.3).** His words of 18:19 ("it should be as fast as
+   the ai in google ... you don't make progress in the instant faster procedure") and of 18:25 and 18:43 ("we waste our api tokens and the user's time"; "it
+   should be fucking seconds"). The live numbers of 1 to 3 December (`data/auto/instant/counts.json`): 30 short answers asked for, none given. Two models in a row
+   take seconds, and half their drafts fall to the gates. What a fast answer does first is show the sentence of a source that answers; that needs no model
+   where the rules can pick it. `site/worker/_worker.js`, `/api/own` (`anOwn`): the official pages the server already holds (decision 61) are read as their
+   own sentences, each with its heading and the line that leads in to its list (`pageRead`); for each page the one sentence that holds every key word of the
+   question in its own sense, or at most 15 of its words by `iaWindow` (the rules that pick a paper's words); one a page, three at most, each with its page as a
+   link. The rules that keep it from misleading, each from a line read in the trials: never amounts, advice or "safe", ways of taking or one compared with
+   another, a stronger high, dying, overdose, pregnancy, children, self-harm, drugs together (the bar of the written answer), a word for people the site does
+   not use; nothing under a heading about those, about myths or beliefs, or from a page's furniture (dates, "learn more", its list of sections, references) or a
+   leaflet's boilerplate; a key word in another sense ("long-lasting", "driving when high") or about another drug ("opioid withdrawal" on kratom's page) does not
+   count; a page about another drug (codeine, for tramadol) gives only a sentence naming the drug asked about; a piece of a list stands only with its short
+   lead-in, in the page's own order ("Using cannabis can … cause a serious relapse for people with psychotic illnesses like schizophrenia"); a question with no
+   key word gets the first sentence under the page's own heading for how it feels or what it is. The page (`insQuick`) asks for these at once and shows them
+   under "What official pages say", labelled as each page's own words picked by fixed rules; the written answer takes their place when it passes every gate,
+   and where none can be written the words stay. Nothing is spent; nothing of the reader is kept (counts only: `own`, `owng`, `ownms` in `am:<day>`).
+   The trials (`scripts/auto/instant_trial.mjs`, mode `own`; requests `instant-own-*.json`; `data/auto/instant/own-*.json`, which keep only the words shown and
+   the shape of the rest of each sentence): own-0001, 81 of our questions, 37 quotes on 21, 11 wrong in ways rules could catch; own-0002, 30 on 14, 4 wrong;
+   each fault became a rule and a test (`scripts/ux/worker_test.mjs`, 296 checks). A first version went out with an automatic publishing at 18:57 Athens before
+   the second trial had been read (the editor's code was on `main`; the lane publishes by itself): the editor's mistake, mended by this publishing. Still to do,
+   each after its trial: the same for the summaries of reviews (the papers' words are already shown under their titles), and a model that only points at the
+   answering sentence (its exam waits for the tests' money).
+
 ## The machine lane: what must be true before a machine-written claim is shown
 
 Five gates, all of them hard-coded (no model's opinion can open a gate that the code has shut):
