@@ -87,3 +87,11 @@ lines no longer say) and its quiz on what a flashback was like; `cl_fent_police_
 lines); `cl_mdma_pill_content` quiz ("tests end around 2002"). Duplicates of newer items stay out: `cl_can_schizophrenia_trends`
 "tenfold" true item, `cl_mdma_hyponatremia` (0.5.0), `cl_mix_opioid_tolerance_loss` (0.1.2). Multiple-choice items are not shown on the site
 (only myth-or-fact cards are).
+
+## A lesson of 4 December, 00:03 (editor)
+
+The publish commit of site 2.36.1 took in writer 850's adjudicator's half-done change to `data/claims/general.json` (an editor's patch of
+`cl_gen_adrenochrome` was made in the same file a few minutes earlier, and the adjudicator patched `cl_gen_remission` in between), so main
+cited a card not merged yet and the publishing run stopped at the validator (nothing went live). Rule from now: while an adjudicator works,
+the editor patches no claim file it may touch (general, cross-cutting cards, and its group's substances), or commits that file only after
+checking with `git diff` at the moment of the commit that every changed claim is the editor's own.
