@@ -2614,6 +2614,17 @@ Earlier the same day: "no i don't want my claude plan to use tokens! we have to 
    reading is critical both ways: weak research behind a scare is named as weak, and so is weak research behind hype (microdosing, CBD labels, cannabis as a
    cure-all, "moderate drinking is good for you"); a real harm the data show is stated plainly. No evidence rule changes.
 
+64. **Every myth paper an answer and a card, and a page of its own (3 December 2026, 21:26 Athens; site 2.36).** His words: "all the myth papers should
+   become myth or fact questions and enrichen all the relevant drug pages of the website or any other categories that are relevant. if needed new
+   sections/pages should be created in the website". What follows: (1) claim writers (848 to 860, `data/verification/pdf-2026-12-03/BRIEF-claim-writers.md`)
+   turn each myth paper into an answer in people's words, or a revision of the answer the site already has, on every page it bears on, each with at least one
+   myth-or-fact card stating the belief as people hold it, through the usual checks; (2) a page of its own, "Drug myths, tested" (`#myths`; second in the
+   list of pages not about one drug on the start page, and linked under the start page's cards): the answers that hold a belief people have about drugs up
+   against the research, by subject, each the same question that opens into its checked answer, the page's own Myth or fact? deck last. Which answers it
+   holds is the editor's list (`data/site/pages.json`, "myths"): an answer not on the site yet is left out until it is, so answers being written may be named
+   before they exist; every new myth answer is added to it. Nothing on the page is new text of ours but its title and one line under it; the answers and cards
+   are the checked ones. No evidence rule changes.
+
 ## The machine lane: what must be true before a machine-written claim is shown
 
 Five gates, all of them hard-coded (no model's opinion can open a gate that the code has shut):

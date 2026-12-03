@@ -31,7 +31,7 @@ const server = http.createServer((req, res) => {
     const hs = async step => { const [sw, cw] = await p.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]); if (sw > cw) errors.push(w + " horizontal scroll at " + step + ": " + sw + " > " + cw); };
     await p.goto(BASE + "home"); await p.waitForTimeout(1200); await hs("home");
     const views = [["home", "view-home"], ["quiz", "view-quiz"], ["s-cannabis", "view-drug"], ["s-lsd", "view-drug"], ["s-mdma", "view-drug"], ["s-heroin", "view-drug"],
-      ["s-fentanyl-and-analogues", "view-drug"], ["facts", "view-facts"], ["checking/kits", "view-checking"], ["interactions", "view-interactions"], ["emergency", "view-emergency"],
+      ["s-fentanyl-and-analogues", "view-drug"], ["facts", "view-facts"], ["myths", "view-myths"], ["myths/q-cl_fent_touch", "view-myths"], ["checking/kits", "view-checking"], ["interactions", "view-interactions"], ["emergency", "view-emergency"],
       ["s-cannabis/evidence", "view-drug"], ["s-cannabis/part-d-help", "view-drug"], ["s-mdma/part-d-kits", "view-drug"], ["howto", "view-howto"], ["a/lsd/cl_lsd_chromosomes", "view-shared"]];
     const wrong = [];
     for (const [h, v] of views) { await p.evaluate(x => { location.hash = x; }, "#" + h); await p.waitForTimeout(450); await hs(h);

@@ -489,7 +489,8 @@ const INS_PLACES = [
   { href: "#numbers", icon: "pulse", k: "Statistics", t: "Official figures: how many people use each drug, deaths, treatment",
     p: "statistics|stats|official figures|figures|drug statistics", h: "how many people|how common|prevalence|statistics|per year|percentage of people|percent of people" },
   { href: "#facts", icon: "bulb", k: "Big questions", t: "Big questions about drugs, not about one drug", p: "big questions(?: about drugs)?|general questions|questions about drugs in general" },
-  { href: "#quiz", icon: "bulb", k: "Myth or fact?", t: "Guess first, then see what studies found: every card, by drug", p: "quiz|myth or fact|myths(?: and facts)?|test my knowledge|trivia|game" },
+  { href: "#myths", icon: "flag", k: "Drug myths", t: "Drug myths, tested: what people believe about drugs, held up against the research", p: "(?:drug )?myths?(?: about drugs)?(?: tested| busted| debunked)?|debunk(?:ing|ed)?(?: drug)?(?: myths?)?|myth ?busting|(?:drug )?misconceptions|common beliefs about drugs" },
+  { href: "#quiz", icon: "bulb", k: "Myth or fact?", t: "Guess first, then see what studies found: every card, by drug", p: "quiz|myth or fact|myths and facts|test my knowledge|trivia|game" },
   { href: "#glossary", icon: "book", k: "Words explained", t: "What the words on this site mean", p: "glossary|dictionary|words explained|terms explained|list of terms" },
   { href: "#methods", icon: "search", k: "How we check facts", t: "How every answer is checked, and what the bars mean",
     p: "how (?:do|did) you (?:check|verify|know|grade|rate)(?: (?:the |your )?(?:facts?|answers?|evidence|this|that|things))?|how we check facts|methods?|methodology|what (?:do|does) the (?:bars?|dots?|certainty bars?) mean|how (?:is|are) (?:the |your )?(?:evidence|answers|facts|certainty) (?:checked|graded|rated|verified)|can i trust (?:this|you|this site|pharmakon)|is (?:this|this site|pharmakon) (?:reliable|trustworthy|legit|accurate|biased)|where (?:do|does) (?:your|the|this) (?:information|info|facts|answers|data) come from|sources" },
@@ -1525,7 +1526,7 @@ function insOpenedNow() { return insOpenedNow.s || (insOpenedNow.s = new Set());
 // the answers that have a card on a page: a drug's page (its own and its mixing answers), mixing, drug checking, the facts page
 function insOnPage(page) {
   const m = insOnPage.m || (insOnPage.m = new Map()); if (m.has(page)) return m.get(page);
-  const ids = page === "interactions" ? (QUESTIONS.interactions || []).flatMap(g => g.items.map(x => x[0])) : drugQuestions(page).map(x => x[0]).concat(subBySlug[page] ? mixQuestions(page).map(x => x[0]) : []);
+  const ids = page === MYP ? [...mythIds()] : page === "interactions" ? (QUESTIONS.interactions || []).flatMap(g => g.items.map(x => x[0])) : drugQuestions(page).map(x => x[0]).concat(subBySlug[page] ? mixQuestions(page).map(x => x[0]) : []);
   const s = new Set(ids.filter(id => claimById[id])); m.set(page, s); return s;
 }
 /* "Read next" at the end of an open answer on a page (app.simple.js readNextHtml hands over to this): up to three of its next
@@ -1535,7 +1536,7 @@ function insReadNext(id, nexts, page, pre) {
   const P = pre || "ask-", nx = insNextOf(id), here = insOnPage(page), seen = insOpenedNow();
   const ids = nx ? nx.filter(x => here.has(x) && !seen.has(x) && (SIMPLE.claims || {})[x]).slice(0, 3) : (nexts || []).map(x => x[0]);
   if (!ids.length) return "";
-  const href = x => (subBySlug[page] ? "#s-" + page + "/q-" + x : answerAddr(x, page));
+  const href = x => (subBySlug[page] ? "#s-" + page + "/q-" + x : page === MYP ? "#myths/q-" + x : answerAddr(x, page));
   return '<div class="rn" data-rn="' + esc(id) + '" data-rn-page="' + esc(page) + '" data-rn-pre="' + esc(P) + '"><p class="rn-k">Read next</p><ul class="rn-l">' +
     ids.map(x => '<li><a href="' + esc(href(x)) + '" data-open="' + esc(P + x) + '" data-rn-id="' + esc(x) + '"><span>' + esc((page && sharedQuestion(page, x)) || anyQuestion(x) || "") + "</span>" + icon("arrow") + "</a></li>").join("") + "</ul></div>";
 }
@@ -1717,6 +1718,7 @@ function insLinked(a) {
   let m = h.match(/^#s-([a-z0-9-]+)\/q-(cl_[a-z0-9_]+)$/); if (m) return { id: m[2], page: m[1], here: v === "view-drug" && renderedDrug === m[1] };
   m = h.match(/^#facts\/q-(cl_[a-z0-9_]+)$/); if (m) return { id: m[1], page: GEN, here: v === "view-facts" };
   m = h.match(/^#checking\/q-(cl_[a-z0-9_]+)$/); if (m) return { id: m[1], page: DC, here: v === "view-checking" };
+  m = h.match(/^#myths\/q-(cl_[a-z0-9_]+)$/); if (m) return { id: m[1], page: null, here: v === "view-myths" };
   return null;
 }
 document.addEventListener("click", e => {

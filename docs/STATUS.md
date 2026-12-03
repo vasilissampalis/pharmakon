@@ -683,3 +683,13 @@ page states the same in public terms. The project's history is in the GitHub rep
   PDFs he saved today with reference records from Crossref; five first readers. Automatic filters stopped readers 831 (NBOMes and 2C drugs: five papers),
   832 (alcohol withdrawal and its treatment: three papers) and 830 at Brecher (1988, PCP and violence): not retried (CLAUDE.md). Moss (2018) and Frank (2001)
   went to reader 835.
+- **Site 2.36.0: "Drug myths, tested", and every myth paper an answer** (3 December 2026, 22:30 Athens; decision 64; his words of 21:26). A page of its own
+  (`#myths`): the answers that hold a belief people have about drugs up against the research, by subject, from the editor's list (`data/site/pages.json`,
+  "myths"; 60 answers on the site today, 29 more named while they are written), with its own Myth or fact? deck; second on the start page among the pages
+  not about one drug, and linked under the start page's cards. Rounds `pdf-2026-12-03b` and `-03c` (readers 836 to 847): 44 myth papers he saved; the
+  reports in `data/verification/pdf-2026-12-03/first-reader-reports.md` (automatic filters stopped one paper, Lachenmeier and Rehm 2015: not retried).
+  Claim writers 848 to 860 (`data/verification/pdf-2026-12-03/BRIEF-claim-writers.md`) turn each into an answer in people's words on every page it bears on,
+  with myth-or-fact cards. Records mended from the PDFs: authors (Halpern and Pope; van Amsterdam; Pérez de los Cobos), titles that sentence case had
+  lower-cased (Glasgow, the Meth Project, the Controlled Substances Act, Native Americans, the survey's name), pages (Kim 2021), and an "online first" year
+  shown for 30 old papers that Crossref dates online years AFTER they were printed (`build_references.py` now records only an earlier one). Round
+  `pdf-2026-12-03d`: 16 more he saved up to number 121 of the list, references made; the PDFs wait for his computer to be reachable.

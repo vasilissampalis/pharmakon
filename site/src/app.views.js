@@ -58,8 +58,8 @@ function meterDots(cert) { const n = { high: 4, moderate: 3, low: 2, "very-low":
 const META_SOURCE = { crossref: "Crossref", publisher: "publisher's page", pubmed: "PubMed", manual: "entered by hand" };
 
 /* ---------- Routing ---------- */
-const PAGE_VIEWS = ["home", "substances", "drug", "shared", "numbers", "interactions", "checking", "facts", "emergency", "law", "methods", "about", "glossary", "howto", "wanted", "auto", "review", "quiz", "notfound"];
-const PAGE_TITLES = { home: "", shared: "Shared answer", facts: "Big questions about drugs", substances: "All drugs", numbers: "Statistics", interactions: "Is it safe to mix?", emergency: "Emergency numbers", checking: "Drug checking", law: "Drug treaties by country", methods: "How we check facts", about: "About us", glossary: "Words explained", howto: "How to read this site", wanted: "On our list", auto: "New answers", review: "Review queue", quiz: "Myth or fact?", notfound: "Page not found" };
+const PAGE_VIEWS = ["home", "substances", "drug", "shared", "numbers", "interactions", "checking", "facts", "myths", "emergency", "law", "methods", "about", "glossary", "howto", "wanted", "auto", "review", "quiz", "notfound"];
+const PAGE_TITLES = { home: "", shared: "Shared answer", facts: "Big questions about drugs", myths: "Drug myths, tested", substances: "All drugs", numbers: "Statistics", interactions: "Is it safe to mix?", emergency: "Emergency numbers", checking: "Drug checking", law: "Drug treaties by country", methods: "How we check facts", about: "About us", glossary: "Words explained", howto: "How to read this site", wanted: "On our list", auto: "New answers", review: "Review queue", quiz: "Myth or fact?", notfound: "Page not found" };
 let currentSlug = MONO.slug;   // the drug page last shown (the review queue lists its claims)
 function setTitle(t) { document.title = t ? t + " · Pharmakon" : "Pharmakon: what the research says about drugs"; }
 // after a page change, keyboard and screen-reader users start at the page heading
@@ -204,6 +204,13 @@ function routeTo() {
   // a section's bare name (#d-help) is that section of the drug page last shown
   if (/^d-[a-z]+$/.test(h) && renderedDrug) { navReplace("#s-" + renderedDrug + "/part-" + h); return; }
   if (h.startsWith("mix-")) { renderInteractions(); show("interactions"); setTitle("Mixing drugs"); const el = document.getElementById(h); if (el) { openAround(el); scrollToEl(el); } return; }
+  // Drug myths, tested (2.36, decision 64): #myths, a subject (#myths/part-m-cannabis), a question (#myths/q-<claim>)
+  if (h === "myths" || h.startsWith("myths/")) {
+    const page = document.getElementById("myths-box"), was = document.getElementById("view-myths").classList.contains("active") ? openSec(page) : "";
+    renderMyths(); show("myths"); setTitle(PAGE_TITLES.myths);
+    secGo(page, "myths", h.slice(6), { first, was });
+    return;
+  }
   // Big questions about drugs (the general answers): #facts, a section (#facts/part-f-laws), a question (#facts/q-<claim>),
   // and a bare claim address of a general answer (a shared link), which opens the question with its evidence over it
   if (h === "facts" || h.startsWith("facts/") || (h.startsWith("cl_") && claimById[h] && claimById[h].substance === GEN)) {

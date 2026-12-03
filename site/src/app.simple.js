@@ -214,12 +214,23 @@ function answerPageKey(id, prefer) {
 }
 const answerAddr = (id, prefer) => sharedPlace(answerPageKey(id, prefer) || "", id).q(id);
 const askPre = page => page === GEN ? "fx-" : page === "interactions" ? "mx-" : "ask-";   // how each page names its answers
-let MYTHS = null;
-function mythList() {
-  if (!MYTHS) MYTHS = Object.entries(QUESTIONS).flatMap(([k, gs]) => (Array.isArray(gs) ? gs : []).filter(g => /^myths? and facts$/i.test(g.topic))
-    .flatMap(g => g.items.filter(([id]) => claimById[id] && (SIMPLE.claims || {})[id]).map(([id, q]) => ({ k, id, q }))));
-  return MYTHS;
+/* Drug myths, tested (site 2.36; the senior author, 3 December 2026, 21:13: "the myth debunking list should become a priority ...
+   this is the purpose of the website from now on"; 21:26: "if needed new sections/pages should be created in the website";
+   decision 64). One page that gathers the answers which hold a belief people have about drugs up against the research, by
+   subject: the editor's list, data/site/pages.json, "myths". Each is the same question that opens into its checked answer as on
+   every page, bars and all; an answer not on the site (not checked yet, or not written yet) is left out, a subject with none
+   too, and an answer named twice stands under its first subject only. The page's address is #myths, a subject's
+   #myths/part-<id>, a question's #myths/q-<claim>. */
+const MYP = "myths";
+let MYTH_SECS = null;
+function mythSecs() {
+  if (MYTH_SECS) return MYTH_SECS;
+  const defs = ((typeof PAGES !== "undefined" && PAGES.myths) || {}).sections || [], seen = new Set();
+  MYTH_SECS = defs.map(d => ({ d, items: (d.ids || []).filter(id => claimById[id] && (SIMPLE.claims || {})[id] && !seen.has(id) && seen.add(id))
+    .map(id => [id, anyQuestion(id) || SIMPLE.claims[id].q || "", d.name]).filter(x => x[1]) })).filter(s => s.items.length);
+  return MYTH_SECS;
 }
+const mythIds = () => new Set(mythSecs().flatMap(s => s.items.map(x => x[0])));
 // 2.3 insight: the block now offers the answers nearest in meaning that are on this page, never another drug's (a cannabis
 // answer offered a question about cocaine on dollar bills), without the ones opened in this visit: insReadNext in
 // app.insight.js (the topic's next answers, passed in here, are used only when Insight's index was not built)
@@ -611,6 +622,22 @@ function renderFacts() {
   if (deckN >= 3) secs.push({ id: "f-quiz", name: "Myth or fact?", chip: "Myth or fact?", icon: "bulb", n: deckN + " cards", line: "Guess first, then see what studies found", body: '<div class="qz2 mf" id="qz-facts"></div>' });
   box.innerHTML = secPageHtml("Big questions", secs, "secmenu-facts");
   mfStart("qz-facts", GEN);
+}
+// Drug myths, tested (see mythSecs): the subjects in the order of how much people ask about their answers, as on Big questions;
+// within a subject, the most-asked answer first; the page's own Myth or fact? deck last
+let MYTHS_DRAWN = false;
+function renderMyths() {
+  const box = document.getElementById("myths-box"); if (!box || MYTHS_DRAWN) return;
+  MYTHS_DRAWN = true;
+  const nAns = n => n + (n === 1 ? " answer" : " answers");
+  let secs = mythSecs().map(({ d, items }) => { const g = [["", byDemand(items)]];
+    return { id: d.id, name: d.name, chip: d.chip || d.name, icon: d.icon || "flag", n: nAns(items.length), line: g[0][1].slice(0, 2).map(x => x[1]).join(" · "), body: secAsks(g, d.id, MYP, "my-"), dem: items.reduce((a, x) => a + Math.max(0, demandOf(x[0])), 0) }; });
+  if (!secs.length) { box.innerHTML = '<p class="say">The first answers are being checked. They will appear here soon.</p>'; return; }
+  secs = secs.map((x, i) => [x, i]).sort((a, b) => b[0].dem - a[0].dem || a[1] - b[1]).map(p => p[0]);
+  const deckN = mfCount(mfPagePool(MYP));
+  if (deckN >= 3) secs.push({ id: "m-quiz", name: "Myth or fact?", chip: "Myth or fact?", icon: "bulb", n: deckN + " cards", line: "Guess first, then see what studies found", body: '<div class="qz2 mf" id="qz-myths"></div>' });
+  box.innerHTML = secPageHtml("Drug myths", secs, "secmenu-myths");
+  mfStart("qz-myths", MYP);
 }
 // the menu item and the home card appear once the page has answers
 function factsLinks() { const on = drugQuestions(GEN).length > 0; document.querySelectorAll("[data-facts]").forEach(el => { el.hidden = !on; }); }
@@ -1025,7 +1052,10 @@ function renderHome2() {
   // (2.32; the senior author, 1 December 2026, 12:59, of "All 30 drugs": "It's not 30 drugs now they update all the time cut the number") no number: the
   // system starts new drug pages by itself, and a count here would be wrong the day after
   if (all) all.innerHTML = '<a class="sm-b hm-b" href="#substances"><span class="sm-ic" aria-hidden="true">' + icon("molecule") + '</span><span class="sm-t"><span class="sm-n">All drugs</span><span class="sm-m"><span class="sm-l">Search any name, or browse by family</span></span></span><span class="sm-go" aria-hidden="true">' + icon("arrow") + "</span></a>";
+  // (2.36, decision 64) the myths page first: the site's purpose since 3 December 2026; its line names two of its questions
+  const myQ = mythSecs().flatMap(s => byDemand(s.items)).slice(0, 2).map(x => x[1]);
   if (more) more.innerHTML = [
+    myQ.length ? { href: "#myths", ic: "flag", n: "Drug myths, tested", l: myQ.join(" · ") } : null,
     { href: "#interactions", ic: "mix", n: "Is it safe to mix?", l: "Pick a drug and see what studies found about mixing it" },
     drugQuestions(GEN).length ? { href: "#facts", ic: "bulb", n: "Big questions about drugs", l: "Why do some people get hooked? Do people recover? Do drug laws work?" } : null,
     { href: "#numbers", ic: "chart", n: "Statistics", l: "How many people use each drug, in the world and where you are" }
@@ -1457,7 +1487,7 @@ function mfFresh(st) { st.cards = []; st.picks = []; st.pos = 0; const x = mfDra
 // page: the general answers), each leading to the answer on that page where it is there; or (no page) every statement
 function mfPagePool(page) {
   if (!page) return mfPool();
-  const on = new Set(page === GEN ? drugQuestions(GEN).map(x => x[0]) : drugQuestions(page).map(x => x[0]).concat(mixQuestions(page).map(x => x[0]), KITSBY[page] || []));
+  const on = page === MYP ? mythIds() : new Set(page === GEN ? drugQuestions(GEN).map(x => x[0]) : drugQuestions(page).map(x => x[0]).concat(mixQuestions(page).map(x => x[0]), KITSBY[page] || []));
   return mfPool().filter(x => on.has(x.claim)).map(x => Object.assign({}, x, { page: answerPageKey(x.claim, page) }));
 }
 const mfCount = pool => new Set(pool.map(x => x.claim)).size;
