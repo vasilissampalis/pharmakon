@@ -2,7 +2,7 @@
 
 Reads data/verification/DIR/round2/tasks_reader<N>.json (cards: {card, file}) and out_reader<N>.json (card_checks).
 - key finding or reporting issue `corrected`: the reader's text replaces the card's (a finding may start "finding:" or
-  "note:"; an issue may be "issue: ... | consequence: ..."); the old text goes into verification.disagreements.
+  "note:", or "note (finding text unchanged):", which changes the note alone; an issue may be "issue: ... | consequence: ..."); the old text goes into verification.disagreements.
 - `wrong-location`: "page: X; locator: Y" from the correction updates the item's page and locator.
 - `not-found`: logged as a disagreement held for the editor and printed; the item is not changed.
 - `missed`: logged as a disagreement "recorded for the card's next revision".
@@ -42,7 +42,7 @@ for cid, cc in (out.get("card_checks") or {}).items():
             it = items[i]
             if v == "corrected" and corr:
                 if kind == "key_findings":
-                    m = re.match(r"^(finding|note):\s*", corr, re.I)
+                    m = re.match(r"^(finding|note)(?:\s*\([^)]*\))?\s*:\s*", corr, re.I)   # (4 December: "note (finding text unchanged): ..." changes the note only)
                     key = (m.group(1).lower() if m else "finding"); text = corr[m.end():] if m else corr
                     old = it.get(key, ""); it[key] = text
                     log(f"{kind}[{i}].{key}", old, text, f"Second reader's correction adopted by the AI co-editor ({who})")
