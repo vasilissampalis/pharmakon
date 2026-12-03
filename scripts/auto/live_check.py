@@ -108,13 +108,23 @@ def answer_line(opener, base, d, day=None):
     return [first, one_answer(opener, base, ANSWER_QS[ANSWER_AGAIN[0] if i != ANSWER_AGAIN[0] else ANSWER_AGAIN[1]], again=True)]
 
 
-def one_answer(opener, base, item, again=False):
+def fresh_line(opener, base, d, day=None):
+    """(site 2.34.4, decision 61) What a reader with a NEW question gets on the live site: one of our questions, asked so that no kept answer is given (the server
+    is told "publishing fresh": it writes now, keeps nothing and counts nothing), with how many official pages were in its store. From 1 to 3 December readers
+    asked 30 times and got nothing, and no check showed it: the check above is mostly given what was kept."""
+    if d.get("quick") is not True: return []
+    return [one_answer(opener, base, ANSWER_QS[((day if day is not None else time.gmtime().tm_wday) + 3) % len(ANSWER_QS)], fresh=True)]
+
+
+def one_answer(opener, base, item, again=False, fresh=False):
     q, names, words, off = item
-    head = "server: a short answer at once, for " + ("one more " if again else "") + "a question of ours (" + q + "): "
+    head = ("server: a short answer WRITTEN NOW, as for a reader's new question (" + q + "): ") if fresh else "server: a short answer at once, for " + ("one more " if again else "") + "a question of ours (" + q + "): "
     t0 = time.time()
-    try: j = ask(opener, base, "/api/answer", {"q": q, "names": names, "words": words, "off": [off]}, {"x-pharmakon-check": "publishing"})
+    try: j = ask(opener, base, "/api/answer", {"q": q, "names": names, "words": words, "off": [off]}, {"x-pharmakon-check": "publishing fresh" if fresh else "publishing"})
     except Exception as e: return head + "/api/answer did not answer (" + type(e).__name__ + ")"
     took, a = time.time() - t0, (j.get("a") if isinstance(j, dict) else None)
+    pg = j.get("pg") if isinstance(j, dict) and isinstance(j.get("pg"), list) and len(j["pg"]) == 3 else None      # (2.34.4) official pages: asked for, in the store, still being read
+    if fresh and pg: head += f"official pages: {pg[1]} of {pg[0]} there" + (f", {pg[2]} still being read" if pg[2] else "") + "; "
     if isinstance(a, dict) and isinstance(a.get("lines"), list) and a["lines"] and isinstance(a["lines"][0], dict):
         refs = [r for r in (a.get("refs") if isinstance(a.get("refs"), list) else []) if isinstance(r, dict)]
         pages = sum(1 for r in refs if r.get("k") == "page"); papers = len(refs) - pages
@@ -168,6 +178,7 @@ def lines(opener=urllib.request.urlopen, base=BASE, emit=None):
         s = sorted(times); out.append(f"server: {len(s)} questions nobody asked before: the middle one took {s[len(s) // 2]:.1f} s, three in four under {s[(len(s) * 3) // 4]:.1f} s, the slowest {s[-1]:.1f} s; {still} given without the most cited")
     out.append(starts)
     out.append(live_line(opener, base, d))
+    for fl in fresh_line(opener, base, d): out.append(fl)
     return out
 
 
@@ -211,6 +222,8 @@ def selftest():
     two = answer_line(lambda req, timeout=0: R({"ok": True, "none": "money"}), "https://x.test", {"quick": True}, day=0)
     assert len(two) == 2 and two[0].endswith("NOTHING WRITTEN in 0.0 s (money; the key's own limit, or this month's even share so far, is spent)") and "(what side effects does kratom have)" in two[1], two
     assert "(does cannabis cause cancer)" in answer_line(lambda req, timeout=0: R({"ok": True, "none": "gates"}), "https://x.test", {"quick": True}, day=4)[1]
+    sent.clear(); fr = fresh_line(lambda req, timeout=0: (sent.append(req.get_header("X-pharmakon-check")), R({"ok": True, "none": "sources", "more": 1, "pg": [1, 0, 1], "ms": 3100}))[1], "https://x.test", {"quick": True}, day=0)
+    assert fr == ["server: a short answer WRITTEN NOW, as for a reader's new question (is ketamine addictive): official pages: 0 of 1 there, 1 still being read; NOTHING WRITTEN in 0.0 s (sources)"] and sent == ["publishing fresh"] and fresh_line(an, "https://x.test", {}) == [], (fr, sent)
     printed = []; lines(an, "https://x.test", emit=printed.append); assert printed and printed[0].startswith("server: takes questions"), printed
     def down(req, timeout=0): raise urllib.error.URLError("no route")
     assert lines(down, "https://x.test") == ["server: /api/ask did not answer (URLError)"]

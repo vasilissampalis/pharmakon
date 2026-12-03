@@ -73,6 +73,10 @@ jobs:
         run: |
           git rm -q --ignore-unmatch data/auto/requests/tick-*.json || true
           python3 -I scripts/auto/tick.py plan || { echo "work=false" >> "$GITHUB_OUTPUT"; echo "deploy=false" >> "$GITHUB_OUTPUT"; echo "keep=true" >> "$GITHUB_OUTPUT"; echo "the look itself failed" > data/auto/tick-failed.txt; }
+      - name: The official pages, ready before a question
+        # (3 December 2026, decision 61) every look asks the site's own server to hold the next official pages of the list (scripts/auto/warm.py: addresses
+        # only; the server reads a page it does not hold, robots.txt first, and keeps it three weeks): a reader's question then finds its sources there at once
+        run: timeout 100 python3 -I scripts/auto/warm.py --max 18 || true
       - name: Remember the look
         if: steps.plan.outputs.keep == 'true'
         run: |
@@ -246,6 +250,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p data/auto/lane
+          timeout 120 python3 -I scripts/auto/warm.py --make || true   # (decision 61) the list of official pages the server is asked to hold follows the site's own list
           python3 -I - <<'PY'
           import os, re, pathlib
           src = pathlib.Path(os.environ["RUNNER_TEMP"]) / "auto.log"

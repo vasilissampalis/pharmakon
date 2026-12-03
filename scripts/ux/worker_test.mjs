@@ -1,6 +1,6 @@
 // worker_test.mjs: the question endpoint (site/worker/_worker.js) against a store kept in memory. usage: node scripts/ux/worker_test.mjs
 import worker, { readQuestion, liveForget } from "../../site/worker/_worker.js";
-const kv = () => { const m = new Map(); return { m, get: async (k, how) => { const v = m.get(k); return v == null ? null : how === "json" ? JSON.parse(v) : v; }, put: async (k, v) => { m.set(k, v); } }; };
+const kv = () => { const m = new Map(); return { m, get: async (k, how) => { const v = m.get(k); return v == null ? null : how === "json" ? JSON.parse(v) : v; }, put: async (k, v) => { m.set(k, v); }, delete: async k => { m.delete(k); } }; };
 let pass = 0, fail = 0; const ok = (name, cond, extra) => { if (cond) pass++; else { fail++; console.log("FAIL", name, extra || ""); } };
 const call = async (env, method, body, headers, path) => { const r = await worker.fetch(new Request("https://pharmakon.world" + (path || "/api/ask"), { method, headers: Object.assign({ "content-type": "application/json" }, headers || {}), body: body == null ? undefined : typeof body === "string" ? body : JSON.stringify(body) }), env); let j = null; try { j = await r.clone().json(); } catch (e) {} return { status: r.status, j, r }; };
 const assets = { fetch: async () => new Response("the page", { status: 200 }) };
@@ -567,6 +567,45 @@ ok("readQuestion keeps Greek", readQuestion({ q: "είναι ασφαλές το
   keyData = { limit: 3, usage_monthly: 0.1, limit_remaining: 2.9 };
   asked.length = 0; x = await post(env(), { q: "can gabapentin get you high", names: ["gabapentin"], words: ["psychoactive|high"], off: [] });
   ok("answer: a medicine with no official page on the list: the NHS's own pages about it are asked for, by its name, and nothing else is guessed", asked.filter(a => /^https:\/\/www\.nhs\.uk\/medicines\/gabapentin\/(?:about-gabapentin|side-effects-of-gabapentin|common-questions-about-gabapentin)\/$/.test(a[0])).length === 3 && asked.filter(a => !/openrouter|europepmc|nhs\.uk/.test(a[0])).length === 0, JSON.stringify(asked.map(a => a[0].slice(0, 90))));
+  // (2.34.4, decision 61) an official page is ready before the question: kept in the server's own store, read behind the reply where it is slow, asked for ahead
+  { const mk = () => { const m = new Map(); return { m, match: async u => (m.has(String(u)) ? new Response(m.get(String(u))) : undefined), put: async (u, r) => { m.set(String(u), await r.text()); }, delete: async u => m.delete(String(u)) }; };
+    const C1 = mk(), store1 = kv(), waits = [], ctx = { waitUntil: p => waits.push(p) }, FRANK = "https://www.talktofrank.com/drug/lsd";
+    const net = ms => async (u, o) => { const s = String(u); if (/europepmc/.test(s)) return new Response(JSON.stringify({ hitCount: 0, resultList: { result: [] } }), { status: 200 });
+      if (s === FRANK && ms) await new Promise(r => setTimeout(r, ms)); return FETCH(u, o); };
+    const send = async (env, body, path) => { const r = await worker.fetch(new Request("https://pharmakon.world" + (path || "/api/answer"), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }), env, ctx); return { status: r.status, j: await r.json() }; };
+    const models = () => asked.filter(a => /chat\/completions/.test(a[0])).length, QP = { q: "can lsd be addictive", names: ["lsd"], words: ["addictive"], off: [FRANK] };
+    writerOut = { sentences: [{ text: "No. There is no evidence that LSD is addictive.", p: 1, quote: "There is no evidence to suggest that LSD is addictive" }], complete: true }; checkerOut = { v: [{ i: 1, ok: true }], answers: true };
+    const slowEnv = { ASSETS: assetsQ, FETCH: net(900), CACHE: C1, OPENROUTER_API_KEY: "sk-test", QUESTIONS: store1 }, was = W.AN.SRC_MS; W.AN.SRC_MS = 700; asked.length = 0;
+    const y1 = await send(slowEnv, QP); W.AN.SRC_MS = was;
+    ok("pages: (2.34.4) one too slow for the reply: nothing is written and no model is asked, and the reply says more is coming", y1.j.none === "sources" && y1.j.more === 1 && models() === 0, JSON.stringify(y1.j));
+    await Promise.all(waits); waits.length = 0;
+    const opk = [...store1.m.keys()].filter(k => k.startsWith("op:"));
+    ok("pages: its reading is finished behind the reply, and kept in the server's own store (under a fingerprint of its address) and at the edge, with the day's count", opk.length === 1 && !/talktofrank|lsd/.test(opk[0]) && [...C1.m.keys()].some(k => /__answer-page/.test(k)) && [...store1.m.keys()].some(k => /^opn:\d{4}-\d\d-\d\d$/.test(k) && store1.m.get(k) === "1"), JSON.stringify([...store1.m.keys()]));
+    asked.length = 0; const y2 = await send(Object.assign({}, slowEnv, { FETCH: net(0) }), Object.assign({}, QP, { again: 1 }));
+    ok("pages: the page's next asking finds it there, and the answer is written (no model had been asked: there is something new to write from)", !!y2.j.a && models() === 2 && !asked.some(a => a[0] === FRANK), JSON.stringify(y2.j).slice(0, 300));
+    // another place of the network: an empty edge, the same store
+    asked.length = 0; const y3 = await send({ ASSETS: assetsQ, FETCH: net(0), CACHE: mk(), OPENROUTER_API_KEY: "sk-test", QUESTIONS: store1 }, Object.assign({}, QP, { q: "is lsd an addictive drug" }));
+    ok("pages: in another place of the network the store has the page: its site is not asked, and the answer is written at once", !!y3.j.a && !asked.some(a => /talktofrank/.test(a[0])), JSON.stringify(y3.j).slice(0, 200));
+    // a model asked once with these pages is not asked again by the page's later asking
+    asked.length = 0; const C4 = mk(), env4 = { ASSETS: assetsQ, FETCH: net(0), CACHE: C4, OPENROUTER_API_KEY: "sk-test", QUESTIONS: store1 };
+    checkerOut = { v: [{ i: 1, ok: false, why: "it says more" }], answers: true }; const y4 = await send(env4, Object.assign({}, QP, { q: "does lsd cause addiction" })), n4 = models(), y5 = await send(env4, Object.assign({}, QP, { q: "does lsd cause addiction", again: 1 }));
+    ok("pages: where a model was asked with these pages and nothing passed, the page's later asking asks no model again", !y4.j.a && n4 >= 2 && !y5.j.a && models() === n4, JSON.stringify([y4.j, y5.j, n4, models()]).slice(0, 300));
+    checkerOut = { v: [{ i: 1, ok: true }], answers: true };
+    // asked for ahead of any question
+    const store2 = kv(), C2 = mk(), warmEnv = { ASSETS: assetsQ, FETCH: net(0), CACHE: C2, QUESTIONS: store2 }; asked.length = 0;
+    const w1 = await send(warmEnv, { off: [FRANK, "https://evil.example/drug/lsd", "http://www.nhs.uk/x"] }, "/api/warm");
+    ok("warm: a drug's official pages are asked for ahead: nothing is waited for, only official bodies' own hosts are read, no model is asked", w1.j.ok === true && w1.j.pending === 1 && w1.j.had === 0 && models() === 0, JSON.stringify(w1.j));
+    await Promise.all(waits); waits.length = 0;
+    const w2 = await send(warmEnv, { off: [FRANK] }, "/api/warm");
+    ok("warm: then the page is in the store, and asking again reads nothing", w2.j.had === 1 && w2.j.pending === 0 && [...store2.m.keys()].filter(k => k.startsWith("op:")).length === 1 && !asked.some(a => /evil\.example/.test(a[0])) && asked.filter(a => a[0] === FRANK).length === 1, JSON.stringify([w2.j, asked.map(a => a[0])]).slice(0, 300));
+    // a robots.txt that refuses: nothing is kept, and a copy kept before is taken out
+    const refuse = async (u, o) => (/robots\.txt$/.test(String(u)) ? new Response("User-agent: *\nDisallow: /", { status: 200 }) : net(0)(u, o));
+    store2.m.forEach((v, k) => { if (k.startsWith("op:")) store2.m.set(k, JSON.stringify(Object.assign(JSON.parse(v), { at: 1 }))); });   // an old copy: read again behind the reply
+    const w3 = await send({ ASSETS: assetsQ, FETCH: refuse, CACHE: mk(), QUESTIONS: store2 }, { off: [FRANK] }, "/api/warm"); await Promise.all(waits); waits.length = 0;
+    ok("warm: a site whose robots.txt now refuses: the copy kept before is taken out of the store (a refusal is never gone around)", w3.j.had === 1 && [...store2.m.keys()].filter(k => k.startsWith("op:")).length === 0, JSON.stringify([...store2.m.keys()]));
+    const full = kv(); full.m.set("opn:" + new Date().toISOString().slice(0, 10), String(W.AN_PG.DAY));
+    await send({ ASSETS: assetsQ, FETCH: net(0), CACHE: mk(), QUESTIONS: full }, { off: [FRANK] }, "/api/warm"); await Promise.all(waits); waits.length = 0;
+    ok("warm: past the day's count of pages nothing more is written to the store (it holds readers' questions too)", [...full.m.keys()].filter(k => k.startsWith("op:")).length === 0); }
   x = await post(env(), Object.assign({}, Q, { q: "see http://x.example about lsd" })); ok("answer: a question with a link is refused, as everywhere", x.status === 422);
   // an answer once written is kept by a fingerprint of the question, and what was shown is kept for the editor: our sentences, never the question
   { const m = new Map(), age = new Map(), C = { m, age, match: async u => (m.has(String(u)) ? new Response(m.get(String(u))) : undefined), put: async (u, r) => { m.set(String(u), await r.text()); age.set(String(u), r.headers.get("cache-control")); }, delete: async u => m.delete(String(u)) };
@@ -606,7 +645,7 @@ ok("readQuestion keeps Greek", readQuestion({ q: "είναι ασφαλές το
       const now = cnt(), raw = store.m.get("am:" + day) || "";
       ok("answer: (2.32) each day's counts are kept: asked, given, given from the edge, why not, the time and the money; a question about amounts is counted as held, apart",
         was.asked >= 8 && was.answered >= 3 && was.kept >= 2 && was.none && was.none["held by the editor"] >= 1 && was.none["hold list"] === 1 && was.none.reader >= 1 && was.ms > 0 && was.ms_a > 0 && was.usd > 0 && now.held === (was.held || 0) + 1, JSON.stringify([was, now]));
-      ok("answer: (2.32) the counts hold no words of any question, and the publishing's own check is not among them", now.asked === was.asked && !/lsd|addictive|much/i.test(raw) && Object.keys(now).every(k => ["asked", "answered", "kept", "none", "ms", "ms_a", "usd", "held"].includes(k)), raw); }
+      ok("answer: (2.32) the counts hold no words of any question, and the publishing's own check is not among them", now.asked === was.asked && !/lsd|addictive|much/i.test(raw) && Object.keys(now).every(k => ["asked", "answered", "kept", "none", "ms", "ms_a", "usd", "held", "pga", "pgg", "pgl"].includes(k)), raw); }   // (2.34.4: pga, pgg, pgl: official pages asked for, there, still being read: numbers)
   }
   // (2.32.1) Cloudflare lets one request hold six connections at once and queues the rest. Europe PMC hangs (every asking stays out until it is stopped):
   // the searches still out are stopped when the answer goes on to its writer, so that the writer's call is not queued behind them until its time is up

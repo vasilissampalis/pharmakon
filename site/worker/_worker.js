@@ -1128,6 +1128,7 @@ async function anCount(env, ctx, o) {
       if (o.none) { m.none = m.none && typeof m.none === "object" ? m.none : {}; const w = String(o.none).slice(0, 24); m.none[w] = (m.none[w] || 0) + 1; }
       if (typeof o.ms === "number" && o.ms >= 0) { m.ms = (m.ms || 0) + Math.round(o.ms); if (o.a && !o.kept) m.ms_a = (m.ms_a || 0) + Math.round(o.ms); }
       if (o.usd > 0) m.usd = Math.round(((m.usd || 0) + o.usd) * 1e6) / 1e6;
+      if (Array.isArray(o.pg)) { m.pga = (m.pga || 0) + (+o.pg[0] || 0); m.pgg = (m.pgg || 0) + (+o.pg[1] || 0); m.pgl = (m.pgl || 0) + (+o.pg[2] || 0); }   // (2.34.4) official pages: asked for, there, still being read
     }
     await env.QUESTIONS.put(k, JSON.stringify(m), { expirationTtl: AN_COUNT_S });
   })().catch(() => {});
@@ -1153,22 +1154,74 @@ async function anMoney(env, cache) {
   } catch (e) { return { ok: false, why: "the key could not be asked about" }; }
 }
 // an official page, read at once: only a host of the list, only where its robots.txt allows a reader that gives its name; kept a day
-async function anPage(env, cache, address, left) {
+/* (2.34.4, decision 61; the senior author, 3 December 2026, 18:19: "this is too slow it takes fucking minutes to get a fucking response ... it should be as fast
+   as the ai in google") An official page is READY BEFORE THE QUESTION. Until now each page was read from its own site at the moment of the question, within the
+   2.6 seconds the sources have, and kept only at the one place of the network that read it: of the 30 questions readers asked from 1 to 3 December none was
+   answered at once, 15 of the 25 of 3 December for want of sources. Now: a page read once is kept in the server's own store, for every place, for three weeks
+   (AN_PG.KEPT_S), and read again behind a reply when it is older than five days; a page not kept is read within the time the answer has, and where that is not
+   enough the reading is FINISHED BEHIND THE REPLY and kept, and the reply says more is coming (pending), so that the page's next asking, seconds later, has it; a
+   page that could not be read is not asked for again for half an hour; one a robots.txt refuses is taken out of the store at once (a refusal is never gone
+   around). The page asks for a drug's pages while the reader is still typing (/api/warm), and the system asks for every drug's each day (scripts/auto/warm.py).
+   No gate changes and no model is asked anything else: the passages are the same pages', by the same reader (pageParts). At most AN_PG.DAY pages a day are
+   written to the store (it also holds the questions readers send). */
+export const AN_PG = { KEPT_S: 21 * 86400, FRESH_MS: 5 * 86400000, BEHIND_MS: 9000, NONE_S: 1800, DAY: 200 };
+async function anPageRead(env, u, cache) {   // robots.txt first, then the page: { title, parts }, { refused: 1 }, or null where it could not be read
+  const get = env.FETCH || fetch, opt = { headers: { "user-agent": AN.UA, accept: "text/html", "accept-language": "en" }, redirect: "follow" };
+  const within = (p, ms) => Promise.race([p, new Promise(res => setTimeout(() => res(null), ms))]);
+  // a host's robots.txt is kept a day at the edge (its status and text): one asking of it serves every page of the host that day, and halves a page's reading
+  const rk = "https://pharmakon.world/__answer-robots?h=" + encodeURIComponent(u.hostname); let rob = null;
+  if (cache) { try { const had = await cache.match(rk); if (had) rob = await had.json(); } catch (e) { rob = null; } }
+  if (!rob) { const rb = await within(get("https://" + u.hostname + "/robots.txt", opt), 3000); if (!rb || rb.status >= 500) return null;
+    rob = { s: rb.status, t: rb.status === 200 ? (await rb.text()).slice(0, 200000) : "" };
+    if (cache) { try { await cache.put(rk, new Response(JSON.stringify(rob), { headers: { "content-type": "application/json", "cache-control": "max-age=86400" } })); } catch (e) { /* asked again next time */ } } }
+  if (rob.s === 200 && !robotsAllows(rob.t, u.href, "pharmakon")) return { refused: 1 };                    // a refusal is never gone around
+  if (rob.s === 401 || rob.s === 403) return { refused: 1 };                                                // the site does not answer a reader like ours: not asked for its pages either
+  const r = await within(get(u.href, opt), AN_PG.BEHIND_MS); if (!r || r.status !== 200 || !/html/i.test(String(r.headers.get("content-type") || "html"))) return null;
+  const html = (await r.text()).slice(0, 900000), title = anText((/<title\b[^>]*>([\s\S]*?)<\/title\s*>/i.exec(html) || ["", ""])[1]).split(/\s[|–—-]\s/)[0].slice(0, 120), parts = pageParts(html);
+  return parts.length ? { title, parts } : null;
+}
+async function anPage(env, cache, address, left, ctx, ahead) {   // ahead: asked for before any question (/api/warm): nothing is waited for
   let u; try { u = new URL(address); } catch (e) { return null; }
   const body = AN_HOSTS[u.hostname]; if (!body || u.protocol !== "https:" || u.username || u.port || address.length > 300) return null;
-  const get = env.FETCH || fetch, note = "https://pharmakon.world/__answer-page?u=" + encodeURIComponent(u.href);
+  const note = "https://pharmakon.world/__answer-page?u=" + encodeURIComponent(u.href), kv = env.QUESTIONS && !env.TRIAL ? env.QUESTIONS : null;
+  const page = d => ({ u: u.href, chip: body[0], tier: body[1], title: d.title, parts: d.parts });
+  const behind = p => { const q = Promise.resolve(p).catch(() => null); try { if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(q); } catch (e) { /* no context: it runs on by itself */ } };
+  const edge = (d, s) => (cache ? cache.put(note, new Response(JSON.stringify(d), { headers: { "content-type": "application/json", "cache-control": "max-age=" + s } })).catch(() => null) : null);
   try {
-    if (cache) { const had = await cache.match(note); if (had) { const d = await had.json(); return d && d.parts ? { u: u.href, chip: body[0], tier: body[1], title: d.title, parts: d.parts } : null; } }
-    const opt = { headers: { "user-agent": AN.UA, accept: "text/html", "accept-language": "en" }, redirect: "follow" };
-    const within = (p, ms) => Promise.race([p, new Promise(res => setTimeout(() => res(null), ms))]);
-    const rb = await within(get("https://" + u.hostname + "/robots.txt", opt), Math.min(1500, left())); if (!rb || rb.status >= 500) return null;
-    if (rb.status === 200 && !robotsAllows(await rb.text(), u.href, "pharmakon")) return null;     // a refusal is never gone around
-    if (rb.status === 401 || rb.status === 403) return null;                                        // the site does not answer a reader like ours: not asked for its pages either
-    const r = await within(get(u.href, opt), Math.max(300, left())); if (!r || r.status !== 200 || !/html/i.test(String(r.headers.get("content-type") || "html"))) return null;
-    const html = (await r.text()).slice(0, 900000), title = anText((/<title\b[^>]*>([\s\S]*?)<\/title\s*>/i.exec(html) || ["", ""])[1]).split(/\s[|–—-]\s/)[0].slice(0, 120), parts = pageParts(html);
-    if (cache && parts.length) await cache.put(note, new Response(JSON.stringify({ title, parts }), { headers: { "content-type": "application/json", "cache-control": "max-age=86400" } }));
-    return parts.length ? { u: u.href, chip: body[0], tier: body[1], title, parts } : null;
+    const kkey = "op:" + await keyOf(u.href);
+    const store = async d => {   // the store's own count of the day's pages: it also holds readers' questions, and its writes a day are few
+      if (!kv) return; const dk = "opn:" + new Date().toISOString().slice(0, 10), n = +(await kv.get(dk)) || 0; if (n >= AN_PG.DAY) return;
+      await kv.put(kkey, JSON.stringify(d), { expirationTtl: AN_PG.KEPT_S }); await kv.put(dk, String(n + 1), { expirationTtl: 3 * 86400 }); };
+    const read = async () => {
+      const d = await anPageRead(env, u, cache);
+      if (d && d.refused) { await edge({ none: 1 }, 86400); if (kv) await kv.delete(kkey).catch(() => null); return null; }
+      if (!d) { await edge({ none: 1 }, AN_PG.NONE_S); return null; }
+      const keep = { title: d.title, parts: d.parts, at: Date.now() }; await edge(keep, 86400); await store(keep).catch(() => null); return keep; };
+    let d = null;
+    if (cache) { const had = await cache.match(note); if (had) d = await had.json(); }
+    if (d && d.none) return null;                                                          // tried a little while ago and not read
+    if (!(d && d.parts) && kv) { d = await kv.get(kkey, "json").catch(() => null); if (d && d.parts) behind(edge(d, 86400)); }
+    if (d && d.parts) { if (kv && (!d.at || Date.now() - d.at > AN_PG.FRESH_MS)) behind(read()); return page(d); }   // kept: used at once; an old copy is read again behind the reply
+    const p = read();
+    if (ahead) { behind(p); return { pending: 1 }; }
+    const got = await Promise.race([p, new Promise(res => setTimeout(() => res(undefined), Math.max(300, left())))]);
+    if (got === undefined) { behind(p); return { pending: 1 }; }                            // not in time for this reply: finished behind it, and kept for the next asking
+    return got ? page(got) : null;
   } catch (e) { return null; }
+}
+/* (2.34.4) /api/warm: the page asks for a drug's official pages while the reader is still typing, and the system for every drug's each day, so that they are in
+   the store when a question comes. The same addresses the answer would read (official bodies' own hosts only: AN_HOSTS), nothing of the reader, no model, nothing
+   waited for: { ok, had, pending }. */
+async function warm(request, url, env, ctx) {
+  if (request.method !== "POST") return json({ ok: false, error: "method" }, 405);
+  const origin = request.headers.get("origin");
+  if (origin) { let host = ""; try { host = new URL(origin).host; } catch (e) { host = ""; } if (host !== url.host) return json({ ok: false, error: "origin" }, 403); }
+  let body = null; try { const t = await request.text(); if (t.length > 3000) return json({ ok: false, error: "too long" }, 413); body = JSON.parse(t); } catch (e) { return json({ ok: false, error: "json" }, 400); }
+  const off = []; for (const a of (Array.isArray(body && body.off) ? body.off : []).slice(0, 8)) { let u = null; try { u = new URL(String(a)); } catch (e) { u = null; } if (u && u.protocol === "https:" && AN_HOSTS[u.hostname] && !off.includes(u.href)) off.push(u.href); }
+  if (!off.length) return json({ ok: true, had: 0, pending: 0 });
+  let cache = env.CACHE || null; if (!cache) { try { cache = (typeof caches !== "undefined" && caches.default) || null; } catch (e) { cache = null; } }
+  const got = await Promise.all(off.slice(0, AN.PAGES + 2).map(a => anPage(env, cache, a, () => 0, ctx, true)));
+  return json({ ok: true, had: got.filter(x => x && x.parts).length, pending: got.filter(x => x && x.pending).length });
 }
 export function readAnswer(body) {
   const rq = readQuestion(body); if (rq.error) return { error: rq.error };
@@ -1191,7 +1244,9 @@ async function answer(request, url, env, ctx) {
   try { const t = await request.text(); if (t.length > 4000) return json({ ok: false, error: "too long" }, 413); body = JSON.parse(t); } catch (e) { return json({ ok: false, error: "json" }, 400); }
   const r = readAnswer(body); if (r.error) return json({ ok: false, error: r.error }, 422);
   // (2.32) the publishing's own check (scripts/auto/live_check.py) says so in a header, and is not counted among the readers' askings
-  const check = request.headers.get("x-pharmakon-check") === "publishing", count = o => (check ? null : anCount(env, ctx, o));
+  // (2.34.4) "publishing fresh": the check asks for an answer WRITTEN NOW (no kept copy is given), and is told how many official pages were there and the time:
+  // so that every publishing shows what a reader with a new question gets on the live site (from 1 to 3 December: nothing, 30 times, and no check showed it)
+  const checkBy = String(request.headers.get("x-pharmakon-check") || ""), check = checkBy === "publishing" || checkBy === "publishing fresh", fresh = checkBy === "publishing fresh", count = o => (check ? null : anCount(env, ctx, o));
   if (r.held || r.noq) { await count({ held: 1 }); return json({ ok: true, none: "held" }); }
   if (r.tests) r.find = Object.assign({}, r.find, { noq: false });   // (the papers' summaries are read for it here, as for any question)
   const began = Date.now(), trial = !!env.TRIAL, notes = [], say = s => { if (trial) notes.push(s); };
@@ -1204,11 +1259,12 @@ async function answer(request, url, env, ctx) {
   const hk = cache && !trial ? AN_KEPT + await keyOf("an|" + AN_GEN + "|" + (env.AN_WRITER || AN.writer) + "|" + (env.AN_CHECKER || AN.checker) + "|" + r.q.toLowerCase() + "|" + r.find.names.join(",") + "|" + r.off.join(",") + (kind ? "|parts" : "") + (ckOn ? "|checked|" + r.c.join(",") : "")) : "";
   const keep = async (o, seconds) => { if (hk && seconds) { try { const w = later(cache.put(hk, new Response(JSON.stringify(o), { headers: { "content-type": "application/json", "cache-control": "max-age=" + seconds } }))); if (w) await w; } catch (e) { /* not kept: written anew next time */ } } return json(o); };
   // (2.32) every reply from here on is counted (anCount): given or not, why not, how long it took, what it cost
-  let spent = 0;
-  const fin = async (o, seconds) => { await count({ a: !!o.a, kept: !!o.kept, none: o.none, ms: Date.now() - began, usd: spent }); return seconds ? keep(o, seconds) : json(o); };
+  let spent = 0, pgc = null;   // pgc: (2.34.4) the official pages of this asking: asked for, there, still being read
+  const fin = async (o, seconds) => { await count(Object.assign({ a: !!o.a, kept: !!o.kept, none: o.none, ms: Date.now() - began, usd: spent }, pgc ? { pg: pgc } : {}));
+    if (check && pgc) o = Object.assign({}, o, { pg: pgc, ms: Date.now() - began }); return seconds && !fresh ? keep(o, seconds) : json(o); };
   const held = await anHeld(env, url); if (!held) return fin(Object.assign({ ok: true, none: "hold list" }, trial ? { why: "the editor's list of held answers could not be read" } : {}));
   // (a kept answer the editor has since held is not given; that nothing was given because the editor held an answer stands only while that answer is still held)
-  if (hk) { try { const had = await cache.match(hk); if (had) { const o = await had.json(); if (o && o.ok === true && !(o.a && held.has(o.a.fp)) && !(o.hfp && !held.has(o.hfp))) return fin(Object.assign(o, { kept: 1 })); } } catch (e) { /* no kept copy: written anew */ } }
+  if (hk && !fresh) { try { const had = await cache.match(hk); if (had) { const o = await had.json(); if (o && o.ok === true && !(o.a && held.has(o.a.fp)) && !(o.hfp && !held.has(o.hfp))) return fin(Object.assign(o, { kept: 1 })); } } catch (e) { /* no kept copy: written anew */ } }
   const money = await anMoney(env, cache); if (!money.ok) return fin(Object.assign({ ok: true, none: "money" }, trial || check ? { why: money.why } : {}));
   // 1. the sources, side by side: official pages about the drug and the summaries of the papers on the question
   // a medicine: the NHS's own pages about it, by its name ("about", "side effects", "common questions"). Asked for where the list gave fewer than two
@@ -1218,7 +1274,10 @@ async function answer(request, url, env, ctx) {
   const pstop = typeof AbortController === "function" ? new AbortController() : null;
   const papersP = findPapers(env, Object.assign({}, r.find, { ab: true }), 4, ctx, pstop ? pstop.signal : undefined).catch(() => null);
   const ckP = ckOn ? anCheckedData(env, url).catch(() => null) : null;
-  const pages = await Promise.all(r.off.slice(0, AN.PAGES + 2).map(a => anPage(env, cache, a, left)));
+  const pagesAll = await Promise.all(r.off.slice(0, AN.PAGES + 2).map(a => anPage(env, cache, a, left, ctx)));
+  // (2.34.4) pages: the ones read or kept; pending: the ones still being read behind this reply (kept for the page's next asking)
+  const pages = pagesAll.filter(x => x && x.parts), pending = pagesAll.filter(x => x && x.pending).length;
+  pgc = [Math.min(r.off.length, AN.PAGES + 2), pages.length, pending];
   const stems = [...new Set(r.find.groups.flat().flatMap(iaNearStems))], names = r.find.names.concat(r.find.also || []).flatMap(n => nameForms(n.split(" ")[0]));
   // (2.34.3) a phrase key word: its words in a row; or, in a passage of a page about the drug or a summary already found about the question, its last word
   // ("visual and auditory hallucinations" for "visual hallucinations": with the phrase alone, no passage of four official pages was chosen in instant-ans-0012)
@@ -1263,10 +1322,15 @@ async function answer(request, url, env, ctx) {
   cands.sort((a, b) => b.s - a.s); const use = cands.slice(0, AN.PASSAGES);
   say("sources: " + pages.filter(Boolean).length + " official page(s) of " + r.off.length + " asked for, " + ((found && found.papers) || []).length + " paper(s); " + use.length + " passage(s) chosen, in " + (Date.now() - began) + " ms");
   // the papers were not back in time (no reply, or searches still out and no paper among the passages): the page may ask again a little later (the search is kept by then)
-  const paperIn = use.some(x => refs[x.ri].k === "paper"), late = !found || (!!found.more && !paperIn), more = late ? { more: 1 } : {};
+  const paperIn = use.some(x => refs[x.ri].k === "paper"), late = !found || (!!found.more && !paperIn), more = late || pending ? { more: 1 } : {};   // (2.34.4) or an official page is still being read
   // (2.34, decision 59) asked again by the page because the papers were late, and no paper is among the passages now either: what is there was there the first time,
   // and was written from (or found wanting) then, so no model is asked again
-  if (r.again && !paperIn) return fin(Object.assign({ ok: true, none: late ? "papers not back" : "nothing new" }, more, trial ? { notes: notes.concat("asked again: no paper among the passages yet, so nothing new to write from") } : {}));
+  // (2.34.4) ... unless official pages have come in since a model was last asked (or none was asked: the first asking had no sources yet): then there IS
+  // something new to write from. What a model was last asked with is kept a quarter of an hour beside the question's own key (tried: how many pages)
+  const triedKey = hk ? hk.replace("__answer-kept/", "__answer-tried/") : "";
+  let tried = triedKey ? null : { p: pages.length };
+  if (triedKey && r.again) { try { const had = await cache.match(triedKey); if (had) tried = await had.json(); } catch (e) { tried = null; } }
+  if (r.again && !paperIn && tried && pages.length <= (+tried.p || 0)) return fin(Object.assign({ ok: true, none: late ? "papers not back" : "nothing new" }, more, trial ? { notes: notes.concat("asked again: no paper among the passages yet, so nothing new to write from") } : {}));
   // (2.34, decision 59; the senior author, 1 December 2026, 22:54: "no tokens at all should be wasted on a non answered question") no model is asked where code
   // finds that no passage can answer: every passage is a paper's summary (an official page's passage was chosen by the question's words or by a heading of what
   // it asks: "show up in a urine sample" under "How long does LSD last" answers a question searched as "excretion"), and none holds a key word of the question.
@@ -1299,6 +1363,7 @@ async function answer(request, url, env, ctx) {
     return { good, drafts, w };
   };
   if (pstop) pstop.abort();   // (2.32.1) what is still out at Europe PMC is stopped now: its connections are the writer's (findPapers, stop)
+  if (triedKey) { try { const w = later(cache.put(triedKey, new Response(JSON.stringify({ p: pages.length }), { headers: { "content-type": "application/json", "cache-control": "max-age=900" } }))); if (w) await w; } catch (e) { /* not kept */ } }
   let at = await attempt(""), tries = 1;
   if (at.none && !at.error && (AN_TRY2.on || env.AN_TRY2 === "1") && at.none !== "nothing written" && (at.fell || []).length + (at.none === "not the question" ? 1 : 0) > 0 && Date.now() - began < AN.REPAIR_BY) {
     const fix = (at.fell.length ? "These sentences were refused: " + at.fell.slice(0, 3).map(([t, why]) => "“" + t + "” (" + why + ")").join("; ") + ". " : "") + (at.none === "not the question" ? "Your first sentence did not answer the QUESTION itself. " : "") +
@@ -1337,6 +1402,7 @@ export default {
     const url = new URL(request.url), at = url.pathname.replace(/\/+$/, "");   // "/api/ask/" is "/api/ask"
     if (at === "/api/find") return find(request, url, env, ctx);
     if (at === "/api/asked") return asked(request, url, env);
+    if (at === "/api/warm") return warm(request, url, env, ctx);       // (2.34.4) a drug's official pages, asked for ahead of the question
     if (at === "/api/answer") return answer(request, url, env, ctx);   // (2.30) an answer written at once, only where the senior author gave this server a key for it; without the key: {"off": true}, as since 2.20
     if (at !== "/api/ask" && at !== "/api/want") return url.pathname.startsWith("/api/") ? json({ ok: false, error: "not found" }, 404) : env.ASSETS.fetch(request);
     const store = env.QUESTIONS;

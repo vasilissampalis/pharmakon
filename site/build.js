@@ -645,6 +645,9 @@ const OFFICIAL = (() => {
   const n = Object.keys(by).length; if (n) console.log("official pages: " + n + " drugs and started pages have pages of " + Object.keys(src).length + " official bodies to link to (" + Object.values(by).reduce((a, r) => a + r.length, 0) + " pages)");
   return n ? { made: idx.made || "", src, by } : null;
 })();
+// (2.34.4, decision 61) "node site/build.js --official FILE" writes only this list (addresses and titles) and stops: scripts/auto/warm.py asks the site's server
+// to have each drug's official pages ready before a question comes
+if (process.argv[2] === "--official") { fs.writeFileSync(process.argv[3], JSON.stringify(OFFICIAL || { by: {} })); process.exit(0); }
 /* AUTO_QUICK (2.31, 29 November 2026; docs/AUTOMATION.md, decision 52): a short answer written AHEAD for a question on our list that has no answer shown.
    It is the answer of decision 50 (site/worker/_worker.js, answer: official pages and the summaries of reviews and trials; one model writes, code gates
    every sentence, a model of another family reads), made for OUR wording of the question on GitHub's machines (scripts/auto/instant_trial.mjs, "ahead";
