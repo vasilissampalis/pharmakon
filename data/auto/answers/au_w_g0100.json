@@ -15,36 +15,44 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-24",
+  "on": "2026-12-03",
   "models": {
-   "reader": "groq:openai/gpt-oss-20b",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "gemini:gemini-3.5-flash-lite",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.1-flash-lite",
-   "team": "team Z",
-   "reader_2": "gemini:gemini-3.1-flash-lite",
-   "writer_2": "groq:qwen/qwen3.8-27b",
-   "also1_else": "gemini:gemma-4-31b-it",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team H",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "45359744082",
-  "read_seconds": 100,
+  "run": "47154869538",
+  "read_by": {
+   "llama-4-scout-17b-16e-instruct": 2,
+   "gemini-3.5-flash-lite": 2
+  },
+  "read_seconds": 30,
   "from": {
-   "papers": 1,
-   "summaries": 0,
+   "papers": 2,
+   "summaries": 2,
    "official": 0
   },
-  "neurons": 0.0,
-  "seconds": 100
+  "neurons": 162.9,
+  "seconds": 334
  },
- "status": "none",
- "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
+ "status": "published",
+ "why": "passed every gate",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-20b read from there",
-  "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "2 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 1 case report(s) (which do not count), 0 official page(s), 0 paper(s) read in summary only"
+  "read": "9 findings kept from 4 sources (2 papers read in full, 0 official pages, 2 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 1 single studies in people, 1 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 2 paper(s) read in summary only (the ones the answer rests on)",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how1: it repeats 11 words of the short answer (“they may also see or hear things that are”): each line of How adds something the s)",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 5 of 5; gemini-3.6-flash could not be asked: gemini could not be reached: The read operation timed out; gemini-3-flash-preview accepted 4 of 5",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.05, but 0.80, how2 0.88, how3 0.25, how4 0.09",
+  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash; 1 How-do-we-know line(s) dropped; it also found that the short answer answers the question and that the But is about that answer",
+  "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
   {
@@ -81,10 +89,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-24",
+     "verified_on": "2026-12-03",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-24"
+      "checked_on": "2026-12-03"
      }
     },
     "volume": "32",
@@ -101,32 +109,383 @@
    "people": false,
    "near": 0.703,
    "money": [],
-   "design": null,
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "We wish to report a postoperative case of bilateral knee replacement who presented with carisoprodol (Soma) withdrawal resembling NMS that was a diagnostic dilemma.",
+    "text": "case report"
+   },
    "findings": [
     {
      "passage": 7,
      "where": "Discussion",
-     "quote": "The typical meprobamate withdrawal syndrome may involve various degrees of insomnia, vomiting, tremors, muscle twitching, overt anxiety, anorexia, ataxia, and bizarre behavior.",
-     "text": "Typical meprobamate withdrawal includes insomnia, vomiting, tremors, muscle twitching, overt anxiety, anorexia, ataxia, and bizarre behavior.",
+     "quote": "The rebound leads to symptoms ranging from anxiety, jitteriness to delirium, depending on the severity of withdrawal and degree of neuronal hyperactivity. The typical meprobamate withdrawal syndrome may involve various degrees of insomnia, vomiting, tremors, muscle twitching, overt anxiety, anorexia, ataxia, and bizarre behavior.",
+     "text": "Carisoprodol withdrawal symptoms range from anxiety, jitteriness, and delirium to insomnia, vomiting, tremors, muscle twitching, anxiety, anorexia, ataxia, and bizarre behavior.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 7,
+     "passage": 6,
      "where": "Discussion",
-     "quote": "He had insomnia, delirium, hallucinations, and cold sweating after 48 h of drug cessation with associated features like fever, rigidity, myoclonus, and high CPK levels.",
-     "text": "In this patient, 48 hours after stopping carisoprodol, insomnia, delirium, hallucinations, cold sweating, fever, rigidity, myoclonus, and high CPK levels were observed.",
+     "quote": "Half-life of carisoprodol and pharmacologically active metabolite, meprobamate is 2-3 h and 11 h, respectively, but may increase to 48 h with chronic use.",
+     "text": "The half-life of carisoprodol is 2-3 hours and its active metabolite meprobamate is 11 hours, but may increase to 48 hours with chronic use.",
      "id": "F2",
      "second_hand": ""
     }
    ],
    "limits": [],
    "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "calvo_2022",
+    "type": "article-journal",
+    "title": "Carisoprodol single and multiple dose PK-PD. part II: Pharmacodynamics evaluation method for central muscle relaxants. double-blind placebo-controlled clinical trial in healthy volunteers",
+    "author": [
+     {
+      "family": "Calvo",
+      "given": "Aitana"
+     },
+     {
+      "family": "González-Hidalgo",
+      "given": "Mercedes"
+     },
+     {
+      "family": "Terleira",
+      "given": "Ana"
+     },
+     {
+      "family": "Fernández",
+      "given": "Nieves"
+     },
+     {
+      "family": "Portolés",
+      "given": "Antonio"
+     }
+    ],
+    "container-title": "Journal of Clinical Medicine",
+    "issued": {
+     "date-parts": [
+      [
+       2022
+      ]
+     ]
+    },
+    "DOI": "10.3390/jcm11041141",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-03",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-03"
+     }
+    },
+    "volume": "11",
+    "issue": "4",
+    "number": "1141",
+    "PMCID": "PMC8876044"
+   },
+   "doi": "10.3390/jcm11041141",
+   "pmcid": "PMC8876044",
+   "title": "Carisoprodol Single and Multiple Dose PK-PD. Part II: Pharmacodynamics Evaluation Method for Central Muscle Relaxants. Double-Blind Placebo-Controlled Clinical Trial in Healthy Volunteers",
+   "year": 2022,
+   "journal": "Journal of clinical medicine",
+   "kind": "other",
+   "people": true,
+   "near": 0.603,
+   "money": [
+    "Study was funded by Laboratorios Belmac. The APC costs of the publication are paid by the Research Foundation of Hospital Clínico San Carlos.",
+    "N.F.: employee of Belmac Laboratories. Other authors declare no conflicts of interest."
+   ],
+   "design": null,
+   "findings": [
+    {
+     "passage": 5,
+     "where": "1. Introduction",
+     "quote": "The typical withdrawal symptoms are similar to those of barbiturates, which include anxiety, tremor, insomnia, jittering, muscle twitching, and hallucinations.",
+     "text": "The typical withdrawal symptoms are similar to those of barbiturates, which include anxiety, tremor, insomnia, jittering, muscle twitching, and hallucinations.",
+     "id": "F3",
+     "second_hand": "(the paper's introduction, where it tells what is known from earlier work)"
+    },
+    {
+     "passage": 5,
+     "where": "1. Introduction",
+     "quote": "Symptoms have been reported 24 to 48 h after drug withdrawal and have reached its zenith 3 to 4 days later.",
+     "text": "Symptoms have been reported 24 to 48 h after drug withdrawal and have reached its zenith 3 to 4 days later.",
+     "id": "F4",
+     "second_hand": "(the paper's introduction, where it tells what is known from earlier work)"
+    },
+    {
+     "passage": 5,
+     "where": "1. Introduction",
+     "quote": "Reports on abuse of carisoprodol, usually in patients with a previous history of drug abuse, have been reported, usually in patients with long-term treatments (over 3 months).",
+     "text": "Reports on abuse of carisoprodol, usually in patients with a previous history of drug abuse, have been reported, usually in patients with long-term treatments (over 3 months).",
+     "id": "F5",
+     "second_hand": "(the paper's introduction, where it tells what is known from earlier work)"
+    }
+   ],
+   "limits": [
+    {
+     "passage": 50,
+     "where": "5. Discussion",
+     "quote": "It should be noted, too, that the controlled conditions of a clinical trial are not representative of those situations in which conducts of dependence are prone to occur.",
+     "text": "The controlled conditions of a clinical trial are not representative of those situations in which conducts of dependence are prone to occur.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
+   "tag": "B"
+  },
+  {
+   "read": "summary",
+   "ref": {
+    "id": "reeves_2010",
+    "type": "article-journal",
+    "title": "Carisoprodol: Abuse potential and withdrawal syndrome",
+    "author": [
+     {
+      "family": "Reeves",
+      "given": "Roy"
+     },
+     {
+      "family": "Burke",
+      "given": "Randy"
+     }
+    ],
+    "container-title": "Current Drug Abuse Reviewse",
+    "issued": {
+     "date-parts": [
+      [
+       2010
+      ]
+     ]
+    },
+    "DOI": "10.2174/1874473711003010033",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-03",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-03"
+     }
+    },
+    "volume": "3",
+    "issue": "1",
+    "page": "33-38"
+   },
+   "doi": "10.2174/1874473711003010033",
+   "title": "Carisoprodol: abuse potential and withdrawal syndrome",
+   "year": 2010,
+   "journal": "Current drug abuse reviews",
+   "kind": "review",
+   "people": true,
+   "near": 0.836,
+   "money": [],
+   "design": {
+    "passage": 3,
+    "where": "Summary",
+    "quote": "This article will discuss the abuse potential of carisoprodol and the associated withdrawal syndrome, and consider implications for future use of the drug.",
+    "text": "a review of carisoprodol abuse potential and withdrawal syndrome"
+   },
+   "findings": [
+    {
+     "passage": 2,
+     "where": "Summary",
+     "quote": "Clinicians have begun to see a withdrawal syndrome consisting of insomnia, vomiting, tremors, muscle twitching, anxiety, and ataxia in patients who abruptly cease intake of large doses of carisoprodol.",
+     "text": "Patients who abruptly cease intake of large doses of carisoprodol may experience a withdrawal syndrome consisting of insomnia, vomiting, tremors, muscle twitching, anxiety, and ataxia.",
+     "id": "F6",
+     "second_hand": ""
+    },
+    {
+     "passage": 2,
+     "where": "Summary",
+     "quote": "Hallucinations and delusions may also occur.",
+     "text": "Hallucinations and delusions may also occur during withdrawal.",
+     "id": "F7",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "C"
+  },
+  {
+   "read": "summary",
+   "ref": {
+    "id": "reeves_2012",
+    "type": "article-journal",
+    "title": "Carisoprodol: Update on abuse potential and legal status",
+    "author": [
+     {
+      "family": "Reeves",
+      "given": "Roy R."
+     },
+     {
+      "family": "Burke",
+      "given": "Randy S."
+     },
+     {
+      "family": "Kose",
+      "given": "Samet"
+     }
+    ],
+    "container-title": "Southern Medical Journal",
+    "issued": {
+     "date-parts": [
+      [
+       2012
+      ]
+     ]
+    },
+    "DOI": "10.1097/smj.0b013e31826f5310",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-03",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-03"
+     }
+    },
+    "volume": "105",
+    "issue": "11",
+    "page": "619-623"
+   },
+   "doi": "10.1097/smj.0b013e31826f5310",
+   "title": "Carisoprodol: update on abuse potential and legal status",
+   "year": 2012,
+   "journal": "Southern medical journal",
+   "kind": "review",
+   "people": true,
+   "near": 0.775,
+   "money": [],
+   "design": null,
+   "findings": [
+    {
+     "passage": 1,
+     "where": "Summary",
+     "quote": "A withdrawal syndrome occurs in some patients who abruptly cease carisoprodol intake.",
+     "text": "A withdrawal syndrome occurs in some patients who abruptly cease carisoprodol intake.",
+     "id": "F8",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "Summary",
+     "quote": "The symptoms of this syndrome are similar to those seen with meprobamate withdrawal",
+     "text": "The symptoms of this withdrawal syndrome are similar to those seen with meprobamate withdrawal.",
+     "id": "F9",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "D"
   }
  ],
- "parts": [],
+ "parts": [
+  {
+   "part": "short",
+   "text": "People who stop taking large doses of carisoprodol may feel anxious, tremble, twitch, vomit, and have trouble walking. They may also see or hear things that are not there.",
+   "uses": [
+    "F6",
+    "F1"
+   ],
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "reeves_2010",
+     "where": "Summary",
+     "quote": "Clinicians have begun to see a withdrawal syndrome consisting of insomnia, vomiting, tremors, muscle twitching, anxiety, and ataxia in patients who abruptly cease intake of large doses of carisoprodol.",
+     "sha": "2534b2d62f50c780"
+    },
+    {
+     "label": "F1",
+     "ref": "paul_2016",
+     "where": "Discussion",
+     "quote": "The rebound leads to symptoms ranging from anxiety, jitteriness to delirium, depending on the severity of withdrawal and degree of neuronal hyperactivity. The typical meprobamate withdrawal syndrome may involve various degrees of insomnia, vomiting, tremors, muscle twitching, overt anxiety, anorexia, ataxia, and bizarre behavior.",
+     "sha": "0478ccfec720e5fd"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "Withdrawal happens in some people who stop taking carisoprodol suddenly, not everyone.",
+   "uses": [
+    "F8"
+   ],
+   "rests_on": [
+    {
+     "label": "F8",
+     "ref": "reeves_2012",
+     "where": "Summary",
+     "quote": "A withdrawal syndrome occurs in some patients who abruptly cease carisoprodol intake.",
+     "sha": "485964b0a5630d42"
+    }
+   ]
+  },
+  {
+   "part": "how2",
+   "text": "Some people who stop carisoprodol suddenly get withdrawal symptoms. These symptoms are similar to those seen when people stop meprobamate.",
+   "uses": [
+    "F8",
+    "F9"
+   ],
+   "rests_on": [
+    {
+     "label": "F8",
+     "ref": "reeves_2012",
+     "where": "Summary",
+     "quote": "A withdrawal syndrome occurs in some patients who abruptly cease carisoprodol intake.",
+     "sha": "485964b0a5630d42"
+    },
+    {
+     "label": "F9",
+     "ref": "reeves_2012",
+     "where": "Summary",
+     "quote": "The symptoms of this syndrome are similar to those seen with meprobamate withdrawal",
+     "sha": "485964b0a5630d42"
+    }
+   ],
+   "quote": "A withdrawal syndrome occurs in some patients who abruptly cease carisoprodol intake",
+   "quote_ref": "reeves_2012"
+  },
+  {
+   "part": "how4",
+   "text": "Earlier work found symptoms like anxiety, shaking, and hallucinations. Symptoms started 24 to 48 hours after stopping and peaked 3 to 4 days later.",
+   "uses": [
+    "F3",
+    "F4"
+   ],
+   "rests_on": [
+    {
+     "label": "F3",
+     "ref": "calvo_2022",
+     "where": "1. Introduction",
+     "quote": "The typical withdrawal symptoms are similar to those of barbiturates, which include anxiety, tremor, insomnia, jittering, muscle twitching, and hallucinations.",
+     "sha": "6b2edda5d2865119"
+    },
+    {
+     "label": "F4",
+     "ref": "calvo_2022",
+     "where": "1. Introduction",
+     "quote": "Symptoms have been reported 24 to 48 h after drug withdrawal and have reached its zenith 3 to 4 days later.",
+     "sha": "6b2edda5d2865119"
+    }
+   ],
+   "quote": "which include anxiety, tremor, insomnia, jittering, muscle twitching, and hallucinations",
+   "quote_ref": "calvo_2022"
+  }
+ ],
  "complete": false,
- "missing": "",
+ "missing": "2 paper(s) could be read in summary only",
  "wanted": [
   {
    "doi": "10.2174/1874473711003010033",
@@ -151,7 +510,16 @@
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-24",
+   "lane": 19,
+   "status": "none",
+   "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "Carisoprodol withdrawal syndrome resembling neuroleptic malignant syndrome: Diagnostic dilemma",
@@ -161,27 +529,21 @@
    "kept": 2,
    "thrown": [
     {
-     "kind": "text",
-     "text": "Case report of a single patient",
-     "quote": "A 57-year-old chronic alcoholic, diabetic, hypertensive, hypothyroid male was admitted to a tertiary hospital for bilateral knee replacement.",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
      "kind": "finding",
-     "text": "Withdrawal after stopping 700-2100 mg/day of carisoprodol for 9 months can precipitate neuroleptic malignant syndrome.",
-     "quote": "Withdrawal symptoms have occurred when intake of 700-2100 mg/day of carisoprodol was suddenly stopped after 9 months.",
+     "text": "A person consuming 2100 mg of carisoprodol daily for 10 years had insomnia, delirium, hallucinations, and cold sweating 48 hours after stopping, with associated fever, rigidity, myoclonus, and high CP",
+     "quote": "Our patient was consuming 2100 mg daily for the last 10 years. He had insomnia, delirium, hallucinations, and cold sweating after 48 h of drug cessation with associated features like fever, rigidity, ",
      "why": "it holds an amount or a time between uses"
     },
     {
      "kind": "limit",
-     "text": "The findings are based on only five case reports, limiting generalizability.",
+     "text": "The analysis is based on only a few case reports, specifically five, which may limit generalizability.",
      "quote": "To the best of our knowledge, there are only five case reports reported till date.",
      "why": "the sentence is not carried by its quote and passage"
     },
     {
      "kind": "limit",
-     "text": "The treatment approach used baclofen due to lack of dantrolene, which may affect the applicability of the findings to settings where dantrolene is available.",
-     "quote": "As dantrolene was not readily available baclofen was used for controlling muscular rigidity.",
+     "text": "The case report describes a single instance where cessation of carisoprodol led to symptoms resembling NMS, and it is not clear if this applies to all cases.",
+     "quote": "However, in our patient, it was the cessation of Soma abuse which led to NMS as the symptoms appeared prior to administration of haloperidol.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -191,12 +553,179 @@
    "read": "full",
    "kind": "other",
    "at": "10.3390/jcm11041141",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "A double-blind, placebo-controlled, randomized clinical trial evaluating carisoprodol in 13 healthy volunteers",
+     "quote": "A double-blinded, placebo-controlled, randomized clinical trial was designed to evaluate the pharmacokinetics–pharmacodynamics (PKPD) of CMR after single (350 mg), double (700 mg), and multiple doses ",
+     "why": "a number of the sentence is not in its quote"
+    }
+   ]
+  },
+  {
+   "title": "Carisoprodol: abuse potential and withdrawal syndrome",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.2174/1874473711003010033",
+   "kept": 2,
+   "thrown": []
+  },
+  {
+   "title": "Carisoprodol: update on abuse potential and legal status",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.1097/smj.0b013e31826f5310",
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "update on abuse potential and legal status",
+     "quote": "Carisoprodol: update on abuse potential and legal status",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   }
  ],
- "soft": "a source could not be fetched",
+ "plan": {
+  "short": [
+   "F6",
+   "F1"
+  ],
+  "direct": "",
+  "but": [
+   "F8"
+  ],
+  "how": [
+   [
+    "F6",
+    "F7"
+   ],
+   [
+    "F8",
+    "F9"
+   ],
+   [
+    "F1"
+   ],
+   [
+    "F3",
+    "F4"
+   ]
+  ],
+  "unanswered": "how frequently withdrawal occurs"
+ },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how1",
+   "text": "People who stop large doses may have trouble sleeping, vomit, tremble, twitch, feel anxious, and walk unsteadily. They may also see or hear things that are not there.",
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "reeves_2010",
+     "where": "Summary",
+     "quote": "Clinicians have begun to see a withdrawal syndrome consisting of insomnia, vomiting, tremors, muscle twitching, anxiety, and ataxia in patients who abruptly cease intake of large doses of carisoprodol.",
+     "sha": "2534b2d62f50c780"
+    },
+    {
+     "label": "F7",
+     "ref": "reeves_2010",
+     "where": "Summary",
+     "quote": "Hallucinations and delusions may also occur.",
+     "sha": "2534b2d62f50c780"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 11 words of the short answer (“they may also see or hear things that are”): each line of How adds something the short"
+  },
+  {
+   "try": 1,
+   "part": "how3",
+   "text": "In one reported case, withdrawal caused confusion, shaking, and strange behavior. Symptoms ranged from anxiety to delirium depending on how severe the withdrawal was.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "paul_2016",
+     "where": "Discussion",
+     "quote": "The rebound leads to symptoms ranging from anxiety, jitteriness to delirium, depending on the severity of withdrawal and degree of neuronal hyperactivity. The typical meprobamate withdrawal syndrome may involve various degrees of insomnia, vomiting, tremors, muscle twitching, overt anxiety, anorexia, ataxia, and bizarre behavior.",
+     "sha": "0478ccfec720e5fd"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The sentence mentions \"confusion\" and \"shaking\" which are not explicitly stated in the passage; the passage describes anxiety, jitteriness, delirium, and bizarre behavior but does not use those exact terms."
+  }
+ ],
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    true,
+    ""
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how2": [
+    true,
+    ""
+   ],
+   "how3": [
+    true,
+    ""
+   ],
+   "how4": [
+    true,
+    ""
+   ]
+  },
+  "gemini:gemini-3.6-flash": "could not be asked: gemini could not be reached: The read operation timed out",
+  "gemini:gemini-3-flash-preview": {
+   "short": [
+    true,
+    ""
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how2": [
+    true,
+    ""
+   ],
+   "how3": [
+    false,
+    "The passage does not state that the specific patient in the case report had shaking or strange behavior; it lists tremors and bizarre behavior as typical symptoms of meprobamate withdrawal, but the patient in the case report is described as"
+   ],
+   "how4": [
+    true,
+    ""
+   ]
+  }
+ },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.0502,
+   "but": 0.7984,
+   "how2": 0.8782,
+   "how3": 0.2494,
+   "how4": 0.0868
+  },
+  "scores_quotes_alone": {
+   "short": 0.0189,
+   "but": 0.4446,
+   "how2": 0.363,
+   "how3": 0.1728,
+   "how4": 0.1494
+  }
+ },
+ "with_checked": {
+  "differs": [],
+  "same": []
+ },
  "place": {
   "home": "new:Carisoprodol",
   "also": [],
