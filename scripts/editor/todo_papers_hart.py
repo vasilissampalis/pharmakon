@@ -4,7 +4,7 @@ question in our wording, the start of the title) with Crossref's records (data/a
 scripts/auto/papers.py lookup). A row is shown only where Crossref has the DOI AND its title starts as the table says (a DOI that belongs to another
 paper is not shown). The rows join the other groups of the list (papers.json) as group H, first.
     python3 -I scripts/editor/todo_papers_hart.py PAPERS_JSON [OUT_DIR]      (writes PAPERS_JSON again, and OUT_DIR/papers.json where given)"""
-import glob, json, pathlib, re, sys, unicodedata
+import glob, html, json, pathlib, re, sys, unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 TSV = ROOT / "data/verification/papers-2026-12-03/hart.tsv"
@@ -24,9 +24,10 @@ def main(argv):
         k, doi, folder, q, t = line.rstrip("\n").split("\t")
         r = res.get(doi.lower())
         title = flat(((r or {}).get("crossref") or {}).get("title") or "")
-        if not r or not title.startswith(flat(t)): waiting.append(f"{k} {doi}: " + ("no Crossref record yet" if not r else "Crossref's title is another paper's: " + title[:70])); continue
+        bare = lambda x: re.sub(r"[^a-z0-9]+", "", flat(html.unescape(re.sub(r"<[^>]+>", "", x))))   # (Crossref's own markup and entities: "<i>N,N</i>", "&amp;")
+        if not r or not bare(title).startswith(bare(t)): waiting.append(f"{k} {doi}: " + ("no Crossref record yet" if not r else "Crossref's title is another paper's: " + title[:70])); continue
         file = re.sub(r"[^A-Za-z0-9]+", "_", f"{r['id']}_{doi.split('/')[-1]}")[:80] + ".pdf"
-        apa = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", r["apa"])).strip()   # (Crossref's own markup in a title: "5-HT<sub>2A</sub>")
+        apa = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", r["apa"]))).strip()   # (Crossref's own markup in a title: "5-HT<sub>2A</sub>")
         rows.append(dict({"g": "H", "k": int(k), "dir": folder, "doi": doi, "apa": apa, "file": file, "n": 1, "q": [q]}, **({"new": 1} if folder not in SUBS and folder != "General" else {})))
     rows.sort(key=lambda x: x["k"])
     p = pathlib.Path(argv[0]); old = [x for x in json.load(open(p, encoding="utf-8")) if x.get("g") != "H"]
