@@ -17,39 +17,129 @@
   "nitrous-oxide"
  ],
  "made": {
-  "on": "2026-11-27",
+  "on": "2026-12-03",
   "models": {
-   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader": "gemini:gemini-3.5-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3-flash-preview",
-   "team": "team H2",
-   "reader_2": "groq:openai/gpt-oss-20b",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "@cf/openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3-flash-preview",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
    "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also1_else": "gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "also2_else": "gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "45915612783",
-  "read_seconds": 19,
+  "run": "47180112723",
+  "read_by": {
+   "gemini-3.5-flash-lite": 8,
+   "gpt-oss-20b": 4
+  },
+  "read_seconds": 100,
   "from": {
-   "papers": 0,
+   "papers": 1,
    "summaries": 0,
    "official": 1
   },
-  "neurons": 440.0,
-  "seconds": 51
+  "neurons": 76.2,
+  "seconds": 173
  },
  "status": "none",
- "why": "after the second reader's check the answer rests on too few sources",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (the word it opens with (“Yes”) is not the answer the passages bear out: The passage only says people may develop tolerance, not that they definitely do, so the opening word “Yes” overstates the evidence.); but (The passage does not mention occasional use or state that it is unknown whether tolerance develops with occasional use.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "read": "8 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 7 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
-  "panel": "further readers, each of which must accept every sentence too: gemini-3-flash-preview accepted 3 of 4",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.07, but 0.92, how1 0.28, how2 0.44",
-  "check": "every sentence kept was accepted by the second reader (openrouter:openai/gpt-6-luna) and by gemini:gemini-3-flash-preview; 1 How-do-we-know line(s) dropped; it also found that the short answer answers the question and that the But is about that answer",
-  "rules": "nothing against it"
+  "time": "2 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
+  "read": "3 findings kept from 2 sources (1 papers read in full, 1 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
+  "rules": "broken at try 3: how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; short: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.72, but 0.06, how1 0.93",
+  "check": "not accepted at try 2: a second reader did not accept short (the word it opens with (“Yes”) is not the answer the passages bear out: The passage only says people may develop tolerance, not that they definitely do, so the opening word “Yes” overstates the evidence.); but (The passage does not mention occasional use or state that it is unknown whether tolerance develops with occasional use.). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
  },
  "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "brunt_2025",
+    "type": "article-journal",
+    "title": "Rare but relevant: Nitrous oxide and peripheral neurotoxicity, what do we know?",
+    "author": [
+     {
+      "family": "Brunt",
+      "given": "Tibor M."
+     },
+     {
+      "family": "van den Brink",
+      "given": "Wim"
+     },
+     {
+      "family": "van Amsterdam",
+      "given": "Jan"
+     }
+    ],
+    "container-title": "Addiction",
+    "issued": {
+     "date-parts": [
+      [
+       2025
+      ]
+     ]
+    },
+    "DOI": "10.1111/add.16753",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-03",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-03"
+     },
+     "online_first_year": 2024
+    },
+    "volume": "120",
+    "issue": "5",
+    "page": "1046-1050",
+    "PMCID": "PMC11986278"
+   },
+   "doi": "10.1111/add.16753",
+   "pmcid": "PMC11986278",
+   "title": "Rare but relevant: Nitrous oxide and peripheral neurotoxicity, what do we know?",
+   "year": 2025,
+   "journal": "Addiction (Abingdon, England)",
+   "kind": "review",
+   "people": true,
+   "near": 0.643,
+   "money": [
+    "None."
+   ],
+   "design": {
+    "passage": 3,
+    "where": "INTRODUCTION",
+    "quote": "Nitrous oxide, or N2O, has been used in medicine for its anaesthetic effect ascribed to its blockade of the glutamate N‐methyl‐D‐aspartate (NDMA)‐receptors.",
+    "text": "Review article on nitrous oxide neurotoxicity"
+   },
+   "findings": [
+    {
+     "passage": 10,
+     "where": "CLINICAL PRESENTATION AND INCIDENCE",
+     "quote": "logistic regression in this study predicted 1.8% probability of reporting paraesthesia in sporadic or modest N2O users and 8.5% in heavier N2O users, and there was a strong dose–response relationship.",
+     "text": "People who use nitrous oxide have a 1.8% chance of reporting paraesthesia if they use it sporadically or modestly, and an 8.5% chance if they use it heavily, with a strong dose–response relationship.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 16,
+     "where": "CONCLUSIONS",
+     "quote": "N2O use may precipitate peripheral neuropathy, paraesthesia, and frequent and/or heavy use can cause serious neuropathy and myelopathy, sometimes culminating in spinal cord damage and paralysis.",
+     "text": "Frequent or heavy use of nitrous oxide can cause serious neuropathy and myelopathy, which may lead to spinal cord damage and paralysis.",
+     "id": "F2",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "A"
+  },
   {
    "read": "page",
    "ref": {
@@ -75,15 +165,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       27
+       12,
+       3
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-27"
+     "verified_on": "2026-12-03"
     }
    },
    "title": "Nitrous oxide",
@@ -103,24 +193,24 @@
      "passage": 11,
      "where": "Long-term effects / Tolerance and dependence",
      "quote": "They may also develop a tolerance to it, which means they need to take larger amounts of nitrous oxide to get the same effect.",
-     "text": "People who regularly use nitrous oxide may develop a tolerance to it, which means they need to take larger amounts of nitrous oxide to get the same effect.",
-     "id": "F8",
+     "text": "People who regularly use nitrous oxide may develop a tolerance to it, which means they need to take larger amounts of the drug to get the same effect.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [],
-   "tag": "D"
+   "tag": "B"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "time course and reversibility of tolerance",
  "wanted": [
   {
    "doi": "10.1080/08897077.2019.1573210",
    "apa": "Fidalgo, M., Prud'homme, T., Allio, A., Bronnec, M., Bulteau, S., Jolliet, P., & Victorri-Vigneau, C. (2019). Nitrous oxide: What do we know about its use disorder potential? Results of the French monitoring centre for addiction network survey and literature review. Substance Abuse, 40(1), 33–42. https://doi.org/10.1080/08897077.2019.1573210",
    "near": 0.594,
-   "why": "a review or meta-analysis in people; nearness to the question 0.59; cited 34 times; its full text is not open",
+   "why": "a review or meta-analysis in people; nearness to the question 0.59; cited 35 times; its full text is not open",
    "file": "fidalgo_2019_08897077_2019_1573210.pdf"
   },
   {
@@ -139,84 +229,147 @@
   }
  ],
  "person": null,
- "history": [],
- "looked": [
+ "history": [
   {
-   "title": "Mechanisms Involved in the Neurotoxicity and Abuse Liability of Nitrous Oxide: A Narrative Review",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3390/ijms232314747",
-   "kept": 2,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "People can build up a tolerance to the analgesic effects of nitrous oxide.",
-     "quote": "tolerance for its analgesic effects was found",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "finding",
-     "text": "In a laboratory, human volunteers did not show craving for nitrous oxide.",
-     "quote": "human volunteers did not favor the inhalation of N2O (in concentrations ranging from 20–80%) over oxygen, indicating a lack of reinforcement effects (craving) of N2O",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "The study found only a mild substance use disorder in people who used nitrous oxide.",
-     "quote": "their data suggest just a mild substance use disorder (SUD), as only two to three DSM-5 criteria were met",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
-  },
+   "on": "2026-11-27",
+   "lane": 19,
+   "status": "none",
+   "why": "after the second reader's check the answer rests on too few sources",
+   "short": "",
+   "complete": false
+  }
+ ],
+ "looked": [
   {
    "title": "Nitrous Oxide Abuse: Clinical Outcomes, Pharmacology, Pharmacokinetics, Toxicity and Impact on Metabolism",
    "read": "full",
    "kind": "review",
    "at": "10.3390/toxics11120962",
    "kept": 0,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "Chronic nitrous oxide exposure is associated with a tolerance effect.",
-     "quote": "related to the dependence and the tolerance effect of this molecule",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "finding",
-     "text": "In one survey with more than 240,000 people, 4.2% of recreational nitrous oxide users reported persistent paresthesia or numbness.",
-     "quote": "4.2% of recreational users reporting persistent paresthesia or numbness",
-     "why": "a number of the sentence is not in its quote"
-    },
-    {
-     "kind": "limit",
-     "text": "Urinary nitrous oxide measurement may not be specific to nitrous oxide exposure due to possible production by bacteria in urinary tract infections.",
-     "quote": "urinary N2O can also be produced by bacteria in the case of a urinary tract infection",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "From \"Laughing Gas\" to \"Galaxy Gas\": An Updated Review on the Neurological, Pathologic, and Psychiatric Sequelae of Nitrous Oxide Abuse",
    "read": "full",
    "kind": "review",
    "at": "10.7759/cureus.93608",
-   "kept": 3,
+   "kept": 0,
    "thrown": []
+  },
+  {
+   "title": "Developments in nitrous oxide capture technologies: bridging current research to clinical applications",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1111/anae.70080",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Diagnosis and management of toxicity associated with the recreational use of nitrous oxide",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1503/cmaj.230196",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Nitrous oxide abuse in a 21-year-old female: a case report and review of literature",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3389/fneur.2024.1416557",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Nitrous oxide as diazo transfer reagent",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1039/d4sc04530k",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "A Systematic Review of Recreational Nitrous Oxide Use: Implications for Policy, Service Delivery and Individuals",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3390/ijerph191811567",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Impact of Nitrous Oxide on Neuropsychiatric Impairment in Adolescents: A Scoping Review",
+   "read": "full",
+   "kind": "review",
+   "at": "10.7759/cureus.89448",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Rare but relevant: Nitrous oxide and peripheral neurotoxicity, what do we know?",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1111/add.16753",
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "In 2021, the incidence of nitrous oxide–induced myelopathy was 6.15 per 100,000 persons and of peripheral neuropathy 7.48 per 100,000 persons among 20‑to‑25‑year‑olds.",
+     "quote": "the incidence in 20 to 25‐year‐olds in 2021 of 6.15 [95% CI = 4.72–8.24] per 100.000 persons for N2O‐induced myelopathy and 7.48 [95% CI = 5.59–9.37] per 100 000 persons for N2O‐induced peripheral neu",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "finding",
+     "text": "One bulb of nitrous oxide (about 8 g, 4–5 inhalations) equals roughly 100 times the daily occupationally allowed inhaled dose of 72 mg.",
+     "quote": "the daily allowed inhaled dose of N2O for an employee is some 72 mg. This implies that the inhalation of one bulb of N2O (8 g ~4–5 inhalations) is already 100 times the daily allowed occupationally in",
+     "why": "it holds an amount or a time between uses"
+    },
+    {
+     "kind": "limit",
+     "text": "The incidence data for nitrous oxide–induced neuropathy are sparse and largely based on limited hospital reports.",
+     "quote": "there is great sparsity in data about the incidence of N2O‐induced neuropathy as presented in the hospital setting.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "A clear dose threshold for developing nitrous oxide–induced neuropathy has not been established.",
+     "quote": "It is also difficult to determine a dose threshold for N2O to develop neuropathology.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
+  },
+  {
+   "title": "Cerebral Venous Thrombosis and Nitrous Oxide Intoxication: Report of Two Cases and Review of the Literature",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1002/brb3.70394",
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
+  },
+  {
+   "title": "Psychosis Related to Nitrous Oxide Misuse: A Case Series and Systematic Review",
+   "read": "full",
+   "kind": "review",
+   "at": "10.9758/cpn.25.1394",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Social determinants of health in recreational nitrous oxide use: a narrative review",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1136/bmjph-2025-003386",
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   },
   {
    "title": "Nitrous oxide",
    "read": "page",
    "kind": "official",
    "at": "https://www.talktofrank.com/drug/nitrous-oxide",
-   "kept": 2,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "People may frequently re-dose and end up using more nitrous oxide than they intended.",
-     "quote": "It is a short acting drug which can lead to people to frequently re-dose and end up using more than they intended.",
-     "why": "it holds an amount or a time between uses"
-    }
-   ]
+   "kept": 0,
+   "thrown": []
   },
   {
    "title": "Nitrous oxide",
@@ -229,83 +382,190 @@
  ],
  "plan": {
   "short": [
-   "F8"
+   "F3"
   ],
-  "direct": "It can",
+  "direct": "Yes",
   "but": [
-   "F8"
+   "F3"
   ],
   "how": [
    [
-    "F8"
-   ],
-   [
-    "DA",
-    "F1"
+    "F3"
    ]
   ],
-  "unanswered": ""
- },
- "panel": {
-  "gemini:gemini-3-flash-preview": {
-   "short": [
-    true,
-    ""
-   ],
-   "but": [
-    true,
-    ""
-   ],
-   "how1": [
-    true,
-    ""
-   ],
-   "how2": [
-    false,
-    "The sentence turns what one study found into a general fact about rats, and it uses the broad terms 'movement' and 'vision' where the passage specifies 'locomotion' and 'visual-evoked potentials (VEP)'."
-   ]
-  }
+  "unanswered": "time course and reversibility of tolerance"
  },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.0738,
-   "but": 0.9163,
-   "how1": 0.2832,
-   "how2": 0.441
+   "short": 0.7174,
+   "but": 0.058,
+   "how1": 0.9328
   },
   "scores_quotes_alone": {
-   "short": 0.1438,
-   "but": 0.3364,
-   "how1": 0.0892,
-   "how2": 0.5645
+   "short": 0.5567,
+   "but": 0.0346,
+   "how1": 0.6687
   }
  },
- "dropped": [
+ "tries": [
   {
    "try": 1,
-   "part": "how2",
-   "text": "A 2022 review of animal and human studies found that rats can build up a tolerance to nitrous oxide's effects on movement and vision.",
-   "rests_on": [
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
     {
-     "label": "DA",
-     "ref": "brunt_2022",
-     "where": "Abstract",
-     "quote": "In this narrative review, we provide a detailed description of animal and human evidence for N2O-induced abuse/dependence and for N2O-induced neurotoxicity.",
-     "sha": "b19ceeb5f14304b6"
+     "part": "short",
+     "text": "Yes. People who regularly use nitrous oxide may develop a tolerance, meaning they need larger amounts to get the same effect.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "adf_nitrous-oxide",
+       "where": "Long-term effects / Tolerance and dependence",
+       "quote": "They may also develop a tolerance to it, which means they need to take larger amounts of nitrous oxide to get the same effect.",
+       "sha": "f87a5e59f4d6ef23"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The passage only says people may develop a tolerance; it does not state this definitively, so answering with a categorical “Yes” overstates the certainty provided by th"
     },
     {
-     "label": "F1",
-     "ref": "brunt_2022",
-     "where": "5. Dependence Liability › 5.2. Animal Studies",
-     "quote": "tolerance was also shown in a study on N2O-induced locomotion and visual-evoked potentials (VEP) in rats",
-     "sha": "fd6f35655b7df507"
+     "part": "but",
+     "text": "This applies to people who use it regularly; it is not known if it happens with occasional use.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "adf_nitrous-oxide",
+       "where": "Long-term effects / Tolerance and dependence",
+       "quote": "They may also develop a tolerance to it, which means they need to take larger amounts of nitrous oxide to get the same effect.",
+       "sha": "f87a5e59f4d6ef23"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "the passage does not mention occasional use or state that it is unknown whether tolerance occurs with occasional use"
+    },
+    {
+     "part": "how1",
+     "text": "People who regularly use nitrous oxide may need larger amounts to get the same effect.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "adf_nitrous-oxide",
+       "where": "Long-term effects / Tolerance and dependence",
+       "quote": "They may also develop a tolerance to it, which means they need to take larger amounts of nitrous oxide to get the same effect.",
+       "sha": "f87a5e59f4d6ef23"
+      }
+     ],
+     "ok": true
     }
-   ],
-   "by": "a further reader",
-   "said": "a further reader (gemini-3-flash-preview) did not accept it: The sentence turns what one study found into a general fact about rats, and it uses the broad terms 'movement' and 'vision' where the passage specifies 'locomotion' and 'visual-evoked potentials (VEP)'."
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes, people who regularly use nitrous oxide may develop a tolerance, meaning they need larger amounts to get the same effect.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "adf_nitrous-oxide",
+       "where": "Long-term effects / Tolerance and dependence",
+       "quote": "They may also develop a tolerance to it, which means they need to take larger amounts of nitrous oxide to get the same effect.",
+       "sha": "f87a5e59f4d6ef23"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The passage only says people may develop tolerance, not that they definitely do, so the opening word “Yes” overstates the evidence."
+    },
+    {
+     "part": "but",
+     "text": "This applies to people who use it regularly; it is not known if tolerance develops with occasional use.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "adf_nitrous-oxide",
+       "where": "Long-term effects / Tolerance and dependence",
+       "quote": "They may also develop a tolerance to it, which means they need to take larger amounts of nitrous oxide to get the same effect.",
+       "sha": "f87a5e59f4d6ef23"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not mention occasional use or state that it is unknown whether tolerance develops with occasional use."
+    },
+    {
+     "part": "how1",
+     "text": "People who regularly use nitrous oxide may need larger amounts to get the same effect.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "adf_nitrous-oxide",
+       "where": "Long-term effects / Tolerance and dependence",
+       "quote": "They may also develop a tolerance to it, which means they need to take larger amounts of nitrous oxide to get the same effect.",
+       "sha": "f87a5e59f4d6ef23"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "People who regularly use nitrous oxide may develop a tolerance, meaning they need larger amounts to get the same effect.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "adf_nitrous-oxide",
+       "where": "Long-term effects / Tolerance and dependence",
+       "quote": "They may also develop a tolerance to it, which means they need to take larger amounts of nitrous oxide to get the same effect.",
+       "sha": "f87a5e59f4d6ef23"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words"
+    },
+    {
+     "part": "but",
+     "text": "This applies to people who use it regularly; it is not known if tolerance develops with occasional use.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "adf_nitrous-oxide",
+       "where": "Long-term effects / Tolerance and dependence",
+       "quote": "They may also develop a tolerance to it, which means they need to take larger amounts of nitrous oxide to get the same effect.",
+       "sha": "f87a5e59f4d6ef23"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "People who regularly use nitrous oxide may need larger amounts of the drug to get the same effect.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "adf_nitrous-oxide",
+       "where": "Long-term effects / Tolerance and dependence",
+       "quote": "They may also develop a tolerance to it, which means they need to take larger amounts of nitrous oxide to get the same effect.",
+       "sha": "f87a5e59f4d6ef23"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+    }
+   ]
   }
  ],
  "place": {
