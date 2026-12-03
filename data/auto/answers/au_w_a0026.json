@@ -19,39 +19,38 @@
  "made": {
   "on": "2026-12-03",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "openrouter:anthropic/claude-haiku-5.5",
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "gemini:gemma-4-31b-it",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+   "planner": "groq:openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
   },
-  "run": "47000144220",
+  "run": "47002293635",
   "read_by": {
-   "gpt-oss-120b": 3,
-   "gemini-3.5-flash-lite": 3,
-   "llama-4-scout-17b-16e-instruct": 1
+   "gemini-3.5-flash-lite": 6,
+   "llama-4-scout-17b-16e-instruct": 2
   },
-  "read_seconds": 62,
+  "read_seconds": 146,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
-  "neurons": 60.8,
-  "seconds": 121
+  "neurons": 441.6,
+  "seconds": 210
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The 96% and 79% figures describe respondents to an anonymous survey, not specifically people who used LSD in the reviewed studies. The passage does support that each person’s LSD experience is unique, but that does not support the sentence’); but (The passage says there was a lack of information about participants’ baseline SUD; it does not say the studies failed to record whether participants had an SUD before using LSD.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "read": "10 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gemini-3.5-flash-lite read from there",
+  "read": "8 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “It depends. People who use LSD can have unique experiences and different effects.”: It describes variation in LSD experiences and effects, not whether users share similar characteristics. This repeats the editor-warned-against move of using evidence about varying effects to answer ",
-  "rules": "broken at try 3: short: words that are not person-first (“users”); how1: words that are not person-first (“users”)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.77, but 0.75, how1 0.96, how2 0.99, how3 0.25",
-  "check": "not accepted at try 2: a second reader did not accept short (The 96% and 79% figures describe respondents to an anonymous survey, not specifically people who used LSD in the reviewed studies. The passage does support that each person’s LSD experience is unique, but that does not support the sentence’); but (The passage says there was a lack of information about participants’ baseline SUD; it does not say the studies failed to record whether participants had an SUD before using LSD.). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.52, but 0.98, how2 0.99, how3 0.98",
+  "check": "short: NOT accepted: Although the FRANK passage says each person's LSD experience is unique, this answers a question about experiences, not whether users share similar characteristics. Using it to support “No” repeats what the editor warned against.; but: NOT accepted: it is about something else than the short answer (The passages concern variation in LSD effects and experiences, not whether users share similar characteristics. “Unclear” would be fairer than “No”.); how2: accepted; how3: accepted"
  },
  "sources": [
   {
@@ -118,22 +117,19 @@
    "money": [
     "This research received no external funding."
    ],
-   "design": null,
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "The inclusion criteria in this study include evaluating the efficacy of LSD, psilocybin, ketamine, or ibogaine in human beings with an SUD.",
+    "text": "A systematic review and meta-analysis investigating human beings with a substance use disorder"
+   },
    "findings": [
     {
      "passage": 11,
      "where": "1. Introduction › 1.3. LSD",
-     "quote": "96% of individuals met the criteria for an SUD and 79% for a severe SUD.",
-     "text": "Most LSD users in the survey had an SUD (96%) and many had a severe SUD (79%).",
+     "quote": "Individuals reported taking a moderate to high dose of LSD (43%), psilocybin (29%), or other (28%).",
+     "text": "In one survey, individuals reported taking a moderate to high dose of LSD (43%), psilocybin (29%), or other (28%).",
      "id": "F1",
-     "second_hand": ""
-    },
-    {
-     "passage": 11,
-     "where": "1. Introduction › 1.3. LSD",
-     "quote": "Individuals reported taking a moderate to high dose of LSD (43%).",
-     "text": "43% of LSD users reported taking a moderate to high dose of LSD.",
-     "id": "F2",
      "second_hand": ""
     }
    ],
@@ -142,7 +138,7 @@
      "passage": 59,
      "where": "4. Discussion › 4.1. Summary of Results",
      "quote": "Due to the lack of information regarding participants’ baseline SUD, the efficacy of LSD could only be compared against each study’s control group.",
-     "text": "The lack of baseline SUD information prevented analysis of LSD efficacy beyond comparison with each study’s control group.",
+     "text": "Due to the lack of information regarding participants' baseline SUD, the efficacy of LSD could only be compared against each study's control group.",
      "id": "L1",
      "second_hand": ""
     }
@@ -219,7 +215,7 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "Using the Research Domain Criteria (RDoC) framework, as proposed by the National Institute of Mental Health, we aim to synthesize the existing literature concerning the impact of lysergic acid diethylamide (LSD) on the RDoC’s Positive Valence Systems (PVS) domain",
-    "text": "a research domain criteria-informed systematic review of the existing literature concerning the impact of lysergic acid diethylamide on the positive valence systems domain"
+    "text": "a systematic review of the effects of lysergic acid diethylamide on positive valence systems"
    },
    "findings": [
     {
@@ -227,15 +223,7 @@
      "where": "Discussion › Effects of LSD on Reward Responsiveness",
      "quote": "LSD can elicit adverse reactions in certain individuals, and the ability to predict who may experience positive or adverse drug effects remains challenging.",
      "text": "LSD can elicit adverse reactions in certain individuals, and the ability to predict who may experience positive or adverse drug effects remains challenging.",
-     "id": "F3",
-     "second_hand": ""
-    },
-    {
-     "passage": 72,
-     "where": "Discussion › Effects of LSD on Reward Responsiveness",
-     "quote": "the identification of reliable predictors for distinguishing beneficial from adverse reactions to psychedelics remains an ongoing research priority.",
-     "text": "The identification of reliable predictors for distinguishing beneficial from adverse reactions to psychedelics remains an ongoing research priority.",
-     "id": "F4",
+     "id": "F2",
      "second_hand": ""
     }
    ],
@@ -292,7 +280,7 @@
      "where": "Mixing LSD with other drugs / How does it make you feel?",
      "quote": "LSD feeds off your imagination so every person’s experience is unique.",
      "text": "Each person's experience with LSD is unique.",
-     "id": "F5",
+     "id": "F3",
      "second_hand": ""
     },
     {
@@ -300,7 +288,7 @@
      "where": "Mixing LSD with other drugs / How does it make people behave?",
      "quote": "People who take larger doses can act unpredictably.",
      "text": "People who take larger doses of LSD can act unpredictably.",
-     "id": "F6",
+     "id": "F4",
      "second_hand": ""
     },
     {
@@ -308,7 +296,7 @@
      "where": "Mixing LSD with other drugs / How does it make you feel?",
      "quote": "How the trip goes will be affected by how much you take, your surroundings, who you’re with and how comfortable you are with them, as well as by your mood.",
      "text": "The experience of taking LSD is affected by the dose, surroundings, companions, and mood.",
-     "id": "F7",
+     "id": "F5",
      "second_hand": ""
     }
    ],
@@ -327,24 +315,24 @@
   {
    "read": "page",
    "ref": {
-    "id": "adf_lsd",
+    "id": "healthcanada_lsd",
     "type": "webpage",
     "title": "LSD",
     "author": [
      {
-      "literal": "Alcohol and Drug Foundation"
+      "literal": "Health Canada"
      }
     ],
     "issued": {
      "date-parts": [
       [
-       2025,
-       3,
-       17
+       2023,
+       2,
+       8
       ]
      ]
     },
-    "URL": "https://adf.org.au/drug-facts/lsd/",
+    "URL": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/lsd.html",
     "accessed": {
      "date-parts": [
       [
@@ -358,73 +346,57 @@
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
      "verified_on": "2026-12-03"
-    }
+    },
+    "publisher": "Government of Canada"
    },
    "title": "LSD",
-   "year": 2025,
+   "year": 2023,
    "kind": "official",
    "people": true,
-   "near": 0.653,
-   "name": "Alcohol and Drug Foundation",
-   "short": "Australia's Alcohol and Drug Foundation",
-   "tier": 2,
-   "address": "https://adf.org.au/drug-facts/lsd/",
+   "near": 0.615,
+   "name": "Health Canada",
+   "short": "Health Canada",
+   "tier": 1,
+   "address": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/lsd.html",
    "money": [],
    "label": false,
    "design": null,
    "findings": [
     {
      "passage": 6,
-     "where": "Effects of LSD",
-     "quote": "LSD can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of the drug (varies from batch to batch);",
-     "text": "LSD affects people differently depending on size, weight, health, prior use, other drugs, dose, and drug strength.",
-     "id": "F8",
+     "where": "Short-term effects of LSD / Mental effects",
+     "quote": "Whether or not you experience actual hallucinations is related to: the amount of LSD you take; your mood, thoughts and surroundings",
+     "text": "The experience of hallucinations on LSD is related to the amount taken, and a person's mood, thoughts, and surroundings.",
+     "id": "F6",
+     "second_hand": ""
+    },
+    {
+     "passage": 6,
+     "where": "Short-term effects of LSD / Mental effects",
+     "quote": "Other effects of LSD can include: difficulty concentrating; feeling weightless or heavy; altered or impaired memory; feeling disconnected from your body; extreme changes in mood, from; joy to desperation; well-being to terror or aggression; calmness to anxiety or depression; impaired judgment of distance, time or speed; fear of losing control, fear of death, panic attacks",
+     "text": "People who use LSD may experience a range of mental effects, including difficulty concentrating, altered memory, and extreme mood changes.",
+     "id": "F7",
      "second_hand": ""
     },
     {
      "passage": 9,
-     "where": "Effects of LSD / Impact of mood and environment",
-     "quote": "Set: a person’s state of mind, previous encounters with psychedelic drugs, and expectations of what’s going to happen. For example, feelings of stress or anxiety before using LSD may result in an unpleasant experience (bad trip).",
-     "text": "A person’s mood and expectations (set) influence LSD experiences, with stress or anxiety potentially leading to a bad trip.",
-     "id": "F9",
-     "second_hand": ""
-    },
-    {
-     "passage": 22,
-     "where": "Long-term effects / LSD and Mental Health",
-     "quote": "Using LSD can trigger or worsen mental health conditions such as anxiety, schizophrenia or psychosis.",
-     "text": "LSD can trigger or worsen conditions like anxiety, schizophrenia, or psychosis.",
-     "id": "F10",
+     "where": "Long-term effects of LSD",
+     "quote": "The health risks related to using LSD frequently are more mental than physical. The drug can have long-lasting effects on your brain and emotional state. Sometimes the effects continue for years after you stop using LSD.",
+     "text": "Frequent use of LSD can have long-lasting mental health risks, including effects on the brain and emotional state that can last for years.",
+     "id": "F8",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 20,
-     "where": "Long-term effects",
-     "quote": "There’s limited evidence on the long-term effects of LSD.",
-     "text": "There is limited evidence regarding LSD’s long-term effects.",
-     "id": "L3",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "D"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "Detailed demographic characteristics of LSD users",
+ "missing": "specific demographic or personality traits of LSD users",
  "wanted": [],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-27",
-   "lane": 19,
-   "status": "none",
-   "why": "the second reader did not accept the answer",
-   "short": "",
-   "complete": false
-  },
   {
    "on": "2026-11-27",
    "lane": 19,
@@ -464,6 +436,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-03",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The 96% and 79% figures describe respondents to an anonymous survey, not specifically people who used LSD in the reviewed studies. The passage does support that each person’s LSD experience is unique, but that does not support the sentence’); but (The passage says there was a lack of information about participants’ baseline SUD; it does not say the studies failed to record whether participants had an SUD before using LSD.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -472,15 +452,8 @@
    "read": "full",
    "kind": "review",
    "at": "10.3390/healthcare13212668",
-   "kept": 2,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "Systematic review and meta-analysis of human LSD studies for substance use disorder",
-     "quote": "The inclusion criteria in this study include evaluating the efficacy of LSD, psilocybin, ketamine, or ibogaine in human beings with an SUD.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "kept": 1,
+   "thrown": []
   },
   {
    "title": "Synergistic, multi-level understanding of psychedelics: three systematic reviews and meta-analyses of their pharmacology, neuroimaging and phenomenology",
@@ -488,7 +461,14 @@
    "kind": "review",
    "at": "10.1038/s41398-024-03187-1",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "three systematic reviews and meta-analyses",
+     "quote": "three systematic reviews and meta-analyses of their pharmacology, neuroimaging and phenomenology",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "The Therapeutic Potential of Psychedelics in Treating Substance Use Disorders: A Review of Clinical Trials",
@@ -504,20 +484,27 @@
    "kind": "review",
    "at": "10.1021/acschemneuro.5c00892",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "A research paper studying psychedelics using preclinical and clinical evidence",
+     "quote": "Preclinical and clinical studies indicate that serotonergic psychedelics acutely modulate glutamatergic and GABAergic transmission, enhance neuroplasticity, and reorganize brain network connectivity.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "The effects of Lysergic Acid Diethylamide (LSD) on the Positive Valence Systems: A Research Domain Criteria (RDoC)-Informed Systematic Review",
    "read": "full",
    "kind": "review",
    "at": "10.1007/s40263-023-01044-1",
-   "kept": 2,
+   "kept": 1,
    "thrown": [
     {
-     "kind": "limit",
-     "text": "",
-     "quote": "the ability to predict who may experience positive or adverse drug effects remains challenging.",
-     "why": "no sentence"
+     "kind": "finding",
+     "text": "The identification of reliable predictors for distinguishing beneficial from adverse reactions to psychedelics remains an ongoing research priority.",
+     "quote": "while the consideration of factors like the setting, dosage, and individual risk profiles has generally contributed to a high level of safety, the identification of reliable predictors for distinguish",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     },
     {
      "kind": "limit",
@@ -540,12 +527,20 @@
    "read": "page",
    "kind": "official",
    "at": "https://adf.org.au/drug-facts/lsd/",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "LSD",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/lsd.html",
    "kept": 3,
    "thrown": [
     {
      "kind": "limit",
-     "text": "The substance sold as LSD may actually be other chemicals, creating uncertainty about what users consume.",
-     "quote": "Sometimes, what is sold as LSD can actually be other chemicals such as NBOMe or the 2C family of drugs (part of the new psychoactive substances).",
+     "text": "The duration of the long-term effects of LSD is not fully specified, only that they can last for years.",
+     "quote": "Sometimes the effects continue for years after you stop using LSD.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -553,131 +548,176 @@
  ],
  "plan": {
   "short": [
-   "F1",
-   "F5"
+   "F3",
+   "F2"
   ],
-  "direct": "Sometimes",
+  "direct": "No",
   "but": [
-   "L1"
+   "F2"
   ],
   "how": [
    [
-    "F1",
+    "F3"
+   ],
+   [
+    "DB",
     "F2"
    ],
    [
-    "F5",
     "F6"
-   ],
-   [
-    "F8"
    ]
   ],
-  "unanswered": "Detailed demographic characteristics of LSD users"
+  "unanswered": "specific demographic or personality traits of LSD users"
+ },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how1",
+   "text": "Each person's experience with LSD is unique.",
+   "rests_on": [
+    {
+     "label": "F3",
+     "ref": "frank_lsd",
+     "where": "Mixing LSD with other drugs / How does it make you feel?",
+     "quote": "LSD feeds off your imagination so every person’s experience is unique.",
+     "sha": "44b71b1b4d565ad0"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  },
+  {
+   "try": 1,
+   "part": "how2",
+   "text": "LSD can elicit adverse reactions in certain individuals, studied in a systematic review of its effects.",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "pouyan_2023",
+     "where": "Abstract",
+     "quote": "Using the Research Domain Criteria (RDoC) framework, as proposed by the National Institute of Mental Health, we aim to synthesize the existing literature concerning the impact of lysergic acid diethylamide (LSD) on the RDoC’s Positive Valence Systems (PVS) domain",
+     "sha": "91d93b95d2ac3ccf"
+    },
+    {
+     "label": "F2",
+     "ref": "pouyan_2023",
+     "where": "Discussion › Effects of LSD on Reward Responsiveness",
+     "quote": "LSD can elicit adverse reactions in certain individuals, and the ability to predict who may experience positive or adverse drug effects remains challenging.",
+     "sha": "ce2bff803aab904b"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 8 words of the short answer (“lsd can elicit adverse reactions in certain individuals”): each line of How adds something the short answer does not already say"
+  },
+  {
+   "try": 2,
+   "part": "how1",
+   "text": "Each person's experience with LSD is unique.",
+   "rests_on": [
+    {
+     "label": "F3",
+     "ref": "frank_lsd",
+     "where": "Mixing LSD with other drugs / How does it make you feel?",
+     "quote": "LSD feeds off your imagination so every person’s experience is unique.",
+     "sha": "44b71b1b4d565ad0"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  },
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "Each person's experience with LSD is unique.",
+   "rests_on": [
+    {
+     "label": "F3",
+     "ref": "frank_lsd",
+     "where": "Mixing LSD with other drugs / How does it make you feel?",
+     "quote": "LSD feeds off your imagination so every person’s experience is unique.",
+     "sha": "44b71b1b4d565ad0"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.5151,
+   "but": 0.9758,
+   "how2": 0.9884,
+   "how3": 0.9764
+  },
+  "scores_quotes_alone": {
+   "short": 0.4502,
+   "but": 0.9812,
+   "how2": 0.9821,
+   "how3": 0.8287
+  }
  },
  "tries": [
   {
    "try": 1,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Sometimes. In a review of studies on psychedelic drugs, 96% of people who used LSD met the criteria for a substance use disorder, and 79% had a severe one. The items do not show that LSD users share other traits, and each person's experience with LSD is unique.",
+     "text": "No, each person's experience with LSD is unique. LSD can elicit adverse reactions in certain individuals.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "keighley_2025",
-       "where": "1. Introduction › 1.3. LSD",
-       "quote": "96% of individuals met the criteria for an SUD and 79% for a severe SUD.",
-       "sha": "693d5c6d6cd31b25"
-      },
-      {
-       "label": "F5",
+       "label": "F3",
        "ref": "frank_lsd",
        "where": "Mixing LSD with other drugs / How does it make you feel?",
        "quote": "LSD feeds off your imagination so every person’s experience is unique.",
        "sha": "44b71b1b4d565ad0"
+      },
+      {
+       "label": "F2",
+       "ref": "pouyan_2023",
+       "where": "Discussion › Effects of LSD on Reward Responsiveness",
+       "quote": "LSD can elicit adverse reactions in certain individuals, and the ability to predict who may experience positive or adverse drug effects remains challenging.",
+       "sha": "ce2bff803aab904b"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“users”)"
+     "by": "the second reader",
+     "said": "the checker gave no clear verdict"
     },
     {
      "part": "but",
-     "text": "The review had no information on how severe people's substance use was before they started LSD, so it could only compare LSD users with each study's control group.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "keighley_2025",
-       "where": "4. Discussion › 4.1. Summary of Results",
-       "quote": "Due to the lack of information regarding participants’ baseline SUD, the efficacy of LSD could only be compared against each study’s control group.",
-       "sha": "fb56d3f4211dfdc0"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“users”); it says “severe”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
-    },
-    {
-     "part": "how1",
-     "text": "In the studies reviewed, 96% of LSD users met the criteria for a substance use disorder and 79% for a severe one.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "keighley_2025",
-       "where": "1. Introduction › 1.3. LSD",
-       "quote": "96% of individuals met the criteria for an SUD and 79% for a severe SUD.",
-       "sha": "693d5c6d6cd31b25"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 10 words of the short answer (“met the criteria for a substance use disorder and”): each line of How adds something t"
-    },
-    {
-     "part": "how2",
-     "text": "In the same studies, 43% of LSD users reported taking a moderate to high dose.",
+     "text": "The ability to predict who may experience positive or adverse drug effects remains challenging.",
      "rests_on": [
       {
        "label": "F2",
-       "ref": "keighley_2025",
-       "where": "1. Introduction › 1.3. LSD",
-       "quote": "Individuals reported taking a moderate to high dose of LSD (43%).",
-       "sha": "693d5c6d6cd31b25"
+       "ref": "pouyan_2023",
+       "where": "Discussion › Effects of LSD on Reward Responsiveness",
+       "quote": "LSD can elicit adverse reactions in certain individuals, and the ability to predict who may experience positive or adverse drug effects remains challenging.",
+       "sha": "ce2bff803aab904b"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“users”)"
+     "by": "the second reader",
+     "said": "the checker gave no clear verdict"
     },
     {
      "part": "how3",
-     "text": "Each person's experience with LSD is unique, because LSD feeds off a person's imagination.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "frank_lsd",
-       "where": "Mixing LSD with other drugs / How does it make you feel?",
-       "quote": "LSD feeds off your imagination so every person’s experience is unique.",
-       "sha": "44b71b1b4d565ad0"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how4",
-     "text": "People who take larger doses of LSD can act unpredictably.",
+     "text": "The experience of hallucinations on LSD is related to the amount taken and a person's mood, thoughts, and surroundings.",
      "rests_on": [
       {
        "label": "F6",
-       "ref": "frank_lsd",
-       "where": "Mixing LSD with other drugs / How does it make people behave?",
-       "quote": "People who take larger doses can act unpredictably.",
-       "sha": "811553e2dad38373"
+       "ref": "healthcanada_lsd",
+       "where": "Short-term effects of LSD / Mental effects",
+       "quote": "Whether or not you experience actual hallucinations is related to: the amount of LSD you take; your mood, thoughts and surroundings",
+       "sha": "8070a04a063a2628"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "the checker gave no clear verdict"
     }
    ]
   },
@@ -687,200 +727,154 @@
    "parts": [
     {
      "part": "short",
-     "text": "Sometimes. In the studies reviewed, 96% of people who used LSD met the criteria for a substance use disorder, and 79% met the criteria for a severe one. Each person's experience with LSD is unique.",
+     "text": "No, each person's experience with LSD is unique.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "keighley_2025",
-       "where": "1. Introduction › 1.3. LSD",
-       "quote": "96% of individuals met the criteria for an SUD and 79% for a severe SUD.",
-       "sha": "693d5c6d6cd31b25"
-      },
-      {
-       "label": "F5",
+       "label": "F3",
        "ref": "frank_lsd",
        "where": "Mixing LSD with other drugs / How does it make you feel?",
        "quote": "LSD feeds off your imagination so every person’s experience is unique.",
        "sha": "44b71b1b4d565ad0"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The 96% and 79% figures describe respondents to an anonymous survey, not specifically people who used LSD in the reviewed studies. The passage does support that each person’s LSD experience is unique, but that does not support the sentence’"
-    },
-    {
-     "part": "but",
-     "text": "Studies did not record whether people had a substance use disorder before they used LSD, so LSD could only be compared with each study's control group.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "keighley_2025",
-       "where": "4. Discussion › 4.1. Summary of Results",
-       "quote": "Due to the lack of information regarding participants’ baseline SUD, the efficacy of LSD could only be compared against each study’s control group.",
-       "sha": "fb56d3f4211dfdc0"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says there was a lack of information about participants’ baseline SUD; it does not say the studies failed to record whether participants had an SUD before using LSD."
-    },
-    {
-     "part": "how1",
-     "text": "Of people who used LSD in these studies, 43% reported taking a moderate to high dose.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "keighley_2025",
-       "where": "1. Introduction › 1.3. LSD",
-       "quote": "96% of individuals met the criteria for an SUD and 79% for a severe SUD.",
-       "sha": "693d5c6d6cd31b25"
       },
       {
        "label": "F2",
-       "ref": "keighley_2025",
-       "where": "1. Introduction › 1.3. LSD",
-       "quote": "Individuals reported taking a moderate to high dose of LSD (43%).",
-       "sha": "693d5c6d6cd31b25"
+       "ref": "pouyan_2023",
+       "where": "Discussion › Effects of LSD on Reward Responsiveness",
+       "quote": "LSD can elicit adverse reactions in certain individuals, and the ability to predict who may experience positive or adverse drug effects remains challenging.",
+       "sha": "ce2bff803aab904b"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The 43% figure is given for individuals in an anonymous survey reporting moderate-to-high-dose LSD use, not as the percentage of people who used LSD in the reviewed studies who took that dose."
+     "said": "It says experiences are unique, not whether LSD users share similar characteristics. In this answer it uses variation in drug effects to answer a question about users’ characteristics, which the editor’s note rules out."
+    },
+    {
+     "part": "but",
+     "text": "The ability to predict who may experience positive or adverse effects remains challenging.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "pouyan_2023",
+       "where": "Discussion › Effects of LSD on Reward Responsiveness",
+       "quote": "LSD can elicit adverse reactions in certain individuals, and the ability to predict who may experience positive or adverse drug effects remains challenging.",
+       "sha": "ce2bff803aab904b"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (The passages discuss variation in LSD experiences and effects, not whether users share similar characteristics. Neither “No” nor “Yes” is established; “unclear” would be fair.)"
     },
     {
      "part": "how2",
-     "text": "People who take larger doses of LSD can act unpredictably.",
+     "text": "LSD can elicit adverse reactions in certain individuals.",
      "rests_on": [
       {
-       "label": "F5",
-       "ref": "frank_lsd",
-       "where": "Mixing LSD with other drugs / How does it make you feel?",
-       "quote": "LSD feeds off your imagination so every person’s experience is unique.",
-       "sha": "44b71b1b4d565ad0"
+       "label": "DB",
+       "ref": "pouyan_2023",
+       "where": "Abstract",
+       "quote": "Using the Research Domain Criteria (RDoC) framework, as proposed by the National Institute of Mental Health, we aim to synthesize the existing literature concerning the impact of lysergic acid diethylamide (LSD) on the RDoC’s Positive Valence Systems (PVS) domain",
+       "sha": "91d93b95d2ac3ccf"
       },
       {
-       "label": "F6",
-       "ref": "frank_lsd",
-       "where": "Mixing LSD with other drugs / How does it make people behave?",
-       "quote": "People who take larger doses can act unpredictably.",
-       "sha": "811553e2dad38373"
+       "label": "F2",
+       "ref": "pouyan_2023",
+       "where": "Discussion › Effects of LSD on Reward Responsiveness",
+       "quote": "LSD can elicit adverse reactions in certain individuals, and the ability to predict who may experience positive or adverse drug effects remains challenging.",
+       "sha": "ce2bff803aab904b"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "LSD affects people differently depending on their size, weight and health, whether they have used it before, other drugs taken at the same time, the amount taken, and how strong the batch is.",
+     "text": "The experience of hallucinations on LSD is related to the amount taken and a person's mood.",
      "rests_on": [
       {
-       "label": "F8",
-       "ref": "adf_lsd",
-       "where": "Effects of LSD",
-       "quote": "LSD can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of the drug (varies from batch to batch);",
-       "sha": "21338cbdfedfd017"
+       "label": "F6",
+       "ref": "healthcanada_lsd",
+       "where": "Short-term effects of LSD / Mental effects",
+       "quote": "Whether or not you experience actual hallucinations is related to: the amount of LSD you take; your mood, thoughts and surroundings",
+       "sha": "8070a04a063a2628"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says whether someone is used to taking LSD, not simply whether they have used it before. It also lists the environment as a factor."
+     "ok": true
     }
    ]
   },
   {
    "try": 3,
-   "why": "a rule was broken: written again",
+   "why": "the last draft: no answer",
    "parts": [
     {
      "part": "short",
-     "text": "Sometimes. In the survey, most LSD users had a substance use disorder (96%), and 79% had a severe one. The items do not describe any other traits that LSD users share.",
+     "text": "No, each person's experience with LSD is unique.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "keighley_2025",
-       "where": "1. Introduction › 1.3. LSD",
-       "quote": "96% of individuals met the criteria for an SUD and 79% for a severe SUD.",
-       "sha": "693d5c6d6cd31b25"
-      },
-      {
-       "label": "F5",
+       "label": "F3",
        "ref": "frank_lsd",
        "where": "Mixing LSD with other drugs / How does it make you feel?",
        "quote": "LSD feeds off your imagination so every person’s experience is unique.",
        "sha": "44b71b1b4d565ad0"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“users”)"
-    },
-    {
-     "part": "but",
-     "text": "The studies did not record whether participants had a substance use disorder before they began using LSD, so LSD could only be compared with each study's control group.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "keighley_2025",
-       "where": "4. Discussion › 4.1. Summary of Results",
-       "quote": "Due to the lack of information regarding participants’ baseline SUD, the efficacy of LSD could only be compared against each study’s control group.",
-       "sha": "fb56d3f4211dfdc0"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "In the survey, 96% of LSD users had a substance use disorder and 79% had a severe one. 43% reported taking a moderate to high dose of LSD.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "keighley_2025",
-       "where": "1. Introduction › 1.3. LSD",
-       "quote": "96% of individuals met the criteria for an SUD and 79% for a severe SUD.",
-       "sha": "693d5c6d6cd31b25"
       },
       {
        "label": "F2",
-       "ref": "keighley_2025",
-       "where": "1. Introduction › 1.3. LSD",
-       "quote": "Individuals reported taking a moderate to high dose of LSD (43%).",
-       "sha": "693d5c6d6cd31b25"
+       "ref": "pouyan_2023",
+       "where": "Discussion › Effects of LSD on Reward Responsiveness",
+       "quote": "LSD can elicit adverse reactions in certain individuals, and the ability to predict who may experience positive or adverse drug effects remains challenging.",
+       "sha": "ce2bff803aab904b"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“users”)"
+     "by": "the second reader",
+     "said": "Although the FRANK passage says each person's LSD experience is unique, this answers a question about experiences, not whether users share similar characteristics. Using it to support “No” repeats what the editor warned against."
+    },
+    {
+     "part": "but",
+     "text": "The ability to predict who may experience positive or adverse drug effects remains challenging.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "pouyan_2023",
+       "where": "Discussion › Effects of LSD on Reward Responsiveness",
+       "quote": "LSD can elicit adverse reactions in certain individuals, and the ability to predict who may experience positive or adverse drug effects remains challenging.",
+       "sha": "ce2bff803aab904b"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (The passages concern variation in LSD effects and experiences, not whether users share similar characteristics. “Unclear” would be fairer than “No”.)"
     },
     {
      "part": "how2",
-     "text": "Each person's experience with LSD is unique, and people who take larger doses can act unpredictably.",
+     "text": "LSD can elicit adverse reactions in certain individuals.",
      "rests_on": [
       {
-       "label": "F5",
-       "ref": "frank_lsd",
-       "where": "Mixing LSD with other drugs / How does it make you feel?",
-       "quote": "LSD feeds off your imagination so every person’s experience is unique.",
-       "sha": "44b71b1b4d565ad0"
+       "label": "DB",
+       "ref": "pouyan_2023",
+       "where": "Abstract",
+       "quote": "Using the Research Domain Criteria (RDoC) framework, as proposed by the National Institute of Mental Health, we aim to synthesize the existing literature concerning the impact of lysergic acid diethylamide (LSD) on the RDoC’s Positive Valence Systems (PVS) domain",
+       "sha": "91d93b95d2ac3ccf"
       },
       {
-       "label": "F6",
-       "ref": "frank_lsd",
-       "where": "Mixing LSD with other drugs / How does it make people behave?",
-       "quote": "People who take larger doses can act unpredictably.",
-       "sha": "811553e2dad38373"
+       "label": "F2",
+       "ref": "pouyan_2023",
+       "where": "Discussion › Effects of LSD on Reward Responsiveness",
+       "quote": "LSD can elicit adverse reactions in certain individuals, and the ability to predict who may experience positive or adverse drug effects remains challenging.",
+       "sha": "ce2bff803aab904b"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "LSD affects people differently depending on their size, weight, health, prior use, other drugs taken at the same time, the amount taken, and the strength of the batch.",
+     "text": "The experience of hallucinations on LSD is related to the amount taken and a person's mood, thoughts, and surroundings.",
      "rests_on": [
       {
-       "label": "F8",
-       "ref": "adf_lsd",
-       "where": "Effects of LSD",
-       "quote": "LSD can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of the drug (varies from batch to batch);",
-       "sha": "21338cbdfedfd017"
+       "label": "F6",
+       "ref": "healthcanada_lsd",
+       "where": "Short-term effects of LSD / Mental effects",
+       "quote": "Whether or not you experience actual hallucinations is related to: the amount of LSD you take; your mood, thoughts and surroundings",
+       "sha": "8070a04a063a2628"
       }
      ],
      "ok": true
@@ -888,25 +882,6 @@
    ]
   }
  ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.7715,
-   "but": 0.7477,
-   "how1": 0.9574,
-   "how2": 0.9879,
-   "how3": 0.2482
-  },
-  "scores_quotes_alone": {
-   "short": 0.5792,
-   "but": 0.6664,
-   "how1": 0.9455,
-   "how2": 0.9599,
-   "how3": 0.3302
-  }
- },
  "place": {
   "home": "lsd",
   "also": [],
