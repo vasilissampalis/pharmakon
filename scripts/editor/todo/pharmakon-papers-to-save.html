@@ -46,10 +46,11 @@ button:focus-visible, .tab:focus-visible, input:focus-visible { outline: 3px sol
 </style>
 <div class="wrap">
   <h1>Papers to save</h1>
-  <p class="lead">Reviews the system found for the questions on our list and cannot read, because their full text is not open. <b id="sum">Loading the list…</b></p>
-  <p class="note">Start with the first group: one review for each question that has no answer yet. The list goes folder by folder: save each PDF into the folder shown on its row, inside <b>DrugEncyclopedia/PDFs/</b>, under the file name its button copies. A folder marked <b>new</b> does not exist yet: create it with exactly that name. References are APA 7, made from Crossref's records.</p>
+  <p class="lead">Papers for the site, most important first. <b id="sum">Loading the list…</b></p>
+  <p class="note">Start with the first tab: research in Carl Hart's critical, evidence-first view, each paper on a drug myth people believe, in order. The other tabs: reviews the system found for the questions on our list, folder by folder. Save each PDF into the folder shown on its row, inside <b>DrugEncyclopedia/PDFs/</b>, under the file name its button copies. A folder marked <b>new</b> does not exist yet: create it with exactly that name. References are APA 7, made from Crossref's records.</p>
   <div class="tabs" role="group" aria-label="Which papers to show">
-    <button class="tab" type="button" data-g="A" aria-pressed="true">First: no answer yet<span class="c" id="cA"></span></button>
+    <button class="tab" type="button" data-g="H" aria-pressed="true">First: myths, Carl Hart's view<span class="c" id="cH"></span></button>
+    <button class="tab" type="button" data-g="A" aria-pressed="false">No answer yet<span class="c" id="cA"></span></button>
     <button class="tab" type="button" data-g="B" aria-pressed="false">More for those questions<span class="c" id="cB"></span></button>
     <button class="tab" type="button" data-g="C" aria-pressed="false">For answers we have<span class="c" id="cC"></span></button>
   </div>
@@ -60,7 +61,7 @@ button:focus-visible, .tab:focus-visible, input:focus-visible { outline: 3px sol
 </div>
 <script>
 (function () {
-  var KEY = "pk-papers-saved-1203", rows = [], group = "A", shown = 50, saved = {};
+  var KEY = "pk-papers-saved-1203", rows = [], group = "H", shown = 50, saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
   var $ = function (id) { return document.getElementById(id); }, list = $("list"), hide = $("hide");
   function keep() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* the ticks then last only while the page is open */ } }
@@ -75,11 +76,11 @@ button:focus-visible, .tab:focus-visible, input:focus-visible { outline: 3px sol
     list.textContent = "";
     var inDir = {}, last = null; view.forEach(function (r) { inDir[r.dir] = (inDir[r.dir] || 0) + 1; });
     view.slice(0, shown).forEach(function (r) {
-      if (r.dir !== last) { last = r.dir; var h = document.createElement("li"); h.className = "fh"; h.textContent = "Folder: " + r.dir; var c = document.createElement("span"); c.textContent = inDir[r.dir] + (inDir[r.dir] === 1 ? " paper" : " papers") + (r["new"] ? " · new folder" : ""); h.appendChild(c); list.appendChild(h); }
+      if (group !== "H" && r.dir !== last) { last = r.dir; var h = document.createElement("li"); h.className = "fh"; h.textContent = "Folder: " + r.dir; var c = document.createElement("span"); c.textContent = inDir[r.dir] + (inDir[r.dir] === 1 ? " paper" : " papers") + (r["new"] ? " · new folder" : ""); h.appendChild(c); list.appendChild(h); }
       var li = document.createElement("li"); if (saved[r.doi]) li.className = "done";
       var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!saved[r.doi]; cb.setAttribute("aria-label", "Saved: " + r.file);
       cb.addEventListener("change", function () { if (cb.checked) saved[r.doi] = 1; else delete saved[r.doi]; keep(); draw(); });
-      var apa = document.createElement("p"); apa.className = "apa"; apa.textContent = r.apa;
+      var apa = document.createElement("p"); apa.className = "apa"; apa.textContent = (r.k ? r.k + ". " : "") + r.apa;
       var f = document.createElement("p"); f.className = "for"; f.textContent = "For: " + r.q.join(" · ") + (r.n > r.q.length ? " (and " + (r.n - r.q.length) + " more)" : "");
       var dir = document.createElement("p"); dir.className = "dir"; dir.appendChild(document.createTextNode("Save in: ")); var code = document.createElement("code"); code.textContent = "DrugEncyclopedia/PDFs/" + r.dir + "/"; dir.appendChild(code);
       if (r["new"]) { var nw = document.createElement("span"); nw.className = "new"; nw.textContent = "new folder"; dir.appendChild(nw); }
@@ -94,8 +95,8 @@ button:focus-visible, .tab:focus-visible, input:focus-visible { outline: 3px sol
   hide.addEventListener("change", draw); $("more").addEventListener("click", function () { shown += 50; draw(); });
   fetch("papers.json").then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then(function (d) {
     rows = d; var n = function (g) { return rows.filter(function (r) { return r.g === g; }).length; };
-    $("cA").textContent = n("A"); $("cB").textContent = n("B"); $("cC").textContent = n("C");
-    $("sum").textContent = rows.length + " papers for 347 questions, 277 of them with no answer yet (3 December 2026)."; draw();
+    $("cH").textContent = n("H"); $("cA").textContent = n("A"); $("cB").textContent = n("B"); $("cC").textContent = n("C");
+    $("sum").textContent = n("H") + " papers against drug myths first, then " + (rows.length - n("H")) + " for the 347 questions on our list (3 December 2026)."; draw();
   }).catch(function () { $("state").hidden = false; $("state").textContent = "The list could not be loaded. Reload the page to try again."; $("sum").textContent = ""; });
 })();
 </script>
