@@ -149,4 +149,24 @@ below are the editor's notes of them, made the same evening.
     https://doi.org/10.1523/JNEUROSCI.4745-13.2014.
   - Pacheco-Colon et al. (2018), AMSTAR 2 critically low: 9 of 22 studies positive, 4 of those controlling for other drugs (the
     text says "4 of the 7"); the causal conclusion rests on two observational studies. The PDF is the PMC author manuscript.
+- Reader 843 (`psilocybin/sc_johnson_2018`, `psilocybin/sc_van_amsterdam_2011`, `mescaline/sc_halpern_2005`,
+  `dmt-ayahuasca/sc_bouso_2012`):
+  - Johnson et al. (2018): the PDF is the in-press version (pp. 1-24): anchors use "PDF p. N". The evidence that psilocybin is
+    not addictive is indirect: 4 monkeys, no documented withdrawal, rapid tolerance, low US counts. No data back the abstract's
+    "a few lifetime use occasions being normative", "daily use rare" or "lower than many Schedule IV drugs". The text says
+    emergency visits rose from 0.2 to 0.4% of all visits; Table 4 shows 0.1% every year. Two authors have ties to Heffter and
+    Usona. Companions: Stone et al. (2007), Drug and Alcohol Dependence 87:153-163 (how many people become dependent on
+    hallucinogens); the online supplement.
+  - van Amsterdam et al. (2011): "few adverse effects reported" is not the same as few happening; the authors say how often bad
+    trips happen is unknown. The abstract's fall in use is among young Dutch pub visitors. The list of deaths includes a case not
+    described as a death, a heroin overdose and four cases with no autopsy or blood test. On dependence it says both "no
+    evidence" and "very rare". Much of it rests on grey literature.
+  - Halpern et al. (2005): no deficits on any of 30 test scores; by the reader's calculation, deficits larger than about 0.5 SD
+    are unlikely. The text misreads Table 4 (Digit Symbol p = .08) and Table 5 (a rise in depression called "better"); one
+    table mean looks misprinted; the Discussion uses causal wording.
+  - Bouso et al. (2012): the "longitudinal" study is two separate cross-sectional comparisons, with no analysis of change and 40%
+    lost at follow-up (68% of the urban controls). Only long-term members were studied. Some standard deviations are
+    impossible. Authors from the funding organizations designed the study.
+  - Records corrected: johnson_2018 (the Controlled Substances Act) and halpern_2005 (Native Americans) titles as printed;
+    van-amsterdam_2011 authors as the byline (van Amsterdam, J.; van den Brink, W.).
 
