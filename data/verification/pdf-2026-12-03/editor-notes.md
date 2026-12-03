@@ -15,7 +15,7 @@ Kept as the writers' and readers' reports come in, so that nothing they flagged 
 | 855 | psychedelics and mental health, bad trips (patches), trial blinding, ecstasy research | 873 (with the cards of reader 841) |
 | 856 | flashbacks (patch), LSD in the body, LSD toxicity | 866 (with the cards of reader 842) |
 | 857 | mushrooms addictive, mushroom harms, peyote, ayahuasca | 868 (with the cards of reader 843) |
-| 858 | "crack babies", PCP and violence, meth on a night shift | (writing) |
+| 858 | "crack babies", PCP and violence, meth on a night shift (asked as "Does meth help people get through a night shift?") | 879 (anchors only) |
 | 859 | needle programmes, supervised sites and crime, naloxone and risk | 877, 878 (with the cards of readers 844, 845) |
 | 860 | hangover cures, coffee and heart rhythm, nicotine and cancer, vapes for quitting (patch) | 875, 876 (with the cards of readers 846, 847) |
 
@@ -58,3 +58,5 @@ Kept as the writers' and readers' reports come in, so that nothing they flagged 
 - `sc_cole_2014`: the essay calls its 97-person survey unpublished, not the pooled data on 72 people.
 - `sc_mclellan_2000`: paragraph locators on pp. 1691 and 1693 are one off (numbers match).
 - `sc_wodak_2006` leaves out the hepatitis C paragraph; `sc_tse_2022` leaves out the second Jones subgroup.
+- `sc_frank_2001` says "largest" where p. 1616 says "oldest" cohort; `sc_mccarron_1981`'s count of described violent episodes is 202 or 204, not
+  certain. (Writer 858.)
