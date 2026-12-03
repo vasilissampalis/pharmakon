@@ -207,4 +207,20 @@ below are the editor's notes of them, made the same evening.
   - Hall et al. (2015), narrative: a search is mentioned but never reported; the recovery argument is second-hand from books;
     it admits chronic use may make stopping harder for some people. Record: online first 12 December 2014 (added from the PDF).
   - Companion: Volkow, Koob and McLellan (2016), https://doi.org/10.1056/NEJMra1511480 (the brain disease model's own case).
+- Reader 846 (`alcohol/sc_pittler_2005`, `caffeine/sc_marcus_2023`, `caffeine/sc_kim_2021`):
+  - Pittler et al. (2005), AMSTAR 2 critically low: no effect sizes, only P values; each remedy that "worked" rests on one weak
+    trial (borage: an unpublished report, 18 of 40 people analysed; tolfenamic acid: alcohol intake not measured; yeast
+    tablet: three single symptoms improved, not the overall score the abstract implies). None of the popular remedies was
+    tested (water, coffee, painkillers, "hair of the dog"). The "no compelling evidence" conclusion holds. The PDF is the BMJ
+    Online First version (pp. 1-4): anchors use "PDF p. N".
+  - Marcus et al. (2023), RoB 2 some concerns: extra beats from the upper chambers, rate ratio 1.09 (0.98 to 1.20), which rules
+    out the 30% rise the trial was powered to detect; extra beats from the lower chambers rose to 154 against 102 a day (1.51),
+    a secondary, open-label result with no decaf control, reported as means only. No palpitation data. The abstract calls
+    adherence "high"; the Results call it imperfect; the discussion's genotype claim contradicts the Results. Companions: the
+    supplement (medians, adherence); Dixit et al. (2016), https://doi.org/10.1161/JAHA.115.002503.
+  - Kim et al. (2021), ROBINS-E high: the HR of 0.97 is mostly atrial fibrillation from hospital codes; premature beats were
+    rarely coded (97 and 632 cases). Decaf counted as coffee, and the analysis without decaf is not reported; "per cup" in the
+    text but "per category" in Figure 2; 16,369 against 16,979 events; Table 1 contradicts the text on hypertension and kidney
+    disease; one HR lies outside its own interval; when follow-up starts is unclear. "Prohibitions are unwarranted" is about
+    patients with arrhythmias, whom the cohort excluded. Record: pages 1185-1193 (Crossref had the first only): corrected.
 
