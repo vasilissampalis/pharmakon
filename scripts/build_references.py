@@ -19,7 +19,7 @@ TODAY = datetime.date.today().isoformat()
 # Words kept capitalized when converting titles to APA sentence case.
 PROPER = set("""January February March April May June July August September October November December Monday Tuesday Wednesday Thursday Friday Saturday Sunday Parkinson Parkinson's Alzheimer Alzheimer's Huntington Utah California Toronto Ontario Canada Canadian American
 America US USA U.S. United States Europe European EU UK England English British Scotland Scottish Wales Welsh Ireland Irish
-Australia Australian New Zealand Sydney Melbourne China Chinese Japan Japanese Korea Korean Taiwan Thai Thailand Iran Iranian
+Australia Australian New Zealand Sydney Melbourne Glasgow Edinburgh Liverpool Manchester Amsterdam Vancouver Montana China Chinese Japan Japanese Korea Korean Taiwan Thai Thailand Iran Iranian
 India Indian Mexico Mexican Brazil Brazilian Africa African Asia Asian Latin Hispanic Denmark Danish Sweden Swedish Norway
 Norwegian Finland Finnish Netherlands Dutch Germany German France French Greece Greek Italy Italian Spain Spanish Switzerland Swiss
 Czech Portugal Portuguese Russia Russian Ukraine Poland Polish Vietnam Vietnamese Philippines Filipino Malaysia Indonesia

@@ -112,4 +112,41 @@ below are the editor's notes of them, made the same evening.
     their hair; tablet content unknown; no study measured people before they started), but "few are harmed" is asserted
     without data, and nothing after 2008 is cited; works cited are missing from the reference list (Morgan 1999, others).
     The PDF opens with a cover page: printed p. 44 is PDF page 2 (added to `data/access/pdf-page-basis.json`).
+- Reader 837 (`cross-cutting/sc_nutt_2015`, `heroin/sc_shewan_2005`, `cross-cutting/sc_werb_2011`,
+  `methamphetamine/sc_anderson_2010`; calculations in `data/verification/pdf-2026-12-03b/837_calculations.py`):
+  - Nutt et al. (2015), a narrative review: the abstract says opiate dependence shows no dopamine changes; the body reports
+    lower D2/3 availability in three of four studies and significant blunting with heroin. The THC and heroin nulls are small
+    studies by the authors' group, within the method's noise. The authors say cause against pre-existing difference is unknown.
+  - Shewan and Dalgarno (2005), a survey: a quarter used heroin nearly daily, with dependence scores like London samples;
+    within about 15 months, 7% entered treatment and 5% had breathing difficulty involving heroin; heroin dependence predicted
+    poorer GHQ-28 scores. Table 3 counts; 15/85 printed as 15%; an r-squared misprint. The record's title lower-cased Glasgow:
+    corrected.
+  - Werb et al. (2011), AMSTAR 2 critically low: trials measured intentions right after viewing; the pooled estimate leans
+    toward MORE intention to use; the "4% reduction" rests on faulty Figure 2 inputs; ads are not classified by message, so
+    nothing is specific to scary ads. Funding statements contradict each other; the IQR, Figure 2's total and Pennay's sign are
+    wrong.
+  - Anderson (2010), ROBINS-I serious: the decline began before the campaign and also occurred in North Dakota, which had none;
+    trend-adjusted intervals allow reductions of 1 to 2 points; the abstract omits increases among nonwhite and under-17
+    students. Table 7's headers are swapped. The record's title lower-cased "Meth Project": corrected.
+  - Companions (DOIs not printed): Erceg-Hurn (2008), Prevention Science 9:256-263; Fishbein et al. (2002), American Journal of
+    Public Health 92:238-245; Daglish et al. (2008), British Journal of Psychiatry 193:65-72.
+- Reader 839 (`cannabis/sc_mokrysz_2016`, `sc_frisher_2009`, `sc_weiland_2015`, `sc_pacheco_colon_2018`; calculations in
+  `data/verification/pdf-2026-12-03b/839_calculations.py`):
+  - Mokrysz et al. (2016): the abstract says teenagers who used 50 or more times "did not differ" from those who never used;
+    the full text shows school results 11.6 points lower before adjustment (about eight grades) and IQ 2.9 points lower once IQ
+    at age 8 is taken into account; both gaps disappear only after adjusting for tobacco, alcohol and other drugs (possibly
+    over-adjusting). Adjusted school result -2.2 (p = 0.083, interval to about -4.7). Only 74 in the heavy-use group. A Table 1
+    cell is wrong (71.8% printed; 66/71 = 93%); the Ed5a and Ed5b labels are swapped; the Discussion misdescribes the analysis of
+    never-users. The PDF is the online-first version (pp. 1-10; added to the page basis).
+  - Frisher et al. (2009): new schizophrenia diagnoses in GP records stayed flat and recorded cases fell; psychoses rose to 1999
+    and then fell, with tests from that peak chosen after the fact. No cannabis data, no counts, no intervals; the reader's
+    trend fit cannot rule out the rise the model predicted: the conclusions go too far. One trend test (chi-squared 0.345) is
+    printed with p = 0.7298 (about 0.56). Companion: Hickman et al. (2007), Addiction 102:597-606 (the model tested).
+  - Weiland et al. (2015): title and abstract claim no link and enough power, but no power analysis was done (80% power only for
+    effects of about d = 0.75 and 0.57). The text never mentions Table 2's adolescent result: left cerebellum 3.7% smaller in the
+    daily group (p = 0.033). The multivariate F, df and p do not match; Table 3's adolescent rows are wrong. Comparison groups
+    had only not used for 60 or 90 days, and the adults drank heavily. Companion: Gilman et al. (2014),
+    https://doi.org/10.1523/JNEUROSCI.4745-13.2014.
+  - Pacheco-Colon et al. (2018), AMSTAR 2 critically low: 9 of 22 studies positive, 4 of those controlling for other drugs (the
+    text says "4 of the 7"); the causal conclusion rests on two observational studies. The PDF is the PMC author manuscript.
 
