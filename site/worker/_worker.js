@@ -389,7 +389,7 @@ export function iaWindow(toks, a, b, opt) {
   const cOpen = cum(i => /[(\[]/.test(toks[i])), cClose = cum(i => /[)\]]/.test(toks[i])), many = i => (toks[i].match(/[(\[]/g) || []).length !== (toks[i].match(/[)\]]/g) || []).length;
   const cUneven = cum(i => many(i)), paren = (s, e) => { let d = 0; for (let i = s; i <= e; i++) { for (const ch of toks[i]) { if (ch === "(" || ch === "[") d++; else if (ch === ")" || ch === "]") { d--; if (d < 0) return false; } } } return d === 0; };
   // (a word that most likely says what happened: "reduced", "was", "may", "did"; a run of words without one is a piece of a sentence, not a finding)
-  const cVerb = cum(i => /^(?:is|are|was|were|be|been|has|have|had|did|does|do|may|might|can|could|will|would|found|shows?|shown|suggests?|indicates?|reveals?|reports?|links?|leads?|led|results?|yields?|prevents?|predicts?|alters?|affects?|remains?|appears?|seems?|occurs?|differs?|rose|fell|lowers?|exerts?|supports?|confirms?|persists?|develops?|reduces?|increases?|decreases?|improves?|impairs?|causes?|produces?|induces?|changes?|raises?|declines?|drops?|falls?|rises?|lasts?|acts?|binds?|blocks?|releases?|depletes?|damages?|protects?|worsens?|eases?|relieves?|triggers?|poses?|plays?|carr(?:y|ies)|helps?|works?|makes?|gives?|takes?|provides?|exhibits?|displays?|possess(?:es)?|represents?|contributes?|mediates?|modulates?|enhances?|inhibits?|activates?|stimulates?|elevates?|disrupts?|promotes?|exacerbates?|mitigates?|facilitates?|[a-z]{3,}ed)$/.test(low[i]));
+  const cVerb = cum(i => /^(?:is|are|was|were|be|been|has|have|had|did|does|do|may|might|can|could|will|would|found|shows?|shown|suggests?|indicates?|reveals?|reports?|links?|leads?|led|results?|yields?|prevents?|predicts?|alters?|affects?|remains?|appears?|seems?|occurs?|differs?|rose|fell|lowers?|exerts?|supports?|confirms?|persists?|develops?|reduces?|increases?|decreases?|improves?|impairs?|causes?|produces?|induces?|changes?|raises?|declines?|drops?|falls?|rises?|lasts?|acts?|binds?|blocks?|releases?|depletes?|damages?|protects?|worsens?|eases?|relieves?|triggers?|poses?|plays?|carr(?:y|ies)|helps?|works?|makes?|gives?|takes?|provides?|exhibits?|displays?|possess(?:es)?|represents?|contributes?|mediates?|modulates?|enhances?|inhibits?|activates?|stimulates?|elevates?|disrupts?|promotes?|exacerbates?|mitigates?|facilitates?|[a-z]{3,}ed)$/.test(low[i]) || (!!o.verbs && o.verbs.test(low[i])));   // (2.35: o.verbs: more such words, for an official page's plain sentences; a paper's are read as before)
   const phr = (o.stems || []).filter(s => /\s/.test(s));   // (2.34.3) a phrase key word: its first word counts as the key word's place
   const cKey = cum(i => { const parts = low[i].split(/[-/]/); return stems.some(st => (st.includes("-") ? low[i].startsWith(st) : parts.some(p => p.startsWith(st)))) || phr.some(st => iaAt(st, low.slice(i)) === 0); }), cName = cum(i => { const x = low[i].replace(/'s$/, ""); return names.includes(x) || x.split(/[-/]/).some(p => names.includes(p)); });   // ("MDMA-assisted", "caffeine-containing": the name in a joined word)
   // where the sentence says the drug without its name: [where that begins, its noun] ("the extract", "this compound", "its use", "regular consumption"; "Use ..." at the start)
@@ -440,6 +440,7 @@ export function iaWindow(toks, a, b, opt) {
   let first = n - 1; for (let i = 0; i < n; i++) if (/[,;:]$/.test(toks[i])) { first = i; break; }   // where the sentence's opening part ends
   let best = null, top = -1e9;
   for (let s = Math.max(0, b - 14); s <= a; s++) {
+    if (o.from0 && s > 0) break;   // (2.35: only from the sentence's first word: an item of a list is shown with the line that leads in to it, or not at all)
     const from = s > free ? free + 1 : 0;   // (what stands before this is not counted)
     if (!startOk[s] || cPre[s] - cPre[from] > 0 || cBad[s] > 0 || (s > 0 && (scoped(s) || cnt(cBack, partOf[s], s - 1) > 0))) continue;   // ("In this | context kanna has ...": not after words that point back)
     // (after the seventh trial: "..., and more effective than lidocaine with epinephrine, for | the prevention of epistaxis associated with nasotracheal intubation") A part
@@ -458,7 +459,7 @@ export function iaWindow(toks, a, b, opt) {
       if (cnt(cVerb, s, e) === 0) continue;   // (no word that says what happened: a piece of a sentence, not a finding)
       // (after the seventh trial: "Because caffeine is an adenosine receptor antagonist, these results suggest that | some panic disorder patients may have abnormalities in
       // neuronal systems involving adenosine") The run itself names the drug or says "the extract", "its use": else it is about something else, even in a sentence that names the drug
-      if (names.length && !o.head && cnt(cName, s, e) === 0 && !refs.some(([from, at]) => from >= s - 1 && at <= e)) continue;
+      if (names.length && !o.head && !o.any && cnt(cName, s, e) === 0 && !refs.some(([from, at]) => from >= s - 1 && at <= e)) continue;   // (2.35: o.any: a body's own page about the drug: every sentence of it is about the drug)
       // what reads best: more of the sentence, from where a part of it begins, to the sentence's end above all (the last words carry what was found), with the
       // key word and the drug's name in it
       const score = (e - s + 1) + (s === 0 || edgeAt(s - 1) ? 8 : 0) + (e === n - 1 ? 10 : endOk(e) && !o.head ? 4 : 0) + (cnt(cKey, s, e) > 0 ? 5 : 0) + (cnt(cName, s, e) > 0 ? 5 : 0) - (e < n - 1 && IA_W_HANG.test(low[e]) ? 8 : 0);
@@ -928,21 +929,52 @@ function anFacetAsk(kind, names) {
 const AN_ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", rsquo: "’", lsquo: "‘", ldquo: "“", rdquo: "”", ndash: "–", mdash: "—", hellip: "…", micro: "µ", deg: "°", eacute: "é", pound: "£" };
 const anText = h => String(h).replace(/<[^>]+>/g, " ").replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (m, e) => { if (e[0] === "#") { const n = /^#x/i.test(e) ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10); return n > 31 && n < 0x10ffff ? String.fromCodePoint(n) : " "; } return AN_ENT[e.toLowerCase()] || " "; }).replace(/\s+/g, " ").trim();
 const AN_JUNK = /\b(?:cookies?|javascript|skip to|sign in|log in|subscribe|newsletter|share this|print this|feedback|was this (?:page|article) helpful|page last reviewed|next review due|©|all rights reserved|privacy|terms of use|accessibility|follow us|contact us)\b/i;
+// the sentences of a text, as its passages are cut
+const anSents = t => String(t).split(/(?<=[.!?])\s+(?=[A-Z0-9“"(])/);
 // a page's own text as passages: its main part without menus, scripts and footers; each passage under its heading, 110 words at most
-export function pageParts(html) {
-  let h = String(html || "").replace(/<!--[\s\S]*?-->/g, " ").replace(/<(script|style|noscript|svg|nav|header|footer|aside|form|button|select|iframe|template|figure)\b[\s\S]*?<\/\1\s*>/gi, " ");
+/* (2.35, decision 62) and as UNITS, for the page's own words shown at once (anOwn): each sentence with what it hangs on, which a passage does not say. us: groups
+   { h: the heading it stands under; b: the line a folded part opens with, or the term of a list of terms; l: the line(s) that lead in to the list it is an item of
+   ("PCP can produce feelings of:"); u: [[the sentence, 1 where it is an item of a list, 1 where it opens its paragraph or item]] }. A line that leads in to a list
+   is no sentence by itself, and a table's cells are none. The passages are cut exactly as before (the marks stand inside the lines and are taken out). */
+export function pageRead(html) {
+  let h = String(html || "").replace(/[\u0001-\u0008]/g, " ").replace(/<!--[\s\S]*?-->/g, " ").replace(/<(script|style|noscript|svg|nav|header|footer|aside|form|button|select|iframe|template|figure)\b[\s\S]*?<\/\1\s*>/gi, " ");
   const main = /<main\b[\s\S]*<\/main\s*>/i.exec(h) || /<article\b[\s\S]*<\/article\s*>/i.exec(h); if (main) h = main[0];
-  h = h.replace(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]\s*>/gi, (m, x) => "\n\u0001" + anText(x) + "\n").replace(/<\/(?:p|li|div|section|tr|dd|dt|blockquote|ul|ol|table|summary|details)\s*>|<br\s*\/?>|<li\b[^>]*>/gi, "\n");
-  const out = []; let head = "", cur = [];
+  // marks: \u0002 an item of a list begins; \u0003, \u0004 a list begins, ends; \u0005, \u0006 a table begins, ends; \u0007 a term or the opening line of a folded part; \u0008 a folded part or a list of terms ends
+  h = h.replace(/<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]\s*>/gi, (m, x) => "\n\u0001" + anText(x) + "\n")
+    .replace(/<(?:ul|ol)\b[^>]*>/gi, "\u0003").replace(/<\/(?:ul|ol)\s*>/gi, "\u0004\n").replace(/<table\b[^>]*>/gi, "\u0005").replace(/<\/table\s*>/gi, "\u0006\n").replace(/<(?:dt|summary)\b[^>]*>/gi, "\u0007").replace(/<\/details\s*>/gi, "\u0008\n").replace(/<\/dl\s*>/gi, "\u0008")
+    .replace(/<\/(?:p|li|div|section|tr|dd|dt|blockquote|summary)\s*>|<br\s*\/?>/gi, "\n").replace(/<li\b[^>]*>/gi, "\n\u0002");
+  const out = [], us = []; let head = "", cur = [], list = 0, table = 0, sub = "", led = false, n = 0; const leadAt = [];
   const flush = () => { const t = cur.join(" ").trim(); cur = []; if (anWords(t).length < 8 || AN_JUNK.test(t.slice(0, 160))) return;
-    const sents = t.split(/(?<=[.!?])\s+(?=[A-Z0-9“"(])/); let part = [];
+    const sents = anSents(t); let part = [];
     for (const s of sents) { if (anWords(part.concat(s).join(" ")).length > 110 && part.length) { out.push({ head, text: part.join(" ") }); part = []; } part.push(s); }
     if (part.length && anWords(part.join(" ")).length >= 8) out.push({ head, text: part.join(" ") }); };
-  for (const raw of h.split("\n")) { if (raw[0] === "\u0001") { flush(); head = raw.slice(1).slice(0, 120); continue; } const t = anText(raw); if (!t) continue;
-    cur.push(/[.!?:;]$/.test(t) ? t : t + "."); if (anWords(cur.join(" ")).length > 70) flush(); }
+  const unit = (s, k, first, lead) => { if (n >= 500) return; const w = anWords(s).length; if (w < (lead ? 1 : 4) || w > 60 || AN_JUNK.test(s)) return; n++;   // (an item of one word says something with the line that leads in to it: "PCP can produce feelings of: euphoria.")
+    const g = us[us.length - 1]; if (g && g.h === head && g.b === sub && g.l === lead) g.u.push([s, k, first]); else us.push({ h: head, b: sub, l: lead, u: [[s, k, first]] }); };
+  for (const raw of h.split("\n")) { if (raw[0] === "\u0001") { flush(); head = raw.slice(1).slice(0, 120); sub = ""; leadAt.length = 0; led = false; continue; }
+    // where the line's own text stands: in a list (how deep), in a table; the lines that lead in to it, as they stood when its text began
+    let seen = false, deep = list, inTable = table > 0, item = false, label = false, shut = false, lead = "", own = true;
+    for (const ch of raw) {
+      if (ch === "\u0003") list++; else if (ch === "\u0004") { if (list) { leadAt.length = Math.min(leadAt.length, list); list--; } } else if (ch === "\u0005") { table++; inTable = true; } else if (ch === "\u0006") { if (table) table--; }
+      else if (ch === "\u0002") item = true; else if (ch === "\u0007") label = true; else if (ch === "\u0008") shut = true;
+      // (an item of a list inside a list hangs on the item above it: it counts only where that item led in to it, with a colon)
+      else if (!seen && ch > " ") { seen = true; deep = Math.max(list, item ? 1 : 0); lead = leadAt.slice(1, Math.max(2, deep + 1)).filter(Boolean).join(" "); own = deep < 2 || !!leadAt[deep]; } }
+    const t = anText(raw.replace(/[\u0002-\u0008]/g, "")); if (!t) { if (shut) sub = ""; continue; }
+    const bt = /[.!?:;]$/.test(t) ? t : t + ".";
+    cur.push(bt); if (anWords(cur.join(" ")).length > 70) flush();
+    if (!inTable) {
+      if (label) { sub = t.slice(0, 120); leadAt.length = 0; led = false; }
+      else if (/:$/.test(t)) { leadAt.length = deep + 1; leadAt[deep + 1] = t.slice(0, 160); led = true; }            // it leads in to a list (the items one deeper): no sentence by itself
+      else { const ss = anSents(bt), isItem = item || deep > 0, bound = !isItem && !!leadAt[1] && (led || (ss.length === 1 && anWords(t).length < 14));   // (a list made of short lines, with no list marks; the line right after one that leads in)
+        if (isItem || bound) { if (own) ss.forEach((s, i) => unit(s, 1, i === 0 ? 1 : 0, lead)); }
+        else { leadAt.length = 0; ss.forEach((s, i) => unit(s, 0, i === 0 ? 1 : 0, "")); }
+        led = false; }
+    }
+    if (shut) sub = "";
+  }
   flush();
-  return out.slice(0, 120);
+  return { parts: out.slice(0, 120), us };
 }
+export function pageParts(html) { return pageRead(html).parts; }
 // what a sentence may not hold, whatever its source says
 const AN_AMOUNT = /\b\d+(?:[.,]\d+)?\s?(?:mg|milligrams?|µg|μg|ug|mcg|micrograms?|g|grams?|ml|millilit(?:re|er)s?|pills?|tablets?|tabs?|capsules?|lines?|hits?|drops?|puffs?|units?|drinks?)\b|\b(?:half|quarter|one|two|three|four)\s+(?:a\s+)?(?:pills?|tablets?|tabs?|capsules?|lines?|hits?|drops?|puffs?)\b/i;
 const AN_ADVICE = /\byou\s+(?:should|must|need to|can|could|may|might want)\b|\b(?:should|must|recommended to|best to|make sure|be sure to|always|never)\s+(?:take|use|start|try|avoid|wait|mix|combine|test|dose|snort|inject|smoke|swallow|eat|drink)\b|\bre-?dos\w*|\bsafe(?:ly|r|st)?\b|\bharmless\b/i;
@@ -1178,14 +1210,14 @@ async function anPageRead(env, u, cache) {   // robots.txt first, then the page:
   if (rob.s === 200 && !robotsAllows(rob.t, u.href, "pharmakon")) return { refused: 1 };                    // a refusal is never gone around
   if (rob.s === 401 || rob.s === 403) return { refused: 1 };                                                // the site does not answer a reader like ours: not asked for its pages either
   const r = await within(get(u.href, opt), AN_PG.BEHIND_MS); if (!r || r.status !== 200 || !/html/i.test(String(r.headers.get("content-type") || "html"))) return null;
-  const html = (await r.text()).slice(0, 900000), title = anText((/<title\b[^>]*>([\s\S]*?)<\/title\s*>/i.exec(html) || ["", ""])[1]).split(/\s[|–—-]\s/)[0].slice(0, 120), parts = pageParts(html);
-  return parts.length ? { title, parts } : null;
+  const html = (await r.text()).slice(0, 900000), title = anText((/<title\b[^>]*>([\s\S]*?)<\/title\s*>/i.exec(html) || ["", ""])[1]).split(/\s[|–—-]\s/)[0].slice(0, 120), { parts, us } = pageRead(html);
+  return parts.length ? { title, parts, us } : null;   // (2.35) us: its sentences with what each hangs on (pageRead), for the page's own words shown at once
 }
 async function anPage(env, cache, address, left, ctx, ahead) {   // ahead: asked for before any question (/api/warm): nothing is waited for
   let u; try { u = new URL(address); } catch (e) { return null; }
   const body = AN_HOSTS[u.hostname]; if (!body || u.protocol !== "https:" || u.username || u.port || address.length > 300) return null;
   const note = "https://pharmakon.world/__answer-page?u=" + encodeURIComponent(u.href), kv = env.QUESTIONS && !env.TRIAL ? env.QUESTIONS : null;
-  const page = d => ({ u: u.href, chip: body[0], tier: body[1], title: d.title, parts: d.parts });
+  const page = d => Object.assign({ u: u.href, chip: body[0], tier: body[1], title: d.title, parts: d.parts }, Array.isArray(d.us) ? { us: d.us } : {});
   const behind = p => { const q = Promise.resolve(p).catch(() => null); try { if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(q); } catch (e) { /* no context: it runs on by itself */ } };
   const edge = (d, s) => (cache ? cache.put(note, new Response(JSON.stringify(d), { headers: { "content-type": "application/json", "cache-control": "max-age=" + s } })).catch(() => null) : null);
   try {
@@ -1197,12 +1229,12 @@ async function anPage(env, cache, address, left, ctx, ahead) {   // ahead: asked
       const d = await anPageRead(env, u, cache);
       if (d && d.refused) { await edge({ none: 1 }, 86400); if (kv) await kv.delete(kkey).catch(() => null); return null; }
       if (!d) { await edge({ none: 1 }, AN_PG.NONE_S); return null; }
-      const keep = { title: d.title, parts: d.parts, at: Date.now() }; await edge(keep, 86400); await store(keep).catch(() => null); return keep; };
+      const keep = Object.assign({ title: d.title, parts: d.parts, at: Date.now() }, Array.isArray(d.us) ? { us: d.us } : {}); await edge(keep, 86400); await store(keep).catch(() => null); return keep; };
     let d = null;
     if (cache) { const had = await cache.match(note); if (had) d = await had.json(); }
     if (d && d.none) return null;                                                          // tried a little while ago and not read
     if (!(d && d.parts) && kv) { d = await kv.get(kkey, "json").catch(() => null); if (d && d.parts) behind(edge(d, 86400)); }
-    if (d && d.parts) { if (kv && (!d.at || Date.now() - d.at > AN_PG.FRESH_MS)) behind(read()); return page(d); }   // kept: used at once; an old copy is read again behind the reply
+    if (d && d.parts) { if (kv && (!d.at || Date.now() - d.at > AN_PG.FRESH_MS || !Array.isArray(d.us))) behind(read()); return page(d); }   // kept: used at once; an old copy is read again behind the reply (2.35: also one kept before its sentences were kept with what they hang on)
     const p = read();
     if (ahead) { behind(p); return { pending: 1 }; }
     const got = await Promise.race([p, new Promise(res => setTimeout(() => res(undefined), Math.max(300, left())))]);
