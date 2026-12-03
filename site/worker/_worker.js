@@ -1164,6 +1164,7 @@ async function anMoney(env, cache) {
    around). The page asks for a drug's pages while the reader is still typing (/api/warm), and the system asks for every drug's each day (scripts/auto/warm.py).
    No gate changes and no model is asked anything else: the passages are the same pages', by the same reader (pageParts). At most AN_PG.DAY pages a day are
    written to the store (it also holds the questions readers send). */
+export const AN_ANYWORD = { on: false };   // (decision 61) passages for a question whose words stand in no official passage: off until its exam has been read
 export const AN_PG = { KEPT_S: 21 * 86400, FRESH_MS: 5 * 86400000, BEHIND_MS: 9000, NONE_S: 1800, DAY: 200 };
 async function anPageRead(env, u, cache) {   // robots.txt first, then the page: { title, parts }, { refused: 1 }, or null where it could not be read
   const get = env.FETCH || fetch, opt = { headers: { "user-agent": AN.UA, accept: "text/html", "accept-language": "en" }, redirect: "follow" };
@@ -1290,6 +1291,16 @@ async function answer(request, url, env, ctx) {
   const cands = [], refs = [];
   for (const pg of pages.filter(Boolean)) { const ri = refs.push({ k: "page", chip: pg.chip, u: pg.u, t: pg.title, tier: pg.tier }) - 1;
     pg.parts.map(x => ({ ri, head: x.head, text: x.text, s: score(x.head, x.text) + under(x.head) + (pg.tier === 1 ? 0.3 : 0) })).filter(x => x.s >= 2).sort((a, b) => b.s - a.s).slice(0, 4).forEach(x => cands.push(x)); }
+  /* (2.34.4, decision 61; OFF until its exam has been read: it changes what the models are asked) A question whose words stand in NO passage of the drug's
+     official pages ("does pcp make people have superhuman powers": the pages speak of strength and of feeling no pain): until now no passage was chosen and no
+     model was asked. With AN_ANYWORD the pages' passages under their headings for how the drug feels, its risks and what it is are given, as for a broad
+     question, two a page: the writer answers only where they answer what was asked (its rule: never a neighbouring question), and the second reader says whether
+     they do. */
+  if ((AN_ANYWORD.on || env.AN_ANYWORD === "1") && stems.length && !cands.length && refs.length) {
+    const broad = AN_HEADS.filter((h, i) => i === 0 || i === 1 || i === 5).map(h => h[1]);
+    refs.forEach((ref, ri) => { const pg = pages[ri]; if (!pg) return; pg.parts.filter(x => broad.some(h => h.test(String(x.head)))).slice(0, 2).forEach(x => cands.push({ ri, head: x.head, text: x.text, s: 2 + (pg.tier === 1 ? 0.3 : 0) })); });
+    say("no passage holds a word of the question: " + cands.length + " passage(s) under the pages' headings for how it feels, its risks and what it is");
+  }
   // (2.34, decision 59) the checked answers: those the reader's page found nearest in meaning (a step ahead: Insight read the whole question), and the named
   // drug's own answers whose words hold a key word of the question; four passages at most, a checked answer's sentences before an official page's of the same score
   const ck = ckP ? await ckP : null;
