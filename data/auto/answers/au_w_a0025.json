@@ -15,40 +15,36 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-29",
+  "on": "2026-12-03",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
-   "writer": "groq:qwen/qwen3.8-27b",
+   "reader": "openrouter:openai/gpt-oss-120b",
+   "writer": "openrouter:anthropic/claude-haiku-5.5",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.6-flash",
-   "team": "team H2",
-   "reader_2": "groq:openai/gpt-oss-20b",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "gemini:gemma-4-31b-it",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
   },
-  "run": "46204190784",
+  "run": "47002293635",
   "read_by": {
-   "gemma-4-31b-it": 1,
+   "gemini-3.5-flash-lite": 12,
+   "gpt-oss-120b": 6,
    "llama-4-scout-17b-16e-instruct": 1
   },
-  "read_seconds": 150,
+  "read_seconds": 103,
   "from": {
    "papers": 0,
    "summaries": 0,
    "official": 0
   },
-  "neurons": 137.0,
-  "seconds": 150
+  "neurons": 39.8,
+  "seconds": 103
  },
  "status": "none",
- "why": "no source that can be read gave a finding for this question (2 source(s) could not be fetched just now, 2 of them for want of time: tried again in the next run)",
+ "why": "no source that can be read gave a finding for this question",
  "gates": {
-  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gemma-4-31b-it read from there",
-  "time": "2 source(s) were not read: the time this run has for reading one question (150 seconds) was over",
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)"
  },
  "sources": [],
  "parts": [],
@@ -79,14 +75,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-20",
-   "lane": 19,
-   "status": "none",
-   "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (3 source(s) could not be fetched just now, 3 of them for want of time: tried again in the next run)",
-   "short": "",
-   "complete": false
-  },
   {
    "on": "2026-11-20",
    "lane": 19,
@@ -126,6 +114,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-29",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question (2 source(s) could not be fetched just now, 2 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -135,7 +131,20 @@
    "kind": "review",
    "at": "10.1111/1468-0009.70108",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "Systematic review of quasi‑experimental studies on cannabis policy changes",
+     "quote": "Nine of the included studies evaluated the impacts of decriminalization, in which criminal penalties for personal possession were replaced by civil penalties (e.g., fines).",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "Only nine studies examined cannabis decriminalization, limiting the evidence base.",
+     "quote": "Relatively few studies (n = 9) examined cannabis decriminalization (Appendix I), all of which used a difference‑in‑differences approach.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Adolescent Substance Use Screening in the Emergency Department",
@@ -143,8 +152,7 @@
    "kind": "review",
    "at": "10.1016/j.acepjo.2026.100447",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
   },
   {
    "title": "A meta-analysis of sexual orientation inequities in substance use among youth",
@@ -160,11 +168,150 @@
    "kind": "study",
    "at": "10.25259/ijmr_3378_2025",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "cross-sectional survey of incarcerated people in India",
+     "quote": "Seventeen prisons from 9 States representing different geographical regions of the country were selected. 7004 incarcerated people selected by systematic sampling were interviewed using a structured q",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
+  },
+  {
+   "title": "Weighted prevalence of biochemically verified substance use in healthy adolescents across the USA",
+   "read": "full",
+   "kind": "study",
+   "at": "10.1111/add.70548",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Substance use outcomes in first- and second- generation of immigrants: Systematic review and meta-analysis",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1016/j.abrep.2026.100721",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Substance use patterns in a community sample of adult women in the United States: Alcohol, Cannabis, and other drug use",
+   "read": "full",
+   "kind": "other",
+   "at": "10.1016/j.abrep.2026.100748",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Systematic Review and Meta-Analysis of the Prevalence of Substance Use Among Adolescents in South Africa",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1111/dar.70143",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Coalitions as Prevention Infrastructure for Youth Substance Use: Coordinated, Local Relevance, and Sustainability",
+   "read": "full",
+   "kind": "other",
+   "at": "10.1097/phh.0000000000002471",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Illicit substance use and its impact on tuberculosis care engagement: A systematic review and Meta-analysis of prevalence",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1016/j.jctube.2026.100620",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Urban-Rural and Demographic Differences in Substance Use Among High School Students - Youth Risk Behavior Survey, United States, 2025",
+   "read": "full",
+   "kind": "other",
+   "at": "10.15585/mmwr.su7501a6",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Regional perspectives: Substance use related problems in Ethiopia",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1111/add.70392",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Canadian Drugs and Substances Strategy: Overview",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.canada.ca/en/health-canada/services/substance-use/canadian-drugs-substances-strategy.html",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "About substance use",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.canada.ca/en/health-canada/services/substance-use/about-substance-use.html",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Drinking Alcohol While Using Other Drugs Can Be Deadly",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.cdc.gov/alcohol/about-alcohol-use/other-drug-use.html",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Mixing alcohol with medicines or drugs",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www2.hse.ie/living-well/alcohol/health/how-alcohol-can-affect-everyday-life/mixing-alcohol-with-medicines-or-drugs/",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Implementation factors shaping British Columbia's drug decriminalization pilot: A systematic review with narrative synthesis",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.1016/j.drugpo.2026.105431",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Stigma among health professionals towards patients with substance use disorders and its consequences for healthcare delivery: systematic review",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.1016/j.drugalcdep.2013.02.018",
+   "kept": 0,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "",
+     "quote": "",
+     "why": "no sentence"
+    }
+   ]
+  },
+  {
+   "title": "Navigating Identification and Management of Substance Use in Adolescents",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.3928/19382359-20260223-05",
+   "kept": 0,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "A summary of a pediatric annals article on identifying and managing adolescent substance use",
+     "quote": "Substance use in adolescents is an important public health topic.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   }
  ],
- "soft": "a source could not be fetched",
  "place": {
   "home": "law",
   "also": [],
