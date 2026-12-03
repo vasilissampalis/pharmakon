@@ -31,10 +31,16 @@ def main(argv):
         rows.append(dict({"g": "H", "k": int(k), "dir": folder, "doi": doi, "apa": apa, "file": file, "n": 1, "q": [q]}, **({"new": 1} if folder not in SUBS and folder != "General" else {})))
     rows.sort(key=lambda x: x["k"])
     p = pathlib.Path(argv[0]); old = [x for x in json.load(open(p, encoding="utf-8")) if x.get("g") != "H"]
-    out = rows + old
+    # (20:40) never a paper the encyclopedia already holds (its DOI among data/references), in any group: 72 of the first 193 were (the editor's mistake),
+    # and the senior author had saved six of them again. A row whose file is already in his folders (on-computer.json) is marked as saved.
+    site = {x["DOI"].lower() for f in glob.glob(str(ROOT / "data/references/*.json")) for x in json.load(open(f, encoding="utf-8")) if isinstance(x, dict) and x.get("DOI")}
+    try: have = {n.split("/")[-1] for n in json.load(open(ROOT / "data/verification/papers-2026-12-03/on-computer.json", encoding="utf-8"))["pdfs"]}
+    except (OSError, ValueError, KeyError): have = set()
+    gone = [x for x in rows + old if x["doi"].lower() in site]
+    out = [dict({k: v for k, v in x.items() if k != "have"}, **({"have": 1} if x["file"] in have else {})) for x in rows + old if x["doi"].lower() not in site]
     for f in [p] + ([pathlib.Path(argv[1]) / "papers.json"] if len(argv) > 1 else []):
         json.dump(out, open(f, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    print(f"hart: {len(rows)} papers shown first, {len(old)} after them; waiting: {len(waiting)}")
+    print(f"hart: {sum(1 for x in out if x['g'] == 'H')} papers shown first, {sum(1 for x in out if x['g'] != 'H')} after them; left out as already in the encyclopedia: {len(gone)} ({sum(1 for x in gone if x['g'] == 'H')} of the first tab); marked as on his computer: {sum(1 for x in out if x.get('have'))}; waiting: {len(waiting)}")
     for w in waiting: print("  waiting:", w)
 
 
