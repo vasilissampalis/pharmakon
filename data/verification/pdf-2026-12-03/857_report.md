@@ -5,7 +5,7 @@ Four new claims in `data/claims/_incoming/pdf1203_w857.json` (schema valid); pla
 
 ## Claims
 
-**33. `cl_psi_addictive`** (section 8; `psilocybin`). **Very low**, single study, describes. Rests on Anthony et al. (1994), read from
+**33. `cl_psi_addictive`** (section 8; `psilocybin`). **Very low**, single study. Rests on Anthony et al. (1994), read from
 its PDF: 4.9% (SE 0.7) of US people aged 15–54 who had ever used psychedelics (examples LSD, peyote, mescaline; mushrooms not named)
 had ever met DSM-III-R dependence criteria, against cannabis 9.1, alcohol 15.4, cocaine 16.7, heroin 23.1 (1990–92). Low start,
 indirectness −1 (class, not mushrooms; era). Johnson et al. (2018) adds, second-hand: 4 monkeys, old volunteer studies, tolerance, no
@@ -35,7 +35,7 @@ adjustment, two separate cross-sectional analyses, 40% lost, funders' members ra
 ## Not on file (no DOI printed unless given)
 
 Stone et al. (2007), Drug Alcohol Depend 87:153–163, and Stone et al. (2006), Int J Methods Psychiatr Res 15:116–130 (hallucinogen
-dependence soon after first use: the paper that would test item 33 directly); Fantegrossi et al. (2004), Behav Pharmacol 15:149–157;
+dependence soon after first use; would test item 33 directly); Fantegrossi et al. (2004), Behav Pharmacol 15:149–157;
 Isbell et al. (1961), Psychopharmacologia 2:147–159; Griffiths et al. (2011), Psychopharmacology 218:649–665; Lim et al. (2012),
 Intern Med J 42:1268–1269; Studerus et al. (2010), doi:10.1177/0269881110382466; Fábregas et al. (2010), Drug Alcohol Depend
 111:257–261; Halpern & Pope (1999), Drug Alcohol Depend 53:247–256.
