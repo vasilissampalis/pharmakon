@@ -17,9 +17,9 @@
   "prescription-opioids"
  ],
  "made": {
-  "on": "2026-11-27",
+  "on": "2026-12-04",
   "models": {
-   "reader": "groq:openai/gpt-oss-20b",
+   "reader": "gemini:gemini-3.1-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
    "checker": "groq:openai/gpt-oss-120b",
    "planner": "groq:openai/gpt-oss-120b",
@@ -28,33 +28,129 @@
    "team": "team I",
    "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
    "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
    "reader_first": "gemini:gemini-3.5-flash-lite"
   },
-  "run": "45980651647",
+  "run": "47307113998",
+  "read_by": {
+   "gemini-3.5-flash-lite": 2,
+   "gemini-3.1-flash-lite": 2,
+   "gpt-oss-20b": 2
+  },
   "read_seconds": 100,
   "from": {
    "papers": 2,
    "summaries": 0,
-   "official": 0
+   "official": 2
   },
   "neurons": 0.0,
-  "seconds": 231
+  "seconds": 291
  },
  "status": "published",
  "why": "passed every gate",
  "gates": {
-  "reader": "gemini-3.5-flash-lite could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-20b read from there",
-  "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.26, but 0.80, how1 0.92, how2 0.17",
+  "reader": "gemini-3.5-flash-lite could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
+  "read": "10 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.77, but 0.06, how1 0.93, how2 0.89, how3 0.59, how4 0.94",
   "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash",
-  "but": "the writer's But was not accepted (it is about something else than the short answer): the code wrote the But itself, from what this answer rests on",
-  "rules": "nothing against it",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how3: a word a 14-year-old would not know (“agonist”): say it in everyday words, or explain it in brackets right after it)",
+  "but": "the writer's But was not accepted (The passages do not state that the details come from reviews and official pages rather than a single new experiment on people.): the code wrote the But itself, from what this answer rests on",
   "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "deodhar_2021",
+    "type": "article-journal",
+    "title": "Contribution of CYP2D6 functional activity to oxycodone efficacy in pain management: Genetic polymorphisms, phenoconversion, and tissue-selective metabolism",
+    "author": [
+     {
+      "family": "Deodhar",
+      "given": "Malavika"
+     },
+     {
+      "family": "Turgeon",
+      "given": "Jacques"
+     },
+     {
+      "family": "Michaud",
+      "given": "Veronique"
+     }
+    ],
+    "container-title": "Pharmaceutics",
+    "issued": {
+     "date-parts": [
+      [
+       2021
+      ]
+     ]
+    },
+    "DOI": "10.3390/pharmaceutics13091466",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-04",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-04"
+     }
+    },
+    "volume": "13",
+    "issue": "9",
+    "number": "1466",
+    "PMCID": "PMC8468517"
+   },
+   "doi": "10.3390/pharmaceutics13091466",
+   "pmcid": "PMC8468517",
+   "title": "Contribution of CYP2D6 Functional Activity to Oxycodone Efficacy in Pain Management: Genetic Polymorphisms, Phenoconversion, and Tissue-Selective Metabolism",
+   "year": 2021,
+   "journal": "Pharmaceutics",
+   "kind": "review",
+   "people": false,
+   "near": 0.755,
+   "money": [
+    "AcknowledgmentsThe authors would also like to thank Pamela Dow and Dana Filippoli for their comprehensive review of and comments on this manuscript."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "In this review, we (1) analyze pharmacogenomic and drug-interaction studies to delineate the association between CYP2D6 activity and oxycodone efficacy, (2) review evidence from CYP3A4 drug-interaction studies to untangle the na",
+    "text": "A review of pharmacogenomic and drug-interaction studies regarding oxycodone efficacy and metabolism"
+   },
+   "findings": [
+    {
+     "passage": 22,
+     "where": "3. Pharmacodynamic Considerations › 3.3. Opioid μ-Receptor (OPMR1) and Catechol-O-Methyl Transferase (COMT) Genetic Polymorphisms and Response to Opioid Drugs (PD and PGx; GRADE Low Quality ++−−)",
+     "quote": "Oxycodone and oxymorphone exert their pharmacological effects mainly as agonists to μ-opioid receptors.",
+     "text": "Oxycodone and oxymorphone exert their pharmacological effects mainly as agonists to mu-opioid receptors.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Analgesic effects observed following the administration of oxycodone are mediated mostly by agonistic effects on the μ-opioid receptor.",
+     "text": "Analgesic effects observed following the administration of oxycodone are mediated mostly by agonistic effects on the mu-opioid receptor.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "In humans, oxycodone is converted into several metabolites, particularly into oxymorphone, an active metabolite with potent μ-opioid receptor agonist activity.",
+     "text": "In humans, oxycodone is converted into several metabolites, particularly into oxymorphone, an active metabolite with potent mu-opioid receptor agonist activity.",
+     "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "A"
+  },
   {
    "read": "full",
    "ref": {
@@ -85,10 +181,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-27",
+     "verified_on": "2026-12-04",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-27"
+      "checked_on": "2026-12-04"
      }
     },
     "volume": "14",
@@ -107,255 +203,346 @@
     "The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest."
    ],
    "design": {
-    "passage": 4,
-    "where": "Introduction",
-    "quote": "The aim of our study is to focus on the genomic and epigenetic regulatory features of oxycodone compared with other opioid agonists.",
-    "text": "Review paper comparing oxycodone with other opioids"
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "The aim of this review is to focus on the genomic and epigenetic regulatory features of oxycodone compared with other opioid agonists.",
+    "text": "A review of preclinical data on the genomic and epigenetic regulatory features of oxycodone compared with other opioid agonists."
    },
    "findings": [
+    {
+     "passage": 35,
+     "where": "Conclusion",
+     "quote": "This analysis clearly shows that, while these three opioids share a common target, MOR, they lead to different molecular and cellular regulations, and thus to different behavioral adaptations.",
+     "text": "Oxycodone, morphine, and heroin share a common target, the mu opioid receptor, but they lead to different molecular and cellular regulations and behavioral adaptations.",
+     "id": "F4",
+     "second_hand": ""
+    },
     {
      "passage": 34,
      "where": "Behavioral consequences of chronic opioid treatments › Intravenous self-administration paradigms",
      "quote": "This may be explain by the favorable pharmacokinetic parameters of oxycodone, e.g., better brain penetration, formation of long half-life metabolites, longer dopamine release",
-     "text": "Oxycodone has better brain penetration and produces longer dopamine release than some other opioids.",
-     "id": "F1",
-     "second_hand": ""
-    },
-    {
-     "passage": 36,
-     "where": "Conclusion",
-     "quote": "Kiyatkin reports that morphine and oxycodone were clearly less potent to induce brain hypoxia than heroin",
-     "text": "Oxycodone is less potent than heroin to induce brain hypoxia.",
-     "id": "F2",
+     "text": "Oxycodone may have favorable pharmacokinetic parameters including better brain penetration, the formation of long half-life metabolites, and longer dopamine release.",
+     "id": "F5",
      "second_hand": ""
     },
     {
      "passage": 15,
      "where": "Molecular adaptations following chronic treatments › Gene regulations",
      "quote": "Oxycodone regulates numerous genes that are involved in important biological processes, including drug metabolism, immune response, organic anion transport, antigen presentation via MHC class II molecule, the dopamine receptor signaling pathway, and the transmembrane receptor tyrosine kinase signaling pathway.",
-     "text": "Oxycodone regulates genes involved in the dopamine receptor signaling pathway.",
-     "id": "F3",
-     "second_hand": ""
-    }
-   ],
-   "limits": [
-    {
-     "passage": 35,
-     "where": "Conclusion",
-     "quote": "These two agonists are widely used, with morphine known for its analgesic properties and heroin used for drug abuse. This analysis clearly shows that, while these three opioids share a common target, MOR, they lead to different molecular and cellular regulations, and thus to different behavioral adaptations.",
-     "text": "The differences in molecular and cellular regulation between oxycodone, morphine, and heroin are not yet fully understood.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
-   "tag": "A"
-  },
-  {
-   "read": "full",
-   "ref": {
-    "id": "chen_2022",
-    "type": "article-journal",
-    "title": "Advances in the clinical application of oxycodone in the perioperative period",
-    "author": [
-     {
-      "family": "Chen",
-      "given": "Hong-Yang"
-     },
-     {
-      "family": "Wang",
-      "given": "Zi-Ning"
-     },
-     {
-      "family": "Zhang",
-      "given": "Wei-Yi"
-     },
-     {
-      "family": "Zhu",
-      "given": "Tao"
-     }
-    ],
-    "container-title": "World Journal of Clinical Cases",
-    "issued": {
-     "date-parts": [
-      [
-       2022
-      ]
-     ]
-    },
-    "DOI": "10.12998/wjcc.v10.i16.5156",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-27",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-11-27"
-     }
-    },
-    "volume": "10",
-    "issue": "16",
-    "page": "5156-5164",
-    "PMCID": "PMC9210879"
-   },
-   "doi": "10.12998/wjcc.v10.i16.5156",
-   "pmcid": "PMC9210879",
-   "title": "Advances in the clinical application of oxycodone in the perioperative period",
-   "year": 2022,
-   "journal": "World journal of clinical cases",
-   "kind": "review",
-   "people": false,
-   "near": 0.763,
-   "money": [],
-   "design": null,
-   "findings": [
-    {
-     "passage": 6,
-     "where": "INTRODUCTION",
-     "quote": "It mainly acts on smooth muscle by agonizing κ receptors to relieve visceral neuralgia; on the other hand, it can act on the central nervous system by agonizing μ receptors to produce analgesic effects.",
-     "text": "Oxycodone acts on the central nervous system by agonizing μ receptors to produce analgesic effects.",
-     "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 13,
-     "where": "ACUTE PAIN",
-     "quote": "Studies have shown that oxycodone reaches stable concentrations in the brain more quickly than morphine, making it superior to morphine for rapid analgesia.",
-     "text": "Oxycodone reaches stable concentrations in the brain more quickly than morphine.",
-     "id": "F5",
-     "second_hand": "Studies have shown that oxycodone reaches stable concentrations in the brain more quickly than morphine, making it superior to morphine for rapid analgesia."
-    },
-    {
-     "passage": 8,
-     "where": "PHARMACOKINETICS",
-     "quote": "Olkkola et al found that intravenous oxycodone has a rapid onset of action and can rapidly achieve blood‑brain homeostasis.",
-     "text": "Intravenous oxycodone has a rapid onset of action and can rapidly achieve blood‑brain homeostasis.",
+     "text": "Oxycodone regulates numerous genes involved in biological processes such as drug metabolism, immune response, organic anion transport, antigen presentation, and dopamine receptor and transmembrane receptor tyrosine kinase signaling pathways.",
      "id": "F6",
-     "second_hand": "Olkkola et al found that intravenous oxycodone has a rapid onset of action and can rapidly achieve blood-brain homeostasis."
+     "second_hand": ""
     }
    ],
    "limits": [],
    "tag": "B"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "cdc_prescription-opioids",
+    "type": "webpage",
+    "title": "About Prescription Opioids",
+    "author": [
+     {
+      "literal": "Centers for Disease Control and Prevention"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       6,
+       10
+      ]
+     ]
+    },
+    "URL": "https://www.cdc.gov/overdose-prevention/about/prescription-opioids.html",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       4
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-04"
+    }
+   },
+   "title": "About Prescription Opioids",
+   "year": 2025,
+   "kind": "official",
+   "people": true,
+   "near": 0.644,
+   "name": "Centers for Disease Control and Prevention",
+   "short": "the US Centers for Disease Control and Prevention",
+   "tier": 1,
+   "address": "https://www.cdc.gov/overdose-prevention/about/prescription-opioids.html",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 2,
+     "where": "What are prescription opioids?",
+     "quote": "Opioids are natural or synthetic chemicals that bind to receptors in your brain or body to reduce the intensity of pain signals reaching the brain.",
+     "text": "Opioids are natural or synthetic chemicals that bind to receptors in your brain or body to reduce the intensity of pain signals reaching the brain.",
+     "id": "F7",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "C"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "adf_opioids",
+    "type": "webpage",
+    "title": "Opioids",
+    "author": [
+     {
+      "literal": "Alcohol and Drug Foundation"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2024
+      ]
+     ]
+    },
+    "URL": "https://adf.org.au/drug-facts/opioids/",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       4
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-04"
+    }
+   },
+   "title": "Opioids",
+   "year": 2024,
+   "kind": "official",
+   "people": true,
+   "near": 0.605,
+   "name": "Alcohol and Drug Foundation",
+   "short": "Australia's Alcohol and Drug Foundation",
+   "tier": 2,
+   "address": "https://adf.org.au/drug-facts/opioids/",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 1,
+     "where": "What are opioids?",
+     "quote": "Opioids include any drug that acts on opioid receptors in the brain and body, and any natural or synthetic (lab-made) drug that is made from, or related to, the opium poppy.",
+     "text": "Opioids work by acting on opioid receptors in the brain and body.",
+     "id": "F8",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "What are opioids?",
+     "quote": "Opioids depress the central nervous system - meaning they slow down messages between the brain and the rest of the body.",
+     "text": "They depress the central nervous system, slowing down messages between the brain and the rest of the body.",
+     "id": "F9",
+     "second_hand": ""
+    },
+    {
+     "passage": 6,
+     "where": "Types of opioids / Opioid medications",
+     "quote": "These drugs can be used to reverse an opioid overdose (naloxone), and less commonly for the long-term treatment of opioid dependence (naltrexone). They work by binding to the same receptors in the brain as opioids, blocking the drug’s effects.",
+     "text": "Opioid antagonists bind to the same receptors as opioids, blocking their effects.",
+     "id": "F10",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "D"
   }
  ],
  "parts": [
   {
    "part": "short",
-   "text": "Oxycodone works in the brain by binding to mu receptors to stop pain. It also releases dopamine and reaches the brain faster than morphine.",
+   "text": "Oxycodone binds to mu-opioid receptors in the brain to reduce pain signals. It also slows down messages between the brain and the body.",
    "uses": [
-    "F4",
+    "F7",
     "F1",
-    "F5"
+    "F9"
    ],
    "rests_on": [
     {
-     "label": "F4",
-     "ref": "chen_2022",
-     "where": "INTRODUCTION",
-     "quote": "It mainly acts on smooth muscle by agonizing κ receptors to relieve visceral neuralgia; on the other hand, it can act on the central nervous system by agonizing μ receptors to produce analgesic effects.",
-     "sha": "aea3b73bc421d514"
+     "label": "F7",
+     "ref": "cdc_prescription-opioids",
+     "where": "What are prescription opioids?",
+     "quote": "Opioids are natural or synthetic chemicals that bind to receptors in your brain or body to reduce the intensity of pain signals reaching the brain.",
+     "sha": "11b978e3373326d2"
     },
     {
      "label": "F1",
-     "ref": "marie_2023",
-     "where": "Behavioral consequences of chronic opioid treatments › Intravenous self-administration paradigms",
-     "quote": "This may be explain by the favorable pharmacokinetic parameters of oxycodone, e.g., better brain penetration, formation of long half-life metabolites, longer dopamine release",
-     "sha": "2d79182af7bc7604"
+     "ref": "deodhar_2021",
+     "where": "3. Pharmacodynamic Considerations › 3.3. Opioid μ-Receptor (OPMR1) and Catechol-O-Methyl Transferase (COMT) Genetic Polymorphisms and Response to Opioid Drugs (PD and PGx; GRADE Low Quality ++−−)",
+     "quote": "Oxycodone and oxymorphone exert their pharmacological effects mainly as agonists to μ-opioid receptors.",
+     "sha": "212df7c57c72e233"
     },
     {
-     "label": "F5",
-     "ref": "chen_2022",
-     "where": "ACUTE PAIN",
-     "quote": "Studies have shown that oxycodone reaches stable concentrations in the brain more quickly than morphine, making it superior to morphine for rapid analgesia.",
-     "sha": "6804ca2e1e314bf1"
+     "label": "F9",
+     "ref": "adf_opioids",
+     "where": "What are opioids?",
+     "quote": "Opioids depress the central nervous system - meaning they slow down messages between the brain and the rest of the body.",
+     "sha": "a87f1e4f1d778c8b"
     }
    ]
   },
   {
    "part": "but",
-   "text": "This rests on 2 reviews.",
+   "text": "This rests on 2 reviews and 2 official pages.",
    "uses": [
     "DA",
-    "F4"
+    "DB",
+    "F7",
+    "F8"
    ],
    "fixed": true,
    "rests_on": [
     {
      "label": "DA",
-     "ref": "marie_2023",
-     "where": "Introduction",
-     "quote": "The aim of our study is to focus on the genomic and epigenetic regulatory features of oxycodone compared with other opioid agonists.",
-     "sha": "702e30a12a800d1e"
+     "ref": "deodhar_2021",
+     "where": "Abstract",
+     "quote": "In this review, we (1) analyze pharmacogenomic and drug-interaction studies to delineate the association between CYP2D6 activity and oxycodone efficacy, (2) review evidence from CYP3A4 drug-interaction studies to untangle the na",
+     "sha": "909459c1d2966f1b"
     },
     {
-     "label": "F4",
-     "ref": "chen_2022",
-     "where": "INTRODUCTION",
-     "quote": "It mainly acts on smooth muscle by agonizing κ receptors to relieve visceral neuralgia; on the other hand, it can act on the central nervous system by agonizing μ receptors to produce analgesic effects.",
-     "sha": "aea3b73bc421d514"
+     "label": "DB",
+     "ref": "marie_2023",
+     "where": "Abstract",
+     "quote": "The aim of this review is to focus on the genomic and epigenetic regulatory features of oxycodone compared with other opioid agonists.",
+     "sha": "8d6fc29420be7e87"
+    },
+    {
+     "label": "F7",
+     "ref": "cdc_prescription-opioids",
+     "where": "What are prescription opioids?",
+     "quote": "Opioids are natural or synthetic chemicals that bind to receptors in your brain or body to reduce the intensity of pain signals reaching the brain.",
+     "sha": "11b978e3373326d2"
+    },
+    {
+     "label": "F8",
+     "ref": "adf_opioids",
+     "where": "What are opioids?",
+     "quote": "Opioids include any drug that acts on opioid receptors in the brain and body, and any natural or synthetic (lab-made) drug that is made from, or related to, the opium poppy.",
+     "sha": "a87f1e4f1d778c8b"
     }
    ]
   },
   {
    "part": "how1",
-   "text": "A 2023 review comparing oxycodone with other opioids says it has better brain penetration and longer dopamine release.",
+   "text": "Opioids bind to receptors in the brain or body to reduce the intensity of pain signals reaching the brain.",
    "uses": [
-    "DA",
-    "F1"
+    "F7"
    ],
    "rests_on": [
     {
-     "label": "DA",
-     "ref": "marie_2023",
-     "where": "Introduction",
-     "quote": "The aim of our study is to focus on the genomic and epigenetic regulatory features of oxycodone compared with other opioid agonists.",
-     "sha": "702e30a12a800d1e"
-    },
-    {
-     "label": "F1",
-     "ref": "marie_2023",
-     "where": "Behavioral consequences of chronic opioid treatments › Intravenous self-administration paradigms",
-     "quote": "This may be explain by the favorable pharmacokinetic parameters of oxycodone, e.g., better brain penetration, formation of long half-life metabolites, longer dopamine release",
-     "sha": "2d79182af7bc7604"
+     "label": "F7",
+     "ref": "cdc_prescription-opioids",
+     "where": "What are prescription opioids?",
+     "quote": "Opioids are natural or synthetic chemicals that bind to receptors in your brain or body to reduce the intensity of pain signals reaching the brain.",
+     "sha": "11b978e3373326d2"
     }
    ],
-   "quote": "e.g., better brain penetration, formation of long half-life metabolites, longer dopamine release",
-   "quote_ref": "marie_2023"
+   "quote": "brain or body to reduce the intensity of pain signals reaching the brain",
+   "quote_ref": "cdc_prescription-opioids"
   },
   {
    "part": "how2",
-   "text": "A 2022 review says oxycodone binds to mu receptors for pain relief. It cites earlier work showing it reaches the brain faster than morphine.",
+   "text": "Opioids act on receptors in the brain and body, slowing down messages between the brain and the rest of the body.",
    "uses": [
-    "F4",
+    "F8",
+    "F9"
+   ],
+   "rests_on": [
+    {
+     "label": "F8",
+     "ref": "adf_opioids",
+     "where": "What are opioids?",
+     "quote": "Opioids include any drug that acts on opioid receptors in the brain and body, and any natural or synthetic (lab-made) drug that is made from, or related to, the opium poppy.",
+     "sha": "a87f1e4f1d778c8b"
+    },
+    {
+     "label": "F9",
+     "ref": "adf_opioids",
+     "where": "What are opioids?",
+     "quote": "Opioids depress the central nervous system - meaning they slow down messages between the brain and the rest of the body.",
+     "sha": "a87f1e4f1d778c8b"
+    }
+   ],
+   "quote": "Opioids include any drug that acts on opioid receptors in the brain and body",
+   "quote_ref": "adf_opioids"
+  },
+  {
+   "part": "how3",
+   "text": "Oxycodone works mainly by binding to mu-opioid receptors. In humans, the body converts it into oxymorphone, which also binds to these receptors.",
+   "uses": [
+    "F1",
+    "F3"
+   ],
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "deodhar_2021",
+     "where": "3. Pharmacodynamic Considerations › 3.3. Opioid μ-Receptor (OPMR1) and Catechol-O-Methyl Transferase (COMT) Genetic Polymorphisms and Response to Opioid Drugs (PD and PGx; GRADE Low Quality ++−−)",
+     "quote": "Oxycodone and oxymorphone exert their pharmacological effects mainly as agonists to μ-opioid receptors.",
+     "sha": "212df7c57c72e233"
+    },
+    {
+     "label": "F3",
+     "ref": "deodhar_2021",
+     "where": "Abstract",
+     "quote": "In humans, oxycodone is converted into several metabolites, particularly into oxymorphone, an active metabolite with potent μ-opioid receptor agonist activity.",
+     "sha": "909459c1d2966f1b"
+    }
+   ],
+   "quote": "Oxycodone and oxymorphone exert their pharmacological effects mainly as agonists to μ-opioid receptors",
+   "quote_ref": "deodhar_2021"
+  },
+  {
+   "part": "how4",
+   "text": "Oxycodone may enter the brain more easily and release dopamine for longer. It also affects genes involved in drug metabolism and immune response.",
+   "uses": [
     "F5",
     "F6"
    ],
    "rests_on": [
     {
-     "label": "F4",
-     "ref": "chen_2022",
-     "where": "INTRODUCTION",
-     "quote": "It mainly acts on smooth muscle by agonizing κ receptors to relieve visceral neuralgia; on the other hand, it can act on the central nervous system by agonizing μ receptors to produce analgesic effects.",
-     "sha": "aea3b73bc421d514"
-    },
-    {
      "label": "F5",
-     "ref": "chen_2022",
-     "where": "ACUTE PAIN",
-     "quote": "Studies have shown that oxycodone reaches stable concentrations in the brain more quickly than morphine, making it superior to morphine for rapid analgesia.",
-     "sha": "6804ca2e1e314bf1"
+     "ref": "marie_2023",
+     "where": "Behavioral consequences of chronic opioid treatments › Intravenous self-administration paradigms",
+     "quote": "This may be explain by the favorable pharmacokinetic parameters of oxycodone, e.g., better brain penetration, formation of long half-life metabolites, longer dopamine release",
+     "sha": "2d79182af7bc7604"
     },
     {
      "label": "F6",
-     "ref": "chen_2022",
-     "where": "PHARMACOKINETICS",
-     "quote": "Olkkola et al found that intravenous oxycodone has a rapid onset of action and can rapidly achieve blood‑brain homeostasis.",
-     "sha": "973907321d349113"
+     "ref": "marie_2023",
+     "where": "Molecular adaptations following chronic treatments › Gene regulations",
+     "quote": "Oxycodone regulates numerous genes that are involved in important biological processes, including drug metabolism, immune response, organic anion transport, antigen presentation via MHC class II molecule, the dopamine receptor signaling pathway, and the transmembrane receptor tyrosine kinase signaling pathway.",
+     "sha": "c1e73e612d5d9c20"
     }
    ],
-   "quote": "Studies have shown that oxycodone reaches stable concentrations in the brain more quickly than morphine",
-   "quote_ref": "chen_2022"
+   "quote": "e.g., better brain penetration, formation of long half-life metabolites, longer dopamine release",
+   "quote_ref": "marie_2023"
   }
  ],
  "complete": false,
@@ -392,6 +579,14 @@
    "why": "passed every gate",
    "short": "Opioids bind to brain receptors to lower pain signals. Oxycodone's pain relief comes mostly from acting on the mu-opioid receptor.",
    "complete": false
+  },
+  {
+   "on": "2026-11-27",
+   "lane": 19,
+   "status": "published",
+   "why": "passed every gate",
+   "short": "Oxycodone works in the brain by binding to mu receptors to stop pain. It also releases dopamine and reaches the brain faster than morphine.",
+   "complete": false
   }
  ],
  "looked": [
@@ -400,9 +595,8 @@
    "read": "full",
    "kind": "review",
    "at": "10.3390/pharmaceutics13091466",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 3,
+   "thrown": []
   },
   {
    "title": "Oxycodone, an opioid like the others?",
@@ -413,72 +607,97 @@
    "thrown": [
     {
      "kind": "limit",
-     "text": "The gene regulation findings are based on repeated oxycodone administration in laboratory rats.",
-     "quote": "To obtain a global profile of genes regulated by repeated oxycodone administration (8 days 15 mg/kg i.p., twice daily, with sacrifice 12 h after the last injection) Affymetrix microarrays have been us",
+     "text": "It is not yet clear how to explain the differences in molecular and cellular regulations between different opioid ligands.",
+     "quote": "It is not yet clear how we can explain these differences, however one of the key features may be differences in pharmacodynamic and pharmacokinetic properties, as described here.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
   },
   {
-   "title": "Advances in the clinical application of oxycodone in the perioperative period",
-   "read": "full",
-   "kind": "review",
-   "at": "10.12998/wjcc.v10.i16.5156",
+   "title": "Oxycodone Hydrochloride",
+   "read": "page",
+   "kind": "official",
+   "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aa7ac2bf-d9ed-445d-b394-4d3fe39780ca",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "About Prescription Opioids",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.cdc.gov/overdose-prevention/about/prescription-opioids.html",
+   "kept": 1,
+   "thrown": []
+  },
+  {
+   "title": "Opioid painkillers",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.talktofrank.com/drug/opiateopioid-painkillers",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Opioids",
+   "read": "page",
+   "kind": "official",
+   "at": "https://adf.org.au/drug-facts/opioids/",
    "kept": 3,
    "thrown": [
     {
-     "kind": "text",
-     "text": "Review article summarizing oxycodone pharmacology",
-     "quote": "Oxycodone is a semi-synthetic opioid extracted from a plant derivative of tiabaine and gradually applied in clinical practice. It is an opioid μ and κ receptor agonist, which is a class of potent opio",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "The paper does not specify additional receptor subtypes or brain regions involved beyond μ and κ receptors.",
-     "quote": "It mainly acts on smooth muscle by agonizing κ receptors to relieve visceral neuralgia; on the other hand, it can act on the central nervous system by agonizing μ receptors to produce analgesic effect",
-     "why": "the sentence is not carried by its quote and passage"
+     "kind": "finding",
+     "text": "The immediate effects of prescription opioids include pain relief, euphoria, drowsiness, slowed breathing and heartbeat, nausea, headache, and other listed symptoms.",
+     "quote": "The immediate effects of opioids can include: pain relief; psychological effects including feelings of comfort, euphoria, contentment, relaxation, detachment, and happiness; drowsiness or falling asle",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
   }
  ],
  "plan": {
   "short": [
-   "F4",
-   "F1",
-   "F5"
+   "F7",
+   "F1"
   ],
   "direct": "",
-  "but": [
-   "L1"
-  ],
+  "but": [],
   "how": [
    [
-    "DA",
-    "F1"
+    "F7"
    ],
    [
-    "F4",
+    "F8",
+    "F9"
+   ],
+   [
+    "F1",
+    "F3"
+   ],
+   [
     "F5",
     "F6"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "cellular signaling pathways after receptor activation"
  },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.2577,
-   "but": 0.7954,
-   "how1": 0.9195,
-   "how2": 0.1686
+   "short": 0.7684,
+   "but": 0.0613,
+   "how1": 0.9319,
+   "how2": 0.8863,
+   "how3": 0.5892,
+   "how4": 0.9375
   },
   "scores_quotes_alone": {
-   "short": 0.3174,
-   "but": 0.094,
-   "how1": 0.7784,
-   "how2": 0.1178
+   "short": 0.5418,
+   "but": 0.0047,
+   "how1": 0.761,
+   "how2": 0.7424,
+   "how3": 0.6231,
+   "how4": 0.4589
   }
  },
  "tries": [
@@ -488,93 +707,116 @@
    "parts": [
     {
      "part": "short",
-     "text": "Oxycodone works in the brain by binding to mu receptors to stop pain. It also releases dopamine and reaches the brain faster than morphine.",
+     "text": "Oxycodone binds to mu-opioid receptors in the brain to reduce pain signals. It also slows down messages between the brain and body.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "chen_2022",
-       "where": "INTRODUCTION",
-       "quote": "It mainly acts on smooth muscle by agonizing κ receptors to relieve visceral neuralgia; on the other hand, it can act on the central nervous system by agonizing μ receptors to produce analgesic effects.",
-       "sha": "aea3b73bc421d514"
+       "label": "F7",
+       "ref": "cdc_prescription-opioids",
+       "where": "What are prescription opioids?",
+       "quote": "Opioids are natural or synthetic chemicals that bind to receptors in your brain or body to reduce the intensity of pain signals reaching the brain.",
+       "sha": "11b978e3373326d2"
       },
       {
        "label": "F1",
-       "ref": "marie_2023",
-       "where": "Behavioral consequences of chronic opioid treatments › Intravenous self-administration paradigms",
-       "quote": "This may be explain by the favorable pharmacokinetic parameters of oxycodone, e.g., better brain penetration, formation of long half-life metabolites, longer dopamine release",
-       "sha": "2d79182af7bc7604"
-      },
-      {
-       "label": "F5",
-       "ref": "chen_2022",
-       "where": "ACUTE PAIN",
-       "quote": "Studies have shown that oxycodone reaches stable concentrations in the brain more quickly than morphine, making it superior to morphine for rapid analgesia.",
-       "sha": "6804ca2e1e314bf1"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "The exact differences in how oxycodone changes brain cells compared to morphine and heroin are not yet fully understood.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "marie_2023",
-       "where": "Conclusion",
-       "quote": "These two agonists are widely used, with morphine known for its analgesic properties and heroin used for drug abuse. This analysis clearly shows that, while these three opioids share a common target, MOR, they lead to different molecular and cellular regulations, and thus to different behavioral adaptations.",
-       "sha": "481a98772d21ac9c"
+       "ref": "deodhar_2021",
+       "where": "3. Pharmacodynamic Considerations › 3.3. Opioid μ-Receptor (OPMR1) and Catechol-O-Methyl Transferase (COMT) Genetic Polymorphisms and Response to Opioid Drugs (PD and PGx; GRADE Low Quality ++−−)",
+       "quote": "Oxycodone and oxymorphone exert their pharmacological effects mainly as agonists to μ-opioid receptors.",
+       "sha": "212df7c57c72e233"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it is about something else than the short answer"
+     "said": "The claim that oxycodone \"slows down messages between the brain and body\" is not stated in the provided passages."
+    },
+    {
+     "part": "but",
+     "text": "These details come from a review, which summarizes past research rather than testing people directly.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "adf_opioids",
+       "where": "What are opioids?",
+       "quote": "Opioids include any drug that acts on opioid receptors in the brain and body, and any natural or synthetic (lab-made) drug that is made from, or related to, the opium poppy.",
+       "sha": "a87f1e4f1d778c8b"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not indicate that the information comes from a review summarizing past research."
     },
     {
      "part": "how1",
-     "text": "A 2023 review comparing oxycodone with other opioids says it has better brain penetration and longer dopamine release.",
+     "text": "Opioids bind to receptors in the brain or body to reduce the intensity of pain signals reaching the brain.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "marie_2023",
-       "where": "Introduction",
-       "quote": "The aim of our study is to focus on the genomic and epigenetic regulatory features of oxycodone compared with other opioid agonists.",
-       "sha": "702e30a12a800d1e"
-      },
-      {
-       "label": "F1",
-       "ref": "marie_2023",
-       "where": "Behavioral consequences of chronic opioid treatments › Intravenous self-administration paradigms",
-       "quote": "This may be explain by the favorable pharmacokinetic parameters of oxycodone, e.g., better brain penetration, formation of long half-life metabolites, longer dopamine release",
-       "sha": "2d79182af7bc7604"
+       "label": "F7",
+       "ref": "cdc_prescription-opioids",
+       "where": "What are prescription opioids?",
+       "quote": "Opioids are natural or synthetic chemicals that bind to receptors in your brain or body to reduce the intensity of pain signals reaching the brain.",
+       "sha": "11b978e3373326d2"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "A 2022 review says oxycodone acts on mu receptors for pain. It reports earlier work that it reaches stable brain levels faster than morphine.",
+     "text": "Opioids act on receptors in the brain and body, slowing down messages between the brain and the rest of the body.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "chen_2022",
-       "where": "INTRODUCTION",
-       "quote": "It mainly acts on smooth muscle by agonizing κ receptors to relieve visceral neuralgia; on the other hand, it can act on the central nervous system by agonizing μ receptors to produce analgesic effects.",
-       "sha": "aea3b73bc421d514"
+       "label": "F8",
+       "ref": "adf_opioids",
+       "where": "What are opioids?",
+       "quote": "Opioids include any drug that acts on opioid receptors in the brain and body, and any natural or synthetic (lab-made) drug that is made from, or related to, the opium poppy.",
+       "sha": "a87f1e4f1d778c8b"
       },
       {
+       "label": "F9",
+       "ref": "adf_opioids",
+       "where": "What are opioids?",
+       "quote": "Opioids depress the central nervous system - meaning they slow down messages between the brain and the rest of the body.",
+       "sha": "a87f1e4f1d778c8b"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Oxycodone works mainly by activating mu-opioid receptors. In humans, the body converts it into oxymorphone, which also activates these receptors.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "deodhar_2021",
+       "where": "3. Pharmacodynamic Considerations › 3.3. Opioid μ-Receptor (OPMR1) and Catechol-O-Methyl Transferase (COMT) Genetic Polymorphisms and Response to Opioid Drugs (PD and PGx; GRADE Low Quality ++−−)",
+       "quote": "Oxycodone and oxymorphone exert their pharmacological effects mainly as agonists to μ-opioid receptors.",
+       "sha": "212df7c57c72e233"
+      },
+      {
+       "label": "F3",
+       "ref": "deodhar_2021",
+       "where": "Abstract",
+       "quote": "In humans, oxycodone is converted into several metabolites, particularly into oxymorphone, an active metabolite with potent μ-opioid receptor agonist activity.",
+       "sha": "909459c1d2966f1b"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "Oxycodone may enter the brain more easily and release dopamine for longer. It also affects genes involved in drug metabolism and immune response.",
+     "rests_on": [
+      {
        "label": "F5",
-       "ref": "chen_2022",
-       "where": "ACUTE PAIN",
-       "quote": "Studies have shown that oxycodone reaches stable concentrations in the brain more quickly than morphine, making it superior to morphine for rapid analgesia.",
-       "sha": "6804ca2e1e314bf1"
+       "ref": "marie_2023",
+       "where": "Behavioral consequences of chronic opioid treatments › Intravenous self-administration paradigms",
+       "quote": "This may be explain by the favorable pharmacokinetic parameters of oxycodone, e.g., better brain penetration, formation of long half-life metabolites, longer dopamine release",
+       "sha": "2d79182af7bc7604"
       },
       {
        "label": "F6",
-       "ref": "chen_2022",
-       "where": "PHARMACOKINETICS",
-       "quote": "Olkkola et al found that intravenous oxycodone has a rapid onset of action and can rapidly achieve blood‑brain homeostasis.",
-       "sha": "973907321d349113"
+       "ref": "marie_2023",
+       "where": "Molecular adaptations following chronic treatments › Gene regulations",
+       "quote": "Oxycodone regulates numerous genes that are involved in important biological processes, including drug metabolism, immune response, organic anion transport, antigen presentation via MHC class II molecule, the dopamine receptor signaling pathway, and the transmembrane receptor tyrosine kinase signaling pathway.",
+       "sha": "c1e73e612d5d9c20"
       }
      ],
      "ok": true
@@ -587,93 +829,93 @@
    "parts": [
     {
      "part": "short",
-     "text": "Oxycodone works in the brain by binding to mu receptors to stop pain. It also releases dopamine and reaches the brain faster than morphine.",
+     "text": "Oxycodone binds to mu-opioid receptors in the brain to reduce the intensity of pain signals reaching the brain.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "chen_2022",
-       "where": "INTRODUCTION",
-       "quote": "It mainly acts on smooth muscle by agonizing κ receptors to relieve visceral neuralgia; on the other hand, it can act on the central nervous system by agonizing μ receptors to produce analgesic effects.",
-       "sha": "aea3b73bc421d514"
+       "label": "F7",
+       "ref": "cdc_prescription-opioids",
+       "where": "What are prescription opioids?",
+       "quote": "Opioids are natural or synthetic chemicals that bind to receptors in your brain or body to reduce the intensity of pain signals reaching the brain.",
+       "sha": "11b978e3373326d2"
       },
       {
        "label": "F1",
-       "ref": "marie_2023",
-       "where": "Behavioral consequences of chronic opioid treatments › Intravenous self-administration paradigms",
-       "quote": "This may be explain by the favorable pharmacokinetic parameters of oxycodone, e.g., better brain penetration, formation of long half-life metabolites, longer dopamine release",
-       "sha": "2d79182af7bc7604"
-      },
-      {
-       "label": "F5",
-       "ref": "chen_2022",
-       "where": "ACUTE PAIN",
-       "quote": "Studies have shown that oxycodone reaches stable concentrations in the brain more quickly than morphine, making it superior to morphine for rapid analgesia.",
-       "sha": "6804ca2e1e314bf1"
+       "ref": "deodhar_2021",
+       "where": "3. Pharmacodynamic Considerations › 3.3. Opioid μ-Receptor (OPMR1) and Catechol-O-Methyl Transferase (COMT) Genetic Polymorphisms and Response to Opioid Drugs (PD and PGx; GRADE Low Quality ++−−)",
+       "quote": "Oxycodone and oxymorphone exert their pharmacological effects mainly as agonists to μ-opioid receptors.",
+       "sha": "212df7c57c72e233"
       }
      ],
      "ok": true
     },
     {
      "part": "but",
-     "text": "The exact differences in how oxycodone changes brain cells compared to morphine and heroin are not yet fully understood.",
+     "text": "This information comes from a review summarizing past research, not from a single new experiment.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "marie_2023",
-       "where": "Conclusion",
-       "quote": "These two agonists are widely used, with morphine known for its analgesic properties and heroin used for drug abuse. This analysis clearly shows that, while these three opioids share a common target, MOR, they lead to different molecular and cellular regulations, and thus to different behavioral adaptations.",
-       "sha": "481a98772d21ac9c"
+       "label": "F1",
+       "ref": "deodhar_2021",
+       "where": "3. Pharmacodynamic Considerations › 3.3. Opioid μ-Receptor (OPMR1) and Catechol-O-Methyl Transferase (COMT) Genetic Polymorphisms and Response to Opioid Drugs (PD and PGx; GRADE Low Quality ++−−)",
+       "quote": "Oxycodone and oxymorphone exert their pharmacological effects mainly as agonists to μ-opioid receptors.",
+       "sha": "212df7c57c72e233"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it is about something else than the short answer"
+     "said": "The passage does not explicitly state that the information is not from a single new experiment; it only indicates that studies are being reviewed."
     },
     {
      "part": "how1",
-     "text": "A 2023 review comparing oxycodone with other opioids says it has better brain penetration and longer dopamine release.",
+     "text": "Opioids are natural or synthetic chemicals that bind to receptors in the brain or body to reduce pain signal intensity.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "marie_2023",
-       "where": "Introduction",
-       "quote": "The aim of our study is to focus on the genomic and epigenetic regulatory features of oxycodone compared with other opioid agonists.",
-       "sha": "702e30a12a800d1e"
-      },
-      {
-       "label": "F1",
-       "ref": "marie_2023",
-       "where": "Behavioral consequences of chronic opioid treatments › Intravenous self-administration paradigms",
-       "quote": "This may be explain by the favorable pharmacokinetic parameters of oxycodone, e.g., better brain penetration, formation of long half-life metabolites, longer dopamine release",
-       "sha": "2d79182af7bc7604"
+       "label": "F7",
+       "ref": "cdc_prescription-opioids",
+       "where": "What are prescription opioids?",
+       "quote": "Opioids are natural or synthetic chemicals that bind to receptors in your brain or body to reduce the intensity of pain signals reaching the brain.",
+       "sha": "11b978e3373326d2"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "A 2022 review says oxycodone acts on mu receptors for pain. It reports earlier work that it reaches stable brain levels faster than morphine.",
+     "text": "Opioids act on receptors in the brain and body, slowing down messages between the brain and the rest of the body.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "chen_2022",
-       "where": "INTRODUCTION",
-       "quote": "It mainly acts on smooth muscle by agonizing κ receptors to relieve visceral neuralgia; on the other hand, it can act on the central nervous system by agonizing μ receptors to produce analgesic effects.",
-       "sha": "aea3b73bc421d514"
+       "label": "F8",
+       "ref": "adf_opioids",
+       "where": "What are opioids?",
+       "quote": "Opioids include any drug that acts on opioid receptors in the brain and body, and any natural or synthetic (lab-made) drug that is made from, or related to, the opium poppy.",
+       "sha": "a87f1e4f1d778c8b"
       },
       {
+       "label": "F9",
+       "ref": "adf_opioids",
+       "where": "What are opioids?",
+       "quote": "Opioids depress the central nervous system - meaning they slow down messages between the brain and the rest of the body.",
+       "sha": "a87f1e4f1d778c8b"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "Oxycodone may have better brain penetration and longer dopamine release, and it regulates genes involved in drug metabolism and immune response.",
+     "rests_on": [
+      {
        "label": "F5",
-       "ref": "chen_2022",
-       "where": "ACUTE PAIN",
-       "quote": "Studies have shown that oxycodone reaches stable concentrations in the brain more quickly than morphine, making it superior to morphine for rapid analgesia.",
-       "sha": "6804ca2e1e314bf1"
+       "ref": "marie_2023",
+       "where": "Behavioral consequences of chronic opioid treatments › Intravenous self-administration paradigms",
+       "quote": "This may be explain by the favorable pharmacokinetic parameters of oxycodone, e.g., better brain penetration, formation of long half-life metabolites, longer dopamine release",
+       "sha": "2d79182af7bc7604"
       },
       {
        "label": "F6",
-       "ref": "chen_2022",
-       "where": "PHARMACOKINETICS",
-       "quote": "Olkkola et al found that intravenous oxycodone has a rapid onset of action and can rapidly achieve blood‑brain homeostasis.",
-       "sha": "973907321d349113"
+       "ref": "marie_2023",
+       "where": "Molecular adaptations following chronic treatments › Gene regulations",
+       "quote": "Oxycodone regulates numerous genes that are involved in important biological processes, including drug metabolism, immune response, organic anion transport, antigen presentation via MHC class II molecule, the dopamine receptor signaling pathway, and the transmembrane receptor tyrosine kinase signaling pathway.",
+       "sha": "c1e73e612d5d9c20"
       }
      ],
      "ok": true
@@ -683,20 +925,50 @@
  ],
  "dropped": [
   {
-   "try": 3,
-   "part": "but",
-   "text": "The exact differences in how oxycodone changes brain cells compared to morphine and heroin are not yet fully understood.",
+   "try": 2,
+   "part": "how3",
+   "text": "In humans, oxycodone is converted into oxymorphone, which also acts as an agonist to mu-opioid receptors.",
    "rests_on": [
     {
-     "label": "L1",
-     "ref": "marie_2023",
-     "where": "Conclusion",
-     "quote": "These two agonists are widely used, with morphine known for its analgesic properties and heroin used for drug abuse. This analysis clearly shows that, while these three opioids share a common target, MOR, they lead to different molecular and cellular regulations, and thus to different behavioral adaptations.",
-     "sha": "481a98772d21ac9c"
+     "label": "F1",
+     "ref": "deodhar_2021",
+     "where": "3. Pharmacodynamic Considerations › 3.3. Opioid μ-Receptor (OPMR1) and Catechol-O-Methyl Transferase (COMT) Genetic Polymorphisms and Response to Opioid Drugs (PD and PGx; GRADE Low Quality ++−−)",
+     "quote": "Oxycodone and oxymorphone exert their pharmacological effects mainly as agonists to μ-opioid receptors.",
+     "sha": "212df7c57c72e233"
+    },
+    {
+     "label": "F3",
+     "ref": "deodhar_2021",
+     "where": "Abstract",
+     "quote": "In humans, oxycodone is converted into several metabolites, particularly into oxymorphone, an active metabolite with potent μ-opioid receptor agonist activity.",
+     "sha": "909459c1d2966f1b"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: a word a 14-year-old would not know (“agonist”): say it in everyday words, or explain it in brackets right after it"
+  },
+  {
+   "try": 3,
+   "part": "but",
+   "text": "These details come from reviews and official pages, not from a single new experiment on people.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "deodhar_2021",
+     "where": "3. Pharmacodynamic Considerations › 3.3. Opioid μ-Receptor (OPMR1) and Catechol-O-Methyl Transferase (COMT) Genetic Polymorphisms and Response to Opioid Drugs (PD and PGx; GRADE Low Quality ++−−)",
+     "quote": "Oxycodone and oxymorphone exert their pharmacological effects mainly as agonists to μ-opioid receptors.",
+     "sha": "212df7c57c72e233"
+    },
+    {
+     "label": "F7",
+     "ref": "cdc_prescription-opioids",
+     "where": "What are prescription opioids?",
+     "quote": "Opioids are natural or synthetic chemicals that bind to receptors in your brain or body to reduce the intensity of pain signals reaching the brain.",
+     "sha": "11b978e3373326d2"
     }
    ],
    "by": "the second reader",
-   "said": "it is about something else than the short answer"
+   "said": "The passages do not state that the details come from reviews and official pages rather than a single new experiment on people."
   }
  ],
  "with_checked": {
