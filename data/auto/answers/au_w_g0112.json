@@ -15,45 +15,43 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-03",
+  "on": "2026-12-04",
   "models": {
-   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader": "gemini:gemini-3.5-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
    "checker": "groq:openai/gpt-oss-120b",
    "planner": "groq:openai/gpt-oss-120b",
    "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3-flash-preview",
-   "team": "team H",
-   "reader_2": "groq:openai/gpt-oss-20b",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
    "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also2_else": "gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "47168369031",
+  "run": "47302779010",
   "read_by": {
-   "llama-4-scout-17b-16e-instruct": 2,
-   "gemini-3.5-flash-lite": 1
+   "gemini-3.5-flash-lite": 2,
+   "gpt-oss-20b": 1
   },
-  "read_seconds": 31,
+  "read_seconds": 11,
   "from": {
-   "papers": 1,
+   "papers": 2,
    "summaries": 0,
    "official": 1
   },
-  "neurons": 175.9,
-  "seconds": 425
+  "neurons": 0.0,
+  "seconds": 115
  },
- "status": "waiting",
- "why": "passed every reader that could be asked, but a further reader of its team could not be (gemini-3-flash-preview): it is worked on again by itself when that reader can be asked",
+ "status": "none",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (a further reader (gemini-3.6-flash) did not accept it: The passages provided for sentence 1 state that HHC has broadly similar effects to Δ9-THC in lab tests and animals, but they do not state that it is weaker.); but (a further reader (gemini-3.6-flash) did not accept it: The passage specifies that the effects of HHC 'treatment' have not been studied in humans, which is narrower than saying no study has looked at HHC effects in humans at all. Furthermore, 'a biological profile has not been established' is no). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "read": "9 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
-  "rules": "broken at try 1: short: a clinical word where an everyday one exists (“intoxication”): say it plainly; written again, then nothing against it",
-  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 5 of 6; gemini-3-flash-preview could not be asked: gemini could not be reached: The read operation timed out; gemini-4-hydrogen could not be asked: the time for this question was over before gemini-4-hydrogen could be asked; gemini-3.8-flash could not be asked: the time for this question was over before gemini-3.8-flash could be asked",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.08, but 0.01, how1 0.80, how2 0.02, how3 0.97, how4 0.98",
-  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3-flash-preview; 2 How-do-we-know line(s) dropped; it also found that the short answer answers the question and that the But is about that answer",
-  "but": "the writer's But was not accepted (our own checker does not find it in the words it rests on (0.01): say only what those words say, in their own measure): the code wrote the But itself, from what this answer rests on",
-  "checked": "set beside the checked claims of the same page: nothing against them"
+  "read": "9 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
+  "rules": "broken at try 3: how3: it repeats 14 words of the short answer (“severe intoxication cases involving hhc have been documented in”): each line of How adds something the short answer does not already say; short: a clinical word where an everyday one exists (“intoxication”): say it plainly",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 5 of 6; gemini-3.6-flash accepted 2 of 6",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.09, but 0.69, how1 0.60, how2 0.79, how3 0.95, how4 0.55",
+  "check": "not accepted at try 2: a second reader did not accept short (a further reader (gemini-3.6-flash) did not accept it: The passages provided for sentence 1 state that HHC has broadly similar effects to Δ9-THC in lab tests and animals, but they do not state that it is weaker.); but (a further reader (gemini-3.6-flash) did not accept it: The passage specifies that the effects of HHC 'treatment' have not been studied in humans, which is narrower than saying no study has looked at HHC effects in humans at all. Furthermore, 'a biological profile has not been established' is no). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
  },
  "sources": [
   {
@@ -94,10 +92,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-03",
+     "verified_on": "2026-12-04",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-03"
+      "checked_on": "2026-12-04"
      }
     },
     "volume": "19",
@@ -120,31 +118,31 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "This structured narrative review evaluated current evidence on the forensic, toxicological, pharmacological, and analytical implications of SSCs.",
-    "text": "structured narrative review"
+    "quote": "Semi‑synthetic cannabinoids (SSCs) are chemically modified derivatives of naturally occurring phytocannabinoids that have rapidly emerged in commercial cannabis and hemp‑derived products, including vape cartridges, edibles, infused oils, and concentrated extracts.",
+    "text": "Structured narrative review of semi‑synthetic cannabinoids"
    },
    "findings": [
     {
      "passage": 47,
      "where": "3. Impact of Semi-Synthetic Cannabinoids on Forensic Toxicology › 3.5. Clinical and Forensic Case Implications",
-     "quote": "Controlled pharmacokinetic investigations further indicated that HHC exposure may produce persistent psychophysical impairment following both oral and inhalational administration.",
-     "text": "Controlled pharmacokinetic investigations further indicated that HHC exposure may produce persistent psychophysical impairment following both oral and inhalational administration.",
+     "quote": "Severe poisoning cases involving HHC‑C8 and HHC‑C9 analogues demonstrated prolonged neurological impairment and delayed recovery despite initially negative routine toxicology screens.",
+     "text": "Severe poisoning cases involving HHC‑C8 and HHC‑C9 analogues caused prolonged neurological impairment and delayed recovery, even when routine toxicology screens were initially negative.",
      "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 64,
      "where": "4. Impact of Semi-Synthetic Cannabinoids on Public Health › 4.2. Acute Toxicity and Clinical Manifestations",
-     "quote": "Severe intoxication cases involving HHC, HHC-P, HHC-C8, and HHC-C9 have been documented in both the emergency medicine and forensic literature.",
-     "text": "Severe intoxication cases involving HHC, HHC-P, HHC-C8, and HHC-C9 have been documented in both the emergency medicine and forensic literature.",
+     "quote": "Severe intoxication cases involving HHC, HHC‑P, HHC‑C8, and HHC‑C9 have been documented in both the emergency medicine and forensic literature.",
+     "text": "Severe intoxication cases involving HHC, HHC‑P, HHC‑C8, and HHC‑C9 have been documented in emergency medicine and forensic literature.",
      "id": "F2",
      "second_hand": ""
     },
     {
      "passage": 64,
      "where": "4. Impact of Semi-Synthetic Cannabinoids on Public Health › 4.2. Acute Toxicity and Clinical Manifestations",
-     "quote": "Thomsen et al. reported prolonged unconsciousness and sedation following HHC-C8 exposure, while Reiter et al. described persistent neurological and cognitive impairment after recreational use of HHC-C9.",
-     "text": "Thomsen et al. reported prolonged unconsciousness and sedation following HHC-C8 exposure, while Reiter et al. described persistent neurological and cognitive impairment after recreational use of HHC-C9.",
+     "quote": "Thomsen et al. reported prolonged unconsciousness and sedation following HHC‑C8 exposure, while Reiter et al. described persistent neurological and cognitive impairment after recreational use of HHC‑C9.",
+     "text": "Thomsen et al. reported prolonged unconsciousness and sedation after HHC‑C8 exposure, and Reiter et al. described persistent neurological and cognitive impairment after recreational use of HHC‑C9.",
      "id": "F3",
      "second_hand": "Thomsen et al reported prolonged unconsciousness and sedation following HHC-C8 exposure, while Reiter et al described persistent neurological and cognitive impairment after recreat"
     }
@@ -153,13 +151,129 @@
     {
      "passage": 102,
      "where": "6. Research Gaps and Limitations",
-     "quote": "Furthermore, limited toxicological data on chronic exposure, neurocognitive consequences, psychiatric complications, cardiovascular toxicity, reproductive effects, and dependence potential restricts comprehensive risk assessment.",
-     "text": "Limited toxicological data on chronic exposure, neurocognitive consequences, psychiatric complications, cardiovascular toxicity, reproductive effects, and dependence potential restricts comprehensive risk assessment.",
+     "quote": "Many studies focus primarily on HHC and related analogues, while alternative SSC scaffolds remain poorly characterized.",
+     "text": "Many studies focus primarily on HHC and related analogues, leaving alternative SSC scaffolds poorly characterized.",
      "id": "L1",
      "second_hand": ""
     }
    ],
    "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "docampopalacios_2023",
+    "type": "article-journal",
+    "title": "Saturated cannabinoids: Update on synthesis strategies and biological studies of these emerging cannabinoid analogs",
+    "author": [
+     {
+      "family": "Docampo-Palacios",
+      "given": "Maite L."
+     },
+     {
+      "family": "Ramirez",
+      "given": "Giovanni A."
+     },
+     {
+      "family": "Tesfatsion",
+      "given": "Tesfay T."
+     },
+     {
+      "family": "Okhovat",
+      "given": "Alex"
+     },
+     {
+      "family": "Pittiglio",
+      "given": "Monica"
+     },
+     {
+      "family": "Ray",
+      "given": "Kyle P."
+     },
+     {
+      "family": "Cruces",
+      "given": "Westley"
+     }
+    ],
+    "container-title": "Molecules",
+    "issued": {
+     "date-parts": [
+      [
+       2023
+      ]
+     ]
+    },
+    "DOI": "10.3390/molecules28176434",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-04",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-04"
+     }
+    },
+    "volume": "28",
+    "issue": "17",
+    "number": "6434",
+    "PMCID": "PMC10490552"
+   },
+   "doi": "10.3390/molecules28176434",
+   "pmcid": "PMC10490552",
+   "title": "Saturated Cannabinoids: Update on Synthesis Strategies and Biological Studies of These Emerging Cannabinoid Analogs",
+   "year": 2023,
+   "journal": "Molecules (Basel, Switzerland)",
+   "kind": "review",
+   "people": false,
+   "near": 0.683,
+   "money": [
+    "This research received no external funding."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "A background on the discovery, synthesis, and pharmacology studies of hydrogenated and saturated cannabinoids is described.",
+    "text": "a review of synthesis strategies and biological studies of saturated cannabinoids including HHC"
+   },
+   "findings": [
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "According to laboratory studies in vitro, and in several animal species in vivo, HHC is reported to have broadly similar effects to Δ9-tetrahydrocannabinol (Δ9-THC)",
+     "text": "According to laboratory studies in vitro, and in several animal species in vivo, HHC is reported to have broadly similar effects to Δ9-tetrahydrocannabinol (Δ9-THC).",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 103,
+     "where": "8. Pharmacological and Toxicological Properties of Saturated Cannabinoids › 8.2. In Vivo Effects of Saturated Cannabinoid Analogs",
+     "quote": "Graziano et al. carried out studies in vivo with both HHC diastereomers displaying effects in the central nervous system, with lower potency than Δ9-THC.",
+     "text": "Studies in vivo with both HHC diastereomers displayed effects in the central nervous system, with lower potency than Δ9-THC.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 103,
+     "where": "8. Pharmacological and Toxicological Properties of Saturated Cannabinoids › 8.2. In Vivo Effects of Saturated Cannabinoid Analogs",
+     "quote": "Also, this study revealed that 9(R)-HHC is more potent than 9(S)-HHC, suggesting that this diastereomer could lead to a possible addiction potential.",
+     "text": "The 9(R)-HHC diastereomer is more potent than 9(S)-HHC, suggesting that this diastereomer could lead to a possible addiction potential.",
+     "id": "F6",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "However, the effects of HHC treatment have not been studied in humans, and thus a biological profile has not been established.",
+     "text": "The effects of HHC treatment have not been studied in humans, and thus a biological profile has not been established.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
+   "tag": "B"
   },
   {
    "read": "page",
@@ -183,14 +297,14 @@
       [
        2026,
        12,
-       3
+       4
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-03"
+     "verified_on": "2026-12-04"
     }
    },
    "title": "Synthetic and semi-synthetic cannabinoids",
@@ -210,129 +324,34 @@
      "passage": 4,
      "where": "Quick info / Effects on your body",
      "quote": "Effects can be similar to cannabis but can also be stronger or more unpleasant.",
-     "text": "Effects of HHC can be similar to cannabis but can also be stronger or more unpleasant.",
+     "text": "The effects can resemble cannabis or be stronger or more unpleasant.",
      "id": "F7",
      "second_hand": ""
     },
     {
-     "passage": 12,
-     "where": "Mixing Synthetic and semi-synthetic cannabinoids with other drugs / Physical health risks",
-     "quote": "Many cannabinoids have a chemical structure that is similar to serotonin, a natural chemical found in the body. It’s been suggested that there’s a risk that synthetic and semi-synthetic cannabinoids could overstimulate the serotonin system (called serotonin syndrome), which can result in high fever, rapid pulse, sweating, agitation, confusion, convulsions, organ failure, coma and even death.",
-     "text": "There is a risk that HHC could overstimulate the serotonin system, resulting in high fever, rapid pulse, sweating, agitation, confusion, convulsions, organ failure, coma, and even death.",
+     "passage": 1,
+     "where": "Top of the page",
+     "quote": "Synthetic cannabinoids are artificial chemicals that act on the cannabinoid receptors in the brain. Semi-synthetic cannabinoids are chemicals derived from the cannabis plant but altered so that they end up being chemicals that do not occur naturally.",
+     "text": "Synthetic cannabinoids are artificial chemicals acting on brain cannabinoid receptors, while semi-synthetic cannabinoids are derived from the cannabis plant and altered into unnatural chemicals.",
      "id": "F8",
      "second_hand": ""
     },
     {
-     "passage": 13,
-     "where": "Mixing Synthetic and semi-synthetic cannabinoids with other drugs / Physical health risks",
-     "quote": "We know that there have been a number of deaths associated with the use of synthetic cannabinoids, either on their own or with other substances.",
-     "text": "There have been deaths associated with the use of synthetic cannabinoids like HHC, either alone or with other substances.",
+     "passage": 1,
+     "where": "Top of the page",
+     "quote": "Vapes purchased from illegal sources have been found to contain synthetic and semi-synthetic cannabinoids. These have contributed to many overdoses in the UK, some resulting in people being taken to hospital.",
+     "text": "Vapes from illegal sources containing these cannabinoids have contributed to numerous overdoses in the UK, resulting in some hospitalizations.",
      "id": "F9",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 12,
-     "where": "Mixing Synthetic and semi-synthetic cannabinoids with other drugs / Physical health risks",
-     "quote": "Because of the way that smoking mixtures are made, there can be differences in the concentration of synthetic and semi-synthetic cannabinoids in individual packets and between different batches.",
-     "text": "The concentration of HHC in individual packets and batches can vary.",
-     "id": "L3",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "C"
   }
  ],
- "parts": [
-  {
-   "part": "short",
-   "text": "HHC effects can be similar to cannabis but can also be stronger or more unpleasant. It may cause lasting trouble with thinking and movement after being eaten or smoked.",
-   "uses": [
-    "F7",
-    "F1"
-   ],
-   "rests_on": [
-    {
-     "label": "F7",
-     "ref": "frank_synthetic-cannabinoids",
-     "where": "Quick info / Effects on your body",
-     "quote": "Effects can be similar to cannabis but can also be stronger or more unpleasant.",
-     "sha": "ada4d50dff7e284b"
-    },
-    {
-     "label": "F1",
-     "ref": "aldasem_2026",
-     "where": "3. Impact of Semi-Synthetic Cannabinoids on Forensic Toxicology › 3.5. Clinical and Forensic Case Implications",
-     "quote": "Controlled pharmacokinetic investigations further indicated that HHC exposure may produce persistent psychophysical impairment following both oral and inhalational administration.",
-     "sha": "294f6e1f7c2d2c40"
-    }
-   ]
-  },
-  {
-   "part": "but",
-   "text": "This rests on 1 review and 1 official page.",
-   "uses": [
-    "DA",
-    "F7"
-   ],
-   "fixed": true,
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "aldasem_2026",
-     "where": "Abstract",
-     "quote": "This structured narrative review evaluated current evidence on the forensic, toxicological, pharmacological, and analytical implications of SSCs.",
-     "sha": "06dbaadf299a7ff2"
-    },
-    {
-     "label": "F7",
-     "ref": "frank_synthetic-cannabinoids",
-     "where": "Quick info / Effects on your body",
-     "quote": "Effects can be similar to cannabis but can also be stronger or more unpleasant.",
-     "sha": "ada4d50dff7e284b"
-    }
-   ]
-  },
-  {
-   "part": "how3",
-   "text": "In controlled studies, HHC exposure may produce persistent psychophysical impairment following both oral and inhalational administration.",
-   "uses": [
-    "F1"
-   ],
-   "rests_on": [
-    {
-     "label": "F1",
-     "ref": "aldasem_2026",
-     "where": "3. Impact of Semi-Synthetic Cannabinoids on Forensic Toxicology › 3.5. Clinical and Forensic Case Implications",
-     "quote": "Controlled pharmacokinetic investigations further indicated that HHC exposure may produce persistent psychophysical impairment following both oral and inhalational administration.",
-     "sha": "294f6e1f7c2d2c40"
-    }
-   ],
-   "quote": "HHC exposure may produce persistent psychophysical impairment following both oral and inhalational administration",
-   "quote_ref": "aldasem_2026"
-  },
-  {
-   "part": "how4",
-   "text": "Severe intoxication cases involving HHC have been documented in emergency medicine and forensic literature.",
-   "uses": [
-    "F2"
-   ],
-   "rests_on": [
-    {
-     "label": "F2",
-     "ref": "aldasem_2026",
-     "where": "4. Impact of Semi-Synthetic Cannabinoids on Public Health › 4.2. Acute Toxicity and Clinical Manifestations",
-     "quote": "Severe intoxication cases involving HHC, HHC-P, HHC-C8, and HHC-C9 have been documented in both the emergency medicine and forensic literature.",
-     "sha": "adc97271e8b524c8"
-    }
-   ],
-   "quote": "HHC-P, HHC-C8, and HHC-C9 have been documented in both the emergency medicine and forensic literature",
-   "quote_ref": "aldasem_2026"
-  }
- ],
- "complete": true,
- "missing": "",
+ "parts": [],
+ "complete": false,
+ "missing": "long‑term effects in humans",
  "wanted": [
   {
    "doi": "10.1002/dta.3519",
@@ -373,6 +392,14 @@
    "why": "passed every reader that could be asked, but a further reader of its team could not be (gemini-3-flash-preview): it is worked on again by itself when that reader can be asked",
    "short": "HHC effects can be similar to cannabis, but stronger or more unpleasant. Severe poisoning cases can cause prolonged neurological impairment.",
    "complete": false
+  },
+  {
+   "on": "2026-12-03",
+   "lane": 19,
+   "status": "waiting",
+   "why": "passed every reader that could be asked, but a further reader of its team could not be (gemini-3-flash-preview): it is worked on again by itself when that reader can be asked",
+   "short": "HHC effects can be similar to cannabis but can also be stronger or more unpleasant. It may cause lasting trouble with thinking and movement after being eaten or smoked.",
+   "complete": true
   }
  ],
  "looked": [
@@ -382,7 +409,14 @@
    "kind": "review",
    "at": "10.3390/ph19071022",
    "kept": 3,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The toxicological conclusions are based mainly on isolated case reports, poison centre data, or preliminary experimental studies, not on large‑scale epidemiological investigations.",
+     "quote": "Several toxicological conclusions currently rely on isolated case reports, poison centre data, or preliminary experimental studies rather than large‑scale epidemiological investigations.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "Saturated Cannabinoids: Update on Synthesis Strategies and Biological Studies of These Emerging Cannabinoid Analogs",
@@ -390,14 +424,7 @@
    "kind": "review",
    "at": "10.3390/molecules28176434",
    "kept": 3,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "A research paper on saturated cannabinoids",
-     "quote": "Natural and non-natural hexahydrocannabinols (HHC) were first described in 1940 by Adam and in late 2021 arose on the drug market in the United States and in some European countries.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Synthetic and semi-synthetic cannabinoids",
@@ -408,41 +435,51 @@
    "thrown": [
     {
      "kind": "finding",
-     "text": "Reported side-effects from using HHC include feelings of light-headedness, dizziness, confusion, tiredness, excitement, agitation, aggression, mood swings, anxiety, paranoia, suicidal thoughts, memory",
+     "text": "Reported side-effects include light-headedness, dizziness, confusion, tiredness, excitement, agitation, aggression, mood swings, anxiety, paranoia, suicidal thoughts, memory problems, amnesia, nausea,",
      "quote": "Reported side-effects from using synthetic and semi-synthetic cannabinoids include: feelings of light-headedness, dizziness, confusion and tiredness; feeling excited, agitated and aggressive; mood swi",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "Semi-synthetic cannabinoids have appeared much more recently and so there is much less information about their associated harms.",
+     "why": "no sentence"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "The chemical composition of synthetic and semi-synthetic cannabinoids and the ingredients of smoking mixtures are changing all the time, so you can never be sure of what you're getting, how powerful i",
+     "why": "no sentence"
     }
    ]
   }
  ],
  "plan": {
   "short": [
-   "F7",
-   "F1",
+   "F4",
    "F2"
   ],
   "direct": "",
   "but": [
-   "L1"
+   "L2"
   ],
   "how": [
    [
+    "DB",
+    "F4",
+    "F5",
+    "F6"
+   ],
+   [
     "F7",
-    "F8",
     "F9"
    ],
    [
     "DA",
-    "F1",
     "F2"
-   ],
-   [
-    "F4",
-    "F5",
-    "F6"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "long‑term effects in humans"
  },
  "tries": [
   {
@@ -451,27 +488,20 @@
    "parts": [
     {
      "part": "short",
-     "text": "HHC feels like cannabis but can be stronger or more unpleasant. It may cause lasting mental and physical impairment, and severe intoxication cases have been documented.",
+     "text": "In lab tests and animals, HHC acts like THC but is weaker. Severe intoxication cases have been documented in emergency medicine.",
      "rests_on": [
       {
-       "label": "F7",
-       "ref": "frank_synthetic-cannabinoids",
-       "where": "Quick info / Effects on your body",
-       "quote": "Effects can be similar to cannabis but can also be stronger or more unpleasant.",
-       "sha": "ada4d50dff7e284b"
-      },
-      {
-       "label": "F1",
-       "ref": "aldasem_2026",
-       "where": "3. Impact of Semi-Synthetic Cannabinoids on Forensic Toxicology › 3.5. Clinical and Forensic Case Implications",
-       "quote": "Controlled pharmacokinetic investigations further indicated that HHC exposure may produce persistent psychophysical impairment following both oral and inhalational administration.",
-       "sha": "294f6e1f7c2d2c40"
+       "label": "F4",
+       "ref": "docampopalacios_2023",
+       "where": "Abstract",
+       "quote": "According to laboratory studies in vitro, and in several animal species in vivo, HHC is reported to have broadly similar effects to Δ9-tetrahydrocannabinol (Δ9-THC)",
+       "sha": "fea0af98037c5b61"
       },
       {
        "label": "F2",
        "ref": "aldasem_2026",
        "where": "4. Impact of Semi-Synthetic Cannabinoids on Public Health › 4.2. Acute Toxicity and Clinical Manifestations",
-       "quote": "Severe intoxication cases involving HHC, HHC-P, HHC-C8, and HHC-C9 have been documented in both the emergency medicine and forensic literature.",
+       "quote": "Severe intoxication cases involving HHC, HHC‑P, HHC‑C8, and HHC‑C9 have been documented in both the emergency medicine and forensic literature.",
        "sha": "adc97271e8b524c8"
       }
      ],
@@ -481,83 +511,34 @@
     },
     {
      "part": "but",
-     "text": "Little is known about long-term effects, brain changes, heart risks, or addiction, so the full risk is not clear.",
+     "text": "The effects of HHC have not been studied in humans, so its biological profile is not established.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "aldasem_2026",
-       "where": "6. Research Gaps and Limitations",
-       "quote": "Furthermore, limited toxicological data on chronic exposure, neurocognitive consequences, psychiatric complications, cardiovascular toxicity, reproductive effects, and dependence potential restricts comprehensive risk assessment.",
-       "sha": "ff12d06b702310fc"
+       "label": "L2",
+       "ref": "docampopalacios_2023",
+       "where": "Abstract",
+       "quote": "However, the effects of HHC treatment have not been studied in humans, and thus a biological profile has not been established.",
+       "sha": "fea0af98037c5b61"
       }
      ],
      "ok": true
     },
     {
      "part": "how1",
-     "text": "HHC can overstimulate the serotonin system, causing high fever, rapid pulse, confusion, and even death. Deaths have been linked to its use.",
+     "text": "In lab dishes and several animal species, HHC showed effects in the central nervous system with lower potency than THC.",
      "rests_on": [
       {
-       "label": "F7",
-       "ref": "frank_synthetic-cannabinoids",
-       "where": "Quick info / Effects on your body",
-       "quote": "Effects can be similar to cannabis but can also be stronger or more unpleasant.",
-       "sha": "ada4d50dff7e284b"
-      },
-      {
-       "label": "F8",
-       "ref": "frank_synthetic-cannabinoids",
-       "where": "Mixing Synthetic and semi-synthetic cannabinoids with other drugs / Physical health risks",
-       "quote": "Many cannabinoids have a chemical structure that is similar to serotonin, a natural chemical found in the body. It’s been suggested that there’s a risk that synthetic and semi-synthetic cannabinoids could overstimulate the serotonin system (called serotonin syndrome), which can result in high fever, rapid pulse, sweating, agitation, confusion, convulsions, organ failure, coma and even death.",
-       "sha": "e5bb2545dd075d59"
-      },
-      {
-       "label": "F9",
-       "ref": "frank_synthetic-cannabinoids",
-       "where": "Mixing Synthetic and semi-synthetic cannabinoids with other drugs / Physical health risks",
-       "quote": "We know that there have been a number of deaths associated with the use of synthetic cannabinoids, either on their own or with other substances.",
-       "sha": "e980b06563d5549c"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "In controlled studies, HHC may cause lasting mental and physical impairment after being eaten or inhaled. Severe intoxication cases are on record.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "aldasem_2026",
+       "label": "DB",
+       "ref": "docampopalacios_2023",
        "where": "Abstract",
-       "quote": "This structured narrative review evaluated current evidence on the forensic, toxicological, pharmacological, and analytical implications of SSCs.",
-       "sha": "06dbaadf299a7ff2"
+       "quote": "A background on the discovery, synthesis, and pharmacology studies of hydrogenated and saturated cannabinoids is described.",
+       "sha": "fea0af98037c5b61"
       },
-      {
-       "label": "F1",
-       "ref": "aldasem_2026",
-       "where": "3. Impact of Semi-Synthetic Cannabinoids on Forensic Toxicology › 3.5. Clinical and Forensic Case Implications",
-       "quote": "Controlled pharmacokinetic investigations further indicated that HHC exposure may produce persistent psychophysical impairment following both oral and inhalational administration.",
-       "sha": "294f6e1f7c2d2c40"
-      },
-      {
-       "label": "F2",
-       "ref": "aldasem_2026",
-       "where": "4. Impact of Semi-Synthetic Cannabinoids on Public Health › 4.2. Acute Toxicity and Clinical Manifestations",
-       "quote": "Severe intoxication cases involving HHC, HHC-P, HHC-C8, and HHC-C9 have been documented in both the emergency medicine and forensic literature.",
-       "sha": "adc97271e8b524c8"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "In lab and animal studies, HHC acts like THC but is less potent. One form, 9(R)-HHC, is stronger and may lead to addiction.",
-     "rests_on": [
       {
        "label": "F4",
        "ref": "docampopalacios_2023",
        "where": "Abstract",
-       "quote": "According to laboratory studies in vitro, and in several animal species in vivo, HHC is reported to have broadly similar effects to Δ9-tetrahydrocannabinol (Δ9-THC), the main psychoactive substance in cannabis, as demonstrated both in vitro and in several animal species in vivo.",
+       "quote": "According to laboratory studies in vitro, and in several animal species in vivo, HHC is reported to have broadly similar effects to Δ9-tetrahydrocannabinol (Δ9-THC)",
        "sha": "fea0af98037c5b61"
       },
       {
@@ -566,7 +547,14 @@
        "where": "8. Pharmacological and Toxicological Properties of Saturated Cannabinoids › 8.2. In Vivo Effects of Saturated Cannabinoid Analogs",
        "quote": "Graziano et al. carried out studies in vivo with both HHC diastereomers displaying effects in the central nervous system, with lower potency than Δ9-THC.",
        "sha": "d3a5ddfc953b8f91"
-      },
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "One form of HHC was more potent than another, suggesting it could lead to possible addiction potential.",
+     "rests_on": [
       {
        "label": "F6",
        "ref": "docampopalacios_2023",
@@ -576,6 +564,43 @@
       }
      ],
      "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Effects can resemble cannabis or be stronger and more unpleasant. Vapes from illegal sources have caused many overdoses in the UK.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "frank_synthetic-cannabinoids",
+       "where": "Quick info / Effects on your body",
+       "quote": "Effects can be similar to cannabis but can also be stronger or more unpleasant.",
+       "sha": "ada4d50dff7e284b"
+      },
+      {
+       "label": "F9",
+       "ref": "frank_synthetic-cannabinoids",
+       "where": "Top of the page",
+       "quote": "Vapes purchased from illegal sources have been found to contain synthetic and semi-synthetic cannabinoids. These have contributed to many overdoses in the UK, some resulting in people being taken to hospital.",
+       "sha": "1ee6e98eb0723ec6"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "HHC is a chemically modified derivative of natural cannabinoids found in vape cartridges, edibles, and oils.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "aldasem_2026",
+       "where": "Abstract",
+       "quote": "Semi‑synthetic cannabinoids (SSCs) are chemically modified derivatives of naturally occurring phytocannabinoids that have rapidly emerged in commercial cannabis and hemp‑derived products, including vape cartridges, edibles, infused oils, and concentrated extracts.",
+       "sha": "06dbaadf299a7ff2"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it rests only on what kind of source that is (DA): a line of How, like the short answer, gives what a source FOUND, so it rests on a finding (an F item) of that source"
     }
    ]
   },
@@ -585,119 +610,190 @@
    "parts": [
     {
      "part": "short",
-     "text": "HHC feels like cannabis but can hit harder or feel worse. It can cause lasting confusion and trouble thinking after smoking or eating it. Severe bad reactions have been reported.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "frank_synthetic-cannabinoids",
-       "where": "Quick info / Effects on your body",
-       "quote": "Effects can be similar to cannabis but can also be stronger or more unpleasant.",
-       "sha": "ada4d50dff7e284b"
-      },
-      {
-       "label": "F1",
-       "ref": "aldasem_2026",
-       "where": "3. Impact of Semi-Synthetic Cannabinoids on Forensic Toxicology › 3.5. Clinical and Forensic Case Implications",
-       "quote": "Controlled pharmacokinetic investigations further indicated that HHC exposure may produce persistent psychophysical impairment following both oral and inhalational administration.",
-       "sha": "294f6e1f7c2d2c40"
-      },
-      {
-       "label": "F2",
-       "ref": "aldasem_2026",
-       "where": "4. Impact of Semi-Synthetic Cannabinoids on Public Health › 4.2. Acute Toxicity and Clinical Manifestations",
-       "quote": "Severe intoxication cases involving HHC, HHC-P, HHC-C8, and HHC-C9 have been documented in both the emergency medicine and forensic literature.",
-       "sha": "adc97271e8b524c8"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-4-hydrogen) did not accept it: The passages do not say HHC itself 'feels like cannabis' (the FRANK passage refers to synthetic and semi-synthetic cannabinoids generally and says effects 'can be similar'), nor do they say HHC causes 'confusion and trouble thinking' after "
-    },
-    {
-     "part": "but",
-     "text": "Little is known about long-term use, brain changes, heart risks, or if it causes addiction, so the full risk is not clear.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "aldasem_2026",
-       "where": "6. Research Gaps and Limitations",
-       "quote": "Furthermore, limited toxicological data on chronic exposure, neurocognitive consequences, psychiatric complications, cardiovascular toxicity, reproductive effects, and dependence potential restricts comprehensive risk assessment.",
-       "sha": "ff12d06b702310fc"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-4-hydrogen) did not accept it: The passage mentions 'neurocognitive consequences' and 'dependence potential' for semi-synthetic cannabinoids generally rather than 'brain changes' or whether HHC 'causes addiction'."
-    },
-    {
-     "part": "how1",
-     "text": "HHC can overstimulate a brain chemical system, causing high fever, fast pulse, confusion, and even death. Deaths have happened with HHC alone or with other drugs.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "frank_synthetic-cannabinoids",
-       "where": "Quick info / Effects on your body",
-       "quote": "Effects can be similar to cannabis but can also be stronger or more unpleasant.",
-       "sha": "ada4d50dff7e284b"
-      },
-      {
-       "label": "F8",
-       "ref": "frank_synthetic-cannabinoids",
-       "where": "Mixing Synthetic and semi-synthetic cannabinoids with other drugs / Physical health risks",
-       "quote": "Many cannabinoids have a chemical structure that is similar to serotonin, a natural chemical found in the body. It’s been suggested that there’s a risk that synthetic and semi-synthetic cannabinoids could overstimulate the serotonin system (called serotonin syndrome), which can result in high fever, rapid pulse, sweating, agitation, confusion, convulsions, organ failure, coma and even death.",
-       "sha": "e5bb2545dd075d59"
-      },
-      {
-       "label": "F9",
-       "ref": "frank_synthetic-cannabinoids",
-       "where": "Mixing Synthetic and semi-synthetic cannabinoids with other drugs / Physical health risks",
-       "quote": "We know that there have been a number of deaths associated with the use of synthetic cannabinoids, either on their own or with other substances.",
-       "sha": "e980b06563d5549c"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages only suggest a possible serotonin‑syndrome risk and refer to deaths from synthetic cannabinoids in general; they do not state that HHC itself overstimulates serotonin or that deaths have occurred specifically from HHC alone or "
-    },
-    {
-     "part": "how2",
-     "text": "In controlled tests, HHC caused lasting confusion and trouble thinking after people smoked or ate it. Severe bad reactions have been recorded in hospital and forensic reports.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "aldasem_2026",
-       "where": "Abstract",
-       "quote": "This structured narrative review evaluated current evidence on the forensic, toxicological, pharmacological, and analytical implications of SSCs.",
-       "sha": "06dbaadf299a7ff2"
-      },
-      {
-       "label": "F1",
-       "ref": "aldasem_2026",
-       "where": "3. Impact of Semi-Synthetic Cannabinoids on Forensic Toxicology › 3.5. Clinical and Forensic Case Implications",
-       "quote": "Controlled pharmacokinetic investigations further indicated that HHC exposure may produce persistent psychophysical impairment following both oral and inhalational administration.",
-       "sha": "294f6e1f7c2d2c40"
-      },
-      {
-       "label": "F2",
-       "ref": "aldasem_2026",
-       "where": "4. Impact of Semi-Synthetic Cannabinoids on Public Health › 4.2. Acute Toxicity and Clinical Manifestations",
-       "quote": "Severe intoxication cases involving HHC, HHC-P, HHC-C8, and HHC-C9 have been documented in both the emergency medicine and forensic literature.",
-       "sha": "adc97271e8b524c8"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-4-hydrogen) did not accept it: The passage states that controlled pharmacokinetic investigations indicated HHC 'may produce persistent psychophysical impairment' following oral or inhalational administration, rather than stating it 'caused' 'lasting confusion and trouble"
-    },
-    {
-     "part": "how3",
-     "text": "In lab dishes and animals, HHC acts like the main drug in cannabis but is weaker. One type of HHC is stronger than another and may lead to addiction.",
+     "text": "In lab tests and animals, HHC acts like THC but is weaker. Severe poisoning cases have been reported in people.",
      "rests_on": [
       {
        "label": "F4",
        "ref": "docampopalacios_2023",
        "where": "Abstract",
-       "quote": "According to laboratory studies in vitro, and in several animal species in vivo, HHC is reported to have broadly similar effects to Δ9-tetrahydrocannabinol (Δ9-THC), the main psychoactive substance in cannabis, as demonstrated both in vitro and in several animal species in vivo.",
+       "quote": "According to laboratory studies in vitro, and in several animal species in vivo, HHC is reported to have broadly similar effects to Δ9-tetrahydrocannabinol (Δ9-THC)",
+       "sha": "fea0af98037c5b61"
+      },
+      {
+       "label": "F2",
+       "ref": "aldasem_2026",
+       "where": "4. Impact of Semi-Synthetic Cannabinoids on Public Health › 4.2. Acute Toxicity and Clinical Manifestations",
+       "quote": "Severe intoxication cases involving HHC, HHC‑P, HHC‑C8, and HHC‑C9 have been documented in both the emergency medicine and forensic literature.",
+       "sha": "adc97271e8b524c8"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passages provided for sentence 1 state that HHC has broadly similar effects to Δ9-THC in lab tests and animals, but they do not state that it is weaker."
+    },
+    {
+     "part": "but",
+     "text": "No study has looked at HHC effects in humans, so its full impact on people is not known.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "docampopalacios_2023",
+       "where": "Abstract",
+       "quote": "However, the effects of HHC treatment have not been studied in humans, and thus a biological profile has not been established.",
+       "sha": "fea0af98037c5b61"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage specifies that the effects of HHC 'treatment' have not been studied in humans, which is narrower than saying no study has looked at HHC effects in humans at all. Furthermore, 'a biological profile has not been established' is no"
+    },
+    {
+     "part": "how1",
+     "text": "In lab dishes and several animal species, HHC showed effects on the brain similar to THC, but with lower strength.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "docampopalacios_2023",
+       "where": "Abstract",
+       "quote": "A background on the discovery, synthesis, and pharmacology studies of hydrogenated and saturated cannabinoids is described.",
+       "sha": "fea0af98037c5b61"
+      },
+      {
+       "label": "F4",
+       "ref": "docampopalacios_2023",
+       "where": "Abstract",
+       "quote": "According to laboratory studies in vitro, and in several animal species in vivo, HHC is reported to have broadly similar effects to Δ9-tetrahydrocannabinol (Δ9-THC)",
+       "sha": "fea0af98037c5b61"
+      },
+      {
+       "label": "F5",
+       "ref": "docampopalacios_2023",
+       "where": "8. Pharmacological and Toxicological Properties of Saturated Cannabinoids › 8.2. In Vivo Effects of Saturated Cannabinoid Analogs",
+       "quote": "Graziano et al. carried out studies in vivo with both HHC diastereomers displaying effects in the central nervous system, with lower potency than Δ9-THC.",
+       "sha": "d3a5ddfc953b8f91"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passages do not state that HHC showed lower strength or effects on the brain in lab dishes (in vitro); lower potency was only reported for central nervous system effects in vivo (animal studies)."
+    },
+    {
+     "part": "how2",
+     "text": "One form of HHC was stronger than another in animals, which suggests it could lead to addiction.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "docampopalacios_2023",
+       "where": "8. Pharmacological and Toxicological Properties of Saturated Cannabinoids › 8.2. In Vivo Effects of Saturated Cannabinoid Analogs",
+       "quote": "Also, this study revealed that 9(R)-HHC is more potent than 9(S)-HHC, suggesting that this diastereomer could lead to a possible addiction potential.",
+       "sha": "d3a5ddfc953b8f91"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "People report effects like cannabis, but sometimes stronger or more unpleasant. Illegal vapes caused many overdoses in the UK.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "frank_synthetic-cannabinoids",
+       "where": "Quick info / Effects on your body",
+       "quote": "Effects can be similar to cannabis but can also be stronger or more unpleasant.",
+       "sha": "ada4d50dff7e284b"
+      },
+      {
+       "label": "F9",
+       "ref": "frank_synthetic-cannabinoids",
+       "where": "Top of the page",
+       "quote": "Vapes purchased from illegal sources have been found to contain synthetic and semi-synthetic cannabinoids. These have contributed to many overdoses in the UK, some resulting in people being taken to hospital.",
+       "sha": "1ee6e98eb0723ec6"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passages state that synthetic and semi-synthetic cannabinoids have contributed to many overdoses in the UK, but the sentence attributes the overdoses specifically to 'illegal vapes'."
+    },
+    {
+     "part": "how4",
+     "text": "HHC is a chemically changed version of plant cannabinoids, sold in vapes, edibles, and oils. Severe poisoning cases are documented.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "aldasem_2026",
+       "where": "Abstract",
+       "quote": "Semi‑synthetic cannabinoids (SSCs) are chemically modified derivatives of naturally occurring phytocannabinoids that have rapidly emerged in commercial cannabis and hemp‑derived products, including vape cartridges, edibles, infused oils, and concentrated extracts.",
+       "sha": "06dbaadf299a7ff2"
+      },
+      {
+       "label": "F2",
+       "ref": "aldasem_2026",
+       "where": "4. Impact of Semi-Synthetic Cannabinoids on Public Health › 4.2. Acute Toxicity and Clinical Manifestations",
+       "quote": "Severe intoxication cases involving HHC, HHC‑P, HHC‑C8, and HHC‑C9 have been documented in both the emergency medicine and forensic literature.",
+       "sha": "adc97271e8b524c8"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "In lab tests and animals, HHC has broadly similar effects to THC. Severe intoxication cases involving HHC have been documented in emergency medicine and forensic literature.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "docampopalacios_2023",
+       "where": "Abstract",
+       "quote": "According to laboratory studies in vitro, and in several animal species in vivo, HHC is reported to have broadly similar effects to Δ9-tetrahydrocannabinol (Δ9-THC)",
+       "sha": "fea0af98037c5b61"
+      },
+      {
+       "label": "F2",
+       "ref": "aldasem_2026",
+       "where": "4. Impact of Semi-Synthetic Cannabinoids on Public Health › 4.2. Acute Toxicity and Clinical Manifestations",
+       "quote": "Severe intoxication cases involving HHC, HHC‑P, HHC‑C8, and HHC‑C9 have been documented in both the emergency medicine and forensic literature.",
+       "sha": "adc97271e8b524c8"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a clinical word where an everyday one exists (“intoxication”): say it plainly"
+    },
+    {
+     "part": "but",
+     "text": "The effects of HHC treatment have not been studied in humans, so a biological profile has not been established.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "docampopalacios_2023",
+       "where": "Abstract",
+       "quote": "However, the effects of HHC treatment have not been studied in humans, and thus a biological profile has not been established.",
+       "sha": "fea0af98037c5b61"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "In several animal species, HHC showed effects in the central nervous system with lower potency than THC. One form of HHC was more potent than another, suggesting possible addiction potential.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "docampopalacios_2023",
+       "where": "Abstract",
+       "quote": "A background on the discovery, synthesis, and pharmacology studies of hydrogenated and saturated cannabinoids is described.",
+       "sha": "fea0af98037c5b61"
+      },
+      {
+       "label": "F4",
+       "ref": "docampopalacios_2023",
+       "where": "Abstract",
+       "quote": "According to laboratory studies in vitro, and in several animal species in vivo, HHC is reported to have broadly similar effects to Δ9-tetrahydrocannabinol (Δ9-THC)",
        "sha": "fea0af98037c5b61"
       },
       {
@@ -715,9 +811,51 @@
        "sha": "d3a5ddfc953b8f91"
       }
      ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Effects can resemble cannabis or be stronger or more unpleasant. Vapes from illegal sources containing these cannabinoids have contributed to many overdoses in the UK, some resulting in hospitalization.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "frank_synthetic-cannabinoids",
+       "where": "Quick info / Effects on your body",
+       "quote": "Effects can be similar to cannabis but can also be stronger or more unpleasant.",
+       "sha": "ada4d50dff7e284b"
+      },
+      {
+       "label": "F9",
+       "ref": "frank_synthetic-cannabinoids",
+       "where": "Top of the page",
+       "quote": "Vapes purchased from illegal sources have been found to contain synthetic and semi-synthetic cannabinoids. These have contributed to many overdoses in the UK, some resulting in people being taken to hospital.",
+       "sha": "1ee6e98eb0723ec6"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "HHC is a chemically modified derivative of naturally occurring phytocannabinoids found in vape cartridges, edibles, and oils. Severe intoxication cases involving HHC have been documented in emergency medicine and forensic literature.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "aldasem_2026",
+       "where": "Abstract",
+       "quote": "Semi‑synthetic cannabinoids (SSCs) are chemically modified derivatives of naturally occurring phytocannabinoids that have rapidly emerged in commercial cannabis and hemp‑derived products, including vape cartridges, edibles, infused oils, and concentrated extracts.",
+       "sha": "06dbaadf299a7ff2"
+      },
+      {
+       "label": "F2",
+       "ref": "aldasem_2026",
+       "where": "4. Impact of Semi-Synthetic Cannabinoids on Public Health › 4.2. Acute Toxicity and Clinical Manifestations",
+       "quote": "Severe intoxication cases involving HHC, HHC‑P, HHC‑C8, and HHC‑C9 have been documented in both the emergency medicine and forensic literature.",
+       "sha": "adc97271e8b524c8"
+      }
+     ],
      "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-4-hydrogen) did not accept it: The sentence turns a single in vivo study's findings (Graziano et al.) into general facts applied to both lab dishes and animals, and drops the hedging from 'suggesting that this diastereomer could lead to a possible addiction potential'."
+     "by": "a rule",
+     "said": "a rule: it repeats 14 words of the short answer (“severe intoxication cases involving hhc have been documented in”): each line of How adds something the short answer does not already say"
     }
    ]
   }
@@ -737,102 +875,66 @@
     ""
    ],
    "how2": [
-    false,
-    "The passages state that deaths are associated with the use of synthetic cannabinoids, but the sentence specifies HHC, which the passage contrasts by saying semi-synthetic cannabinoids appeared much more recently and have much less informati"
-   ],
-   "how3": [
     true,
     ""
+   ],
+   "how3": [
+    false,
+    "The passages state that synthetic and semi-synthetic cannabinoids have contributed to many overdoses in the UK, but the sentence attributes the overdoses specifically to 'illegal vapes'."
    ],
    "how4": [
     true,
     ""
    ]
   },
-  "gemini:gemini-3-flash-preview": "could not be asked: gemini could not be reached: The read operation timed out",
-  "gemini:gemini-4-hydrogen": "could not be asked: the time for this question was over before gemini-4-hydrogen could be asked",
-  "gemini:gemini-3.8-flash": "could not be asked: the time for this question was over before gemini-3.8-flash could be asked"
+  "gemini:gemini-3.6-flash": {
+   "short": [
+    false,
+    "The passages provided for sentence 1 state that HHC has broadly similar effects to Δ9-THC in lab tests and animals, but they do not state that it is weaker."
+   ],
+   "but": [
+    false,
+    "The passage specifies that the effects of HHC 'treatment' have not been studied in humans, which is narrower than saying no study has looked at HHC effects in humans at all. Furthermore, 'a biological profile has not been established' is no"
+   ],
+   "how1": [
+    false,
+    "The passages do not state that HHC showed lower strength or effects on the brain in lab dishes (in vitro); lower potency was only reported for central nervous system effects in vivo (animal studies)."
+   ],
+   "how2": [
+    true,
+    ""
+   ],
+   "how3": [
+    false,
+    "The passages state that effects 'can be similar' rather than that 'people report' them. Also, the passage says illegal vapes/cannabinoids 'contributed to' many overdoses, whereas the sentence states they 'caused' them."
+   ],
+   "how4": [
+    true,
+    ""
+   ]
+  }
  },
- "panel_gap": [
-  "gemini-3-flash-preview"
- ],
+ "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.0846,
-   "but": 0.0095,
-   "how1": 0.7981,
-   "how2": 0.0172,
-   "how3": 0.9666,
-   "how4": 0.9839
+   "short": 0.0863,
+   "but": 0.6854,
+   "how1": 0.5991,
+   "how2": 0.7934,
+   "how3": 0.9477,
+   "how4": 0.5473
   },
   "scores_quotes_alone": {
-   "short": 0.2618,
-   "but": 0.1276,
-   "how1": 0.4622,
-   "how2": 0.0139,
-   "how3": 0.9648,
-   "how4": 0.9599
+   "short": 0.0265,
+   "but": 0.4892,
+   "how1": 0.1677,
+   "how2": 0.3144,
+   "how3": 0.7118,
+   "how4": 0.4381
   }
  },
- "dropped": [
-  {
-   "try": 3,
-   "part": "but",
-   "text": "There is limited data on long-term use, brain effects, mental health problems, heart risks, and whether it causes addiction.",
-   "rests_on": [
-    {
-     "label": "L1",
-     "ref": "aldasem_2026",
-     "where": "6. Research Gaps and Limitations",
-     "quote": "Furthermore, limited toxicological data on chronic exposure, neurocognitive consequences, psychiatric complications, cardiovascular toxicity, reproductive effects, and dependence potential restricts comprehensive risk assessment.",
-     "sha": "ff12d06b702310fc"
-    }
-   ],
-   "by": "our own checker",
-   "said": "our own checker does not find it in the words it rests on (0.01): say only what those words say, in their own measure"
-  },
-  {
-   "try": 3,
-   "part": "how1",
-   "text": "HHC can overstimulate the serotonin system, causing high fever, rapid pulse, sweating, agitation, confusion, convulsions, organ failure, coma, and death.",
-   "rests_on": [
-    {
-     "label": "F8",
-     "ref": "frank_synthetic-cannabinoids",
-     "where": "Mixing Synthetic and semi-synthetic cannabinoids with other drugs / Physical health risks",
-     "quote": "Many cannabinoids have a chemical structure that is similar to serotonin, a natural chemical found in the body. It’s been suggested that there’s a risk that synthetic and semi-synthetic cannabinoids could overstimulate the serotonin system (called serotonin syndrome), which can result in high fever, rapid pulse, sweating, agitation, confusion, convulsions, organ failure, coma and even death.",
-     "sha": "e5bb2545dd075d59"
-    }
-   ],
-   "by": "the second reader",
-   "said": "Sentence says HHC \"can\" overstimulate serotonin, but passage only states a possible risk (\"could\" overstimulate), making the claim stronger than the source."
-  },
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "Deaths have been linked to using synthetic cannabinoids like HHC, either alone or with other substances.",
-   "rests_on": [
-    {
-     "label": "F9",
-     "ref": "frank_synthetic-cannabinoids",
-     "where": "Mixing Synthetic and semi-synthetic cannabinoids with other drugs / Physical health risks",
-     "quote": "We know that there have been a number of deaths associated with the use of synthetic cannabinoids, either on their own or with other substances.",
-     "sha": "e980b06563d5549c"
-    }
-   ],
-   "by": "a further reader",
-   "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passages state that deaths are associated with the use of synthetic cannabinoids, but the sentence specifies HHC, which the passage contrasts by saying semi-synthetic cannabinoids appeared much more recently and have much less informati"
-  }
- ],
- "stakes": "overdose or an emergency",
- "with_checked": {
-  "differs": [],
-  "same": []
- },
- "for": "again",
- "soft": "a further reader could not be asked",
  "place": {
   "home": "new:Semi-synthetic cannabinoids (HHC, THCP)",
   "also": [],
