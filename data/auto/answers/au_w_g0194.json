@@ -17,39 +17,43 @@
   "methylphenidate"
  ],
  "made": {
-  "on": "2026-11-27",
+  "on": "2026-12-04",
   "models": {
-   "reader": "gemini:gemini-3.1-flash-lite",
+   "reader": "gemini:gemini-3.5-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "gemini:gemini-3.5-flash-lite",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.6-flash",
-   "team": "team L",
-   "reader_2": "groq:openai/gpt-oss-20b",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "46045083063",
-  "read_seconds": 27,
+  "run": "47353642696",
+  "read_by": {
+   "gemini-3.5-flash-lite": 3,
+   "gemini-3.1-flash-lite": 1,
+   "llama-4-scout-17b-16e-instruct": 1
+  },
+  "read_seconds": 48,
   "from": {
    "papers": 2,
    "summaries": 0,
-   "official": 1
+   "official": 0
   },
-  "neurons": 0.0,
-  "seconds": 182
+  "neurons": 101.6,
+  "seconds": 189
  },
  "status": "published",
  "why": "passed every gate",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
-  "read": "6 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.65, but 0.92, how1 0.81, how2 0.43, how3 0.88",
-  "check": "every sentence kept was accepted by the second reader (gemini:gemini-3.5-flash-lite) and by gemini:gemini-3.6-flash; 1 How-do-we-know line(s) dropped",
-  "but": "the writer's But was not accepted (it is about something else than the short answer (Sentence 1 directly answers how methylphenidate works in the brain using facts from the NHS and review sources): the code wrote the But itself, from what this answer rests on",
-  "rules": "nothing against it",
+  "read": "8 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "rules": "3 How-do-we-know line(s) left out for a rule (how1: a word a 14-year-old would not know (“reuptake”): say it in everyday words, or explain it in brackets right after it; how2: a word a 14-year-old would not know (“serotonergic”): say it in everyday words, or explain it in brackets right after it; how4: a word a 14-year-old would not know (“reup)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.18, but 0.12, how3 0.94",
+  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash",
+  "but": "the writer's But was not accepted (it is about something else than the short answer): the code wrote the But itself, from what this answer rests on",
   "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
@@ -91,10 +95,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-27",
+     "verified_on": "2026-12-04",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-27"
+      "checked_on": "2026-12-04"
      }
     },
     "volume": "Volume 17",
@@ -117,14 +121,14 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "This exploratory review covers the uses of MP and examined the effects of MP on gene expression in the brain following exposure.",
-    "text": "an exploratory review of research on the effects of methylphenidate on brain gene expression"
+    "text": "an exploratory review covering the uses of methylphenidate and examining its effects on gene expression in the brain"
    },
    "findings": [
     {
      "passage": 20,
      "where": "Results › Effects of MP on Neurotransmitter Genes and Receptors",
      "quote": "MP inhibits the dopamine transport receptors, which then causes the extracellular synaptic dopamine levels to increase.",
-     "text": "Methylphenidate inhibits dopamine transport receptors, which leads to an increase in extracellular synaptic dopamine levels.",
+     "text": "Methylphenidate inhibits dopamine transport receptors, which causes extracellular synaptic dopamine levels to increase.",
      "id": "F1",
      "second_hand": ""
     },
@@ -132,198 +136,153 @@
      "passage": 14,
      "where": "Introduction › MP Effects on Monoamine Neurotransmitters",
      "quote": "When MP inhibits the reuptake, the noradrenaline concentration in the synapse or extracellular area increases.",
-     "text": "When methylphenidate inhibits reuptake, the concentration of noradrenaline in the synapse or extracellular area increases.",
+     "text": "When methylphenidate inhibits reuptake, the noradrenaline concentration in the synapse or extracellular area increases.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 25,
-     "where": "Results › Dopamine",
-     "quote": "MP affects dopamine by inhibiting dopamine transporters by binding to the transporter.",
-     "text": "Methylphenidate affects dopamine by binding to and inhibiting dopamine transporters.",
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Overall, MP causes a wide-spread potentiation of genes, in a region-specific manner; consequently, inducing neuronal alterations, such as synaptic plasticity and transmission, resulting in observed behaviors and affects.",
+     "text": "Methylphenidate causes a widespread potentiation of genes in a region-specific manner, inducing neuronal alterations like synaptic plasticity and transmission.",
      "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 46,
-     "where": "Conclusion › Further Investigation",
-     "quote": "This understanding leaves room for more research on the populations affected long-term, further understanding the reasons and significance for MP mis-use.",
-     "text": "More research is needed to understand the long-term effects on affected populations and the reasons for methylphenidate use.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "A"
   },
   {
    "read": "full",
    "ref": {
-    "id": "paolobusard_2016",
+    "id": "silczuk_2025",
     "type": "article-journal",
-    "title": "From clinical application to cognitive enhancement: The example of methylphenidate",
+    "title": "Current insights into the safety and adverse effects of methylphenidate in children, adolescents, and adults - narrative review",
     "author": [
      {
-      "family": "Paolo Busardò",
-      "given": "Francesco"
+      "family": "Silczuk",
+      "given": "Andrzej"
      },
      {
-      "family": "Kyriakou",
-      "given": "Chrystalla"
+      "family": "Lewandowska",
+      "given": "Aleksandra"
      },
      {
-      "family": "Cipolloni",
-      "given": "Luigi"
+      "family": "Filip",
+      "given": "Małgorzata"
      },
      {
-      "family": "Zaami",
-      "given": "Simona"
+      "family": "Atroszko",
+      "given": "Paweł A."
      },
      {
-      "family": "Frati",
-      "given": "Paola"
+      "family": "Podolec",
+      "given": "Jakub"
+     },
+     {
+      "family": "Gałecka",
+      "given": "Małgorzata"
+     },
+     {
+      "family": "Madejek",
+      "given": "Robert"
+     },
+     {
+      "family": "Czyżewski",
+      "given": "Łukasz"
      }
     ],
-    "container-title": "Current Neuropharmacology",
+    "container-title": "Pharmacological Reports",
     "issued": {
      "date-parts": [
       [
-       2016
+       2025
       ]
      ]
     },
-    "DOI": "10.2174/1570159x13666150407225902",
+    "DOI": "10.1007/s43440-025-00763-0",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-27",
+     "verified_on": "2026-12-04",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-27"
+      "checked_on": "2026-12-04"
      }
     },
-    "volume": "14",
-    "issue": "1",
-    "page": "17-27",
-    "PMCID": "PMC4787280"
+    "volume": "77",
+    "issue": "5",
+    "page": "1247-1259",
+    "PMCID": "PMC12443935"
    },
-   "doi": "10.2174/1570159x13666150407225902",
-   "pmcid": "PMC4787280",
-   "title": "From Clinical Application to Cognitive Enhancement: The Example of Methylphenidate",
-   "year": 2016,
-   "journal": "Current neuropharmacology",
+   "doi": "10.1007/s43440-025-00763-0",
+   "pmcid": "PMC12443935",
+   "title": "Current insights into the safety and adverse effects of methylphenidate in children, adolescents, and adults - narrative review",
+   "year": 2025,
+   "journal": "Pharmacological reports : PR",
    "kind": "review",
    "people": true,
-   "near": 0.671,
+   "near": 0.664,
    "money": [
-    "The authors confirm that this article content has no conflict of interest."
+    "This article received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors."
    ],
-   "design": null,
+   "design": {
+    "passage": 12,
+    "where": "Methodology",
+    "quote": "This manuscript was developed as a comprehensive narrative review synthesizing the current literature on pharmacological and non-pharmacological management strategies for ADHD, with a focused emphasis exclusively on methylphenidate (MPH).",
+    "text": "A narrative review of methylphenidate's safety and effects"
+   },
    "findings": [
     {
-     "passage": 12,
-     "where": "PHARMACOLOGY AND AVAILABLE FORMULA-TIONS",
-     "quote": "d-MPD and l-MPD have the same pharmacological profile as the parent racemate, i.e. acting as catecholamine-selective reuptake inhibitors.",
-     "text": "Methylphenidate acts as a catecholamine-selective reuptake inhibitor.",
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Methylphenidate (MPH) is a central nervous system stimulant that is approved and widely used for the treatment of attention-deficit hyperactivity disorder (ADHD) and narcolepsy. It acts primarily by inhibiting the reuptake of dopamine and norepinephrine, thereby enhancing synaptic concentrations of these neurotransmitters and improving attention, impulse control, and wakefulness.",
+     "text": "Methylphenidate works by inhibiting the reuptake of dopamine and norepinephrine.",
      "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 2,
+     "where": "Introduction",
+     "quote": "The clinical efficacy of MPH in ADHD is primarily attributed to its capacity to inhibit the human dopamine transporter (hDAT), thereby increasing extracellular dopamine concentrations in critical brain regions such as the prefrontal cortex and striatum, which underpin attention and executive functions.",
+     "text": "Methylphenidate increases extracellular dopamine concentrations in the prefrontal cortex and striatum by inhibiting the human dopamine transporter.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 5,
+     "where": "Introduction",
+     "quote": "Despite its primary dopaminergic action, in vitro data have indicated MPH interaction with serotonergic receptors, including 5-HT2B and 5-HT1A subtypes, though the functional consequences of these interactions remain to be fully elucidated.",
+     "text": "Methylphenidate also interacts with serotonergic receptors, including 5-HT2B and 5-HT1A subtypes.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 11,
-     "where": "PHARMACOLOGY AND AVAILABLE FORMULA-TIONS",
-     "quote": "dl-threo-Methylphenidate undergoes enantioselective metabolism in the liver, resulting in remarkable variations in the plasma concentrations of its isomers, depending on both the formulation administered and the route of administration.",
-     "text": "The plasma concentrations of methylphenidate isomers vary significantly based on the specific formulation and the route of administration used.",
-     "id": "L2",
-     "second_hand": ""
+     "passage": 43,
+     "where": "Adverse effects of methylphenidate › Data from clinical trials and neurochemical effects studies",
+     "quote": "These findings suggest that short-term MPH treatment may not modulate glutamatergic neurotransmission at the macroscopic level detectable by MRS, indicating that the therapeutic efficacy of MPH might involve other neurochemical or circuit-level mechanisms. This study’s limited sample size and treatment duration constrain the extrapolation of results to long-term neurochemical adaptations.",
+     "text": "The study had a limited sample size and treatment duration, constraining extrapolation to long-term adaptations.",
+     "id": "L1",
+     "second_hand": "These findings suggest that short-term MPH treatment may not modulate glutamatergic neurotransmission at the macroscopic level detectable by MRS, indicating that the therapeutic ef"
     }
    ],
    "tag": "B"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "nhs_about-methylphenidate-for-adults",
-    "type": "webpage",
-    "title": "About methylphenidate for adults Brand names: Ritalin, Concerta, Delmosart, Equasym, Medikinet",
-    "author": [
-     {
-      "literal": "NHS"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      [
-       2026,
-       9,
-       15
-      ]
-     ]
-    },
-    "URL": "https://www.nhs.uk/medicines/methylphenidate-adults/about-methylphenidate-for-adults/",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       11,
-       27
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-27"
-    }
-   },
-   "title": "About methylphenidate for adults Brand names: Ritalin, Concerta, Delmosart, Equasym, Medikinet",
-   "year": 2026,
-   "kind": "official",
-   "people": true,
-   "near": 0.676,
-   "name": "NHS",
-   "short": "the NHS",
-   "tier": 1,
-   "address": "https://www.nhs.uk/medicines/methylphenidate-adults/about-methylphenidate-for-adults/",
-   "money": [],
-   "label": false,
-   "design": null,
-   "findings": [
-    {
-     "passage": 1,
-     "where": "Top of the page",
-     "quote": "They work by increasing activity in the brain, particularly in areas that help control attention and behaviour.",
-     "text": "Methylphenidate works by increasing brain activity, specifically in areas that help control attention and behaviour.",
-     "id": "F5",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "C"
   }
  ],
  "parts": [
   {
    "part": "short",
-   "text": "The NHS says methylphenidate increases brain activity in areas that control attention and behaviour. It also raises dopamine and noradrenaline levels in the brain.",
+   "text": "Methylphenidate blocks the reabsorption of dopamine and noradrenaline, raising their levels in the brain. This increases activity in areas that control attention and behaviour.",
    "uses": [
-    "F5",
     "F1",
     "F2",
-    "F4"
+    "F5"
    ],
    "rests_on": [
-    {
-     "label": "F5",
-     "ref": "nhs_about-methylphenidate-for-adults",
-     "where": "Top of the page",
-     "quote": "They work by increasing activity in the brain, particularly in areas that help control attention and behaviour.",
-     "sha": "77d6b4a8a72d098d"
-    },
     {
      "label": "F1",
      "ref": "klein_2024",
@@ -339,21 +298,20 @@
      "sha": "1562e70e8a292abe"
     },
     {
-     "label": "F4",
-     "ref": "paolobusard_2016",
-     "where": "PHARMACOLOGY AND AVAILABLE FORMULA-TIONS",
-     "quote": "d-MPD and l-MPD have the same pharmacological profile as the parent racemate, i.e. acting as catecholamine-selective reuptake inhibitors.",
-     "sha": "81788cd455b8a364"
+     "label": "F5",
+     "ref": "silczuk_2025",
+     "where": "Introduction",
+     "quote": "The clinical efficacy of MPH in ADHD is primarily attributed to its capacity to inhibit the human dopamine transporter (hDAT), thereby increasing extracellular dopamine concentrations in critical brain regions such as the prefrontal cortex and striatum, which underpin attention and executive functions.",
+     "sha": "a30480b061411820"
     }
    ]
   },
   {
    "part": "but",
-   "text": "This rests on 2 reviews and 1 official page.",
+   "text": "This rests on 2 reviews.",
    "uses": [
     "DA",
-    "F4",
-    "F5"
+    "DB"
    ],
    "fixed": true,
    "rests_on": [
@@ -365,56 +323,31 @@
      "sha": "4aff2694be1c16ba"
     },
     {
-     "label": "F4",
-     "ref": "paolobusard_2016",
-     "where": "PHARMACOLOGY AND AVAILABLE FORMULA-TIONS",
-     "quote": "d-MPD and l-MPD have the same pharmacological profile as the parent racemate, i.e. acting as catecholamine-selective reuptake inhibitors.",
-     "sha": "81788cd455b8a364"
-    },
-    {
-     "label": "F5",
-     "ref": "nhs_about-methylphenidate-for-adults",
-     "where": "Top of the page",
-     "quote": "They work by increasing activity in the brain, particularly in areas that help control attention and behaviour.",
-     "sha": "77d6b4a8a72d098d"
+     "label": "DB",
+     "ref": "silczuk_2025",
+     "where": "Methodology",
+     "quote": "This manuscript was developed as a comprehensive narrative review synthesizing the current literature on pharmacological and non-pharmacological management strategies for ADHD, with a focused emphasis exclusively on methylphenidate (MPH).",
+     "sha": "7ffc03824af44c00"
     }
    ]
   },
   {
-   "part": "how1",
-   "text": "The NHS says methylphenidate works by increasing activity in the brain, particularly in areas that help control attention and behaviour.",
-   "uses": [
-    "F5"
-   ],
-   "rests_on": [
-    {
-     "label": "F5",
-     "ref": "nhs_about-methylphenidate-for-adults",
-     "where": "Top of the page",
-     "quote": "They work by increasing activity in the brain, particularly in areas that help control attention and behaviour.",
-     "sha": "77d6b4a8a72d098d"
-    }
-   ],
-   "quote": "increasing activity in the brain, particularly in areas that help control attention and behaviour",
-   "quote_ref": "nhs_about-methylphenidate-for-adults"
-  },
-  {
    "part": "how3",
-   "text": "A 2016 review says methylphenidate acts as a catecholamine-selective reuptake inhibitor.",
+   "text": "By inhibiting dopamine transport receptors, it causes extracellular synaptic dopamine levels to increase.",
    "uses": [
-    "F4"
+    "F1"
    ],
    "rests_on": [
     {
-     "label": "F4",
-     "ref": "paolobusard_2016",
-     "where": "PHARMACOLOGY AND AVAILABLE FORMULA-TIONS",
-     "quote": "d-MPD and l-MPD have the same pharmacological profile as the parent racemate, i.e. acting as catecholamine-selective reuptake inhibitors.",
-     "sha": "81788cd455b8a364"
+     "label": "F1",
+     "ref": "klein_2024",
+     "where": "Results › Effects of MP on Neurotransmitter Genes and Receptors",
+     "quote": "MP inhibits the dopamine transport receptors, which then causes the extracellular synaptic dopamine levels to increase.",
+     "sha": "362b12a11be1ce96"
     }
    ],
-   "quote": "i.e. acting as catecholamine-selective reuptake inhibitors",
-   "quote_ref": "paolobusard_2016"
+   "quote": "inhibits the dopamine transport receptors, which then causes the extracellular synaptic dopamine levels to increase",
+   "quote_ref": "klein_2024"
   }
  ],
  "complete": false,
@@ -459,6 +392,14 @@
    "why": "passed every gate",
    "short": "Methylphenidate works by increasing brain activity, especially in areas that control attention and behaviour. It also increases dopamine and noradrenaline levels.",
    "complete": false
+  },
+  {
+   "on": "2026-11-27",
+   "lane": 19,
+   "status": "published",
+   "why": "passed every gate",
+   "short": "The NHS says methylphenidate increases brain activity in areas that control attention and behaviour. It also raises dopamine and noradrenaline levels in the brain.",
+   "complete": false
   }
  ],
  "looked": [
@@ -475,15 +416,35 @@
    "read": "full",
    "kind": "review",
    "at": "10.2174/1570159x13666150407225902",
-   "kept": 1,
+   "kept": 0,
    "thrown": [
     {
-     "kind": "text",
-     "text": "A review of existing literature and research regarding the use, pharmacology, and effects of methylphenidate.",
-     "quote": "In this review different aspects concerning the use of MPD have been approached. Data showing its abuse among college students are given, when the drug is prescribed short term beneficial effects and ",
+     "kind": "finding",
+     "text": "Methylphenidate acts as a catecholamine-selective reuptake inhibitor in the brain.",
+     "quote": "d-MPD and l-MPD have the same pharmacological profile as the parent racemate, i.e. acting as catecholamine-selective reuptake inhibitors.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "finding",
+     "text": "The d-MPD isomer is approximately 10 times more potent than the l-MPD isomer as a catecholamine-selective reuptake inhibitor.",
+     "quote": "d-MPD is approximately 10 times more abundant than l-MPD in this regard.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "finding",
+     "text": "The d-isomer is considered the primary pharmacological contributor to the drug's effects when taken orally because the l-isomer is quickly metabolized by the liver.",
+     "quote": "Taking into account that when the l-MPH is orally administered it is metabolized promptly via first pass through hepatic circulation, d-isomer is thought to be the main pharmacological contributor in ",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
+  },
+  {
+   "title": "Current insights into the safety and adverse effects of methylphenidate in children, adolescents, and adults - narrative review",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1007/s43440-025-00763-0",
+   "kept": 3,
+   "thrown": []
   },
   {
    "title": "About methylphenidate for adults Brand names: Ritalin, Concerta, Delmosart, Equasym, Medikinet",
@@ -506,46 +467,177 @@
   "short": [
    "F5",
    "F1",
-   "F2",
-   "F4"
+   "F2"
   ],
   "direct": "",
-  "but": [
-   "L1"
-  ],
+  "but": [],
   "how": [
    [
-    "F5"
+    "F4",
+    "F5",
+    "F6"
    ],
    [
-    "DA",
     "F1",
-    "F2",
-    "F3"
+    "F2"
    ],
    [
-    "F4"
+    "F7"
+   ],
+   [
+    "F8"
    ]
   ],
   "unanswered": ""
  },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how1",
+   "text": "Methylphenidate inhibits the reuptake of dopamine and norepinephrine, enhancing their synaptic concentrations to improve attention and wakefulness.",
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "silczuk_2025",
+     "where": "Abstract",
+     "quote": "Methylphenidate (MPH) is a central nervous system stimulant that is approved and widely used for the treatment of attention-deficit hyperactivity disorder (ADHD) and narcolepsy. It acts primarily by inhibiting the reuptake of dopamine and norepinephrine, thereby enhancing synaptic concentrations of these neurotransmitters and improving attention, impulse control, and wakefulness.",
+     "sha": "bc24714dced428fb"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: a word a 14-year-old would not know (“reuptake”): say it in everyday words, or explain it in brackets right after it"
+  },
+  {
+   "try": 1,
+   "part": "how3",
+   "text": "In lab tests, methylphenidate also interacts with serotonergic receptors, including 5-HT2B and 5-HT1A subtypes.",
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "silczuk_2025",
+     "where": "Introduction",
+     "quote": "Despite its primary dopaminergic action, in vitro data have indicated MPH interaction with serotonergic receptors, including 5-HT2B and 5-HT1A subtypes, though the functional consequences of these interactions remain to be fully elucidated.",
+     "sha": "540dfd24573c9dcb"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: a word a 14-year-old would not know (“serotonergic”): say it in everyday words, or explain it in brackets right after it"
+  },
+  {
+   "try": 2,
+   "part": "how1",
+   "text": "Methylphenidate inhibits the reuptake of dopamine and norepinephrine, enhancing their synaptic concentrations to improve attention and wakefulness.",
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "silczuk_2025",
+     "where": "Abstract",
+     "quote": "Methylphenidate (MPH) is a central nervous system stimulant that is approved and widely used for the treatment of attention-deficit hyperactivity disorder (ADHD) and narcolepsy. It acts primarily by inhibiting the reuptake of dopamine and norepinephrine, thereby enhancing synaptic concentrations of these neurotransmitters and improving attention, impulse control, and wakefulness.",
+     "sha": "bc24714dced428fb"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: a word a 14-year-old would not know (“reuptake”): say it in everyday words, or explain it in brackets right after it"
+  },
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "Methylphenidate inhibits the reuptake of dopamine and norepinephrine, enhancing their synaptic concentrations to improve attention and wakefulness.",
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "silczuk_2025",
+     "where": "Abstract",
+     "quote": "Methylphenidate (MPH) is a central nervous system stimulant that is approved and widely used for the treatment of attention-deficit hyperactivity disorder (ADHD) and narcolepsy. It acts primarily by inhibiting the reuptake of dopamine and norepinephrine, thereby enhancing synaptic concentrations of these neurotransmitters and improving attention, impulse control, and wakefulness.",
+     "sha": "bc24714dced428fb"
+    },
+    {
+     "label": "F5",
+     "ref": "silczuk_2025",
+     "where": "Introduction",
+     "quote": "The clinical efficacy of MPH in ADHD is primarily attributed to its capacity to inhibit the human dopamine transporter (hDAT), thereby increasing extracellular dopamine concentrations in critical brain regions such as the prefrontal cortex and striatum, which underpin attention and executive functions.",
+     "sha": "a30480b061411820"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: a word a 14-year-old would not know (“reuptake”): say it in everyday words, or explain it in brackets right after it"
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "It also interacts with serotonergic receptors, including 5-HT2B and 5-HT1A subtypes, though the functional consequences remain to be fully elucidated.",
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "silczuk_2025",
+     "where": "Introduction",
+     "quote": "Despite its primary dopaminergic action, in vitro data have indicated MPH interaction with serotonergic receptors, including 5-HT2B and 5-HT1A subtypes, though the functional consequences of these interactions remain to be fully elucidated.",
+     "sha": "540dfd24573c9dcb"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: a word a 14-year-old would not know (“serotonergic”): say it in everyday words, or explain it in brackets right after it"
+  },
+  {
+   "try": 3,
+   "part": "how4",
+   "text": "When it inhibits reuptake, the noradrenaline concentration in the synapse or extracellular area increases.",
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "klein_2024",
+     "where": "Introduction › MP Effects on Monoamine Neurotransmitters",
+     "quote": "When MP inhibits the reuptake, the noradrenaline concentration in the synapse or extracellular area increases.",
+     "sha": "1562e70e8a292abe"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: a word a 14-year-old would not know (“reuptake”): say it in everyday words, or explain it in brackets right after it"
+  },
+  {
+   "try": 3,
+   "part": "but",
+   "text": "The sources are reviews and official pages, not new experiments on people or animals.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "klein_2024",
+     "where": "Results › Effects of MP on Neurotransmitter Genes and Receptors",
+     "quote": "MP inhibits the dopamine transport receptors, which then causes the extracellular synaptic dopamine levels to increase.",
+     "sha": "362b12a11be1ce96"
+    },
+    {
+     "label": "F4",
+     "ref": "silczuk_2025",
+     "where": "Abstract",
+     "quote": "Methylphenidate (MPH) is a central nervous system stimulant that is approved and widely used for the treatment of attention-deficit hyperactivity disorder (ADHD) and narcolepsy. It acts primarily by inhibiting the reuptake of dopamine and norepinephrine, thereby enhancing synaptic concentrations of these neurotransmitters and improving attention, impulse control, and wakefulness.",
+     "sha": "bc24714dced428fb"
+    },
+    {
+     "label": "F7",
+     "ref": "nhs_about-methylphenidate-for-adults",
+     "where": "Top of the page",
+     "quote": "They work by increasing activity in the brain, particularly in areas that help control attention and behaviour.",
+     "sha": "77d6b4a8a72d098d"
+    }
+   ],
+   "by": "the second reader",
+   "said": "it is about something else than the short answer"
+  }
+ ],
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.6496,
-   "but": 0.9223,
-   "how1": 0.8123,
-   "how2": 0.4263,
-   "how3": 0.878
+   "short": 0.1845,
+   "but": 0.1213,
+   "how3": 0.94
   },
   "scores_quotes_alone": {
-   "short": 0.6877,
-   "but": 0.7717,
-   "how1": 0.6566,
-   "how2": 0.2317,
-   "how3": 0.5251
+   "short": 0.4337,
+   "but": 0.2351,
+   "how3": 0.9224
   }
  },
  "tries": [
@@ -555,14 +647,14 @@
    "parts": [
     {
      "part": "short",
-     "text": "The NHS says methylphenidate increases brain activity in areas that control attention and behaviour. It also raises dopamine and noradrenaline levels in the brain.",
+     "text": "Methylphenidate blocks the reabsorption of dopamine and noradrenaline, raising their levels in the brain. This increases activity in areas that control attention and behaviour.",
      "rests_on": [
       {
        "label": "F5",
-       "ref": "nhs_about-methylphenidate-for-adults",
-       "where": "Top of the page",
-       "quote": "They work by increasing activity in the brain, particularly in areas that help control attention and behaviour.",
-       "sha": "77d6b4a8a72d098d"
+       "ref": "silczuk_2025",
+       "where": "Introduction",
+       "quote": "The clinical efficacy of MPH in ADHD is primarily attributed to its capacity to inhibit the human dopamine transporter (hDAT), thereby increasing extracellular dopamine concentrations in critical brain regions such as the prefrontal cortex and striatum, which underpin attention and executive functions.",
+       "sha": "a30480b061411820"
       },
       {
        "label": "F1",
@@ -577,29 +669,20 @@
        "where": "Introduction › MP Effects on Monoamine Neurotransmitters",
        "quote": "When MP inhibits the reuptake, the noradrenaline concentration in the synapse or extracellular area increases.",
        "sha": "1562e70e8a292abe"
-      },
-      {
-       "label": "F4",
-       "ref": "paolobusard_2016",
-       "where": "PHARMACOLOGY AND AVAILABLE FORMULA-TIONS",
-       "quote": "d-MPD and l-MPD have the same pharmacological profile as the parent racemate, i.e. acting as catecholamine-selective reuptake inhibitors.",
-       "sha": "81788cd455b8a364"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages state that methylphenidate increases brain activity and extracellular dopamine, and that noradrenaline increases when MP inhibits reuptake, but the specific combination of claims attributed directly to the NHS regarding noradre"
+     "ok": true
     },
     {
      "part": "but",
-     "text": "More research is needed to understand the long-term effects on affected populations and the reasons for methylphenidate use.",
+     "text": "The information comes from a review of existing research, not from a single new experiment on people.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "klein_2024",
-       "where": "Conclusion › Further Investigation",
-       "quote": "This understanding leaves room for more research on the populations affected long-term, further understanding the reasons and significance for MP mis-use.",
-       "sha": "a8db802ac6b41837"
+       "label": "F4",
+       "ref": "silczuk_2025",
+       "where": "Abstract",
+       "quote": "Methylphenidate (MPH) is a central nervous system stimulant that is approved and widely used for the treatment of attention-deficit hyperactivity disorder (ADHD) and narcolepsy. It acts primarily by inhibiting the reuptake of dopamine and norepinephrine, thereby enhancing synaptic concentrations of these neurotransmitters and improving attention, impulse control, and wakefulness.",
+       "sha": "bc24714dced428fb"
       }
      ],
      "ok": false,
@@ -607,64 +690,29 @@
      "said": "it is about something else than the short answer"
     },
     {
-     "part": "how1",
-     "text": "The NHS says methylphenidate works by increasing activity in the brain, particularly in areas that help control attention and behaviour.",
+     "part": "how2",
+     "text": "It increases extracellular dopamine in the prefrontal cortex and striatum by inhibiting the human dopamine transporter.",
      "rests_on": [
       {
        "label": "F5",
-       "ref": "nhs_about-methylphenidate-for-adults",
-       "where": "Top of the page",
-       "quote": "They work by increasing activity in the brain, particularly in areas that help control attention and behaviour.",
-       "sha": "77d6b4a8a72d098d"
+       "ref": "silczuk_2025",
+       "where": "Introduction",
+       "quote": "The clinical efficacy of MPH in ADHD is primarily attributed to its capacity to inhibit the human dopamine transporter (hDAT), thereby increasing extracellular dopamine concentrations in critical brain regions such as the prefrontal cortex and striatum, which underpin attention and executive functions.",
+       "sha": "a30480b061411820"
       }
      ],
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "A 2024 review of brain gene expression research found methylphenidate inhibits dopamine transporters, increasing dopamine and noradrenaline in the synapse.",
+     "part": "how4",
+     "text": "Blocking dopamine transport receptors causes extracellular synaptic dopamine levels to increase.",
      "rests_on": [
-      {
-       "label": "DA",
-       "ref": "klein_2024",
-       "where": "Abstract",
-       "quote": "This exploratory review covers the uses of MP and examined the effects of MP on gene expression in the brain following exposure.",
-       "sha": "4aff2694be1c16ba"
-      },
       {
        "label": "F1",
        "ref": "klein_2024",
        "where": "Results › Effects of MP on Neurotransmitter Genes and Receptors",
        "quote": "MP inhibits the dopamine transport receptors, which then causes the extracellular synaptic dopamine levels to increase.",
        "sha": "362b12a11be1ce96"
-      },
-      {
-       "label": "F2",
-       "ref": "klein_2024",
-       "where": "Introduction › MP Effects on Monoamine Neurotransmitters",
-       "quote": "When MP inhibits the reuptake, the noradrenaline concentration in the synapse or extracellular area increases.",
-       "sha": "1562e70e8a292abe"
-      },
-      {
-       "label": "F3",
-       "ref": "klein_2024",
-       "where": "Results › Dopamine",
-       "quote": "MP affects dopamine by inhibiting dopamine transporters by binding to the transporter.",
-       "sha": "daeb0167d09c43ba"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "A 2016 review states methylphenidate acts as a catecholamine-selective reuptake inhibitor.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "paolobusard_2016",
-       "where": "PHARMACOLOGY AND AVAILABLE FORMULA-TIONS",
-       "quote": "d-MPD and l-MPD have the same pharmacological profile as the parent racemate, i.e. acting as catecholamine-selective reuptake inhibitors.",
-       "sha": "81788cd455b8a364"
       }
      ],
      "ok": true
@@ -677,15 +725,8 @@
    "parts": [
     {
      "part": "short",
-     "text": "The NHS says methylphenidate increases brain activity in areas that control attention and behaviour. It also raises dopamine and noradrenaline levels in the brain.",
+     "text": "Methylphenidate blocks the reabsorption of dopamine and noradrenaline, raising their levels in the brain. This increases activity in areas that control attention and behaviour.",
      "rests_on": [
-      {
-       "label": "F5",
-       "ref": "nhs_about-methylphenidate-for-adults",
-       "where": "Top of the page",
-       "quote": "They work by increasing activity in the brain, particularly in areas that help control attention and behaviour.",
-       "sha": "77d6b4a8a72d098d"
-      },
       {
        "label": "F1",
        "ref": "klein_2024",
@@ -699,145 +740,76 @@
        "where": "Introduction › MP Effects on Monoamine Neurotransmitters",
        "quote": "When MP inhibits the reuptake, the noradrenaline concentration in the synapse or extracellular area increases.",
        "sha": "1562e70e8a292abe"
+      },
+      {
+       "label": "F5",
+       "ref": "silczuk_2025",
+       "where": "Introduction",
+       "quote": "The clinical efficacy of MPH in ADHD is primarily attributed to its capacity to inhibit the human dopamine transporter (hDAT), thereby increasing extracellular dopamine concentrations in critical brain regions such as the prefrontal cortex and striatum, which underpin attention and executive functions.",
+       "sha": "a30480b061411820"
       }
      ],
      "ok": true
     },
     {
      "part": "but",
-     "text": "More research is needed to understand the long-term effects on affected populations and the reasons for methylphenidate use.",
+     "text": "The details come from a review of existing research, not from a single new experiment on people.",
      "rests_on": [
-      {
-       "label": "L1",
-       "ref": "klein_2024",
-       "where": "Conclusion › Further Investigation",
-       "quote": "This understanding leaves room for more research on the populations affected long-term, further understanding the reasons and significance for MP mis-use.",
-       "sha": "a8db802ac6b41837"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer"
-    },
-    {
-     "part": "how1",
-     "text": "The NHS says methylphenidate works by increasing activity in the brain, particularly in areas that help control attention and behaviour.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "nhs_about-methylphenidate-for-adults",
-       "where": "Top of the page",
-       "quote": "They work by increasing activity in the brain, particularly in areas that help control attention and behaviour.",
-       "sha": "77d6b4a8a72d098d"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "A 2024 review found methylphenidate inhibits dopamine transporters, increasing dopamine, and inhibits reuptake, increasing noradrenaline in the synapse.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "klein_2024",
-       "where": "Abstract",
-       "quote": "This exploratory review covers the uses of MP and examined the effects of MP on gene expression in the brain following exposure.",
-       "sha": "4aff2694be1c16ba"
-      },
       {
        "label": "F1",
        "ref": "klein_2024",
        "where": "Results › Effects of MP on Neurotransmitter Genes and Receptors",
        "quote": "MP inhibits the dopamine transport receptors, which then causes the extracellular synaptic dopamine levels to increase.",
        "sha": "362b12a11be1ce96"
-      },
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not state that the details come from a review rather than a single new experiment; the sentence makes a claim about the source type that is not present in the passage."
+    },
+    {
+     "part": "how2",
+     "text": "By blocking the dopamine transporter, it raises extracellular dopamine in the prefrontal cortex and striatum, which support attention and executive functions.",
+     "rests_on": [
       {
-       "label": "F2",
-       "ref": "klein_2024",
-       "where": "Introduction › MP Effects on Monoamine Neurotransmitters",
-       "quote": "When MP inhibits the reuptake, the noradrenaline concentration in the synapse or extracellular area increases.",
-       "sha": "1562e70e8a292abe"
-      },
-      {
-       "label": "F3",
-       "ref": "klein_2024",
-       "where": "Results › Dopamine",
-       "quote": "MP affects dopamine by inhibiting dopamine transporters by binding to the transporter.",
-       "sha": "daeb0167d09c43ba"
+       "label": "F5",
+       "ref": "silczuk_2025",
+       "where": "Introduction",
+       "quote": "The clinical efficacy of MPH in ADHD is primarily attributed to its capacity to inhibit the human dopamine transporter (hDAT), thereby increasing extracellular dopamine concentrations in critical brain regions such as the prefrontal cortex and striatum, which underpin attention and executive functions.",
+       "sha": "a30480b061411820"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "A 2016 review states methylphenidate acts as a catecholamine-selective reuptake inhibitor.",
+     "text": "In lab tests, methylphenidate also interacts with serotonin receptors, though the full effects of this are not yet clear.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "paolobusard_2016",
-       "where": "PHARMACOLOGY AND AVAILABLE FORMULA-TIONS",
-       "quote": "d-MPD and l-MPD have the same pharmacological profile as the parent racemate, i.e. acting as catecholamine-selective reuptake inhibitors.",
-       "sha": "81788cd455b8a364"
+       "label": "F6",
+       "ref": "silczuk_2025",
+       "where": "Introduction",
+       "quote": "Despite its primary dopaminergic action, in vitro data have indicated MPH interaction with serotonergic receptors, including 5-HT2B and 5-HT1A subtypes, though the functional consequences of these interactions remain to be fully elucidated.",
+       "sha": "540dfd24573c9dcb"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "Blocking dopamine transport receptors increases dopamine levels in the space between brain cells.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "klein_2024",
+       "where": "Results › Effects of MP on Neurotransmitter Genes and Receptors",
+       "quote": "MP inhibits the dopamine transport receptors, which then causes the extracellular synaptic dopamine levels to increase.",
+       "sha": "362b12a11be1ce96"
       }
      ],
      "ok": true
     }
    ]
-  }
- ],
- "dropped": [
-  {
-   "try": 3,
-   "part": "but",
-   "text": "More research is needed to understand the long-term effects on affected populations and the reasons for methylphenidate use.",
-   "rests_on": [
-    {
-     "label": "L1",
-     "ref": "klein_2024",
-     "where": "Conclusion › Further Investigation",
-     "quote": "This understanding leaves room for more research on the populations affected long-term, further understanding the reasons and significance for MP mis-use.",
-     "sha": "a8db802ac6b41837"
-    }
-   ],
-   "by": "the second reader",
-   "said": "it is about something else than the short answer (Sentence 1 directly answers how methylphenidate works in the brain using facts from the NHS and review sources. Sentence 2 does not serve as a direct limit or doubt on sentence 1, but rather discusses a separate direction for future researc)"
-  },
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "A 2024 review of brain gene expression research says methylphenidate inhibits dopamine transporters, which increases dopamine and noradrenaline in the synapse.",
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "klein_2024",
-     "where": "Abstract",
-     "quote": "This exploratory review covers the uses of MP and examined the effects of MP on gene expression in the brain following exposure.",
-     "sha": "4aff2694be1c16ba"
-    },
-    {
-     "label": "F1",
-     "ref": "klein_2024",
-     "where": "Results › Effects of MP on Neurotransmitter Genes and Receptors",
-     "quote": "MP inhibits the dopamine transport receptors, which then causes the extracellular synaptic dopamine levels to increase.",
-     "sha": "362b12a11be1ce96"
-    },
-    {
-     "label": "F2",
-     "ref": "klein_2024",
-     "where": "Introduction › MP Effects on Monoamine Neurotransmitters",
-     "quote": "When MP inhibits the reuptake, the noradrenaline concentration in the synapse or extracellular area increases.",
-     "sha": "1562e70e8a292abe"
-    },
-    {
-     "label": "F3",
-     "ref": "klein_2024",
-     "where": "Results › Dopamine",
-     "quote": "MP affects dopamine by inhibiting dopamine transporters by binding to the transporter.",
-     "sha": "daeb0167d09c43ba"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The passage states that noradrenaline increases when MP inhibits reuptake, but does not attribute the dopamine increase to dopamine transporter inhibition alongside noradrenaline in a way that matches this exact combined claim for both from"
   }
  ],
  "with_checked": {
