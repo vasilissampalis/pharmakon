@@ -235,6 +235,8 @@ co-editor decides and he reviews. Site version and protocol version: `data/site/
 
 ## Pipeline
 
+Since 4 December 2026 the myth papers take the lean pipeline (decision 65, `docs/HANDOFF-2026-12-04.md`): one writer per myth reads each paper once and writes the answer, slim cards, plain lines and myth-or-fact cards; scripts check every quote and number on the page cited; one checker of another model (Sonnet) checks each anchor's meaning on a packet of the paper's own paragraph, and the lines against the answer, in one pass; the writer applies the corrections; the editor re-checks one myth in five and publishes in batches. The older steps below stay for everything else.
+
 First readers write study cards; claim writers write patches (`scripts/claim_patch.py`); round-2 readers check new
 anchors and cards; the editor adjudicates and merges (`scripts/merge_cards.py`); plain lines and quiz items are
 blind-checked; `scripts/snapshot_published.py`; `python3 -I scripts/validate.py` (0 hard failures); `node site/build.js`;
