@@ -76,3 +76,19 @@ uncritical.
 - Button 2013 (730 studies in 49 meta-analyses; JBI moderate): median statistical power 21%, and 8% in brain-volume MRI studies; 349
   significant results where 254 were expected. No drug studies included; the predictive-value figures and the 25 to 50% inflation are model
   outputs, not measurements. P. 371 swaps two effect sizes (Table 2 is right). Its erratum (10.1038/nrn3502) is not on file.
+
+## Reader 864 (4 December): `sc_linnemann_2013`, `sc_shetty_2015`, `sc_morgan_1980`, `sc_goldstein_1985`
+
+- Morgan 1980 (where the PCP horror stories came from; 323 articles, 247 of them in 1978; JBI high): the eye-gouging tale appears 17 times;
+  traced, it involved LSD, with no proof of PCP. The televised PCP triple murder was planned for an inheritance. Table IV lists 20 magazine
+  articles against 23 in the text. Scanned PDF with a faulty text layer: every number read on the page images. Page basis added
+  (`pdf-page-basis.json`, first_page 194).
+- Shetty 2015 ("meth mouth"; ROBINS-E high): the abstract's dose-response claim rests on an unadjusted odds ratio of 2.08; after adjustment
+  the three odds ratios for heavier use (1.34, 1.17, 1.17) all include no effect. No comparison group of people who do not use; the national
+  comparisons are unadjusted in a sample where 69% smoke; other drug use said to be adjusted for but is not. Group sizes in Table 2 are
+  impossible against Table 1. Companion: Murphy et al. (2016), the matched comparison (10.1007/s11414-014-9449-0).
+- Linnemann 2013 (the "Faces of Meth" campaign; essay, high): about images and texts, not health, with no methods and nothing counted. The
+  campaign paired jail booking photos taken 3 months to just over 2 years apart, of people booked into one Oregon jail and chosen by a
+  deputy. "Cherry picked" and the other-drug use are the author's inferences, not data; deterrence was never evaluated.
+- Goldstein 1985 (the three ways drugs and violence are linked; essay, high): no data of its own, and its view that market violence accounts
+  for most drug-related violence is labelled an impression. Blum (1969) cited but missing from its references.
