@@ -15,40 +15,40 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-02",
+  "on": "2026-12-04",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "groq:openai/gpt-oss-120b",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3-flash-preview",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "also2_else": "gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "@cf/openai/gpt-oss-120b",
+   "planner": "@cf/openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "46990337211",
+  "run": "47313155871",
   "read_by": {
-   "gemini-3.1-flash-lite": 2,
-   "gpt-oss-20b": 1
+   "llama-4-scout-17b-16e-instruct": 2,
+   "gemini-3.5-flash-lite": 1
   },
-  "read_seconds": 16,
+  "read_seconds": 24,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 1
   },
-  "neurons": 0.0,
-  "seconds": 274
+  "neurons": 1077.0,
+  "seconds": 103
  },
- "status": "none",
- "why": "no draft passed: the form was wrong: no JSON",
+ "status": "published",
+ "why": "passed every gate",
  "gates": {
-  "read": "5 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Long-term use can cause lethargy, weight gain, sexual dysfunction, emotional numbing, and sleep disturbance. The NHS says some side effects may carry on while taking the medicine.”: a further reader (gemini-3.5-flash-lite) did not accept it: The passages do not state that long-term",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9430) try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8030)"
+  "read": "8 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.93, but 0.04, how2 0.94, how3 0.97",
+  "check": "every sentence kept was accepted by the second reader (@cf/openai/gpt-oss-120b)",
+  "but": "the writer's But was not accepted (The passage does not state that physicians' underestimation affects reported accuracy): the code wrote the But itself, from what this answer rests on",
+  "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
   {
@@ -77,10 +77,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-02",
+     "verified_on": "2026-12-04",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-02"
+      "checked_on": "2026-12-04"
      }
     },
     "volume": "49",
@@ -103,12 +103,37 @@
      "passage": 9,
      "where": "Introduction",
      "quote": "Unnecessary long-term antidepressant use is not harmless. Adverse effects include lethargy, weight gain, sexual dysfunction in both men and women, emotional numbing, sleep disturbance, and in older people increased risk of falls, hyponatraemia, and gastrointestinal bleed.",
-     "text": "Long‑term antidepressant use is associated with lethargy, weight gain, sexual dysfunction, emotional numbing, sleep disturbance, and in older people an increased risk of falls, hyponatraemia and gastrointestinal bleeding.",
+     "text": "Long-term use of antidepressants can cause lethargy, weight gain, sexual dysfunction, emotional numbing, sleep disturbance, and in older people increased risk of falls, hyponatraemia, and gastrointestinal bleed.",
      "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 8,
+     "where": "Introduction",
+     "quote": "The average duration of antidepressant therapy in Australia is around 4 years,",
+     "text": "The average duration of antidepressant therapy in Australia is around 4 years.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 7,
+     "where": "Introduction",
+     "quote": "For example, Therapeutic Guidelines: Psychotropic recommends that, for a patient with a first presentation of major depression, if there is an acceptable response ‘continue at the same dose for 6 to 12 months, then consider deprescribing’.",
+     "text": "For a patient with a first presentation of major depression, it is recommended to continue antidepressant therapy for 6 to 12 months before considering deprescribing.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 13,
+     "where": "When to stop antidepressants",
+     "quote": "Patients under the care of a psychiatrist or with a history of severe mental illness (e.g. hospitalisation, psychosis) should be assessed by a psychiatrist before attempting to stop.",
+     "text": "Patients with severe mental illness or under psychiatric care may require special consideration when stopping antidepressants.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "A"
   },
   {
@@ -177,10 +202,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-02",
+     "verified_on": "2026-12-04",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-02"
+      "checked_on": "2026-12-04"
      }
     },
     "volume": "2026",
@@ -203,24 +228,32 @@
    "design": {
     "passage": 2,
     "where": "Abstract",
-    "quote": "A prospective multicenter cross‐sectional study was carried out from June 12, 2024, to November 13, 2024, involving a total of 422 participants.",
-    "text": "A prospective multicenter cross-sectional study of 422 outpatients diagnosed with depression in Ethiopia."
+    "quote": "A prospective multicenter cross‐sectional study",
+    "text": "A multicenter cross-sectional study"
    },
    "findings": [
     {
-     "passage": 26,
-     "where": "4. Results › 4.3. Patient‐Reported Antidepressant Drug Side Effects Among Participants",
-     "quote": "The majority of participants experienced side effects from antidepressant medication, with the most frequent issues being weight gain (64%), nausea and vomiting (51%), dry mouth (49%), and headache (41%)",
-     "text": "The most frequent side effects reported by participants were weight gain (64%), nausea and vomiting (51%), dry mouth (49%), and headache (41%).",
-     "id": "F2",
+     "passage": 28,
+     "where": "4. Results › 4.5. Prevalence of Patient‐Reported Antidepressant Drug Adverse Effects",
+     "quote": "Three hundred and 50 participants in the current study reported experiencing antidepressant drug adverse effects, with a prevalence of 83%,",
+     "text": "83% of participants reported experiencing antidepressant drug adverse effects.",
+     "id": "F4",
      "second_hand": ""
     },
     {
-     "passage": 23,
-     "where": "3. Operational Definition",
-     "quote": "The physical and psychological side effects of antidepressant treatment significantly impact the therapeutic experience and outcomes for individuals receiving this type of treatment.",
-     "text": "Physical and psychological side effects of antidepressant treatment significantly impact the therapeutic experience and outcomes for individuals.",
-     "id": "F3",
+     "passage": 26,
+     "where": "4. Results › 4.3. Patient‐Reported Antidepressant Drug Side Effects Among Participants",
+     "quote": "the most frequent issues being weight gain (64%), nausea and vomiting (51%), dry mouth (49%), and headache (41%)",
+     "text": "The most common side effects were weight gain (64%), nausea and vomiting (51%), dry mouth (49%), and headache (41%).",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 35,
+     "where": "5. Discussion",
+     "quote": "Most reported side effects were not associated with antidepressant treatment being stopped.",
+     "text": "Most side effects did not lead to stopping antidepressant treatment.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
@@ -228,9 +261,9 @@
     {
      "passage": 9,
      "where": "1. Introduction",
-     "quote": "Physicians often underestimate both the frequency and severity of these side effects, which critically affect treatment adherence and remission rates.",
-     "text": "Physicians often underestimate the frequency and severity of antidepressant side effects.",
-     "id": "L1",
+     "quote": "Physicians often underestimate both the frequency and severity of these side effects",
+     "text": "Physicians' underestimation may affect the accuracy of reported side effects.",
+     "id": "L2",
      "second_hand": ""
     }
    ],
@@ -262,14 +295,14 @@
       [
        2026,
        12,
-       2
+       4
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-02"
+     "verified_on": "2026-12-04"
     }
    },
    "title": "Antidepressants",
@@ -289,34 +322,135 @@
      "passage": 7,
      "where": "Side effects of antidepressants",
      "quote": "Many side effects may ease after a couple of weeks as your body begins to get used to the antidepressant, but some may carry on while you're taking the medicine.",
-     "text": "While many side effects may ease after a couple of weeks, some can continue for as long as you are taking the medicine.",
-     "id": "F4",
+     "text": "Many side effects may ease after a couple of weeks as your body gets used to the antidepressant, but some may continue while you are taking the medicine.",
+     "id": "F7",
      "second_hand": ""
     },
     {
      "passage": 9,
      "where": "Side effects of antidepressants / Common side effects of antidepressants",
-     "quote": "Some common side effects of antidepressants include: mood changes – like feeling more angry or emotionally numb; feeling agitated, confused, shaky or anxious; difficulty sleeping; weight gain; headaches; dry mouth; blurred vision",
-     "text": "Common side effects include mood changes, agitation, confusion, shakiness, anxiety, difficulty sleeping, weight gain, headaches, dry mouth, and blurred vision.",
-     "id": "F5",
+     "quote": "for some people, these problems may carry on after stopping antidepressants",
+     "text": "For some people, problems with sex may carry on after stopping antidepressants.",
+     "id": "F8",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 7,
-     "where": "Side effects of antidepressants",
-     "quote": "The possible side effects depend on the type of antidepressant you're taking.",
-     "text": "The specific side effects experienced depend on the type of antidepressant being taken.",
-     "id": "L2",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "C"
   }
  ],
- "parts": [],
- "complete": false,
+ "parts": [
+  {
+   "part": "short",
+   "text": "Long-term antidepressant use can cause lethargy, weight gain, and sexual dysfunction. Common side effects include weight gain, nausea, and headache.",
+   "uses": [
+    "F1",
+    "F5"
+   ],
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "wallis_2026",
+     "where": "Introduction",
+     "quote": "Unnecessary long-term antidepressant use is not harmless. Adverse effects include lethargy, weight gain, sexual dysfunction in both men and women, emotional numbing, sleep disturbance, and in older people increased risk of falls, hyponatraemia, and gastrointestinal bleed.",
+     "sha": "595cb65bc4b36d19"
+    },
+    {
+     "label": "F5",
+     "ref": "chanie_2026",
+     "where": "4. Results › 4.3. Patient‐Reported Antidepressant Drug Side Effects Among Participants",
+     "quote": "the most frequent issues being weight gain (64%), nausea and vomiting (51%), dry mouth (49%), and headache (41%)",
+     "sha": "4bacaaeba2a563f5"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "This rests on 1 review, 1 study in people and 1 official page.",
+   "uses": [
+    "F1",
+    "DB",
+    "F7"
+   ],
+   "fixed": true,
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "wallis_2026",
+     "where": "Introduction",
+     "quote": "Unnecessary long-term antidepressant use is not harmless. Adverse effects include lethargy, weight gain, sexual dysfunction in both men and women, emotional numbing, sleep disturbance, and in older people increased risk of falls, hyponatraemia, and gastrointestinal bleed.",
+     "sha": "595cb65bc4b36d19"
+    },
+    {
+     "label": "DB",
+     "ref": "chanie_2026",
+     "where": "Abstract",
+     "quote": "A prospective multicenter cross‐sectional study",
+     "sha": "c4504c8196e2c880"
+    },
+    {
+     "label": "F7",
+     "ref": "nhs_antidepressants",
+     "where": "Side effects of antidepressants",
+     "quote": "Many side effects may ease after a couple of weeks as your body begins to get used to the antidepressant, but some may carry on while you're taking the medicine.",
+     "sha": "95835e0080107d4a"
+    }
+   ]
+  },
+  {
+   "part": "how2",
+   "text": "Many side effects ease after a couple of weeks as the body gets used to the antidepressant.",
+   "uses": [
+    "F7"
+   ],
+   "rests_on": [
+    {
+     "label": "F7",
+     "ref": "nhs_antidepressants",
+     "where": "Side effects of antidepressants",
+     "quote": "Many side effects may ease after a couple of weeks as your body begins to get used to the antidepressant, but some may carry on while you're taking the medicine.",
+     "sha": "95835e0080107d4a"
+    }
+   ],
+   "quote": "Many side effects may ease after a couple of weeks as your body begins",
+   "quote_ref": "nhs_antidepressants"
+  },
+  {
+   "part": "how3",
+   "text": "In a multicenter cross-sectional study, 83% of participants reported experiencing antidepressant side effects like weight gain and nausea.",
+   "uses": [
+    "DB",
+    "F4",
+    "F5"
+   ],
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "chanie_2026",
+     "where": "Abstract",
+     "quote": "A prospective multicenter cross‐sectional study",
+     "sha": "c4504c8196e2c880"
+    },
+    {
+     "label": "F4",
+     "ref": "chanie_2026",
+     "where": "4. Results › 4.5. Prevalence of Patient‐Reported Antidepressant Drug Adverse Effects",
+     "quote": "Three hundred and 50 participants in the current study reported experiencing antidepressant drug adverse effects, with a prevalence of 83%,",
+     "sha": "ba908bfa35db4604"
+    },
+    {
+     "label": "F5",
+     "ref": "chanie_2026",
+     "where": "4. Results › 4.3. Patient‐Reported Antidepressant Drug Side Effects Among Participants",
+     "quote": "the most frequent issues being weight gain (64%), nausea and vomiting (51%), dry mouth (49%), and headache (41%)",
+     "sha": "4bacaaeba2a563f5"
+    }
+   ],
+   "quote": "Three hundred and 50 participants in the current study reported experiencing antidepressant drug adverse effects",
+   "quote_ref": "chanie_2026"
+  }
+ ],
+ "complete": true,
  "missing": "",
  "wanted": [
   {
@@ -350,6 +484,14 @@
    "why": "the answer was not accepted: a further reader (gemini-3.5-flash-lite) did not accept it: The passages do not state that long-term use causes lethargy, weight gain, sexual dysfunction, emotional numbing, and sleep disturbance; they state that these are adverse effects of unnecessary long-term antidepressant use, but the sentence",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-02",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: the form was wrong: no JSON",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -358,12 +500,18 @@
    "read": "full",
    "kind": "review",
    "at": "10.18773/austprescr.2026.019",
-   "kept": 1,
+   "kept": 3,
    "thrown": [
     {
      "kind": "text",
-     "text": "Review of guidelines and evidence on stopping antidepressants in Australia",
-     "quote": "One in seven Australians takes an antidepressant, with around half taking them long-term (over 12 months).",
+     "text": "a research paper on stopping antidepressants",
+     "quote": "Stopping antidepressants: when and how",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "The study notes that antidepressants may be prescribed outside of clinical guidelines.",
+     "quote": "there is evidence that antidepressants are sometimes prescribed in general practice when clinical guideline criteria are not met.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -373,13 +521,13 @@
    "read": "full",
    "kind": "study",
    "at": "10.1155/da/9957695",
-   "kept": 2,
+   "kept": 3,
    "thrown": [
     {
-     "kind": "finding",
-     "text": "In one survey of 422 participants, 83% reported experiencing adverse effects from antidepressant medication.",
-     "quote": "Three hundred and 50 participants in the current study reported experiencing antidepressant drug adverse effects, with a prevalence of 83%, as indicated in the 95% CI of 79.6% −86.7%",
-     "why": "a number of the sentence is not in its quote"
+     "kind": "limit",
+     "text": "The study was conducted over a limited time period (June 12, 2024, to November 13, 2024).",
+     "quote": "A prospective multicenter cross‐sectional study was carried out from June 12, 2024, to November 13, 2024",
+     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   },
@@ -389,21 +537,13 @@
    "kind": "official",
    "at": "https://www.nhs.uk/medicines/antidepressants/",
    "kept": 2,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "Sexual problems such as low sex drive, difficulty reaching orgasm, vaginal dryness, or difficulty getting or keeping an erection can occur, and for some people, these may persist after stopping the me",
-     "quote": "problems with sex, such as low sex drive, finding it difficult to orgasm, vaginal dryness or finding it difficult to get or keep an erection – for some people, these problems may carry on after stoppi",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   }
  ],
  "plan": {
   "short": [
    "F1",
-   "F5",
-   "F4"
+   "F5"
   ],
   "direct": "",
   "but": [
@@ -411,21 +551,280 @@
   ],
   "how": [
    [
-    "F4",
-    "F5"
-   ],
-   [
     "F1"
    ],
    [
+    "F7"
+   ],
+   [
     "DB",
-    "F2",
-    "F3"
+    "F5",
+    "F4"
    ]
   ],
   "unanswered": ""
  },
- "soft": "the writer's reply was not in the form asked for",
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how1",
+   "text": "Long-term use causes lethargy, weight gain, and sexual dysfunction in older people.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "wallis_2026",
+     "where": "Introduction",
+     "quote": "Unnecessary long-term antidepressant use is not harmless. Adverse effects include lethargy, weight gain, sexual dysfunction in both men and women, emotional numbing, sleep disturbance, and in older people increased risk of falls, hyponatraemia, and gastrointestinal bleed.",
+     "sha": "595cb65bc4b36d19"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  },
+  {
+   "try": 2,
+   "part": "how1",
+   "text": "Long-term use causes lethargy, weight gain, and sexual dysfunction in older people.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "wallis_2026",
+     "where": "Introduction",
+     "quote": "Unnecessary long-term antidepressant use is not harmless. Adverse effects include lethargy, weight gain, sexual dysfunction in both men and women, emotional numbing, sleep disturbance, and in older people increased risk of falls, hyponatraemia, and gastrointestinal bleed.",
+     "sha": "595cb65bc4b36d19"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  },
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "Long-term use causes lethargy, weight gain, and sexual dysfunction in older people.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "wallis_2026",
+     "where": "Introduction",
+     "quote": "Unnecessary long-term antidepressant use is not harmless. Adverse effects include lethargy, weight gain, sexual dysfunction in both men and women, emotional numbing, sleep disturbance, and in older people increased risk of falls, hyponatraemia, and gastrointestinal bleed.",
+     "sha": "595cb65bc4b36d19"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  },
+  {
+   "try": 3,
+   "part": "but",
+   "text": "Physicians may underestimate side effects, affecting reported accuracy.",
+   "rests_on": [
+    {
+     "label": "L2",
+     "ref": "chanie_2026",
+     "where": "1. Introduction",
+     "quote": "Physicians often underestimate both the frequency and severity of these side effects",
+     "sha": "f89d9b0835204b1a"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage does not state that physicians' underestimation affects reported accuracy"
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.9323,
+   "but": 0.0359,
+   "how2": 0.9379,
+   "how3": 0.9682
+  },
+  "scores_quotes_alone": {
+   "short": 0.8512,
+   "but": 0.1954,
+   "how2": 0.753,
+   "how3": 0.8987
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Long-term antidepressant use can cause lethargy, weight gain, and sexual dysfunction. Common side effects include weight gain, nausea, and headache.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "wallis_2026",
+       "where": "Introduction",
+       "quote": "Unnecessary long-term antidepressant use is not harmless. Adverse effects include lethargy, weight gain, sexual dysfunction in both men and women, emotional numbing, sleep disturbance, and in older people increased risk of falls, hyponatraemia, and gastrointestinal bleed.",
+       "sha": "595cb65bc4b36d19"
+      },
+      {
+       "label": "F5",
+       "ref": "chanie_2026",
+       "where": "4. Results › 4.3. Patient‐Reported Antidepressant Drug Side Effects Among Participants",
+       "quote": "the most frequent issues being weight gain (64%), nausea and vomiting (51%), dry mouth (49%), and headache (41%)",
+       "sha": "4bacaaeba2a563f5"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "Physicians' underestimation may affect the accuracy of reported side effects.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "chanie_2026",
+       "where": "1. Introduction",
+       "quote": "Physicians often underestimate both the frequency and severity of these side effects",
+       "sha": "f89d9b0835204b1a"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "passage says physicians underestimate side effects, affecting adherence and remission, not the accuracy of reported side effects"
+    },
+    {
+     "part": "how2",
+     "text": "Many side effects ease after a couple of weeks as the body gets used to the antidepressant.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "nhs_antidepressants",
+       "where": "Side effects of antidepressants",
+       "quote": "Many side effects may ease after a couple of weeks as your body begins to get used to the antidepressant, but some may carry on while you're taking the medicine.",
+       "sha": "95835e0080107d4a"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "In a multicenter cross-sectional study, 83% of participants reported experiencing antidepressant drug adverse effects, including weight gain and nausea.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "chanie_2026",
+       "where": "Abstract",
+       "quote": "A prospective multicenter cross‐sectional study",
+       "sha": "c4504c8196e2c880"
+      },
+      {
+       "label": "F4",
+       "ref": "chanie_2026",
+       "where": "4. Results › 4.5. Prevalence of Patient‐Reported Antidepressant Drug Adverse Effects",
+       "quote": "Three hundred and 50 participants in the current study reported experiencing antidepressant drug adverse effects, with a prevalence of 83%,",
+       "sha": "ba908bfa35db4604"
+      },
+      {
+       "label": "F5",
+       "ref": "chanie_2026",
+       "where": "4. Results › 4.3. Patient‐Reported Antidepressant Drug Side Effects Among Participants",
+       "quote": "the most frequent issues being weight gain (64%), nausea and vomiting (51%), dry mouth (49%), and headache (41%)",
+       "sha": "4bacaaeba2a563f5"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Long-term antidepressant use can cause lethargy, weight gain, and sexual dysfunction. Common side effects include weight gain, nausea, and headache.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "wallis_2026",
+       "where": "Introduction",
+       "quote": "Unnecessary long-term antidepressant use is not harmless. Adverse effects include lethargy, weight gain, sexual dysfunction in both men and women, emotional numbing, sleep disturbance, and in older people increased risk of falls, hyponatraemia, and gastrointestinal bleed.",
+       "sha": "595cb65bc4b36d19"
+      },
+      {
+       "label": "F5",
+       "ref": "chanie_2026",
+       "where": "4. Results › 4.3. Patient‐Reported Antidepressant Drug Side Effects Among Participants",
+       "quote": "the most frequent issues being weight gain (64%), nausea and vomiting (51%), dry mouth (49%), and headache (41%)",
+       "sha": "4bacaaeba2a563f5"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "Physicians may underestimate side effects, affecting reported accuracy.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "chanie_2026",
+       "where": "1. Introduction",
+       "quote": "Physicians often underestimate both the frequency and severity of these side effects",
+       "sha": "f89d9b0835204b1a"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not mention that physicians' underestimation affects reported accuracy."
+    },
+    {
+     "part": "how2",
+     "text": "Many side effects ease after a couple of weeks as the body gets used to the antidepressant.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "nhs_antidepressants",
+       "where": "Side effects of antidepressants",
+       "quote": "Many side effects may ease after a couple of weeks as your body begins to get used to the antidepressant, but some may carry on while you're taking the medicine.",
+       "sha": "95835e0080107d4a"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says side effects *may* ease after a few weeks; the sentence states it as a definite fact, which is stronger than the source."
+    },
+    {
+     "part": "how3",
+     "text": "In a multicenter cross-sectional study, 83% of participants reported experiencing antidepressant side effects like weight gain and nausea.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "chanie_2026",
+       "where": "Abstract",
+       "quote": "A prospective multicenter cross‐sectional study",
+       "sha": "c4504c8196e2c880"
+      },
+      {
+       "label": "F4",
+       "ref": "chanie_2026",
+       "where": "4. Results › 4.5. Prevalence of Patient‐Reported Antidepressant Drug Adverse Effects",
+       "quote": "Three hundred and 50 participants in the current study reported experiencing antidepressant drug adverse effects, with a prevalence of 83%,",
+       "sha": "ba908bfa35db4604"
+      },
+      {
+       "label": "F5",
+       "ref": "chanie_2026",
+       "where": "4. Results › 4.3. Patient‐Reported Antidepressant Drug Side Effects Among Participants",
+       "quote": "the most frequent issues being weight gain (64%), nausea and vomiting (51%), dry mouth (49%), and headache (41%)",
+       "sha": "4bacaaeba2a563f5"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "with_checked": {
+  "differs": [],
+  "same": []
+ },
  "place": {
   "home": "new:Antidepressants",
   "also": [
