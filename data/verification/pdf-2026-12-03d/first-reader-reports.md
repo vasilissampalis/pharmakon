@@ -36,3 +36,27 @@
   methylphenidate, no amphetamine study. Misreports: 2,565 participants against 2,618 in the table; P = .52 should be about .20; cite the
   printed random-effects figures, not the forest-plot diamonds. Companions on the list: Quinn et al. (2017), Chang et al. (2014),
   Ghasemiesfe et al. (2019).
+
+## Reader 893 (4 December): `sc_ruttenber_1984`, `sc_zador_1996`, `sc_darke_2003`, `sc_ruhm_2016`
+
+For the myths "an overdose is just too strong a dose" and "a drug death is one drug":
+
+- Zador 1996 (every heroin-related death in New South Wales in 1992; registry, moderate): one drug alone in only 27%, two or more in 71%
+  (alcohol 45%, benzodiazepines 26%); median blood morphine 0.17 mg/L with alcohol against 0.34 without. The strongest fact and not in the
+  abstract: alcohol was present in 45% but named on 7% of death certificates, and 80% of the deaths were coded as "dependence", not
+  poisoning. Denominators shift through the paper (152/150/138/68): the 87% and 22% figures are of the 68 alcohol-positive deaths only, which
+  the existing card `sc_darke_1996` relays without that denominator (editor to check, with two figures of that card: 75% against the
+  primary's 72% never in methadone, and Monforte 74% against 75%).
+- Ruttenber 1984 (heroin deaths; case-control, high): both comparison groups are other deaths, so it holds no comparison with people who
+  survived. Cite its Table 1, not its text, for the morphine figures (the text says urine and bile exceeded the controls; the table shows
+  them lower). The abstract's "quantity, price and quinine predict deaths equally well" holds only across 1972 to 1982, not within the
+  epidemic. One rendering was stopped by an automatic filter and not retried: that page was read in the text layer only.
+- Darke 2003 (narrative review, high): every figure second-hand, 26 of 86 references the authors' own; it names the myths itself (purity;
+  young, inexperienced people); post-mortem redistribution never mentioned. "0.004% of fatal overdose cases occurred after naloxone
+  administration" (p. 195) is impossible as printed: unusable. Its reference record names one author; the PDF has Darke and Hall.
+- Ruhm 2016 (US death certificates; registry, high): with no drug named on about a quarter of certificates, correcting for that raises
+  opioid analgesics from 38.6% to 54.3% of 2012 drug-poisoning deaths, and deaths involving two or more drug classes from 26.9% to 42.8%.
+  Nothing validated against toxicology. Do not cite its 17,670 combination deaths: the paper's own arithmetic gives about 17,760.
+- Companion on his list, not yet saved, the one study that compares the dead with living people who use heroin: Darke, S., Sunjic, S.,
+  Zador, D., & Prolov, T. (1997). A comparison of blood toxicology of heroin-related deaths and current heroin users in Sydney, Australia.
+  Drug and Alcohol Dependence, 47(1), 45-53. https://doi.org/10.1016/s0376-8716(97)00070-7
