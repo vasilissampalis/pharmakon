@@ -15,240 +15,41 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-30",
+  "on": "2026-12-04",
   "models": {
-   "reader": "gemini:gemini-3.1-flash-lite",
-   "writer": "openrouter:anthropic/claude-haiku-5.5",
-   "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "openrouter:openai/gpt-oss-120b",
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "46423062138",
-  "read_by": {
-   "gemini-3.1-flash-lite": 2,
-   "gemini-3.5-flash-lite": 1,
-   "gpt-oss-120b": 1
-  },
-  "read_seconds": 52,
+  "run": "47447749213",
+  "read_seconds": 30,
   "from": {
-   "papers": 2,
+   "papers": 0,
    "summaries": 0,
-   "official": 2
+   "official": 1
   },
   "neurons": 0.0,
-  "seconds": 95
+  "seconds": 165
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The passage says there is often a delay of weeks or months before testosterone levels begin to recover; it does not say that recovery itself takes that long.); but (The passage is specifically about steroid medicine and people taking it, not steroid use generally.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "after the second reader's check the answer rests on too few sources",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
-  "read": "8 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Stopping high-dose steroids right away can cause withdrawal like depression and fatigue. Sperm production can return to normal rates after 4 months.”: a further reader (gemini-3.6-flash) did not accept it: The sentence leaves out narrowing conditions from the passages, such as the ",
-  "rules": "broken at try 1: how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how1: it repeats 10 words of the short answer (“severe tiredness loss of appetite weight loss weaker strength”): each line of How adds something the short answer does not already say; but: it says “every”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.88, but 0.88, how1 0.19, how2 0.42, how3 0.59",
-  "check": "not accepted at try 2: a second reader did not accept short (The passage says there is often a delay of weeks or months before testosterone levels begin to recover; it does not say that recovery itself takes that long.); but (The passage is specifically about steroid medicine and people taking it, not steroid use generally.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
-  "writer": "try 3: no JSON (how the reply ended: length; reasoned 1952 characters, wrote 0)"
+  "read": "6 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Stopping steroids can cause withdrawal symptoms, such as severe tiredness, loss of appetite, weight loss, low strength and feeling depressed. The body's own testosterone production often takes weeks or even months to rec”: The passage says there is often a delay of weeks or months ",
+  "rules": "2 How-do-we-know line(s) left out for a rule (how2: it repeats 12 words of the short answer (“there is often a delay of weeks or months”): each line of How adds something the short answer does not already say; how3: it copies 21 words of its source in a row (“in the haarlem study hdl cholesterol decreased by …”): say it in your own plain words;)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.92, but 0.98, how1 0.58, how4 0.54",
+  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash; 1 How-do-we-know line(s) dropped",
+  "but": "the writer's But was not accepted (it is about something else than the short answer): the code wrote the But itself, from what this answer rests on"
  },
  "sources": [
-  {
-   "read": "full",
-   "ref": {
-    "id": "bond_2022",
-    "type": "article-journal",
-    "title": "Anabolic–androgenic steroids: How do they work and what are the risks?",
-    "author": [
-     {
-      "family": "Bond",
-      "given": "Peter"
-     },
-     {
-      "family": "Smit",
-      "given": "Diederik L."
-     },
-     {
-      "family": "de Ronde",
-      "given": "Willem"
-     }
-    ],
-    "container-title": "Frontiers in Endocrinology",
-    "issued": {
-     "date-parts": [
-      [
-       2022
-      ]
-     ]
-    },
-    "DOI": "10.3389/fendo.2022.1059473",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-11-30"
-     }
-    },
-    "volume": "13",
-    "number": "1059473",
-    "PMCID": "PMC9837614"
-   },
-   "doi": "10.3389/fendo.2022.1059473",
-   "pmcid": "PMC9837614",
-   "title": "Anabolic-androgenic steroids: How do they work and what are the risks?",
-   "year": 2022,
-   "journal": "Frontiers in endocrinology",
-   "kind": "review",
-   "people": true,
-   "near": 0.732,
-   "money": [
-    "AcknowledgmentsThe authors are grateful to Gemma Casarramona for drawing the figures."
-   ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "This review provides an up-to-date and comprehensive overview on how these hormones work and what side effects they might elicit.",
-    "text": "A literature review on anabolic-androgenic steroids and their side effects"
-   },
-   "findings": [
-    {
-     "passage": 41,
-     "where": "3 Side effects › 3.7 Dyslipidemia",
-     "quote": "In the HAARLEM study, HDL-cholesterol decreased by 0.4 mmol/L during use and returned to baseline 3 months after cessation of use.",
-     "text": "In the HAARLEM study, HDL-cholesterol decreased by 0.4 mmol/L during use and returned to baseline 3 months after cessation of use.",
-     "id": "F1",
-     "second_hand": ""
-    },
-    {
-     "passage": 46,
-     "where": "3 Side effects › 3.7 Dyslipidemia",
-     "quote": "Herein, Lp(a) plummeted (-83%) compared with baseline after 8 weeks, with partial return to baseline 6 weeks after cessation of AAS use.",
-     "text": "Lp(a) plummeted (-83%) compared with baseline after 8 weeks, with partial return to baseline 6 weeks after cessation of AAS use.",
-     "id": "F2",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "A"
-  },
-  {
-   "read": "full",
-   "ref": {
-    "id": "albano_2021",
-    "type": "article-journal",
-    "title": "Adverse effects of anabolic-androgenic steroids: A literature review",
-    "author": [
-     {
-      "family": "Albano",
-      "given": "Giuseppe Davide"
-     },
-     {
-      "family": "Amico",
-      "given": "Francesco"
-     },
-     {
-      "family": "Cocimano",
-      "given": "Giuseppe"
-     },
-     {
-      "family": "Liberto",
-      "given": "Aldo"
-     },
-     {
-      "family": "Maglietta",
-      "given": "Francesca"
-     },
-     {
-      "family": "Esposito",
-      "given": "Massimiliano"
-     },
-     {
-      "family": "Rosi",
-      "given": "Giuseppe Li"
-     },
-     {
-      "family": "Di Nunno",
-      "given": "Nunzio"
-     },
-     {
-      "family": "Salerno",
-      "given": "Monica"
-     },
-     {
-      "family": "Montana",
-      "given": "Angelo"
-     }
-    ],
-    "container-title": "Healthcare",
-    "issued": {
-     "date-parts": [
-      [
-       2021
-      ]
-     ]
-    },
-    "DOI": "10.3390/healthcare9010097",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-11-30"
-     }
-    },
-    "volume": "9",
-    "issue": "1",
-    "number": "97",
-    "PMCID": "PMC7832337"
-   },
-   "doi": "10.3390/healthcare9010097",
-   "pmcid": "PMC7832337",
-   "title": "Adverse Effects of Anabolic-Androgenic Steroids: A Literature Review",
-   "year": 2021,
-   "journal": "Healthcare (Basel, Switzerland)",
-   "kind": "review",
-   "people": true,
-   "near": 0.695,
-   "money": [
-    "This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.",
-    "The authors declare no conflict of interest."
-   ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "The aim of the proposed review is to highlight the most recent evidence regarding the mechanisms of action of AASs and their unwanted effects on organs and lifestyle",
-    "text": "a literature review of research on the adverse effects of anabolic-androgenic steroids"
-   },
-   "findings": [
-    {
-     "passage": 34,
-     "where": "4. AAS Use and Adverse Effects › 4.7. Reproductive System",
-     "quote": "even after prolonged use of extremely high concentrations of anabolic steroids, sperm production can return to physiological rates for bodybuilders who stop consumption of anabolic steroids for 4 months.",
-     "text": "In one survey, bodybuilders who stop using anabolic steroids for 4 months can have their sperm production return to physiological rates.",
-     "id": "F3",
-     "second_hand": "According to the length of use of anabolic steroids and the period since the last drug administration prior to the survey, changes in sperm parameters were observed in a study: the"
-    }
-   ],
-   "limits": [
-    {
-     "passage": 12,
-     "where": "4. AAS Use and Adverse Effects",
-     "quote": "Polydrug assumption makes it hard to attribute the observed effects to a single drug.",
-     "text": "It is difficult to attribute observed effects to a single drug when people use multiple substances.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
-   "tag": "B"
-  },
   {
    "read": "page",
    "ref": {
@@ -274,15 +75,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       30
+       12,
+       4
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-30"
+     "verified_on": "2026-12-04"
     }
    },
    "title": "Anabolic Steroids",
@@ -302,103 +103,26 @@
      "passage": 12,
      "where": "Withdrawal",
      "quote": "Discontinuing the use of steroids may lead to several withdrawal symptoms, which can include: severe fatigue; loss of appetite resulting in weight loss; reduced physical strength; feelings of depression.",
-     "text": "People who stop using steroids may experience withdrawal symptoms such as severe fatigue, loss of appetite, weight loss, reduced physical strength, and feelings of depression.",
+     "text": "Stopping steroid use can lead to withdrawal symptoms such as severe fatigue, loss of appetite resulting in weight loss, reduced physical strength, and feelings of depression.",
      "id": "F4",
      "second_hand": ""
     },
     {
      "passage": 12,
      "where": "Withdrawal",
-     "quote": "The use of steroids suppresses the body’s natural production of testosterone. When steroid use stops, there is often a delay - sometimes lasting weeks or even months - before natural testosterone levels begin to recover.",
-     "text": "After people stop using steroids, there is often a delay of weeks or months before their natural testosterone production recovers from the suppression caused by the steroids.",
+     "quote": "When steroid use stops, there is often a delay - sometimes lasting weeks or even months - before natural testosterone levels begin to recover.",
+     "text": "When steroid use stops, there is often a delay of weeks or months before the natural production of testosterone begins to recover.",
      "id": "F5",
      "second_hand": ""
     }
    ],
    "limits": [],
    "tag": "C"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "nhs_steroids",
-    "type": "webpage",
-    "title": "Steroids",
-    "author": [
-     {
-      "literal": "NHS"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      [
-       2026,
-       11,
-       27
-      ]
-     ]
-    },
-    "URL": "https://www.nhs.uk/medicines/steroids/",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       11,
-       30
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-30"
-    }
-   },
-   "title": "Steroids",
-   "year": 2026,
-   "kind": "official",
-   "people": true,
-   "near": 0.755,
-   "name": "NHS",
-   "short": "the NHS",
-   "tier": 1,
-   "address": "https://www.nhs.uk/medicines/steroids/",
-   "money": [],
-   "label": false,
-   "design": null,
-   "findings": [
-    {
-     "passage": 7,
-     "where": "Stopping or coming off steroids",
-     "quote": "Most people will not have side effects when they stop taking their steroid medicine.",
-     "text": "Most people do not experience side effects when they stop taking steroids.",
-     "id": "F6",
-     "second_hand": ""
-    },
-    {
-     "passage": 9,
-     "where": "Stopping or coming off steroids / Withdrawal symptoms",
-     "quote": "Stopping taking some steroids suddenly can cause symptoms such as: feeling extremely tired; feeling and being sick; dizziness; loss of appetite and losing weight without trying; joint pain; redness or changes in skin colour",
-     "text": "Sudden stopping of some steroids can cause symptoms like extreme tiredness, nausea, dizziness, loss of appetite, weight loss, joint pain, and skin colour changes.",
-     "id": "F7",
-     "second_hand": ""
-    },
-    {
-     "passage": 7,
-     "where": "Stopping or coming off steroids",
-     "quote": "But it's important to follow your doctor's advice if you've been: taking a steroid medicine for longer than 3 weeks; given a high dose of a steroid medicine You'll usually need to reduce your dose gradually.",
-     "text": "People who have used steroids for more than three weeks or at high doses usually need to taper the dose gradually.",
-     "id": "F8",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "D"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "long‑term health effects",
+ "missing": "long‑term health consequences after cessation",
  "wanted": [
   {
    "doi": "10.2165/00007256-200434080-00003",
@@ -439,6 +163,14 @@
    "why": "the answer was not accepted: a further reader (gemini-3.6-flash) did not accept it: The sentence leaves out narrowing conditions from the passages, such as the requirement that the steroid use was 'long-term' before immediate discontinuation causes withdrawal, and that the return of sperm production applies to bodybuilders",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-30",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The passage says there is often a delay of weeks or months before testosterone levels begin to recover; it does not say that recovery itself takes that long.); but (The passage is specifically about steroid medicine and people taking it, not steroid use generally.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -466,6 +198,12 @@
      "text": "",
      "quote": "Many of the short-term health effects are now well characterized, although the true long-term impact on well-defined clinical endpoints such as cardiovascular morbidity and mortality remains elusive.",
      "why": "no sentence"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "Large case-control studies are warranted to obtain sufficiently good quality data to provide better insights herein, as it is both virtually infeasible and morally unacceptable to investigate the long",
+     "why": "no sentence"
     }
    ]
   },
@@ -490,7 +228,15 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.nhs.uk/medicines/steroids/",
-   "kept": 3,
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Anabolic Steroids",
+   "read": "page",
+   "kind": "official",
+   "at": "https://medlineplus.gov/anabolicsteroids.html",
+   "kept": 1,
    "thrown": []
   }
  ],
@@ -498,11 +244,12 @@
   "short": [
    "F4",
    "F5",
-   "F7"
+   "F3",
+   "F1"
   ],
   "direct": "",
   "but": [
-   "F8"
+   "F3"
   ],
   "how": [
    [
@@ -510,24 +257,170 @@
     "F5"
    ],
    [
-    "F7",
-    "F8"
+    "F6"
+   ],
+   [
+    "DA",
+    "F1"
    ],
    [
     "DB",
     "F3"
    ]
   ],
-  "unanswered": "long‑term health effects"
+  "unanswered": "long‑term health consequences after cessation"
+ },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how4",
+   "text": "In the HAARLEM study, HDL-cholesterol decreased by 0.4 mmol/L during use and returned to baseline 3 months after stopping.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "bond_2022",
+     "where": "Abstract",
+     "quote": "This review provides an up-to-date and comprehensive overview on how these hormones work and what side effects they might elicit.",
+     "sha": "1a31c4f8d198ce58"
+    },
+    {
+     "label": "F1",
+     "ref": "bond_2022",
+     "where": "3 Side effects › 3.7 Dyslipidemia",
+     "quote": "In the HAARLEM study, HDL-cholesterol decreased by 0.4 mmol/L during use and returned to baseline 3 months after cessation of use.",
+     "sha": "3a6cfb0042a516db"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it copies 21 words of its source in a row (“in the haarlem study hdl cholesterol decreased by …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+  },
+  {
+   "try": 2,
+   "part": "how4",
+   "text": "In the HAARLEM study, HDL-cholesterol decreased by 0.4 mmol/L during use and returned to baseline 3 months after stopping.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "bond_2022",
+     "where": "Abstract",
+     "quote": "This review provides an up-to-date and comprehensive overview on how these hormones work and what side effects they might elicit.",
+     "sha": "1a31c4f8d198ce58"
+    },
+    {
+     "label": "F1",
+     "ref": "bond_2022",
+     "where": "3 Side effects › 3.7 Dyslipidemia",
+     "quote": "In the HAARLEM study, HDL-cholesterol decreased by 0.4 mmol/L during use and returned to baseline 3 months after cessation of use.",
+     "sha": "3a6cfb0042a516db"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it copies 21 words of its source in a row (“in the haarlem study hdl cholesterol decreased by …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "There is often a delay of weeks or months before natural testosterone levels begin to recover after stopping.",
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "adf_steroids",
+     "where": "Withdrawal",
+     "quote": "When steroid use stops, there is often a delay - sometimes lasting weeks or even months - before natural testosterone levels begin to recover.",
+     "sha": "377f48caebb457cb"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 12 words of the short answer (“there is often a delay of weeks or months”): each line of How adds something the short answer does not already say"
+  },
+  {
+   "try": 3,
+   "part": "how3",
+   "text": "In the HAARLEM study, HDL-cholesterol decreased by 0.4 mmol/L during use and returned to baseline 3 months after stopping.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "bond_2022",
+     "where": "Abstract",
+     "quote": "This review provides an up-to-date and comprehensive overview on how these hormones work and what side effects they might elicit.",
+     "sha": "1a31c4f8d198ce58"
+    },
+    {
+     "label": "F1",
+     "ref": "bond_2022",
+     "where": "3 Side effects › 3.7 Dyslipidemia",
+     "quote": "In the HAARLEM study, HDL-cholesterol decreased by 0.4 mmol/L during use and returned to baseline 3 months after cessation of use.",
+     "sha": "3a6cfb0042a516db"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it copies 21 words of its source in a row (“in the haarlem study hdl cholesterol decreased by …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+  },
+  {
+   "try": 3,
+   "part": "but",
+   "text": "Sperm production returning to normal rates was reported in bodybuilders who stopped using extremely high concentrations for 4 months.",
+   "rests_on": [
+    {
+     "label": "F3",
+     "ref": "albano_2021",
+     "where": "4. AAS Use and Adverse Effects › 4.7. Reproductive System",
+     "quote": "even after prolonged use of extremely high concentrations of anabolic steroids, sperm production can return to physiological rates for bodybuilders who stop consumption of anabolic steroids for 4 months",
+     "sha": "b19664f528e30ed9"
+    }
+   ],
+   "by": "the second reader",
+   "said": "it is about something else than the short answer"
+  },
+  {
+   "try": 3,
+   "part": "how4",
+   "text": "In an earlier survey, sperm production can return to physiological rates for bodybuilders who stop using extremely high concentrations for 4 months.",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "albano_2021",
+     "where": "Abstract",
+     "quote": "The aim of the proposed review is to highlight the most recent evidence regarding the mechanisms of action of AASs and their unwanted effects on organs and lifestyle",
+     "sha": "443a79d9daf980db"
+    },
+    {
+     "label": "F3",
+     "ref": "albano_2021",
+     "where": "4. AAS Use and Adverse Effects › 4.7. Reproductive System",
+     "quote": "even after prolonged use of extremely high concentrations of anabolic steroids, sperm production can return to physiological rates for bodybuilders who stop consumption of anabolic steroids for 4 months",
+     "sha": "b19664f528e30ed9"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage does not state that the finding comes from an \"earlier survey\"; that phrase is not supported."
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.9188,
+   "but": 0.978,
+   "how1": 0.5808,
+   "how4": 0.5416
+  },
+  "scores_quotes_alone": {
+   "short": 0.7291,
+   "but": 0.7207,
+   "how1": 0.6462,
+   "how4": 0.083
+  }
  },
  "tries": [
   {
    "try": 1,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "People who stop using steroids can have withdrawal symptoms such as severe tiredness, loss of appetite, weight loss, weaker strength, and low mood. Stopping some steroids suddenly can also cause nausea, dizziness, and joint pain. Natural testosterone often takes weeks or months to recover.",
+     "text": "Stopping steroids can cause withdrawal symptoms like severe fatigue, weight loss, and depression. Natural testosterone production often has a delay of weeks or months before it begins to recover.",
      "rests_on": [
       {
        "label": "F4",
@@ -540,38 +433,31 @@
        "label": "F5",
        "ref": "adf_steroids",
        "where": "Withdrawal",
-       "quote": "The use of steroids suppresses the body’s natural production of testosterone. When steroid use stops, there is often a delay - sometimes lasting weeks or even months - before natural testosterone levels begin to recover.",
+       "quote": "When steroid use stops, there is often a delay - sometimes lasting weeks or even months - before natural testosterone levels begin to recover.",
        "sha": "377f48caebb457cb"
-      },
-      {
-       "label": "F7",
-       "ref": "nhs_steroids",
-       "where": "Stopping or coming off steroids / Withdrawal symptoms",
-       "quote": "Stopping taking some steroids suddenly can cause symptoms such as: feeling extremely tired; feeling and being sick; dizziness; loss of appetite and losing weight without trying; joint pain; redness or changes in skin colour",
-       "sha": "853d19c5a195b181"
       }
      ],
      "ok": true
     },
     {
      "part": "but",
-     "text": "The advice to lower the dose gradually is given for people who used steroids for more than three weeks or at high doses, so it does not cover every case.",
+     "text": "Sperm production returning to normal rates was reported specifically for bodybuilders who stopped using extremely high concentrations for 4 months.",
      "rests_on": [
       {
-       "label": "F8",
-       "ref": "nhs_steroids",
-       "where": "Stopping or coming off steroids",
-       "quote": "But it's important to follow your doctor's advice if you've been: taking a steroid medicine for longer than 3 weeks; given a high dose of a steroid medicine You'll usually need to reduce your dose gradually.",
-       "sha": "d03d8a73e41a9b0b"
+       "label": "F3",
+       "ref": "albano_2021",
+       "where": "4. AAS Use and Adverse Effects › 4.7. Reproductive System",
+       "quote": "even after prolonged use of extremely high concentrations of anabolic steroids, sperm production can return to physiological rates for bodybuilders who stop consumption of anabolic steroids for 4 months",
+       "sha": "b19664f528e30ed9"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says “every”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
+     "by": "the second reader",
+     "said": "it is about something else than the short answer"
     },
     {
      "part": "how1",
-     "text": "People who stop using steroids may have severe tiredness, loss of appetite, weight loss, weaker strength, and feelings of depression. Natural testosterone can take weeks or months to recover from the suppression.",
+     "text": "Stopping use can lead to severe fatigue, loss of appetite causing weight loss, reduced physical strength, and feelings of depression.",
      "rests_on": [
       {
        "label": "F4",
@@ -579,57 +465,34 @@
        "where": "Withdrawal",
        "quote": "Discontinuing the use of steroids may lead to several withdrawal symptoms, which can include: severe fatigue; loss of appetite resulting in weight loss; reduced physical strength; feelings of depression.",
        "sha": "377f48caebb457cb"
-      },
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "There is often a delay of weeks or months before natural testosterone levels begin to recover after use stops.",
+     "rests_on": [
       {
        "label": "F5",
        "ref": "adf_steroids",
        "where": "Withdrawal",
-       "quote": "The use of steroids suppresses the body’s natural production of testosterone. When steroid use stops, there is often a delay - sometimes lasting weeks or even months - before natural testosterone levels begin to recover.",
+       "quote": "When steroid use stops, there is often a delay - sometimes lasting weeks or even months - before natural testosterone levels begin to recover.",
        "sha": "377f48caebb457cb"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 10 words of the short answer (“severe tiredness loss of appetite weight loss weaker strength”): each line of How adds"
-    },
-    {
-     "part": "how2",
-     "text": "Stopping some steroids suddenly can cause nausea, dizziness, joint pain, and skin colour changes. People who used them for more than three weeks or at high doses usually need to lower the dose gradually.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "nhs_steroids",
-       "where": "Stopping or coming off steroids / Withdrawal symptoms",
-       "quote": "Stopping taking some steroids suddenly can cause symptoms such as: feeling extremely tired; feeling and being sick; dizziness; loss of appetite and losing weight without trying; joint pain; redness or changes in skin colour",
-       "sha": "853d19c5a195b181"
-      },
-      {
-       "label": "F8",
-       "ref": "nhs_steroids",
-       "where": "Stopping or coming off steroids",
-       "quote": "But it's important to follow your doctor's advice if you've been: taking a steroid medicine for longer than 3 weeks; given a high dose of a steroid medicine You'll usually need to reduce your dose gradually.",
-       "sha": "d03d8a73e41a9b0b"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "Earlier work found that in bodybuilders who had used very high concentrations for a long time, sperm production can return to normal rates after 4 months without steroids.",
+     "text": "People can experience fatigue, restlessness, sleep problems, decreased sex drive, cravings, and depression, which can sometimes be serious.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "albano_2021",
-       "where": "Abstract",
-       "quote": "The aim of the proposed review is to highlight the most recent evidence regarding the mechanisms of action of AASs and their unwanted effects on organs and lifestyle",
-       "sha": "443a79d9daf980db"
-      },
-      {
-       "label": "F3",
-       "ref": "albano_2021",
-       "where": "4. AAS Use and Adverse Effects › 4.7. Reproductive System",
-       "quote": "even after prolonged use of extremely high concentrations of anabolic steroids, sperm production can return to physiological rates for bodybuilders who stop consumption of anabolic steroids for 4 months.",
-       "sha": "b19664f528e30ed9"
+       "label": "F6",
+       "ref": "medlineplus_anabolicsteroids",
+       "where": "Summary / Are anabolic steroids addictive?",
+       "quote": "You can have withdrawal symptoms if you stop using them, including: Fatigue; Restlessness; Loss of appetite; Sleep problems; Decreased sex drive; Steroid cravings; Depression, which can sometimes be serious and even lead to suicide attempts",
+       "sha": "9d68c461e6934908"
       }
      ],
      "ok": true
@@ -642,7 +505,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Stopping steroids can cause withdrawal symptoms, such as severe tiredness, loss of appetite, weight loss, low strength and feeling depressed. The body's own testosterone production often takes weeks or even months to recover.",
+     "text": "Stopping steroids can cause withdrawal symptoms like severe fatigue, weight loss, and depression. Natural testosterone production often takes weeks or months to begin recovering.",
      "rests_on": [
       {
        "label": "F4",
@@ -655,77 +518,68 @@
        "label": "F5",
        "ref": "adf_steroids",
        "where": "Withdrawal",
-       "quote": "The use of steroids suppresses the body’s natural production of testosterone. When steroid use stops, there is often a delay - sometimes lasting weeks or even months - before natural testosterone levels begin to recover.",
+       "quote": "When steroid use stops, there is often a delay - sometimes lasting weeks or even months - before natural testosterone levels begin to recover.",
        "sha": "377f48caebb457cb"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage says there is often a delay of weeks or months before testosterone levels begin to recover; it does not say that recovery itself takes that long."
+     "said": "Sentence says 'often' takes weeks or months, but passage says the delay is sometimes lasting weeks or months"
     },
     {
      "part": "but",
-     "text": "People who used steroids for more than three weeks or at high doses usually need to lower the dose gradually.",
+     "text": "Sperm production returning to normal rates was reported only in bodybuilders who stopped using extremely high concentrations for 4 months.",
      "rests_on": [
       {
-       "label": "F8",
-       "ref": "nhs_steroids",
-       "where": "Stopping or coming off steroids",
-       "quote": "But it's important to follow your doctor's advice if you've been: taking a steroid medicine for longer than 3 weeks; given a high dose of a steroid medicine You'll usually need to reduce your dose gradually.",
-       "sha": "d03d8a73e41a9b0b"
+       "label": "F3",
+       "ref": "albano_2021",
+       "where": "4. AAS Use and Adverse Effects › 4.7. Reproductive System",
+       "quote": "even after prolonged use of extremely high concentrations of anabolic steroids, sperm production can return to physiological rates for bodybuilders who stop consumption of anabolic steroids for 4 months",
+       "sha": "b19664f528e30ed9"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage is specifically about steroid medicine and people taking it, not steroid use generally."
+     "said": "Adds 'only' and changes modality from 'can return' to 'was reported', which is not stated in the passage"
     },
     {
      "part": "how1",
-     "text": "Steroid use shuts down the body's natural testosterone production, so the body's own supply stays low until it restarts after stopping.",
+     "text": "Stopping use can lead to severe fatigue, loss of appetite causing weight loss, reduced strength, and feelings of depression.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "adf_steroids",
+       "where": "Withdrawal",
+       "quote": "Discontinuing the use of steroids may lead to several withdrawal symptoms, which can include: severe fatigue; loss of appetite resulting in weight loss; reduced physical strength; feelings of depression.",
+       "sha": "377f48caebb457cb"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "There is often a delay of weeks or months before natural testosterone levels begin to recover after stopping.",
      "rests_on": [
       {
        "label": "F5",
        "ref": "adf_steroids",
        "where": "Withdrawal",
-       "quote": "The use of steroids suppresses the body’s natural production of testosterone. When steroid use stops, there is often a delay - sometimes lasting weeks or even months - before natural testosterone levels begin to recover.",
+       "quote": "When steroid use stops, there is often a delay - sometimes lasting weeks or even months - before natural testosterone levels begin to recover.",
        "sha": "377f48caebb457cb"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says natural testosterone production is suppressed and levels may take weeks or months to begin recovering; it does not say production is shut down or stays low until it restarts."
-    },
-    {
-     "part": "how2",
-     "text": "Stopping some steroids suddenly can also cause nausea, dizziness, joint pain and changes in skin colour.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "nhs_steroids",
-       "where": "Stopping or coming off steroids / Withdrawal symptoms",
-       "quote": "Stopping taking some steroids suddenly can cause symptoms such as: feeling extremely tired; feeling and being sick; dizziness; loss of appetite and losing weight without trying; joint pain; redness or changes in skin colour",
-       "sha": "853d19c5a195b181"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "Earlier work found that in a survey of bodybuilders, sperm production could return to normal rates 4 months after stopping, even after long use of very high doses.",
+     "text": "People can experience restlessness, sleep problems, decreased sex drive, steroid cravings, and depression, which can sometimes be serious.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "albano_2021",
-       "where": "Abstract",
-       "quote": "The aim of the proposed review is to highlight the most recent evidence regarding the mechanisms of action of AASs and their unwanted effects on organs and lifestyle",
-       "sha": "443a79d9daf980db"
-      },
-      {
-       "label": "F3",
-       "ref": "albano_2021",
-       "where": "4. AAS Use and Adverse Effects › 4.7. Reproductive System",
-       "quote": "even after prolonged use of extremely high concentrations of anabolic steroids, sperm production can return to physiological rates for bodybuilders who stop consumption of anabolic steroids for 4 months.",
-       "sha": "b19664f528e30ed9"
+       "label": "F6",
+       "ref": "medlineplus_anabolicsteroids",
+       "where": "Summary / Are anabolic steroids addictive?",
+       "quote": "You can have withdrawal symptoms if you stop using them, including: Fatigue; Restlessness; Loss of appetite; Sleep problems; Decreased sex drive; Steroid cravings; Depression, which can sometimes be serious and even lead to suicide attempts",
+       "sha": "9d68c461e6934908"
       }
      ],
      "ok": true
@@ -733,25 +587,6 @@
    ]
   }
  ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.8799,
-   "but": 0.8822,
-   "how1": 0.1856,
-   "how2": 0.4166,
-   "how3": 0.5908
-  },
-  "scores_quotes_alone": {
-   "short": 0.7046,
-   "but": 0.7848,
-   "how1": 0.407,
-   "how2": 0.4845,
-   "how3": 0.1026
-  }
- },
  "place": {
   "home": "new:Anabolic steroids and other body-building drugs",
   "also": [],
