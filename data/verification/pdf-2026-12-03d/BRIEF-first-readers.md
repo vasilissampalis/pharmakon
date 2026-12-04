@@ -85,11 +85,59 @@ copied from the senior author's computer); if it is still missing after ten minu
 
 | Reader | Papers: reference id (card substance folder) file |
 |---|---|
-| 861 | `schlag_2022` (cross-cutting) `Psychedelics/schlag_2022_02698811211069100.pdf` · `dos-santos_2017` (dmt-ayahuasca) `DMT-Ayahuasca/dossantos_2017_2045125316689030.pdf` · `agin-liebes_2021` (mescaline) `Mescaline/aginliebes_2021_acsptsci_1c00018.pdf` · `davis_2018` (5-meo-dmt) `5-MeO-DMT/davis_2018_0269881118769063.pdf` |
+| 861 | `agin-liebes_2021` (mescaline) `Mescaline/aginliebes_2021_acsptsci_1c00018.pdf` · `davis_2018` (5-meo-dmt) `5-MeO-DMT/davis_2018_0269881118769063.pdf` (`schlag_2022` and `dos-santos_2017` were saved with the wrong papers inside, 4 December: not yours) |
 | 862 | `holze_2021` (lsd) `LSD/holze_2021_s41386_020_00883_6.pdf` · `studerus_2011` (psilocybin) `Psilocybin/studerus_2011_0269881110382466.pdf` · `davis_2021` (psilocybin) `Psilocybin/davis_2021_jamapsychiatry_2020_3285.pdf` |
 | 863 | `krebs_2012` (mdma) `MDMA/krebs_2012_npp_2011_202.pdf` · `nutt_2009` (mdma) `MDMA/nutt_2009_0269881108099672.pdf` · `li_2016` (ketamine) `Ketamine/li_2016_fnhum_2016_00612.pdf` |
 | 864 | `linnemann_2013` (methamphetamine) `Methamphetamine/linnemann_2013_1362480612468934.pdf` · `shetty_2015` (methamphetamine) `Methamphetamine/shetty_2015_j_adaj_2015_09_012.pdf` · `morgan_1980` (pcp) `PCP/morgan_1980_02791072_1980_10471426.pdf` · `goldstein_1985` (cross-cutting) `General/goldstein_1985_002204268501500406.pdf` |
 | 865 | `hashibe_2006` (cannabis) `Cannabis/hashibe_2006_1055_9965_EPI_06_0330.pdf` · `humphreys_2013` (amphetamine) `Amphetamine/humphreys_2013_jamapsychiatry_2013_1273.pdf` |
+
+## Readers 891 to 894: the papers he saved on 4 December (same procedure, same round)
+
+His words (4 December 2026, 17:27): the myths that "drugs are bad" which the data may not carry: brain damage from methamphetamine or ketamine
+shown in animals given amounts far beyond human use; colourful brain scans read as proof; overdose deaths put down to one drug; the Swiss
+programme that prescribed heroin; and how few people who use a drug become dependent. Record what each paper shows, its design and its limits,
+as strictly in both directions as the brief says: a finding in rats stays a finding in rats, a model stays a model, and where a paper shows a
+real harm, record it as plainly.
+
+- `segal_2003` (methamphetamine): which animals, the regimen of the escalating-dose group against the drug-naive group given the same
+  high-dose binge (amounts and schedule as study conditions only), which brain and behaviour measures changed, and by how much; what the
+  authors say about how this compares with how people use the drug.
+- `moszczynska_2004` (methamphetamine): post-mortem brains of people who used methamphetamine against controls and people with Parkinson's
+  disease: how many people, how use was established, dopamine, its transporter and the enzyme that makes it, by brain region, and whether
+  levels fell to the range seen in Parkinson's; the authors' answer to their title.
+- `olney_1989` (ketamine): which drugs (phencyclidine, MK-801, ketamine), which animals, the amounts as study conditions, what the
+  changes in neurons were, where, how soon, whether they went away, which drugs at which amounts caused them; anything the paper says
+  about people.
+- `mccabe_2008` (cross-cutting): the experiments, how many people, what they read and saw (brain image, bar graph, none) and how the
+  image changed their ratings of the reasoning.
+- `farah_2013` (cross-cutting): what the authors re-examined, which later studies they cite and whether the brain-image effect held up.
+- `racine_2005` (cross-cutting): how news reported brain-imaging studies: the sample of articles, how many presented scans as plain
+  proof, and the authors' terms for it.
+- `button_2013` (cross-cutting): the typical statistical power of neuroscience studies, what low power does to findings, and any figures on
+  brain-imaging studies.
+- `ruttenber_1984` (heroin): the deaths studied, how many, blood morphine levels in the dead against people who survived or were
+  arrested, alcohol and other drugs found, and the authors' reading of what killed people.
+- `zador_1996` (heroin): the deaths in New South Wales in 1992: how many, what toxicology found (morphine, alcohol, benzodiazepines,
+  other drugs), how many had one drug alone, and the circumstances.
+- `darke_2003` (heroin): what the review says about why people die of "overdose": other depressants, tolerance after a break, being
+  alone; what it says about how often deaths involve heroin alone; and the interventions it names, with their evidence.
+- `ruhm_2016` (cross-cutting): how often US death certificates of drug poisoning named no drug, how the author corrected for it, and how
+  much the estimated deaths from opioids and heroin changed.
+- `rehm_2001` (heroin): the Swiss programme that prescribed heroin: who took part, how many, for how long, what happened to their health,
+  housing, work, use of street drugs and crime, and how many died; how outcomes were measured.
+- `guttinger_2003` (heroin): the six-year follow-up: how many were followed, what changed, and how many stayed, left or died.
+- `uchtenhagen_2010` (heroin): how the programme came about, what its evaluations found, and the vote that made it law.
+- `wagner_2002b` (cross-cutting; the reference id is `wagner_2002b`): of people who used cannabis, cocaine or alcohol, how many became
+  dependent, and how fast; the survey and its limits.
+
+| Reader | Papers: reference id (card substance folder) file |
+|---|---|
+| 891 | `segal_2003` (methamphetamine) `Methamphetamine/segal_2003_sj_npp_1300247.pdf` · `moszczynska_2004` (methamphetamine) `Methamphetamine/moszczynska_2004_awh046.pdf` · `olney_1989` (ketamine) `DXM/olney_1989_science_2660263.pdf` |
+| 892 | `mccabe_2008` (cross-cutting) `General/mccabe_2008_j_cognition_2007_07_017.pdf` · `farah_2013` (cross-cutting) `General/farah_2013_1745691612469035.pdf` · `racine_2005` (cross-cutting) `General/racine_2005_nrn1609.pdf` · `button_2013` (cross-cutting) `General/button_2013_nrn3475.pdf` |
+| 893 | `ruttenber_1984` (heroin) `Heroin/ruttenber_1984_science_6474188.pdf` · `zador_1996` (heroin) `Heroin/zador_1996_j_1326_5377_1996_tb94136_x.pdf` · `darke_2003` (heroin) `Heroin/darke_2003_jtg022.pdf` · `ruhm_2016` (cross-cutting) `General/ruhm_2016_s12963_016_0071_7.pdf` |
+| 894 | `rehm_2001` (heroin) `Heroin/rehm_2001_S0140_6736_01_06529_1.pdf` · `guttinger_2003` (heroin) `Heroin/gttinger_2003_000068811.pdf` · `uchtenhagen_2010` (heroin) `Heroin/uchtenhagen_2010_j_1360_0443_2009_02741_x.pdf` · `wagner_2002b` (cross-cutting) `General/wagner_2002_S0893_133X_01_00367_0.pdf` |
+
+Readers 891 to 894 write `"first_pass_on": "2026-12-04"`. Each card file is shared: before writing, pull, and add only your own cards.
 
 ## Final report (your last message)
 
