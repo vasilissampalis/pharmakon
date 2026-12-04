@@ -11,3 +11,14 @@
 - Li 2016: never calls ketamine a veterinary drug or a "horse tranquilliser"; its history is human (first human dose 1964, FDA approval
   1970); long-term harms (bladder, liver and bile ducts, thinking) are named without figures. The reference record lacks the article number
   (10:612). Intranasal bioavailability: about 45% in the text, 8 to 45% in Table 1.
+
+## Reader 861 (4 December): `sc_agin_liebes_2021`, `sc_davis_2018`
+
+- Agin-Liebes 2021 (mescaline; 452 self-selected online respondents, one retrospective survey, no comparison group): "worsened" is always
+  pooled with "no change", so the paper never says how many got worse; alcohol improvement is 67% by Table 1 (48 of 72), not the text's 76%,
+  and the abstract's 68 to 86% inherits the error; the abstract's "35 to 50%" is among improvers (about a third of the whole sample); no harm
+  data of its own (in the parent report by Uthaug et al., not on file). One odds ratio lies outside its own interval.
+- Davis 2018 (5-MeO-DMT; 515 self-selected online respondents): the abstract's "37% very slight challenging experiences" averages item
+  shares; by people, at least 63% recalled fear, 52% the experience of their own death, 48% feeling dead or dying, 40% panic. "Low potential
+  for addiction" rests on single unvalidated items (39% re-dosed at least sometimes, 8% reported craving). Online-first PDF: anchors cite
+  "PDF p. N". Companion: Sklerov et al. (2005), the fatal poisoning it cites.
