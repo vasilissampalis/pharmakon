@@ -15,32 +15,36 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-29",
+  "on": "2026-12-04",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "groq:openai/gpt-oss-120b",
-   "team": "team B",
-   "reader_2": "groq:openai/gpt-oss-20b",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "gemini:gemma-4-26b-a4b-it",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "gemini:gemma-4-31b-it",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team K",
+   "reader_2": "gemini:gemini-3.5-flash-lite",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "46210762356",
-  "read_seconds": 76,
+  "run": "47429846193",
+  "read_seconds": 100,
   "from": {
    "papers": 0,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 76
+  "seconds": 100
  },
  "status": "none",
- "why": "no source that can be read gave a finding for this question",
+ "why": "no source that can be read gave a finding for this question (2 source(s) could not be fetched just now, 2 of them for want of time: tried again in the next run)",
  "gates": {
-  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gpt-oss-120b read from there",
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
+  "time": "2 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
+  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)"
  },
  "sources": [],
  "parts": [],
@@ -72,21 +76,17 @@
    "why": "no source that can be read gave a finding for this question (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-29",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
-  {
-   "title": "New Psychoactive Substance 5-MeO-MiPT In vivo Acute Toxicity and Hystotoxicological Study",
-   "read": "full",
-   "kind": "other",
-   "at": "10.4274/balkanmedj.galenos.2020.2019.11.68",
-   "kept": 0,
-   "thrown": [
-    {
-     "why": "the reader gave no JSON"
-    }
-   ]
-  },
   {
    "title": "Sex-Differences in the Oxygenation Levels of Intercostal and Vastus Lateralis Muscles During Incremental Exercise",
    "read": "full",
@@ -101,14 +101,7 @@
    "kind": "other",
    "at": "10.1007/s00421-024-05514-2",
    "kept": 0,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "The study included only 12 participants, limiting the ability to generalize the findings.",
-     "quote": "First, a small sample of only 12 participants was used (Atkinson and Nevill). The findings need to be replicated with a larger number of subjects to further investigate differences between ATT and mus",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Acute effects of inspiratory muscle warm-up on muscle oxygenation, perceived exertion and prefrontal cortical activation",
@@ -127,14 +120,6 @@
    "thrown": []
   },
   {
-   "title": "Near-infrared spectroscopy-derived muscle oxygen saturation on a 0% to 100% scale: reliability and validity of the Moxy Monitor",
-   "read": "full",
-   "kind": "other",
-   "at": "10.1117/1.jbo.24.11.115001",
-   "kept": 0,
-   "thrown": []
-  },
-  {
    "title": "Comparing the reliability of muscle oxygen saturation with common performance and physiological markers across cycling exercise intensity",
    "read": "full",
    "kind": "other",
@@ -143,12 +128,28 @@
    "thrown": []
   },
   {
+   "title": "Near-infrared spectroscopy-derived muscle oxygen saturation on a 0% to 100% scale: reliability and validity of the Moxy Monitor",
+   "read": "full",
+   "kind": "other",
+   "at": "10.1117/1.jbo.24.11.115001",
+   "kept": 0,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "A study on 22 participants testing the reliability and validity of near-infrared spectroscopy to monitor muscle oxygen saturation.",
+     "quote": "A total of 22 participants completed the test battery to scrutinize the 0% to 100% scale provided by the device.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
+  },
+  {
    "title": "Saliva molecular inflammatory profiling in female migraine patients responsive to adjunctive cervical non-invasive vagus nerve stimulation: the MOXY Study",
    "read": "full",
    "kind": "study",
    "at": "10.1186/s12967-019-1801-y",
    "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   },
   {
    "title": "Methoxetamine (MXE)",
@@ -156,9 +157,11 @@
    "kind": "official",
    "at": "https://www.talktofrank.com/drug/methoxetamine",
    "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   }
  ],
+ "soft": "a source could not be fetched",
  "place": {
   "home": "new:Other tryptamines (4-AcO-DMT, 4-HO-MET, DPT)",
   "also": [],
