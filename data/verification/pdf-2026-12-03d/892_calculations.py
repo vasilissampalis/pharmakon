@@ -146,6 +146,22 @@ for label, pct, n in [("adults", 84, 132), ("school-aged children and adolescent
     k = round(pct * n / 100)
     print(f"  {label}: {pct}% of {n} -> {k} ({100 * k / n:.1f}%)")
 
+print("-- Wilson 95% intervals for the main proportions (the paper prints none)")
+
+
+def wilson(k, n, z=1.96):
+    ph = k / n
+    c = (ph + z * z / (2 * n)) / (1 + z * z / n)
+    h = z * math.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return 100 * ph, 100 * (c - h), 100 * (c + h)
+
+
+for label, k, n in [("no explanation of capabilities and limitations", 88, 132), ("optimistic tone", 104, 132),
+                    ("critical tone", 7, 132), ("scientific issues", 24, 132), ("ethical issues", 9, 132),
+                    ("scientific challenges, general sources", 18, 79), ("a proportion of 50%", 66, 132)]:
+    est, lo, hi = wilson(k, n)
+    print(f"  {label}: {k}/{n} = {est:.1f}% (95% CI {lo:.1f} to {hi:.1f})")
+
 print("=" * 100)
 print("Button et al. (2013)")
 print("-- Table 2: two-group t-test, two-tailed alpha .05")
