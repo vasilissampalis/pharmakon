@@ -17,35 +17,41 @@
   "ghb-gbl"
  ],
  "made": {
-  "on": "2026-11-27",
+  "on": "2026-12-04",
   "models": {
-   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3-flash-preview",
-   "team": "team H2",
-   "reader_2": "groq:openai/gpt-oss-20b",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also1_else": "gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "reader": "gemini:gemini-3.1-flash-lite",
+   "writer": "gemini:gemma-4-26b-a4b-it",
+   "checker": "gemini:gemini-3.5-flash-lite",
+   "planner": "gemini:gemma-4-31b-it",
+   "also1": "gemini:gemini-3.1-flash-lite",
+   "team": "team Z",
+   "reader_2": "gemini:gemini-3.1-flash-lite",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "also1_else": "gemini:gemma-4-31b-it",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "45918639487",
-  "read_seconds": 15,
+  "run": "47339473817",
+  "read_seconds": 100,
   "from": {
    "papers": 2,
    "summaries": 0,
-   "official": 2
+   "official": 1
   },
-  "neurons": 377.5,
-  "seconds": 88
+  "neurons": 0.0,
+  "seconds": 297
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "the answer was not accepted: a further reader (gemini-3.1-flash-lite) did not accept it: The sentence claims GHB is thought to activate receptors at 'normal levels', but the passage specifies 'physiological concentrations'.",
  "gates": {
-  "read": "9 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 2 official page(s), 0 paper(s) read in summary only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.60, but 0.58, how1 0.88, how2 0.21, how3 0.58, how4 0.95",
-  "check": "short: NOT accepted: The passage says GHB at physiological concentrations is thought to activate those receptors; the sentence states this without that uncertainty.; but: NOT accepted: it is about something else than the short answer (Sentence 1 directly addresses how GHB works in the brain. Sentence 2 concerns interpreting measured GHB concentrations and false-positive results, not a limit or doubt about the mechanism in sentence 1.); how1: accepted; how2: accepted; how3: accepted; how4: accepted"
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
+  "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
+  "read": "7 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “GHB binds to specific brain receptors and modulates dopamine, serotonin, and opioid systems. At normal levels, it activates GHB and GABAA receptors but not GABAB receptors.”: The passage says GHB at physiological concentrations is thought to activate those receptors; the sentence s",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how2: it repeats 8 words of the short answer (“is thought to activate ghb and α4βδ gabaa”): each line of How adds something the short answer does not already say)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.60, but 0.01, how1 0.80, how3 0.09",
+  "check": "short: NOT accepted: a further reader (gemini-3.1-flash-lite) did not accept it: The sentence claims GHB is thought to activate receptors at 'normal levels', but the passage specifies 'physiological concentrations'.; but: NOT accepted: our own checker does not find it in the words it rests on (0.01): say only what those words say, in their own measure; how1: accepted; how3: accepted",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.1-flash-lite accepted 3 of 4"
  },
  "sources": [
   {
@@ -82,10 +88,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-27",
+     "verified_on": "2026-12-04",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-27"
+      "checked_on": "2026-12-04"
      },
      "online_first_year": 2014
     },
@@ -105,39 +111,44 @@
    "money": [
     "The authors declare no conflict of interest."
    ],
-   "design": null,
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Our understanding of the pathophysiological mechanisms of ASs has been greatly advanced by the availability of genetic and pharmacological models, in particular the γ‐hydroxybutyrate (GHB) model which, in recent years, has been extensively used in studies in transgenic mice.",
+    "text": "A critical evaluation of the gamma-hydroxybutyrate (GHB) model of absence seizures in transgenic mice and other species."
+   },
    "findings": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "At the molecular level, GHB acts as a weak GABA‐B agonist",
-     "text": "GHB acts as a weak GABA-B agonist in the brain.",
+     "passage": 74,
+     "where": "Summary › Molecular Targets of GHB",
+     "quote": "It is now well accepted that most, if not all, effects of exogenously administered GHB depend on its agonist action on GABABRs.",
+     "text": "Most, if not all, effects of GHB administered to the body depend on its action as an agonist on GABAB receptors.",
      "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 61,
      "where": "Mechanism of GHB‐Induced ASs in the Rat",
-     "quote": "GHB, acting as a weak agonist on GABABRs, is responsible for the electrophysiological effects observed in the TC network",
-     "text": "GHB, acting as a weak agonist on GABABRs, causes electrophysiological effects in the TC network in rats.",
+     "quote": "GHB induces a postsynaptic hyperpolarization on corticothalamic and TC neurons and, both in the ventrobasal thalamus and in the frontal cortex, presynaptically depresses EPSPs, therefore favoring phasic inhibition over phasic excitation.",
+     "text": "In rats, GHB causes postsynaptic hyperpolarization on specific neurons and depresses EPSPs in the thalamus and frontal cortex, which favors inhibition over excitation.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 74,
-     "where": "Summary › Molecular Targets of GHB",
-     "quote": "most, if not all, effects of exogenously administered GHB depend on its agonist action on GABABRs",
-     "text": "Most effects of GHB depend on its agonist action on GABABRs.",
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "At the molecular level, GHB acts as a weak GABA‐B agonist, while the existence of a GHB receptor remains elusive.",
+     "text": "At the molecular level, GHB acts as a weak GABA-B agonist, while the existence of a specific GHB receptor is not confirmed.",
      "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "little is known about the cellular/network effects of GHB in neocortex",
-     "text": "Little is known about the cellular/network effects of GHB in the neocortex.",
+     "passage": 43,
+     "where": "Brain Targets of GHB: Molecular, Biochemical, and Pharmacological Evidence › Molecular Identity of the Putative GHBR",
+     "quote": "the controversy on the role of the GHBR is unlikely to be resolved until the molecular identity of the protein comprising the high affinity binding site of GHB is fully isolated.",
+     "text": "The role of the GHB receptor remains controversial until the protein for its high affinity binding site is fully isolated.",
      "id": "L1",
      "second_hand": ""
     }
@@ -178,10 +189,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-27",
+     "verified_on": "2026-12-04",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-27"
+      "checked_on": "2026-12-04"
      }
     },
     "volume": "Volume 13",
@@ -201,42 +212,42 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "This narrative review summarizes GHB pharmacology, current patterns of use, potential harms and management of GHB toxicity and withdrawal.",
-    "text": "narrative review"
+    "text": "a narrative review of GHB pharmacology, patterns of use, harms, and management"
    },
    "findings": [
     {
      "passage": 7,
      "where": "Pharmacology",
      "quote": "GHB binds with high affinity to GHB-specific receptors and to the α4βδ subtype of the GABAA receptor, and with lower affinity to GABAB receptors in the brain.",
-     "text": "GHB binds to GHB-specific receptors, α4βδ subtype of the GABAA receptor, and GABAB receptors in the brain.",
+     "text": "GHB binds with high affinity to GHB-specific receptors and to the α4βδ subtype of the GABAA receptor, and with lower affinity to GABAB receptors in the brain.",
      "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 7,
-     "where": "Pharmacology",
-     "quote": "GHB at physiological concentrations is thought to activate GHB and the α4βδ GABAA receptors but not the GABAB receptors.",
-     "text": "At physiological concentrations, GHB activates GHB and α4βδ GABAA receptors but not GABAB receptors.",
-     "id": "F5",
      "second_hand": ""
     },
     {
      "passage": 8,
      "where": "Pharmacology",
      "quote": "Additional effects of GHB include modulating dopamine activity and release, serotonin systems, and opioid systems.",
-     "text": "GHB also modulates dopamine activity and release, serotonin systems, and opioid systems.",
+     "text": "Additional effects of GHB include modulating dopamine activity and release, serotonin systems, and opioid systems.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 7,
+     "where": "Pharmacology",
+     "quote": "GHB at physiological concentrations is thought to activate GHB and the α4βδ GABAA receptors but not the GABAB receptors. These are activated at supra-physiological concentrations of GHB.",
+     "text": "GHB at physiological concentrations is thought to activate GHB and the α4βδ GABAA receptors but not the GABAB receptors, while GABAB receptors are activated at supra-physiological concentrations of GHB.",
      "id": "F6",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 40,
-     "where": "Identifying GHB Use and Laboratory Analysis",
-     "quote": "The interpretation of GHB concentrations is further compounded by its presence as an endogenous molecule, giving rise to the importance of ensuring appropriate cut-off concentrations in its reporting to avoid false-positive results.",
-     "text": "Interpreting GHB concentrations can be complicated by its presence as an endogenous molecule.",
+     "passage": 8,
+     "where": "Pharmacology",
+     "quote": "Clinical effects of GHB were initially believed to be mediated through modulation of the GABA inhibitory neurotransmission system, although more recent reports have suggested the possibility of a mixed GABA/GHB receptor mechanism of action in vivo",
+     "text": "The exact mechanism of action of GHB in vivo is still being explored, as recent reports suggest a mixed GABA/GHB receptor mechanism rather than just modulation of the GABA inhibitory neurotransmission system.",
      "id": "L2",
-     "second_hand": ""
+     "second_hand": "Clinical effects of GHB were initially believed to be mediated through modulation of the GABA inhibitory neurotransmission system, although more recent reports have suggested the p"
     }
    ],
    "tag": "B"
@@ -266,15 +277,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       27
+       12,
+       4
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-27"
+     "verified_on": "2026-12-04"
     }
    },
    "title": "GHB",
@@ -294,106 +305,18 @@
      "passage": 1,
      "where": "What is GHB?",
      "quote": "GHB (gamma hydroxybutyrate) is a depressant, which means it slows down messages travelling between the brain and body.",
-     "text": "GHB slows down messages travelling between the brain and body.",
+     "text": "GHB is a depressant that slows down the transmission of messages between the brain and the body.",
      "id": "F7",
      "second_hand": ""
-    },
-    {
-     "passage": 7,
-     "where": "Effects of GHB / Effects",
-     "quote": "Effects can include: increased happiness and confidence; increased sex drive; relaxation; slurred speech; drowsiness; clumsiness; muscle twitches; slow breathing; sweating; nausea; blackouts and memory loss; diarrhoea.",
-     "text": "People can experience increased happiness and confidence, increased sex drive, relaxation, slurred speech, drowsiness, clumsiness, muscle twitches, slow breathing, sweating, nausea, blackouts and memory loss, and diarrhoea.",
-     "id": "F8",
-     "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 15,
-     "where": "Coming Down",
-     "quote": "People have reported feelings of anxiety, however more research on GHB comedown effects is needed.",
-     "text": "More research on GHB comedown effects is needed.",
-     "id": "L3",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "C"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "healthcanada_ghb",
-    "type": "webpage",
-    "title": "GHB",
-    "author": [
-     {
-      "literal": "Health Canada"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      [
-       2023,
-       2,
-       8
-      ]
-     ]
-    },
-    "URL": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/ghb.html",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       11,
-       27
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-27"
-    },
-    "publisher": "Government of Canada"
-   },
-   "title": "GHB",
-   "year": 2023,
-   "kind": "official",
-   "people": true,
-   "near": 0.735,
-   "name": "Health Canada",
-   "short": "Health Canada",
-   "tier": 1,
-   "address": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/ghb.html",
-   "money": [],
-   "label": false,
-   "design": null,
-   "findings": [
-    {
-     "passage": 1,
-     "where": "Top of the page",
-     "quote": "GHB (gamma hydroxybutyrate) is a substance naturally present in your body. It acts as a depressant, slowing and calming the activity of your nervous system.",
-     "text": "GHB acts as a depressant, slowing and calming the activity of the nervous system.",
-     "id": "F9",
-     "second_hand": ""
-    }
-   ],
-   "limits": [
-    {
-     "passage": 7,
-     "where": "Long-term effects of GHB",
-     "quote": "We know little about the long-term use of GHB on people's health.",
-     "text": "The long-term effects of GHB use on people's health are not well known.",
-     "id": "L4",
-     "second_hand": ""
-    }
-   ],
-   "tag": "D"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "specific cellular/network effects in neocortex and long‑term adaptations",
+ "missing": "",
  "wanted": [
   {
    "doi": "10.1016/j.tips.2003.11.001",
@@ -418,7 +341,16 @@
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-27",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "A critical evaluation of the gamma-hydroxybutyrate (GHB) model of absence seizures",
@@ -428,9 +360,9 @@
    "kept": 3,
    "thrown": [
     {
-     "kind": "text",
-     "text": "A research paper on GHB",
-     "quote": "A critical evaluation of the gamma-hydroxybutyrate (GHB) model of absence seizures",
+     "kind": "limit",
+     "text": "Little is known about the cellular or network effects of GHB in the neocortex.",
+     "quote": "the pre‐ and postsynaptic actions underlying GHB‐elicited ASs have been thoroughly elucidated in thalamus, but little is known about the cellular/network effects of GHB in neocortex, the other brain r",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
@@ -448,7 +380,7 @@
    "read": "page",
    "kind": "official",
    "at": "https://adf.org.au/drug-facts/ghb/",
-   "kept": 2,
+   "kept": 1,
    "thrown": []
   },
   {
@@ -456,12 +388,22 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/ghb.html",
-   "kept": 1,
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
+  },
+  {
+   "title": "GHB & GBL",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.talktofrank.com/drug/ghb",
+   "kept": 0,
    "thrown": []
   }
  ],
  "plan": {
   "short": [
+   "F7",
    "F4",
    "F5",
    "F6"
@@ -472,41 +414,160 @@
   ],
   "how": [
    [
-    "F9"
-   ],
-   [
     "F7"
    ],
    [
+    "DB",
     "F4",
     "F5",
     "F6"
    ],
    [
-    "F1"
+    "DA",
+    "F1",
+    "F2",
+    "F3"
    ]
   ],
-  "unanswered": "specific cellular/network effects in neocortex and long‑term adaptations"
+  "unanswered": ""
  },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how2",
+   "text": "GHB binds with high affinity to GHB-specific receptors and the α4βδ subtype of the GABAA receptor, and with lower affinity to GABAB receptors in the brain, while also modulating dopamine, serotonin, and opioid systems.",
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "tay_2022",
+     "where": "Pharmacology",
+     "quote": "GHB binds with high affinity to GHB-specific receptors and to the α4βδ subtype of the GABAA receptor, and with lower affinity to GABAB receptors in the brain.",
+     "sha": "8e8b2fa1b677960a"
+    },
+    {
+     "label": "F5",
+     "ref": "tay_2022",
+     "where": "Pharmacology",
+     "quote": "Additional effects of GHB include modulating dopamine activity and release, serotonin systems, and opioid systems.",
+     "sha": "2680bf6f8786acb7"
+    },
+    {
+     "label": "F6",
+     "ref": "tay_2022",
+     "where": "Pharmacology",
+     "quote": "GHB at physiological concentrations is thought to activate GHB and the α4βδ GABAA receptors but not the GABAB receptors. These are activated at supra-physiological concentrations of GHB.",
+     "sha": "8e8b2fa1b677960a"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it copies 17 words of its source in a row (“the 4 subtype of the gabaa receptor and …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+  },
+  {
+   "try": 1,
+   "part": "how3",
+   "text": "In rats, GHB causes specific neurons to become less likely to fire and depresses signals in the thalamus and frontal cortex, which favors inhibition over excitation. Most effects depend on its action as an agonist [activator] on GABAB receptors.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "venzi_2015",
+     "where": "Summary › Molecular Targets of GHB",
+     "quote": "It is now well accepted that most, if not all, effects of exogenously administered GHB depend on its agonist action on GABABRs.",
+     "sha": "6a61021b47c7a8ae"
+    },
+    {
+     "label": "F2",
+     "ref": "venzi_2015",
+     "where": "Mechanism of GHB‐Induced ASs in the Rat",
+     "quote": "GHB induces a postsynaptic hyperpolarization on corticothalamic and TC neurons and, both in the ventrobasal thalamus and in the frontal cortex, presynaptically depresses EPSPs, therefore favoring phasic inhibition over phasic excitation.",
+     "sha": "a113dcf2456fa71c"
+    },
+    {
+     "label": "F3",
+     "ref": "venzi_2015",
+     "where": "Abstract",
+     "quote": "At the molecular level, GHB acts as a weak GABA‐B agonist, while the existence of a GHB receptor remains elusive.",
+     "sha": "cb26382d864f6261"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: a word a 14-year-old would not know (“agonist”): say it in everyday words, or explain it in brackets right after it"
+  },
+  {
+   "try": 2,
+   "part": "how2",
+   "text": "GHB binds with high affinity to GHB-specific receptors and the α4βδ subtype of the GABAA receptor, and with lower affinity to GABAB receptors in the brain. It can also change dopamine, serotonin, and opioid systems.",
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "tay_2022",
+     "where": "Pharmacology",
+     "quote": "GHB binds with high affinity to GHB-specific receptors and to the α4βδ subtype of the GABAA receptor, and with lower affinity to GABAB receptors in the brain.",
+     "sha": "8e8b2fa1b677960a"
+    },
+    {
+     "label": "F5",
+     "ref": "tay_2022",
+     "where": "Pharmacology",
+     "quote": "Additional effects of GHB include modulating dopamine activity and release, serotonin systems, and opioid systems.",
+     "sha": "2680bf6f8786acb7"
+    },
+    {
+     "label": "F6",
+     "ref": "tay_2022",
+     "where": "Pharmacology",
+     "quote": "GHB at physiological concentrations is thought to activate GHB and the α4βδ GABAA receptors but not the GABAB receptors. These are activated at supra-physiological concentrations of GHB.",
+     "sha": "8e8b2fa1b677960a"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 8 words of the short answer (“can also change dopamine serotonin and opioid systems”): each line of How adds something the short answer does not already say; it copies 17 words of its source in a row (“the 4 subtype of the gabaa receptor and …”): say it in your own plain words; a "
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "GHB is thought to activate GHB and α4βδ GABAA receptors at physiological concentrations, but GABAB receptors are activated at higher concentrations. It also modulates dopamine, serotonin, and opioid systems.",
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "tay_2022",
+     "where": "Pharmacology",
+     "quote": "GHB binds with high affinity to GHB-specific receptors and to the α4βδ subtype of the GABAA receptor, and with lower affinity to GABAB receptors in the brain.",
+     "sha": "8e8b2fa1b677960a"
+    },
+    {
+     "label": "F5",
+     "ref": "tay_2022",
+     "where": "Pharmacology",
+     "quote": "Additional effects of GHB include modulating dopamine activity and release, serotonin systems, and opioid systems.",
+     "sha": "2680bf6f8786acb7"
+    },
+    {
+     "label": "F6",
+     "ref": "tay_2022",
+     "where": "Pharmacology",
+     "quote": "GHB at physiological concentrations is thought to activate GHB and the α4βδ GABAA receptors but not the GABAB receptors. These are activated at supra-physiological concentrations of GHB.",
+     "sha": "8e8b2fa1b677960a"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 8 words of the short answer (“is thought to activate ghb and α4βδ gabaa”): each line of How adds something the short answer does not already say"
+  }
+ ],
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.601,
-   "but": 0.5811,
-   "how1": 0.882,
-   "how2": 0.212,
-   "how3": 0.5829,
-   "how4": 0.9503
+   "short": 0.6032,
+   "but": 0.0141,
+   "how1": 0.8047,
+   "how3": 0.0912
   },
   "scores_quotes_alone": {
-   "short": 0.6161,
-   "but": 0.4809,
-   "how1": 0.8083,
-   "how2": 0.3011,
-   "how3": 0.5911,
-   "how4": 0.5221
+   "short": 0.4777,
+   "but": 0.2111,
+   "how1": 0.7503,
+   "how3": 0.0432
   }
  },
  "tries": [
@@ -516,8 +577,15 @@
    "parts": [
     {
      "part": "short",
-     "text": "GHB binds to specific brain receptors and modulates dopamine, serotonin, and opioid systems. At normal levels, it activates GHB and GABAA receptors but not GABAB receptors.",
+     "text": "GHB is a depressant that slows messages between the brain and body. It may activate GHB and α4βδ GABAA [inhibitory] receptors at normal levels, but activates GABAB receptors at higher levels, while also affecting dopamine, serotonin, and opioid systems.",
      "rests_on": [
+      {
+       "label": "F7",
+       "ref": "adf_ghb",
+       "where": "What is GHB?",
+       "quote": "GHB (gamma hydroxybutyrate) is a depressant, which means it slows down messages travelling between the brain and body.",
+       "sha": "9a34c36714b4c649"
+      },
       {
        "label": "F4",
        "ref": "tay_2022",
@@ -529,52 +597,40 @@
        "label": "F5",
        "ref": "tay_2022",
        "where": "Pharmacology",
-       "quote": "GHB at physiological concentrations is thought to activate GHB and the α4βδ GABAA receptors but not the GABAB receptors.",
-       "sha": "8e8b2fa1b677960a"
+       "quote": "Additional effects of GHB include modulating dopamine activity and release, serotonin systems, and opioid systems.",
+       "sha": "2680bf6f8786acb7"
       },
       {
        "label": "F6",
        "ref": "tay_2022",
        "where": "Pharmacology",
-       "quote": "Additional effects of GHB include modulating dopamine activity and release, serotonin systems, and opioid systems.",
-       "sha": "2680bf6f8786acb7"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "Interpreting GHB levels is complicated because it is naturally present in the body, which can affect how results are read.",
-     "rests_on": [
-      {
-       "label": "L2",
-       "ref": "tay_2022",
-       "where": "Identifying GHB Use and Laboratory Analysis",
-       "quote": "The interpretation of GHB concentrations is further compounded by its presence as an endogenous molecule, giving rise to the importance of ensuring appropriate cut-off concentrations in its reporting to avoid false-positive results.",
-       "sha": "a1878d0d85c32924"
+       "quote": "GHB at physiological concentrations is thought to activate GHB and the α4βδ GABAA receptors but not the GABAB receptors. These are activated at supra-physiological concentrations of GHB.",
+       "sha": "8e8b2fa1b677960a"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 directly describes receptor binding and neurotransmitter effects as ways GHB works in the brain. Sentence 2 concerns interpreting GHB concentrations in laboratory analysis, not a limit or doubt about that mechanism.)"
+     "said": "The passages state that physiological concentrations activate GHB and α4βδ GABAA receptors, not 'normal levels' for the whole sentence, and supra-physiological concentrations activate GABAB receptors, rather than 'higher levels'."
+    },
+    {
+     "part": "but",
+     "text": "Earlier work found that GHB might work only by changing the GABA inhibitory [slowing down] neurotransmission system, but more recent reports suggest it may use a mix of GABA and GHB receptors.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "tay_2022",
+       "where": "Pharmacology",
+       "quote": "Clinical effects of GHB were initially believed to be mediated through modulation of the GABA inhibitory neurotransmission system, although more recent reports have suggested the possibility of a mixed GABA/GHB receptor mechanism of action in vivo",
+       "sha": "2680bf6f8786acb7"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (Sentence 1 is not fully supported by the passages regarding specific terms like 'normal levels' versus physiological concentrations. Sentence 2 is fully supported by the text.)"
     },
     {
      "part": "how1",
-     "text": "Health Canada says GHB is a depressant that slows and calms the activity of the nervous system.",
-     "rests_on": [
-      {
-       "label": "F9",
-       "ref": "healthcanada_ghb",
-       "where": "Top of the page",
-       "quote": "GHB (gamma hydroxybutyrate) is a substance naturally present in your body. It acts as a depressant, slowing and calming the activity of your nervous system.",
-       "sha": "d4c31a5dfe14bb4d"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "Australia's Alcohol and Drug Foundation says GHB is a depressant that slows down messages travelling between the brain and body.",
+     "text": "GHB is a depressant that slows down the transmission of messages between the brain and the body.",
      "rests_on": [
       {
        "label": "F7",
@@ -585,50 +641,6 @@
       }
      ],
      "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "A 2022 review says GHB binds to GHB-specific and GABAA receptors, and modulates dopamine, serotonin, and opioid systems.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "tay_2022",
-       "where": "Pharmacology",
-       "quote": "GHB binds with high affinity to GHB-specific receptors and to the α4βδ subtype of the GABAA receptor, and with lower affinity to GABAB receptors in the brain.",
-       "sha": "8e8b2fa1b677960a"
-      },
-      {
-       "label": "F5",
-       "ref": "tay_2022",
-       "where": "Pharmacology",
-       "quote": "GHB at physiological concentrations is thought to activate GHB and the α4βδ GABAA receptors but not the GABAB receptors.",
-       "sha": "8e8b2fa1b677960a"
-      },
-      {
-       "label": "F6",
-       "ref": "tay_2022",
-       "where": "Pharmacology",
-       "quote": "Additional effects of GHB include modulating dopamine activity and release, serotonin systems, and opioid systems.",
-       "sha": "2680bf6f8786acb7"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how4",
-     "text": "A 2015 review says GHB acts as a weak GABA-B agonist in the brain.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "venzi_2015",
-       "where": "Abstract",
-       "quote": "At the molecular level, GHB acts as a weak GABA‐B agonist",
-       "sha": "cb26382d864f6261"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says GHB is an endogenous brain molecule and that it acts as a weak GABA-B agonist, but it does not explicitly locate that agonist action in the brain."
     }
    ]
   },
@@ -638,8 +650,15 @@
    "parts": [
     {
      "part": "short",
-     "text": "GHB binds to specific brain receptors and calms the nervous system. It also affects dopamine, serotonin, and opioid systems.",
+     "text": "GHB is a depressant that slows messages between the brain and body. It may activate GHB and α4βδ GABAA [inhibitory] receptors at physiological concentrations, but activates GABAB receptors at supra-physiological concentrations and can also change dopamine, serotonin, and opioid systems.",
      "rests_on": [
+      {
+       "label": "F7",
+       "ref": "adf_ghb",
+       "where": "What is GHB?",
+       "quote": "GHB (gamma hydroxybutyrate) is a depressant, which means it slows down messages travelling between the brain and body.",
+       "sha": "9a34c36714b4c649"
+      },
       {
        "label": "F4",
        "ref": "tay_2022",
@@ -651,54 +670,40 @@
        "label": "F5",
        "ref": "tay_2022",
        "where": "Pharmacology",
-       "quote": "GHB at physiological concentrations is thought to activate GHB and the α4βδ GABAA receptors but not the GABAB receptors.",
-       "sha": "8e8b2fa1b677960a"
+       "quote": "Additional effects of GHB include modulating dopamine activity and release, serotonin systems, and opioid systems.",
+       "sha": "2680bf6f8786acb7"
       },
       {
        "label": "F6",
        "ref": "tay_2022",
        "where": "Pharmacology",
-       "quote": "Additional effects of GHB include modulating dopamine activity and release, serotonin systems, and opioid systems.",
-       "sha": "2680bf6f8786acb7"
+       "quote": "GHB at physiological concentrations is thought to activate GHB and the α4βδ GABAA receptors but not the GABAB receptors. These are activated at supra-physiological concentrations of GHB.",
+       "sha": "8e8b2fa1b677960a"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passages describe receptor binding and effects on dopamine, serotonin, and opioid systems, but do not say that GHB calms the nervous system."
+     "said": "The passage states that GHB at physiological concentrations is thought to activate GHB and the α4βδ GABAA receptors, not that it definitely 'may activate' them, and the passages say 'is thought to activate' rather than the direct assertion "
     },
     {
      "part": "but",
-     "text": "GHB is naturally in the body, which makes it hard to tell its effects from normal body processes.",
+     "text": "Earlier work found that GHB might only work by changing the GABA inhibitory neurotransmission system, but more recent reports suggest it may use a mixed GABA/GHB receptor mechanism.",
      "rests_on": [
       {
        "label": "L2",
        "ref": "tay_2022",
-       "where": "Identifying GHB Use and Laboratory Analysis",
-       "quote": "The interpretation of GHB concentrations is further compounded by its presence as an endogenous molecule, giving rise to the importance of ensuring appropriate cut-off concentrations in its reporting to avoid false-positive results.",
-       "sha": "a1878d0d85c32924"
+       "where": "Pharmacology",
+       "quote": "Clinical effects of GHB were initially believed to be mediated through modulation of the GABA inhibitory neurotransmission system, although more recent reports have suggested the possibility of a mixed GABA/GHB receptor mechanism of action in vivo",
+       "sha": "2680bf6f8786acb7"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passage says endogenous GHB complicates interpretation of measured concentrations and can cause false positives; it does not say that this makes GHB’s effects hard to distinguish from normal body processes."
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.01): say only what those words say, in their own measure"
     },
     {
      "part": "how1",
-     "text": "Health Canada says GHB is a depressant that slows and calms the nervous system.",
-     "rests_on": [
-      {
-       "label": "F9",
-       "ref": "healthcanada_ghb",
-       "where": "Top of the page",
-       "quote": "GHB (gamma hydroxybutyrate) is a substance naturally present in your body. It acts as a depressant, slowing and calming the activity of your nervous system.",
-       "sha": "d4c31a5dfe14bb4d"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "Australia's Alcohol and Drug Foundation says GHB slows messages between the brain and body.",
+     "text": "GHB is a depressant, which means it slows down messages travelling between the brain and body.",
      "rests_on": [
       {
        "label": "F7",
@@ -712,45 +717,40 @@
     },
     {
      "part": "how3",
-     "text": "A 2022 review says GHB binds to GHB and GABA-A receptors, and affects dopamine, serotonin, and opioids.",
+     "text": "In rats, GHB causes specific neurons to become less likely to fire and reduces electrical signals in the thalamus and frontal cortex. Most of its effects depend on it acting on GABAB receptors.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "tay_2022",
-       "where": "Pharmacology",
-       "quote": "GHB binds with high affinity to GHB-specific receptors and to the α4βδ subtype of the GABAA receptor, and with lower affinity to GABAB receptors in the brain.",
-       "sha": "8e8b2fa1b677960a"
+       "label": "DA",
+       "ref": "venzi_2015",
+       "where": "Abstract",
+       "quote": "Our understanding of the pathophysiological mechanisms of ASs has been greatly advanced by the availability of genetic and pharmacological models, in particular the γ‐hydroxybutyrate (GHB) model which, in recent years, has been extensively used in studies in transgenic mice.",
+       "sha": "cb26382d864f6261"
       },
-      {
-       "label": "F5",
-       "ref": "tay_2022",
-       "where": "Pharmacology",
-       "quote": "GHB at physiological concentrations is thought to activate GHB and the α4βδ GABAA receptors but not the GABAB receptors.",
-       "sha": "8e8b2fa1b677960a"
-      },
-      {
-       "label": "F6",
-       "ref": "tay_2022",
-       "where": "Pharmacology",
-       "quote": "Additional effects of GHB include modulating dopamine activity and release, serotonin systems, and opioid systems.",
-       "sha": "2680bf6f8786acb7"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how4",
-     "text": "A 2015 review says GHB acts as a weak GABA-B agonist in the brain.",
-     "rests_on": [
       {
        "label": "F1",
        "ref": "venzi_2015",
+       "where": "Summary › Molecular Targets of GHB",
+       "quote": "It is now well accepted that most, if not all, effects of exogenously administered GHB depend on its agonist action on GABABRs.",
+       "sha": "6a61021b47c7a8ae"
+      },
+      {
+       "label": "F2",
+       "ref": "venzi_2015",
+       "where": "Mechanism of GHB‐Induced ASs in the Rat",
+       "quote": "GHB induces a postsynaptic hyperpolarization on corticothalamic and TC neurons and, both in the ventrobasal thalamus and in the frontal cortex, presynaptically depresses EPSPs, therefore favoring phasic inhibition over phasic excitation.",
+       "sha": "a113dcf2456fa71c"
+      },
+      {
+       "label": "F3",
+       "ref": "venzi_2015",
        "where": "Abstract",
-       "quote": "At the molecular level, GHB acts as a weak GABA‐B agonist",
+       "quote": "At the molecular level, GHB acts as a weak GABA‐B agonist, while the existence of a GHB receptor remains elusive.",
        "sha": "cb26382d864f6261"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages do not explicitly state that GHB reduces electrical signals in the thalamus and frontal cortex, but rather that it induces a postsynaptic hyperpolarization on corticothalamic and TC neurons and presynaptically depresses EPSPs."
     }
    ]
   },
@@ -760,8 +760,15 @@
    "parts": [
     {
      "part": "short",
-     "text": "GHB binds to specific brain receptors and modulates dopamine, serotonin, and opioid systems. At normal levels, it activates GHB and GABAA receptors but not GABAB receptors.",
+     "text": "GHB is a depressant that slows messages between the brain and body. It is thought to activate GHB and α4βδ GABAA [GABA type A] receptors at normal levels, but may also affect dopamine, serotonin, and opioid systems.",
      "rests_on": [
+      {
+       "label": "F7",
+       "ref": "adf_ghb",
+       "where": "What is GHB?",
+       "quote": "GHB (gamma hydroxybutyrate) is a depressant, which means it slows down messages travelling between the brain and body.",
+       "sha": "9a34c36714b4c649"
+      },
       {
        "label": "F4",
        "ref": "tay_2022",
@@ -773,54 +780,40 @@
        "label": "F5",
        "ref": "tay_2022",
        "where": "Pharmacology",
-       "quote": "GHB at physiological concentrations is thought to activate GHB and the α4βδ GABAA receptors but not the GABAB receptors.",
-       "sha": "8e8b2fa1b677960a"
+       "quote": "Additional effects of GHB include modulating dopamine activity and release, serotonin systems, and opioid systems.",
+       "sha": "2680bf6f8786acb7"
       },
       {
        "label": "F6",
        "ref": "tay_2022",
        "where": "Pharmacology",
-       "quote": "Additional effects of GHB include modulating dopamine activity and release, serotonin systems, and opioid systems.",
-       "sha": "2680bf6f8786acb7"
+       "quote": "GHB at physiological concentrations is thought to activate GHB and the α4βδ GABAA receptors but not the GABAB receptors. These are activated at supra-physiological concentrations of GHB.",
+       "sha": "8e8b2fa1b677960a"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passage says GHB at physiological concentrations is thought to activate those receptors; the sentence states this without that uncertainty."
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.1-flash-lite) did not accept it: The sentence claims GHB is thought to activate receptors at 'normal levels', but the passage specifies 'physiological concentrations'."
     },
     {
      "part": "but",
-     "text": "GHB is naturally present in the body, which complicates interpreting its concentrations and can lead to false-positive results.",
+     "text": "Earlier work found that GHB might work only by changing GABA inhibitory neurotransmission, but more recent reports suggest it may use a mixed GABA and GHB receptor mechanism.",
      "rests_on": [
       {
        "label": "L2",
        "ref": "tay_2022",
-       "where": "Identifying GHB Use and Laboratory Analysis",
-       "quote": "The interpretation of GHB concentrations is further compounded by its presence as an endogenous molecule, giving rise to the importance of ensuring appropriate cut-off concentrations in its reporting to avoid false-positive results.",
-       "sha": "a1878d0d85c32924"
+       "where": "Pharmacology",
+       "quote": "Clinical effects of GHB were initially believed to be mediated through modulation of the GABA inhibitory neurotransmission system, although more recent reports have suggested the possibility of a mixed GABA/GHB receptor mechanism of action in vivo",
+       "sha": "2680bf6f8786acb7"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 directly addresses how GHB works in the brain. Sentence 2 concerns interpreting measured GHB concentrations and false-positive results, not a limit or doubt about the mechanism in sentence 1.)"
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.01): say only what those words say, in their own measure"
     },
     {
      "part": "how1",
-     "text": "Health Canada says GHB is a depressant that slows and calms the activity of the nervous system.",
-     "rests_on": [
-      {
-       "label": "F9",
-       "ref": "healthcanada_ghb",
-       "where": "Top of the page",
-       "quote": "GHB (gamma hydroxybutyrate) is a substance naturally present in your body. It acts as a depressant, slowing and calming the activity of your nervous system.",
-       "sha": "d4c31a5dfe14bb4d"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "Australia's Alcohol and Drug Foundation says GHB slows down messages travelling between the brain and body.",
+     "text": "GHB is a depressant that slows down the transmission of messages between the brain and the body.",
      "rests_on": [
       {
        "label": "F7",
@@ -834,41 +827,27 @@
     },
     {
      "part": "how3",
-     "text": "A 2022 review says GHB binds to GHB-specific and GABAA receptors, and modulates dopamine, serotonin, and opioid systems.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "tay_2022",
-       "where": "Pharmacology",
-       "quote": "GHB binds with high affinity to GHB-specific receptors and to the α4βδ subtype of the GABAA receptor, and with lower affinity to GABAB receptors in the brain.",
-       "sha": "8e8b2fa1b677960a"
-      },
-      {
-       "label": "F5",
-       "ref": "tay_2022",
-       "where": "Pharmacology",
-       "quote": "GHB at physiological concentrations is thought to activate GHB and the α4βδ GABAA receptors but not the GABAB receptors.",
-       "sha": "8e8b2fa1b677960a"
-      },
-      {
-       "label": "F6",
-       "ref": "tay_2022",
-       "where": "Pharmacology",
-       "quote": "Additional effects of GHB include modulating dopamine activity and release, serotonin systems, and opioid systems.",
-       "sha": "2680bf6f8786acb7"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how4",
-     "text": "A 2015 review says GHB acts as a weak GABA-B agonist in the brain.",
+     "text": "In rats, GHB causes specific neurons to become less likely to fire and reduces signals in the thalamus and frontal cortex. Most effects depend on its action on GABAB receptors.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "venzi_2015",
+       "where": "Summary › Molecular Targets of GHB",
+       "quote": "It is now well accepted that most, if not all, effects of exogenously administered GHB depend on its agonist action on GABABRs.",
+       "sha": "6a61021b47c7a8ae"
+      },
+      {
+       "label": "F2",
+       "ref": "venzi_2015",
+       "where": "Mechanism of GHB‐Induced ASs in the Rat",
+       "quote": "GHB induces a postsynaptic hyperpolarization on corticothalamic and TC neurons and, both in the ventrobasal thalamus and in the frontal cortex, presynaptically depresses EPSPs, therefore favoring phasic inhibition over phasic excitation.",
+       "sha": "a113dcf2456fa71c"
+      },
+      {
+       "label": "F3",
+       "ref": "venzi_2015",
        "where": "Abstract",
-       "quote": "At the molecular level, GHB acts as a weak GABA‐B agonist",
+       "quote": "At the molecular level, GHB acts as a weak GABA‐B agonist, while the existence of a GHB receptor remains elusive.",
        "sha": "cb26382d864f6261"
       }
      ],
@@ -877,6 +856,26 @@
    ]
   }
  ],
+ "panel": {
+  "gemini:gemini-3.1-flash-lite": {
+   "short": [
+    false,
+    "The sentence claims GHB is thought to activate receptors at 'normal levels', but the passage specifies 'physiological concentrations'."
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    true,
+    ""
+   ],
+   "how3": [
+    true,
+    ""
+   ]
+  }
+ },
  "place": {
   "home": "ghb-gbl",
   "also": [],
