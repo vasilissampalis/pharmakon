@@ -17,41 +17,39 @@
   "salvia-divinorum"
  ],
  "made": {
-  "on": "2026-11-25",
+  "on": "2026-12-04",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "groq:openai/gpt-oss-120b",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
-   "writer_2": "groq:qwen/qwen3.8-27b",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "gemini:gemma-4-31b-it",
-   "writer_first": "gemini:gemma-4-26b-a4b-it"
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "@cf/openai/gpt-oss-120b",
+   "planner": "@cf/openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "45698661118",
-  "read_seconds": 100,
+  "run": "47314599444",
+  "read_by": {
+   "llama-4-scout-17b-16e-instruct": 2,
+   "gemini-3.5-flash-lite": 1,
+   "gemini-3.1-flash-lite": 1
+  },
+  "read_seconds": 17,
   "from": {
-   "papers": 1,
+   "papers": 2,
    "summaries": 0,
-   "official": 0
+   "official": 2
   },
-  "neurons": 0.0,
-  "seconds": 319
+  "neurons": 1033.0,
+  "seconds": 84
  },
  "status": "none",
  "why": "the second reader did not accept the answer",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
-  "time": "2 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "3 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 official page(s), 0 paper(s) read in summary only",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8652) gemma-4-26b-a4b-it gave no answer in the form asked for: qwen3.8-27b wrote from there.",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.80, but 0.12, how1 0.96, how2 0.98, how3 0.99, how4 0.85",
-  "check": "short: NOT accepted: Passage reports salvinorin A was not detected in sweat, so claim it can be found in sweat is unsupported; but: NOT accepted: it is about something else than the short answer; how1: accepted; how2: accepted; how3: accepted; how4: accepted"
+  "read": "11 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “It can be found in plasma, urine, saliva, and sweat. Salvinorin A is quickly eliminated from the body.”: Passage reports salvinorin A was not detected in sweat, so claim it can be found in sweat is unsupported | the But “This is a review of research, not a study of specific people ",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.54, but 0.89, how1 0.97, how2 0.99",
+  "check": "short: NOT accepted: the word it opens with (“Yes”) is not the answer the passages bear out; but: accepted; how1: NOT accepted: Passage refers to salvinorin A, not Salvia divinorum plant; how2: accepted"
  },
  "sources": [
   {
@@ -96,10 +94,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-25",
+     "verified_on": "2026-12-04",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-25"
+      "checked_on": "2026-12-04"
      }
     },
     "volume": "14",
@@ -123,41 +121,314 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "The aim of this work is to comprehensively review and discuss the toxicokinetics and toxicodynamics of S. divinorum and salvinorin A, highlighting their psychological, physiological, and toxic effects.",
-    "text": "a review of the toxicokinetics and toxicodynamics of Salvia divinorum and salvinorin A"
+    "text": "A comprehensive review of the toxicokinetics and toxicodynamics of S. divinorum and salvinorin A."
    },
    "findings": [
     {
      "passage": 1,
      "where": "Abstract",
-     "quote": "Salvinorin A is rapidly distributed, with accumulation in the brain, and quickly eliminated. Its pharmacokinetic parameters parallel well with the short-lived psychoactive and physiological effects.",
-     "text": "Salvinorin A is rapidly distributed with brain accumulation and quick elimination, and its pharmacokinetic parameters parallel its short-lived psychoactive and physiological effects.",
+     "quote": "Salvinorin A is rapidly distributed, with accumulation in the brain, and quickly eliminated.",
+     "text": "Salvinorin A is rapidly distributed with accumulation in the brain and is quickly eliminated.",
      "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 47,
      "where": "8. Drug Analysis and Forensic Relevance",
-     "quote": "A methodology based on GC-MS, following liquid–liquid extraction (LLE), was developed for the detection and quantification of salvinorin A in plasma, urine, saliva, and sweat.",
-     "text": "A methodology based on GC-MS after liquid-liquid extraction was developed to detect and quantify salvinorin A in plasma, urine, saliva, and sweat.",
+     "quote": "Concentrations of 2.4 and 10.9 ng/mL salvinorin A were found in 10 mL of urine collected 0–1.5 h after smoking, and 11.1 and 25.0 ng/mL in 2 mL of saliva collected 1 h after smoking.",
+     "text": "Concentrations of 2.4 and 10.9 ng/mL salvinorin A were found in urine collected 0 to 1.5 hours after smoking, and 11.1 and 25.0 ng/mL in saliva collected 1 hour after smoking.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 50,
+     "passage": 47,
      "where": "8. Drug Analysis and Forensic Relevance",
-     "quote": "It was thus suggested that salvinorin B, as the major metabolite in vivo, could be used as a concomitant target, along with salvinorin A, in newly developed and optimised analytical methods for the detection of human consumption of S. divinorum in different body fluids.",
-     "text": "Salvinorin B could be used as a concomitant target alongside salvinorin A in analytical methods to detect human consumption of S. divinorum in different body fluids.",
+     "quote": "Blood samples were not used since volunteers refused its collection, and salvinorin A could not be detected in sweat.",
+     "text": "Salvinorin A could not be detected in sweat in tests following volunteers smoking dried leaves.",
      "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [],
    "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "calado_2025",
+    "type": "article-journal",
+    "title": "Salvinorin a and salvia divinorum: Toxicology, pharmacological profile, and therapeutic potential",
+    "author": [
+     {
+      "family": "Calado",
+      "given": "Sara"
+     },
+     {
+      "family": "Pires",
+      "given": "Bruno"
+     },
+     {
+      "family": "Rosendo",
+      "given": "Luana M."
+     },
+     {
+      "family": "Rosado",
+      "given": "Tiago"
+     },
+     {
+      "family": "Gallardo",
+      "given": "Eugenia"
+     },
+     {
+      "family": "Duarte",
+      "given": "Ana Paula"
+     }
+    ],
+    "container-title": "International Journal of Molecular Sciences",
+    "issued": {
+     "date-parts": [
+      [
+       2025
+      ]
+     ]
+    },
+    "DOI": "10.3390/ijms26125588",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-04",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-04"
+     }
+    },
+    "volume": "26",
+    "issue": "12",
+    "number": "5588",
+    "PMCID": "PMC12193475"
+   },
+   "doi": "10.3390/ijms26125588",
+   "pmcid": "PMC12193475",
+   "title": "Salvinorin A and <i>Salvia divinorum</i>: Toxicology, Pharmacological Profile, and Therapeutic Potential",
+   "year": 2025,
+   "journal": "International journal of molecular sciences",
+   "kind": "review",
+   "people": false,
+   "near": 0.637,
+   "money": [
+    "The authors declare no conflicts of interest.",
+    "Luana Rosendo and Bruno Pires acknowledge the PhD fellowship from FCT (References: (2024.00478.BD and 2024.02748.BD, respectively)."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "This review provides a comprehensive analysis of the toxic and therapeutic effects of S. divinorum, evaluating its potential medical applications while highlighting the risks associated with its consumption.",
+    "text": "A comprehensive review of the toxic and therapeutic effects of Salvia divinorum."
+   },
+   "findings": [
+    {
+     "passage": 18,
+     "where": "2. Toxicology and Pharmacokinetics",
+     "quote": "It is rapidly dispersed throughout the body, readily crossing the blood–brain barrier, where it accumulates and exerts its psychoactive effects before being quickly eliminated.",
+     "text": "Salvia divinorum is rapidly dispersed throughout the body and is quickly eliminated.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 18,
+     "where": "2. Toxicology and Pharmacokinetics",
+     "quote": "Its short psychoactive half-life (around 8 min) is closely associated with its pharmacokinetic characteristics and well correlated with its psychological effects.",
+     "text": "The psychoactive half-life of Salvia divinorum is around 8 min.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 55,
+     "where": "5. Analysis of Salvinorin A in Biological Specimens",
+     "quote": "Among conventional matrices, plasma and urine are the most frequently used.",
+     "text": "Plasma and urine are the most frequently used biological matrices for detecting Salvinorin A.",
+     "id": "F6",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 54,
+     "where": "5. Analysis of Salvinorin A in Biological Specimens",
+     "quote": "Despite the relevance of identifying these psychoactive substances, there are relatively few studies available, and the conclusions regarding the effects of their consumption remain limited.",
+     "text": "There are relatively few studies available regarding the effects of consuming these psychoactive substances.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
+   "tag": "B"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "adf_salvia",
+    "type": "webpage",
+    "title": "Salvia",
+    "author": [
+     {
+      "literal": "Alcohol and Drug Foundation"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       3,
+       6
+      ]
+     ]
+    },
+    "URL": "https://adf.org.au/drug-facts/salvia/",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       4
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-04"
+    }
+   },
+   "title": "Salvia",
+   "year": 2025,
+   "kind": "official",
+   "people": true,
+   "near": 0.763,
+   "name": "Alcohol and Drug Foundation",
+   "short": "Australia's Alcohol and Drug Foundation",
+   "tier": 2,
+   "address": "https://adf.org.au/drug-facts/salvia/",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 6,
+     "where": "Effects of salvia / Onset and duration",
+     "quote": "When smoked the effects of salvia begin within 60 seconds and usually last between 15 and 20 minutes.",
+     "text": "When smoked, the effects of salvia last between 15 and 20 minutes.",
+     "id": "F7",
+     "second_hand": ""
+    },
+    {
+     "passage": 6,
+     "where": "Effects of salvia / Onset and duration",
+     "quote": "When placed under the tongue the effects begin within 5 to 20 minutes and can last between 30 minutes and 2 hours.",
+     "text": "When placed under the tongue, the effects of salvia can last between 30 minutes and 2 hours.",
+     "id": "F8",
+     "second_hand": ""
+    },
+    {
+     "passage": 17,
+     "where": "Long-term effects / Flashbacks",
+     "quote": "In rare cases, use of salvia can lead to flashbacks, which are brief, visual distortions that can occur long after the drug was last taken.",
+     "text": "In rare cases, use of salvia can lead to flashbacks that occur long after the drug was last taken.",
+     "id": "F9",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 16,
+     "where": "Long-term effects",
+     "quote": "The long term effects of salvia haven’t been studied enough to understand what the risks might be.",
+     "text": "The long-term effects of salvia have not been studied enough to understand the risks.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
+   "tag": "C"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "frank_salvia",
+    "type": "webpage",
+    "title": "Salvia",
+    "author": [
+     {
+      "literal": "FRANK"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      []
+     ]
+    },
+    "URL": "https://www.talktofrank.com/drug/salvia",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       4
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-04"
+    }
+   },
+   "title": "Salvia",
+   "year": null,
+   "kind": "official",
+   "people": true,
+   "near": 0.705,
+   "name": "FRANK",
+   "short": "FRANK",
+   "tier": 1,
+   "address": "https://www.talktofrank.com/drug/salvia",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 4,
+     "where": "Quick info / How long the effects last",
+     "quote": "About 20 minutes if smoked and up to 2 hours if chewed.",
+     "text": "Salvia lasts about 20 minutes if smoked and up to 2 hours if chewed.",
+     "id": "F10",
+     "second_hand": ""
+    },
+    {
+     "passage": 7,
+     "where": "Mixing salvia with other drugs / How does it make you feel?",
+     "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+     "text": "The time salvia stays in the system depends on the amount taken, body size, and other drugs taken.",
+     "id": "F11",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 9,
+     "where": "Mixing salvia with other drugs / Mental health risks",
+     "quote": "There is some concern that salvia could trigger psychotic episodes, particularly in young people and people with previous history of, or a family history of, mental health problems.",
+     "text": "The effect of salvia on mental health, especially in young people and those with mental health history, is not well understood.",
+     "id": "L3",
+     "second_hand": ""
+    }
+   ],
+   "tag": "D"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "the specific amount of time it stays in the body",
+ "missing": "precise detection window beyond a few hours",
  "wanted": [
   {
    "doi": "10.1055/s-2007-981566",
@@ -170,19 +441,28 @@
    "doi": "10.1007/s13181-011-0202-2",
    "apa": "Rosenbaum, C. D., Carreiro, S. P., & Babu, K. M. (2012). Here today, gone tomorrow…and back again? A review of herbal marijuana alternatives (K2, spice), synthetic cathinones (bath salts), kratom, salvia divinorum, methoxetamine, and piperazines. Journal of Medical Toxicology, 8(1), 15–32. https://doi.org/10.1007/s13181-011-0202-2",
    "near": 0.589,
-   "why": "a review or meta-analysis; nearness to the question 0.59; cited 216 times; its full text is not open",
+   "why": "a review or meta-analysis; nearness to the question 0.59; cited 218 times; its full text is not open",
    "file": "rosenbaum_2012_s13181_011_0202_2.pdf"
   },
   {
    "doi": "10.1177/02698811261473385",
    "apa": "Zürrer, W. E., Liesner, J., Brüschweiler, D., Aicher, H. D., Scheidegger, M., & Ineichen, B. V. (2026). Salvinorin a in humans: A systematic review of pharmacokinetics, pharmacodynamics, and safety. Journal of Psychopharmacology, Article 02698811261473385. https://doi.org/10.1177/02698811261473385",
-   "near": 0.586,
+   "near": 0.588,
    "why": "a review or meta-analysis in people; nearness to the question 0.59; cited 0 times; its full text is not open",
    "file": "zrrer_2026_02698811261473385.pdf"
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-11-25",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "Pharmacokinetics and Pharmacodynamics of Salvinorin A and Salvia divinorum: Clinical and Forensic Aspects",
@@ -191,12 +471,6 @@
    "at": "10.3390/ph14020116",
    "kept": 3,
    "thrown": [
-    {
-     "kind": "finding",
-     "text": "Salvinorin A concentrations of 2.4 and 10.9 ng/mL were found in 10 mL of urine collected 0 to 1.5 hours after smoking, and 11.1 and 25.0 ng/mL in 2 mL of saliva collected 1 hour after smoking.",
-     "quote": "Concentrations of 2.4 and 10.9 ng/mL salvinorin A were found in 10 mL of urine collected 0–1.5 h after smoking, and 11.1 and 25.0 ng/mL in 2 mL of saliva collected 1 h after smoking.",
-     "why": "it holds an amount or a time between uses"
-    },
     {
      "kind": "limit",
      "text": "",
@@ -210,159 +484,234 @@
    "read": "full",
    "kind": "review",
    "at": "10.3390/ijms26125588",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 3,
+   "thrown": []
   },
   {
-   "title": "Emerging Psychotropic Drug for the Treatment of Trigeminal Pain: Salvinorin A",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3390/ph17121619",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "title": "Salvia",
+   "read": "page",
+   "kind": "official",
+   "at": "https://adf.org.au/drug-facts/salvia/",
+   "kept": 3,
+   "thrown": []
+  },
+  {
+   "title": "Salvia",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.talktofrank.com/drug/salvia",
+   "kept": 2,
+   "thrown": []
   }
  ],
  "plan": {
   "short": [
    "F1",
+   "F6"
+  ],
+  "direct": "Yes",
+  "but": [
    "F2"
   ],
-  "direct": "It can",
-  "but": [],
   "how": [
    [
-    "DA",
+    "F4",
+    "F6"
+   ],
+   [
     "F1",
-    "F2",
-    "F3"
+    "F2"
    ]
   ],
-  "unanswered": "the specific amount of time it stays in the body"
+  "unanswered": "precise detection window beyond a few hours"
  },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.7981,
-   "but": 0.1215,
-   "how1": 0.9593,
-   "how2": 0.9832,
-   "how3": 0.9884,
-   "how4": 0.8509
+   "short": 0.5371,
+   "but": 0.8934,
+   "how1": 0.9717,
+   "how2": 0.9895
   },
   "scores_quotes_alone": {
-   "short": 0.3366,
-   "but": 0.0424,
-   "how1": 0.8622,
-   "how2": 0.9095,
-   "how3": 0.9858,
-   "how4": 0.9663
+   "short": 0.461,
+   "but": 0.8299,
+   "how1": 0.9894,
+   "how2": 0.9871
   }
  },
  "tries": [
   {
-   "try": 2,
+   "try": 1,
    "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "It can be found in plasma, urine, saliva, and sweat. Salvinorin A is quickly eliminated from the body.",
+     "text": "Yes, salvia can be found in plasma and urine, and is quickly eliminated.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "britodacosta_2021",
        "where": "Abstract",
-       "quote": "Salvinorin A is rapidly distributed, with accumulation in the brain, and quickly eliminated. Its pharmacokinetic parameters parallel well with the short-lived psychoactive and physiological effects.",
+       "quote": "Salvinorin A is rapidly distributed, with accumulation in the brain, and quickly eliminated.",
        "sha": "f182fc653166ccff"
       },
+      {
+       "label": "F6",
+       "ref": "calado_2025",
+       "where": "5. Analysis of Salvinorin A in Biological Specimens",
+       "quote": "Among conventional matrices, plasma and urine are the most frequently used.",
+       "sha": "7b0fbb74f7425074"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "the word it opens with (“Yes”) is not the answer the passages bear out"
+    },
+    {
+     "part": "but",
+     "text": "This holds for people tested 0 to 1.5 hours after smoking.",
+     "rests_on": [
       {
        "label": "F2",
        "ref": "britodacosta_2021",
        "where": "8. Drug Analysis and Forensic Relevance",
-       "quote": "A methodology based on GC-MS, following liquid–liquid extraction (LLE), was developed for the detection and quantification of salvinorin A in plasma, urine, saliva, and sweat.",
+       "quote": "Concentrations of 2.4 and 10.9 ng/mL salvinorin A were found in 10 mL of urine collected 0–1.5 h after smoking, and 11.1 and 25.0 ng/mL in 2 mL of saliva collected 1 h after smoking.",
        "sha": "a47559eafaefada8"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "Passage reports salvinorin A was not detected in sweat, so claim it can be found in sweat is unsupported."
-    },
-    {
-     "part": "but",
-     "text": "This is a review of existing research, not a new study of people taking salvia.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "britodacosta_2021",
-       "where": "Abstract",
-       "quote": "The aim of this work is to comprehensively review and discuss the toxicokinetics and toxicodynamics of S. divinorum and salvinorin A, highlighting their psychological, physiological, and toxic effects.",
-       "sha": "f182fc653166ccff"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer"
+     "ok": true
     },
     {
      "part": "how1",
-     "text": "A 2021 review looked at how salvinorin A moves through the body and its effects.",
+     "text": "Salvia is rapidly dispersed throughout the body and quickly eliminated.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "britodacosta_2021",
-       "where": "Abstract",
-       "quote": "The aim of this work is to comprehensively review and discuss the toxicokinetics and toxicodynamics of S. divinorum and salvinorin A, highlighting their psychological, physiological, and toxic effects.",
-       "sha": "f182fc653166ccff"
+       "label": "F4",
+       "ref": "calado_2025",
+       "where": "2. Toxicology and Pharmacokinetics",
+       "quote": "It is rapidly dispersed throughout the body, readily crossing the blood–brain barrier, where it accumulates and exerts its psychoactive effects before being quickly eliminated.",
+       "sha": "d149449504560b4f"
+      },
+      {
+       "label": "F6",
+       "ref": "calado_2025",
+       "where": "5. Analysis of Salvinorin A in Biological Specimens",
+       "quote": "Among conventional matrices, plasma and urine are the most frequently used.",
+       "sha": "7b0fbb74f7425074"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "The review says salvinorin A is rapidly distributed, builds up in the brain, and is quickly eliminated.",
+     "text": "Concentrations of salvinorin A were found in urine and saliva after smoking.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "britodacosta_2021",
        "where": "Abstract",
-       "quote": "Salvinorin A is rapidly distributed, with accumulation in the brain, and quickly eliminated. Its pharmacokinetic parameters parallel well with the short-lived psychoactive and physiological effects.",
+       "quote": "Salvinorin A is rapidly distributed, with accumulation in the brain, and quickly eliminated.",
        "sha": "f182fc653166ccff"
+      },
+      {
+       "label": "F2",
+       "ref": "britodacosta_2021",
+       "where": "8. Drug Analysis and Forensic Relevance",
+       "quote": "Concentrations of 2.4 and 10.9 ng/mL salvinorin A were found in 10 mL of urine collected 0–1.5 h after smoking, and 11.1 and 25.0 ng/mL in 2 mL of saliva collected 1 h after smoking.",
+       "sha": "a47559eafaefada8"
       }
      ],
      "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes, salvia can be detected in plasma and urine, and is quickly eliminated.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "britodacosta_2021",
+       "where": "Abstract",
+       "quote": "Salvinorin A is rapidly distributed, with accumulation in the brain, and quickly eliminated.",
+       "sha": "f182fc653166ccff"
+      },
+      {
+       "label": "F6",
+       "ref": "calado_2025",
+       "where": "5. Analysis of Salvinorin A in Biological Specimens",
+       "quote": "Among conventional matrices, plasma and urine are the most frequently used.",
+       "sha": "7b0fbb74f7425074"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Passages refer to detection of salvinorin A, not Salvia plant itself"
     },
     {
-     "part": "how3",
-     "text": "A method was developed to detect salvinorin A in plasma, urine, saliva, and sweat.",
+     "part": "but",
+     "text": "This holds in people tested 0 to 1.5 hours after smoking.",
      "rests_on": [
       {
        "label": "F2",
        "ref": "britodacosta_2021",
        "where": "8. Drug Analysis and Forensic Relevance",
-       "quote": "A methodology based on GC-MS, following liquid–liquid extraction (LLE), was developed for the detection and quantification of salvinorin A in plasma, urine, saliva, and sweat.",
+       "quote": "Concentrations of 2.4 and 10.9 ng/mL salvinorin A were found in 10 mL of urine collected 0–1.5 h after smoking, and 11.1 and 25.0 ng/mL in 2 mL of saliva collected 1 h after smoking.",
        "sha": "a47559eafaefada8"
       }
      ],
      "ok": true
     },
     {
-     "part": "how4",
-     "text": "Salvinorin B, a main metabolite, can also be used to detect use in body fluids.",
+     "part": "how1",
+     "text": "Salvia is rapidly dispersed throughout the body and quickly eliminated.",
      "rests_on": [
       {
-       "label": "F3",
-       "ref": "britodacosta_2021",
-       "where": "8. Drug Analysis and Forensic Relevance",
-       "quote": "It was thus suggested that salvinorin B, as the major metabolite in vivo, could be used as a concomitant target, along with salvinorin A, in newly developed and optimised analytical methods for the detection of human consumption of S. divinorum in different body fluids.",
-       "sha": "3d5021b086975803"
+       "label": "F4",
+       "ref": "calado_2025",
+       "where": "2. Toxicology and Pharmacokinetics",
+       "quote": "It is rapidly dispersed throughout the body, readily crossing the blood–brain barrier, where it accumulates and exerts its psychoactive effects before being quickly eliminated.",
+       "sha": "d149449504560b4f"
+      },
+      {
+       "label": "F6",
+       "ref": "calado_2025",
+       "where": "5. Analysis of Salvinorin A in Biological Specimens",
+       "quote": "Among conventional matrices, plasma and urine are the most frequently used.",
+       "sha": "7b0fbb74f7425074"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "Passage only suggests salvinorin B could be used for detection; sentence states it can be used, which is stronger than the source."
+     "said": "Passages describe salvinorin A, not Salvia plant"
+    },
+    {
+     "part": "how2",
+     "text": "Concentrations of salvinorin A were found in urine and saliva after smoking.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "britodacosta_2021",
+       "where": "Abstract",
+       "quote": "Salvinorin A is rapidly distributed, with accumulation in the brain, and quickly eliminated.",
+       "sha": "f182fc653166ccff"
+      },
+      {
+       "label": "F2",
+       "ref": "britodacosta_2021",
+       "where": "8. Drug Analysis and Forensic Relevance",
+       "quote": "Concentrations of 2.4 and 10.9 ng/mL salvinorin A were found in 10 mL of urine collected 0–1.5 h after smoking, and 11.1 and 25.0 ng/mL in 2 mL of saliva collected 1 h after smoking.",
+       "sha": "a47559eafaefada8"
+      }
+     ],
+     "ok": true
     }
    ]
   },
@@ -372,100 +721,111 @@
    "parts": [
     {
      "part": "short",
-     "text": "It can be found in plasma, urine, saliva, and sweat. Salvinorin A is quickly eliminated from the body.",
+     "text": "Yes, salvinorin A can be found in plasma and urine, and is quickly eliminated.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "britodacosta_2021",
        "where": "Abstract",
-       "quote": "Salvinorin A is rapidly distributed, with accumulation in the brain, and quickly eliminated. Its pharmacokinetic parameters parallel well with the short-lived psychoactive and physiological effects.",
+       "quote": "Salvinorin A is rapidly distributed, with accumulation in the brain, and quickly eliminated.",
+       "sha": "f182fc653166ccff"
+      },
+      {
+       "label": "F6",
+       "ref": "calado_2025",
+       "where": "5. Analysis of Salvinorin A in Biological Specimens",
+       "quote": "Among conventional matrices, plasma and urine are the most frequently used.",
+       "sha": "7b0fbb74f7425074"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "the word it opens with (“Yes”) is not the answer the passages bear out"
+    },
+    {
+     "part": "but",
+     "text": "This holds in people tested 0 to 1.5 hours after smoking.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "britodacosta_2021",
+       "where": "8. Drug Analysis and Forensic Relevance",
+       "quote": "Concentrations of 2.4 and 10.9 ng/mL salvinorin A were found in 10 mL of urine collected 0–1.5 h after smoking, and 11.1 and 25.0 ng/mL in 2 mL of saliva collected 1 h after smoking.",
+       "sha": "a47559eafaefada8"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "Salvia divinorum is quickly eliminated from the body.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "calado_2025",
+       "where": "2. Toxicology and Pharmacokinetics",
+       "quote": "It is rapidly dispersed throughout the body, readily crossing the blood–brain barrier, where it accumulates and exerts its psychoactive effects before being quickly eliminated.",
+       "sha": "d149449504560b4f"
+      },
+      {
+       "label": "F6",
+       "ref": "calado_2025",
+       "where": "5. Analysis of Salvinorin A in Biological Specimens",
+       "quote": "Among conventional matrices, plasma and urine are the most frequently used.",
+       "sha": "7b0fbb74f7425074"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Passage refers to salvinorin A, not Salvia divinorum plant"
+    },
+    {
+     "part": "how2",
+     "text": "Concentrations of salvinorin A were found in urine and saliva after smoking.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "britodacosta_2021",
+       "where": "Abstract",
+       "quote": "Salvinorin A is rapidly distributed, with accumulation in the brain, and quickly eliminated.",
        "sha": "f182fc653166ccff"
       },
       {
        "label": "F2",
        "ref": "britodacosta_2021",
        "where": "8. Drug Analysis and Forensic Relevance",
-       "quote": "A methodology based on GC-MS, following liquid–liquid extraction (LLE), was developed for the detection and quantification of salvinorin A in plasma, urine, saliva, and sweat.",
+       "quote": "Concentrations of 2.4 and 10.9 ng/mL salvinorin A were found in 10 mL of urine collected 0–1.5 h after smoking, and 11.1 and 25.0 ng/mL in 2 mL of saliva collected 1 h after smoking.",
        "sha": "a47559eafaefada8"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "Passage reports salvinorin A was not detected in sweat, so claim it can be found in sweat is unsupported"
-    },
-    {
-     "part": "but",
-     "text": "This is a review of research, not a study of specific people taking the drug.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "britodacosta_2021",
-       "where": "Abstract",
-       "quote": "The aim of this work is to comprehensively review and discuss the toxicokinetics and toxicodynamics of S. divinorum and salvinorin A, highlighting their psychological, physiological, and toxic effects.",
-       "sha": "f182fc653166ccff"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer"
-    },
-    {
-     "part": "how1",
-     "text": "A 2021 review looked at how salvinorin A moves through the body and its effects.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "britodacosta_2021",
-       "where": "Abstract",
-       "quote": "The aim of this work is to comprehensively review and discuss the toxicokinetics and toxicodynamics of S. divinorum and salvinorin A, highlighting their psychological, physiological, and toxic effects.",
-       "sha": "f182fc653166ccff"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "The review says salvinorin A is rapidly distributed and quickly eliminated.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "britodacosta_2021",
-       "where": "Abstract",
-       "quote": "Salvinorin A is rapidly distributed, with accumulation in the brain, and quickly eliminated. Its pharmacokinetic parameters parallel well with the short-lived psychoactive and physiological effects.",
-       "sha": "f182fc653166ccff"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "A method was developed to detect salvinorin A in plasma, urine, saliva, and sweat.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "britodacosta_2021",
-       "where": "8. Drug Analysis and Forensic Relevance",
-       "quote": "A methodology based on GC-MS, following liquid–liquid extraction (LLE), was developed for the detection and quantification of salvinorin A in plasma, urine, saliva, and sweat.",
-       "sha": "a47559eafaefada8"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how4",
-     "text": "Salvinorin B, a main metabolite, can also be used to detect use in body fluids.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "britodacosta_2021",
-       "where": "8. Drug Analysis and Forensic Relevance",
-       "quote": "It was thus suggested that salvinorin B, as the major metabolite in vivo, could be used as a concomitant target, along with salvinorin A, in newly developed and optimised analytical methods for the detection of human consumption of S. divinorum in different body fluids.",
-       "sha": "3d5021b086975803"
       }
      ],
      "ok": true
     }
    ]
+  }
+ ],
+ "dropped": [
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "Salvia divinorum is quickly eliminated from the body.",
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "calado_2025",
+     "where": "2. Toxicology and Pharmacokinetics",
+     "quote": "It is rapidly dispersed throughout the body, readily crossing the blood–brain barrier, where it accumulates and exerts its psychoactive effects before being quickly eliminated.",
+     "sha": "d149449504560b4f"
+    },
+    {
+     "label": "F6",
+     "ref": "calado_2025",
+     "where": "5. Analysis of Salvinorin A in Biological Specimens",
+     "quote": "Among conventional matrices, plasma and urine are the most frequently used.",
+     "sha": "7b0fbb74f7425074"
+    }
+   ],
+   "by": "the second reader",
+   "said": "Passage refers to salvinorin A, not Salvia divinorum plant"
   }
  ],
  "place": {

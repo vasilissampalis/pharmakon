@@ -17,40 +17,38 @@
   "methylphenidate"
  ],
  "made": {
-  "on": "2026-11-25",
+  "on": "2026-12-04",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "groq:openai/gpt-oss-120b",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
-   "writer_2": "groq:qwen/qwen3.8-27b",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "@cf/openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "45695064878",
-  "read_seconds": 93,
+  "run": "47314599444",
+  "read_by": {
+   "llama-4-scout-17b-16e-instruct": 5,
+   "gemini-3.1-flash-lite": 4
+  },
+  "read_seconds": 60,
   "from": {
    "papers": 2,
-   "summaries": 1,
+   "summaries": 2,
    "official": 1
   },
-  "neurons": 0.0,
-  "seconds": 377
+  "neurons": 1248.7,
+  "seconds": 119
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 1: a second reader did not accept short (The passage does not explicitly state that a drug test can find ritalinic acid in urine.); but (it is about something else than the short answer). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
-  "read": "8 findings kept from 4 sources (2 papers read in full, 1 official pages, 1 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 2 single studies in people, 0 case report(s) (which do not count), 1 official page(s), 1 paper(s) read in summary only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.77, but 0.98, how1 0.83, how2 0.37, how3 0.94",
-  "check": "not accepted at try 1: a second reader did not accept short (The passage does not explicitly state that a drug test can find ritalinic acid in urine.); but (it is about something else than the short answer). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
-  "mended": "the item that holds a number of a sentence was added to what the sentence rests on: but + DB (10)",
-  "rules": "broken at try 3: but: the source says “up to 8”: that is the most it found, not the size. Say “up to” or “as much as”, as the source does"
+  "read": "8 findings kept from 5 sources (2 papers read in full, 1 official pages, 2 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 1 official page(s), 2 paper(s) read in summary only",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how2: it repeats 9 words of the short answer (“a duration of action of 1 to 4 hours”): each line of How adds something the short answer does not already say; how2: it copies 16 words of its source in a row (“methylphenidate is a short acting stimulant with a …”): say it in your own plain words; a so)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.04, but 0.98, how1 0.99, how3 0.03",
+  "check": "short: NOT accepted: Urine detection time refers to ritalinic acid (a metabolite), not methylphenidate itself; but: NOT accepted: it is about something else than the short answer (Sentence 1 provides detection times and duration of action, directly answering the question about how long methylphenidate stays in the body and drug test detection. Sentence 2 discusses a methodological limitation unrelated to the detectio); how1: accepted; how3: NOT accepted: Urine detection time refers to ritalinic acid (a metabolite), not methylphenidate itself"
  },
  "sources": [
   {
@@ -99,10 +97,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-25",
+     "verified_on": "2026-12-04",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-25"
+      "checked_on": "2026-12-04"
      }
     },
     "volume": "27",
@@ -125,32 +123,40 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "The objective of this work was to study the results of urine drug testing for ritalinic acid (RA), the major urinary metabolite of methylphenidate (MP) (e.g., Ritalin®).",
-    "text": "A study of urine drug testing for ritalinic acid, the major urinary metabolite of methylphenidate, examining patient samples and age impacts."
+    "text": "study of urine drug testing for ritalinic acid"
    },
    "findings": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "The objective of this work was to study the results of urine drug testing for ritalinic acid (RA), the major urinary metabolite of methylphenidate (MP) (e.g., Ritalin®).",
-     "text": "Urine drug testing can examine results for ritalinic acid, which is the major urinary metabolite of methylphenidate (such as Ritalin).",
+     "passage": 22,
+     "where": "Discussion",
+     "quote": "non-prescription use of MP results in lower levels of RA in urine consistent with less frequent dosing",
+     "text": "Non-prescription use of MP results in lower levels of RA in urine.",
      "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 26,
+     "where": "Conclusions",
+     "quote": "the school age patients are dosed at higher levels than adults or geriatrics",
+     "text": "School age patients are dosed at higher levels than adults or geriatrics.",
+     "id": "F2",
      "second_hand": ""
     },
     {
      "passage": 21,
      "where": "Discussion",
-     "quote": "Of course, patients prescribed MP but diverting their pills would test negative for RA even if they attempted to add MP directly to their urine sample",
-     "text": "Patients prescribed methylphenidate who divert their pills test negative for ritalinic acid.",
-     "id": "F2",
+     "quote": "patients prescribed MP but diverting their pills would test negative for RA",
+     "text": "Patients prescribed MP but diverting their pills would test negative for RA.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 22,
-     "where": "Discussion",
-     "quote": "While knowledge of the presence of a prescription is totally dependent upon information provided by the testing physician on the sample requisition, it would appear that non-prescription use of MP results in lower levels of RA in urine consistent with less frequent dosing than those on chronic prescriptions.",
-     "text": "Knowledge of the presence of a prescription is totally dependent upon information provided by the testing physician on the sample requisition.",
+     "passage": 14,
+     "where": "Materials and methods › Data analysis",
+     "quote": "neither the U.S. Food and Drug Administration (FDA) nor other clinical trial review/approval was obtained",
+     "text": "The study did not obtain FDA or other clinical trial review/approval.",
      "id": "L1",
      "second_hand": ""
     }
@@ -203,10 +209,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-25",
+     "verified_on": "2026-12-04",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-25"
+      "checked_on": "2026-12-04"
      },
      "online_first_year": 2024
     },
@@ -229,23 +235,15 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "Healthy volunteers ingested single oral doses of 10 mg dexamphetamine (n = 11), 30 mg lisdexamphetamine (n = 11), or 20 mg methylphenidate (n = 10), after which they collected parallel oral fluid and urine samples every 8 h for 4–6 days.",
-    "text": "study of healthy volunteers ingesting single oral doses of central stimulant drugs with oral fluid and urine sample collection"
+    "quote": "Healthy volunteers ingested single oral doses of 10 mg dexamphetamine (n = 11), 30 mg lisdexamphetamine (n = 11), or 20 mg methylphenidate (n = 10)",
+    "text": "healthy volunteers"
    },
    "findings": [
     {
      "passage": 31,
      "where": "Results",
-     "quote": "The median Tlast values were 36 h for methylphenidate in oral fluid (cutoff: 0.06 ng/mL) and 41 h for ritalinic acid in urine (cutoff: 500 ng/mL).",
-     "text": "The median Tlast values were 36 h for methylphenidate in oral fluid at a cutoff of 0.06 ng/mL and 41 h for ritalinic acid in urine at a cutoff of 500 ng/mL.",
-     "id": "F3",
-     "second_hand": ""
-    },
-    {
-     "passage": 31,
-     "where": "Results",
-     "quote": "Half-lives of methylphenidate in oral fluid and ritalinic acid in urine were 4.1 and 8.5 h, respectively.",
-     "text": "The half-lives of methylphenidate in oral fluid and ritalinic acid in urine were 4.1 and 8.5 h, respectively.",
+     "quote": "The median Tlast values were 36 h for methylphenidate in oral fluid (cutoff: 0.06 ng/mL) and 41 h for ritalinic acid in urine (cutoff: 500 ng/mL)",
+     "text": "Methylphenidate was detectable in oral fluid for a median of 36 hours and in urine for 41 hours as ritalinic acid.",
      "id": "F4",
      "second_hand": ""
     }
@@ -254,8 +252,8 @@
     {
      "passage": 44,
      "where": "Discussion",
-     "quote": "Since we did not start the concentration measurements until 8 h after intake, the log-linear extrapolation to may have underestimated the true AUC.",
-     "text": "Because concentration measurements were not started until 8 h after intake, the log-linear extrapolation may have underestimated the true AUC.",
+     "quote": "The already mentioned phenomenon of higher concentrations in morning samples could thus have inflated their AUC estimations",
+     "text": "The study's results may be affected by higher concentrations in morning samples.",
      "id": "L2",
      "second_hand": ""
     }
@@ -265,63 +263,60 @@
   {
    "read": "page",
    "ref": {
-    "id": "thelevel_prescription-stimulants-ritalin",
+    "id": "label_methylphenidate-hydrochloride",
     "type": "webpage",
-    "title": "Prescription Stimulants",
+    "title": "Methylphenidate Hydrochloride Extended Release",
     "author": [
      {
-      "literal": "NZ Drug Foundation"
+      "literal": "KVK-Tech, Inc."
      }
     ],
     "issued": {
      "date-parts": [
-      []
+      [
+       2026,
+       11,
+       12
+      ]
      ]
     },
-    "URL": "https://thelevel.org.nz/drug-information/prescription-stimulants-ritalin",
+    "URL": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=be8580bc-0eb2-4eb6-a4cc-4ebbeb33424d",
     "accessed": {
      "date-parts": [
       [
        2026,
-       11,
-       25
+       12,
+       4
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-25"
+     "verified_on": "2026-12-04"
     },
-    "publisher": "The Level"
+    "publisher": "DailyMed",
+    "genre": "Drug label"
    },
-   "title": "Prescription Stimulants",
-   "year": null,
+   "title": "Methylphenidate Hydrochloride Extended Release",
+   "year": 2026,
    "kind": "official",
    "people": true,
-   "near": 0.603,
-   "name": "NZ Drug Foundation",
-   "short": "the NZ Drug Foundation",
-   "tier": 2,
-   "address": "https://thelevel.org.nz/drug-information/prescription-stimulants-ritalin",
+   "near": 0.549,
+   "name": "U.S. Food and Drug Administration",
+   "short": "the US label for methylphenidate",
+   "tier": 1,
+   "address": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=be8580bc-0eb2-4eb6-a4cc-4ebbeb33424d",
    "money": [],
-   "label": false,
+   "label": true,
    "design": null,
    "findings": [
     {
-     "passage": 29,
-     "where": "Working and driving / If you take prescription stimulants, will it show up on a drug test?",
-     "quote": "They can be detected in urine for 48-96 hours, in blood for up to 46 hours, in saliva for 20-50 hours , and in hair for around 90 days.",
-     "text": "They can be detected in urine for 48-96 hours, in blood for up to 46 hours, in saliva for 20-50 hours, and in hair for around 90 days.",
+     "passage": 5,
+     "where": "Dosage and administration",
+     "quote": "Methylphenidate hydrochloride extended-release tablets have a duration of action of approximately 8 hours.",
+     "text": "Methylphenidate hydrochloride extended-release tablets have a duration of action of approximately 8 hours.",
      "id": "F5",
-     "second_hand": ""
-    },
-    {
-     "passage": 29,
-     "where": "Working and driving / If you take prescription stimulants, will it show up on a drug test?",
-     "quote": "Most prescription stimulants are in the amphetamine family, so they often show up on amphetamine drug tests.",
-     "text": "Most prescription stimulants are in the amphetamine family, so they often show up on amphetamine drug tests.",
-     "id": "F6",
      "second_hand": ""
     }
    ],
@@ -362,10 +357,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-25",
+     "verified_on": "2026-12-04",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-25"
+      "checked_on": "2026-12-04"
      }
     },
     "volume": "37",
@@ -391,30 +386,101 @@
      "passage": 2,
      "where": "Summary",
      "quote": "Methylphenidate is a short-acting stimulant with a duration of action of 1 to 4 hours and a pharmacokinetic half-life of 2 to 3 hours.",
-     "text": "Methylphenidate is a short-acting stimulant with a duration of action of 1 to 4 hours and a pharmacokinetic half-life of 2 to 3 hours.",
-     "id": "F7",
-     "second_hand": ""
-    },
-    {
-     "passage": 2,
-     "where": "Summary",
-     "quote": "Maximum drug concentration after oral administration occurs at about 2 hours.",
-     "text": "Maximum drug concentration after oral administration occurs at about 2 hours.",
-     "id": "F8",
+     "text": "Methylphenidate is a short-acting stimulant that has a duration of action of 1 to 4 hours and a pharmacokinetic half-life of 2 to 3 hours.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 1,
+     "passage": 2,
      "where": "Summary",
-     "quote": "Although ADHD has been widely studied, the use of methylphenidate in ADHD still poses a number of unresolved questions, including its pharmacodynamic characteristics (drug concentration-effect relationship) and the effect of long term treatment on the patient's psychopathology later in life.",
-     "text": "The use of methylphenidate in ADHD still poses unresolved questions, including its pharmacodynamic characteristics and the effect of long term treatment on the patient's psychopathology later in life.",
+     "quote": "There is marked individual variability in the dose-response relationship for methylphenidate, and therefore dosage must be titrated for optimal effect and avoidance of toxicity in each child.",
+     "text": "There is significant individual variability in how methylphenidate affects people, requiring dosage titration to find the optimal effect and avoid toxicity.",
      "id": "L3",
      "second_hand": ""
     }
    ],
    "tag": "D"
+  },
+  {
+   "read": "summary",
+   "ref": {
+    "id": "sugrue_2014",
+    "type": "article-journal",
+    "title": "Methylphenidate and dexmethylphenidate formulations for children with attention-deficit/hyperactivity disorder",
+    "author": [
+     {
+      "family": "Sugrue",
+      "given": "David"
+     },
+     {
+      "family": "Bogner",
+      "given": "Robin"
+     },
+     {
+      "family": "Ehret",
+      "given": "Megan J."
+     }
+    ],
+    "container-title": "American Journal of Health-System Pharmacy",
+    "issued": {
+     "date-parts": [
+      [
+       2014
+      ]
+     ]
+    },
+    "DOI": "10.2146/ajhp130638",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-04",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-04"
+     }
+    },
+    "volume": "71",
+    "issue": "14",
+    "page": "1163-1170"
+   },
+   "doi": "10.2146/ajhp130638",
+   "title": "Methylphenidate and dexmethylphenidate formulations for children with attention-deficit/hyperactivity disorder",
+   "year": 2014,
+   "journal": "American journal of health-system pharmacy : AJHP : official journal of the American Society of Health-System Pharmacists",
+   "kind": "review",
+   "people": true,
+   "near": 0.64,
+   "money": [],
+   "design": {
+    "passage": 1,
+    "where": "Summary",
+    "quote": "Current literature on the safety and efficacy of various intermediate- and long-acting preparations of methylphenidate and dexmethylphenidate for pediatric attention-deficit/hyperactivity disorder (ADHD) is reviewed.",
+    "text": "review of literature on safety and efficacy"
+   },
+   "findings": [
+    {
+     "passage": 1,
+     "where": "Summary",
+     "quote": "Given the drug's relatively short half-life in pediatric patients (about 2.5 hours)",
+     "text": "Methylphenidate has a half-life of about 2.5 hours in pediatric patients.",
+     "id": "F7",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "Summary",
+     "quote": "Intermediate-acting methylphenidate preparations have effects lasting as long as 8 hours",
+     "text": "Intermediate-acting methylphenidate preparations have effects lasting as long as 8 hours.",
+     "id": "F8",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "E"
   }
  ],
  "parts": [],
@@ -452,6 +518,14 @@
    "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-25",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 1: a second reader did not accept short (The passage does not explicitly state that a drug test can find ritalinic acid in urine.); but (it is about something else than the short answer). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -460,7 +534,7 @@
    "read": "full",
    "kind": "other",
    "at": "10.1016/j.plabm.2021.e00258",
-   "kept": 2,
+   "kept": 3,
    "thrown": []
   },
   {
@@ -468,18 +542,24 @@
    "read": "full",
    "kind": "other",
    "at": "10.1093/jat/bkae097",
-   "kept": 2,
+   "kept": 1,
    "thrown": [
     {
      "kind": "finding",
-     "text": "The median time from ingestion to the last detection in oral fluid was 36 ± 2.5 h for methylphenidate, and was comparable to urine with 41 ± 2.4 h for ritalinic acid.",
-     "quote": "The median time from ingestion to the last detection in oral fluid was ... 36 ± 2.5 h for methylphenidate. This was comparable to urine (... 41 ± 2.4 h for ritalinic acid).",
+     "text": "Methylphenidate was detectable in oral fluid for a median of 36 hours after ingestion.",
+     "quote": "The median time from ingestion to the last detection in oral fluid was 36 ± 2.5 h for methylphenidate",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     },
     {
-     "kind": "limit",
-     "text": "For methylphenidate, most subjects had only one detectable sample per time of day, which precluded reliable statistical testing of a diurnal pattern.",
-     "quote": "For methylphenidate, a similar pattern may be present; however, most subjects had only one detectable sample per time of day, precluding reliable statistical testing of a diurnal pattern.",
+     "kind": "finding",
+     "text": "The half-life of methylphenidate in oral fluid was 4.1 hours and in urine as ritalinic acid was 8.5 hours.",
+     "quote": "The half-lives of methylphenidate in oral fluid and ritalinic acid in urine were 4.1 and 8.5 h, respectively",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "finding",
+     "text": "To detect methylphenidate intake in the last 24 hours, oral fluid cutoffs should not be higher than 0.1 ng/mL.",
+     "quote": "To be able to reliably detect drug intake in the last 24 h, we recommend oral fluid cutoffs not higher than 0.1 ng/mL for methylphenidate",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
@@ -509,21 +589,6 @@
    "thrown": []
   },
   {
-   "title": "Prescription Stimulants",
-   "read": "page",
-   "kind": "official",
-   "at": "https://thelevel.org.nz/drug-information/prescription-stimulants-ritalin",
-   "kept": 2,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "There are many types of prescription stimulants, so this may vary depending on which one you use and how much you use.",
-     "why": "no sentence"
-    }
-   ]
-  },
-  {
    "title": "How and when to take methylphenidate for children Brand names: Ritalin, Concerta, Medikinet, Delmosart, Equasym",
    "read": "page",
    "kind": "official",
@@ -536,7 +601,7 @@
    "read": "page",
    "kind": "official",
    "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=be8580bc-0eb2-4eb6-a4cc-4ebbeb33424d",
-   "kept": 0,
+   "kept": 1,
    "thrown": []
   },
   {
@@ -544,44 +609,135 @@
    "read": "summary",
    "kind": "review",
    "at": "10.2165/00003088-199937060-00002",
-   "kept": 2,
-   "thrown": []
+   "kept": 1,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "It is not known if the individual variability in response to the drug is primarily due to pharmacokinetic or pharmacodynamic factors.",
+     "quote": "It is unclear whether this variability is predominantly pharmacokinetic or pharmacodynamic.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Methylphenidate and dexmethylphenidate formulations for children with attention-deficit/hyperactivity disorder",
    "read": "summary",
    "kind": "review",
    "at": "10.2146/ajhp130638",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Role of dopamine in the therapeutic and reinforcing effects of methylphenidate in humans: results from imaging studies",
-   "read": "summary",
-   "kind": "review",
-   "at": "10.1016/s0924-977x(02)00104-9",
-   "kept": 0,
-   "thrown": []
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Long-acting methylphenidate products have durations of effect of 8-12 hours.",
+     "quote": "Long-acting methylphenidate products ... durations of effect, 8-12 hours",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   }
  ],
- "plan": "the planner gave no plan that could be used: the writer chose the items itself",
+ "plan": {
+  "short": [
+   "F4",
+   "F6"
+  ],
+  "direct": "",
+  "but": [
+   "L2"
+  ],
+  "how": [
+   [
+    "F5"
+   ],
+   [
+    "F6"
+   ],
+   [
+    "F4"
+   ]
+  ],
+  "unanswered": ""
+ },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how2",
+   "text": "Methylphenidate is a short-acting stimulant with a duration of action of 1 to 4 hours.",
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "kimko_1999",
+     "where": "Summary",
+     "quote": "Methylphenidate is a short-acting stimulant with a duration of action of 1 to 4 hours and a pharmacokinetic half-life of 2 to 3 hours.",
+     "sha": "627b1c35fe7a5a6b"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it copies 16 words of its source in a row (“methylphenidate is a short acting stimulant with a …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+  },
+  {
+   "try": 2,
+   "part": "how2",
+   "text": "Methylphenidate is a short-acting stimulant with a duration of action of 1 to 4 hours.",
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "kimko_1999",
+     "where": "Summary",
+     "quote": "Methylphenidate is a short-acting stimulant with a duration of action of 1 to 4 hours and a pharmacokinetic half-life of 2 to 3 hours.",
+     "sha": "627b1c35fe7a5a6b"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it copies 16 words of its source in a row (“methylphenidate is a short acting stimulant with a …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "Methylphenidate is a short-acting stimulant with a duration of action of 1 to 4 hours.",
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "kimko_1999",
+     "where": "Summary",
+     "quote": "Methylphenidate is a short-acting stimulant with a duration of action of 1 to 4 hours and a pharmacokinetic half-life of 2 to 3 hours.",
+     "sha": "627b1c35fe7a5a6b"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 9 words of the short answer (“a duration of action of 1 to 4 hours”): each line of How adds something the short answer does not already say; it copies 16 words of its source in a row (“methylphenidate is a short acting stimulant with a …”): say it in your own plain words; a source"
+  },
+  {
+   "try": 3,
+   "part": "how3",
+   "text": "Methylphenidate was detectable in oral fluid for a median of 36 hours and in urine for 41 hours.",
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "helland_2025",
+     "where": "Results",
+     "quote": "The median Tlast values were 36 h for methylphenidate in oral fluid (cutoff: 0.06 ng/mL) and 41 h for ritalinic acid in urine (cutoff: 500 ng/mL)",
+     "sha": "340d1a7b97bddea9"
+    }
+   ],
+   "by": "the second reader",
+   "said": "Urine detection time refers to ritalinic acid (a metabolite), not methylphenidate itself"
+  }
+ ],
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.767,
-   "but": 0.9842,
-   "how1": 0.8265,
-   "how2": 0.3662,
-   "how3": 0.939
+   "short": 0.0432,
+   "but": 0.9752,
+   "how1": 0.9867,
+   "how3": 0.0334
   },
   "scores_quotes_alone": {
-   "short": 0.4304,
-   "but": 0.9819,
-   "how1": 0.5957,
-   "how2": 0.3992,
-   "how3": 0.7142
+   "short": 0.0808,
+   "but": 0.9666,
+   "how1": 0.805,
+   "how3": 0.6148
   }
  },
  "tries": [
@@ -591,95 +747,65 @@
    "parts": [
     {
      "part": "short",
-     "text": "Methylphenidate can be detected in urine for 48 to 96 hours, in blood for up to 46 hours, in saliva for 20 to 50 hours, and in hair for around 90 days. A drug test can find ritalinic acid in urine.",
+     "text": "Methylphenidate stays in oral fluid for 36 hours and urine for 41 hours. It's a short-acting stimulant with a 2-3 hour half-life.",
      "rests_on": [
       {
-       "label": "F5",
-       "ref": "thelevel_prescription-stimulants-ritalin",
-       "where": "Working and driving / If you take prescription stimulants, will it show up on a drug test?",
-       "quote": "They can be detected in urine for 48-96 hours, in blood for up to 46 hours, in saliva for 20-50 hours , and in hair for around 90 days.",
-       "sha": "6300b0332a0f8e4c"
+       "label": "F4",
+       "ref": "helland_2025",
+       "where": "Results",
+       "quote": "The median Tlast values were 36 h for methylphenidate in oral fluid (cutoff: 0.06 ng/mL) and 41 h for ritalinic acid in urine (cutoff: 500 ng/mL)",
+       "sha": "340d1a7b97bddea9"
       },
       {
-       "label": "F1",
-       "ref": "feng_2021",
-       "where": "Abstract",
-       "quote": "The objective of this work was to study the results of urine drug testing for ritalinic acid (RA), the major urinary metabolite of methylphenidate (MP) (e.g., Ritalin®).",
-       "sha": "8a3d63cbb9581f90"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage does not explicitly state that a drug test can find ritalinic acid in urine."
-    },
-    {
-     "part": "but",
-     "text": "Whether a prescription is known depends on the information provided by the doctor on the testing request.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "feng_2021",
-       "where": "Discussion",
-       "quote": "While knowledge of the presence of a prescription is totally dependent upon information provided by the testing physician on the sample requisition, it would appear that non-prescription use of MP results in lower levels of RA in urine consistent with less frequent dosing than those on chronic prescriptions.",
-       "sha": "10243b4aa27bd865"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer"
-    },
-    {
-     "part": "how1",
-     "text": "The NZ Drug Foundation says these can be detected in urine for 48-96 hours, blood for up to 46 hours, saliva for 20-50 hours, and hair for around 90 days.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "thelevel_prescription-stimulants-ritalin",
-       "where": "Working and driving / If you take prescription stimulants, will it show up on a drug test?",
-       "quote": "They can be detected in urine for 48-96 hours, in blood for up to 46 hours, in saliva for 20-50 hours , and in hair for around 90 days.",
-       "sha": "6300b0332a0f8e4c"
+       "label": "F6",
+       "ref": "kimko_1999",
+       "where": "Summary",
+       "quote": "Methylphenidate is a short-acting stimulant with a duration of action of 1 to 4 hours and a pharmacokinetic half-life of 2 to 3 hours.",
+       "sha": "627b1c35fe7a5a6b"
       }
      ],
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "A study of 10 healthy volunteers found the median time for methylphenidate in oral fluid was 36 hours and for ritalinic acid in urine was 41 hours.",
+     "part": "but",
+     "text": "The study's results may be affected by higher concentrations in morning samples.",
      "rests_on": [
       {
-       "label": "DB",
+       "label": "L2",
        "ref": "helland_2025",
-       "where": "Abstract",
-       "quote": "Healthy volunteers ingested single oral doses of 10 mg dexamphetamine (n = 11), 30 mg lisdexamphetamine (n = 11), or 20 mg methylphenidate (n = 10), after which they collected parallel oral fluid and urine samples every 8 h for 4–6 days.",
-       "sha": "7349d11e1b7cd3c0"
-      },
+       "where": "Discussion",
+       "quote": "The already mentioned phenomenon of higher concentrations in morning samples could thus have inflated their AUC estimations",
+       "sha": "e38516614eab817e"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The sentence overgeneralizes; the passage only notes that higher morning concentrations could have inflated AUC estimates in another study, not that the study's overall results may be affected."
+    },
+    {
+     "part": "how1",
+     "text": "Methylphenidate hydrochloride extended-release tablets have a duration of action of approximately 8 hours.",
+     "rests_on": [
       {
-       "label": "F3",
-       "ref": "helland_2025",
-       "where": "Results",
-       "quote": "The median Tlast values were 36 h for methylphenidate in oral fluid (cutoff: 0.06 ng/mL) and 41 h for ritalinic acid in urine (cutoff: 500 ng/mL).",
-       "sha": "340d1a7b97bddea9"
+       "label": "F5",
+       "ref": "label_methylphenidate-hydrochloride",
+       "where": "Dosage and administration",
+       "quote": "Methylphenidate hydrochloride extended-release tablets have a duration of action of approximately 8 hours.",
+       "sha": "a98484e02c0c9697"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "A study of urine drug testing found that urine tests can examine results for ritalinic acid, the major metabolite of methylphenidate.",
+     "text": "Methylphenidate was detectable in oral fluid for a median of 36 hours and in urine for 41 hours as ritalinic acid.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "feng_2021",
-       "where": "Abstract",
-       "quote": "The objective of this work was to study the results of urine drug testing for ritalinic acid (RA), the major urinary metabolite of methylphenidate (MP) (e.g., Ritalin®).",
-       "sha": "8a3d63cbb9581f90"
-      },
-      {
-       "label": "F1",
-       "ref": "feng_2021",
-       "where": "Abstract",
-       "quote": "The objective of this work was to study the results of urine drug testing for ritalinic acid (RA), the major urinary metabolite of methylphenidate (MP) (e.g., Ritalin®).",
-       "sha": "8a3d63cbb9581f90"
+       "label": "F4",
+       "ref": "helland_2025",
+       "where": "Results",
+       "quote": "The median Tlast values were 36 h for methylphenidate in oral fluid (cutoff: 0.06 ng/mL) and 41 h for ritalinic acid in urine (cutoff: 500 ng/mL)",
+       "sha": "340d1a7b97bddea9"
       }
      ],
      "ok": true
@@ -688,104 +814,71 @@
   },
   {
    "try": 2,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Methylphenidate can be detected in urine, saliva, blood, and hair. A 2025 study of 10 healthy volunteers found the median time for methylphenidate in oral fluid was 36 hours and ritalinic acid in urine was 41 hours.",
+     "text": "Methylphenidate stays in the body for 36 hours in oral fluid and 41 hours in urine. It can be found by a drug test.",
      "rests_on": [
       {
-       "label": "F3",
+       "label": "F4",
        "ref": "helland_2025",
        "where": "Results",
-       "quote": "The median Tlast values were 36 h for methylphenidate in oral fluid (cutoff: 0.06 ng/mL) and 41 h for ritalinic acid in urine (cutoff: 500 ng/mL).",
+       "quote": "The median Tlast values were 36 h for methylphenidate in oral fluid (cutoff: 0.06 ng/mL) and 41 h for ritalinic acid in urine (cutoff: 500 ng/mL)",
        "sha": "340d1a7b97bddea9"
       },
       {
-       "label": "F5",
-       "ref": "thelevel_prescription-stimulants-ritalin",
-       "where": "Working and driving / If you take prescription stimulants, will it show up on a drug test?",
-       "quote": "They can be detected in urine for 48-96 hours, in blood for up to 46 hours, in saliva for 20-50 hours , and in hair for around 90 days.",
-       "sha": "6300b0332a0f8e4c"
-      },
-      {
-       "label": "DB",
-       "ref": "helland_2025",
-       "where": "Abstract",
-       "quote": "Healthy volunteers ingested single oral doses of 10 mg dexamphetamine (n = 11), 30 mg lisdexamphetamine (n = 11), or 20 mg methylphenidate (n = 10), after which they collected parallel oral fluid and urine samples every 8 h for 4–6 days.",
-       "sha": "7349d11e1b7cd3c0"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "The 2025 study may have underestimated the true amount because concentration measurements did not start until 8 hours after intake.",
-     "rests_on": [
-      {
-       "label": "L2",
-       "ref": "helland_2025",
-       "where": "Discussion",
-       "quote": "Since we did not start the concentration measurements until 8 h after intake, the log-linear extrapolation to may have underestimated the true AUC.",
-       "sha": "e38516614eab817e"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: the source says “up to 8”: that is the most it found, not the size. Say “up to” or “as much as”, as the source does"
-    },
-    {
-     "part": "how1",
-     "text": "The summary of a 1999 review says methylphenidate is a short-acting stimulant with a half-life of 2 to 3 hours.",
-     "rests_on": [
-      {
-       "label": "F7",
+       "label": "F6",
        "ref": "kimko_1999",
        "where": "Summary",
        "quote": "Methylphenidate is a short-acting stimulant with a duration of action of 1 to 4 hours and a pharmacokinetic half-life of 2 to 3 hours.",
        "sha": "627b1c35fe7a5a6b"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage reports median Tlast values of 36 h (oral fluid) and 41 h (urine), not that methylphenidate universally stays that long; the sentence turns a specific statistic into a general fact."
     },
     {
-     "part": "how2",
-     "text": "A 2025 study of 10 healthy volunteers found the median time for methylphenidate in oral fluid was 36 hours and ritalinic acid in urine was 41 hours.",
+     "part": "but",
+     "text": "The study's results may be affected by higher concentrations in morning samples.",
      "rests_on": [
       {
-       "label": "F3",
+       "label": "L2",
        "ref": "helland_2025",
-       "where": "Results",
-       "quote": "The median Tlast values were 36 h for methylphenidate in oral fluid (cutoff: 0.06 ng/mL) and 41 h for ritalinic acid in urine (cutoff: 500 ng/mL).",
-       "sha": "340d1a7b97bddea9"
-      },
+       "where": "Discussion",
+       "quote": "The already mentioned phenomenon of higher concentrations in morning samples could thus have inflated their AUC estimations",
+       "sha": "e38516614eab817e"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage attributes the possible effect of higher morning concentrations to other studies' AUC estimates, not to \"the study's results\" as stated."
+    },
+    {
+     "part": "how1",
+     "text": "Methylphenidate hydrochloride extended-release tablets have a duration of action of approximately 8 hours.",
+     "rests_on": [
       {
-       "label": "F4",
-       "ref": "helland_2025",
-       "where": "Results",
-       "quote": "Half-lives of methylphenidate in oral fluid and ritalinic acid in urine were 4.1 and 8.5 h, respectively.",
-       "sha": "340d1a7b97bddea9"
-      },
-      {
-       "label": "DB",
-       "ref": "helland_2025",
-       "where": "Abstract",
-       "quote": "Healthy volunteers ingested single oral doses of 10 mg dexamphetamine (n = 11), 30 mg lisdexamphetamine (n = 11), or 20 mg methylphenidate (n = 10), after which they collected parallel oral fluid and urine samples every 8 h for 4–6 days.",
-       "sha": "7349d11e1b7cd3c0"
+       "label": "F5",
+       "ref": "label_methylphenidate-hydrochloride",
+       "where": "Dosage and administration",
+       "quote": "Methylphenidate hydrochloride extended-release tablets have a duration of action of approximately 8 hours.",
+       "sha": "a98484e02c0c9697"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "The NZ Drug Foundation says they can be detected in urine for 48-96 hours, blood for up to 46 hours, saliva for 20-50 hours, and hair for around 90 days.",
+     "text": "Methylphenidate was detectable in oral fluid for a median of 36 hours and in urine for 41 hours as ritalinic acid.",
      "rests_on": [
       {
-       "label": "F5",
-       "ref": "thelevel_prescription-stimulants-ritalin",
-       "where": "Working and driving / If you take prescription stimulants, will it show up on a drug test?",
-       "quote": "They can be detected in urine for 48-96 hours, in blood for up to 46 hours, in saliva for 20-50 hours , and in hair for around 90 days.",
-       "sha": "6300b0332a0f8e4c"
+       "label": "F4",
+       "ref": "helland_2025",
+       "where": "Results",
+       "quote": "The median Tlast values were 36 h for methylphenidate in oral fluid (cutoff: 0.06 ng/mL) and 41 h for ritalinic acid in urine (cutoff: 500 ng/mL)",
+       "sha": "340d1a7b97bddea9"
       }
      ],
      "ok": true
@@ -794,100 +887,76 @@
   },
   {
    "try": 3,
-   "why": "a rule was broken: written again",
+   "why": "the last draft: no answer",
    "parts": [
     {
      "part": "short",
-     "text": "Methylphenidate can be detected in urine for 48 to 96 hours, in blood for up to 46 hours, in saliva for 20 to 50 hours, and in hair for around 90 days.",
+     "text": "Methylphenidate stays in oral fluid for 36 hours and urine for 41 hours. It has a duration of action of 1 to 4 hours.",
      "rests_on": [
       {
-       "label": "F5",
-       "ref": "thelevel_prescription-stimulants-ritalin",
-       "where": "Working and driving / If you take prescription stimulants, will it show up on a drug test?",
-       "quote": "They can be detected in urine for 48-96 hours, in blood for up to 46 hours, in saliva for 20-50 hours , and in hair for around 90 days.",
-       "sha": "6300b0332a0f8e4c"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "A 2025 study of 10 healthy volunteers may have underestimated the true amount because measurements did not start until 8 hours after intake.",
-     "rests_on": [
-      {
-       "label": "L2",
-       "ref": "helland_2025",
-       "where": "Discussion",
-       "quote": "Since we did not start the concentration measurements until 8 h after intake, the log-linear extrapolation to may have underestimated the true AUC.",
-       "sha": "e38516614eab817e"
-      },
-      {
-       "label": "DB",
-       "ref": "helland_2025",
-       "where": "Abstract",
-       "quote": "Healthy volunteers ingested single oral doses of 10 mg dexamphetamine (n = 11), 30 mg lisdexamphetamine (n = 11), or 20 mg methylphenidate (n = 10), after which they collected parallel oral fluid and urine samples every 8 h for 4–6 days.",
-       "sha": "7349d11e1b7cd3c0"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: the source says “up to 8”: that is the most it found, not the size. Say “up to” or “as much as”, as the source does"
-    },
-    {
-     "part": "how1",
-     "text": "The NZ Drug Foundation says these can be detected in urine for 48-96 hours, blood for up to 46 hours, saliva for 20-50 hours, and hair for around 90 days.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "thelevel_prescription-stimulants-ritalin",
-       "where": "Working and driving / If you take prescription stimulants, will it show up on a drug test?",
-       "quote": "They can be detected in urine for 48-96 hours, in blood for up to 46 hours, in saliva for 20-50 hours , and in hair for around 90 days.",
-       "sha": "6300b0332a0f8e4c"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "A 2025 study of 10 healthy volunteers found a median of 41 hours for ritalinic acid in urine and 36 hours for methylphenidate in oral fluid.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "helland_2025",
-       "where": "Abstract",
-       "quote": "Healthy volunteers ingested single oral doses of 10 mg dexamphetamine (n = 11), 30 mg lisdexamphetamine (n = 11), or 20 mg methylphenidate (n = 10), after which they collected parallel oral fluid and urine samples every 8 h for 4–6 days.",
-       "sha": "7349d11e1b7cd3c0"
-      },
-      {
-       "label": "F3",
+       "label": "F4",
        "ref": "helland_2025",
        "where": "Results",
-       "quote": "The median Tlast values were 36 h for methylphenidate in oral fluid (cutoff: 0.06 ng/mL) and 41 h for ritalinic acid in urine (cutoff: 500 ng/mL).",
+       "quote": "The median Tlast values were 36 h for methylphenidate in oral fluid (cutoff: 0.06 ng/mL) and 41 h for ritalinic acid in urine (cutoff: 500 ng/mL)",
        "sha": "340d1a7b97bddea9"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "The summary of a 1999 review says methylphenidate is a short-acting stimulant with a half-life of 2 to 3 hours.",
-     "rests_on": [
-      {
-       "label": "DD",
-       "ref": "kimko_1999",
-       "where": "Summary",
-       "quote": "The objective of this review is to provide an analysis of the pharmacokinetic-pharmacodynamic properties and therapeutic effectiveness of methylphenidate that may help to answer some of these questions.",
-       "sha": "c5aad18a09d0e1fc"
       },
       {
-       "label": "F7",
+       "label": "F6",
        "ref": "kimko_1999",
        "where": "Summary",
        "quote": "Methylphenidate is a short-acting stimulant with a duration of action of 1 to 4 hours and a pharmacokinetic half-life of 2 to 3 hours.",
        "sha": "627b1c35fe7a5a6b"
       }
      ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Urine detection time refers to ritalinic acid (a metabolite), not methylphenidate itself"
+    },
+    {
+     "part": "but",
+     "text": "The study's results may be affected by higher concentrations in morning samples.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "helland_2025",
+       "where": "Discussion",
+       "quote": "The already mentioned phenomenon of higher concentrations in morning samples could thus have inflated their AUC estimations",
+       "sha": "e38516614eab817e"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (Sentence 1 provides detection times and duration of action, directly answering the question about how long methylphenidate stays in the body and drug test detection. Sentence 2 discusses a methodological limitation unrelated to the detectio)"
+    },
+    {
+     "part": "how1",
+     "text": "Methylphenidate hydrochloride extended-release tablets have a duration of action of approximately 8 hours.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "label_methylphenidate-hydrochloride",
+       "where": "Dosage and administration",
+       "quote": "Methylphenidate hydrochloride extended-release tablets have a duration of action of approximately 8 hours.",
+       "sha": "a98484e02c0c9697"
+      }
+     ],
      "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Methylphenidate was detectable in oral fluid for a median of 36 hours and in urine for 41 hours.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "helland_2025",
+       "where": "Results",
+       "quote": "The median Tlast values were 36 h for methylphenidate in oral fluid (cutoff: 0.06 ng/mL) and 41 h for ritalinic acid in urine (cutoff: 500 ng/mL)",
+       "sha": "340d1a7b97bddea9"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Urine detection time refers to ritalinic acid (a metabolite), not methylphenidate itself"
     }
    ]
   }
