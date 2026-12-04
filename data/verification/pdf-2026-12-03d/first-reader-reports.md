@@ -22,3 +22,17 @@
   shares; by people, at least 63% recalled fear, 52% the experience of their own death, 48% feeling dead or dying, 40% panic. "Low potential
   for addiction" rests on single unvalidated items (39% re-dosed at least sometimes, 8% reported craving). Online-first PDF: anchors cite
   "PDF p. N". Companion: Sklerov et al. (2005), the fatal poisoning it cites.
+
+## Reader 865 (4 December): `sc_hashibe_2006`, `sc_humphreys_2013`
+
+- Hashibe 2006 (cannabis and lung or upper airway cancers; case-control, Los Angeles; risk of bias high): only 39% of eligible people with
+  lung cancer were interviewed (a quarter had died first). At 60 or more joint-years the lung-cancer odds were 2.2 (1.3 to 3.7) adjusted for
+  age and sex, and 0.62 (0.32 to 1.2) once tobacco was added; the never-smokers' analysis had 9 lung-cancer cases, so heavy use without
+  tobacco was never tested. The authors allow up to a 50 to 100% higher risk and put the below-1 odds ratios down to selection bias, not
+  protection. For the Section 7 cancer answer (held for the senior author): this paper replaces Tashkin's second-hand figures.
+- Humphreys 2013 (ADHD stimulant treatment and later substance use; meta-analysis, AMSTAR 2 critically low): "neither protects nor increases
+  the risk" rests on unadjusted observational odds ratios of 0.80 to 2.21, every interval including 1, with no appraisal of bias; the
+  Discussion says treated children may have been those at higher risk, which could hide a protective effect; the medication named is
+  methylphenidate, no amphetamine study. Misreports: 2,565 participants against 2,618 in the table; P = .52 should be about .20; cite the
+  printed random-effects figures, not the forest-plot diamonds. Companions on the list: Quinn et al. (2017), Chang et al. (2014),
+  Ghasemiesfe et al. (2019).
