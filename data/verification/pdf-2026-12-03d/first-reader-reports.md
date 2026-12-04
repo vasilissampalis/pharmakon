@@ -60,3 +60,19 @@ For the myths "an overdose is just too strong a dose" and "a drug death is one d
 - Companion on his list, not yet saved, the one study that compares the dead with living people who use heroin: Darke, S., Sunjic, S.,
   Zador, D., & Prolov, T. (1997). A comparison of blood toxicology of heroin-related deaths and current heroin users in Sydney, Australia.
   Drug and Alcohol Dependence, 47(1), 45-53. https://doi.org/10.1016/s0376-8716(97)00070-7
+
+## Reader 892 (4 December): `sc_mccabe_2008`, `sc_farah_2013`, `sc_racine_2005`, `sc_button_2013`
+
+For the myth "the colourful brain scans prove drugs damage the brain". The reader's verdict, which the answer must follow: the "brain
+pictures fool readers" effect did NOT replicate; what stands is that imaging studies are small and underpowered and that news coverage is
+uncritical.
+
+- McCabe 2008 (three experiments, students; RoB 2 some concerns): ratings of the reasoning rose only 0.12 to 0.26 points on a 1 to 4 scale
+  with a brain image; the means appear only as bars on an axis starting at 2.50; the image-against-map comparison is p about .067 two-tailed.
+- Farah 2013 (the authors' own re-examination; narrative, high, no search): larger replications (about 2,000 and 988 people) found little or
+  no effect; second-hand, two then unpublished, no figures given. Not on file: Michael et al. (2012), Hook and Farah (2012).
+- Racine 2005 (132 news articles on fMRI, 1991 to 2004; JBI moderate): 67% never explained fMRI's limits, 79% were optimistic, 5% critical.
+  "Neuro-realism" is shown by examples and never counted: there is no figure for how often scans were presented as proof.
+- Button 2013 (730 studies in 49 meta-analyses; JBI moderate): median statistical power 21%, and 8% in brain-volume MRI studies; 349
+  significant results where 254 were expected. No drug studies included; the predictive-value figures and the 25 to 50% inflation are model
+  outputs, not measurements. P. 371 swaps two effect sizes (Table 2 is right). Its erratum (10.1038/nrn3502) is not on file.
