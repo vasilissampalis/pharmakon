@@ -15,39 +15,44 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-02",
+  "on": "2026-12-04",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "groq:openai/gpt-oss-120b",
-   "planner": "gemini:gemma-4-31b-it",
+   "reader": "gemini:gemini-3.1-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "@cf/openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
    "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3-flash-preview",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "also2_else": "gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemini-3.5-flash-lite"
   },
-  "run": "46971761914",
+  "run": "47311690823",
   "read_by": {
-   "gemini-3.1-flash-lite": 5,
+   "gemini-3.1-flash-lite": 4,
    "gpt-oss-20b": 1
   },
-  "read_seconds": 26,
+  "read_seconds": 27,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
-  "neurons": 0.0,
-  "seconds": 306
+  "neurons": 192.5,
+  "seconds": 93
  },
  "status": "none",
- "why": "no draft passed: the form was wrong: no JSON",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept but (Sentence asserts definitively that sleep is less deep and cites \"brain scans,\" while the passage only suggests it \"could mean\" less deep based on EEG power and does not mention brain scans.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "read": "7 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 10 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "reader": "gemini-3.5-flash-lite could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
+  "read": "5 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8864) try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9140)"
+  "rules": "broken at try 3: short: a word a 14-year-old would not know (“agonist”): say it in everyday words, or explain it in brackets right after it; how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how3: a word a 14-year-old would not know (“efficacy”): say it in everyday words, or explain it in brackets right after it; how4: a word a 14-year-old would not know (“agonist”): say it in everyday words, or explain it in brackets right after it",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.55, but 0.15, how1 0.96, how2 0.85, how3 0.04, how4 0.71",
+  "check": "not accepted at try 2: a second reader did not accept but (Sentence asserts definitively that sleep is less deep and cites \"brain scans,\" while the passage only suggests it \"could mean\" less deep based on EEG power and does not mention brain scans.). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
  },
  "sources": [
   {
@@ -84,10 +89,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-02",
+     "verified_on": "2026-12-04",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-02"
+      "checked_on": "2026-12-04"
      }
     },
     "volume": "12",
@@ -109,33 +114,33 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "Here we review how these two different classes of sedatives, zolpidem and dexmedetomideine, can selectively interact with some nodal points of the circuitry that promote wakefulness allowing the transition to NREM sleep.",
-    "text": "A review of how sedative drugs interact with circuitry to promote sleep."
+    "quote": "Sedatives target just a handful of receptors and ion channels. But we have no satisfying explanation for how activating these receptors produces sedation.",
+    "text": "Review article summarizing how sedatives target histamine and noradrenergic systems to induce sleep"
    },
    "findings": [
     {
-     "passage": 31,
-     "where": "GABAA Receptor Positive Allosteric Modulators—Zolpidem, the Most Commonly Used Sleeping Medication",
-     "quote": "Zolpidem prolongs the duration of inhibitory postsynaptic currents by about 50%",
-     "text": "Zolpidem prolongs the duration of inhibitory postsynaptic currents by about 50%.",
+     "passage": 35,
+     "where": "Zolpidem and the Suppression of the Wake-Promoting Histamine System",
+     "quote": "Another feature of this zolpidem-induced NREM sleep by selectively increasing the inhibition of histamine neurons, is that its EEG power is the same as that of natural NREM sleep",
+     "text": "When zolpidem selectively inhibits histamine neurons, the resulting NREM sleep shows EEG power comparable to natural NREM sleep.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 52,
-     "where": "Conclusion and Major GAPS in Knowledge",
-     "quote": "fairly natural NREM-like sleep in the case of zolpidem selectively promoting GABAergic drive onto histamine neurons",
-     "text": "Zolpidem produces fairly natural NREM-like sleep by selectively promoting GABAergic drive onto histamine neurons.",
+     "passage": 31,
+     "where": "GABAA Receptor Positive Allosteric Modulators—Zolpidem, the Most Commonly Used Sleeping Medication",
+     "quote": "Zolpidem increases GABA’s efficacy at the receptor. Thus, for zolpidem to work, ongoing GABAergic transmission is required. The action of zolpidem is quite subtle in boosting this ongoing transmission. Zolpidem prolongs the duration of inhibitory postsynaptic currents by about 50%",
+     "text": "Zolpidem prolongs inhibitory postsynaptic currents by ~50%, enhancing GABA efficacy and requiring ongoing GABAergic transmission.",
      "id": "F2",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 33,
+     "passage": 35,
      "where": "Zolpidem and the Suppression of the Wake-Promoting Histamine System",
-     "quote": "It might be thought that zolpidem acts all over the brain to induce NREM sleep, with IPSCs at many types of synapses throughout the brain summating to induce a non-specific state of sedation. However, this is not necessarily the case.",
-     "text": "It is not necessarily the case that zolpidem acts all over the brain to induce NREM sleep through non-specific sedation.",
+     "quote": "In contrast, the NREM sleep evoked by zolpidem when zolpidem can act on receptors throughout the brain has lower power than natural NREM sleep in the range above 5 Hz, and is higher in the 20 Hz range",
+     "text": "When zolpidem acts broadly across the brain, the induced NREM sleep is less deep than natural NREM, as indicated by altered EEG power.",
      "id": "L1",
      "second_hand": ""
     }
@@ -145,104 +150,119 @@
   {
    "read": "full",
    "ref": {
-    "id": "daniele_2016",
+    "id": "tavares_2021",
     "type": "article-journal",
-    "title": "Can a positive allosteric modulation of GABAergic receptors improve motor symptoms in patients with parkinson’s disease? The potential role of zolpidem in the treatment of parkinson’s disease",
+    "title": "Cognitive and balance dysfunctions due to the use of zolpidem in the elderly: A systematic review",
     "author": [
      {
-      "family": "Daniele",
-      "given": "Antonio"
+      "family": "Tavares",
+      "given": "Guilherme"
      },
      {
-      "family": "Panza",
-      "given": "Francesco"
+      "family": "Kelmann",
+      "given": "Gizela"
      },
      {
-      "family": "Greco",
-      "given": "Antonio"
+      "family": "Tustumi",
+      "given": "Francisco"
      },
      {
-      "family": "Logroscino",
-      "given": "Giancarlo"
+      "family": "Tundisi",
+      "given": "Catherine Nardini"
      },
      {
-      "family": "Seripa",
-      "given": "Davide"
+      "family": "Silveira",
+      "given": "Bárbara Regina Bruço"
+     },
+     {
+      "family": "Barbosa",
+      "given": "Bruno Maximiliano Augusto Colombo"
+     },
+     {
+      "family": "Winther",
+      "given": "Diana Bragança"
+     },
+     {
+      "family": "Boutros",
+      "given": "Eduarda Conte"
+     },
+     {
+      "family": "Villar",
+      "given": "Gabriel dos Santos"
+     },
+     {
+      "family": "Brunocilla",
+      "given": "Giovanna"
+     },
+     {
+      "family": "Lourenção",
+      "given": "Gustavo Rodrigues Caldas"
+     },
+     {
+      "family": "Ferreira",
+      "given": "Jiulia Giovanna Aranha"
+     },
+     {
+      "family": "Bernardo",
+      "given": "Wanderley Marques"
      }
     ],
-    "container-title": "Parkinson's Disease",
+    "container-title": "Dementia & Neuropsychologia",
     "issued": {
      "date-parts": [
       [
-       2016
+       2021
       ]
      ]
     },
-    "DOI": "10.1155/2016/2531812",
+    "DOI": "10.1590/1980-57642021dn15-030013",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-02",
+     "verified_on": "2026-12-04",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-02"
+      "checked_on": "2026-12-04"
      }
     },
-    "volume": "2016",
-    "page": "1-14",
-    "PMCID": "PMC4886078"
+    "volume": "15",
+    "issue": "3",
+    "page": "396-404",
+    "PMCID": "PMC8485645"
    },
-   "doi": "10.1155/2016/2531812",
-   "pmcid": "PMC4886078",
-   "title": "Can a Positive Allosteric Modulation of GABAergic Receptors Improve Motor Symptoms in Patients with Parkinson's Disease? The Potential Role of Zolpidem in the Treatment of Parkinson's Disease",
-   "year": 2016,
-   "journal": "Parkinson's disease",
+   "doi": "10.1590/1980-57642021dn15-030013",
+   "pmcid": "PMC8485645",
+   "title": "Cognitive and balance dysfunctions due to the use of zolpidem in the elderly: a systematic review",
+   "year": 2021,
+   "journal": "Dementia & neuropsychologia",
    "kind": "review",
    "people": true,
-   "near": 0.668,
-   "money": [
-    "The authors declare that they have no competing interests."
-   ],
+   "near": 0.691,
+   "money": [],
    "design": {
-    "passage": 1,
+    "passage": 2,
     "where": "Abstract",
-    "quote": "At present, patients with advanced Parkinson's disease (PD) are unsatisfactorily controlled by currently used anti-Parkinsonian dopaminergic drugs. Various studies suggest that therapeutic strategies based on nondopaminergic drugs might be helpful in PD.",
-    "text": "A review of the potential role of zolpidem in treating Parkinson's disease motor symptoms."
+    "quote": "This study aims to analyze the acute effect of zolpidem on cognitive and balance dysfunctions in the elderly population.",
+    "text": "A systematic review analyzing the acute effect of zolpidem on cognitive and balance dysfunctions in the elderly population."
    },
    "findings": [
     {
      "passage": 7,
-     "where": "2. Potential Beneficial Effects of Zolpidem, a Positive Allosteric Modulator of GABAA Receptors, on the Motor Symptoms of PD",
-     "quote": "Both zolpidem and benzodiazepines (BZ) exert their pharmacological effects by facilitating GABAergic neurotransmission through a positive allosteric modulation of GABAA receptors.",
-     "text": "Zolpidem and benzodiazepines facilitate GABAergic neurotransmission by acting as positive allosteric modulators of GABAA receptors.",
+     "where": "INTRODUCTION",
+     "quote": "Zolpidem is one of the most internationally prescribed hypnotic (non-benzodiazepine) agents, a derivative of imidazopyridine, and has a small action as an agonist at GABA-A receptors for treatment.",
+     "text": "Zolpidem is a derivative of imidazopyridine that acts as an agonist at GABA-A receptors.",
      "id": "F3",
-     "second_hand": ""
-    },
-    {
-     "passage": 7,
-     "where": "2. Potential Beneficial Effects of Zolpidem, a Positive Allosteric Modulator of GABAA Receptors, on the Motor Symptoms of PD",
-     "quote": "Unlike BZ, zolpidem is an agonist with high affinity only for GABAA receptors containing the α-1 subunit.",
-     "text": "Zolpidem is an agonist that has high affinity only for GABAA receptors that contain the α-1 subunit.",
-     "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 22,
-     "where": "3. Possible Mechanisms Underlying the Potential Beneficial Effects of Zolpidem on Parkinsonian Motor Symptoms",
-     "quote": "In in vitro slices of the SNr, superfusion of zolpidem at 100 nM/L induced a GABAergic inhibition of the SNr by activating postsynaptic GABAA receptors and prolonged the duration of inhibitory postsynaptic currents recorded from neurons of SNr.",
-     "text": "In laboratory slices of the SNr from rats, zolpidem at 100 nM/L inhibited the SNr by activating postsynaptic GABAA receptors and prolonged the duration of inhibitory postsynaptic currents.",
-     "id": "F5",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 42,
-     "where": "5. Potential Beneficial Effects of Zolpidem, Possibly through a Positive Allosteric Modulation of GABAA Receptors Containing the α1 Subunit, in Neurological Disorders other than PD",
-     "quote": "As to the mechanisms underlying the clinical improvement observed after the administration of zolpidem in various neurological disorders other than movement disorders (including Parkinson's disease and Parkinsonian syndromes), although such mechanisms are still unclear",
-     "text": "The mechanisms behind the clinical improvement seen after taking zolpidem for various neurological disorders are still unclear.",
+     "passage": 33,
+     "where": "DISCUSSION",
+     "quote": "However, recent randomized controlled trials evidenced a cognitive impairment relating to zolpidem in non-elderly.",
+     "text": "Recent randomized controlled trials have shown cognitive impairment related to zolpidem in non-elderly individuals.",
      "id": "L2",
      "second_hand": ""
     }
@@ -275,14 +295,14 @@
       [
        2026,
        12,
-       2
+       4
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-02"
+     "verified_on": "2026-12-04"
     }
    },
    "title": "Zopiclone",
@@ -303,7 +323,7 @@
      "where": "What zopiclone is for",
      "quote": "These are a kind of medicine called a hypnotic, which affect a calming chemical in your brain.",
      "text": "Zopiclone is a hypnotic medicine that works by affecting a calming chemical in the brain.",
-     "id": "F6",
+     "id": "F4",
      "second_hand": ""
     }
    ],
@@ -335,14 +355,14 @@
       [
        2026,
        12,
-       2
+       4
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-02"
+     "verified_on": "2026-12-04"
     },
     "publisher": "GOV.UK"
    },
@@ -364,7 +384,7 @@
      "where": "10.5 Pharmacological interventions for preventing relapse and promoting abstinence / 10.5.5 Drugs that should not be used for relapse prevention / Benzodiazepines and z-drugs",
      "quote": "z-drugs (sleeping tablets with effects similar to benzodiazepines, such as zopiclone or zolpidem)",
      "text": "Zopiclone and zolpidem are sleeping tablets that have effects similar to benzodiazepines.",
-     "id": "F7",
+     "id": "F5",
      "second_hand": ""
     }
    ],
@@ -374,7 +394,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "the specific molecular mechanism of zopiclone",
+ "missing": "specific GABA‑A subunit selectivity and detailed downstream pathways",
  "wanted": [
   {
    "doi": "10.2165/00003495-199040020-00008",
@@ -407,6 +427,14 @@
    "why": "no source that can be read gave a finding for this question (4 source(s) could not be fetched just now, 4 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-02",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: the form was wrong: no JSON",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -419,20 +447,14 @@
    "thrown": [
     {
      "kind": "finding",
-     "text": "Zolpidem is a positive allosteric modulator at GABAA receptors, which are GABA-gated chloride channels, but it works on a more limited range of GABAA receptor subtypes than benzodiazepines.",
-     "quote": "Zolpidem is a positive allosteric modulator at GABAA receptors, which are GABA-gated chloride channels, but unlike benzodiazepines it works on a more limited range of GABAA receptor subtypes",
+     "text": "Zolpidem selectively enhances GABAergic transmission at α1βγ2, α2βγ2 and α3βγ2 GABAA receptors, with the strongest effect on α1βγ2 subtypes.",
+     "quote": "Zolpidem is a positive allosteric modulator at GABAA receptors, which are GABA-gated chloride channels, but unlike benzodiazepines it works on a more limited range of GABAA receptor subtypes, namely α",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     },
     {
      "kind": "finding",
-     "text": "Zolpidem requires GABA to be bound at the receptor and increases GABA's efficacy at the receptor.",
-     "quote": "Zolpidem does not gate the receptor alone, but requires GABA to be also bound at the receptor. Zolpidem increases GABA’s efficacy at the receptor.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "limit",
-     "text": "Little is known about how the homeostatic drive to sleep works at the circuit level.",
-     "quote": "We are far from a consensus about what makes us fall asleep. The homeostatic drive to sleep is expressed as changed neuronal activity, but little is known about how the drive works at the circuit leve",
+     "text": "Zolpidem’s sedative effect is largely due to increased inhibition of histamine neurons, a key arousal-promoting hub.",
+     "quote": "The GABAA receptors that are enhanced by zolpidem are expressed widely in the brain... However, this is not necessarily the case. A drug that can inhibit the hub-like arousal promoting neurons will be",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
@@ -442,59 +464,15 @@
    "read": "full",
    "kind": "review",
    "at": "10.1590/1980-57642021dn15-030013",
-   "kept": 0,
+   "kept": 1,
    "thrown": [
     {
-     "kind": "finding",
-     "text": "In the elderly, zolpidem at 5, 6.25, 10, and 12.5 mg does not significantly affect short‑term memory compared with placebo.",
-     "quote": "The obtained data showed no statistically significant difference between zolpidem (5, 6.25, 10, and 12.5 mg) and placebo in relation to short-term memory.",
-     "why": "it holds an amount or a time between uses"
-    },
-    {
-     "kind": "finding",
-     "text": "In the elderly, zolpidem at 5, 6.25, and 12.5 mg does not significantly affect long‑term memory compared with placebo.",
-     "quote": "The obtained results demonstrated no statistically significant difference between zolpidem (5, 6.25, and 12.5 mg) and placebo in relation to long-term memory.",
-     "why": "it holds an amount or a time between uses"
-    },
-    {
-     "kind": "finding",
-     "text": "In the elderly, zolpidem at 5, 6.25, 10, and 12.5 mg does not significantly affect psychomotricity compared with placebo.",
-     "quote": "The obtained data demonstrated no statistically significant difference between zolpidem (5, 6.25, 10, and 12.5 mg) and placebo in relation to psychomotricity.",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "finding",
-     "text": "In the elderly, zolpidem at 6.25 and 12.5 mg does not significantly affect processing, attention, or concentration compared with placebo.",
-     "quote": "The obtained results showed no statistically significant difference between zolpidem (6.25 and 12.5 mg) and placebo in relation to processing, attention, and concentration.",
-     "why": "it holds an amount or a time between uses"
-    },
-    {
-     "kind": "finding",
-     "text": "In the elderly, zolpidem at 5 and 10 mg is associated with significant balance dysfunctions compared with placebo.",
-     "quote": "The comparison between zolpidem (5 and 10 mg) and placebo showed that most articles present a statistically significant difference in favor of placebo, demonstrating that this drug produces relevant b",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
      "kind": "limit",
-     "text": "The findings apply only to the elderly; cognitive effects in younger adults remain uncertain.",
-     "quote": "This study showed no evidence in the scientific literature supporting any cognitive dysfunctions due to the use of zolpidem in the elderly population. However, recent randomized controlled trials evid",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "The evidence for balance dysfunctions is based on a limited number of studies and may not generalize to all elderly users.",
-     "quote": "most articles present a statistically significant difference in favor of placebo, demonstrating that this drug produces relevant balance dysfunctions.",
-     "why": "the sentence is not carried by its quote and passage"
+     "text": "Studies comparing zolpidem at 5 and 10 mg doses to a placebo indicate that the drug causes relevant balance dysfunctions.",
+     "quote": "However, related to balance dysfunctions, the comparison between zolpidem (5 and 10 mg) and placebo showed that most articles present a statistically significant difference in favor of placebo, demons",
+     "why": "it holds an amount or a time between uses"
     }
    ]
-  },
-  {
-   "title": "Can a Positive Allosteric Modulation of GABAergic Receptors Improve Motor Symptoms in Patients with Parkinson's Disease? The Potential Role of Zolpidem in the Treatment of Parkinson's Disease",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1155/2016/2531812",
-   "kept": 3,
-   "thrown": []
   },
   {
    "title": "Zolpidem",
@@ -524,9 +502,7 @@
  "plan": {
   "short": [
    "F3",
-   "F6",
-   "F7",
-   "F4"
+   "F5"
   ],
   "direct": "",
   "but": [
@@ -534,25 +510,405 @@
   ],
   "how": [
    [
-    "F7"
+    "F5"
    ],
    [
-    "F6"
-   ],
-   [
-    "DB",
-    "F3",
     "F4"
    ],
    [
     "DA",
-    "F1",
     "F2"
+   ],
+   [
+    "DB",
+    "F3"
    ]
   ],
-  "unanswered": "the specific molecular mechanism of zopiclone"
+  "unanswered": "specific GABA‑A subunit selectivity and detailed downstream pathways"
  },
- "soft": "the writer's reply was not in the form asked for",
+ "tries": [
+  {
+   "try": 1,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Zolpidem and zopiclone are sleeping tablets with effects similar to benzodiazepines. Zolpidem acts as an agonist at GABA-A receptors.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "tavares_2021",
+       "where": "INTRODUCTION",
+       "quote": "Zolpidem is one of the most internationally prescribed hypnotic (non-benzodiazepine) agents, a derivative of imidazopyridine, and has a small action as an agonist at GABA-A receptors for treatment.",
+       "sha": "8171a88405709ebc"
+      },
+      {
+       "label": "F5",
+       "ref": "govuk_10-pharmacological-interventions",
+       "where": "10.5 Pharmacological interventions for preventing relapse and promoting abstinence / 10.5.5 Drugs that should not be used for relapse prevention / Benzodiazepines and z-drugs",
+       "quote": "z-drugs (sleeping tablets with effects similar to benzodiazepines, such as zopiclone or zolpidem)",
+       "sha": "c810e2f57f334010"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a word a 14-year-old would not know (“agonist”): say it in everyday words, or explain it in brackets right after it"
+    },
+    {
+     "part": "but",
+     "text": "When zolpidem acts broadly across the brain, the sleep it causes is less deep than natural sleep.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "yu_2018",
+       "where": "Zolpidem and the Suppression of the Wake-Promoting Histamine System",
+       "quote": "In contrast, the NREM sleep evoked by zolpidem when zolpidem can act on receptors throughout the brain has lower power than natural NREM sleep in the range above 5 Hz, and is higher in the 20 Hz range",
+       "sha": "c1fec28a7927b9ae"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "Zopiclone and zolpidem are sleeping tablets that have effects similar to benzodiazepines.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "govuk_10-pharmacological-interventions",
+       "where": "10.5 Pharmacological interventions for preventing relapse and promoting abstinence / 10.5.5 Drugs that should not be used for relapse prevention / Benzodiazepines and z-drugs",
+       "quote": "z-drugs (sleeping tablets with effects similar to benzodiazepines, such as zopiclone or zolpidem)",
+       "sha": "c810e2f57f334010"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+    },
+    {
+     "part": "how2",
+     "text": "Zopiclone is a hypnotic medicine that works by affecting a calming chemical in the brain.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "nhs_zopiclone",
+       "where": "What zopiclone is for",
+       "quote": "These are a kind of medicine called a hypnotic, which affect a calming chemical in your brain.",
+       "sha": "610b23300029104c"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Zolpidem prolongs the duration of inhibitory postsynaptic currents by about 50%, enhancing GABA efficacy.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "yu_2018",
+       "where": "Abstract",
+       "quote": "Sedatives target just a handful of receptors and ion channels. But we have no satisfying explanation for how activating these receptors produces sedation.",
+       "sha": "002131a516409752"
+      },
+      {
+       "label": "F2",
+       "ref": "yu_2018",
+       "where": "GABAA Receptor Positive Allosteric Modulators—Zolpidem, the Most Commonly Used Sleeping Medication",
+       "quote": "Zolpidem increases GABA’s efficacy at the receptor. Thus, for zolpidem to work, ongoing GABAergic transmission is required. The action of zolpidem is quite subtle in boosting this ongoing transmission. Zolpidem prolongs the duration of inhibitory postsynaptic currents by about 50%",
+       "sha": "e6d817bbae4feb6e"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a word a 14-year-old would not know (“efficacy”): say it in everyday words, or explain it in brackets right after it"
+    },
+    {
+     "part": "how4",
+     "text": "Zolpidem is a derivative of imidazopyridine that acts as an agonist at GABA-A receptors.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "tavares_2021",
+       "where": "Abstract",
+       "quote": "This study aims to analyze the acute effect of zolpidem on cognitive and balance dysfunctions in the elderly population.",
+       "sha": "c12bfed4bb8ea843"
+      },
+      {
+       "label": "F3",
+       "ref": "tavares_2021",
+       "where": "INTRODUCTION",
+       "quote": "Zolpidem is one of the most internationally prescribed hypnotic (non-benzodiazepine) agents, a derivative of imidazopyridine, and has a small action as an agonist at GABA-A receptors for treatment.",
+       "sha": "8171a88405709ebc"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a word a 14-year-old would not know (“agonist”): say it in everyday words, or explain it in brackets right after it"
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Zolpidem and zopiclone are sleeping tablets that work like benzodiazepines. They affect a calming chemical in the brain to help people sleep.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "tavares_2021",
+       "where": "INTRODUCTION",
+       "quote": "Zolpidem is one of the most internationally prescribed hypnotic (non-benzodiazepine) agents, a derivative of imidazopyridine, and has a small action as an agonist at GABA-A receptors for treatment.",
+       "sha": "8171a88405709ebc"
+      },
+      {
+       "label": "F5",
+       "ref": "govuk_10-pharmacological-interventions",
+       "where": "10.5 Pharmacological interventions for preventing relapse and promoting abstinence / 10.5.5 Drugs that should not be used for relapse prevention / Benzodiazepines and z-drugs",
+       "quote": "z-drugs (sleeping tablets with effects similar to benzodiazepines, such as zopiclone or zolpidem)",
+       "sha": "c810e2f57f334010"
+      },
+      {
+       "label": "F4",
+       "ref": "nhs_zopiclone",
+       "where": "What zopiclone is for",
+       "quote": "These are a kind of medicine called a hypnotic, which affect a calming chemical in your brain.",
+       "sha": "610b23300029104c"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "When zolpidem acts across the whole brain, the sleep it causes is less deep than natural sleep, as shown by brain scans.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "yu_2018",
+       "where": "Zolpidem and the Suppression of the Wake-Promoting Histamine System",
+       "quote": "In contrast, the NREM sleep evoked by zolpidem when zolpidem can act on receptors throughout the brain has lower power than natural NREM sleep in the range above 5 Hz, and is higher in the 20 Hz range",
+       "sha": "c1fec28a7927b9ae"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Sentence asserts definitively that sleep is less deep and cites \"brain scans,\" while the passage only suggests it \"could mean\" less deep based on EEG power and does not mention brain scans."
+    },
+    {
+     "part": "how1",
+     "text": "Zopiclone and zolpidem are sleeping tablets that have effects similar to benzodiazepines.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "govuk_10-pharmacological-interventions",
+       "where": "10.5 Pharmacological interventions for preventing relapse and promoting abstinence / 10.5.5 Drugs that should not be used for relapse prevention / Benzodiazepines and z-drugs",
+       "quote": "z-drugs (sleeping tablets with effects similar to benzodiazepines, such as zopiclone or zolpidem)",
+       "sha": "c810e2f57f334010"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Zopiclone is a medicine that works by affecting a calming chemical in the brain.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "nhs_zopiclone",
+       "where": "What zopiclone is for",
+       "quote": "These are a kind of medicine called a hypnotic, which affect a calming chemical in your brain.",
+       "sha": "610b23300029104c"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Zolpidem makes the brain's calming signal last about 50% longer, which helps it work only when that signal is already happening.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "yu_2018",
+       "where": "Abstract",
+       "quote": "Sedatives target just a handful of receptors and ion channels. But we have no satisfying explanation for how activating these receptors produces sedation.",
+       "sha": "002131a516409752"
+      },
+      {
+       "label": "F2",
+       "ref": "yu_2018",
+       "where": "GABAA Receptor Positive Allosteric Modulators—Zolpidem, the Most Commonly Used Sleeping Medication",
+       "quote": "Zolpidem increases GABA’s efficacy at the receptor. Thus, for zolpidem to work, ongoing GABAergic transmission is required. The action of zolpidem is quite subtle in boosting this ongoing transmission. Zolpidem prolongs the duration of inhibitory postsynaptic currents by about 50%",
+       "sha": "e6d817bbae4feb6e"
+      }
+     ],
+     "ok": false,
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.04): say only what those words say, in their own measure"
+    },
+    {
+     "part": "how4",
+     "text": "Zolpidem is a type of medicine that binds to and activates GABA-A receptors in the brain.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "tavares_2021",
+       "where": "Abstract",
+       "quote": "This study aims to analyze the acute effect of zolpidem on cognitive and balance dysfunctions in the elderly population.",
+       "sha": "c12bfed4bb8ea843"
+      },
+      {
+       "label": "F3",
+       "ref": "tavares_2021",
+       "where": "INTRODUCTION",
+       "quote": "Zolpidem is one of the most internationally prescribed hypnotic (non-benzodiazepine) agents, a derivative of imidazopyridine, and has a small action as an agonist at GABA-A receptors for treatment.",
+       "sha": "8171a88405709ebc"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Zolpidem and zopiclone are sleeping tablets with effects similar to benzodiazepines. Zolpidem acts as an agonist at GABA-A receptors.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "tavares_2021",
+       "where": "INTRODUCTION",
+       "quote": "Zolpidem is one of the most internationally prescribed hypnotic (non-benzodiazepine) agents, a derivative of imidazopyridine, and has a small action as an agonist at GABA-A receptors for treatment.",
+       "sha": "8171a88405709ebc"
+      },
+      {
+       "label": "F5",
+       "ref": "govuk_10-pharmacological-interventions",
+       "where": "10.5 Pharmacological interventions for preventing relapse and promoting abstinence / 10.5.5 Drugs that should not be used for relapse prevention / Benzodiazepines and z-drugs",
+       "quote": "z-drugs (sleeping tablets with effects similar to benzodiazepines, such as zopiclone or zolpidem)",
+       "sha": "c810e2f57f334010"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a word a 14-year-old would not know (“agonist”): say it in everyday words, or explain it in brackets right after it"
+    },
+    {
+     "part": "but",
+     "text": "When zolpidem acts broadly across the brain, the induced sleep has altered brain wave power compared to natural sleep.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "yu_2018",
+       "where": "Zolpidem and the Suppression of the Wake-Promoting Histamine System",
+       "quote": "In contrast, the NREM sleep evoked by zolpidem when zolpidem can act on receptors throughout the brain has lower power than natural NREM sleep in the range above 5 Hz, and is higher in the 20 Hz range",
+       "sha": "c1fec28a7927b9ae"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "Zopiclone and zolpidem are sleeping tablets that have effects similar to benzodiazepines.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "govuk_10-pharmacological-interventions",
+       "where": "10.5 Pharmacological interventions for preventing relapse and promoting abstinence / 10.5.5 Drugs that should not be used for relapse prevention / Benzodiazepines and z-drugs",
+       "quote": "z-drugs (sleeping tablets with effects similar to benzodiazepines, such as zopiclone or zolpidem)",
+       "sha": "c810e2f57f334010"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+    },
+    {
+     "part": "how2",
+     "text": "Zopiclone is a hypnotic medicine that works by affecting a calming chemical in the brain.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "nhs_zopiclone",
+       "where": "What zopiclone is for",
+       "quote": "These are a kind of medicine called a hypnotic, which affect a calming chemical in your brain.",
+       "sha": "610b23300029104c"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Zolpidem prolongs the duration of inhibitory postsynaptic currents by about 50%, enhancing GABA efficacy.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "yu_2018",
+       "where": "Abstract",
+       "quote": "Sedatives target just a handful of receptors and ion channels. But we have no satisfying explanation for how activating these receptors produces sedation.",
+       "sha": "002131a516409752"
+      },
+      {
+       "label": "F2",
+       "ref": "yu_2018",
+       "where": "GABAA Receptor Positive Allosteric Modulators—Zolpidem, the Most Commonly Used Sleeping Medication",
+       "quote": "Zolpidem increases GABA’s efficacy at the receptor. Thus, for zolpidem to work, ongoing GABAergic transmission is required. The action of zolpidem is quite subtle in boosting this ongoing transmission. Zolpidem prolongs the duration of inhibitory postsynaptic currents by about 50%",
+       "sha": "e6d817bbae4feb6e"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a word a 14-year-old would not know (“efficacy”): say it in everyday words, or explain it in brackets right after it"
+    },
+    {
+     "part": "how4",
+     "text": "Zolpidem is a derivative of imidazopyridine that acts as an agonist at GABA-A receptors.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "tavares_2021",
+       "where": "Abstract",
+       "quote": "This study aims to analyze the acute effect of zolpidem on cognitive and balance dysfunctions in the elderly population.",
+       "sha": "c12bfed4bb8ea843"
+      },
+      {
+       "label": "F3",
+       "ref": "tavares_2021",
+       "where": "INTRODUCTION",
+       "quote": "Zolpidem is one of the most internationally prescribed hypnotic (non-benzodiazepine) agents, a derivative of imidazopyridine, and has a small action as an agonist at GABA-A receptors for treatment.",
+       "sha": "8171a88405709ebc"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a word a 14-year-old would not know (“agonist”): say it in everyday words, or explain it in brackets right after it"
+    }
+   ]
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.5452,
+   "but": 0.1463,
+   "how1": 0.9631,
+   "how2": 0.852,
+   "how3": 0.0353,
+   "how4": 0.7098
+  },
+  "scores_quotes_alone": {
+   "short": 0.2836,
+   "but": 0.0241,
+   "how1": 0.905,
+   "how2": 0.8832,
+   "how3": 0.0181,
+   "how4": 0.4354
+  }
+ },
  "place": {
   "home": "new:Z-drugs (zolpidem, zopiclone)",
   "also": [],
