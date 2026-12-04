@@ -92,3 +92,21 @@ uncritical.
   deputy. "Cherry picked" and the other-drug use are the author's inferences, not data; deterrence was never evaluated.
 - Goldstein 1985 (the three ways drugs and violence are linked; essay, high): no data of its own, and its view that market violence accounts
   for most drug-related violence is labelled an impression. Blum (1969) cited but missing from its references.
+
+## Reader 894 (4 December): `sc_rehm_2001`, `sc_guttinger_2003`, `sc_uchtenhagen_2010`, `sc_wagner_2002b`
+
+For the myths "most people who use get addicted" and "prescribing heroin is reckless". Both Swiss papers are rated critical risk of bias:
+the answer must state the gains as before-and-after figures in people who stayed, never as what the heroin did.
+
+- Wagner 2002b (US survey; JBI moderate): of people who ever used each drug, about 10% (cannabis), 21% (cocaine) and 20% (alcohol) became
+  dependent. Both printed GEE intervals are misprinted (OR 1.04, CI 0.60 to 0.81): do not cite them.
+- Rehm 2001 (the Swiss programme, 18 months): no comparison group, no adverse events and no causes given for the 30 deaths. The gains
+  (homeless 18% to 1%, illegal income 69% to 11%, daily street heroin 82% to 6%) are for the 237 who stayed 18 months; the 128 who left
+  earlier were excluded. The printed retention counts ("669 for 5 years") are Kaplan-Meier percentages times 1969, not people: about 270
+  were observed that long (Figure 1). Do not repeat them as people.
+- Guttinger 2003 (six-year follow-up): 43 of 366 died (11.7%): 5 in the programme, 7 within a week of leaving treatment, 31 later. The
+  abstract says the effects lasted and most social measures improved; its own Table 2 and Conclusions say otherwise (no gains in work, money
+  or friendships; welfare doubled). Three "not significant" labels contradict their statistics.
+- Uchtenhagen 2010 (how the policy changed; narrative, high): the author wrote the trial protocol yet declares no interest; the abstract's
+  "equally positive" Dutch and German trials have no data in the body; the 1999 vote was 54%. Companion on his list: the Cochrane review of
+  heroin maintenance (10.1002/14651858.CD003410.pub4).
