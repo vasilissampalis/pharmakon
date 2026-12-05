@@ -18,33 +18,34 @@
   "on": "2026-12-05",
   "models": {
    "reader": "gemini:gemma-4-31b-it",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "groq:openai/gpt-oss-120b",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "gemini:gemini-3.5-flash-lite",
    "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "also1": "gemini:gemini-3.6-flash",
+   "team": "team L",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "47511966406",
-  "read_seconds": 29,
+  "run": "47512741208",
+  "read_seconds": 15,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 253
+  "seconds": 117
  },
  "status": "none",
- "why": "no draft passed: the form was wrong: no JSON",
+ "why": "the second reader did not accept the answer",
  "gates": {
   "read": "3 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the But “The information comes from a critical appraisal of research on suvorexant for insomnia.”: it is about something else than the short answer",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9091) try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8796)"
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.90, but 0.97, how2 0.94",
+  "check": "short: accepted; but: accepted; how2: NOT accepted: The passages do not state that orexin A and B mediate neuron excitability by regulating ion channels as a general fact independent of the specific meta-analysis context, and the editor's note explicitly warns against including effects on ne",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it repeats 9 words of the short answer (“orexin a and orexin b to their receptor sites”): each line of How adds something the short answer does not already say)",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.6-flash accepted 2 of 3"
  },
  "sources": [
   {
@@ -264,6 +265,14 @@
    "why": "no draft passed: not accepted at try 2: a second reader did not accept but (it is about something else than the short answer). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-05",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: the form was wrong: no JSON",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -314,7 +323,252 @@
   ],
   "unanswered": ""
  },
- "soft": "the writer's reply was not in the form asked for",
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.899,
+   "but": 0.9692,
+   "how2": 0.9395
+  },
+  "scores_quotes_alone": {
+   "short": 0.6214,
+   "but": 0.9719,
+   "how2": 0.8881
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Suvorexant blocks orexin A and B, brain signals that keep a person awake. This stops them from binding to their receptor sites.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "anderson_2016",
+       "where": "Abstract",
+       "quote": "Dual orexin receptor antagonists represent a new class of medications for the treatment of insomnia, which block the binding of wakefulness-promoting neuropeptides orexin A and orexin B to their respective receptor sites.",
+       "sha": "7d6b6ebf3b988f28"
+      },
+      {
+       "label": "F2",
+       "ref": "xu_2020",
+       "where": "Discussion",
+       "quote": "Suvorexant is a selective dual antagonist for orexin-A and orexin-B receptor. Orexin-A and -B are neuropeptides secreted by perifornical and lateral hypothalamic neurons. By binding to the corresponding receptor, orexin can mediate the excitability of neurons via regulating various ion (potassium, calcium) channels.",
+       "sha": "7e3de9c060570035"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Say only what a source says: suvorexant blocks the receptors for orexin A and B, brain signals that keep a person awake (2016 review); leave out effects on neurons that no source states."
+    },
+    {
+     "part": "but",
+     "text": "Clinical trials have mostly studied healthy people with insomnia, so more real-world experience is needed to fully understand its safety.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "anderson_2016",
+       "where": "Safety considerations › Dosing › Place in therapy",
+       "quote": "more real-world experience is needed with the medication to fully understand its safety and efficacy implications as the patient populations studied in clinical trials of suvorexant have largely been healthy patients with insomnia.",
+       "sha": "f93093d2926bea89"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (Sentence 1 is not supported because it includes details not stated in the source regarding orexin A and B brain signals and blocking them from binding to their receptor sites in the manner claimed, aligning with the editor's warning.)"
+    },
+    {
+     "part": "how1",
+     "text": "Suvorexant works by blocking the binding of wakefulness-promoting neuropeptides orexin A and orexin B to their receptor sites.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "anderson_2016",
+       "where": "Abstract",
+       "quote": "Dual orexin receptor antagonists represent a new class of medications for the treatment of insomnia, which block the binding of wakefulness-promoting neuropeptides orexin A and orexin B to their respective receptor sites.",
+       "sha": "7d6b6ebf3b988f28"
+      },
+      {
+       "label": "F1",
+       "ref": "anderson_2016",
+       "where": "Abstract",
+       "quote": "Dual orexin receptor antagonists represent a new class of medications for the treatment of insomnia, which block the binding of wakefulness-promoting neuropeptides orexin A and orexin B to their respective receptor sites.",
+       "sha": "7d6b6ebf3b988f28"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Orexin A and B are neuropeptides that regulate ion channels to control how excited brain neurons are. Blocking them may reduce this excitability.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "xu_2020",
+       "where": "Discussion",
+       "quote": "To our knowledge, this is the first meta-analysis to comprehensively evaluate the pharmaceutical effects of suvorexant for the prevention of delirium and its related consequences. In present study, 7 case-control studies were included",
+       "sha": "c469914580820fe0"
+      },
+      {
+       "label": "F2",
+       "ref": "xu_2020",
+       "where": "Discussion",
+       "quote": "Suvorexant is a selective dual antagonist for orexin-A and orexin-B receptor. Orexin-A and -B are neuropeptides secreted by perifornical and lateral hypothalamic neurons. By binding to the corresponding receptor, orexin can mediate the excitability of neurons via regulating various ion (potassium, calcium) channels.",
+       "sha": "7e3de9c060570035"
+      },
+      {
+       "label": "F3",
+       "ref": "xu_2020",
+       "where": "Discussion",
+       "quote": "Thus, block of the orexin-receptor pathway may be potentially effective for reducing the excitability of brain neurons.",
+       "sha": "7e3de9c060570035"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Suvorexant blocks the binding of orexin A and orexin B to their receptor sites. These are brain signals that promote wakefulness.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "anderson_2016",
+       "where": "Abstract",
+       "quote": "Dual orexin receptor antagonists represent a new class of medications for the treatment of insomnia, which block the binding of wakefulness-promoting neuropeptides orexin A and orexin B to their respective receptor sites.",
+       "sha": "7d6b6ebf3b988f28"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "Clinical trials have primarily studied healthy patients with insomnia, so more real-world experience is needed.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "anderson_2016",
+       "where": "Safety considerations › Dosing › Place in therapy",
+       "quote": "more real-world experience is needed with the medication to fully understand its safety and efficacy implications as the patient populations studied in clinical trials of suvorexant have largely been healthy patients with insomnia.",
+       "sha": "f93093d2926bea89"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Orexin A and B are neuropeptides that mediate neuron excitability by regulating ion channels. Blocking this pathway may reduce brain neuron excitability.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "xu_2020",
+       "where": "Discussion",
+       "quote": "To our knowledge, this is the first meta-analysis to comprehensively evaluate the pharmaceutical effects of suvorexant for the prevention of delirium and its related consequences. In present study, 7 case-control studies were included",
+       "sha": "c469914580820fe0"
+      },
+      {
+       "label": "F2",
+       "ref": "xu_2020",
+       "where": "Discussion",
+       "quote": "Suvorexant is a selective dual antagonist for orexin-A and orexin-B receptor. Orexin-A and -B are neuropeptides secreted by perifornical and lateral hypothalamic neurons. By binding to the corresponding receptor, orexin can mediate the excitability of neurons via regulating various ion (potassium, calcium) channels.",
+       "sha": "7e3de9c060570035"
+      },
+      {
+       "label": "F3",
+       "ref": "xu_2020",
+       "where": "Discussion",
+       "quote": "Thus, block of the orexin-receptor pathway may be potentially effective for reducing the excitability of brain neurons.",
+       "sha": "7e3de9c060570035"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages do not state that orexin A and B mediate neuron excitability by regulating ion channels as a general fact independent of the specific meta-analysis context, and the editor's note explicitly warns against including effects on ne"
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "try": 2,
+   "part": "how1",
+   "text": "Suvorexant works by blocking the binding of the wakefulness-promoting neuropeptides orexin A and orexin B to their receptor sites.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "anderson_2016",
+     "where": "Abstract",
+     "quote": "Dual orexin receptor antagonists represent a new class of medications for the treatment of insomnia, which block the binding of wakefulness-promoting neuropeptides orexin A and orexin B to their respective receptor sites.",
+     "sha": "7d6b6ebf3b988f28"
+    },
+    {
+     "label": "F1",
+     "ref": "anderson_2016",
+     "where": "Abstract",
+     "quote": "Dual orexin receptor antagonists represent a new class of medications for the treatment of insomnia, which block the binding of wakefulness-promoting neuropeptides orexin A and orexin B to their respective receptor sites.",
+     "sha": "7d6b6ebf3b988f28"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 9 words of the short answer (“orexin a and orexin b to their receptor sites”): each line of How adds something the short answer does not already say"
+  },
+  {
+   "try": 2,
+   "part": "how2",
+   "text": "Orexin A and B are neuropeptides that mediate neuron excitability by regulating ion channels. Blocking this pathway may reduce brain neuron excitability.",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "xu_2020",
+     "where": "Discussion",
+     "quote": "To our knowledge, this is the first meta-analysis to comprehensively evaluate the pharmaceutical effects of suvorexant for the prevention of delirium and its related consequences. In present study, 7 case-control studies were included",
+     "sha": "c469914580820fe0"
+    },
+    {
+     "label": "F2",
+     "ref": "xu_2020",
+     "where": "Discussion",
+     "quote": "Suvorexant is a selective dual antagonist for orexin-A and orexin-B receptor. Orexin-A and -B are neuropeptides secreted by perifornical and lateral hypothalamic neurons. By binding to the corresponding receptor, orexin can mediate the excitability of neurons via regulating various ion (potassium, calcium) channels.",
+     "sha": "7e3de9c060570035"
+    },
+    {
+     "label": "F3",
+     "ref": "xu_2020",
+     "where": "Discussion",
+     "quote": "Thus, block of the orexin-receptor pathway may be potentially effective for reducing the excitability of brain neurons.",
+     "sha": "7e3de9c060570035"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passages do not state that orexin A and B mediate neuron excitability by regulating ion channels as a general fact independent of the specific meta-analysis context, and the editor's note explicitly warns against including effects on ne"
+  }
+ ],
+ "panel": {
+  "gemini:gemini-3.6-flash": {
+   "short": [
+    true,
+    ""
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how2": [
+    false,
+    "The passage states that by binding to their receptors, orexin can mediate neuron excitability, whereas the sentence states definitively that they mediate neuron excitability, omitting 'can' and making the claim stronger than the passage."
+   ]
+  }
+ },
  "place": {
   "home": "new:Sleep medicines that block orexin",
   "also": [],
