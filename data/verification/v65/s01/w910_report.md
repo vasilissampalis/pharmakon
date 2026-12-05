@@ -5,8 +5,8 @@ Patched: O'Brien & Anthony (2005) gives the same kind of figure as Chandra 2020.
 
 Where the paper disagrees with itself:
 - The abstract (p. 1006) says 21–25 year olds were at excess risk. The text (p. 1009) and Tables 3–4 show lower risk (adjusted RR 0.3), and the erratum corrects the abstract. Text and tables used; said so in the answer.
-- Table 3's crack rows (p. 1013, checked on the page image): "No (ref)" has 154 people, 44 cases (28.6%), and "Yes" has 927, 20 cases (2.2%), RR 3.0. Table 2 gives 154 as the number who ever used crack, so the labels look swapped, and the percentages do not fit the ratio. Only the text's odds ratios are used.
+- Table 3's crack rows (p. 1013, page image checked): "No (ref)" has 154 people, 44 cases (28.6%), and "Yes" has 927, 20 cases (2.2%), RR 3.0. Table 2 gives 154 as the number who ever used crack, so the labels look swapped, and the percentages do not fit the ratio. Only the text's odds ratios are used.
 - Table 3's footnotes say "adjusted", but its title says unadjusted.
 
 ## Myth 2: nicotine as addictive as heroin (new `cl_nic_vs_heroin`, draft)
-Benowitz 2010 never mentions heroin and ranks no drugs. The answer says so and uses only what the review reports, all marked second-hand (7 anchors): quitting figures, uptake, dopamine, withdrawal, cigarette design, who is more susceptible, and nicotine's small role in disease. The review is unclear whether 20–25% means all young people or only those who try, which is flagged. Nicotine page only, since there are no heroin facts. Left out the review's cigarettes-against-medications delivery comparison (section 7).
+Benowitz 2010 never mentions heroin and ranks no drugs. The answer says so and uses only what the review reports, all marked second-hand (7 anchors): quitting figures, uptake, dopamine, withdrawal, cigarette design, who is more susceptible, and nicotine's small role in disease. The review is unclear whether 20–25% means all young people or only those who try, which is flagged. Nicotine page only. Left out the review's cigarettes-against-medications delivery comparison (section 7).
