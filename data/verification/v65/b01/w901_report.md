@@ -10,13 +10,10 @@ Card `sc_nutt_2009` against the pages:
 - The rest agrees, misprints included.
 
 ## cl_ket_horse_tranquilliser
-Rests on Li & Vlisides 2016 (PDF pp. 1, 2, 4, 8) and Mion 2017 (pp. 572–574). Both give the same human dates: 1962, 1964
-and 1970.
-- **Mion says by its own note that it was not peer reviewed** (p. 574). The file is also the journal's PROOF, not the
-  version of record. The editor should judge it against the peer-review rule; the answer's limits say both.
-- **Mion says ketamine "began as a veterinary anaesthetic"** (Belgian patent 1963, no reference given), and that the
-  1966 patent covered human and animal use (p. 573). Its abstract (p. 571) says "for human use". The answer carries this
-  as its catch.
+Rests on Li & Vlisides 2016 alone (PDF pp. 1, 2, 4, 8). By the editor's ruling all Mion 2017 anchors are removed: its own
+note says it was not peer reviewed (p. 574), and the file is the journal's PROOF. The veterinary origin it alone states
+("began as a veterinary anaesthetic", Belgian patent 1963, with no reference) is no longer in the answer. The catch now
+is that Li does not discuss animal use, so it cannot say whether vets use ketamine. Status is now single study.
 - Smaller slips in Mion:
   - "ketamine anaesthesia" in a paragraph on 1958 PCP trials;
   - "S-(R)-ketamine" in the abstract;
@@ -24,6 +21,6 @@ and 1970.
   - first clinical studies dated 1965, where Li gives 1966.
 - Reader 863's notes on Li are confirmed: its reference record lacks 10:612.
 - The `mion_2017` reference record sits in `data/references/methamphetamine.json`.
-- New slim card: `sc_mion_2017` (check_card ok).
+- Slim card `sc_mion_2017` is kept but not cited.
 
 Every paper contributed; no filter stopped a step.
