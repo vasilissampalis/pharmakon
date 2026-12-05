@@ -12,37 +12,39 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-01",
+  "on": "2026-12-05",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
-   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "reader": "openrouter:openai/gpt-oss-120b",
+   "writer": "openrouter:anthropic/claude-haiku-5.5",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemma-4-31b-it",
-   "team": "team Z",
-   "reader_2": "gemini:gemini-3.1-flash-lite",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "writer_first": "gemini:gemma-4-26b-a4b-it"
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "gemini:gemma-4-31b-it",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
   },
-  "run": "46542301392",
-  "read_seconds": 74,
+  "run": "47450802853",
+  "read_by": {
+   "llama-4-scout-17b-16e-instruct": 3,
+   "gpt-oss-20b": 1
+  },
+  "read_seconds": 56,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
-  "neurons": 554.7,
-  "seconds": 312
+  "neurons": 152.6,
+  "seconds": 100
  },
  "status": "none",
- "why": "no draft passed: broken at try 3: how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (the word it opens with (“Yes”) is not the answer the passages bear out: The passage says parents may feel worried, so “may” is fairer than a categorical “Yes.”); but (The passage does not say the page is not a study or that it does not count how many people feel worried or how strongly.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
   "read": "10 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes, parents, partners, and carers of someone who uses drugs may feel worried, frustrated and alone.”: the word it opens with (“Yes”) is not the answer the passages bear out: The passage says a parent may feel worried, so “Yes” is too certain. A fairer wording is that the NHS says ",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9424) gemma-4-26b-a4b-it gave no answer in the form asked for: llama-3.3-70b-instruct-fp8-fast wrote from there.",
-  "rules": "broken at try 3: how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  "rules": "broken at try 3: how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how1: it repeats 12 words of the short answer (“carers of someone who uses drugs may feel worried”): each line of How adds something the short answer does not already say; how2: words that are not person-first (“abused”); short: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.89, but 0.01, how1 0.96",
+  "check": "not accepted at try 2: a second reader did not accept short (the word it opens with (“Yes”) is not the answer the passages bear out: The passage says parents may feel worried, so “may” is fairer than a categorical “Yes.”); but (The passage does not say the page is not a study or that it does not count how many people feel worried or how strongly.). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
  },
  "sources": [
   {
@@ -103,12 +105,11 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-01",
+     "verified_on": "2026-12-05",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-01"
-     },
-     "online_first_year": 2024
+      "checked_on": "2026-12-05"
+     }
     },
     "volume": "86",
     "issue": "1",
@@ -132,24 +133,24 @@
     {
      "passage": 27,
      "where": "Discussion › Parental problems",
-     "quote": "mother overprotection correlates positively with all substances",
-     "text": "Mothers' overprotection is associated with more substance use in adolescents.",
+     "quote": "Out of five studies, one found that poor bonding plays a significant role in the development of ecstasy use. It also showed that mother overprotection correlates positively with all substances and negatively with alcohol abuse.",
+     "text": "In one survey, mother overprotection was positively correlated with all substances and negatively correlated with alcohol abuse.",
      "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 28,
      "where": "Discussion › Parental support/bond",
-     "quote": "a supportive parent-adolescent relationship can positively impact substance use among adolescents, particularly among males",
-     "text": "A supportive relationship between mothers or fathers and adolescents can reduce substance use in adolescents, especially males.",
+     "quote": "All six studies emphasized the importance of close parent-adolescent relationships, dialectics, and support, a kind of parenting style, in curbing risky behaviours such as drug use.",
+     "text": "In six studies, close parent-adolescent relationships and support were associated with reduced drug use.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 31,
-     "where": "Conclusion",
-     "quote": "poor parent-child bonding, overprotection, permissive parenting, parental frustrations, authoritarian and harsh parenting styles promoted adolescent substance use disorders",
-     "text": "Poor parent-child bonding, overprotection, and certain parenting styles are associated with more substance use disorders in adolescents.",
+     "passage": 20,
+     "where": "Results › Narrative synthesis",
+     "quote": "Narrative synthesis illustrated that parental involvement, restriction of mature-rated content, parental monitoring, authoritative parenting styles, and parental support and knowledge can help in the prevention of adolescent substance use.",
+     "text": "In the reviewed literature, parental involvement, monitoring, and authoritative styles were associated with prevention of adolescent substance use.",
      "id": "F3",
      "second_hand": ""
     }
@@ -199,10 +200,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-01",
+     "verified_on": "2026-12-05",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-01"
+      "checked_on": "2026-12-05"
      }
     },
     "volume": "16",
@@ -231,24 +232,24 @@
     {
      "passage": 40,
      "where": "Discussion › Interpersonal factors",
-     "quote": "The current review further highlights the important role of parenting, demonstrating that lower parent-child relationship quality predicted increased substance use, whereas higher family cohesion, relationship quality and parental monitoring attenuated the effect of adversity on substance use outcomes.",
-     "text": "Mothers and parents play a role in predicting substance use in children who experienced childhood adversity.",
+     "quote": "lower parent-child relationship quality predicted increased substance use, whereas higher family cohesion, relationship quality and parental monitoring attenuated the effect of adversity on substance use outcomes.",
+     "text": "Mothers' lower relationship quality with their children predicts the children's increased substance use, while higher family cohesion, relationship quality, and parental monitoring reduce this effect.",
      "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 28,
+     "where": "Results › Mediation analyses › 2. Interpersonal mediators",
+     "quote": "Between 14% and 45% of the total effect of ACEs on substance use was mediated through parenting quality.",
+     "text": "Parenting quality mediates 14% to 45% of the effect of childhood adversity on substance use in children.",
+     "id": "F5",
      "second_hand": ""
     },
     {
      "passage": 32,
      "where": "Results › Moderation analyses",
      "quote": "Positive family factors appeared to mitigate the effect of ACE exposure on substance use.",
-     "text": "Positive family factors can protect against substance use in children who experienced childhood adversity.",
-     "id": "F5",
-     "second_hand": ""
-    },
-    {
-     "passage": 40,
-     "where": "Discussion › Interpersonal factors",
-     "quote": "prevention programs may benefit from incorporating parent modules focusing on parental support, monitoring, and consistency of discipline.",
-     "text": "Parenting programs may help prevent substance use in children who experienced childhood adversity.",
+     "text": "Positive family factors can reduce the effect of childhood adversity on substance use in children.",
      "id": "F6",
      "second_hand": ""
     }
@@ -257,8 +258,8 @@
     {
      "passage": 40,
      "where": "Discussion › Interpersonal factors",
-     "quote": "Of course, improving the parent-child relationship may be contraindicated when a parent is the source of abuse or adversity for the child,",
-     "text": "Parenting interventions may not work when a parent is the source of childhood adversity.",
+     "quote": "Of course, improving the parent-child relationship may be contraindicated when a parent is the source of abuse or adversity for the child",
+     "text": "The findings may not apply when a parent is the source of childhood adversity.",
      "id": "L1",
      "second_hand": "Of course, improving the parent-child relationship may be contraindicated when a parent is the source of abuse or adversity for the child, however, evidence suggests improved relat"
     }
@@ -291,14 +292,14 @@
       [
        2026,
        12,
-       1
+       5
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-01"
+     "verified_on": "2026-12-05"
     },
     "publisher": "Better Health Channel"
    },
@@ -319,24 +320,16 @@
      "passage": 1,
      "where": "Summary",
      "quote": "Your child will form attitudes about drug use from what they see at home, among their friends and in the media.",
-     "text": "Children form attitudes about drug use from what they see at home, among their friends and in the media.",
+     "text": "Children form attitudes about drug use from what they see at home, among their friends, and in the media.",
      "id": "F7",
      "second_hand": ""
     },
     {
      "passage": 1,
      "where": "Summary",
-     "quote": "You can start talking to your children about drugs from an early age, this sets you up for ongoing conversations with your young person as they move through to their teen years.",
-     "text": "Parents can start talking to their children about drugs from an early age.",
+     "quote": "Other people (particularly peers) will talk to your child about drugs, so it is important to learn what your child knows, encourage them to ask questions, and clear up any misconceptions.",
+     "text": "Peers will talk to children about drugs.",
      "id": "F8",
-     "second_hand": ""
-    },
-    {
-     "passage": 1,
-     "where": "Summary",
-     "quote": "If you exaggerate the harms or dangers you will sound less knowledgeable.",
-     "text": "Exaggerating harms or dangers of drugs makes parents sound less knowledgeable.",
-     "id": "F9",
      "second_hand": ""
     }
    ],
@@ -369,14 +362,14 @@
       [
        2026,
        12,
-       1
+       5
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-01"
+     "verified_on": "2026-12-05"
     }
    },
    "title": "Advice for families of people who use drugs",
@@ -396,7 +389,15 @@
      "passage": 1,
      "where": "Top of the page",
      "quote": "Lots of families in the UK have a loved one who is using or trying to come off drugs. If you're the parent, partner, child or carer of someone who uses drugs, you may feel worried, frustrated and alone.",
-     "text": "Families, including parents, may feel worried if a loved one uses drugs.",
+     "text": "Families may feel worried.",
+     "id": "F9",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "Top of the page",
+     "quote": "Families often play an important role in helping someone come off drugs.",
+     "text": "Families often play an important role.",
      "id": "F10",
      "second_hand": ""
     }
@@ -407,7 +408,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "how often mothers worry",
  "wanted": [
   {
    "doi": "10.15288/jsad.25-00469",
@@ -433,14 +434,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-27",
-   "lane": 19,
-   "status": "none",
-   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (the word it opens with (“Yes”) is not the answer the passages bear out: The passage says parents may feel worried, so “Maybe” would be better calibrated than “Yes.” Sentence 1 speaks about parents and a loved one generally, not specifically); but (The passage identifies an NHS advice page, but does not say it is not a study measuring how often mothers worry.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
-   "short": "",
-   "complete": false
-  },
   {
    "on": "2026-11-27",
    "lane": 19,
@@ -480,6 +473,14 @@
    "why": "no draft passed: not accepted at try 2: a second reader did not accept short (the word it opens with (“Yes”) is not the answer the passages bear out: The passage says a parent may feel worried, so “Yes” is too certain. A fairer wording is that the NHS says parents, partners and carers of someone who uses drugs may fe); but (The passage does not say this is an official page or that it is not a study of people.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-01",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: broken at try 3: how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -492,20 +493,20 @@
    "thrown": [
     {
      "kind": "text",
-     "text": "A scoping review of research papers",
-     "quote": "To review available literature which assessed the effects of parenting styles and family-based interventions on the prevention of adolescent substance use.",
+     "text": "scoping review of parenting styles and family-based interventions on adolescent substance use",
+     "quote": "The challenge of substance use among youth continues to be a highly concerning public health issue across the globe.",
      "why": "the sentence is not carried by its quote and passage"
     },
     {
      "kind": "limit",
-     "text": "There is a scarcity of high-quality evidence on the effects of parenting styles and family-based interventions.",
-     "quote": "there is scarcity of high quality evidence to support these concepts",
+     "text": "The finding is based on only one of five studies, limiting generalizability.",
+     "quote": "Out of five studies, one found that poor bonding plays a significant role in the development of ecstasy use.",
      "why": "the sentence is not carried by its quote and passage"
     },
     {
      "kind": "limit",
-     "text": "The findings may not be applicable across different cultures.",
-     "quote": "create new culturally specific implementations",
+     "text": "The review notes that proximal risk factors may have stronger effects than parenting styles, indicating uncertainty about the relative importance of parenting alone.",
+     "quote": "Proximal risk factors like peer influence, previous use of other substances, and risky behaviours had more effect than just parenting styles.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -523,7 +524,7 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.betterhealth.vic.gov.au/health/healthyliving/talking-to-children-about-drugs",
-   "kept": 3,
+   "kept": 2,
    "thrown": []
   },
   {
@@ -531,34 +532,157 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.nhs.uk/live-well/addiction-support/advice-for-the-families-of-drug-users/",
-   "kept": 1,
+   "kept": 2,
    "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "F10"
+   "F9"
   ],
   "direct": "Yes",
   "but": [],
   "how": [
    [
-    "F10"
+    "F9"
+   ],
+   [
+    "F1"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "how often mothers worry"
  },
  "tries": [
   {
-   "try": 2,
+   "try": 1,
    "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Parents, partners, and carers of someone who uses drugs may feel worried, frustrated and alone.",
+     "text": "Yes, parents, partners, children and carers of someone who uses drugs may feel worried, frustrated and alone. The items do not measure how often mothers in particular worry.",
      "rests_on": [
       {
-       "label": "F10",
+       "label": "F9",
+       "ref": "nhs_advice-for-the-families-of-drug-users",
+       "where": "Top of the page",
+       "quote": "Lots of families in the UK have a loved one who is using or trying to come off drugs. If you're the parent, partner, child or carer of someone who uses drugs, you may feel worried, frustrated and alone.",
+       "sha": "97bd09ac4b66de2b"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "This is an advice page, not a study, and it covers parents in general rather than mothers, so it describes feelings without measuring them.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "nhs_advice-for-the-families-of-drug-users",
+       "where": "Top of the page",
+       "quote": "Lots of families in the UK have a loved one who is using or trying to come off drugs. If you're the parent, partner, child or carer of someone who uses drugs, you may feel worried, frustrated and alone.",
+       "sha": "97bd09ac4b66de2b"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "Lots of families in the UK have a loved one who is using or trying to come off drugs.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "nhs_advice-for-the-families-of-drug-users",
+       "where": "Top of the page",
+       "quote": "Lots of families in the UK have a loved one who is using or trying to come off drugs. If you're the parent, partner, child or carer of someone who uses drugs, you may feel worried, frustrated and alone.",
+       "sha": "97bd09ac4b66de2b"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it copies 19 words of its source in a row (“lots of families in the uk have a …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+    },
+    {
+     "part": "how2",
+     "text": "Parents, partners, children and carers of someone who uses drugs may feel worried, frustrated and alone, and the page says so as a plain statement.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "nhs_advice-for-the-families-of-drug-users",
+       "where": "Top of the page",
+       "quote": "Lots of families in the UK have a loved one who is using or trying to come off drugs. If you're the parent, partner, child or carer of someone who uses drugs, you may feel worried, frustrated and alone.",
+       "sha": "97bd09ac4b66de2b"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it repeats 16 words of the short answer (“parents partners children and carers of someone who uses”): each line of How adds something the short answer does not already say"
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. The NHS advice page says parents, partners, children and carers of someone who uses drugs may feel worried, frustrated and alone.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "nhs_advice-for-the-families-of-drug-users",
+       "where": "Top of the page",
+       "quote": "Lots of families in the UK have a loved one who is using or trying to come off drugs. If you're the parent, partner, child or carer of someone who uses drugs, you may feel worried, frustrated and alone.",
+       "sha": "97bd09ac4b66de2b"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The passage says parents may feel worried, so “may” is fairer than a categorical “Yes.”"
+    },
+    {
+     "part": "but",
+     "text": "This is an official advice page, not a study, so it does not count how many parents worry or how strongly.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "nhs_advice-for-the-families-of-drug-users",
+       "where": "Top of the page",
+       "quote": "Lots of families in the UK have a loved one who is using or trying to come off drugs. If you're the parent, partner, child or carer of someone who uses drugs, you may feel worried, frustrated and alone.",
+       "sha": "97bd09ac4b66de2b"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not say the page is not a study or that it does not count how many people feel worried or how strongly."
+    },
+    {
+     "part": "how1",
+     "text": "Many families in the UK are living with someone who uses drugs or is trying to stop.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "nhs_advice-for-the-families-of-drug-users",
+       "where": "Top of the page",
+       "quote": "Lots of families in the UK have a loved one who is using or trying to come off drugs. If you're the parent, partner, child or carer of someone who uses drugs, you may feel worried, frustrated and alone.",
+       "sha": "97bd09ac4b66de2b"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says families have a loved one who uses or is trying to come off drugs; it does not say they live with that person."
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Families may feel worried. The NHS says that parents, partners, children or carers of someone who uses drugs may feel worried, frustrated and alone.",
+     "rests_on": [
+      {
+       "label": "F9",
        "ref": "nhs_advice-for-the-families-of-drug-users",
        "where": "Top of the page",
        "quote": "Lots of families in the UK have a loved one who is using or trying to come off drugs. If you're the parent, partner, child or carer of someone who uses drugs, you may feel worried, frustrated and alone.",
@@ -571,10 +695,10 @@
     },
     {
      "part": "but",
-     "text": "But this finding is from an official page.",
+     "text": "This is an official advice page, not a study, so it does not count how many people feel worried or how strongly.",
      "rests_on": [
       {
-       "label": "F10",
+       "label": "F9",
        "ref": "nhs_advice-for-the-families-of-drug-users",
        "where": "Top of the page",
        "quote": "Lots of families in the UK have a loved one who is using or trying to come off drugs. If you're the parent, partner, child or carer of someone who uses drugs, you may feel worried, frustrated and alone.",
@@ -585,58 +709,10 @@
     },
     {
      "part": "how1",
-     "text": "Families, including parents, may feel worried if a loved one uses drugs.",
+     "text": "Parents, partners, children and carers of someone who uses drugs may feel worried, frustrated and alone, according to the NHS advice page.",
      "rests_on": [
       {
-       "label": "F10",
-       "ref": "nhs_advice-for-the-families-of-drug-users",
-       "where": "Top of the page",
-       "quote": "Lots of families in the UK have a loved one who is using or trying to come off drugs. If you're the parent, partner, child or carer of someone who uses drugs, you may feel worried, frustrated and alone.",
-       "sha": "97bd09ac4b66de2b"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes, families, including parents, may feel worried if a loved one uses drugs.",
-     "rests_on": [
-      {
-       "label": "F10",
-       "ref": "nhs_advice-for-the-families-of-drug-users",
-       "where": "Top of the page",
-       "quote": "Lots of families in the UK have a loved one who is using or trying to come off drugs. If you're the parent, partner, child or carer of someone who uses drugs, you may feel worried, frustrated and alone.",
-       "sha": "97bd09ac4b66de2b"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "But this is from advice for families, not a study of people who use drugs.",
-     "rests_on": [
-      {
-       "label": "F10",
-       "ref": "nhs_advice-for-the-families-of-drug-users",
-       "where": "Top of the page",
-       "quote": "Lots of families in the UK have a loved one who is using or trying to come off drugs. If you're the parent, partner, child or carer of someone who uses drugs, you may feel worried, frustrated and alone.",
-       "sha": "97bd09ac4b66de2b"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Families, including parents, may feel worried, frustrated and alone if a loved one uses drugs.",
-     "rests_on": [
-      {
-       "label": "F10",
+       "label": "F9",
        "ref": "nhs_advice-for-the-families-of-drug-users",
        "where": "Top of the page",
        "quote": "Lots of families in the UK have a loved one who is using or trying to come off drugs. If you're the parent, partner, child or carer of someone who uses drugs, you may feel worried, frustrated and alone.",
@@ -645,11 +721,42 @@
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 12 words of the short answer (“carers of someone who uses drugs may feel worried”): each line of How adds something t"
+    },
+    {
+     "part": "how2",
+     "text": "In one survey, mothers who were overprotective were more likely to have children who used every substance studied, but less likely to have children who abused alcohol.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "williams_2023",
+       "where": "Discussion › Parental problems",
+       "quote": "Out of five studies, one found that poor bonding plays a significant role in the development of ecstasy use. It also showed that mother overprotection correlates positively with all substances and negatively with alcohol abuse.",
+       "sha": "e8190754339edca4"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“abused”)"
     }
    ]
   }
  ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.8911,
+   "but": 0.0092,
+   "how1": 0.9612
+  },
+  "scores_quotes_alone": {
+   "short": 0.7618,
+   "but": 0.0109,
+   "how1": 0.9345
+  }
+ },
  "place": {
   "home": "facts",
   "also": [],
