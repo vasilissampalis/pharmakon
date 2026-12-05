@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v65_apply.py BATCH CHECKER_N [--dry]
+"""v65_apply.py BATCH CHECKER_N [--dry] [--plain-only]
 
 Apply a v65 checker's verdicts (data/verification/v65/BATCH/c<N>_out.json against c<N>_tasks.json):
 - anchors (results): through scripts/apply_targeted.py, as a round-2 check (confirmed and corrected anchors become
@@ -14,7 +14,7 @@ import v65_lib as L
 
 a = sys.argv[1:]
 if len(a) < 2: sys.exit(__doc__)
-batch, cn = a[0], a[1]; dry = "--dry" in a
+batch, cn = a[0], a[1]; dry = "--dry" in a; plain_only = "--plain-only" in a  # --plain-only: the anchors were applied already (a rerun after a stop)
 os.chdir(L.ROOT)
 D = pathlib.Path("data/verification/v65") / batch
 T = json.load(open(D / f"c{cn}_tasks.json", encoding="utf-8"))
@@ -28,7 +28,7 @@ op = D / f"c{cn}_anchor_out.json"
 op.write_text(json.dumps({"reader": O["reader"], "date": O["date"], "results": O.get("results", [])}, ensure_ascii=False, indent=1), encoding="utf-8")
 for r in O.get("results", []):
     if r["verdict"] != "confirmed": log["anchors"].append(r)
-cmd = ["python3", "-I", "scripts/apply_targeted.py", str(tp), str(op), str(D / f"c{cn}_anchor_patch.json")] + ([] if dry else ["--apply"])
+cmd = ["true"] if plain_only else ["python3", "-I", "scripts/apply_targeted.py", str(tp), str(op), str(D / f"c{cn}_anchor_patch.json")] + ([] if dry else ["--apply"])
 p = subprocess.run(cmd, capture_output=True, text=True); print(p.stdout[-1500:], p.stderr[-800:])
 if p.returncode: sys.exit("apply_targeted failed: nothing else applied")
 
@@ -52,7 +52,7 @@ for r in O.get("rate", []):
 Q = {x["n"]: x for x in T["tf"]}
 for r in O.get("quiz", []):
     q = Q[r["n"]]; items = wfile(q["writer"])["tf"][q["page"]]
-    j = next((i for i, x in enumerate(items) if x["claim"] == q["item"]["claim"] and x["statement"] == q["item"]["statement"]), None)
+    j = next((i for i, x in enumerate(items) if x and x["claim"] == q["item"]["claim"] and x["statement"] == q["item"]["statement"]), None)
     if j is None: continue
     if r["verdict"] == "reject" or r.get("weak"):
         log["tf"].append({"n": r["n"], "page": q["page"], "removed": items[j]["statement"], "reason": r.get("reason", "")}); items[j] = None
