@@ -22,3 +22,7 @@
 
 ## Papers that added nothing
 None. The companion paper (Sklerov 2005) is not on file.
+
+## Fix pass (checker 905)
+I applied every correction. Statement: the sentence about the text giving 3.25 to alcohol is removed (its anchor no longer carries it). Anchor 10's locate is now taken from Table 3 on p. 546. Davis craving (8%) now rests on the abstract anchor; limits rest on anchors 0 and 9.
+- Disagree, mescaline `short`: the fixed line said "mescaline users". The role sheet bans "users", so I made it "people who used mescaline" and kept the checker's point about self-reported conditions.
