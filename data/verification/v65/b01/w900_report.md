@@ -18,3 +18,12 @@ Krebs & Johansen 2012 added as one worked example. Its recalculation is undocume
 - Grant 2016: its drug use disorder figures (9.9% lifetime, 3.9% past year) are shares of all adults, with no denominator of people who used drugs, so they cannot answer either question. I wrote a slim card only.
 
 No automatic filter stopped any step.
+
+## Fix pass after checker 904 (2026-12-05)
+- Applied every corrected anchor, line and card as given. The pages left with fewer than two cards are left as they are: cannabis has one card for the cocaine-versus-cannabis answer, and mdma has none.
+- Anchor 9 (Krebs, p. 1070): on the 150-dpi page picture, the minus is printed: "Spearman's ρ −0.05". The text extraction drops it. I kept −0.05 in the statement, magnitude and anchor, and noted this in the anchor. The 0.07–0.26 range has no signs on the page.
+- The corrected anchors dropped some limits that were on pages the anchors cite but not in the checker's packet. I anchored them again: Wagner pp. 484–485 (household sample only, self-report and recall) and Vsevolozhskaya PDF p. 3 (non-institutionalized sample, computer-assisted self-interview, DSM-IV modules). Both are added to the general answer and the cocaine-versus-cannabis answer.
+- Krebs: I replaced "argued the same position in an earlier letter" with "cite a 2009 paper of their own", which is what the reference list shows. Funding is anchored at p. 1071.
+- In the general answer's plain text, "Not for most drugs" now reads "Not for cannabis, cocaine or alcohol", to match the corrected short line.
+
+Disagreement: anchor 9 (p. 1070): the page shows ρ −0.05 with its minus sign, so I restored the sign.
