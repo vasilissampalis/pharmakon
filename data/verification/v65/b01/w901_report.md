@@ -10,14 +10,10 @@ Card `sc_nutt_2009` against the pages:
 - The rest agrees, misprints included.
 
 ## cl_ket_horse_tranquilliser
-Rests on Li & Vlisides 2016 alone (PDF pp. 1, 2, 4, 8). By the editor's ruling all Mion 2017 anchors are removed: its own
+Rests on Li & Vlisides 2016 alone (PDF pp. 1, 2, 4, 8). Editor: all Mion 2017 anchors removed; its own
 note says it was not peer reviewed (p. 574), and the file is the journal's PROOF. The veterinary origin it alone states
 ("began as a veterinary anaesthetic", Belgian patent 1963, with no reference) is no longer in the answer. Status is now single study.
-- Smaller slips in Mion:
-  - "ketamine anaesthesia" in a paragraph on 1958 PCP trials;
-  - "S-(R)-ketamine" in the abstract;
-  - Collingridge dated 1980 in the text, 1987 in reference 48;
-  - first clinical studies dated 1965, where Li gives 1966.
+- Smaller slips in Mion are listed on its card.
 - Reader 863's notes on Li are confirmed: its reference record lacks 10:612.
 - The `mion_2017` reference record sits in `data/references/methamphetamine.json`.
 - Slim card `sc_mion_2017` is kept but not cited.
