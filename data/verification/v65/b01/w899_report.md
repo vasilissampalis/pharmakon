@@ -13,3 +13,12 @@ Shetty et al. (2015), 11 anchors, has no comparison group. Murphy et al. (2016),
 - Quinn et al. (2017) was not saved and was not read.
 
 No automatic filter stopped any step.
+
+## Fix pass (checker 904)
+I applied every correction and carried it through the plain answers, the rating notes and one myth-or-fact card ("pooled" became "combined"). Anchor 14: "MA users" and "high users" were reworded to person-first language; the content is unchanged.
+
+I disagree with four points, one line each:
+- p. 880: in the layout text, Table 3's column headings read "Total Moderate Severe".
+- p. 877: Table 1 gives 265 and 305. The editor confirmed this at the page, so the mismatch with Table 2 stands.
+- p. 684: "no significant difference between the groups on the other dental behaviors or outcomes" is on the page.
+- PDF p. 8, right column: age at starting, type of medicine, dose, discontinuation and adherence "could not be thoroughly assessed". The statement keeps this point.
