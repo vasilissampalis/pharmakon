@@ -15,3 +15,13 @@ Where the pages disagree:
 Rests on Goldstein 1985 alone: 9 anchors. One quote: the author's own label "impression". All figures quoted from others are marked second-hand. It does not contradict cl_meth_violence or cl_meth_crime.
 
 The existing cards matched the pages on every point used. No paper added nothing. No automatic filter stopped any step.
+
+## Fix pass (checker 903)
+- All 7 corrected anchors were applied and followed through. Statement, magnitude, plain text, grade and lines now say exactly what Güttinger compared: those still in treatment against those who had left, with no group that went without the programme. No line says "no comparison" outright any more; the checker's own rate line and card were reworded the same way.
+- Rehm: the note about urine tests now sits on cocaine only. "No causes given" was dropped for Rehm; Güttinger's "causes left to a separate study" stays.
+- The friends figure is now "21 to 27 in 100". Uchtenhagen's sentence now reads "equally positive", marked as his summary of other teams' trials.
+- New anchor: Güttinger PDF p. 3, Use of Substances, 1st paragraph (self-reports not checked by urine tests). It backs the statement and the rate line.
+- The violence plain text keeps the author's scope.
+- Three cards were removed, so three new cards were added under general to keep two per answer: one for the Swiss answer, two for violence. Each rests only on the lines. These cards and the new anchor have not been checked yet.
+
+Disagreements: none.
