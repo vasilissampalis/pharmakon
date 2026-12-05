@@ -15,39 +15,44 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-30",
+  "on": "2026-12-05",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
-   "writer": "openrouter:anthropic/claude-haiku-5.5",
-   "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "openrouter:openai/gpt-oss-120b",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
+   "reader": "gemini:gemini-3.1-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemini-3.5-flash-lite"
   },
-  "run": "46429426529",
+  "run": "47518966419",
   "read_by": {
-   "gemini-3.1-flash-lite": 3,
-   "gemini-3.5-flash-lite": 2
+   "gemini-3.1-flash-lite": 4,
+   "gemini-3.5-flash-lite": 1
   },
-  "read_seconds": 14,
+  "read_seconds": 21,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
   "neurons": 0.0,
-  "seconds": 79
+  "seconds": 100
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "the answer was not accepted: a further reader (gemini-3.5-flash-lite) did not accept it: The sentence combines information about ketamine and MXE and adds 'size' to the ketamine detection factors, which is not supported by the ketamine passage.",
  "gates": {
+  "reader": "gemini-3.5-flash-lite could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
   "read": "7 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes. The NZ Drug Foundation says ketamine can be found in urine for up to 14 days, and repeated doses can extend elimination time up to 11 days.”: The passages attribute the 14-day detection time and the 11-day elimination time due to repeated doses to toxicological studies/literat",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it says “both”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.83, but 0.36, how2 0.55, how3 0.34",
-  "check": "short: NOT accepted: the word it opens with (“Yes”) is not the answer the passages bear out: “Partly” would be fair: the passages say ketamine can be detected in urine, but do not establish that tests can find MXE or other ketamine-like drugs.; but: accepted; how2: accepted; how3: accepted"
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes. Ketamine can show in a urine test for several days, and a breakdown product (norketamine) was found in children's urine up to 14 days after one IV dose. For MXE, time in the body depends on amount, body size and oth”: the word it opens with (“Yes”) is not the answer the passag",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 4 of 5",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.84, but 0.83, how1 0.85, how2 0.93, how3 0.86",
+  "check": "short: NOT accepted: a further reader (gemini-3.5-flash-lite) did not accept it: The sentence combines information about ketamine and MXE and adds 'size' to the ketamine detection factors, which is not supported by the ketamine passage.; but: accepted; how1: accepted; how2: accepted; how3: accepted"
  },
  "sources": [
   {
@@ -76,10 +81,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
+     "verified_on": "2026-12-05",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-05"
      }
     },
     "volume": "2",
@@ -103,15 +108,23 @@
     "passage": 8,
     "where": "Introduction",
     "quote": "This work aims to perform a literature review of ketamine biotransformation and metabolomics, their pharmacological, toxicological effects, which have not been characterized sufficiently in most studies.",
-    "text": "a literature review of ketamine biotransformation and metabolomics, their pharmacological, toxicological effects"
+    "text": "a literature review of ketamine biotransformation and metabolomics"
    },
    "findings": [
+    {
+     "passage": 17,
+     "where": "Metabolism",
+     "quote": "5,6-dehydronorketamine has been posted as the most useful metabolite to target in a forensic context since it has a longer plasma half-life (i.e. detected for 6–10 days in volunteers).",
+     "text": "5,6-dehydronorketamine has a longer plasma half-life and was detected for 6 to 10 days in volunteers.",
+     "id": "F1",
+     "second_hand": ""
+    },
     {
      "passage": 13,
      "where": "Absorption, distribution and excretion",
      "quote": "Several studies described that frequently repeated doses of ketamine prolonged its elimination time as long as 11 days.",
      "text": "Frequently repeated doses of ketamine prolonged its elimination time as long as 11 days.",
-     "id": "F1",
+     "id": "F2",
      "second_hand": "Several studies described that frequently repeated doses of ketamine prolonged its elimination time as long as 11 days."
     },
     {
@@ -119,16 +132,8 @@
      "where": "Absorption, distribution and excretion",
      "quote": "In another study, norketamine was detected in urine samples up to 14 days after administration of a single intravenous dose of ketamine to children.",
      "text": "Norketamine was detected in urine samples up to 14 days after administration of a single intravenous dose of ketamine to children.",
-     "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 13,
-     "where": "Absorption, distribution and excretion",
-     "quote": "Other studies on human subjects given tritium-labelled ketamine intravenously have shown that while 91% of the administered radioactivity could be recovered in urine over a period of five days, only 20% of the dose is presented as parent drug, norketamine and 5,6-dehydronorketamine.",
-     "text": "In human subjects given tritium-labelled ketamine intravenously, 91% of the administered radioactivity could be recovered in urine over a period of five days.",
      "id": "F3",
-     "second_hand": "Other studies on human subjects given tritium-labelled ketamine intravenously have shown that while 91% of the administered radioactivity could be recovered in urine over a period "
+     "second_hand": ""
     }
    ],
    "limits": [
@@ -173,10 +178,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
+     "verified_on": "2026-12-05",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-05"
      }
     },
     "volume": "51",
@@ -199,14 +204,14 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "The goal of this review is to summarize the literature on the pharmacokinetics of intramuscular ketamine in humans. Ten studies assessing intramuscular ketamine pharmacokinetics were identified.",
-    "text": "a review of ten studies assessing intramuscular ketamine pharmacokinetics in humans"
+    "text": "A review of ten studies assessing the pharmacokinetics of intramuscular ketamine in humans."
    },
    "findings": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "The time to maximal plasma concentration ranged from 10 to 30 min and was largely uncorrelated with dose.",
-     "text": "The time to maximal plasma concentration ranged from 10 to 30 minutes and was largely uncorrelated with dose.",
+     "passage": 16,
+     "where": "Results › Children",
+     "quote": "Ketamine is rapidly absorbed and eliminated fairly quickly.",
+     "text": "Ketamine is absorbed rapidly and eliminated fairly quickly.",
      "id": "F4",
      "second_hand": ""
     },
@@ -214,7 +219,7 @@
      "passage": 21,
      "where": "Discussion",
      "quote": "Ketamine is mainly metabolized into the active metabolite, norketamine, which is hydroxylated into 6-hydroxy-norketamine and then excreted in bile and urine after glucuronoconjugation.",
-     "text": "Ketamine is mainly metabolized into the active metabolite norketamine, which is hydroxylated into 6-hydroxy-norketamine and then excreted in bile and urine after glucuronoconjugation.",
+     "text": "Ketamine is metabolized into norketamine, which is then hydroxylated and excreted in bile and urine.",
      "id": "F5",
      "second_hand": ""
     }
@@ -223,8 +228,8 @@
     {
      "passage": 26,
      "where": "Discussion › Limitations",
-     "quote": "Additionally, methodology varied greatly across studies, such as differences in pharmacokinetic modeling, number and types of pharmacokinetic parameters collected, and site of intramuscular injection.",
-     "text": "Methodology varied greatly across studies, including differences in pharmacokinetic modeling, the number and types of pharmacokinetic parameters collected, and the site of intramuscular injection.",
+     "quote": "Substantial variability in the reported bioavailability of intramuscular ketamine across studies, ranging from 41.1% to 93.0%, likely reflects differences in sampling durations, pharmacokinetic analysis methods, and study populations",
+     "text": "Variability in reported bioavailability is likely caused by differences in study populations, sampling durations, and pharmacokinetic analysis methods.",
      "id": "L2",
      "second_hand": ""
     }
@@ -252,15 +257,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       30
+       12,
+       5
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-30"
+     "verified_on": "2026-12-05"
     }
    },
    "title": "Methoxetamine (MXE)",
@@ -280,7 +285,7 @@
      "passage": 6,
      "where": "Mixing methoxetamine with other drugs / How does it make people behave?",
      "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
-     "text": "The duration of effects and how long the drug remains in the system depends on the amount taken, the person's size, and the use of other drugs.",
+     "text": "The duration of effects and how long the drug stays in the system depends on the amount taken, the person's size, and other drugs taken.",
      "id": "F6",
      "second_hand": ""
     }
@@ -289,7 +294,7 @@
     {
      "passage": 11,
      "where": "Mixing methoxetamine with other drugs / What does it look like?",
-     "quote": "Although there is very little evidence about its short and long-term effects, we do know that it is chemically related to dissociative anaesthetics like ketamine and PCP",
+     "quote": "Although there is very little evidence about its short and long-term effects, we do know that it is chemically related to dissociative anaesthetics like ketamine and PCP, and has similar effects.",
      "text": "There is very little evidence regarding the short and long-term effects of methoxetamine.",
      "id": "L3",
      "second_hand": ""
@@ -318,15 +323,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       30
+       12,
+       5
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-30"
+     "verified_on": "2026-12-05"
     }
    },
    "title": "Ketamine",
@@ -346,7 +351,7 @@
      "passage": 11,
      "where": "Mixing ketamine with other drugs / How long will it be detectable?",
      "quote": "Ketamine can be detected in a urine test for several days after taking it.",
-     "text": "Ketamine can be detected in a urine test for several days after it is taken.",
+     "text": "Ketamine can be detected in a urine test for several days after taking it.",
      "id": "F7",
      "second_hand": ""
     }
@@ -356,7 +361,7 @@
      "passage": 11,
      "where": "Mixing ketamine with other drugs / How long will it be detectable?",
      "quote": "How long a drug can be detected for depends on how much is taken and which testing kit is used. This is only a general guide.",
-     "text": "The detection time depends on the amount taken and the specific testing kit used, and the information provided is only a general guide.",
+     "text": "The detection time depends on the amount taken and the testing kit used, and this information is only a general guide.",
      "id": "L4",
      "second_hand": ""
     }
@@ -366,7 +371,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "MXE detection in drug tests",
+ "missing": "whether MXE can be detected by standard drug tests",
  "wanted": [
   {
    "doi": "10.1097/aln.0000000000003577",
@@ -399,6 +404,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-30",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -419,7 +432,7 @@
    "thrown": [
     {
      "kind": "finding",
-     "text": "Ketamine elimination clearance is high at approximately 12 to 20 mL/min/kg.",
+     "text": "The elimination clearance of ketamine is high, at approximately 12–20 mL/min/kg.",
      "quote": "Ketamine elimination clearance is high (~ 12–20 mL/min/kg).",
      "why": "it holds an amount or a time between uses"
     }
@@ -452,108 +465,68 @@
  ],
  "plan": {
   "short": [
+   "F7",
    "F6",
-   "F2",
-   "F7"
+   "F1"
   ],
-  "direct": "Yes",
+  "direct": "It depends",
   "but": [
    "L4"
   ],
   "how": [
    [
-    "F6"
-   ],
-   [
     "F7"
    ],
    [
-    "DA",
-    "F1",
-    "F2"
+    "F6"
+   ],
+   [
+    "F1"
    ]
   ],
-  "unanswered": "MXE detection in drug tests"
+  "unanswered": "whether MXE can be detected by standard drug tests"
  },
- "dropped": [
-  {
-   "try": 1,
-   "part": "how1",
-   "text": "How long MXE's effects last and how long it stays in the body depend on the amount taken, body size and other drugs taken.",
-   "rests_on": [
-    {
-     "label": "F6",
-     "ref": "frank_methoxetamine",
-     "where": "Mixing methoxetamine with other drugs / How does it make people behave?",
-     "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
-     "sha": "bb93e9555f64ece8"
-    }
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    false,
+    "The sentence combines information about ketamine and MXE and adds 'size' to the ketamine detection factors, which is not supported by the ketamine passage."
    ],
-   "by": "a rule",
-   "said": "a rule: it repeats 9 words of the short answer (“on the amount taken body size and other drugs”): each line of How adds something the short answer does not already say"
-  },
-  {
-   "try": 1,
-   "part": "how3",
-   "text": "Several earlier studies described that frequent ketamine doses prolonged its elimination up to 11 days.",
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "dinisoliveira_2017",
-     "where": "Introduction",
-     "quote": "This work aims to perform a literature review of ketamine biotransformation and metabolomics, their pharmacological, toxicological effects, which have not been characterized sufficiently in most studies.",
-     "sha": "5beba2190307f383"
-    },
-    {
-     "label": "F1",
-     "ref": "dinisoliveira_2017",
-     "where": "Absorption, distribution and excretion",
-     "quote": "Several studies described that frequently repeated doses of ketamine prolonged its elimination time as long as 11 days.",
-     "sha": "9f7232045fa688c4"
-    },
-    {
-     "label": "F2",
-     "ref": "dinisoliveira_2017",
-     "where": "Absorption, distribution and excretion",
-     "quote": "In another study, norketamine was detected in urine samples up to 14 days after administration of a single intravenous dose of ketamine to children.",
-     "sha": "9f7232045fa688c4"
-    }
+   "but": [
+    true,
+    ""
    ],
-   "by": "a rule",
-   "said": "a rule: it says what a source did or looked at, not what it found: state the result itself, with who was studied and how it was measured where the items say it"
-  },
-  {
-   "try": 3,
-   "part": "how1",
-   "text": "On MXE, effects and time in the body are described together, with the same three factors named for both.",
-   "rests_on": [
-    {
-     "label": "F6",
-     "ref": "frank_methoxetamine",
-     "where": "Mixing methoxetamine with other drugs / How does it make people behave?",
-     "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
-     "sha": "bb93e9555f64ece8"
-    }
+   "how1": [
+    true,
+    ""
    ],
-   "by": "a rule",
-   "said": "a rule: it says “both”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
+   "how2": [
+    true,
+    ""
+   ],
+   "how3": [
+    true,
+    ""
+   ]
   }
- ],
+ },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.8315,
-   "but": 0.3588,
-   "how2": 0.5472,
-   "how3": 0.342
+   "short": 0.8435,
+   "but": 0.8343,
+   "how1": 0.8528,
+   "how2": 0.9256,
+   "how3": 0.8564
   },
   "scores_quotes_alone": {
-   "short": 0.4408,
-   "but": 0.8476,
-   "how2": 0.2406,
-   "how3": 0.2816
+   "short": 0.6314,
+   "but": 0.9402,
+   "how1": 0.9121,
+   "how2": 0.7849,
+   "how3": 0.7124
   }
  },
  "tries": [
@@ -563,37 +536,30 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, ketamine can show in urine for several days after use. In children given one intravenous dose, a breakdown product, norketamine, showed in urine up to 14 days. For MXE, how long it stays depends on the amount taken, body size and other drugs.",
+     "text": "It depends. Ketamine can be found in urine for several days. For MXE, how long it stays in the body depends on amount, size, and other drugs.",
      "rests_on": [
-      {
-       "label": "F6",
-       "ref": "frank_methoxetamine",
-       "where": "Mixing methoxetamine with other drugs / How does it make people behave?",
-       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
-       "sha": "bb93e9555f64ece8"
-      },
-      {
-       "label": "F2",
-       "ref": "dinisoliveira_2017",
-       "where": "Absorption, distribution and excretion",
-       "quote": "In another study, norketamine was detected in urine samples up to 14 days after administration of a single intravenous dose of ketamine to children.",
-       "sha": "9f7232045fa688c4"
-      },
       {
        "label": "F7",
        "ref": "frank_ketamine",
        "where": "Mixing ketamine with other drugs / How long will it be detectable?",
        "quote": "Ketamine can be detected in a urine test for several days after taking it.",
        "sha": "e5e838523670c2b9"
+      },
+      {
+       "label": "F6",
+       "ref": "frank_methoxetamine",
+       "where": "Mixing methoxetamine with other drugs / How does it make people behave?",
+       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+       "sha": "bb93e9555f64ece8"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The passages say ketamine can be detected in urine, but do not say whether tests can detect MXE or the other drugs in the question. A fairer opening would be: “Ketamine"
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The sentence says MXE detection depends on 'size', whereas the passage says 'your size', and mixes details from two separate sources regarding ketamine urine detection and MXE."
     },
     {
      "part": "but",
-     "text": "Detection time depends on the amount taken and the testing kit used, and the information is only a general guide.",
+     "text": "Detection time depends on the amount taken and the testing kit used, so this is only a general guide.",
      "rests_on": [
       {
        "label": "L4",
@@ -606,8 +572,8 @@
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "A urine test can detect ketamine for several days after it is taken.",
+     "part": "how1",
+     "text": "Ketamine can be detected in a urine test for several days after taking it.",
      "rests_on": [
       {
        "label": "F7",
@@ -615,6 +581,34 @@
        "where": "Mixing ketamine with other drugs / How long will it be detectable?",
        "quote": "Ketamine can be detected in a urine test for several days after taking it.",
        "sha": "e5e838523670c2b9"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "For MXE, how long the effects last and the drug stays in the system depends on how much was taken, body size, and other drugs.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "frank_methoxetamine",
+       "where": "Mixing methoxetamine with other drugs / How does it make people behave?",
+       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+       "sha": "bb93e9555f64ece8"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "In volunteers, a ketamine breakdown product called 5,6-dehydronorketamine was detected for 6 to 10 days.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "dinisoliveira_2017",
+       "where": "Metabolism",
+       "quote": "5,6-dehydronorketamine has been posted as the most useful metabolite to target in a forensic context since it has a longer plasma half-life (i.e. detected for 6–10 days in volunteers).",
+       "sha": "e075b8aa083f4369"
       }
      ],
      "ok": true
@@ -623,32 +617,34 @@
   },
   {
    "try": 2,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "It depends on the drug. Ketamine can be detected in a urine test for several days after it is taken. For MXE, how long it stays in the body depends on how much is taken, body size, and other drugs used.",
+     "text": "It depends. Ketamine can be found in urine for several days. For MXE, how long it stays in the body depends on amount, size, and other drugs.",
      "rests_on": [
-      {
-       "label": "F6",
-       "ref": "frank_methoxetamine",
-       "where": "Mixing methoxetamine with other drugs / How does it make people behave?",
-       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
-       "sha": "bb93e9555f64ece8"
-      },
       {
        "label": "F7",
        "ref": "frank_ketamine",
        "where": "Mixing ketamine with other drugs / How long will it be detectable?",
        "quote": "Ketamine can be detected in a urine test for several days after taking it.",
        "sha": "e5e838523670c2b9"
+      },
+      {
+       "label": "F6",
+       "ref": "frank_methoxetamine",
+       "where": "Mixing methoxetamine with other drugs / How does it make people behave?",
+       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+       "sha": "bb93e9555f64ece8"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The sentence combines information about ketamine and MXE regarding how long they stay in the body, but misattributes the factors (amount, size, and other drugs) to MXE based on the MXE passage, while the passage states those factors for MXE"
     },
     {
      "part": "but",
-     "text": "How long a drug can be detected depends on how much is taken and which testing kit is used, and the guide is only general.",
+     "text": "Detection time depends on the amount taken and the testing kit used, so this is only a general guide.",
      "rests_on": [
       {
        "label": "L4",
@@ -658,13 +654,25 @@
        "sha": "e5e838523670c2b9"
       }
      ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it repeats 6 words of the short answer (“depends on how much is taken”): the But adds a limit the short answer does not already say"
+     "ok": true
     },
     {
      "part": "how1",
-     "text": "How long MXE stays in the system depends on how much is taken, a person's size, and other drugs they may have taken.",
+     "text": "Ketamine can be detected in a urine test for several days after taking it.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "frank_ketamine",
+       "where": "Mixing ketamine with other drugs / How long will it be detectable?",
+       "quote": "Ketamine can be detected in a urine test for several days after taking it.",
+       "sha": "e5e838523670c2b9"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "For MXE, how long the effects last and the drug stays in the system depends on the amount taken, the person's size, and other drugs taken.",
      "rests_on": [
       {
        "label": "F6",
@@ -677,45 +685,15 @@
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "Ketamine can be detected in a urine test for several days after it is taken.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "frank_ketamine",
-       "where": "Mixing ketamine with other drugs / How long will it be detectable?",
-       "quote": "Ketamine can be detected in a urine test for several days after taking it.",
-       "sha": "e5e838523670c2b9"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 15 words of the short answer (“ketamine can be detected in a urine test for”): each line of How adds something the sh"
-    },
-    {
      "part": "how3",
-     "text": "Earlier work found that repeated ketamine doses extended elimination time up to 11 days. Another study found norketamine, a related substance, in urine up to 14 days after one IV dose given to children.",
+     "text": "In volunteers, a ketamine breakdown product called 5,6-dehydronorketamine was detected for 6 to 10 days.",
      "rests_on": [
-      {
-       "label": "DA",
-       "ref": "dinisoliveira_2017",
-       "where": "Introduction",
-       "quote": "This work aims to perform a literature review of ketamine biotransformation and metabolomics, their pharmacological, toxicological effects, which have not been characterized sufficiently in most studies.",
-       "sha": "5beba2190307f383"
-      },
       {
        "label": "F1",
        "ref": "dinisoliveira_2017",
-       "where": "Absorption, distribution and excretion",
-       "quote": "Several studies described that frequently repeated doses of ketamine prolonged its elimination time as long as 11 days.",
-       "sha": "9f7232045fa688c4"
-      },
-      {
-       "label": "F2",
-       "ref": "dinisoliveira_2017",
-       "where": "Absorption, distribution and excretion",
-       "quote": "In another study, norketamine was detected in urine samples up to 14 days after administration of a single intravenous dose of ketamine to children.",
-       "sha": "9f7232045fa688c4"
+       "where": "Metabolism",
+       "quote": "5,6-dehydronorketamine has been posted as the most useful metabolite to target in a forensic context since it has a longer plasma half-life (i.e. detected for 6–10 days in volunteers).",
+       "sha": "e075b8aa083f4369"
       }
      ],
      "ok": true
@@ -728,7 +706,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes. Ketamine can show in a urine test for several days, and a breakdown product (norketamine) was found in children's urine up to 14 days after one IV dose. For MXE, time in the body depends on amount, body size and other drugs.",
+     "text": "It depends. Ketamine can be found in urine for several days. For MXE, how long it stays in the body depends on amount, size, and other drugs.",
      "rests_on": [
       {
        "label": "F7",
@@ -736,13 +714,6 @@
        "where": "Mixing ketamine with other drugs / How long will it be detectable?",
        "quote": "Ketamine can be detected in a urine test for several days after taking it.",
        "sha": "e5e838523670c2b9"
-      },
-      {
-       "label": "F2",
-       "ref": "dinisoliveira_2017",
-       "where": "Absorption, distribution and excretion",
-       "quote": "In another study, norketamine was detected in urine samples up to 14 days after administration of a single intravenous dose of ketamine to children.",
-       "sha": "9f7232045fa688c4"
       },
       {
        "label": "F6",
@@ -753,12 +724,12 @@
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: “Partly” would be fair: the passages say ketamine can be detected in urine, but do not establish that tests can find MXE or other ketamine-like drugs."
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The sentence combines information about ketamine and MXE and adds 'size' to the ketamine detection factors, which is not supported by the ketamine passage."
     },
     {
      "part": "but",
-     "text": "Detection times are only a general guide, and the testing kit used changes them.",
+     "text": "Detection time depends on the amount taken and the testing kit used, so this is only a general guide.",
      "rests_on": [
       {
        "label": "L4",
@@ -771,8 +742,8 @@
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "For ketamine in urine, the page gives only 'several days', with no exact number.",
+     "part": "how1",
+     "text": "Ketamine can be detected in a urine test for several days after taking it.",
      "rests_on": [
       {
        "label": "F7",
@@ -785,22 +756,29 @@
      "ok": true
     },
     {
-     "part": "how3",
-     "text": "Earlier work, cited in a literature review of ketamine breakdown, found repeated doses could prolong elimination up to 11 days.",
+     "part": "how2",
+     "text": "For MXE, how long the effects last and the drug stays in the system depends on the amount taken, the person's size, and other drugs taken.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "dinisoliveira_2017",
-       "where": "Introduction",
-       "quote": "This work aims to perform a literature review of ketamine biotransformation and metabolomics, their pharmacological, toxicological effects, which have not been characterized sufficiently in most studies.",
-       "sha": "5beba2190307f383"
-      },
+       "label": "F6",
+       "ref": "frank_methoxetamine",
+       "where": "Mixing methoxetamine with other drugs / How does it make people behave?",
+       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+       "sha": "bb93e9555f64ece8"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "In volunteers, a ketamine breakdown product called 5,6-dehydronorketamine was detected for 6 to 10 days.",
+     "rests_on": [
       {
        "label": "F1",
        "ref": "dinisoliveira_2017",
-       "where": "Absorption, distribution and excretion",
-       "quote": "Several studies described that frequently repeated doses of ketamine prolonged its elimination time as long as 11 days.",
-       "sha": "9f7232045fa688c4"
+       "where": "Metabolism",
+       "quote": "5,6-dehydronorketamine has been posted as the most useful metabolite to target in a forensic context since it has a longer plasma half-life (i.e. detected for 6–10 days in volunteers).",
+       "sha": "e075b8aa083f4369"
       }
      ],
      "ok": true
