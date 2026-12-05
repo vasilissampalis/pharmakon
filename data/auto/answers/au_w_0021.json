@@ -17,38 +17,140 @@
   "heroin"
  ],
  "made": {
-  "on": "2026-11-29",
+  "on": "2026-12-05",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "openrouter:openai/gpt-oss-120b",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "@cf/openai/gpt-oss-120b",
+   "planner": "@cf/openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "46214741901",
-  "read_seconds": 100,
+  "run": "47456551453",
+  "read_by": {
+   "llama-4-scout-17b-16e-instruct": 4,
+   "gemini-3.5-flash-lite": 1
+  },
+  "read_seconds": 15,
   "from": {
-   "papers": 1,
+   "papers": 2,
    "summaries": 0,
-   "official": 0
+   "official": 2
   },
-  "neurons": 44.0,
-  "seconds": 186
+  "neurons": 1246.3,
+  "seconds": 65
  },
  "status": "none",
  "why": "the second reader did not accept the answer",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-120b read from there",
-  "time": "2 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "3 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.54, but 0.98, how1 0.98, how2 0.67, how3 0.98",
-  "check": "short: NOT accepted: The passages say fentanyl and its analogs are adulterated into illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills; they do not say those substances adulterate street heroin.; but: NOT accepted: it is about something else than the short answer (A qualified “possibly” would be fair, not a flat “Yes”: the passages do not establish what a particular street-heroin supply contains or whether it remains heroin.); how1: accepted; how2: NOT accepted: The passages do not say illicit heroin is often adulterated with the listed substances. They describe fentanyl and its analogs being adulterated into illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills.; how3: accepted"
+  "read": "11 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes, street heroin can be adulterated with fentanyl, cocaine, methamphetamine, and counterfeit pills.”: The passages say fentanyl and its analogs are adulterated into illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills; they do not say those substances adult",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.76, but 0.91, how1 0.91, how2 0.93, how3 0.96, how4 0.53",
+  "check": "short: NOT accepted: the word it opens with (“Yes”) is not the answer the passages bear out: The opening word “Yes” is a flat affirmation not reflected in the sources; the sources do not state unequivocally that street heroin is still heroin, only that it is of; but: accepted; how1: accepted; how2: accepted; how3: accepted; how4: accepted",
+  "rules": "broken at try 2: short: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words"
  },
  "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "misailidi_2018",
+    "type": "article-journal",
+    "title": "Fentanyls continue to replace heroin in the drug arena: The cases of ocfentanil and carfentanil",
+    "author": [
+     {
+      "family": "Misailidi",
+      "given": "Nektaria"
+     },
+     {
+      "family": "Papoutsis",
+      "given": "Ioannis"
+     },
+     {
+      "family": "Nikolaou",
+      "given": "Panagiota"
+     },
+     {
+      "family": "Dona",
+      "given": "Artemisia"
+     },
+     {
+      "family": "Spiliopoulou",
+      "given": "Chara"
+     },
+     {
+      "family": "Athanaselis",
+      "given": "Sotiris"
+     }
+    ],
+    "container-title": "Forensic Toxicology",
+    "issued": {
+     "date-parts": [
+      [
+       2018
+      ]
+     ]
+    },
+    "DOI": "10.1007/s11419-017-0379-4",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-05",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-05"
+     },
+     "online_first_year": 2017
+    },
+    "volume": "36",
+    "issue": "1",
+    "page": "12-32",
+    "PMCID": "PMC5754389"
+   },
+   "doi": "10.1007/s11419-017-0379-4",
+   "pmcid": "PMC5754389",
+   "title": "Fentanyls continue to replace heroin in the drug arena: the cases of ocfentanil and carfentanil",
+   "year": 2018,
+   "journal": "Forensic toxicology",
+   "kind": "review",
+   "people": true,
+   "near": 0.743,
+   "money": [
+    "There are no financial or other relations that could lead to a conflict of interest."
+   ],
+   "design": null,
+   "findings": [
+    {
+     "passage": 15,
+     "where": "Ocfentanil › Prevalence and use",
+     "quote": "Cases in which fentanyls are sold under the guise of heroin are common worldwide.",
+     "text": "Fentanyls are often sold as heroin.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 8,
+     "where": "Introduction",
+     "quote": "Carfentanil is often used to adulterate heroin, fentanyl, and other drugs of abuse.",
+     "text": "Carfentanil is often used to adulterate heroin.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 48,
+     "where": "Carfentanil › Prevalence and use",
+     "quote": "Carfentanil is often used to adulterate heroin, cocaine, and fentanyl. In some other cases, it is labeled and sold as heroin.",
+     "text": "Carfentanil is sometimes labeled and sold as heroin.",
+     "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "A"
+  },
   {
    "read": "full",
    "ref": {
@@ -95,10 +197,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-29",
+     "verified_on": "2026-12-05",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-29"
+      "checked_on": "2026-12-05"
      }
     },
     "volume": "9",
@@ -113,7 +215,7 @@
    "journal": "Translational psychiatry",
    "kind": "review",
    "people": false,
-   "near": 0.664,
+   "near": 0.665,
    "money": [
     "The authors declare that they have no conflict of interest."
    ],
@@ -121,31 +223,31 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "This review summarizes the recent epidemic and evolution of illicit fentanyl use, its pharmacological mechanisms and side effects, and the potential clinical management and prevention of fentanyl-related overdoses.",
-    "text": "Review article summarizing illicit fentanyl use and its impact on public health"
+    "text": "research paper on fentanyl use and overdose"
    },
    "findings": [
+    {
+     "passage": 2,
+     "where": "Introduction",
+     "quote": "Since 1979, fentanyl and its analogs have been synthesized in laboratories and sold as heroin substitutes or mixed with other illicitly sourced drugs, leading to an increase in fentanyl-related overdose deaths.",
+     "text": "Fentanyl and its analogs have been mixed with heroin and other drugs since 1979.",
+     "id": "F4",
+     "second_hand": ""
+    },
     {
      "passage": 3,
      "where": "Introduction",
      "quote": "Synthetic opioids are also increasingly detected in illicit supplies of heroin, methamphetamine, and counterfeit pills.",
-     "text": "Synthetic opioids, such as fentanyl, are increasingly found in illicit heroin supplies.",
-     "id": "F1",
+     "text": "Fentanyl is increasingly found in illicit supplies of heroin.",
+     "id": "F5",
      "second_hand": ""
     },
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "fentanyl and its analogs are widely synthesized in laboratories and adulterated with illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills",
-     "text": "Illicit heroin is often adulterated with fentanyl, cocaine, methamphetamine, and counterfeit pills.",
-     "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 6,
-     "where": "Epidemic and evolution of illicit fentanyl use",
-     "quote": "Fentanyl is ~30–50 times more potent than heroin, and smaller volumes of heroin and other drugs that are adulterated with fentanyl can produce powerful effects with lower production costs.",
-     "text": "Fentanyl is about 30–50 times more potent than heroin, so small amounts mixed into heroin produce strong effects.",
-     "id": "F3",
+     "passage": 2,
+     "where": "Introduction",
+     "quote": "Fentanyl was first developed in 1960 by Paul Janssen as a potent opioid anesthetic and analgesic. At the time, fentanyl was the fastest-acting opioid discovered to date and more powerful than morphine (50–100 times) and heroin (30–50 times),",
+     "text": "Fentanyl is 30–50 times more potent than heroin.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
@@ -154,23 +256,175 @@
      "passage": 13,
      "where": "Interventions for the management and prevention of fentanyl overdose",
      "quote": "Sparse data are available on the effectiveness of interventions to prevent overdoses that are caused by illicitly manufactured fentanyl (Table).",
-     "text": "There is limited data on how effective interventions are at preventing overdoses caused by illicitly manufactured fentanyl.",
+     "text": "There is a lack of data on the effectiveness of interventions to prevent fentanyl overdoses.",
      "id": "L1",
      "second_hand": ""
     }
    ],
-   "tag": "A"
+   "tag": "B"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "frank_heroin",
+    "type": "webpage",
+    "title": "Heroin",
+    "author": [
+     {
+      "literal": "FRANK"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      []
+     ]
+    },
+    "URL": "https://www.talktofrank.com/drug/heroin",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       5
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-05"
+    }
+   },
+   "title": "Heroin",
+   "year": null,
+   "kind": "official",
+   "people": true,
+   "near": 0.721,
+   "name": "FRANK",
+   "short": "FRANK",
+   "tier": 1,
+   "address": "https://www.talktofrank.com/drug/heroin",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 1,
+     "where": "Top of the page",
+     "quote": "Some drugs are increasingly cut with dangerous synthetic opioids like nitazenes, which have killed 100s of people in the UK in the past year.",
+     "text": "Street heroin is increasingly cut with dangerous synthetic opioids like nitazenes, which have killed hundreds of people in the UK in the past year.",
+     "id": "F7",
+     "second_hand": ""
+    },
+    {
+     "passage": 15,
+     "where": "Mixing heroin with other drugs / What is heroin cut with?",
+     "quote": "Heroin is often cut with other things, for example highly-potent opioids (like fentanyls) which are even more dangerous than heroin itself.",
+     "text": "Heroin is often cut with highly-potent opioids like fentanyls, which are even more dangerous than heroin itself.",
+     "id": "F8",
+     "second_hand": ""
+    },
+    {
+     "passage": 15,
+     "where": "Mixing heroin with other drugs / What is heroin cut with?",
+     "quote": "It’s common for heroin to be mixed with a variety of other substances, such as sugar, starch, powdered milk, quinine or paracetamol – as these increase the weight and the drug dealer’s profits.",
+     "text": "Heroin is commonly mixed with substances like sugar, starch, powdered milk, quinine or paracetamol to increase weight and profit.",
+     "id": "F9",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 1,
+     "where": "Top of the page",
+     "quote": "This is happening in a wide range of drugs, not just heroin, and you can never really know what is in any street or counterfeit drug.",
+     "text": "You can never really know what is in any street or counterfeit drug.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
+   "tag": "C"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "healthcanada_heroin",
+    "type": "webpage",
+    "title": "Heroin",
+    "author": [
+     {
+      "literal": "Health Canada"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2023,
+       3,
+       14
+      ]
+     ]
+    },
+    "URL": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/heroin.html",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       5
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-05"
+    },
+    "publisher": "Government of Canada"
+   },
+   "title": "Heroin",
+   "year": 2023,
+   "kind": "official",
+   "people": true,
+   "near": 0.71,
+   "name": "Health Canada",
+   "short": "Health Canada",
+   "tier": 1,
+   "address": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/heroin.html",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 3,
+     "where": "About heroin",
+     "quote": "Illegal heroin is often mixed with other things that look the same, including: sugars; starch; quinine (a drug made from cinchona bark)",
+     "text": "Illegal heroin is often mixed with sugars, starch, or quinine.",
+     "id": "F10",
+     "second_hand": ""
+    },
+    {
+     "passage": 3,
+     "where": "About heroin",
+     "quote": "Heroin is increasingly found laced with fentanyl, a more powerful, synthetic opioid.",
+     "text": "Heroin is increasingly found laced with fentanyl.",
+     "id": "F11",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "D"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "exact prevalence of each adulterant",
  "wanted": [
   {
    "doi": "10.1016/j.drugalcdep.2016.11.033",
    "apa": "Suzuki, J., & El-Haddad, S. (2017). A review: Fentanyl and non-pharmaceutical fentanyls. Drug and Alcohol Dependence, 171, 107–116. https://doi.org/10.1016/j.drugalcdep.2016.11.033",
-   "near": 0.684,
-   "why": "a review or meta-analysis in people; nearness to the question 0.68; cited 292 times; its full text is not open",
+   "near": 0.688,
+   "why": "a review or meta-analysis in people; nearness to the question 0.69; cited 292 times; its full text is not open",
    "file": "suzuki_2017_j_drugalcdep_2016_11_033.pdf"
   },
   {
@@ -221,6 +475,14 @@
    "why": "no draft passed: broken at try 3: short: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-29",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -229,9 +491,27 @@
    "read": "full",
    "kind": "review",
    "at": "10.1007/s11419-017-0379-4",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "A review of research papers",
+     "quote": "All reviewed information was gathered through a detailed search of PubMed and the World Wide Web using relevant keywords.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The review only looked at information available through PubMed and the World Wide Web.",
+     "quote": "More than 1400 fentanyl analogues have been synthesized over the years in order to mimic fentanyl’s opioid effects and outsmart the law because fentanyl is a controlled substance in most countries int",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The review relied on online data and may not be comprehensive.",
+     "quote": "Conversations taking place on drug forums show that these fentanyl analogues are already well-known among drug addicts.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Heroin and its metabolites: relevance to heroin use disorder",
@@ -239,8 +519,7 @@
    "kind": "review",
    "at": "10.1038/s41398-023-02406-5",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
   },
   {
    "title": "The rising crisis of illicit fentanyl use, overdose, and potential therapeutic strategies",
@@ -249,41 +528,72 @@
    "at": "10.1038/s41398-019-0625-0",
    "kept": 3,
    "thrown": []
+  },
+  {
+   "title": "Heroin",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.talktofrank.com/drug/heroin",
+   "kept": 3,
+   "thrown": []
+  },
+  {
+   "title": "Heroin",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/heroin.html",
+   "kept": 2,
+   "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "F2",
-   "F1"
+   "F5",
+   "F9"
   ],
   "direct": "Yes",
-  "but": [],
+  "but": [
+   "L2"
+  ],
   "how": [
    [
-    "DA",
-    "F2",
-    "F1"
+    "F8",
+    "F9"
+   ],
+   [
+    "F10",
+    "F11"
+   ],
+   [
+    "F1",
+    "F2"
+   ],
+   [
+    "F4",
+    "F5"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "exact prevalence of each adulterant"
  },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.5389,
-   "but": 0.9797,
-   "how1": 0.9802,
-   "how2": 0.6685,
-   "how3": 0.9823
+   "short": 0.7639,
+   "but": 0.911,
+   "how1": 0.9101,
+   "how2": 0.9287,
+   "how3": 0.9562,
+   "how4": 0.5318
   },
   "scores_quotes_alone": {
-   "short": 0.2992,
-   "but": 0.5073,
-   "how1": 0.8839,
-   "how2": 0.3746,
-   "how3": 0.8261
+   "short": 0.0084,
+   "but": 0.8777,
+   "how1": 0.6258,
+   "how2": 0.5814,
+   "how3": 0.6218,
+   "how4": 0.466
   }
  },
  "tries": [
@@ -293,79 +603,117 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, street heroin can contain other substances like fentanyl, cocaine, and methamphetamine.",
+     "text": "Yes, street heroin is often cut with fentanyl and other substances like sugar, starch, or quinine.",
      "rests_on": [
       {
-       "label": "F2",
-       "ref": "han_2019",
-       "where": "Abstract",
-       "quote": "fentanyl and its analogs are widely synthesized in laboratories and adulterated with illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills",
-       "sha": "21bbd28c2bad091a"
-      },
-      {
-       "label": "F1",
+       "label": "F5",
        "ref": "han_2019",
        "where": "Introduction",
        "quote": "Synthetic opioids are also increasingly detected in illicit supplies of heroin, methamphetamine, and counterfeit pills.",
        "sha": "010a38d21c516cac"
+      },
+      {
+       "label": "F9",
+       "ref": "frank_heroin",
+       "where": "Mixing heroin with other drugs / What is heroin cut with?",
+       "quote": "It’s common for heroin to be mixed with a variety of other substances, such as sugar, starch, powdered milk, quinine or paracetamol – as these increase the weight and the drug dealer’s profits.",
+       "sha": "8baa69e65dbe2251"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passages support synthetic opioids such as fentanyl in illicit heroin supplies, but do not say heroin contains cocaine or methamphetamine. The sentence also does not preserve the editor’s caution about claiming what a particular supply "
+     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The opening word “Yes” gives a flat affirmative answer to the question “Is street heroin still heroin…”, which the source material does not support; the editor’s note e"
     },
     {
      "part": "but",
-     "text": "But this is a review article, not a primary study.",
+     "text": "You can never really know what is in any street or counterfeit drug.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "han_2019",
-       "where": "Abstract",
-       "quote": "This review summarizes the recent epidemic and evolution of illicit fentanyl use, its pharmacological mechanisms and side effects, and the potential clinical management and prevention of fentanyl-related overdoses.",
-       "sha": "21bbd28c2bad091a"
+       "label": "L2",
+       "ref": "frank_heroin",
+       "where": "Top of the page",
+       "quote": "This is happening in a wide range of drugs, not just heroin, and you can never really know what is in any street or counterfeit drug.",
+       "sha": "93deacaa95d9053f"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (“Unclear” would be fair: the passages do not establish that street heroin is still heroin, and the editor explicitly warns against a flat “Yes.” Sentence 2 is about the source being a review, not a limit on what street heroin contains.)"
+     "ok": true
     },
     {
      "part": "how1",
-     "text": "A 2019 review article summarized illicit fentanyl use and its impact on public health.",
+     "text": "Heroin is often cut with highly-potent opioids like fentanyls and substances like sugar, starch, powdered milk, quinine or paracetamol.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "han_2019",
-       "where": "Abstract",
-       "quote": "This review summarizes the recent epidemic and evolution of illicit fentanyl use, its pharmacological mechanisms and side effects, and the potential clinical management and prevention of fentanyl-related overdoses.",
-       "sha": "21bbd28c2bad091a"
+       "label": "F8",
+       "ref": "frank_heroin",
+       "where": "Mixing heroin with other drugs / What is heroin cut with?",
+       "quote": "Heroin is often cut with other things, for example highly-potent opioids (like fentanyls) which are even more dangerous than heroin itself.",
+       "sha": "8baa69e65dbe2251"
+      },
+      {
+       "label": "F9",
+       "ref": "frank_heroin",
+       "where": "Mixing heroin with other drugs / What is heroin cut with?",
+       "quote": "It’s common for heroin to be mixed with a variety of other substances, such as sugar, starch, powdered milk, quinine or paracetamol – as these increase the weight and the drug dealer’s profits.",
+       "sha": "8baa69e65dbe2251"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "Illicit heroin is often adulterated with fentanyl, cocaine, methamphetamine, and counterfeit pills.",
+     "text": "Illegal heroin is often mixed with sugars, starch, or quinine and increasingly found laced with fentanyl.",
      "rests_on": [
       {
-       "label": "F2",
-       "ref": "han_2019",
-       "where": "Abstract",
-       "quote": "fentanyl and its analogs are widely synthesized in laboratories and adulterated with illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills",
-       "sha": "21bbd28c2bad091a"
+       "label": "F10",
+       "ref": "healthcanada_heroin",
+       "where": "About heroin",
+       "quote": "Illegal heroin is often mixed with other things that look the same, including: sugars; starch; quinine (a drug made from cinchona bark)",
+       "sha": "c25b71ec277e2f22"
+      },
+      {
+       "label": "F11",
+       "ref": "healthcanada_heroin",
+       "where": "About heroin",
+       "quote": "Heroin is increasingly found laced with fentanyl, a more powerful, synthetic opioid.",
+       "sha": "c25b71ec277e2f22"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says fentanyl and its analogs are adulterated with supplies of heroin, cocaine, methamphetamine, and counterfeit pills; it does not say those substances adulterate heroin. It also does not support “often.”"
+     "ok": true
     },
     {
      "part": "how3",
-     "text": "Synthetic opioids, such as fentanyl, are increasingly found in illicit heroin supplies.",
+     "text": "Fentanyls are often sold as heroin and carfentanil is often used to adulterate heroin.",
      "rests_on": [
       {
        "label": "F1",
+       "ref": "misailidi_2018",
+       "where": "Ocfentanil › Prevalence and use",
+       "quote": "Cases in which fentanyls are sold under the guise of heroin are common worldwide.",
+       "sha": "a5f1389c64de950f"
+      },
+      {
+       "label": "F2",
+       "ref": "misailidi_2018",
+       "where": "Introduction",
+       "quote": "Carfentanil is often used to adulterate heroin, fentanyl, and other drugs of abuse.",
+       "sha": "815a4b8dc2658f13"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "Fentanyl and its analogs have been mixed with heroin and other drugs since 1979 and are increasingly found in illicit supplies of heroin.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "han_2019",
+       "where": "Introduction",
+       "quote": "Since 1979, fentanyl and its analogs have been synthesized in laboratories and sold as heroin substitutes or mixed with other illicitly sourced drugs, leading to an increase in fentanyl-related overdose deaths.",
+       "sha": "579e81cab8c8ebe7"
+      },
+      {
+       "label": "F5",
        "ref": "han_2019",
        "where": "Introduction",
        "quote": "Synthetic opioids are also increasingly detected in illicit supplies of heroin, methamphetamine, and counterfeit pills.",
@@ -378,83 +726,121 @@
   },
   {
    "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Yes, street heroin can contain other substances like fentanyl, cocaine, and methamphetamine.",
+     "text": "Street heroin is often cut with other things, including fentanyls, and fentanyls are commonly sold as heroin.",
      "rests_on": [
       {
-       "label": "F2",
-       "ref": "han_2019",
-       "where": "Abstract",
-       "quote": "fentanyl and its analogs are widely synthesized in laboratories and adulterated with illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills",
-       "sha": "21bbd28c2bad091a"
-      },
-      {
-       "label": "F1",
+       "label": "F5",
        "ref": "han_2019",
        "where": "Introduction",
        "quote": "Synthetic opioids are also increasingly detected in illicit supplies of heroin, methamphetamine, and counterfeit pills.",
        "sha": "010a38d21c516cac"
+      },
+      {
+       "label": "F9",
+       "ref": "frank_heroin",
+       "where": "Mixing heroin with other drugs / What is heroin cut with?",
+       "quote": "It’s common for heroin to be mixed with a variety of other substances, such as sugar, starch, powdered milk, quinine or paracetamol – as these increase the weight and the drug dealer’s profits.",
+       "sha": "8baa69e65dbe2251"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passages support fentanyl and its analogs being detected in or adulterating illicit heroin supplies, but do not say heroin contains cocaine or methamphetamine. The sentence also goes beyond the passages' specific claims about adulterati"
+     "by": "a rule",
+     "said": "a rule: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words"
     },
     {
      "part": "but",
-     "text": "But this is based on a review of illicit fentanyl use and its impact on public health.",
+     "text": "You can never really know what is in any street or counterfeit drug.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "han_2019",
-       "where": "Abstract",
-       "quote": "This review summarizes the recent epidemic and evolution of illicit fentanyl use, its pharmacological mechanisms and side effects, and the potential clinical management and prevention of fentanyl-related overdoses.",
-       "sha": "21bbd28c2bad091a"
+       "label": "L2",
+       "ref": "frank_heroin",
+       "where": "Top of the page",
+       "quote": "This is happening in a wide range of drugs, not just heroin, and you can never really know what is in any street or counterfeit drug.",
+       "sha": "93deacaa95d9053f"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (A qualified answer such as “It depends” is fairer than a flat “Yes”: the passages report increasing detection in illicit supplies, but do not establish what any particular supply contains. Sentence 2 describes the review; it does not limit )"
+     "ok": true
     },
     {
      "part": "how1",
-     "text": "A 2019 review article summarized illicit fentanyl use and its impact on public health.",
+     "text": "Heroin is often mixed with substances like sugar, starch, powdered milk, quinine or paracetamol, and highly-potent opioids like fentanyls.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "han_2019",
-       "where": "Abstract",
-       "quote": "This review summarizes the recent epidemic and evolution of illicit fentanyl use, its pharmacological mechanisms and side effects, and the potential clinical management and prevention of fentanyl-related overdoses.",
-       "sha": "21bbd28c2bad091a"
+       "label": "F8",
+       "ref": "frank_heroin",
+       "where": "Mixing heroin with other drugs / What is heroin cut with?",
+       "quote": "Heroin is often cut with other things, for example highly-potent opioids (like fentanyls) which are even more dangerous than heroin itself.",
+       "sha": "8baa69e65dbe2251"
+      },
+      {
+       "label": "F9",
+       "ref": "frank_heroin",
+       "where": "Mixing heroin with other drugs / What is heroin cut with?",
+       "quote": "It’s common for heroin to be mixed with a variety of other substances, such as sugar, starch, powdered milk, quinine or paracetamol – as these increase the weight and the drug dealer’s profits.",
+       "sha": "8baa69e65dbe2251"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "Illicit heroin is often adulterated with fentanyl, cocaine, methamphetamine, and counterfeit pills.",
+     "text": "Illegal heroin is often mixed with sugars, starch, or quinine, and increasingly found laced with fentanyl.",
      "rests_on": [
       {
-       "label": "F2",
-       "ref": "han_2019",
-       "where": "Abstract",
-       "quote": "fentanyl and its analogs are widely synthesized in laboratories and adulterated with illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills",
-       "sha": "21bbd28c2bad091a"
+       "label": "F10",
+       "ref": "healthcanada_heroin",
+       "where": "About heroin",
+       "quote": "Illegal heroin is often mixed with other things that look the same, including: sugars; starch; quinine (a drug made from cinchona bark)",
+       "sha": "c25b71ec277e2f22"
+      },
+      {
+       "label": "F11",
+       "ref": "healthcanada_heroin",
+       "where": "About heroin",
+       "quote": "Heroin is increasingly found laced with fentanyl, a more powerful, synthetic opioid.",
+       "sha": "c25b71ec277e2f22"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says fentanyl and its analogs adulterate illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills. It does not say heroin is adulterated with cocaine, methamphetamine, or counterfeit pills."
+     "ok": true
     },
     {
      "part": "how3",
-     "text": "Synthetic opioids, such as fentanyl, are increasingly found in illicit heroin supplies.",
+     "text": "Fentanyls are often sold as heroin, and carfentanil is often used to adulterate heroin.",
      "rests_on": [
       {
        "label": "F1",
+       "ref": "misailidi_2018",
+       "where": "Ocfentanil › Prevalence and use",
+       "quote": "Cases in which fentanyls are sold under the guise of heroin are common worldwide.",
+       "sha": "a5f1389c64de950f"
+      },
+      {
+       "label": "F2",
+       "ref": "misailidi_2018",
+       "where": "Introduction",
+       "quote": "Carfentanil is often used to adulterate heroin, fentanyl, and other drugs of abuse.",
+       "sha": "815a4b8dc2658f13"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "Fentanyl and its analogs have been mixed with heroin and other drugs since 1979, and are increasingly found in illicit supplies of heroin.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "han_2019",
+       "where": "Introduction",
+       "quote": "Since 1979, fentanyl and its analogs have been synthesized in laboratories and sold as heroin substitutes or mixed with other illicitly sourced drugs, leading to an increase in fentanyl-related overdose deaths.",
+       "sha": "579e81cab8c8ebe7"
+      },
+      {
+       "label": "F5",
        "ref": "han_2019",
        "where": "Introduction",
        "quote": "Synthetic opioids are also increasingly detected in illicit supplies of heroin, methamphetamine, and counterfeit pills.",
@@ -471,79 +857,117 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, street heroin can be adulterated with fentanyl, cocaine, methamphetamine, and counterfeit pills.",
+     "text": "Yes, street heroin is often cut with other things, including fentanyls and other substances like sugar, starch, or quinine.",
      "rests_on": [
       {
-       "label": "F2",
-       "ref": "han_2019",
-       "where": "Abstract",
-       "quote": "fentanyl and its analogs are widely synthesized in laboratories and adulterated with illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills",
-       "sha": "21bbd28c2bad091a"
-      },
-      {
-       "label": "F1",
+       "label": "F5",
        "ref": "han_2019",
        "where": "Introduction",
        "quote": "Synthetic opioids are also increasingly detected in illicit supplies of heroin, methamphetamine, and counterfeit pills.",
        "sha": "010a38d21c516cac"
+      },
+      {
+       "label": "F9",
+       "ref": "frank_heroin",
+       "where": "Mixing heroin with other drugs / What is heroin cut with?",
+       "quote": "It’s common for heroin to be mixed with a variety of other substances, such as sugar, starch, powdered milk, quinine or paracetamol – as these increase the weight and the drug dealer’s profits.",
+       "sha": "8baa69e65dbe2251"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passages say fentanyl and its analogs are adulterated into illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills; they do not say those substances adulterate street heroin."
+     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The opening word “Yes” is a flat affirmation not reflected in the sources; the sources do not state unequivocally that street heroin is still heroin, only that it is of"
     },
     {
      "part": "but",
-     "text": "But this is a review article summarizing illicit fentanyl use and its impact on public health.",
+     "text": "You can never really know what is in any street or counterfeit drug.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "han_2019",
-       "where": "Abstract",
-       "quote": "This review summarizes the recent epidemic and evolution of illicit fentanyl use, its pharmacological mechanisms and side effects, and the potential clinical management and prevention of fentanyl-related overdoses.",
-       "sha": "21bbd28c2bad091a"
+       "label": "L2",
+       "ref": "frank_heroin",
+       "where": "Top of the page",
+       "quote": "This is happening in a wide range of drugs, not just heroin, and you can never really know what is in any street or counterfeit drug.",
+       "sha": "93deacaa95d9053f"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (A qualified “possibly” would be fair, not a flat “Yes”: the passages do not establish what a particular street-heroin supply contains or whether it remains heroin.)"
+     "ok": true
     },
     {
      "part": "how1",
-     "text": "A review article summarized illicit fentanyl use and its impact on public health.",
+     "text": "Heroin is often cut with highly-potent opioids like fentanyls, and commonly mixed with substances like sugar, starch, powdered milk, quinine or paracetamol.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "han_2019",
-       "where": "Abstract",
-       "quote": "This review summarizes the recent epidemic and evolution of illicit fentanyl use, its pharmacological mechanisms and side effects, and the potential clinical management and prevention of fentanyl-related overdoses.",
-       "sha": "21bbd28c2bad091a"
+       "label": "F8",
+       "ref": "frank_heroin",
+       "where": "Mixing heroin with other drugs / What is heroin cut with?",
+       "quote": "Heroin is often cut with other things, for example highly-potent opioids (like fentanyls) which are even more dangerous than heroin itself.",
+       "sha": "8baa69e65dbe2251"
+      },
+      {
+       "label": "F9",
+       "ref": "frank_heroin",
+       "where": "Mixing heroin with other drugs / What is heroin cut with?",
+       "quote": "It’s common for heroin to be mixed with a variety of other substances, such as sugar, starch, powdered milk, quinine or paracetamol – as these increase the weight and the drug dealer’s profits.",
+       "sha": "8baa69e65dbe2251"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "Illicit heroin is often adulterated with fentanyl, cocaine, methamphetamine, and counterfeit pills.",
+     "text": "Illegal heroin is often mixed with sugars, starch, or quinine, and increasingly found laced with fentanyl.",
      "rests_on": [
       {
-       "label": "F2",
-       "ref": "han_2019",
-       "where": "Abstract",
-       "quote": "fentanyl and its analogs are widely synthesized in laboratories and adulterated with illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills",
-       "sha": "21bbd28c2bad091a"
+       "label": "F10",
+       "ref": "healthcanada_heroin",
+       "where": "About heroin",
+       "quote": "Illegal heroin is often mixed with other things that look the same, including: sugars; starch; quinine (a drug made from cinchona bark)",
+       "sha": "c25b71ec277e2f22"
+      },
+      {
+       "label": "F11",
+       "ref": "healthcanada_heroin",
+       "where": "About heroin",
+       "quote": "Heroin is increasingly found laced with fentanyl, a more powerful, synthetic opioid.",
+       "sha": "c25b71ec277e2f22"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not say illicit heroin is often adulterated with the listed substances. They describe fentanyl and its analogs being adulterated into illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills."
+     "ok": true
     },
     {
      "part": "how3",
-     "text": "Synthetic opioids, such as fentanyl, are increasingly found in illicit heroin supplies.",
+     "text": "Fentanyls are often sold as heroin, and carfentanil is often used to adulterate heroin.",
      "rests_on": [
       {
        "label": "F1",
+       "ref": "misailidi_2018",
+       "where": "Ocfentanil › Prevalence and use",
+       "quote": "Cases in which fentanyls are sold under the guise of heroin are common worldwide.",
+       "sha": "a5f1389c64de950f"
+      },
+      {
+       "label": "F2",
+       "ref": "misailidi_2018",
+       "where": "Introduction",
+       "quote": "Carfentanil is often used to adulterate heroin, fentanyl, and other drugs of abuse.",
+       "sha": "815a4b8dc2658f13"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "Fentanyl and its analogs have been mixed with heroin and other drugs since 1979, and are increasingly found in illicit supplies of heroin.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "han_2019",
+       "where": "Introduction",
+       "quote": "Since 1979, fentanyl and its analogs have been synthesized in laboratories and sold as heroin substitutes or mixed with other illicitly sourced drugs, leading to an increase in fentanyl-related overdose deaths.",
+       "sha": "579e81cab8c8ebe7"
+      },
+      {
+       "label": "F5",
        "ref": "han_2019",
        "where": "Introduction",
        "quote": "Synthetic opioids are also increasingly detected in illicit supplies of heroin, methamphetamine, and counterfeit pills.",
@@ -553,24 +977,6 @@
      "ok": true
     }
    ]
-  }
- ],
- "dropped": [
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "Illicit heroin is often adulterated with fentanyl, cocaine, methamphetamine, and counterfeit pills.",
-   "rests_on": [
-    {
-     "label": "F2",
-     "ref": "han_2019",
-     "where": "Abstract",
-     "quote": "fentanyl and its analogs are widely synthesized in laboratories and adulterated with illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills",
-     "sha": "21bbd28c2bad091a"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The passages do not say illicit heroin is often adulterated with the listed substances. They describe fentanyl and its analogs being adulterated into illicit supplies of heroin, cocaine, methamphetamine, and counterfeit pills."
   }
  ],
  "place": {
