@@ -15,41 +15,38 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-29",
+  "on": "2026-12-05",
   "models": {
    "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
+   "writer": "gemini:gemma-4-26b-a4b-it",
    "checker": "groq:openai/gpt-oss-120b",
-   "planner": "groq:openai/gpt-oss-120b",
+   "planner": "gemini:gemma-4-31b-it",
    "also1": "gemini:gemini-3.5-flash-lite",
    "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "team": "team K",
+   "reader_2": "gemini:gemini-3.5-flash-lite",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "46323230892",
-  "read_by": {
-   "gpt-oss-20b": 1,
-   "gemini-3.5-flash-lite": 1
-  },
-  "read_seconds": 4,
+  "run": "47464418463",
+  "read_seconds": 62,
   "from": {
    "papers": 1,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 98
+  "seconds": 366
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "no draft passed: the form was wrong: no JSON",
  "gates": {
-  "read": "3 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
+  "read": "3 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how1: a way of taking compared for strength (“faster when smoked”))",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.17, but 0.05, how2 0.13",
-  "check": "short: NOT accepted: The passage says MXP and diphenidine together were implicated in about one‑third of deaths; it does not state that MXP alone was the only drug in that proportion.; but: NOT accepted: The passage reports some hospital cases detected only one molecule, but does not say that other drugs may have been missed; that inference is not in the text.; how2: NOT accepted: The passage indicates both MXP and diphenidine were implicated on their own in about one‑third of cases; it does not say MXP was the only drug linked."
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “MXP effects start in 15 to 30 minutes when smoked. It was the only drug found in about one-third of deaths.”: The passage says MXP and diphenidine together were implicated in about one‑third of deaths; it does not state that MXP alone was the only drug in that proportion. | the But",
+  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9402) try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9027)"
  },
  "sources": [
   {
@@ -86,10 +83,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-29",
+     "verified_on": "2026-12-05",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-29"
+      "checked_on": "2026-12-05"
      },
      "online_first_year": 2025
     },
@@ -110,46 +107,37 @@
    "design": null,
    "findings": [
     {
-     "passage": 61,
-     "where": "Discussion › Cause of death and toxicology",
-     "quote": "MXP and diphenidine were implicated on their own in about one-third of cases; this suggests that they are relatively toxic.",
-     "text": "MXP and diphenidine were implicated on their own in about one-third of cases, indicating they are relatively toxic.",
+     "passage": 75,
+     "where": "Conclusions",
+     "quote": "Methoxphenidine and diphenidine are the only two molecules from this drug class that were implicated in death; they are relatively toxic when compared to most stimulants but on a par with ketamine.",
+     "text": "Methoxphenidine and diphenidine are the only two molecules from this drug class that were implicated in death, and they are relatively toxic when compared to most stimulants but on a par with ketamine.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 75,
-     "where": "Conclusions",
-     "quote": "Deaths involving diarylethylamines are relatively rare; 48 were identified by this study, of which 37 occurred in the UK.",
-     "text": "Deaths involving diarylethylamines are relatively rare; 48 were identified, 37 in the UK.",
+     "passage": 61,
+     "where": "Discussion › Cause of death and toxicology",
+     "quote": "MXP and diphenidine were implicated on their own in about one-third of cases; this suggests that they are relatively toxic.",
+     "text": "Methoxphenidine and diphenidine were implicated on their own in about one-third of cases, which suggests that they are relatively toxic.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 15,
-     "where": "Introduction › Diarylethylamines and their uses",
-     "quote": "Desired effects occur more rapidly via inhalation/smoking (15–30 min) rather than insufflation.",
-     "text": "Desired effects of MXP occur more rapidly via inhalation/smoking (15–30 min) rather than insufflation.",
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Diarylethylamine drugs possess dissociative properties. These emerged as drugs of misuse, with reports of strong addictive potential, high tolerance and compulsive intake.",
+     "text": "Diarylethylamine drugs possess dissociative properties and emerged as drugs with reports of strong addictive potential, high tolerance, and compulsive intake.",
      "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 60,
-     "where": "Discussion › Cause of death and toxicology",
-     "quote": "other such cases report only one molecule being detected in the toxicology of patients admitted to the hospital for treatment",
-     "text": "Some cases report only one molecule detected in toxicology of patients admitted to the hospital for treatment.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "A"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "detailed subjective effects",
+ "missing": "",
  "wanted": [
   {
    "doi": "10.1016/j.expneurol.2021.113638",
@@ -192,6 +180,14 @@
    "why": "no draft passed: the form was wrong: no JSON",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-29",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -204,9 +200,15 @@
    "thrown": [
     {
      "kind": "text",
-     "text": "Systematic review and case series of diarylethylamine deaths in the UK",
-     "quote": "Deaths related to the use of diarylethylamines, with a focus on the United Kingdom: A systematic review and case series report",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+     "text": "A systematic review and case series report",
+     "quote": "Relevant mortality data were collated to understand the international and UK situations.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "There is little information in the published case reports regarding circumstances leading to death, and this is true of the coroners’ cases analysed above, as is the case with other NPS cases.",
+     "why": "no sentence"
     }
    ]
   },
@@ -222,271 +224,21 @@
  "plan": {
   "short": [
    "F3",
-   "F1"
+   "F1",
+   "F2"
   ],
   "direct": "",
-  "but": [
-   "L1"
-  ],
+  "but": [],
   "how": [
    [
-    "F3",
-    "F1"
+    "F1",
+    "F2",
+    "F3"
    ]
   ],
-  "unanswered": "detailed subjective effects"
+  "unanswered": ""
  },
- "tries": [
-  {
-   "try": 1,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "MXP effects hit faster when smoked or inhaled than when sniffed. It is linked to deaths, suggesting it is relatively toxic.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "corkery_2026",
-       "where": "Introduction › Diarylethylamines and their uses",
-       "quote": "Desired effects occur more rapidly via inhalation/smoking (15–30 min) rather than insufflation.",
-       "sha": "8b6742b786084975"
-      },
-      {
-       "label": "F1",
-       "ref": "corkery_2026",
-       "where": "Discussion › Cause of death and toxicology",
-       "quote": "MXP and diphenidine were implicated on their own in about one-third of cases; this suggests that they are relatively toxic.",
-       "sha": "b7d084bcc4e26cee"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: a way of taking compared for strength (“faster when smoked”)"
-    },
-    {
-     "part": "but",
-     "text": "Some hospital cases found only MXP in the body, so other drugs may have played a role in many deaths.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "corkery_2026",
-       "where": "Discussion › Cause of death and toxicology",
-       "quote": "other such cases report only one molecule being detected in the toxicology of patients admitted to the hospital for treatment",
-       "sha": "a325c1e1d2ba1b48"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Desired effects of MXP occur more rapidly via inhalation or smoking (15–30 min) rather than insufflation.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "corkery_2026",
-       "where": "Introduction › Diarylethylamines and their uses",
-       "quote": "Desired effects occur more rapidly via inhalation/smoking (15–30 min) rather than insufflation.",
-       "sha": "8b6742b786084975"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "MXP and diphenidine were implicated on their own in about one-third of death cases, indicating they are relatively toxic.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "corkery_2026",
-       "where": "Discussion › Cause of death and toxicology",
-       "quote": "MXP and diphenidine were implicated on their own in about one-third of cases; this suggests that they are relatively toxic.",
-       "sha": "b7d084bcc4e26cee"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "MXP is linked to deaths in about one-third of cases where it was the only drug found. It can be relatively toxic.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "corkery_2026",
-       "where": "Discussion › Cause of death and toxicology",
-       "quote": "MXP and diphenidine were implicated on their own in about one-third of cases; this suggests that they are relatively toxic.",
-       "sha": "b7d084bcc4e26cee"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it does not answer the question itself (Sentences 1 and 3 accurately reflect the passages; sentence 2 introduces an unstated inference; sentence 4 repeats the prohibited editor‑style summary of user reports; the first sentence does not fully answer the dual‑part question about bo)"
-    },
-    {
-     "part": "but",
-     "text": "Some hospital cases found only one drug in the body, so it is not always clear if other drugs played a part.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "corkery_2026",
-       "where": "Discussion › Cause of death and toxicology",
-       "quote": "other such cases report only one molecule being detected in the toxicology of patients admitted to the hospital for treatment",
-       "sha": "a325c1e1d2ba1b48"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "adds inference about uncertainty that is not explicitly stated in the passage"
-    },
-    {
-     "part": "how1",
-     "text": "In UK death cases, MXP was the only drug found in about one-third of instances, suggesting it is relatively toxic.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "corkery_2026",
-       "where": "Discussion › Cause of death and toxicology",
-       "quote": "MXP and diphenidine were implicated on their own in about one-third of cases; this suggests that they are relatively toxic.",
-       "sha": "b7d084bcc4e26cee"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "People report feeling the desired effects of MXP faster when smoking or inhaling it, within 15 to 30 minutes.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "corkery_2026",
-       "where": "Introduction › Diarylethylamines and their uses",
-       "quote": "Desired effects occur more rapidly via inhalation/smoking (15–30 min) rather than insufflation.",
-       "sha": "8b6742b786084975"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "violates editor instruction by reporting user experiences in everyday language"
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "MXP effects start in 15 to 30 minutes when smoked. It was the only drug found in about one-third of deaths.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "corkery_2026",
-       "where": "Introduction › Diarylethylamines and their uses",
-       "quote": "Desired effects occur more rapidly via inhalation/smoking (15–30 min) rather than insufflation.",
-       "sha": "8b6742b786084975"
-      },
-      {
-       "label": "F1",
-       "ref": "corkery_2026",
-       "where": "Discussion › Cause of death and toxicology",
-       "quote": "MXP and diphenidine were implicated on their own in about one-third of cases; this suggests that they are relatively toxic.",
-       "sha": "b7d084bcc4e26cee"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says MXP and diphenidine together were implicated in about one‑third of deaths; it does not state that MXP alone was the only drug in that proportion."
-    },
-    {
-     "part": "but",
-     "text": "Some hospital cases found only one drug in the body, so other drugs may have been missed.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "corkery_2026",
-       "where": "Discussion › Cause of death and toxicology",
-       "quote": "other such cases report only one molecule being detected in the toxicology of patients admitted to the hospital for treatment",
-       "sha": "a325c1e1d2ba1b48"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage reports some hospital cases detected only one molecule, but does not say that other drugs may have been missed; that inference is not in the text."
-    },
-    {
-     "part": "how2",
-     "text": "MXP was the only drug linked to about one-third of deaths in the UK cases.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "corkery_2026",
-       "where": "Discussion › Cause of death and toxicology",
-       "quote": "MXP and diphenidine were implicated on their own in about one-third of cases; this suggests that they are relatively toxic.",
-       "sha": "b7d084bcc4e26cee"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage indicates both MXP and diphenidine were implicated on their own in about one‑third of cases; it does not say MXP was the only drug linked."
-    }
-   ]
-  }
- ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.1671,
-   "but": 0.0488,
-   "how2": 0.1319
-  },
-  "scores_quotes_alone": {
-   "short": 0.2107,
-   "but": 0.0223,
-   "how2": 0.1651
-  }
- },
- "dropped": [
-  {
-   "try": 3,
-   "part": "how1",
-   "text": "Desired effects of MXP happen faster when smoked, starting in 15 to 30 minutes.",
-   "rests_on": [
-    {
-     "label": "F3",
-     "ref": "corkery_2026",
-     "where": "Introduction › Diarylethylamines and their uses",
-     "quote": "Desired effects occur more rapidly via inhalation/smoking (15–30 min) rather than insufflation.",
-     "sha": "8b6742b786084975"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: a way of taking compared for strength (“faster when smoked”)"
-  },
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "MXP was the only drug linked to about one-third of deaths in the UK cases.",
-   "rests_on": [
-    {
-     "label": "F1",
-     "ref": "corkery_2026",
-     "where": "Discussion › Cause of death and toxicology",
-     "quote": "MXP and diphenidine were implicated on their own in about one-third of cases; this suggests that they are relatively toxic.",
-     "sha": "b7d084bcc4e26cee"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The passage indicates both MXP and diphenidine were implicated on their own in about one‑third of cases; it does not say MXP was the only drug linked."
-  }
- ],
+ "soft": "the writer's reply was not in the form asked for",
  "place": {
   "home": "new:Diarylethylamines (diphenidine, MXP)",
   "also": [],
