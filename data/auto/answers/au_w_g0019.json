@@ -15,43 +15,41 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-30",
+  "on": "2026-12-05",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "groq:openai/gpt-oss-120b",
-   "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "reader": "gemini:gemini-3.1-flash-lite",
+   "writer": "gemini:gemma-4-26b-a4b-it",
+   "checker": "gemini:gemini-3.5-flash-lite",
+   "planner": "gemini:gemma-4-31b-it",
+   "also1": "gemini:gemini-3.1-flash-lite",
+   "team": "team Z",
+   "reader_2": "gemini:gemini-3.1-flash-lite",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "also1_else": "gemini:gemma-4-31b-it",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "46456473479",
-  "read_by": {
-   "gemini-3.5-flash-lite": 3,
-   "gemini-3.1-flash-lite": 2
-  },
-  "read_seconds": 14,
+  "run": "47529073196",
+  "read_seconds": 72,
   "from": {
    "papers": 2,
    "summaries": 0,
-   "official": 1
+   "official": 2
   },
   "neurons": 0.0,
-  "seconds": 375
+  "seconds": 411
  },
  "status": "none",
- "why": "the answer was not accepted: a further reader (gemini-3-flash-preview) did not accept it: The passages do not state that zopiclone is associated with complex sleep behaviors like wandering or falling; the FDA passage only lists eszopiclone, zaleplon, and zolpidem as the medicines for which it has received such reports.",
+ "why": "the answer was not accepted: our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure",
  "gates": {
-  "read": "9 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the But “The main source is a review of literature, not a single study of specific people.”: it is about something else than the short answer",
-  "rules": "broken at try 2: how3: words that are not person-first (“users”); short: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.14, but 0.98, how1 0.98, how2 0.54, how3 0.98",
-  "check": "short: NOT accepted: a further reader (gemini-3-flash-preview) did not accept it: The passages do not state that zopiclone is associated with complex sleep behaviors like wandering or falling; the FDA passage only lists eszopiclone, zaleplon, and zolpidem as the medicines for which it has received such reports.; but: accepted; how1: NOT accepted: a further reader (gemini-3-flash-preview) did not accept it: The sentence leaves out the word 'extremely' which narrows the type of cold weather mentioned in the passage ('extremely cold weather').; how2: accepted; how3: NOT accepted: a further reader (gemini-3-flash-preview) did not accept it: The sentence says zolpidem users have a '38% to over double the risk', but the passage says they have a '38% increased risk/odds to over double the risk/odds'. A 38% risk is not the same as a 38% increase in risk.",
-  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 5 of 5; gemini-3.6-flash could not be asked: gemini could not be reached: The read operation timed out; gemini-3-flash-preview accepted 2 of 5"
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
+  "read": "11 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes. Reports show people taking zolpidem or zopiclone can experience drug use disorder, overdose, and complex sleep behaviors like wandering or falling.”: a further reader (gemini-3-flash-preview) did not accept it: The passages do not state that zopiclone is associated with comple",
+  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9201)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.02, but 0.99, how1 0.97, how2 0.96, how4 0.98",
+  "check": "short: NOT accepted: our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure; but: accepted; how1: accepted; how2: accepted; how4: accepted",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how3: a number that is not in the paper's words it rests on (23420))",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.1-flash-lite accepted 5 of 5"
  },
  "sources": [
   {
@@ -84,10 +82,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
+     "verified_on": "2026-12-05",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-05"
      }
     },
     "volume": "17",
@@ -108,22 +106,22 @@
     "passage": 2,
     "where": "Introduction",
     "quote": "This review serves as a comprehensive summary of the available literature on major adverse events associated with benzodiazepine and Z-drug use. Discussions of pharmacology and other clinical topics relating to these drugs will not be taken up here.",
-    "text": "a review of biomedical literature on adverse outcomes associated with benzodiazepine and Z-drug use"
+    "text": "a review of biomedical literature on adverse events associated with benzodiazepine and Z-drug use"
    },
    "findings": [
-    {
-     "passage": 9,
-     "where": "Motor Vehicle Accidents › Epidemiologic Studies",
-     "quote": "Studies of differing methodologies and sample populations have reported overall risk/odds ratios ranging from a 38% increased risk/odds to over double the risk/odds of traffic accidents in zolpidem users over non-users.",
-     "text": "Studies have reported that people who use zolpidem have between a 38% increased risk and over double the risk of traffic accidents compared to non-users.",
-     "id": "F1",
-     "second_hand": ""
-    },
     {
      "passage": 6,
      "where": "Motor Vehicle Accidents › Pharmacological Basis and Experimental Studies",
      "quote": "A literature review by Gunja also ranks zopiclone over the other Z-drugs in terms of potential for residual impairment, but also places rightful emphasis on safety concerns arising from sleep behaviors (including sleep driving) reported more frequently in zolpidem users.",
-     "text": "Safety concerns regarding sleep behaviors, including sleep driving, are reported more frequently in people who use zolpidem.",
+     "text": "A literature review by Gunja ranks zopiclone as having a higher potential for residual impairment than other Z-drugs, while noting that safety concerns regarding sleep behaviors like sleep driving are reported more frequently in people who use zolpidem.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 9,
+     "where": "Motor Vehicle Accidents › Epidemiologic Studies",
+     "quote": "Studies of differing methodologies and sample populations have reported overall risk/odds ratios ranging from a 38% increased risk/odds to over double the risk/odds of traffic accidents in zolpidem users over non-users.",
+     "text": "Studies have reported that people who use zolpidem have between a 38% increased risk and over double the risk of traffic accidents compared to people who do not use them.",
      "id": "F2",
      "second_hand": ""
     },
@@ -131,7 +129,7 @@
      "passage": 6,
      "where": "Motor Vehicle Accidents › Pharmacological Basis and Experimental Studies",
      "quote": "A pooled analysis of four studies on zopiclone’s potential for residual sedation contributing to driving risk demonstrated that impairment lasted for up to 11 hours after dosing",
-     "text": "In a pooled analysis of four studies, impairment from zopiclone lasted for up to 11 hours after dosing.",
+     "text": "A pooled analysis of four studies showed that residual sedation from zopiclone can cause impairment for up to 11 hours after the dose is taken.",
      "id": "F3",
      "second_hand": ""
     }
@@ -141,7 +139,7 @@
      "passage": 24,
      "where": "Drug Overdose › Epidemiologic Studies",
      "quote": "It is currently difficult to determine with accuracy the extent of Z-drug overdose morbidity and mortality in general populations (national, regional, or otherwise) as they are frequently grouped with benzodiazepines.",
-     "text": "It is difficult to accurately determine the extent of Z-drug overdose morbidity and mortality because these drugs are often grouped with benzodiazepines in data.",
+     "text": "It is difficult to accurately determine the extent of Z-drug overdose deaths and illness because they are often grouped together with benzodiazepines in data.",
      "id": "L1",
      "second_hand": ""
     }
@@ -186,10 +184,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
+     "verified_on": "2026-12-05",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-05"
      }
     },
     "volume": "22",
@@ -212,36 +210,123 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "We aimed here at assessing these issues analyzing datasets of adverse drug reactions provided by the European Medicines Agency through the EudraVigilance system.",
-    "text": "An analysis of adverse drug reactions reported to the European Medicines Agency database"
+    "text": "A study examining reports of adverse drug reactions for Z-drugs in the European Medicines Agency database."
    },
    "findings": [
     {
      "passage": 19,
      "where": "Discussion",
-     "quote": "The analyses of the EV databases confirmed the diversion potential and the possibility of abuse, misuse, dependence, and withdrawal issues related to all Z-drugs",
-     "text": "The analyses of the databases confirmed the diversion potential and the possibility of abuse, misuse, dependence, and withdrawal issues related to all Z-drugs.",
+     "quote": "The analyses of the EV databases confirmed the diversion potential and the possibility of abuse, misuse, dependence, and withdrawal issues related to all Z-drugs (zaleplon, zopiclone, and zolpidem)",
+     "text": "The analysis of the EudraVigilance database confirmed the potential for diversion, use, dependence, and withdrawal issues related to zolpidem and zopiclone.",
      "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 21,
+     "where": "Discussion",
+     "quote": "Fatalities were here reported for all Z-drugs, although this typically occurred mostly with zolpidem and zopiclone, both typically ingested in a poly-drug misuse scenario",
+     "text": "Fatalities were reported for zolpidem and zopiclone, typically when ingested in a poly-drug use scenario.",
+     "id": "F5",
      "second_hand": ""
     },
     {
      "passage": 16,
      "where": "Results › Zolpidem ADRs",
-     "quote": "“Drug use disorder” (40.0%), “overdose” (23.7%), and “intentional overdose” (16.7%) were the most represented ADRs.",
-     "text": "For zolpidem, drug use disorder, overdose, and intentional overdose were the most represented adverse drug reactions.",
-     "id": "F5",
-     "second_hand": ""
-    },
-    {
-     "passage": 17,
-     "where": "Results › Zopiclone ADRs",
-     "quote": "those relating to misuse-abuse-dependence-withdrawal issues and judged by the reporter as “suspect” were 9283 (14.25%), with the most represented ADRs including: “intentional overdose” (29.9%), “overdose” (23.1%), and “drug use disorder” (23.1%).",
-     "text": "For zopiclone, intentional overdose, overdose, and drug use disorder were among the most represented adverse drug reactions relating to misuse, abuse, dependence, and withdrawal.",
+     "quote": "Finally, a range of suicidal behavior-related ADRs was reported for zolpidem, including “intentional self-injury” (102/23 420: 0.5%), “suicidal behavior” (44/23 420: 0.2%), and “suicide attempt” (3101/23 420: 13.2%).",
+     "text": "For zolpidem, reported suicidal behavior-related adverse drug reactions included intentional self-injury in 102 cases, suicidal behavior in 44 cases, and suicide attempts in 3101 cases.",
      "id": "F6",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 19,
+     "where": "Discussion",
+     "quote": "Indeed, current data may represent only a gross underestimate of the Z-drug misuse issues’ real prevalence. In fact, reports were here submitted spontaneously, and levels of misperception that these drugs are safe, which could prevent professionals from reporting, may still be identified.",
+     "text": "The data may be a gross underestimate of the real prevalence of Z-drug use issues because reports were submitted spontaneously and professionals may not report due to a misperception that the drugs are safe.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
    "tag": "B"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "nhs_zolpidem",
+    "type": "webpage",
+    "title": "Zolpidem",
+    "author": [
+     {
+      "literal": "NHS"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       11,
+       3
+      ]
+     ]
+    },
+    "URL": "https://www.nhs.uk/medicines/zolpidem/",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       5
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-05"
+    }
+   },
+   "title": "Zolpidem",
+   "year": 2026,
+   "kind": "official",
+   "people": true,
+   "near": 0.727,
+   "name": "NHS",
+   "short": "the NHS",
+   "tier": 1,
+   "address": "https://www.nhs.uk/medicines/zolpidem/",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 10,
+     "where": "Side effects of zolpidem / Serious side effects",
+     "quote": "mental health problems – hearing or seeing things that are not there (hallucinations), believing things are not true (delusions), feeling low or depressed, or having thoughts of suicide or harming yourself",
+     "text": "Serious side effects of zolpidem can include mental health problems such as hallucinations, delusions, depression, or thoughts of suicide or self-harm.",
+     "id": "F7",
+     "second_hand": ""
+    },
+    {
+     "passage": 17,
+     "where": "Taking zolpidem with other medicines, food and drink / Food, drink and alcohol with zolpidem",
+     "quote": "Do not drink alcohol while taking zolpidem. Alcohol can increase the effects of the medicine, which can cause breathing problems and make it very difficult to wake up.",
+     "text": "Drinking alcohol while taking zolpidem increases the effects of the medicine, which can lead to breathing problems and difficulty waking up.",
+     "id": "F8",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 7,
+     "where": "Side effects of zolpidem",
+     "quote": "Like all medicines, zolpidem can cause side effects, although not everyone gets them.",
+     "text": "Not everyone who takes zolpidem experiences side effects.",
+     "id": "L3",
+     "second_hand": ""
+    }
+   ],
+   "tag": "C"
   },
   {
    "read": "page",
@@ -266,15 +351,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       30
+       12,
+       5
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-30"
+     "verified_on": "2026-12-05"
     }
    },
    "title": "Taking Z-drugs for Insomnia? Know the Risks",
@@ -294,16 +379,16 @@
      "passage": 2,
      "where": "What Are Complex Sleep Behaviors?",
      "quote": "The FDA has received reports of people taking these insomnia medicines and accidentally overdosing, falling, being burned, shooting themselves, and wandering outside in extremely cold weather, among other incidents.",
-     "text": "The FDA has received reports of people taking insomnia medicines and experiencing incidents such as accidental overdosing, falling, being burned, shooting themselves, and wandering outside in cold weather.",
-     "id": "F7",
+     "text": "People taking these insomnia medicines have been reported to accidentally overdose, fall, get burned, shoot themselves, or wander outside in cold weather.",
+     "id": "F9",
      "second_hand": ""
     },
     {
-     "passage": 1,
-     "where": "Top of the page",
-     "quote": "In 2019, the FDA required the addition of the risks for complex sleep behaviors resulting in serious injuries or death to the labeling and Patient Medication Guides for all prescription Z-drugs.",
-     "text": "The FDA requires labeling for prescription Z-drugs to include the risks of complex sleep behaviors that can result in serious injuries or death.",
-     "id": "F8",
+     "passage": 2,
+     "where": "What Are Complex Sleep Behaviors?",
+     "quote": "Moreover, they may experience these types of behaviors after their first dose of one of these Z-drugs, or after continued use.",
+     "text": "These complex sleep behaviors can occur after the first dose or after continued use of Z-drugs.",
+     "id": "F10",
      "second_hand": ""
     },
     {
@@ -311,21 +396,21 @@
      "where": "Tips for Taking Medicines for Insomnia",
      "quote": "Complex sleep behaviors can occur at lower dosages, not just high doses.",
      "text": "Complex sleep behaviors can happen at lower dosages rather than only at high doses.",
-     "id": "F9",
+     "id": "F11",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 2,
-     "where": "What Are Complex Sleep Behaviors?",
-     "quote": "Moreover, they may experience these types of behaviors after their first dose of one of these Z-drugs, or after continued use.",
-     "text": "Complex sleep behaviors may occur after the first dose or after continued use of Z-drugs.",
-     "id": "L2",
+     "passage": 1,
+     "where": "Top of the page",
+     "quote": "But the treatments also carry the risk – though rare – of serious injuries, and even death.",
+     "text": "The risk of serious injuries and death from these treatments is rare.",
+     "id": "L4",
      "second_hand": ""
     }
    ],
-   "tag": "C"
+   "tag": "D"
   }
  ],
  "parts": [],
@@ -363,6 +448,14 @@
    "why": "about overdose or an emergency: written, but it does not meet the stricter bar for such an answer (no further reader read it): no answer yet",
    "short": "Yes, zolpidem can produce euphoria. Risks include dependence, harmful withdrawal symptoms like seizures, and mental health problems such as hallucinations.",
    "complete": false
+  },
+  {
+   "on": "2026-11-30",
+   "lane": 19,
+   "status": "none",
+   "why": "the answer was not accepted: a further reader (gemini-3-flash-preview) did not accept it: The passages do not state that zopiclone is associated with complex sleep behaviors like wandering or falling; the FDA passage only lists eszopiclone, zaleplon, and zolpidem as the medicines for which it has received such reports.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -375,7 +468,7 @@
    "thrown": [
     {
      "kind": "limit",
-     "text": "The epidemiological evidence regarding the association between zopiclone and vehicle accidents is unclear because results across studies are inconsistent.",
+     "text": "The epidemiological evidence regarding the link between zopiclone and vehicle accidents is unclear because results across different studies are inconsistent.",
      "quote": "Despite the compelling experimental evidence for driving impairment, the epidemiological evidence for zopiclone in vehicle accidents is less clear, as some studies have found an association and others",
      "why": "the sentence is not carried by its quote and passage"
     }
@@ -390,21 +483,9 @@
    "thrown": [
     {
      "kind": "finding",
-     "text": "Young people may ingest large Z-drug dosages in combination with other recreational compounds and through idiosyncratic intake modalities, which can increase drug bioavailability levels and facilitate",
+     "text": "Young people may ingest large dosages of Z-drugs with other recreational compounds using idiosyncratic intake methods to increase bioavailability and achieve better euphoria.",
      "quote": "the second population may include young people, who are ingesting large Z-drug dosages in combination with other recreational compounds and through idiosyncratic intake modalities, which can increase ",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "Indeed, current data may represent only a gross underestimate of the Z-drug misuse issues’ real prevalence.",
-     "why": "no sentence"
-    },
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "In fact, reports were here submitted spontaneously, and levels of misperception that these drugs are safe, which could prevent professionals from reporting, may still be identified.",
-     "why": "no sentence"
     }
    ]
   },
@@ -413,8 +494,15 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.nhs.uk/medicines/zolpidem/",
-   "kept": 0,
-   "thrown": []
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Zolpidem can cause rare but serious side effects where people do things while not fully awake, such as eating, talking on the phone, or driving.",
+     "quote": "Zolpidem can sometimes cause serious side effects, although most of them are rare. Possible serious side effects of zolpidem include: sleepwalking, or doing things while not fully awake, like eating, ",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "Taking Z-drugs for Insomnia? Know the Risks",
@@ -423,150 +511,53 @@
    "at": "https://www.fda.gov/consumers/consumer-updates/taking-z-drugs-insomnia-know-risks",
    "kept": 3,
    "thrown": []
-  },
-  {
-   "title": "Zopiclone",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.nhs.uk/medicines/zopiclone/",
-   "kept": 0,
-   "thrown": []
   }
  ],
- "plan": {
-  "short": [
-   "F5",
-   "F7"
-  ],
-  "direct": "Yes",
-  "but": [
-   "L1"
-  ],
-  "how": [
-   [
-    "F7",
-    "F8"
-   ],
-   [
-    "DB",
-    "F5",
-    "F6"
-   ],
-   [
-    "DA",
-    "F1"
-   ]
-  ],
-  "unanswered": ""
- },
- "dropped": [
-  {
-   "try": 1,
-   "part": "how3",
-   "text": "Studies report zolpidem users have a 38% to over double the risk of traffic accidents compared to non-users.",
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "brandt_2017",
-     "where": "Introduction",
-     "quote": "This review serves as a comprehensive summary of the available literature on major adverse events associated with benzodiazepine and Z-drug use. Discussions of pharmacology and other clinical topics relating to these drugs will not be taken up here.",
-     "sha": "96d327ab698ad849"
-    },
-    {
-     "label": "F1",
-     "ref": "brandt_2017",
-     "where": "Motor Vehicle Accidents › Epidemiologic Studies",
-     "quote": "Studies of differing methodologies and sample populations have reported overall risk/odds ratios ranging from a 38% increased risk/odds to over double the risk/odds of traffic accidents in zolpidem users over non-users.",
-     "sha": "01862f295020da48"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: words that are not person-first (“users”)"
-  },
-  {
-   "try": 3,
-   "part": "how1",
-   "text": "Reports include people accidentally overdosing, falling, being burned, shooting themselves, and wandering outside in cold weather.",
-   "rests_on": [
-    {
-     "label": "F7",
-     "ref": "fdaconsumer_taking-z-drugs-insomnia-know-risks",
-     "where": "What Are Complex Sleep Behaviors?",
-     "quote": "The FDA has received reports of people taking these insomnia medicines and accidentally overdosing, falling, being burned, shooting themselves, and wandering outside in extremely cold weather, among other incidents.",
-     "sha": "15a6cfd258e58daa"
-    },
-    {
-     "label": "F8",
-     "ref": "fdaconsumer_taking-z-drugs-insomnia-know-risks",
-     "where": "Top of the page",
-     "quote": "In 2019, the FDA required the addition of the risks for complex sleep behaviors resulting in serious injuries or death to the labeling and Patient Medication Guides for all prescription Z-drugs.",
-     "sha": "ad7a05561cae9218"
-    }
-   ],
-   "by": "a further reader",
-   "said": "a further reader (gemini-3-flash-preview) did not accept it: The sentence leaves out the word 'extremely' which narrows the type of cold weather mentioned in the passage ('extremely cold weather')."
-  },
-  {
-   "try": 3,
-   "part": "how3",
-   "text": "People who use zolpidem have a 38% to over double the risk of traffic accidents compared to people who do not use it.",
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "brandt_2017",
-     "where": "Introduction",
-     "quote": "This review serves as a comprehensive summary of the available literature on major adverse events associated with benzodiazepine and Z-drug use. Discussions of pharmacology and other clinical topics relating to these drugs will not be taken up here.",
-     "sha": "96d327ab698ad849"
-    },
-    {
-     "label": "F1",
-     "ref": "brandt_2017",
-     "where": "Motor Vehicle Accidents › Epidemiologic Studies",
-     "quote": "Studies of differing methodologies and sample populations have reported overall risk/odds ratios ranging from a 38% increased risk/odds to over double the risk/odds of traffic accidents in zolpidem users over non-users.",
-     "sha": "01862f295020da48"
-    }
-   ],
-   "by": "a further reader",
-   "said": "a further reader (gemini-3-flash-preview) did not accept it: The sentence says zolpidem users have a '38% to over double the risk', but the passage says they have a '38% increased risk/odds to over double the risk/odds'. A 38% risk is not the same as a 38% increase in risk."
-  }
- ],
+ "plan": "the planner gave no plan that could be used: the writer chose the items itself",
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.1387,
-   "but": 0.983,
-   "how1": 0.9815,
-   "how2": 0.5414,
-   "how3": 0.9755
+   "short": 0.0216,
+   "but": 0.9858,
+   "how1": 0.9657,
+   "how2": 0.9612,
+   "how4": 0.9795
   },
   "scores_quotes_alone": {
-   "short": 0.1211,
-   "but": 0.9615,
-   "how1": 0.98,
-   "how2": 0.0121,
-   "how3": 0.9718
+   "short": 0.5125,
+   "but": 0.963,
+   "how1": 0.7396,
+   "how2": 0.9772,
+   "how4": 0.95
   }
  },
  "tries": [
   {
-   "try": 1,
+   "try": 2,
    "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Yes. Reports show people taking zolpidem or zopiclone can overdose, wander, or fall. Zolpidem use is also linked to drug use disorder.",
+     "text": "It is possible. Reports show zolpidem and zopiclone can lead to dependence, withdrawal, and overdose, and may cause complex sleep behaviors like wandering or falling.",
      "rests_on": [
+      {
+       "label": "F4",
+       "ref": "schifano_2019",
+       "where": "Discussion",
+       "quote": "The analyses of the EV databases confirmed the diversion potential and the possibility of abuse, misuse, dependence, and withdrawal issues related to all Z-drugs (zaleplon, zopiclone, and zolpidem)",
+       "sha": "b9860dd4d9cecf09"
+      },
       {
        "label": "F5",
        "ref": "schifano_2019",
-       "where": "Results › Zolpidem ADRs",
-       "quote": "“Drug use disorder” (40.0%), “overdose” (23.7%), and “intentional overdose” (16.7%) were the most represented ADRs.",
-       "sha": "51f2bb39fd4d3a7b"
+       "where": "Discussion",
+       "quote": "Fatalities were here reported for all Z-drugs, although this typically occurred mostly with zolpidem and zopiclone, both typically ingested in a poly-drug misuse scenario",
+       "sha": "e947a801b0bf84b2"
       },
       {
-       "label": "F7",
+       "label": "F9",
        "ref": "fdaconsumer_taking-z-drugs-insomnia-know-risks",
        "where": "What Are Complex Sleep Behaviors?",
        "quote": "The FDA has received reports of people taking these insomnia medicines and accidentally overdosing, falling, being burned, shooting themselves, and wandering outside in extremely cold weather, among other incidents.",
@@ -574,188 +565,80 @@
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The opening word “Yes” claims that zolpidem or zopiclone can get you high, but the provided passages only describe overdose, wandering, falling, and drug‑use‑disorder; "
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.04): say only what those words say, in their own measure"
     },
     {
      "part": "but",
-     "text": "It is difficult to determine the exact number of Z-drug overdose deaths because these drugs are often grouped with benzodiazepines in data.",
+     "text": "The risk of serious injury or death from these medicines is rare.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "brandt_2017",
-       "where": "Drug Overdose › Epidemiologic Studies",
-       "quote": "It is currently difficult to determine with accuracy the extent of Z-drug overdose morbidity and mortality in general populations (national, regional, or otherwise) as they are frequently grouped with benzodiazepines.",
-       "sha": "90ec33dc033126af"
+       "label": "L4",
+       "ref": "fdaconsumer_taking-z-drugs-insomnia-know-risks",
+       "where": "Top of the page",
+       "quote": "But the treatments also carry the risk – though rare – of serious injuries, and even death.",
+       "sha": "ad7a05561cae9218"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it is about something else than the short answer (The opening word “Yes” claims that zolpidem or zopiclone can get you high, but the provided passages only describe overdose, wandering, falling, and drug‑use‑disorder; they do not state that these drugs produce a high. Therefore the answer )"
+     "said": "it is about something else than the short answer"
     },
     {
      "part": "how1",
-     "text": "Reports include people accidentally overdosing, falling, being burned, shooting themselves, and wandering outside in cold weather.",
+     "text": "In an analysis of the European Medicines Agency database, zolpidem and zopiclone were linked to potential dependence, withdrawal, and diversion.",
      "rests_on": [
       {
-       "label": "F7",
-       "ref": "fdaconsumer_taking-z-drugs-insomnia-know-risks",
-       "where": "What Are Complex Sleep Behaviors?",
-       "quote": "The FDA has received reports of people taking these insomnia medicines and accidentally overdosing, falling, being burned, shooting themselves, and wandering outside in extremely cold weather, among other incidents.",
-       "sha": "15a6cfd258e58daa"
-      },
-      {
-       "label": "F8",
-       "ref": "fdaconsumer_taking-z-drugs-insomnia-know-risks",
-       "where": "Top of the page",
-       "quote": "In 2019, the FDA required the addition of the risks for complex sleep behaviors resulting in serious injuries or death to the labeling and Patient Medication Guides for all prescription Z-drugs.",
-       "sha": "ad7a05561cae9218"
+       "label": "F4",
+       "ref": "schifano_2019",
+       "where": "Discussion",
+       "quote": "The analyses of the EV databases confirmed the diversion potential and the possibility of abuse, misuse, dependence, and withdrawal issues related to all Z-drugs (zaleplon, zopiclone, and zolpidem)",
+       "sha": "b9860dd4d9cecf09"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "In European adverse reaction reports, zolpidem’s top issues were drug use disorder, overdose, and intentional overdose. Zopiclone’s top issues were intentional overdose, overdose, and drug use disorder.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "schifano_2019",
-       "where": "Abstract",
-       "quote": "We aimed here at assessing these issues analyzing datasets of adverse drug reactions provided by the European Medicines Agency through the EudraVigilance system.",
-       "sha": "57d4941b79ab88c2"
-      },
-      {
-       "label": "F5",
-       "ref": "schifano_2019",
-       "where": "Results › Zolpidem ADRs",
-       "quote": "“Drug use disorder” (40.0%), “overdose” (23.7%), and “intentional overdose” (16.7%) were the most represented ADRs.",
-       "sha": "51f2bb39fd4d3a7b"
-      },
-      {
-       "label": "F6",
-       "ref": "schifano_2019",
-       "where": "Results › Zopiclone ADRs",
-       "quote": "those relating to misuse-abuse-dependence-withdrawal issues and judged by the reporter as “suspect” were 9283 (14.25%), with the most represented ADRs including: “intentional overdose” (29.9%), “overdose” (23.1%), and “drug use disorder” (23.1%).",
-       "sha": "060d7ce9756c9771"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Not known. Reports describe people taking these drugs and overdosing, falling, or wandering, but the sources do not say if they get high.",
+     "text": "In the same database, fatalities were reported for both drugs, mostly when they were taken with other drugs.",
      "rests_on": [
       {
        "label": "F5",
        "ref": "schifano_2019",
-       "where": "Results › Zolpidem ADRs",
-       "quote": "“Drug use disorder” (40.0%), “overdose” (23.7%), and “intentional overdose” (16.7%) were the most represented ADRs.",
-       "sha": "51f2bb39fd4d3a7b"
-      },
-      {
-       "label": "F7",
-       "ref": "fdaconsumer_taking-z-drugs-insomnia-know-risks",
-       "where": "What Are Complex Sleep Behaviors?",
-       "quote": "The FDA has received reports of people taking these insomnia medicines and accidentally overdosing, falling, being burned, shooting themselves, and wandering outside in extremely cold weather, among other incidents.",
-       "sha": "15a6cfd258e58daa"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
-    },
-    {
-     "part": "but",
-     "text": "It is difficult to determine the extent of overdose harm because these drugs are often grouped with benzodiazepines in data.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "brandt_2017",
-       "where": "Drug Overdose › Epidemiologic Studies",
-       "quote": "It is currently difficult to determine with accuracy the extent of Z-drug overdose morbidity and mortality in general populations (national, regional, or otherwise) as they are frequently grouped with benzodiazepines.",
-       "sha": "90ec33dc033126af"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Reports include people taking these medicines and accidentally overdosing, falling, being burned, shooting themselves, or wandering in cold weather.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "fdaconsumer_taking-z-drugs-insomnia-know-risks",
-       "where": "What Are Complex Sleep Behaviors?",
-       "quote": "The FDA has received reports of people taking these insomnia medicines and accidentally overdosing, falling, being burned, shooting themselves, and wandering outside in extremely cold weather, among other incidents.",
-       "sha": "15a6cfd258e58daa"
-      },
-      {
-       "label": "F8",
-       "ref": "fdaconsumer_taking-z-drugs-insomnia-know-risks",
-       "where": "Top of the page",
-       "quote": "In 2019, the FDA required the addition of the risks for complex sleep behaviors resulting in serious injuries or death to the labeling and Patient Medication Guides for all prescription Z-drugs.",
-       "sha": "ad7a05561cae9218"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "In adverse reaction reports, zolpidem’s top issues were drug use disorder, overdose, and intentional overdose; zopiclone’s were intentional overdose, overdose, and drug use disorder.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "schifano_2019",
-       "where": "Abstract",
-       "quote": "We aimed here at assessing these issues analyzing datasets of adverse drug reactions provided by the European Medicines Agency through the EudraVigilance system.",
-       "sha": "57d4941b79ab88c2"
-      },
-      {
-       "label": "F5",
-       "ref": "schifano_2019",
-       "where": "Results › Zolpidem ADRs",
-       "quote": "“Drug use disorder” (40.0%), “overdose” (23.7%), and “intentional overdose” (16.7%) were the most represented ADRs.",
-       "sha": "51f2bb39fd4d3a7b"
-      },
-      {
-       "label": "F6",
-       "ref": "schifano_2019",
-       "where": "Results › Zopiclone ADRs",
-       "quote": "those relating to misuse-abuse-dependence-withdrawal issues and judged by the reporter as “suspect” were 9283 (14.25%), with the most represented ADRs including: “intentional overdose” (29.9%), “overdose” (23.1%), and “drug use disorder” (23.1%).",
-       "sha": "060d7ce9756c9771"
+       "where": "Discussion",
+       "quote": "Fatalities were here reported for all Z-drugs, although this typically occurred mostly with zolpidem and zopiclone, both typically ingested in a poly-drug misuse scenario",
+       "sha": "e947a801b0bf84b2"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "People who use zolpidem have a 38% to over double the risk of traffic accidents compared to non-users.",
+     "text": "Reports show people taking these medicines have accidentally overdosed, fallen, been burned, shot themselves, or wandered in the cold.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "brandt_2017",
-       "where": "Introduction",
-       "quote": "This review serves as a comprehensive summary of the available literature on major adverse events associated with benzodiazepine and Z-drug use. Discussions of pharmacology and other clinical topics relating to these drugs will not be taken up here.",
-       "sha": "96d327ab698ad849"
-      },
+       "label": "F9",
+       "ref": "fdaconsumer_taking-z-drugs-insomnia-know-risks",
+       "where": "What Are Complex Sleep Behaviors?",
+       "quote": "The FDA has received reports of people taking these insomnia medicines and accidentally overdosing, falling, being burned, shooting themselves, and wandering outside in extremely cold weather, among other incidents.",
+       "sha": "15a6cfd258e58daa"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "In a review of literature, zolpidem was linked to a 38% to over double increased risk of traffic accidents.",
+     "rests_on": [
       {
-       "label": "F1",
+       "label": "F2",
        "ref": "brandt_2017",
        "where": "Motor Vehicle Accidents › Epidemiologic Studies",
        "quote": "Studies of differing methodologies and sample populations have reported overall risk/odds ratios ranging from a 38% increased risk/odds to over double the risk/odds of traffic accidents in zolpidem users over non-users.",
        "sha": "01862f295020da48"
       }
      ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“users”)"
+     "ok": true
     }
    ]
   },
@@ -765,17 +648,24 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes. Reports show people taking zolpidem or zopiclone can experience drug use disorder, overdose, and complex sleep behaviors like wandering or falling.",
+     "text": "It can. Reports show zolpidem and zopiclone can lead to dependence, withdrawal, and overdose, and may cause complex sleep behaviors like wandering or falling.",
      "rests_on": [
+      {
+       "label": "F4",
+       "ref": "schifano_2019",
+       "where": "Discussion",
+       "quote": "The analyses of the EV databases confirmed the diversion potential and the possibility of abuse, misuse, dependence, and withdrawal issues related to all Z-drugs (zaleplon, zopiclone, and zolpidem)",
+       "sha": "b9860dd4d9cecf09"
+      },
       {
        "label": "F5",
        "ref": "schifano_2019",
-       "where": "Results › Zolpidem ADRs",
-       "quote": "“Drug use disorder” (40.0%), “overdose” (23.7%), and “intentional overdose” (16.7%) were the most represented ADRs.",
-       "sha": "51f2bb39fd4d3a7b"
+       "where": "Discussion",
+       "quote": "Fatalities were here reported for all Z-drugs, although this typically occurred mostly with zolpidem and zopiclone, both typically ingested in a poly-drug misuse scenario",
+       "sha": "e947a801b0bf84b2"
       },
       {
-       "label": "F7",
+       "label": "F9",
        "ref": "fdaconsumer_taking-z-drugs-insomnia-know-risks",
        "where": "What Are Complex Sleep Behaviors?",
        "quote": "The FDA has received reports of people taking these insomnia medicines and accidentally overdosing, falling, being burned, shooting themselves, and wandering outside in extremely cold weather, among other incidents.",
@@ -783,102 +673,88 @@
       }
      ],
      "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3-flash-preview) did not accept it: The passages do not state that zopiclone is associated with complex sleep behaviors like wandering or falling; the FDA passage only lists eszopiclone, zaleplon, and zolpidem as the medicines for which it has received such reports."
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure"
     },
     {
      "part": "but",
-     "text": "It is difficult to determine the exact extent of overdose harm because these drugs are often grouped with benzodiazepines in data.",
+     "text": "The risk of serious injury or death from these medicines is rare.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "brandt_2017",
-       "where": "Drug Overdose › Epidemiologic Studies",
-       "quote": "It is currently difficult to determine with accuracy the extent of Z-drug overdose morbidity and mortality in general populations (national, regional, or otherwise) as they are frequently grouped with benzodiazepines.",
-       "sha": "90ec33dc033126af"
+       "label": "L4",
+       "ref": "fdaconsumer_taking-z-drugs-insomnia-know-risks",
+       "where": "Top of the page",
+       "quote": "But the treatments also carry the risk – though rare – of serious injuries, and even death.",
+       "sha": "ad7a05561cae9218"
       }
      ],
      "ok": true
     },
     {
      "part": "how1",
-     "text": "Reports include people accidentally overdosing, falling, being burned, shooting themselves, and wandering outside in cold weather.",
+     "text": "In an analysis of the European Medicines Agency database, zolpidem and zopiclone were linked to potential dependence, withdrawal, and diversion.",
      "rests_on": [
       {
-       "label": "F7",
-       "ref": "fdaconsumer_taking-z-drugs-insomnia-know-risks",
-       "where": "What Are Complex Sleep Behaviors?",
-       "quote": "The FDA has received reports of people taking these insomnia medicines and accidentally overdosing, falling, being burned, shooting themselves, and wandering outside in extremely cold weather, among other incidents.",
-       "sha": "15a6cfd258e58daa"
-      },
-      {
-       "label": "F8",
-       "ref": "fdaconsumer_taking-z-drugs-insomnia-know-risks",
-       "where": "Top of the page",
-       "quote": "In 2019, the FDA required the addition of the risks for complex sleep behaviors resulting in serious injuries or death to the labeling and Patient Medication Guides for all prescription Z-drugs.",
-       "sha": "ad7a05561cae9218"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3-flash-preview) did not accept it: The sentence leaves out the word 'extremely' which narrows the type of cold weather mentioned in the passage ('extremely cold weather')."
-    },
-    {
-     "part": "how2",
-     "text": "In adverse reaction reports, zolpidem showed drug use disorder and overdose as top issues; zopiclone showed intentional overdose and drug use disorder.",
-     "rests_on": [
-      {
-       "label": "DB",
+       "label": "F4",
        "ref": "schifano_2019",
-       "where": "Abstract",
-       "quote": "We aimed here at assessing these issues analyzing datasets of adverse drug reactions provided by the European Medicines Agency through the EudraVigilance system.",
-       "sha": "57d4941b79ab88c2"
-      },
-      {
-       "label": "F5",
-       "ref": "schifano_2019",
-       "where": "Results › Zolpidem ADRs",
-       "quote": "“Drug use disorder” (40.0%), “overdose” (23.7%), and “intentional overdose” (16.7%) were the most represented ADRs.",
-       "sha": "51f2bb39fd4d3a7b"
-      },
-      {
-       "label": "F6",
-       "ref": "schifano_2019",
-       "where": "Results › Zopiclone ADRs",
-       "quote": "those relating to misuse-abuse-dependence-withdrawal issues and judged by the reporter as “suspect” were 9283 (14.25%), with the most represented ADRs including: “intentional overdose” (29.9%), “overdose” (23.1%), and “drug use disorder” (23.1%).",
-       "sha": "060d7ce9756c9771"
+       "where": "Discussion",
+       "quote": "The analyses of the EV databases confirmed the diversion potential and the possibility of abuse, misuse, dependence, and withdrawal issues related to all Z-drugs (zaleplon, zopiclone, and zolpidem)",
+       "sha": "b9860dd4d9cecf09"
       }
      ],
      "ok": true
     },
     {
-     "part": "how3",
-     "text": "People who use zolpidem have a 38% to over double the risk of traffic accidents compared to people who do not use it.",
+     "part": "how2",
+     "text": "In the same database, fatalities were reported for both drugs, typically when they were taken with other drugs.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "brandt_2017",
-       "where": "Introduction",
-       "quote": "This review serves as a comprehensive summary of the available literature on major adverse events associated with benzodiazepine and Z-drug use. Discussions of pharmacology and other clinical topics relating to these drugs will not be taken up here.",
-       "sha": "96d327ab698ad849"
-      },
-      {
-       "label": "F1",
-       "ref": "brandt_2017",
-       "where": "Motor Vehicle Accidents › Epidemiologic Studies",
-       "quote": "Studies of differing methodologies and sample populations have reported overall risk/odds ratios ranging from a 38% increased risk/odds to over double the risk/odds of traffic accidents in zolpidem users over non-users.",
-       "sha": "01862f295020da48"
+       "label": "F5",
+       "ref": "schifano_2019",
+       "where": "Discussion",
+       "quote": "Fatalities were here reported for all Z-drugs, although this typically occurred mostly with zolpidem and zopiclone, both typically ingested in a poly-drug misuse scenario",
+       "sha": "e947a801b0bf84b2"
       }
      ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3-flash-preview) did not accept it: The sentence says zolpidem users have a '38% to over double the risk', but the passage says they have a '38% increased risk/odds to over double the risk/odds'. A 38% risk is not the same as a 38% increase in risk."
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "Reports show people taking these medicines have accidentally overdosed, fallen, been burned, shot themselves, or wandered in the cold.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "fdaconsumer_taking-z-drugs-insomnia-know-risks",
+       "where": "What Are Complex Sleep Behaviors?",
+       "quote": "The FDA has received reports of people taking these insomnia medicines and accidentally overdosing, falling, being burned, shooting themselves, and wandering outside in extremely cold weather, among other incidents.",
+       "sha": "15a6cfd258e58daa"
+      }
+     ],
+     "ok": true
     }
    ]
   }
  ],
+ "dropped": [
+  {
+   "try": 3,
+   "part": "how3",
+   "text": "In 23,420 cases, 3,101 people who used zolpidem had suicide attempts, 102 had intentional self-injury, and 44 had suicidal behavior.",
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "schifano_2019",
+     "where": "Results › Zolpidem ADRs",
+     "quote": "Finally, a range of suicidal behavior-related ADRs was reported for zolpidem, including “intentional self-injury” (102/23 420: 0.5%), “suicidal behavior” (44/23 420: 0.2%), and “suicide attempt” (3101/23 420: 13.2%).",
+     "sha": "51f2bb39fd4d3a7b"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: a number that is not in the paper's words it rests on (23420)"
+  }
+ ],
  "panel": {
-  "gemini:gemini-3.5-flash-lite": {
+  "gemini:gemini-3.1-flash-lite": {
    "short": [
     true,
     ""
@@ -895,32 +771,9 @@
     true,
     ""
    ],
-   "how3": [
+   "how4": [
     true,
     ""
-   ]
-  },
-  "gemini:gemini-3.6-flash": "could not be asked: gemini could not be reached: The read operation timed out",
-  "gemini:gemini-3-flash-preview": {
-   "short": [
-    false,
-    "The passages do not state that zopiclone is associated with complex sleep behaviors like wandering or falling; the FDA passage only lists eszopiclone, zaleplon, and zolpidem as the medicines for which it has received such reports."
-   ],
-   "but": [
-    true,
-    ""
-   ],
-   "how1": [
-    false,
-    "The sentence leaves out the word 'extremely' which narrows the type of cold weather mentioned in the passage ('extremely cold weather')."
-   ],
-   "how2": [
-    true,
-    ""
-   ],
-   "how3": [
-    false,
-    "The sentence says zolpidem users have a '38% to over double the risk', but the passage says they have a '38% increased risk/odds to over double the risk/odds'. A 38% risk is not the same as a 38% increase in risk."
    ]
   }
  },
