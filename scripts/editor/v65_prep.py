@@ -91,15 +91,22 @@ for d, e in papers.items():
     elif first is not None:
         m = re.match(r"(\d+)\s*[-\u2013]\s*(\d+)", str(r.get("page", "")))
         span = (int(m.group(2)) - int(m.group(1)) + 1) if m else None
-        if span and n == span + 1: shift, note = 1, "one page more than the record's range: taken as a cover page; check page 1"
+        if span and n == span + 1:
+            # the extra page may be a cover (front) or a notice (back): the one that reads more like a publisher's notice
+            # (s01, 5 December: Hughes 2007 and Segal 2003 had it at the back, MacCoun 2001 at the front)
+            NOTICE = r"(?i)access the most recent version|downloaded from|reprints|permissions|copyright|terms (and|&) conditions|subscri|e-?mail alerts|this article cites"
+            sc = lambda k: len(re.findall(NOTICE, run("pdftotext", "-f", str(k), "-l", str(k), str(pdf), "-")))
+            if sc(n) > sc(1): shift, note = -1, "one page more than the record's range: the last page reads as a notice, taken as a back page; check it"
+            else: shift, note = 1, "one page more than the record's range: taken as a cover page; check page 1"
         elif span and n != span: first, note = None, f"PDF has {n} pages, the record's range {span}: PDF page numbers used"
         elif not span: first, note = None, "the record gives no page range: PDF page numbers used"
     basis = "printed" if first is not None else "pdf"
     od = scratch / "text" / rid; od.mkdir(parents=True, exist_ok=True)
     nums = []
     for i in range(1, n + 1):
-        N = (first + i - 1 - shift) if basis == "printed" else i
+        N = (first + i - 1 - max(shift, 0)) if basis == "printed" else i
         if basis == "printed" and i <= shift: N = f"cover{i}"
+        if basis == "printed" and shift == -1 and i == n: N = "back1"
         (od / f"p{N}.txt").write_text(run("pdftotext", "-f", str(i), "-l", str(i), str(pdf), "-"), encoding="utf-8")
         (od / f"p{N}.layout.txt").write_text(run("pdftotext", "-layout", "-f", str(i), "-l", str(i), str(pdf), "-"), encoding="utf-8")
         nums.append(N)
