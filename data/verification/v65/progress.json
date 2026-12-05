@@ -53,8 +53,129 @@
   },
   {
    "id": "b01-round-d",
-   "state": "next",
-   "what": "the other round-d cards' myths (pdf-2026-12-03d, cards in data/study-cards/_incoming/): about 12 myths, grouped by hart.tsv question; existing answers get patches (e.g. overdose: cl_opi_deaths_heroin_alone, cl_gen_deaths_level_cause, cl_gen_deaths_missed). Skip writer 858's myths (never retried). Include \"Is meth mouth real?\" (Shetty 2015, card ready; Murphy 2016, saved 5 December 18:57 and title-checked: its reference record murphy_2016 must first be added from Crossref, never typed by hand). How to run: v65_prep.py b01 --questions ... --stage-list; stage; v65_prep.py b01 --questions ...; writer task files like b00-build/w895_task.md (2 to 3 myths a writer); v65_packets.py; Sonnet checker; v65_apply.py; SendMessage the writer for the fix pass; editor samples one myth in five; merge_cards, merge_claims, v65_publish.py, snapshot, validate, build, build_public, worker_test, version bump, deploy request."
+   "state": "in progress",
+   "what": "the other round-d cards' myths (pdf-2026-12-03d, cards in data/study-cards/_incoming/): about 12 myths, grouped by hart.tsv question; existing answers get patches (e.g. overdose: cl_opi_deaths_heroin_alone, cl_gen_deaths_level_cause, cl_gen_deaths_missed). Skip writer 858's myths (never retried). Include \"Is meth mouth real?\" (Shetty 2015, card ready; Murphy 2016, saved 5 December 18:57 and title-checked: its reference record murphy_2016 must first be added from Crossref, never typed by hand). How to run: v65_prep.py b01 --questions ... --stage-list; stage; v65_prep.py b01 --questions ...; writer task files like b00-build/w895_task.md (2 to 3 myths a writer); v65_packets.py; Sonnet checker; v65_apply.py; SendMessage the writer for the fix pass; editor samples one myth in five; merge_cards, merge_claims, v65_publish.py, snapshot, validate, build, build_public, worker_test, version bump, deploy request.",
+   "started": "2026-12-05",
+   "myths": [
+    {
+     "q": "Are \"overdose\" deaths always caused by the drug alone?",
+     "papers": [
+      "ruttenber_1984",
+      "zador_1996",
+      "ruhm_2016"
+     ],
+     "writer": 897,
+     "kind": "patches: cl_opi_deaths_heroin_alone, cl_gen_deaths_missed"
+    },
+    {
+     "q": "Do heroin overdoses come from too much heroin?",
+     "papers": [
+      "darke_2003"
+     ],
+     "writer": 897,
+     "kind": "new: cl_opi_overdose_too_much"
+    },
+    {
+     "q": "What happened to people given prescribed heroin in Switzerland, years later?",
+     "papers": [
+      "rehm_2001",
+      "guttinger_2003",
+      "uchtenhagen_2010"
+     ],
+     "writer": 898,
+     "kind": "new: cl_opi_swiss_prescribed_heroin"
+    },
+    {
+     "q": "Do drugs make people violent, or do drug markets?",
+     "papers": [
+      "goldstein_1985"
+     ],
+     "writer": 898,
+     "kind": "new: cl_gen_violence_three_ways"
+    },
+    {
+     "q": "Is \"meth mouth\" real?",
+     "papers": [
+      "shetty_2015",
+      "murphy_2016"
+     ],
+     "writer": 899,
+     "kind": "new: cl_meth_meth_mouth"
+    },
+    {
+     "q": "Do ADHD medicines lead to drug problems later?",
+     "papers": [
+      "humphreys_2013"
+     ],
+     "writer": 899,
+     "kind": "new: cl_mph_adhd_later_drug_problems"
+    },
+    {
+     "q": "Do most people who use drugs become addicted?",
+     "papers": [
+      "wagner_2002b",
+      "vsevolozhskaya_2017",
+      "grant_2016"
+     ],
+     "writer": 900,
+     "kind": "patch: cl_gen_most_users_not_addicted"
+    },
+    {
+     "q": "Is cocaine more addictive than weed?",
+     "papers": [
+      "wagner_2002b",
+      "vsevolozhskaya_2017"
+     ],
+     "writer": 900,
+     "kind": "new if the papers carry it: cl_coc_vs_cannabis_dependence"
+    },
+    {
+     "q": "Why are many ecstasy studies weaker than they look?",
+     "papers": [
+      "krebs_2012"
+     ],
+     "writer": 900,
+     "kind": "patch: cl_mdma_research_quality"
+    },
+    {
+     "q": "Is ecstasy more dangerous than horse riding?",
+     "papers": [
+      "nutt_2009"
+     ],
+     "writer": 901,
+     "kind": "new: cl_mdma_equasy"
+    },
+    {
+     "q": "Is ketamine just a horse tranquilliser?",
+     "papers": [
+      "li_2016",
+      "mion_2017"
+     ],
+     "writer": 901,
+     "kind": "new: cl_ket_horse_tranquilliser"
+    },
+    {
+     "q": "What do people report after using mescaline?",
+     "papers": [
+      "agin-liebes_2021"
+     ],
+     "writer": 902,
+     "kind": "new: cl_mesc_what_people_report"
+    },
+    {
+     "q": "Who uses 5-MeO-DMT, and what happens?",
+     "papers": [
+      "davis_2018"
+     ],
+     "writer": 902,
+     "kind": "new: cl_5meo_who_uses"
+    }
+   ],
+   "log": [
+    "prep: 20 PDFs staged (Vsevolozhskaya saved under Cocaine, not General), all pass the title check; page texts in /home/claude/v65-scratch/b01/text",
+    "reference records added from the stored Crossref records (data/auto/papers/crossref-hart-myths-5..7): murphy_2016, mion_2017, vsevolozhskaya_2017, grant_2016, quinn_2017; two documented overrides from the papers' title pages (grant_2016 title, vsevolozhskaya_2017 running head)",
+    "writers 897 to 902 launched (Opus 5.5, effort high), task files b01/w<N>_task.md"
+   ]
   },
   {
    "id": "start-here",
@@ -72,12 +193,27 @@
    "what": "the rest of hart.tsv by rank; first batch with Sonnet writers and Opus checkers as the model trial (decision 55)"
   }
  ],
- "skipped_papers": [],
+ "skipped_papers": [
+  {
+   "ref": "hashibe_2006",
+   "why": "its answer is the Section 7 cancer revision, held for the senior author's approval"
+  },
+  {
+   "ref": "morgan_1980",
+   "why": "\"Where did the PCP horror stories come from?\" is writer 858's PCP myth, whose check an automatic filter stopped: not retried"
+  },
+  {
+   "ref": "quinn_2017",
+   "why": "not in his folder (Amphetamine/quinn_2017_appi_ajp_2017_16060686.pdf missing)"
+  }
+ ],
  "never_retry": [
   "holze_2021",
   "studerus_2011",
   "davis_2021 (reader 862)",
   "writer 858: crack babies, PCP and violence, meth on a night shift"
  ],
- "for_him": []
+ "for_him": [
+  "Quinn et al. (2017). ADHD medication and substance-related problems. American Journal of Psychiatry, 174(9), 877-885. https://doi.org/10.1176/appi.ajp.2017.16060686 (not in his Amphetamine folder)"
+ ]
 }
