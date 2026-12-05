@@ -22,8 +22,9 @@ your task file, and the papers' text. Do not read CLAUDE.md, METHODS or older br
    changelog one line, verification `{"status": "draft", "drafted_by": "AI reader <N> (v65 writer)", "drafted_on": "<date>"}`.
    A claim resting only on reviews, essays or letters stays `draft` and says its figures are second-hand.
 2. **Anchors** (`evidence`): one per fact used. `reference`, `study_card`, `page`, `locator` (section, paragraph, table or
-   figure), `quote` (REQUIRED: 6 to 15 words copied exactly from that page, the words that carry the fact; for a table, the row
-   label and its numbers as printed), `extracted` (the data in your words, every number as on the page), `role`
+   figure), `locate` (REQUIRED: 6 to 15 words copied exactly from that page, the words that carry the fact; for a table, the row
+   label and its numbers as printed; used only for checking and never shown), `quote` (only where the wording itself is
+   the evidence, at most ONE per claim: it is shown to readers), `extracted` (the data in your words, every number as on the page), `role`
    (supports / contradicts / qualifies), `anchor_status` `ai-located`, `located_by` `AI reader <N> (v65 writer), from the PDF`,
    `located_on`, `source_read`. Every number in `extracted` must stand on the cited page or be marked "editors' calculation".
 3. **Slim cards** for papers without one: `data/study-cards/_incoming/<folder>/sc_<ref>.json`, every required field of

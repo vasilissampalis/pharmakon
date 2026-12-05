@@ -1,10 +1,10 @@
 {
  "_note": "Lean pipeline of decision 65 (docs/HANDOFF-2026-12-04.md). One batch per chat. Written at every step so a chat stopped by a usage limit resumes here. 'next' is the step to do; each batch lists its myths, papers, agents, state and tokens.",
- "next": "build",
+ "next": "b01-round-d",
  "steps": [
   {
    "id": "build",
-   "state": "in-progress",
+   "state": "done",
    "started": "2026-12-05",
    "what": "Role sheets (ROLE-writer.md, ROLE-checker.md), scripts v65_prep.py, v65_anchorcheck.py, v65_packets.py, v65_apply.py, v65_publish.py; tested end to end on two round-d myths and published",
    "myths": [
@@ -29,13 +29,31 @@
    ],
    "log": [
     "prep: 5 PDFs staged, all pass the title check; page texts in /home/claude/v65-scratch/b00-build/text (printed pages)",
-    "writer 895 launched (Opus 5.5, effort high)"
-   ]
+    "writer 895 launched (Opus 5.5, effort high)",
+    "writer 895: 2 claims, 26 anchors, anchor check clean",
+    "checker 896: 19 confirmed, 5 corrected, 1 not-found; 4 of these were packets cut too short: re-checked on whole pages, confirmed; 2 Linnemann corrections accepted; both answers' lines fixed; 3 cards fixed, 1 weak removed",
+    "editor: full check of both (b00-build/editor.md); quote -> locate (one-quotation rule)",
+    "published as site 2.36.6"
+   ],
+   "done": "2026-12-05",
+   "published": {
+    "site": "2.36.6",
+    "claims": [
+     "cl_gen_brain_scans",
+     "cl_meth_faces_of_meth"
+    ]
+   },
+   "tokens": {
+    "writer_895": 181881,
+    "checker_896": 127114,
+    "per_answer": 155000,
+    "note": "agent totals from the task notifications; the editor's share not counted"
+   }
   },
   {
    "id": "b01-round-d",
-   "state": "waiting",
-   "what": "the other round-d cards' myths (pdf-2026-12-03d), about 12 myths"
+   "state": "next",
+   "what": "the other round-d cards' myths (pdf-2026-12-03d, cards in data/study-cards/_incoming/): about 12 myths, grouped by hart.tsv question; existing answers get patches (e.g. overdose: cl_opi_deaths_heroin_alone, cl_gen_deaths_level_cause, cl_gen_deaths_missed). Skip writer 858's myths (never retried). Meth mouth waits for Murphy 2016. How to run: v65_prep.py b01 --questions ... --stage-list; stage; v65_prep.py b01 --questions ...; writer task files like b00-build/w895_task.md (2 to 3 myths a writer); v65_packets.py; Sonnet checker; v65_apply.py; SendMessage the writer for the fix pass; editor samples one myth in five; merge_cards, merge_claims, v65_publish.py, snapshot, validate, build, build_public, worker_test, version bump, deploy request."
   },
   {
    "id": "start-here",

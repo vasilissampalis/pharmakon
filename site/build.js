@@ -61,7 +61,7 @@ const maps = fs.existsSync(mapsPath) ? JSON.parse(fs.readFileSync(mapsPath, "utf
    the drug's law rows, the sources of its names and its study cards' notes), data/refs.json (every reference in full) and
    data/figures.json (the official figures). */
 // the page leaves out what it never shows (each claim's changelog, and who located or checked each anchor and when); the data files keep it
-const shownClaims = claims.map(c => { const { changelog, ...rest } = c; return Object.assign(rest, { evidence: c.evidence.map(e => { const { located_by, located_on, checked_by, checked_on, check_note, ...ee } = e; return ee; }) }); });
+const shownClaims = claims.map(c => { const { changelog, ...rest } = c; return Object.assign(rest, { evidence: c.evidence.map(e => { const { located_by, located_on, checked_by, checked_on, check_note, locate, ...ee } = e; return ee; }) }); });
 const SECONDHAND = /\b(second-hand|as summari[sz]ed|as relayed)\b/i;   // the test draftWhy() in app.views.js makes on the statement
 const LIGHT_CLAIM = ["id", "substance", "section", "plain", "status", "version", "relation", "pair", "documents_retraction"];
 // a claim in the page: what lists, cards, flags and search read; each anchor as [reference, study card, role, anchor status]

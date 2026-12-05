@@ -55,7 +55,7 @@ def packet(e):
 
 def packet0(e):
     pages = L.page_texts(textdir, e["reference"], e.get("page", ""))
-    q = e.get("quote", "")
+    q = e.get("locate") or e.get("quote", "")
     for n, t, lt in pages:
         kind, s, en = L.find_quote(q, t) if q else (None, 0, 0)
         if kind:
@@ -89,7 +89,7 @@ for cid, (f, c) in where.items():
         if only is not None and f"{cid}:{i}" not in only: continue
         p = packet(e)
         A.append({"n": len(A) + 1, "claim_id": cid, "claim_file": f, "anchor_index": i, "reference": e["reference"],
-                  "page": e.get("page", ""), "locator": e.get("locator", ""), "quote": e.get("quote", ""), "extracted": e["extracted"],
+                  "page": e.get("page", ""), "locator": e.get("locator", ""), "quote": e.get("locate") or e.get("quote", ""), "extracted": e["extracted"],
                   "role": e.get("role", ""), "current_status": e["anchor_status"], "located_by": e.get("located_by", ""),
                   "what_changed": "new or reworded anchor", **p})
 

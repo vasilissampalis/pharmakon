@@ -4,7 +4,7 @@
 The lean pipeline's mechanical anchor check (decision 65), zero tokens. FILE: staged claims (a JSON list of claims) or a
 claim_patch.py patch file (its evidence_add anchors). For every anchor not yet checked by a second reader (or every anchor
 with --all):
-- `quote` present, at most 15 words, and found on the page(s) the anchor cites (exact, or near: 85% of its words in order);
+- `locate` (the locating words; not shown on the site) present, at most 15 words, and found on the page(s) the anchor cites (exact, or near: 85% of its words in order);
 - every number of `extracted` (before "editors'") on those pages (the rule of scripts/check_anchor_numbers.py);
 - the cited page has text prepared (v65_prep.py).
 Exit 1 when anything fails; the writer fixes and runs it again. --json writes the per-anchor results (used by v65_packets.py).
@@ -38,14 +38,14 @@ for f in files:
     for cid, i, e in anchors_of(f):
         if not every and e.get("anchor_status") in ("ai-checked", "senior-verified"): continue
         r = {"file": f, "claim": cid, "index": i, "reference": e["reference"], "page": e.get("page", ""), "problems": []}
-        q = (e.get("quote") or "").strip()
+        q = (e.get("locate") or e.get("quote") or "").strip()   # the locating words (decision 65); an older anchor's quote
         pages = L.page_texts(textdir, e["reference"], e.get("page", ""))
         if not pages:
             r["problems"].append(f"no page text for {e['reference']} {e.get('page')} (prepared? page numbering 'p. N' or 'PDF p. N'?)")
         if not q:
-            r["problems"].append("no quote")
+            r["problems"].append("no locate (the exact words on the page)")
         elif len(q.split()) > 15:
-            r["problems"].append(f"quote of {len(q.split())} words (at most 15)")
+            r["problems"].append(f"locate of {len(q.split())} words (at most 15)")
         if q and pages:
             found = None
             for n, t, lt in pages:
