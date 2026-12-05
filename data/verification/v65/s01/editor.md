@@ -28,3 +28,10 @@
   apart from findings; the threshold amounts on p. 123 rightly left out. Lines and cards carried. Pass.
 - `cl_ghb_drink_spiking` (18 anchors; 10 and 12 in the re-check): every figure on its page (Hughes pp. 89–90; Scott-Ham pp. 175–184;
   Hall pp. 292–296); "not that spiking does not happen" stated; no emergency guidance. Lines and six cards carried. Pass.
+
+## Whole-page re-check (checker 915, c915b: 25 anchors)
+- 16 confirmed, 6 corrected (applied: ElSohly's contract and sample source; O'Brien Table 3's "5 of 33" dropped, Table 4 kept; Ducci
+  "ranges wide" dropped; Roberts "midbrain" dropped twice; Jager's practice contrast without a p value), 3 not-found.
+- The three not-found, checked by the editor at the page pictures: Halpern 2004 (two anchors, the same text): p. 139 and Table 3 on
+  p. 141 carry every figure and the 9 and 3 starred cells; Boles 2003 Table 1 (p. 162) carries every mark. Confirmed.
+- The checker's own commit of c915b_out.json was refused by a permission check; the editor committed it with the batch.
