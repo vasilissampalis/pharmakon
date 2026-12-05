@@ -1,6 +1,6 @@
 {
  "_note": "Lean pipeline of decision 65 (docs/HANDOFF-2026-12-04.md). One batch per chat. Written at every step so a chat stopped by a usage limit resumes here. 'next' is the step to do; each batch lists its myths, papers, agents, state and tokens.",
- "next": "s01",
+ "next": "s02",
  "steps": [
   {
    "id": "build",
@@ -226,7 +226,7 @@
   },
   {
    "id": "s01",
-   "state": "fix passes",
+   "state": "done",
    "started": "2026-12-05",
    "what": "Start here, batch 1: the first 13 unanswered myths (ranks 1-3, 16-28 of start-here.txt)",
    "myths": [
@@ -346,24 +346,68 @@
     "editor: 'dextromethorphan' is in none of Olney 1989's three page texts (checker 912 n29 could not see it from the packet): the writer's point stands, worded as what this paper tested",
     "fix passes: 910 and 909 and 911 done (facts the packets cut, restored from the pages, wait for a whole-page re-check); 906, 907, 908 running",
     "fix passes all done; 25 anchors restored or added in them (incl. two Scott-Ham anchors writer 909 had left marked checked, set back by the editor) sent to whole-page re-check c915b (Sonnet)",
-    "editor's sample: the step on cl_dxm_olney_lesions was stopped by an automatic filter: not retried; that answer is held out of this batch"
+    "editor's sample: the step on cl_dxm_olney_lesions was stopped by an automatic filter: not retried; that answer is held out of this batch",
+    "re-check c915b applied (16 confirmed, 6 corrected, 3 not-found confirmed by the editor at the page pictures); its corrections followed through into the answers by an editor patch (midbrain page restored, 'vary widely' out, Table 3 denominator out, contract wording)",
+    "editor's sample (3 of 13): cl_nic_vs_heroin, cl_can_dutch_coffeeshops, cl_ghb_drink_spiking: every anchor, line and card stands at its page",
+    "cl_meth_animal_doses certainty set to very low (the validator's GRADE arithmetic: starts low, one level down)",
+    "merged 19 cards and 7 new answers; v65_publish placed 17; validator 0 hard, build, build_public, worker tests (296) passed; site 2.36.8, deploy request deploy-s01",
+    "live: pharmakon.world serves site 2.36.8 (commit 81f66f2, stamp 202612052000); every gate passed (validator 0 hard, 296 worker checks, smoke)"
    ],
    "tokens": {
-    "writer_911": 209334,
-    "writer_910": 222019,
+    "writer_906": 313045,
+    "writer_907": 376524,
+    "writer_908": 293954,
     "writer_909": 257133,
-    "writer_908": 268429,
-    "writer_906": 263939,
-    "writer_907": 305201,
-    "checker_913": 191048,
+    "writer_910": 222019,
+    "writer_911": 209334,
     "checker_912": 216880,
-    "checker_914": 257065
-   }
+    "checker_913": 191048,
+    "checker_914": 257065,
+    "checker_915": 147481,
+    "per_answer": 146000,
+    "note": "agent totals incl. fix passes, from the task notifications; the editor's share not counted"
+   },
+   "done": "2026-12-05",
+   "published": {
+    "site": "2.36.8",
+    "claims": [
+     "cl_meth_animal_doses",
+     "cl_mdma_holes_in_brain",
+     "cl_can_not_addictive",
+     "cl_can_dutch_coffeeshops",
+     "cl_ghb_drink_spiking",
+     "cl_nic_vs_heroin",
+     "cl_gen_addictive_personality"
+    ],
+    "revised": [
+     "cl_meth_dopamine_damage",
+     "cl_mdma_sert_binding",
+     "cl_mdma_minimal_polydrug",
+     "cl_mdma_memory",
+     "cl_can_potency_trends",
+     "cl_can_cognition_after_stopping",
+     "cl_can_withdrawal",
+     "cl_gen_violence_three_ways",
+     "cl_coc_dependence_onset",
+     "cl_gen_genes_family"
+    ]
+   },
+   "editor_notes": [
+    "muller_2019: his file is byte-identical to roberts_2016 (mis-saved); asked of him",
+    "obrien_2005: erratum 10.1038/sj.npp.1300763 corrects one abstract sentence (21-25 year olds less, not more, likely than 18-20); text and tables used",
+    "cl_dxm_olney_lesions: written and checked, held unpublished (its editor's sample step was stopped by an automatic filter; not retried)",
+    "v65_prep.py fixed for the extra page (back notice vs cover): every later batch is affected"
+   ]
+  },
+  {
+   "id": "s02",
+   "state": "next",
+   "what": "Start here, batch 2: the next unanswered myths of start-here.txt from rank 29. Run: v65_prep.py s02 --questions ... --stage-list; stage; prep (title-check); refs_from_saved.py for papers with no reference record; writer tasks (2 to 3 myths each); packets; Sonnet checkers; v65_apply; fix passes; whole-page re-check of everything the writers restore; editor's one-in-five sample; merge_cards, merge_claims, v65_publish, snapshot, validate, build, build_public, worker_test, version bump, deploy request."
   },
   {
    "id": "start-here",
    "state": "in progress",
-   "what": "start-here.txt in order, batches of about 12 myths. Batch 1 = the first myths of start-here.txt not yet answered (skip papers already read in b00/b01). Same run as b01: v65_prep.py --stage-list, stage, prep, writer tasks (2 to 3 myths each), packets (apply patch files to main only while building packets, then revert), Sonnet checkers, v65_apply, fix passes, editor's items and one-in-five sample, merge, v65_publish, snapshot, validate, build, build_public, worker_test, version bump, deploy request."
+   "what": "start-here.txt in order, batches of about 12 myths. s01 done (ranks 1-3, 16-28). Next s02: the next unanswered myths of start-here.txt from rank 29 (Is Adderall basically meth?, Is Ritalin just like cocaine?, crack vs powder, the ecstasy and MDMA myths from rank 34, 'Molly', alcohol and the brain). Same run as s01."
   },
   {
    "id": "wtf",
@@ -388,6 +432,22 @@
   {
    "ref": "quinn_2017",
    "why": "not in his folder (Amphetamine/quinn_2017_appi_ajp_2017_16060686.pdf missing)"
+  },
+  {
+   "ref": "dawson_2024",
+   "why": "not in his Cannabis folder (10.1016/j.drugalcdep.2024.111263)"
+  },
+  {
+   "ref": "compton_2019",
+   "why": "not in his Cannabis folder (10.1016/j.drugalcdep.2019.05.008)"
+  },
+  {
+   "ref": "muller_2019",
+   "why": "his file is a copy of roberts_2016 (mis-saved); asked of him"
+  },
+  {
+   "ref": "olney_1989",
+   "why": "its answer cl_dxm_olney_lesions is held: the editor's sample step was stopped by an automatic filter, not retried"
   }
  ],
  "never_retry": [

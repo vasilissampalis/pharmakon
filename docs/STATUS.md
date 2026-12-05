@@ -1,9 +1,30 @@
 # Project status and work queue
 
-Updated 2026-12-05 (site 2.36.7, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
+Updated 2026-12-05 (site 2.36.8, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
 page states the same in public terms. The project's history is in the GitHub repository vasilissampalis/pharmakon (METHODS §11).
 
 ## Where things stand
+
+- **5 December 2026, 21:10 to 22:20 (Athens), published: site 2.36.8, lean-pipeline batch s01 (Start here, batch 1), 7 new myth
+  answers and 10 answers revised.** New: were the meth brain-damage animal studies anything like real use (`cl_meth_animal_doses`,
+  rats, the pre-exposure regimen); does ecstasy put holes in your brain (`cl_mdma_holes_in_brain`: nothing read measures holes);
+  is weed not addictive (`cl_can_not_addictive`); did Dutch coffee shops make more people use cannabis (`cl_can_dutch_coffeeshops`:
+  timing points both ways); is GHB or Rohypnol the usual drug in spiked drinks (`cl_ghb_drink_spiking`: in 1,014 UK police cases
+  Rohypnol in none, GHB in 2, alcohol in 46 in 100, and never that spiking does not happen); is nicotine as addictive as heroin
+  (`cl_nic_vs_heroin`: the review never compares them, and the answer says so); is there an addictive personality
+  (`cl_gen_addictive_personality`). Revised: meth and dopamine (Moszczynska 2004 as the primary paper), ecstasy scans
+  (Roberts 2016), people who used little else (Halpern 2004), ecstasy and memory (Jager 2007), cannabis potency (ElSohly 2016),
+  thinking after stopping (Grant 2003), cannabis withdrawal (Budney 2004), do drugs make people violent (Boles 2003), how fast
+  people get hooked on cocaine (O'Brien & Anthony 2005), genes and family (Ducci 2012). Writers 906 to 911 (Opus 5.5, high),
+  checkers 912 to 915 (Sonnet, medium), the editor's rulings and sample in `data/verification/v65/s01/editor.md`.
+  **Measure (decision 55):** writers 1,672k tokens, checkers 812k, for 17 answers and 227 anchors: about 146k an answer (140k in
+  b01), before the editor's share. Checker corrections: 32 of 172 anchors corrected and 5 not-found in the first pass; 25 anchors
+  the writers restored from the pages went to a whole-page re-check (16 confirmed, 6 corrected, 3 confirmed by the editor at the
+  page pictures). `v65_prep.py` fixed: an extra page is a back notice or a cover, by which of the two reads as a publisher's
+  notice (Segal 2003 and Hughes 2007 had it at the back, and every anchor citing them had been off by one page).
+  Not done, by rule: "Does DXM put holes in your brain (Olney's lesions)?" (`cl_dxm_olney_lesions`, written and checked), whose
+  editor's sample step an automatic filter stopped: not retried, not published. Waiting on him: Müller et al. (2019) (the file in
+  MDMA/ is a copy of Roberts 2016), and two papers of the 404 list missing from his Cannabis folder (Dawson 2024, Compton 2019).
 
 - **5 December 2026, 19:05 to 21:00 (Athens), published: site 2.36.7, lean-pipeline batch b01 (the round-d papers), 10 new myth answers
   and 4 answers revised.** New: do heroin overdoses come from too much heroin (`cl_opi_overdose_too_much`); what happened to people given
