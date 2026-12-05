@@ -12,8 +12,7 @@ Card `sc_nutt_2009` against the pages:
 ## cl_ket_horse_tranquilliser
 Rests on Li & Vlisides 2016 alone (PDF pp. 1, 2, 4, 8). By the editor's ruling all Mion 2017 anchors are removed: its own
 note says it was not peer reviewed (p. 574), and the file is the journal's PROOF. The veterinary origin it alone states
-("began as a veterinary anaesthetic", Belgian patent 1963, with no reference) is no longer in the answer. The catch now
-is that Li does not discuss animal use, so it cannot say whether vets use ketamine. Status is now single study.
+("began as a veterinary anaesthetic", Belgian patent 1963, with no reference) is no longer in the answer. Status is now single study.
 - Smaller slips in Mion:
   - "ketamine anaesthesia" in a paragraph on 1958 PCP trials;
   - "S-(R)-ketamine" in the abstract;
@@ -24,3 +23,9 @@ is that Li does not discuss animal use, so it cannot say whether vets use ketami
 - Slim card `sc_mion_2017` is kept but not cited.
 
 Every paper contributed; no filter stopped a step.
+
+## Fix pass (checker 905)
+Both table rates read "episodes", so the claim that the units differ is removed everywhere. The Li word search is
+removed, along with the sentences and the "but" line that rested on it.
+Disagreement: Li PDF pp. 1–15, a search of all 15 prepared pages finds no "veterin", "horse" or "equine". It is true but
+cannot be anchored to one page, so I left it out.
