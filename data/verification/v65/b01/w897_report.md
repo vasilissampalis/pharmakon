@@ -16,5 +16,5 @@
 
 Added nothing: none. No filter stops.
 
-**Fix pass after checker 903**: all verdicts applied and carried through the statement, magnitude and lines: coding shares (80/10/9), no toxicology wording for Ruhm 2016, the review's studies named as US/Europe/Australia, DEA-analysed samples, mean age. One new card per page replaces each rejected card.
+**Fix pass after checker 903**: all verdicts carried through statements, magnitude and lines; one new card per page replaces each rejected card.
 - Disagreement: card "A model that filled in…": the checker's why says "not checked against case files". Ruhm 2016 never says that (the checker removed the same words from anchor 23, PDF p. 11), so it now reads "a model estimate, not a count".
