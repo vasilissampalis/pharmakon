@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v65_packets.py BATCH CHECKER_N --writers N[,N] --text TEXTDIR
+"""v65_packets.py BATCH CHECKER_N --writers N[,N] --text TEXTDIR [--only claim:idx,claim:idx --name c<N>b]
 
 The checker's whole input (decision 65), zero tokens: data/verification/v65/BATCH/c<CHECKER_N>_tasks.json, with
 - anchors: every anchor the named writers located and no second reader has checked, in the format of
@@ -19,6 +19,9 @@ if len(a) < 2 or "--writers" not in a or "--text" not in a: sys.exit(__doc__)
 batch, cn = a[0], a[1]
 writers = a[a.index("--writers") + 1].split(",")
 textdir = a[a.index("--text") + 1]
+only = set(a[a.index("--only") + 1].split(",")) if "--only" in a else None   # claim_id:index pairs, for a re-check
+name = a[a.index("--name") + 1] if "--name" in a else f"c{cn}"
+WHOLE = "--whole" in a   # every packet the whole cited page(s): for a re-check
 os.chdir(L.ROOT)
 D = pathlib.Path("data/verification/v65") / batch
 
@@ -37,6 +40,20 @@ def blocks(text):
 
 
 def packet(e):
+    """The paragraph around the quote; the whole cited page(s) where that paragraph lacks a number of `extracted` or the
+    anchor uses more than one passage (found in the first test, 5 December: a cut packet made true figures 'not found')."""
+    p = packet0(e)
+    pages = L.page_texts(textdir, e["reference"], e.get("page", ""))
+    have = p["packet"] + "\n" + p.get("packet_layout", "")
+    if pages and p["quote_found"] and (WHOLE or L.missing_numbers(e["extracted"], have)):
+        p["packet"] = "\n\n".join(f"[page {n}]\n{t}" for n, t, _ in pages)[:12000]
+        p["packet_scope"] = "whole cited page(s): the paragraph alone lacked some of the anchor's numbers"
+        if re.search(r"(?i)table|figure|fig\.", e.get("locator", "")):
+            p["packet_layout"] = "\n\n".join(f"[page {n}]\n{lt}" for n, _, lt in pages)[:12000]
+    return p
+
+
+def packet0(e):
     pages = L.page_texts(textdir, e["reference"], e.get("page", ""))
     q = e.get("quote", "")
     for n, t, lt in pages:
@@ -44,8 +61,8 @@ def packet(e):
         if kind:
             bl = blocks(t)
             k = next((i for i, (b0, b1) in enumerate(bl) if b0 <= s < b1), None)
-            lo, hi = (bl[max(0, k - 1)][0], bl[min(len(bl) - 1, k + 1)][1]) if k is not None else (max(0, s - 900), en + 900)
-            if hi - lo > 3200: lo, hi = max(lo, s - 1400), min(hi, en + 1400)
+            lo, hi = (bl[max(0, k - 2)][0], bl[min(len(bl) - 1, k + 2)][1]) if k is not None else (max(0, s - 1200), en + 1200)
+            if hi - lo > 4000: lo, hi = max(lo, s - 1800), min(hi, en + 1800)
             p = {"quote_found": kind, "page": n, "packet": t[lo:hi].strip()}
             if re.search(r"(?i)table|figure|fig\.", e.get("locator", "")) and lt:
                 k2, s2, e2 = L.find_quote(q, lt)
@@ -69,6 +86,7 @@ for cid, (f, c) in where.items():
     for i, e in enumerate(c["evidence"]):
         if e["anchor_status"] in ("ai-checked", "senior-verified"): continue
         if not any(f"v65 writer {w})" in e.get("located_by", "") or f"reader {w} (v65 writer" in e.get("located_by", "") for w in writers): continue
+        if only is not None and f"{cid}:{i}" not in only: continue
         p = packet(e)
         A.append({"n": len(A) + 1, "claim_id": cid, "claim_file": f, "anchor_index": i, "reference": e["reference"],
                   "page": e.get("page", ""), "locator": e.get("locator", ""), "quote": e.get("quote", ""), "extracted": e["extracted"],
@@ -92,9 +110,10 @@ for w in writers:
                        "item": {k: it[k] for k in ("claim", "statement", "answer", "why")},
                        "lines": {k: e.get(k) for k in ("short", "but", "how")}})
 
-out = f"data/verification/v65/{batch}/c{cn}_out.json"
+out = f"data/verification/v65/{batch}/{name}_out.json"
+if only is not None: lines, rate, tf = [], [], []
 T = {"_note": "Your whole input (data/verification/v65/ROLE-checker.md). Write your verdicts to `out`.", "checker": cn, "out": out,
      "anchors": A, "lines": lines, "rate": rate, "tf": tf}
-(D / f"c{cn}_tasks.json").write_text(json.dumps(T, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+(D / f"{name}_tasks.json").write_text(json.dumps(T, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 nf = sum(1 for x in A if not x["quote_found"])
-print(f"c{cn}_tasks.json: {len(A)} anchors ({nf} without the quote found), {len(lines)} answers, {len(tf)} cards -> out {out}")
+print(f"{name}_tasks.json: {len(A)} anchors ({nf} without the quote found), {len(lines)} answers, {len(tf)} cards -> out {out}")
