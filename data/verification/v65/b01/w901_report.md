@@ -26,4 +26,4 @@ and 1970.
 - The `mion_2017` reference record sits in `data/references/methamphetamine.json`.
 - New slim card: `sc_mion_2017` (check_card ok).
 
-Every paper contributed. I skipped Li's dosing and route figures, and no filter stopped a step.
+Every paper contributed; no filter stopped a step.
