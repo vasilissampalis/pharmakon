@@ -1,10 +1,28 @@
 # Project status and work queue
 
-Updated 2026-12-05 (site 2.36.6, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
+Updated 2026-12-05 (site 2.36.7, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
 page states the same in public terms. The project's history is in the GitHub repository vasilissampalis/pharmakon (METHODS §11).
 
 ## Where things stand
 
+- **5 December 2026, 19:05 to 21:00 (Athens), published: site 2.36.7, lean-pipeline batch b01 (the round-d papers), 10 new myth answers
+  and 4 answers revised.** New: do heroin overdoses come from too much heroin (`cl_opi_overdose_too_much`); what happened to people given
+  prescribed heroin in Switzerland (`cl_opi_swiss_prescribed_heroin`: before-and-after figures in people who stayed, no group without the
+  programme; six years on, street heroin and illegal income far lower, work, money and friendships not improved); do drugs make people violent,
+  or drug markets (`cl_gen_violence_three_ways`, one 1985 essay, labelled as the author's impression); is meth mouth real (`cl_meth_meth_mouth`);
+  do ADHD medicines lead to drug problems later (`cl_mph_adhd_later_drug_problems`: no detectable association, never "safe"); is cocaine more
+  addictive than weed (`cl_coc_vs_cannabis_dependence`); is ecstasy more dangerous than horse riding (`cl_mdma_equasy`, the argument, no risk
+  number); is ketamine just a horse tranquilliser (`cl_ket_horse_tranquilliser`); what people report after mescaline (`cl_mesc_what_people_report`);
+  who uses 5-MeO-DMT and what happens (`cl_5meo_who_uses`, the first 5-MeO-DMT answer). Revised: heroin deaths and other drugs (Zador 1996, the
+  primary series, and Ruttenber 1984), drug deaths missed in the records (Ruhm 2016), do most people who use become addicted (Wagner 2002,
+  Vsevolozhskaya 2017), why ecstasy studies are weaker than they look (Krebs 2012). Writers 897 to 902 (Opus 5.5, high), checkers 903 to 905
+  (Sonnet, medium), the editor's rulings and sample in `data/verification/v65/b01/editor.md`. Mion 2017 left out: it says it was not
+  externally peer reviewed. Five reference records added from the stored Crossref records, two title fixes documented from the papers' own
+  title pages (`metadata-overrides.json`). `v65_apply.py` fixed (it stopped on a card it had just removed; `--plain-only` reruns the lines).
+  **Measure (decision 55):** writers 1,338k tokens, checkers 621k, for 14 answers (10 new, 4 revised) and 191 anchors checked: about 140k an
+  answer (155k in the build test), before the editor's share. Checker corrections: 31 of 141 anchors corrected, 1 not readable in its packet
+  (confirmed by the editor at the page); 4 of a writer's disagreements upheld at the pages (packets too short). Waiting on him: Quinn et al.
+  (2017), not in his folder. Not done, by rule: Hashibe 2006 (Section 7, his approval); Morgan 1980 (writer 858's PCP myth, stopped by a filter).
 - **5 December 2026, 18:15 to 19:00 (Athens), published: site 2.36.6, the lean pipeline built and tested (decision 65).** Built: role sheets
   `data/verification/v65/ROLE-writer.md` and `ROLE-checker.md`; scripts `scripts/editor/v65_prep.py` (paths, title check, page-by-page text
   numbered as anchors cite), `v65_anchorcheck.py` (each anchor's locating words and every number on its page), `v65_packets.py` (the checker's

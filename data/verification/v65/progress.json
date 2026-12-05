@@ -1,6 +1,6 @@
 {
  "_note": "Lean pipeline of decision 65 (docs/HANDOFF-2026-12-04.md). One batch per chat. Written at every step so a chat stopped by a usage limit resumes here. 'next' is the step to do; each batch lists its myths, papers, agents, state and tokens.",
- "next": "b01-round-d",
+ "next": "start-here-1",
  "steps": [
   {
    "id": "build",
@@ -53,7 +53,7 @@
   },
   {
    "id": "b01-round-d",
-   "state": "in progress",
+   "state": "done",
    "what": "the other round-d cards' myths (pdf-2026-12-03d, cards in data/study-cards/_incoming/): about 12 myths, grouped by hart.tsv question; existing answers get patches (e.g. overdose: cl_opi_deaths_heroin_alone, cl_gen_deaths_level_cause, cl_gen_deaths_missed). Skip writer 858's myths (never retried). Include \"Is meth mouth real?\" (Shetty 2015, card ready; Murphy 2016, saved 5 December 18:57 and title-checked: its reference record murphy_2016 must first be added from Crossref, never typed by hand). How to run: v65_prep.py b01 --questions ... --stage-list; stage; v65_prep.py b01 --questions ...; writer task files like b00-build/w895_task.md (2 to 3 myths a writer); v65_packets.py; Sonnet checker; v65_apply.py; SendMessage the writer for the fix pass; editor samples one myth in five; merge_cards, merge_claims, v65_publish.py, snapshot, validate, build, build_public, worker_test, version bump, deploy request.",
    "started": "2026-12-05",
    "myths": [
@@ -177,27 +177,56 @@
     "writers 897 to 902 launched (Opus 5.5, effort high), task files b01/w<N>_task.md",
     "writers done: 897 (1 new, 2 patches, 25 anchors), 898 (2 new, 27), 899 (2 new, 29), 900 (1 new, 2 patches, 18; grant_2016 left out: shares of all adults, not of people who used), 901 (2 new, 22), 902 (2 new, 26); every anchor check clean",
     "editor: Mion 2017 states it was not sent for external peer review: not a source under the rule of 29 November; writer 901 told to take its anchors out (cl_ket_horse_tranquilliser rests on Li 2016 alone)",
-    "patches applied to main only while the packets were built, then reverted (re-applied at publishing); checkers 903 (writers 897, 898: 52 anchors) and 904 (899, 900: 47 anchors) launched (Sonnet, effort medium)"
+    "patches applied to main only while the packets were built, then reverted (re-applied at publishing); checkers 903 (writers 897, 898: 52 anchors) and 904 (899, 900: 47 anchors) launched (Sonnet, effort medium)",
+    "checkers 903 to 905 applied (31 corrected, 1 not-found confirmed by the editor at the page); fix passes by every writer; editor's rulings, items no checker saw and the sample in b01/editor.md",
+    "merged 18 cards and 10 claims; v65_publish placed 14 answers; validator 0 hard; build, build_public, worker tests (296) passed; site 2.36.7, deploy request deploy-b01"
    ],
    "tokens": {
-    "writer_897": 221567,
-    "writer_898": 194546,
-    "writer_899": 221613,
-    "writer_900": 231420,
-    "writer_901": 172544,
-    "writer_902": 195981
+    "writer_897": 244046,
+    "writer_898": 213776,
+    "writer_899": 231007,
+    "writer_900": 255177,
+    "writer_901": 189505,
+    "writer_902": 204056,
+    "checker_903": 213211,
+    "checker_904": 234381,
+    "checker_905": 173027,
+    "per_answer": 140000,
+    "note": "agent totals incl. fix passes, from the task notifications; the editor's share not counted"
    },
    "editor_notes": [
     "darke_1996 anchor [1] of cl_opi_deaths_heroin_alone: writer 897 says the 22% over 0.20 blood alcohol is of the 68 alcohol-positive deaths, not of the whole series; the review's page is not staged in this batch: left unchanged, to check when darke_1996 is next staged",
     "darke_2003 reference record names one author; the PDF has Darke and Hall (Crossref's record: to check before any change)",
     "Murphy 2016: abstract's odds ratios 6.6 and 8.6 against Table 3's 6.03 and 4.46: the table is used",
     "mion_2017 and four other new records sit in references/methamphetamine.json (the builder's default file)"
-   ]
+   ],
+   "done": "2026-12-05",
+   "published": {
+    "site": "2.36.7",
+    "claims": [
+     "cl_opi_overdose_too_much",
+     "cl_opi_swiss_prescribed_heroin",
+     "cl_gen_violence_three_ways",
+     "cl_meth_meth_mouth",
+     "cl_mph_adhd_later_drug_problems",
+     "cl_coc_vs_cannabis_dependence",
+     "cl_mdma_equasy",
+     "cl_ket_horse_tranquilliser",
+     "cl_mesc_what_people_report",
+     "cl_5meo_who_uses"
+    ],
+    "revised": [
+     "cl_opi_deaths_heroin_alone",
+     "cl_gen_deaths_missed",
+     "cl_gen_most_users_not_addicted",
+     "cl_mdma_research_quality"
+    ]
+   }
   },
   {
    "id": "start-here",
-   "state": "waiting",
-   "what": "start-here.txt in order, batches of about 12 myths"
+   "state": "next",
+   "what": "start-here.txt in order, batches of about 12 myths. Batch 1 = the first myths of start-here.txt not yet answered (skip papers already read in b00/b01). Same run as b01: v65_prep.py --stage-list, stage, prep, writer tasks (2 to 3 myths each), packets (apply patch files to main only while building packets, then revert), Sonnet checkers, v65_apply, fix passes, editor's items and one-in-five sample, merge, v65_publish, snapshot, validate, build, build_public, worker_test, version bump, deploy request."
   },
   {
    "id": "wtf",
