@@ -15,3 +15,6 @@
 7. Not used: Darke p. 195 "0.004%" (impossible); Ruhm's 17,670 (42.8% of 41,502 is about 17,763, editors' calculation).
 
 **Added nothing**: none. No filter stops.
+
+**Fix pass after checker 903 (5 December 2026)**: all verdicts applied. Statements now follow them: the coding shares (80/10/9), Ruhm 2016 with no toxicology wording, the review's studies named as US/Europe/Australia, DEA-analysed samples, mean age. One new card per page for `cl_opi_deaths_heroin_alone` replaces each rejected card.
+- Disagreement: card "A model that filled in…": the checker's why said "not checked against case files". Ruhm 2016 never says that (the checker took the same words out of anchor 23, PDF p. 11), so it now reads "a model estimate, not a count".
