@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""v65_packets.py BATCH CHECKER_N --writers N[,N] --text TEXTDIR
+
+The checker's whole input (decision 65), zero tokens: data/verification/v65/BATCH/c<CHECKER_N>_tasks.json, with
+- anchors: every anchor the named writers located and no second reader has checked, in the format of
+  scripts/editor/make_round2.py (so scripts/apply_targeted.py applies the verdicts), plus `quote`, `quote_found` and the
+  `packet`: the paper's own paragraph around the quote (the block before and after it too), from the prepared page text;
+  for a table, the layout text around the quote as well. A quote not found gives the page's text, cut, and quote_found false.
+- lines, rate, tf: each answer's statement, study fields, grade and the writer's plain lines and myth-or-fact cards (from
+  data/verification/v65/BATCH/w<N>_simple.json), in the format of make_check.py.
+Claims are read from data/claims/*.json and the staged data/claims/_incoming/*.json (not patch files); the main files win.
+"""
+import sys, json, glob, os, re, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import v65_lib as L
+
+a = sys.argv[1:]
+if len(a) < 2 or "--writers" not in a or "--text" not in a: sys.exit(__doc__)
+batch, cn = a[0], a[1]
+writers = a[a.index("--writers") + 1].split(",")
+textdir = a[a.index("--text") + 1]
+os.chdir(L.ROOT)
+D = pathlib.Path("data/verification/v65") / batch
+
+where = {}
+for f in sorted(glob.glob("data/claims/*.json")) + sorted(x for x in glob.glob("data/claims/_incoming/*.json") if not os.path.basename(x).startswith("patch_")):
+    for c in json.load(open(f, encoding="utf-8")): where.setdefault(c["id"], (f, c))
+
+
+def blocks(text):
+    """Paragraph blocks with their offsets: split at blank lines."""
+    out, pos = [], 0
+    for part in re.split(r"(\n\s*\n)", text):
+        if part.strip() and not re.fullmatch(r"\n\s*\n", part): out.append((pos, pos + len(part)))
+        pos += len(part)
+    return out
+
+
+def packet(e):
+    pages = L.page_texts(textdir, e["reference"], e.get("page", ""))
+    q = e.get("quote", "")
+    for n, t, lt in pages:
+        kind, s, en = L.find_quote(q, t) if q else (None, 0, 0)
+        if kind:
+            bl = blocks(t)
+            k = next((i for i, (b0, b1) in enumerate(bl) if b0 <= s < b1), None)
+            lo, hi = (bl[max(0, k - 1)][0], bl[min(len(bl) - 1, k + 1)][1]) if k is not None else (max(0, s - 900), en + 900)
+            if hi - lo > 3200: lo, hi = max(lo, s - 1400), min(hi, en + 1400)
+            p = {"quote_found": kind, "page": n, "packet": t[lo:hi].strip()}
+            if re.search(r"(?i)table|figure|fig\.", e.get("locator", "")) and lt:
+                k2, s2, e2 = L.find_quote(q, lt)
+                if k2:
+                    lines = lt[:s2].count("\n")
+                    ll = lt.split("\n"); p["packet_layout"] = "\n".join(ll[max(0, lines - 25): lines + 30])
+            return p
+        if lt and q:
+            kind, s, en = L.find_quote(q, lt)
+            if kind:
+                ll = lt.split("\n"); line = lt[:s].count("\n")
+                return {"quote_found": kind + " (layout text)", "page": n, "packet": "\n".join(ll[max(0, line - 20): line + 25])}
+    if pages:
+        n, t, lt = pages[0]
+        return {"quote_found": False, "page": n, "packet": "\n\n".join(x[1][:4000] for x in pages)[:6000]}
+    return {"quote_found": False, "page": None, "packet": "(no page text prepared)"}
+
+
+A = []
+for cid, (f, c) in where.items():
+    for i, e in enumerate(c["evidence"]):
+        if e["anchor_status"] in ("ai-checked", "senior-verified"): continue
+        if not any(f"v65 writer {w})" in e.get("located_by", "") or f"reader {w} (v65 writer" in e.get("located_by", "") for w in writers): continue
+        p = packet(e)
+        A.append({"n": len(A) + 1, "claim_id": cid, "claim_file": f, "anchor_index": i, "reference": e["reference"],
+                  "page": e.get("page", ""), "locator": e.get("locator", ""), "quote": e.get("quote", ""), "extracted": e["extracted"],
+                  "role": e.get("role", ""), "current_status": e["anchor_status"], "located_by": e.get("located_by", ""),
+                  "what_changed": "new or reworded anchor", **p})
+
+study = lambda c: {k: c.get(k) for k in ("statement", "population", "exposure", "comparator", "outcome", "magnitude")}
+lines, rate, tf = [], [], []
+for w in writers:
+    W = json.load(open(D / f"w{w}_simple.json", encoding="utf-8"))
+    for cid, e in W.get("claims", {}).items():
+        c = where[cid][1]; g = c["grade"]
+        lines.append({"id": cid, **study(c), "certainty": g["certainty"], "reasoning": g.get("reasoning"),
+                      **{k: e.get(k) for k in ("q", "short", "but", "how")}})
+        rate.append({"id": cid, "certainty": g["certainty"], "starting_level": g.get("starting_level"), "domains": g.get("domains"),
+                     "reasoning": g.get("reasoning"), "short": e.get("short"), "rate": e.get("rate")})
+    for page, items in W.get("tf", {}).items():
+        for it in items:
+            e = W["claims"].get(it["claim"], {})
+            tf.append({"n": len(tf) + 1, "kind": "tf", "page": page, "writer": w,
+                       "item": {k: it[k] for k in ("claim", "statement", "answer", "why")},
+                       "lines": {k: e.get(k) for k in ("short", "but", "how")}})
+
+out = f"data/verification/v65/{batch}/c{cn}_out.json"
+T = {"_note": "Your whole input (data/verification/v65/ROLE-checker.md). Write your verdicts to `out`.", "checker": cn, "out": out,
+     "anchors": A, "lines": lines, "rate": rate, "tf": tf}
+(D / f"c{cn}_tasks.json").write_text(json.dumps(T, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+nf = sum(1 for x in A if not x["quote_found"])
+print(f"c{cn}_tasks.json: {len(A)} anchors ({nf} without the quote found), {len(lines)} answers, {len(tf)} cards -> out {out}")
