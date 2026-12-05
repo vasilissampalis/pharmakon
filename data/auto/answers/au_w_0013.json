@@ -17,44 +17,37 @@
   "heroin"
  ],
  "made": {
-  "on": "2026-11-30",
+  "on": "2026-12-05",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "openrouter:openai/gpt-6-luna",
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "@cf/openai/gpt-oss-120b",
    "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "46396464347",
-  "read_by": {
-   "gemini-3.5-flash-lite": 4,
-   "gpt-oss-20b": 2,
-   "gemini-3.1-flash-lite": 1
-  },
-  "read_seconds": 100,
+  "run": "47454254859",
+  "read_seconds": 37,
   "from": {
-   "papers": 2,
+   "papers": 1,
    "summaries": 0,
-   "official": 0
+   "official": 2
   },
-  "neurons": 0.0,
-  "seconds": 179
+  "neurons": 1174.8,
+  "seconds": 118
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "about dying: written, but it does not meet the stricter bar for such an answer (no further reader read it): no answer yet",
  "gates": {
-  "read": "3 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Sometimes heroin overdose can kill instantly, but often there is time to get help within 20 to 30 minutes.”: The passages say heroin takes effect very quickly, that one may lose consciousness almost immediately, and that naloxone must be given within 20 to 30 minutes. They do not s",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.77, but 0.79, how1 0.96",
-  "check": "short: NOT accepted: The passage reports signs of rapid-onset collapse in 44% of fatal cases, not that those cases died quickly. Also, the 8-minute median is for rapid-onset overdose cases, not all overdoses at the facility.; but: accepted; how1: accepted",
-  "rules": "2 How-do-we-know line(s) left out for a rule (how2: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how3: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that )"
+  "read": "10 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Sometimes heroin overdose kills quickly, but in post-mortem cases, most people stayed alive for more than 30 minutes. In a supervised facility, the median time to overdose was 8 minutes.”: The passage reports signs of rapid-onset collapse in 44% of fatal cases, not that those cases",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.92, but 0.96, how1 0.91, how2 0.97, how3 0.94",
+  "check": "every sentence kept was accepted by the second reader (@cf/openai/gpt-oss-120b); it also found that the short answer answers the question and that the But is about that answer",
+  "rules": "nothing against it",
+  "checked": "set beside the checked claims of the same page: nothing against them",
+  "stakes": "about dying: the stricter bar for such an answer: NOT met: no further reader read it"
  },
  "sources": [
   {
@@ -103,10 +96,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
+     "verified_on": "2026-12-05",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-05"
      },
      "online_first_year": 2025
     },
@@ -130,15 +123,31 @@
     "passage": 2,
     "where": "Abstract",
     "quote": "A retrospective cohort study of witnessed heroin overdose cases over a 12‐month period (1 July 2023 to 30 June 2024).",
-    "text": "Retrospective cohort study of witnessed heroin overdoses in a supervised injecting facility"
+    "text": "retrospective cohort study of witnessed heroin overdose cases"
    },
    "findings": [
+    {
+     "passage": 20,
+     "where": "RESULTS",
+     "quote": "The median onset time for all heroin overdoses over the study period was 17 minutes (IQR = 12–24 minutes, range = 1–285 minutes),",
+     "text": "The median onset time for all heroin overdoses is 17 minutes.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 20,
+     "where": "RESULTS",
+     "quote": "85% of cases (n = 1473) occurred within 30 minutes, and 43% of cases (n = 748) occurred within 15 minutes",
+     "text": "85% of heroin overdose cases occur within 30 minutes and 43% within 15 minutes.",
+     "id": "F2",
+     "second_hand": ""
+    },
     {
      "passage": 21,
      "where": "RESULTS › Rapid onset overdose cases",
      "quote": "The median onset time for rapid overdose was 8 minutes (IQR = 6–8 minutes, range = 1–9 minutes).",
-     "text": "Rapid‑onset overdoses had a median onset of 8 minutes after heroin administration.",
-     "id": "F1",
+     "text": "The median onset time for rapid heroin overdose cases is 8 minutes.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
@@ -147,7 +156,7 @@
      "passage": 32,
      "where": "DISCUSSION › Limitations",
      "quote": "We included cases where the overdose onset time was less than 10 minutes, but there may have been cases where the latency between heroin administration and overdose was also short, which would have been missed if the preparation and injecting time was protracted.",
-     "text": "Shorter latency between heroin administration and overdose may have been missed if preparation and injecting time was long.",
+     "text": "The study may have missed cases with short latency between heroin administration and overdose.",
      "id": "L1",
      "second_hand": ""
     }
@@ -155,118 +164,285 @@
    "tag": "A"
   },
   {
-   "read": "full",
+   "read": "page",
    "ref": {
-    "id": "strang_2019",
-    "type": "article-journal",
-    "title": "Take-home naloxone for the emergency interim management of opioid overdose: The public health application of an emergency medicine",
+    "id": "healthcanada_heroin",
+    "type": "webpage",
+    "title": "Heroin",
     "author": [
      {
-      "family": "Strang",
-      "given": "John"
-     },
-     {
-      "family": "McDonald",
-      "given": "Rebecca"
-     },
-     {
-      "family": "Campbell",
-      "given": "Gabrielle"
-     },
-     {
-      "family": "Degenhardt",
-      "given": "Louisa"
-     },
-     {
-      "family": "Nielsen",
-      "given": "Suzanne"
-     },
-     {
-      "family": "Ritter",
-      "given": "Alison"
-     },
-     {
-      "family": "Dale",
-      "given": "Ola"
+      "literal": "Health Canada"
      }
     ],
-    "container-title": "Drugs",
     "issued": {
      "date-parts": [
       [
-       2019
+       2023,
+       3,
+       14
       ]
      ]
     },
-    "DOI": "10.1007/s40265-019-01154-5",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-11-30"
-     }
+    "URL": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/heroin.html",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       5
+      ]
+     ]
     },
-    "volume": "79",
-    "issue": "13",
-    "page": "1395-1418",
-    "PMCID": "PMC6728289"
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-05"
+    },
+    "publisher": "Government of Canada"
    },
-   "doi": "10.1007/s40265-019-01154-5",
-   "pmcid": "PMC6728289",
-   "title": "Take-Home Naloxone for the Emergency Interim Management of Opioid Overdose: The Public Health Application of an Emergency Medicine",
-   "year": 2019,
-   "journal": "Drugs",
-   "kind": "review",
+   "title": "Heroin",
+   "year": 2023,
+   "kind": "official",
    "people": true,
-   "near": 0.592,
-   "money": [
-    "No sources of funding were received for the preparation of this article.",
-    "John Strang, through his university, is working with the pharmaceutical industry to identify new or improved treatments and his employer (King’s College London) has received grants, travel costs and/or consultancy payments; this includes investigation of new naloxone formulations and has included work with in the past 3 years, Martindale, Indivior and Mundipharma (all of whom have naloxone products). His employer (King’s College London) has also registered intellectual property on a novel buccal naloxone formulation, naming John Strang et al., and he was earlier named in a patent registration by a pharmaceutical company regarding a concentrated nasal naloxone spray. John Strang et al. have worked as consultants for the United Nations Office on Drugs and Crime, supporting them with a project introducing take-home naloxone to four central and western Asian countries as well as contributing to local take-home naloxone schemes. For a fuller account, see John Strang’s web-page at. Rebecca McDonald has undertaken an unpaid student industry placement with Mundipharma Research Ltd. and has received conference-related travel funding and an honorarium from IOTOD (Improving Opioid Outcomes in the Treatment of Opioid Dependence). Rebecca McDonald has been involved in the development of a tablet formulation on which the university (King’s College London) has registered intellectual property. Rebecca McDonald has worked as a consultant for the United Nations Office on Drugs and Crime. Gabrielle Campbell is supported by a National Health and Medical Research Council fellowship (No. 1119992). The National Drug and Alcohol Research Centre at the University of New South Wales is supported by funding from the Australian Government under the Substance Misuse Prevention and Service Improvements Grant Fund. Gabrielle Campbell has received investigator‐initiated untied educational grants from Reckitt Benckiser/Indivior for a study of opioid substitution therapy uptake among patients with chronic non-cancer pain. None of these are directly relevant to the current article. Louisa Degenhardt is supported by National Drug and Alcohol Research Centre research fellowships (No. 1109366 and No. 1041472/No. 1 135 991) and by the National Institutes of Health grant NIDA R01DA1104470. The National Drug and Alcohol Research Centre at the University of New South Wales is supported by funding from the Australian Government under the Drug and Alcohol Program. Louisa Degenhardt has received investigator-initiated untied educational grants from Reckitt Benckiser/Indivior for studies of buprenorphine‐naloxone, buprenorphine depot, naloxone, the development of an opioid‐related behaviour scale and a study of opioid substitution therapy uptake among patients with chronic non‐cancer pain. Louisa Degenhardt has received an untied educational grant from Seqirus for a post‐marketing study of tapentadol and an untied educational grant from Mundipharma for a post‐marketing study of oxycodone. These bodies had no involvement in or knowledge of the current article. Suzanne Nielsen has been a named investigator on untied educational grants from Indivior and Seqirus and has delivered training on opioid dependence for Indivior for which honoraria were paid to her institution. Suzanne Nielsen has participated in an advisory board meeting by Mundipharma relating to naloxone for which she declined a sitting fee. Suzanne Nielsen is a current recipient of a National Health and Medical Research Council Research Fellowship (No. 1163961). Alison Ritter is funded through a National Health and Medical Research Council Research Fellowship (GNT1136944). She has received no funding or untied educational grants from any pharmaceutical company in the last 15 years. This article covers (among others) a naloxone formulation that has been approved by 12 European countries from 16 June, 2018 under the name of Ventizolve® (Respinal® in Sweden), produced by Sanivo Pharma AS. The sponsor of this trial was AS Den Norske Eterfabrikk. Ola Dale was engaged by AS Den Norske Eterfabrikk as the principal investigator in this study, for which Ola Dale receives no personal honorarium. Ola Dale’s employer, the Norwegian University of Science and Technology and its subsidiary Technical Transfer Office have signed cooperation and licensing contracts with DNE PHARMA to seek commercialisation of this nasal naloxone formulation. This regulates potential royalties for Ola Dale through the Norwegian University of Science and Technology. DNE Pharma AS has compensated Ola Dale for business travel from Trondheim to Oslo."
-   ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "Naloxone is a well-established essential medicine for the treatment of life-threatening heroin/opioid overdose in emergency medicine.",
-    "text": "a review of take-home naloxone for emergency management of opioid overdose"
-   },
+   "near": 0.683,
+   "name": "Health Canada",
+   "short": "Health Canada",
+   "tier": 1,
+   "address": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/heroin.html",
+   "money": [],
+   "label": false,
+   "design": null,
    "findings": [
     {
-     "passage": 25,
-     "where": "Clusters of Deaths and Crucial At-Risk Populations",
-     "quote": "In heroin overdose, the time course of opioid metabolites in post-mortem cases indicated that most victims stayed alive for more than 30 min, indicating a window for intervention within at least this time frame.",
-     "text": "In heroin overdose, most victims stayed alive for more than 30 min according to the time course of opioid metabolites in post-mortem cases, indicating a window for intervention within at least this time frame.",
-     "id": "F2",
+     "passage": 11,
+     "where": "Risks related to heroin use",
+     "quote": "Heroin takes effect very quickly, especially when injected. If you take too much you may lose consciousness almost immediately.",
+     "text": "Heroin can cause loss of consciousness almost immediately if too much is taken, especially when injected.",
+     "id": "F7",
      "second_hand": ""
     },
     {
-     "passage": 25,
-     "where": "Clusters of Deaths and Crucial At-Risk Populations",
-     "quote": "However, in 44% of the 145 fatal cases, signs of rapid-onset collapse were also observed.",
-     "text": "Signs of rapid-onset collapse were observed in 44% of the 145 fatal cases.",
-     "id": "F3",
+     "passage": 11,
+     "where": "Risks related to heroin use",
+     "quote": "In large enough quantities heroin can stop your breathing. This can be fatal.",
+     "text": "Heroin can be fatal if it stops breathing in large enough quantities.",
+     "id": "F8",
+     "second_hand": ""
+    },
+    {
+     "passage": 11,
+     "where": "Risks related to heroin use",
+     "quote": "Symptoms of overdose include: unresponsiveness; slow, shallow breathing; gurgling sounds or snoring; cold, clammy or bluish skin; severe sleepiness or loss of consciousness",
+     "text": "Symptoms of heroin overdose include unresponsiveness, slow or shallow breathing, and severe sleepiness or loss of consciousness.",
+     "id": "F9",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 18,
-     "where": "Epidemiology of Opioid Overdose Deaths › USA › Increasing Availability of Potent Illicit Opioids",
-     "quote": "It has been speculated whether massive overdoses are able to benefit from naloxone at all.",
-     "text": "It has been speculated whether massive overdoses are able to benefit from naloxone at all.",
-     "id": "L2",
+     "passage": 11,
+     "where": "Risks related to heroin use",
+     "quote": "Overdose is more likely if you take heroin with other depressant drugs, such as: alcohol; benzodiazepines; other kinds of opioids like methadone",
+     "text": "Combining heroin with other depressant drugs increases the risk of overdose.",
+     "id": "L3",
      "second_hand": ""
     }
    ],
-   "tag": "B"
+   "tag": "C"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "adf_heroin",
+    "type": "webpage",
+    "title": "Heroin",
+    "author": [
+     {
+      "literal": "Alcohol and Drug Foundation"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       5,
+       22
+      ]
+     ]
+    },
+    "URL": "https://adf.org.au/drug-facts/heroin/",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       5
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-05"
+    }
+   },
+   "title": "Heroin",
+   "year": 2025,
+   "kind": "official",
+   "people": true,
+   "near": 0.697,
+   "name": "Alcohol and Drug Foundation",
+   "short": "Australia's Alcohol and Drug Foundation",
+   "tier": 2,
+   "address": "https://adf.org.au/drug-facts/heroin/",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 10,
+     "where": "Effects of heroin / Overdose",
+     "quote": "Heroin overdose can cause death.",
+     "text": "Heroin overdose can cause death.",
+     "id": "F10",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 10,
+     "where": "Effects of heroin / Overdose",
+     "quote": "If you take a large amount of heroin or use a strong batch, you could overdose. Your risk of overdose can also increase if you mix heroin with alcohol or other drugs, including medications.",
+     "text": "The risk of overdose may increase with large amounts of heroin, strong batches, or mixing with other substances.",
+     "id": "L4",
+     "second_hand": ""
+    }
+   ],
+   "tag": "D"
   }
  ],
- "parts": [],
+ "parts": [
+  {
+   "part": "short",
+   "text": "It can kill if it stops breathing, and loss of consciousness can happen almost instantly. The median onset time for heroin overdoses is 17 minutes.",
+   "uses": [
+    "F7",
+    "F1"
+   ],
+   "rests_on": [
+    {
+     "label": "F7",
+     "ref": "healthcanada_heroin",
+     "where": "Risks related to heroin use",
+     "quote": "Heroin takes effect very quickly, especially when injected. If you take too much you may lose consciousness almost immediately.",
+     "sha": "3bfcd664320467b6"
+    },
+    {
+     "label": "F1",
+     "ref": "stam_2026",
+     "where": "RESULTS",
+     "quote": "The median onset time for all heroin overdoses over the study period was 17 minutes (IQR = 12–24 minutes, range = 1–285 minutes),",
+     "sha": "275e494af057402c"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "The study may have missed cases with short latency between heroin administration and overdose.",
+   "uses": [
+    "L1"
+   ],
+   "rests_on": [
+    {
+     "label": "L1",
+     "ref": "stam_2026",
+     "where": "DISCUSSION › Limitations",
+     "quote": "We included cases where the overdose onset time was less than 10 minutes, but there may have been cases where the latency between heroin administration and overdose was also short, which would have been missed if the preparation and injecting time was protracted.",
+     "sha": "b9ee53fc6d72f673"
+    }
+   ]
+  },
+  {
+   "part": "how1",
+   "text": "Heroin can cause loss of consciousness almost instantly if too much is taken, especially when injected, and can be fatal if it stops breathing.",
+   "uses": [
+    "F7",
+    "F8"
+   ],
+   "rests_on": [
+    {
+     "label": "F7",
+     "ref": "healthcanada_heroin",
+     "where": "Risks related to heroin use",
+     "quote": "Heroin takes effect very quickly, especially when injected. If you take too much you may lose consciousness almost immediately.",
+     "sha": "3bfcd664320467b6"
+    },
+    {
+     "label": "F8",
+     "ref": "healthcanada_heroin",
+     "where": "Risks related to heroin use",
+     "quote": "In large enough quantities heroin can stop your breathing. This can be fatal.",
+     "sha": "3bfcd664320467b6"
+    }
+   ],
+   "quote": "Heroin takes effect very quickly, especially when injected",
+   "quote_ref": "healthcanada_heroin"
+  },
+  {
+   "part": "how2",
+   "text": "Heroin overdose can cause death.",
+   "uses": [
+    "F10"
+   ],
+   "rests_on": [
+    {
+     "label": "F10",
+     "ref": "adf_heroin",
+     "where": "Effects of heroin / Overdose",
+     "quote": "Heroin overdose can cause death.",
+     "sha": "edcfcb3bd83e17da"
+    }
+   ],
+   "quote": "Heroin overdose can cause death",
+   "quote_ref": "adf_heroin"
+  },
+  {
+   "part": "how3",
+   "text": "In a supervised injecting facility, 85% of heroin overdose cases occurred within 30 minutes and 43% within 15 minutes.",
+   "uses": [
+    "DA",
+    "F1",
+    "F2"
+   ],
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "stam_2026",
+     "where": "Abstract",
+     "quote": "A retrospective cohort study of witnessed heroin overdose cases over a 12‐month period (1 July 2023 to 30 June 2024).",
+     "sha": "9c0bd33297716f51"
+    },
+    {
+     "label": "F1",
+     "ref": "stam_2026",
+     "where": "RESULTS",
+     "quote": "The median onset time for all heroin overdoses over the study period was 17 minutes (IQR = 12–24 minutes, range = 1–285 minutes),",
+     "sha": "275e494af057402c"
+    },
+    {
+     "label": "F2",
+     "ref": "stam_2026",
+     "where": "RESULTS",
+     "quote": "85% of cases (n = 1473) occurred within 30 minutes, and 43% of cases (n = 748) occurred within 15 minutes",
+     "sha": "275e494af057402c"
+    }
+   ],
+   "quote": "occurred within 30 minutes, and 43% of cases (n = 748) occurred within 15 minutes",
+   "quote_ref": "stam_2026"
+  }
+ ],
  "complete": false,
- "missing": "",
+ "missing": "a paper that stands nearer the question could not be read",
  "wanted": [
   {
    "doi": "10.1046/j.1360-0443.2001.96811135.x",
@@ -323,6 +499,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-30",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -331,128 +515,109 @@
    "read": "full",
    "kind": "other",
    "at": "10.1111/add.70199",
-   "kept": 1,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "The median time from heroin administration to overdose onset was 17 minutes, with most cases occurring within 30 minutes.",
-     "quote": "The median onset time for all heroin overdoses over the study period was 17 minutes (IQR = 12–24 minutes, range = 1–285 minutes), with the overdose onset times for all cases represented in Figure.",
-     "why": "a number of the sentence is not in its quote"
-    },
-    {
-     "kind": "finding",
-     "text": "Eighty‑five percent of overdoses happened within 30 minutes and forty‑three percent within 15 minutes of preparing to inject heroin.",
-     "quote": "85% of cases (n = 1473) occurred within 30 minutes, and 43% of cases (n = 748) occurred within 15 minutes of when an individual was ready to prepare and inject heroin.",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "finding",
-     "text": "Rapid‑onset overdoses occur within 10 minutes, limiting the time available for bystander or medical response.",
-     "quote": "Rapid‐onset heroin overdose cases were defined as those occurring within 10 minutes of heroin administration, a window that often limits the opportunity for effective bystander response or early medic",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
+   "kept": 3,
+   "thrown": []
   },
   {
    "title": "Why have overdose deaths decreased? Widespread fentanyl saturation and decreased drug use among key drivers",
    "read": "full",
    "kind": "review",
    "at": "10.1016/j.lana.2025.101226",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "A Critical Review of the Social and Behavioral Contributions to the Overdose Epidemic",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1146/annurev-publhealth-090419-102727",
-   "kept": 0,
-   "thrown": [],
-   "fault": "its full text could not be fetched (HTTPError)"
-  },
-  {
-   "title": "Overdose Deaths Involving Opioids, Cocaine, and Psychostimulants - United States, 2015-2016",
-   "read": "full",
-   "kind": "other",
-   "at": "10.15585/mmwr.mm6712a1",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Trends in Deaths Involving Heroin and Synthetic Opioids Excluding Methadone, and Law Enforcement Drug Product Reports, by Census Region - United States, 2006-2015",
-   "read": "full",
-   "kind": "other",
-   "at": "10.15585/mmwr.mm6634a2",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Drug and Opioid-Involved Overdose Deaths - United States, 2017-2018",
-   "read": "full",
-   "kind": "other",
-   "at": "10.15585/mmwr.mm6911a4",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "A Comparison of Medication-Assisted Treatment Options for Opioid Addiction: A Review of the Literature",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1097/jan.0000000000000392",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Take-Home Naloxone for the Emergency Interim Management of Opioid Overdose: The Public Health Application of an Emergency Medicine",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1007/s40265-019-01154-5",
-   "kept": 2,
+   "kept": 3,
    "thrown": [
     {
      "kind": "finding",
-     "text": "The time frame for intervention may be shorter with fentanyl overdoses, as suggested by anecdotal reports of immediate deaths in 14 subjects with needle/tourniquet in place.",
-     "quote": "The time frame for intervention may nevertheless be shorter with fentanyl overdoses, as anecdotal reports of immediate deaths in 14 subjects with needle/tourniquet in place suggest.",
+     "text": "Fentanyl saturation may limit new overdose risks for people already using opioids.",
+     "quote": "Once fentanyl has nearly completely replaced heroin (or 'saturated' the illegal opioid supply), there are much more limited opportunities for new introduction of fentanyl to people who are already usi",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "There are limited consistent data on the number of people at risk of overdose in the US over time.",
+     "quote": "Consistent data on numbers of people at risk of overdose in the U.S. over time are limited",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
+  },
+  {
+   "title": "Heroin",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/heroin.html",
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The actual strength of heroin is rarely known by users, which can affect overdose risk.",
+     "quote": "Users rarely know the actual strength of the drug they are taking.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
+  },
+  {
+   "title": "Heroin",
+   "read": "page",
+   "kind": "official",
+   "at": "https://adf.org.au/drug-facts/heroin/",
+   "kept": 1,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Heroin overdose can cause symptoms such as extreme drowsiness, unconsciousness, slow breathing, and changes in skin color.",
+     "quote": "Signs of heroin overdose can include: extreme drowsiness or falling asleep (‘going on the nod’); unconscious or non-responsive; slow breathing, abnormal breathing, or not breathing at all; slow or no ",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "The onset and duration of heroin effects can vary depending on the method of administration.",
+     "quote": "How fast a drug takes effect and how long it lasts can vary depending on how it's taken - for example, whether it's snorted or injected.",
+     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   }
  ],
  "plan": {
   "short": [
-   "F2",
+   "F7",
    "F1"
   ],
-  "direct": "Sometimes",
+  "direct": "It can",
   "but": [
    "L1"
   ],
   "how": [
    [
-    "DB",
-    "F2",
-    "F3"
+    "F7",
+    "F8"
+   ],
+   [
+    "F10"
    ],
    [
     "DA",
-    "F1"
+    "F1",
+    "F2"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "exact minimum time to fatality"
  },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.7693,
-   "but": 0.7899,
-   "how1": 0.963
+   "short": 0.9198,
+   "but": 0.9578,
+   "how1": 0.9084,
+   "how2": 0.9676,
+   "how3": 0.9379
   },
   "scores_quotes_alone": {
-   "short": 0.5131,
-   "but": 0.9463,
-   "how1": 0.983
+   "short": 0.8284,
+   "but": 0.7926,
+   "how1": 0.7263,
+   "how2": 0.9515,
+   "how3": 0.9256
   }
  },
  "tries": [
@@ -462,30 +627,30 @@
    "parts": [
     {
      "part": "short",
-     "text": "Sometimes there is time to get help. In post-mortem cases, most people stayed alive for more than 30 minutes. In a supervised facility, the median time to overdose was 8 minutes.",
+     "text": "It can kill instantly, or take up to 17 minutes for overdose symptoms to appear.",
      "rests_on": [
       {
-       "label": "F2",
-       "ref": "strang_2019",
-       "where": "Clusters of Deaths and Crucial At-Risk Populations",
-       "quote": "In heroin overdose, the time course of opioid metabolites in post-mortem cases indicated that most victims stayed alive for more than 30 min, indicating a window for intervention within at least this time frame.",
-       "sha": "0d987ead8164219c"
+       "label": "F7",
+       "ref": "healthcanada_heroin",
+       "where": "Risks related to heroin use",
+       "quote": "Heroin takes effect very quickly, especially when injected. If you take too much you may lose consciousness almost immediately.",
+       "sha": "3bfcd664320467b6"
       },
       {
        "label": "F1",
        "ref": "stam_2026",
-       "where": "RESULTS › Rapid onset overdose cases",
-       "quote": "The median onset time for rapid overdose was 8 minutes (IQR = 6–8 minutes, range = 1–9 minutes).",
-       "sha": "4e115a234ab131c0"
+       "where": "RESULTS",
+       "quote": "The median onset time for all heroin overdoses over the study period was 17 minutes (IQR = 12–24 minutes, range = 1–285 minutes),",
+       "sha": "275e494af057402c"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The more-than-30-minute finding is specifically about heroin overdose post-mortem cases, and the 8-minute median is for rapid-onset overdose cases, not overdoses generally at a supervised facility."
+     "said": "Passages do not state that heroin can kill instantly, and they report overdose onset times up to 285 minutes, not a maximum of 17 minutes."
     },
     {
      "part": "but",
-     "text": "Cases where the time between injecting and overdose was short may have been missed if preparing and injecting took a long time.",
+     "text": "The study may have missed cases with short latency between heroin administration and overdose.",
      "rests_on": [
       {
        "label": "L1",
@@ -499,126 +664,42 @@
     },
     {
      "part": "how1",
-     "text": "In 145 fatal cases, signs of rapid collapse were seen in 44%. Most victims stayed alive for more than 30 minutes based on drug levels in the body.",
+     "text": "Heroin can cause loss of consciousness almost immediately if too much is taken, especially when injected.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "strang_2019",
-       "where": "Abstract",
-       "quote": "Naloxone is a well-established essential medicine for the treatment of life-threatening heroin/opioid overdose in emergency medicine.",
-       "sha": "1d0f544e02759276"
+       "label": "F7",
+       "ref": "healthcanada_heroin",
+       "where": "Risks related to heroin use",
+       "quote": "Heroin takes effect very quickly, especially when injected. If you take too much you may lose consciousness almost immediately.",
+       "sha": "3bfcd664320467b6"
       },
       {
-       "label": "F2",
-       "ref": "strang_2019",
-       "where": "Clusters of Deaths and Crucial At-Risk Populations",
-       "quote": "In heroin overdose, the time course of opioid metabolites in post-mortem cases indicated that most victims stayed alive for more than 30 min, indicating a window for intervention within at least this time frame.",
-       "sha": "0d987ead8164219c"
-      },
-      {
-       "label": "F3",
-       "ref": "strang_2019",
-       "where": "Clusters of Deaths and Crucial At-Risk Populations",
-       "quote": "However, in 44% of the 145 fatal cases, signs of rapid-onset collapse were also observed.",
-       "sha": "0d987ead8164219c"
+       "label": "F8",
+       "ref": "healthcanada_heroin",
+       "where": "Risks related to heroin use",
+       "quote": "In large enough quantities heroin can stop your breathing. This can be fatal.",
+       "sha": "3bfcd664320467b6"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The more-than-30-minute finding is specifically about heroin overdose post-mortem cases; the sentence states it about victims generally."
+     "ok": true
     },
     {
      "part": "how2",
-     "text": "In a supervised injecting facility, the median time from injecting to overdose was 8 minutes, with a range of 1 to 9 minutes.",
+     "text": "Heroin overdose can cause death.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "stam_2026",
-       "where": "Abstract",
-       "quote": "A retrospective cohort study of witnessed heroin overdose cases over a 12‐month period (1 July 2023 to 30 June 2024).",
-       "sha": "9c0bd33297716f51"
-      },
-      {
-       "label": "F1",
-       "ref": "stam_2026",
-       "where": "RESULTS › Rapid onset overdose cases",
-       "quote": "The median onset time for rapid overdose was 8 minutes (IQR = 6–8 minutes, range = 1–9 minutes).",
-       "sha": "4e115a234ab131c0"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The 8-minute median and 1–9-minute range are for rapid-onset heroin overdose cases. The passage also says onset time included preparation and injecting, so it does not establish time from injecting to overdose."
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Sometimes. In post-mortem cases, most people stayed alive for more than 30 minutes. In a supervised facility, rapid-onset overdose had a median onset of 8 minutes.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "strang_2019",
-       "where": "Clusters of Deaths and Crucial At-Risk Populations",
-       "quote": "In heroin overdose, the time course of opioid metabolites in post-mortem cases indicated that most victims stayed alive for more than 30 min, indicating a window for intervention within at least this time frame.",
-       "sha": "0d987ead8164219c"
-      },
-      {
-       "label": "F1",
-       "ref": "stam_2026",
-       "where": "RESULTS › Rapid onset overdose cases",
-       "quote": "The median onset time for rapid overdose was 8 minutes (IQR = 6–8 minutes, range = 1–9 minutes).",
-       "sha": "4e115a234ab131c0"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The first claim is broader than the passage: it says this about post-mortem cases generally, while the passage specifies post-mortem cases of heroin overdose."
-    },
-    {
-     "part": "but",
-     "text": "Cases with short onset times may have been missed if preparation and injecting time was long.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "stam_2026",
-       "where": "DISCUSSION › Limitations",
-       "quote": "We included cases where the overdose onset time was less than 10 minutes, but there may have been cases where the latency between heroin administration and overdose was also short, which would have been missed if the preparation and injecting time was protracted.",
-       "sha": "b9ee53fc6d72f673"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says short latency between heroin administration and overdose could be missed when preparation and injecting took a long time. It does not say that cases with short overall onset times were missed."
-    },
-    {
-     "part": "how1",
-     "text": "In 145 fatal cases, signs of rapid-onset collapse were observed in 44%.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "strang_2019",
-       "where": "Abstract",
-       "quote": "Naloxone is a well-established essential medicine for the treatment of life-threatening heroin/opioid overdose in emergency medicine.",
-       "sha": "1d0f544e02759276"
-      },
-      {
-       "label": "F3",
-       "ref": "strang_2019",
-       "where": "Clusters of Deaths and Crucial At-Risk Populations",
-       "quote": "However, in 44% of the 145 fatal cases, signs of rapid-onset collapse were also observed.",
-       "sha": "0d987ead8164219c"
+       "label": "F10",
+       "ref": "adf_heroin",
+       "where": "Effects of heroin / Overdose",
+       "quote": "Heroin overdose can cause death.",
+       "sha": "edcfcb3bd83e17da"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "In a supervised injecting facility, rapid-onset overdoses had a median onset of 8 minutes.",
+     "text": "In a supervised injecting facility, 85% of heroin overdose cases occurred within 30 minutes and 43% within 15 minutes.",
      "rests_on": [
       {
        "label": "DA",
@@ -630,73 +711,16 @@
       {
        "label": "F1",
        "ref": "stam_2026",
-       "where": "RESULTS › Rapid onset overdose cases",
-       "quote": "The median onset time for rapid overdose was 8 minutes (IQR = 6–8 minutes, range = 1–9 minutes).",
-       "sha": "4e115a234ab131c0"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Sometimes heroin overdose kills quickly, but in post-mortem cases, most people stayed alive for more than 30 minutes. In a supervised facility, the median time to overdose was 8 minutes.",
-     "rests_on": [
+       "where": "RESULTS",
+       "quote": "The median onset time for all heroin overdoses over the study period was 17 minutes (IQR = 12–24 minutes, range = 1–285 minutes),",
+       "sha": "275e494af057402c"
+      },
       {
        "label": "F2",
-       "ref": "strang_2019",
-       "where": "Clusters of Deaths and Crucial At-Risk Populations",
-       "quote": "In heroin overdose, the time course of opioid metabolites in post-mortem cases indicated that most victims stayed alive for more than 30 min, indicating a window for intervention within at least this time frame.",
-       "sha": "0d987ead8164219c"
-      },
-      {
-       "label": "F1",
        "ref": "stam_2026",
-       "where": "RESULTS › Rapid onset overdose cases",
-       "quote": "The median onset time for rapid overdose was 8 minutes (IQR = 6–8 minutes, range = 1–9 minutes).",
-       "sha": "4e115a234ab131c0"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage reports signs of rapid-onset collapse in 44% of fatal cases, not that those cases died quickly. Also, the 8-minute median is for rapid-onset overdose cases, not all overdoses at the facility."
-    },
-    {
-     "part": "but",
-     "text": "Cases where the time between injecting and overdose was short may have been missed if preparing and injecting took a long time.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "stam_2026",
-       "where": "DISCUSSION › Limitations",
-       "quote": "We included cases where the overdose onset time was less than 10 minutes, but there may have been cases where the latency between heroin administration and overdose was also short, which would have been missed if the preparation and injecting time was protracted.",
-       "sha": "b9ee53fc6d72f673"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "In 145 fatal heroin overdose cases, signs of rapid collapse were seen in 44%.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "strang_2019",
-       "where": "Abstract",
-       "quote": "Naloxone is a well-established essential medicine for the treatment of life-threatening heroin/opioid overdose in emergency medicine.",
-       "sha": "1d0f544e02759276"
-      },
-      {
-       "label": "F3",
-       "ref": "strang_2019",
-       "where": "Clusters of Deaths and Crucial At-Risk Populations",
-       "quote": "However, in 44% of the 145 fatal cases, signs of rapid-onset collapse were also observed.",
-       "sha": "0d987ead8164219c"
+       "where": "RESULTS",
+       "quote": "85% of cases (n = 1473) occurred within 30 minutes, and 43% of cases (n = 748) occurred within 15 minutes",
+       "sha": "275e494af057402c"
       }
      ],
      "ok": true
@@ -704,63 +728,11 @@
    ]
   }
  ],
- "dropped": [
-  {
-   "try": 2,
-   "part": "how2",
-   "text": "In post-mortem cases, most victims stayed alive for more than 30 minutes.",
-   "rests_on": [
-    {
-     "label": "F2",
-     "ref": "strang_2019",
-     "where": "Clusters of Deaths and Crucial At-Risk Populations",
-     "quote": "In heroin overdose, the time course of opioid metabolites in post-mortem cases indicated that most victims stayed alive for more than 30 min, indicating a window for intervention within at least this time frame.",
-     "sha": "0d987ead8164219c"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
-  },
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "In post-mortem heroin overdose cases, most victims stayed alive for more than 30 minutes.",
-   "rests_on": [
-    {
-     "label": "F2",
-     "ref": "strang_2019",
-     "where": "Clusters of Deaths and Crucial At-Risk Populations",
-     "quote": "In heroin overdose, the time course of opioid metabolites in post-mortem cases indicated that most victims stayed alive for more than 30 min, indicating a window for intervention within at least this time frame.",
-     "sha": "0d987ead8164219c"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
-  },
-  {
-   "try": 3,
-   "part": "how3",
-   "text": "In a supervised injecting facility, the median time from heroin use to overdose was 8 minutes.",
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "stam_2026",
-     "where": "Abstract",
-     "quote": "A retrospective cohort study of witnessed heroin overdose cases over a 12‐month period (1 July 2023 to 30 June 2024).",
-     "sha": "9c0bd33297716f51"
-    },
-    {
-     "label": "F1",
-     "ref": "stam_2026",
-     "where": "RESULTS › Rapid onset overdose cases",
-     "quote": "The median onset time for rapid overdose was 8 minutes (IQR = 6–8 minutes, range = 1–9 minutes).",
-     "sha": "4e115a234ab131c0"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
-  }
- ],
+ "stakes": "dying",
+ "with_checked": {
+  "differs": [],
+  "same": []
+ },
  "place": {
   "home": "heroin",
   "also": [
