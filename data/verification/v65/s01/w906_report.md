@@ -8,7 +8,7 @@
 **Disagreements with the pages**
 1. Page numbering: Segal's PDF page 1 is printed page 1730, not a cover; the extra page is a copyright notice at the end. Scratch text re-labelled (`pages.json`): p*N* = printed page *N*.
 2. Card `sc_segal_2003` puts "degeneration may be marginal" on pp. 1735–1736; it is printed p. 1737. Its other pages match.
-3. Olney's abstract calls the doses "relatively low" and invokes illicit use; nothing in the paper bears on illicit use, and ketamine acted only at the top dose. Note 14 calls interquartile limits "confidence limits".
+3. Olney's abstract calls the doses "relatively low" and invokes illicit use; nothing in it bears on illicit use, and ketamine acted only at the top dose. Note 14 calls interquartile limits "confidence limits".
 4. Moszczynska's summary (p. 363) offers levodopa and a cognitive explanation, neither measured, and omits the discussion's preferred acute-release reading.
 
-Added nothing: none. No cards needed. No filter stopped a step.
+Added nothing: none. No cards needed.
