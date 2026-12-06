@@ -17,41 +17,43 @@
   "mescaline"
  ],
  "made": {
-  "on": "2026-12-04",
+  "on": "2026-12-06",
   "models": {
-   "reader": "gemini:gemini-3.1-flash-lite",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "gemini:gemini-3.5-flash-lite",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.1-flash-lite",
-   "team": "team Z",
-   "reader_2": "gemini:gemini-3.1-flash-lite",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "also1_else": "gemini:gemma-4-31b-it",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "47337747378",
+  "run": "47697607874",
   "read_by": {
-   "gemini-3.1-flash-lite": 4,
-   "gemma-4-31b-it": 1
+   "gemini-3.1-flash-lite": 3,
+   "gemini-3.5-flash-lite": 3
   },
-  "read_seconds": 100,
+  "read_seconds": 11,
   "from": {
    "papers": 1,
    "summaries": 0,
    "official": 1
   },
   "neurons": 0.0,
-  "seconds": 404
+  "seconds": 141
  },
- "status": "none",
- "why": "no draft passed: the form was wrong: no JSON",
+ "status": "published",
+ "why": "passed every gate",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
-  "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
   "read": "3 findings kept from 2 sources (1 papers read in full, 1 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9291) try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9033)"
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.68, but 0.01, how1 0.08, how2 0.67",
+  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash",
+  "but": "the writer's But was not accepted (the passages do not state that the claim is based on a review rather than studies tracking cessation): the code wrote the But itself, from what this answer rests on",
+  "rules": "nothing against it",
+  "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
   {
@@ -88,10 +90,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-04",
+     "verified_on": "2026-12-06",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-04"
+      "checked_on": "2026-12-06"
      }
     },
     "volume": "28",
@@ -164,14 +166,14 @@
       [
        2026,
        12,
-       4
+       6
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-04"
+     "verified_on": "2026-12-06"
     }
    },
    "title": "Mescaline",
@@ -200,8 +202,110 @@
    "tag": "B"
   }
  ],
- "parts": [],
- "complete": false,
+ "parts": [
+  {
+   "part": "short",
+   "text": "No. There are no known withdrawal symptoms from mescaline, and there is no evidence of dependence on it.",
+   "uses": [
+    "F3",
+    "F1"
+   ],
+   "rests_on": [
+    {
+     "label": "F3",
+     "ref": "adf_mescaline",
+     "where": "Withdrawal",
+     "quote": "There are no known mescaline withdrawal symptoms.",
+     "sha": "a737b6f7aaf283fa"
+    },
+    {
+     "label": "F1",
+     "ref": "doesburgvankleffens_2023",
+     "where": "3. Mescaline—Metabolism, Clinical Reactions and Signalling",
+     "quote": "However, there is no evidence of dependence on mescaline.",
+     "sha": "f47071a9ad4d1903"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "This rests on 1 review and 1 official page.",
+   "uses": [
+    "DA",
+    "F3"
+   ],
+   "fixed": true,
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "doesburgvankleffens_2023",
+     "where": "Abstract",
+     "quote": "This overview serves to summarise the current state of the knowledge of the metabolism, mechanism of action and clinical application studies of peyote and mescaline.",
+     "sha": "2fb8c2ad15f992e6"
+    },
+    {
+     "label": "F3",
+     "ref": "adf_mescaline",
+     "where": "Withdrawal",
+     "quote": "There are no known mescaline withdrawal symptoms.",
+     "sha": "a737b6f7aaf283fa"
+    }
+   ]
+  },
+  {
+   "part": "how1",
+   "text": "A review of current knowledge found no evidence of dependence on mescaline and said the risk of addiction is nil.",
+   "uses": [
+    "DA",
+    "F1",
+    "F2"
+   ],
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "doesburgvankleffens_2023",
+     "where": "Abstract",
+     "quote": "This overview serves to summarise the current state of the knowledge of the metabolism, mechanism of action and clinical application studies of peyote and mescaline.",
+     "sha": "2fb8c2ad15f992e6"
+    },
+    {
+     "label": "F1",
+     "ref": "doesburgvankleffens_2023",
+     "where": "3. Mescaline—Metabolism, Clinical Reactions and Signalling",
+     "quote": "However, there is no evidence of dependence on mescaline.",
+     "sha": "f47071a9ad4d1903"
+    },
+    {
+     "label": "F2",
+     "ref": "doesburgvankleffens_2023",
+     "where": "8. Different Ideas about Disease—Chances and Challenges",
+     "quote": "The risk of addiction to, or dependency on, mescaline usage is nihil, and intoxication produces mild symptoms that are not life-threatening.",
+     "sha": "5837c1afeb985d8a"
+    }
+   ],
+   "quote": "However, there is no evidence of dependence on mescaline",
+   "quote_ref": "doesburgvankleffens_2023"
+  },
+  {
+   "part": "how2",
+   "text": "An official page states there are no known mescaline withdrawal symptoms.",
+   "uses": [
+    "F3"
+   ],
+   "rests_on": [
+    {
+     "label": "F3",
+     "ref": "adf_mescaline",
+     "where": "Withdrawal",
+     "quote": "There are no known mescaline withdrawal symptoms.",
+     "sha": "a737b6f7aaf283fa"
+    }
+   ],
+   "quote": "There are no known mescaline withdrawal symptoms",
+   "quote_ref": "adf_mescaline"
+  }
+ ],
+ "complete": true,
  "missing": "",
  "wanted": [
   {
@@ -241,6 +345,14 @@
    "lane": 19,
    "status": "none",
    "why": "no source that can be read gave a finding for this question (2 source(s) could not be fetched just now, 2 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
+  },
+  {
+   "on": "2026-12-04",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: the form was wrong: no JSON",
    "short": "",
    "complete": false
   }
@@ -292,31 +404,241 @@
    "kind": "official",
    "at": "https://www.talktofrank.com/drug/mescaline",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
   }
  ],
  "plan": {
   "short": [
    "F3",
-   "F1",
-   "F2"
+   "F1"
   ],
   "direct": "",
-  "but": [],
+  "but": [
+   "F1"
+  ],
   "how": [
-   [
-    "F3"
-   ],
    [
     "DA",
     "F1",
     "F2"
+   ],
+   [
+    "F3"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "specific symptoms, duration, severity"
  },
- "soft": "the writer's reply was not in the form asked for",
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.6768,
+   "but": 0.0102,
+   "how1": 0.0772,
+   "how2": 0.672
+  },
+  "scores_quotes_alone": {
+   "short": 0.6161,
+   "but": 0.0056,
+   "how1": 0.3356,
+   "how2": 0.6603
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "No. There are no known withdrawal symptoms from mescaline, and there is no evidence of dependence on it.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "adf_mescaline",
+       "where": "Withdrawal",
+       "quote": "There are no known mescaline withdrawal symptoms.",
+       "sha": "a737b6f7aaf283fa"
+      },
+      {
+       "label": "F1",
+       "ref": "doesburgvankleffens_2023",
+       "where": "3. Mescaline—Metabolism, Clinical Reactions and Signalling",
+       "quote": "However, there is no evidence of dependence on mescaline.",
+       "sha": "f47071a9ad4d1903"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "This is based on a review of current knowledge, not on studies tracking people who stopped using mescaline.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "doesburgvankleffens_2023",
+       "where": "3. Mescaline—Metabolism, Clinical Reactions and Signalling",
+       "quote": "However, there is no evidence of dependence on mescaline.",
+       "sha": "f47071a9ad4d1903"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages do not state that the claim is based on a review of current knowledge or that it is not based on studies tracking people who stopped using mescaline."
+    },
+    {
+     "part": "how1",
+     "text": "A review of current knowledge found no evidence of dependence on mescaline and said the risk of addiction is nil.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "doesburgvankleffens_2023",
+       "where": "Abstract",
+       "quote": "This overview serves to summarise the current state of the knowledge of the metabolism, mechanism of action and clinical application studies of peyote and mescaline.",
+       "sha": "2fb8c2ad15f992e6"
+      },
+      {
+       "label": "F1",
+       "ref": "doesburgvankleffens_2023",
+       "where": "3. Mescaline—Metabolism, Clinical Reactions and Signalling",
+       "quote": "However, there is no evidence of dependence on mescaline.",
+       "sha": "f47071a9ad4d1903"
+      },
+      {
+       "label": "F2",
+       "ref": "doesburgvankleffens_2023",
+       "where": "8. Different Ideas about Disease—Chances and Challenges",
+       "quote": "The risk of addiction to, or dependency on, mescaline usage is nihil, and intoxication produces mild symptoms that are not life-threatening.",
+       "sha": "5837c1afeb985d8a"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "An official page states there are no known mescaline withdrawal symptoms.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "adf_mescaline",
+       "where": "Withdrawal",
+       "quote": "There are no known mescaline withdrawal symptoms.",
+       "sha": "a737b6f7aaf283fa"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "No. There are no known withdrawal symptoms from mescaline, and there is no evidence of dependence on it.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "adf_mescaline",
+       "where": "Withdrawal",
+       "quote": "There are no known mescaline withdrawal symptoms.",
+       "sha": "a737b6f7aaf283fa"
+      },
+      {
+       "label": "F1",
+       "ref": "doesburgvankleffens_2023",
+       "where": "3. Mescaline—Metabolism, Clinical Reactions and Signalling",
+       "quote": "However, there is no evidence of dependence on mescaline.",
+       "sha": "f47071a9ad4d1903"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "This is based on a review of current knowledge, not on studies tracking people who stopped using mescaline.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "doesburgvankleffens_2023",
+       "where": "3. Mescaline—Metabolism, Clinical Reactions and Signalling",
+       "quote": "However, there is no evidence of dependence on mescaline.",
+       "sha": "f47071a9ad4d1903"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages do not state that the claim is based on a review rather than on studies tracking people who stopped using mescaline."
+    },
+    {
+     "part": "how1",
+     "text": "A review of current knowledge found no evidence of dependence on mescaline and said the risk of addiction is nil.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "doesburgvankleffens_2023",
+       "where": "Abstract",
+       "quote": "This overview serves to summarise the current state of the knowledge of the metabolism, mechanism of action and clinical application studies of peyote and mescaline.",
+       "sha": "2fb8c2ad15f992e6"
+      },
+      {
+       "label": "F1",
+       "ref": "doesburgvankleffens_2023",
+       "where": "3. Mescaline—Metabolism, Clinical Reactions and Signalling",
+       "quote": "However, there is no evidence of dependence on mescaline.",
+       "sha": "f47071a9ad4d1903"
+      },
+      {
+       "label": "F2",
+       "ref": "doesburgvankleffens_2023",
+       "where": "8. Different Ideas about Disease—Chances and Challenges",
+       "quote": "The risk of addiction to, or dependency on, mescaline usage is nihil, and intoxication produces mild symptoms that are not life-threatening.",
+       "sha": "5837c1afeb985d8a"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "An official page states there are no known mescaline withdrawal symptoms.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "adf_mescaline",
+       "where": "Withdrawal",
+       "quote": "There are no known mescaline withdrawal symptoms.",
+       "sha": "a737b6f7aaf283fa"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "try": 3,
+   "part": "but",
+   "text": "This is based on a review of current knowledge, not on studies tracking people who stopped using mescaline.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "doesburgvankleffens_2023",
+     "where": "3. Mescaline—Metabolism, Clinical Reactions and Signalling",
+     "quote": "However, there is no evidence of dependence on mescaline.",
+     "sha": "f47071a9ad4d1903"
+    }
+   ],
+   "by": "the second reader",
+   "said": "the passages do not state that the claim is based on a review rather than studies tracking cessation"
+  }
+ ],
+ "with_checked": {
+  "differs": [],
+  "same": []
+ },
  "place": {
   "home": "mescaline",
   "also": [],
