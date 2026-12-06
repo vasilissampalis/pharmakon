@@ -15,3 +15,7 @@
 ## Replacement cards
 - cl_gen_release_deaths (general, false: same jump in every country): stands (UK 7.5, 5.7-9.9; Australia 4.0, 3.4-4.8; Merrall p. 1549).
 - cl_cath_bath_salts_zombie (true: other drugs too): 'most' said more than the answer's 'often reported or found'; reworded by the editor to 'often found or reported too'.
+
+## After re-check c951
+- Prosser anchor 17 (no cannibalism, biting, zombie or violence wording in pp. 33-42): every page text searched by the editor: confirmed, as Karila's in s03.
+- Three statement details true at their pages but cut from the checked packets (the packets were cut at 12,000 characters or began mid-sentence) were taken out rather than sent round again: Merrall 'linked to death registers' -> 'merged with death information' (p. 1546); Li 2025's 'no funding' and 'active-drug design likely less bias' (p. 427); McIntyre 'the first author is chief executive' -> 'one author' (p. 19; the name is on p. 18).
