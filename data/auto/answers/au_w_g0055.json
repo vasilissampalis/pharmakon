@@ -15,39 +15,365 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-01",
+  "on": "2026-12-06",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "gemini:gemini-3.5-flash-lite",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.1-flash-lite",
-   "team": "team Z",
-   "reader_2": "gemini:gemini-3.1-flash-lite",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also1_else": "gemini:gemma-4-31b-it"
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "46658374579",
-  "read_seconds": 100,
+  "run": "47688181171",
+  "read_by": {
+   "gemini-3.5-flash-lite": 3,
+   "gemini-3.1-flash-lite": 1
+  },
+  "read_seconds": 23,
   "from": {
-   "papers": 0,
+   "papers": 2,
    "summaries": 0,
-   "official": 0
+   "official": 2
   },
   "neurons": 0.0,
-  "seconds": 100
+  "seconds": 158
  },
  "status": "none",
- "why": "no source that can be read gave a finding for this question (4 source(s) could not be fetched just now, 4 of them for want of time: tried again in the next run)",
+ "why": "the answer was not accepted: a further reader (gemini-3.5-flash-lite) did not accept it: The sentence drops the source and speaker of the FDA warning and turns an official warning into a plain 'It can', which violates the editor's specific rule against doing so.",
  "gates": {
-  "time": "4 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "read": "9 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 6 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: words that are not person-first (“abuse”))",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 4 of 5",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.87, but 0.95, how1 0.95, how2 0.64, how3 0.78",
+  "check": "short: NOT accepted: a further reader (gemini-3.5-flash-lite) did not accept it: The sentence drops the source and speaker of the FDA warning and turns an official warning into a plain 'It can', which violates the editor's specific rule against doing so.; but: accepted; how1: accepted; how2: accepted; how3: accepted"
  },
- "sources": [],
+ "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "patel_2024",
+    "type": "article-journal",
+    "title": "Treating diphenhydramine overdose: A literature review of currently available treatment methods",
+    "author": [
+     {
+      "family": "Patel",
+      "given": "Jayna"
+     },
+     {
+      "family": "Edwards",
+      "given": "Joshua"
+     }
+    ],
+    "container-title": "Toxics",
+    "issued": {
+     "date-parts": [
+      [
+       2024
+      ]
+     ]
+    },
+    "DOI": "10.3390/toxics12060376",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-06",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-06"
+     }
+    },
+    "volume": "12",
+    "issue": "6",
+    "number": "376",
+    "PMCID": "PMC11209105"
+   },
+   "doi": "10.3390/toxics12060376",
+   "pmcid": "PMC11209105",
+   "title": "Treating Diphenhydramine Overdose: A Literature Review of Currently Available Treatment Methods",
+   "year": 2024,
+   "journal": "Toxics",
+   "kind": "review",
+   "people": false,
+   "near": 0.737,
+   "money": [
+    "This research received no external funding."
+   ],
+   "design": null,
+   "findings": [
+    {
+     "passage": 7,
+     "where": "1. Background › 1.3. Diphenhydramine Overdoses",
+     "quote": "including the popular Tik Tok “Benadryl Challenge”, where children and teenagers intentionally overdose on OTC Benadryl and record and post their altered behavior.",
+     "text": "Children and teenagers intentionally overdose on OTC Benadryl and record and post their altered behavior in the popular Tik Tok 'Benadryl Challenge'.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 6,
+     "where": "1. Background › 1.3. Diphenhydramine Overdoses",
+     "quote": "Adults most commonly present with sedation and coma while children may be more likely to also experience agitation, hallucinations, and seizures.",
+     "text": "Adults most commonly present with sedation and coma while children may be more likely to also experience agitation, hallucinations, and seizures.",
+     "id": "F2",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "We conclude that more study is needed to determine the ideal therapeutic approach to treating antihistamine overdoses.",
+     "text": "More study is needed to determine the ideal therapeutic approach to treating antihistamine overdoses.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
+   "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "clark_2025",
+    "type": "article-journal",
+    "title": "Diphenhydramine: It is time to say a final goodbye",
+    "author": [
+     {
+      "family": "Clark",
+      "given": "James H."
+     },
+     {
+      "family": "Meltzer",
+      "given": "Eli O."
+     },
+     {
+      "family": "Naclerio",
+      "given": "Robert M."
+     }
+    ],
+    "container-title": "World Allergy Organization Journal",
+    "issued": {
+     "date-parts": [
+      [
+       2025
+      ]
+     ]
+    },
+    "DOI": "10.1016/j.waojou.2025.101027",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-06",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-06"
+     }
+    },
+    "volume": "18",
+    "issue": "2",
+    "number": "101027",
+    "PMCID": "PMC11803843"
+   },
+   "doi": "10.1016/j.waojou.2025.101027",
+   "pmcid": "PMC11803843",
+   "title": "Diphenhydramine: It is time to say a final goodbye",
+   "year": 2025,
+   "journal": "The World Allergy Organization journal",
+   "kind": "review",
+   "people": true,
+   "near": 0.705,
+   "money": [
+    "None.",
+    "Authors have no relationships that may pose a conflict of interest with the submitted article."
+   ],
+   "design": null,
+   "findings": [
+    {
+     "passage": 16,
+     "where": "Adverse effects, abuse potential, and safer alternatives to diphenhydramine",
+     "quote": "there has been an increase in the number of cases involving excessive use of diphenhydramine.",
+     "text": "There has been an increase in the number of cases involving excessive use of diphenhydramine as people seek legal alternative medications for abuse.",
+     "id": "F3",
+     "second_hand": ""
+    },
+    {
+     "passage": 16,
+     "where": "Adverse effects, abuse potential, and safer alternatives to diphenhydramine",
+     "quote": "During the pandemic years, the TikTok “Benadryl Challenge” led to some hospitalizations and deaths.",
+     "text": "During the pandemic years, the TikTok Benadryl Challenge led to some hospitalizations and deaths.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 16,
+     "where": "Adverse effects, abuse potential, and safer alternatives to diphenhydramine",
+     "quote": "taking higher than recommended doses of the antihistamine diphenhydramine can lead to serious heart problems, seizures, coma, or even death.",
+     "text": "Taking higher than recommended doses of the antihistamine diphenhydramine can lead to serious heart problems, seizures, coma, or even death.",
+     "id": "F5",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "B"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "nhs_diphenhydramine",
+    "type": "webpage",
+    "title": "Diphenhydramine Common brands: Nytol, Histergan",
+    "author": [
+     {
+      "literal": "NHS"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       1
+      ]
+     ]
+    },
+    "URL": "https://www.nhs.uk/medicines/diphenhydramine/",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       6
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-06"
+    }
+   },
+   "title": "Diphenhydramine Common brands: Nytol, Histergan",
+   "year": 2026,
+   "kind": "official",
+   "people": true,
+   "near": 0.626,
+   "name": "NHS",
+   "short": "the NHS",
+   "tier": 1,
+   "address": "https://www.nhs.uk/medicines/diphenhydramine/",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 7,
+     "where": "How to take diphenhydramine / If you take too much diphenhydramine",
+     "quote": "Taking extra doses of diphenhydramine tablets, or using large amounts of cream, can be dangerous.",
+     "text": "Taking extra doses of diphenhydramine tablets, or using large amounts of cream, can be dangerous.",
+     "id": "F6",
+     "second_hand": ""
+    },
+    {
+     "passage": 10,
+     "where": "Side effects of diphenhydramine / Common side effects",
+     "quote": "Common side effects of diphenhydramine tablets include: feeling very sleepy (drowsy); dry mouth; dizziness",
+     "text": "Common side effects of diphenhydramine tablets include feeling very sleepy, dry mouth, and dizziness.",
+     "id": "F7",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "C"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "nhs_diphenhydraminf",
+    "type": "webpage",
+    "title": "Diphenhydramine Common brands: Nytol, Histergan",
+    "author": [
+     {
+      "literal": "NHS"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       1
+      ]
+     ]
+    },
+    "URL": "https://www.nhs.uk/medicines/diphenhydramine/",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       6
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-06"
+    }
+   },
+   "title": "Diphenhydramine Common brands: Nytol, Histergan",
+   "year": 2026,
+   "kind": "official",
+   "people": true,
+   "near": 0.596,
+   "name": "NHS",
+   "short": "the NHS",
+   "tier": 1,
+   "address": "https://www.nhs.uk/medicines/diphenhydramine/",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 7,
+     "where": "How to take diphenhydramine / If you take too much diphenhydramine",
+     "quote": "Taking extra doses of diphenhydramine tablets, or using large amounts of cream, can be dangerous.",
+     "text": "Taking extra doses of diphenhydramine tablets or using large amounts of cream can be dangerous.",
+     "id": "F8",
+     "second_hand": ""
+    },
+    {
+     "passage": 12,
+     "where": "Side effects of diphenhydramine / Serious side effects",
+     "quote": "For diphenhydramine tablets only, serious side effects include: seizures (fits), or problems moving or controlling your movements; your heart beating faster than usual, or it has an irregular rhythm",
+     "text": "Serious side effects of diphenhydramine tablets include seizures, problems moving or controlling movements, and an irregular or fast heartbeat.",
+     "id": "F9",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 9,
+     "where": "Side effects of diphenhydramine",
+     "quote": "Like all medicines, diphenhydramine can cause side effects, although not everyone gets them.",
+     "text": "Not everyone experiences the side effects of diphenhydramine.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
+   "tag": "D"
+  }
+ ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "specific dosage needed to achieve a high",
  "wanted": [
   {
    "doi": "10.1097/mjt.0000000000001057",
@@ -104,6 +430,14 @@
    "why": "no draft passed: broken at try 3: short: words that are not person-first (“abuse”); how1: words that are not person-first (“abuse”)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-01",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question (4 source(s) could not be fetched just now, 4 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -112,39 +446,449 @@
    "read": "full",
    "kind": "review",
    "at": "10.3390/toxics12060376",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "A literature review of currently available treatment methods for diphenhydramine overdose.",
+     "quote": "Treating Diphenhydramine Overdose: A Literature Review of Currently Available Treatment Methods",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "finding",
+     "text": "Higher doses can result in agitation and hallucinations, while doses greater than 1 g may also include seizures, delirium, psychosis, rhabdomyolysis, coma, and death.",
+     "quote": "Higher doses can also result in agitation and hallucinations. In doses greater than 1 g, symptoms may also include seizures, delirium, psychosis, rhabdomyolysis, coma, and death.",
+     "why": "it holds an amount or a time between uses"
+    },
+    {
+     "kind": "finding",
+     "text": "In mild oral overdoses of less than 300 mg, the patient usually presents with symptoms including tachycardia, dry mucous membranes, dilated pupils, hypoactive bowel sounds, and urinary retention.",
+     "quote": "In mild oral overdoses of less than 300 mg, the patient usually presents with symptoms including tachycardia, dry mucous membranes, dilated pupils, hypoactive bowel sounds, and urinary retention.",
+     "why": "it holds an amount or a time between uses"
+    }
+   ]
   },
   {
    "title": "Diphenhydramine: It is time to say a final goodbye",
    "read": "full",
    "kind": "review",
    "at": "10.1016/j.waojou.2025.101027",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "A literature review of diphenhydramine's safety, abuse potential, and public health impact",
+     "quote": "Diphenhydramine, once a pioneering antihistamine, is now overshadowed by second-generation antihistamines with similar efficacy and fewer adverse effects.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "It is difficult to find precise data on diphenhydramine prescriptions and over-the-counter purchases.",
+     "why": "no sentence"
+    }
+   ]
   },
   {
-   "title": "Diphenhydramine overdose with intraventricular conduction delay treated with hypertonic sodium bicarbonate and i.v. lipid emulsion",
-   "read": "full",
-   "kind": "review",
-   "at": "10.5811/westjem.2014.8.23407",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "title": "Diphenhydramine Common brands: Nytol, Histergan",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.nhs.uk/medicines/diphenhydramine/",
+   "kept": 2,
+   "thrown": []
   },
   {
-   "title": "Antidotal Effects of the Antihistamine Diphenhydramine Against Cholinesterase Inhibitor Poisoning: A Meta-Analysis of Median Lethal Doses in Experimental Animals",
-   "read": "full",
-   "kind": "review",
-   "at": "10.7759/cureus.54403",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "title": "Diphenhydramine Common brands: Nytol, Histergan",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.nhs.uk/medicines/diphenhydramine/",
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The provided information does not include a full list of all possible side effects.",
+     "quote": "These are not all the side effects of diphenhydramine. For a full list, see the leaflet that came with your medicine",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   }
  ],
- "soft": "a source could not be fetched",
+ "plan": {
+  "short": [
+   "F3",
+   "F8"
+  ],
+  "direct": "Yes",
+  "but": [
+   "L2"
+  ],
+  "how": [
+   [
+    "F3",
+    "F5"
+   ],
+   [
+    "F1",
+    "F2"
+   ],
+   [
+    "F8"
+   ]
+  ],
+  "unanswered": "specific dosage needed to achieve a high"
+ },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how1",
+   "text": "Cases of excessive use have increased as people seek legal alternatives for abuse.",
+   "rests_on": [
+    {
+     "label": "F3",
+     "ref": "clark_2025",
+     "where": "Adverse effects, abuse potential, and safer alternatives to diphenhydramine",
+     "quote": "there has been an increase in the number of cases involving excessive use of diphenhydramine.",
+     "sha": "bbc555abf30049fe"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: words that are not person-first (“abuse”)"
+  },
+  {
+   "try": 2,
+   "part": "how1",
+   "text": "There has been an increase in cases of excessive use as people seek legal alternatives for abuse.",
+   "rests_on": [
+    {
+     "label": "F3",
+     "ref": "clark_2025",
+     "where": "Adverse effects, abuse potential, and safer alternatives to diphenhydramine",
+     "quote": "there has been an increase in the number of cases involving excessive use of diphenhydramine.",
+     "sha": "bbc555abf30049fe"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: words that are not person-first (“abuse”)"
+  }
+ ],
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    false,
+    "The sentence drops the source and speaker of the FDA warning and turns an official warning into a plain 'It can', which violates the editor's specific rule against doing so."
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    true,
+    ""
+   ],
+   "how2": [
+    true,
+    ""
+   ],
+   "how3": [
+    true,
+    ""
+   ]
+  }
+ },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.8718,
+   "but": 0.9537,
+   "how1": 0.954,
+   "how2": 0.6382,
+   "how3": 0.7752
+  },
+  "scores_quotes_alone": {
+   "short": 0.0277,
+   "but": 0.9725,
+   "how1": 0.8002,
+   "how2": 0.5522,
+   "how3": 0.6223
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. People use large amounts of diphenhydramine to get high, and taking extra doses can be dangerous.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "clark_2025",
+       "where": "Adverse effects, abuse potential, and safer alternatives to diphenhydramine",
+       "quote": "there has been an increase in the number of cases involving excessive use of diphenhydramine.",
+       "sha": "bbc555abf30049fe"
+      },
+      {
+       "label": "F8",
+       "ref": "nhs_diphenhydraminf",
+       "where": "How to take diphenhydramine / If you take too much diphenhydramine",
+       "quote": "Taking extra doses of diphenhydramine tablets, or using large amounts of cream, can be dangerous.",
+       "sha": "e7108c2fbdf30100"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The sentence drops the requirement to attribute the warning to the US FDA and ignores the specific editor's instruction to attribute the warning to an official body, flattening the statement to a plain 'can be dangerous' / 'can lead to'."
+    },
+    {
+     "part": "but",
+     "text": "Not everyone experiences the side effects of diphenhydramine.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "nhs_diphenhydraminf",
+       "where": "Side effects of diphenhydramine",
+       "quote": "Like all medicines, diphenhydramine can cause side effects, although not everyone gets them.",
+       "sha": "7765dbac45c36424"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Taking higher than recommended doses can lead to serious heart problems, seizures, coma, or death.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "clark_2025",
+       "where": "Adverse effects, abuse potential, and safer alternatives to diphenhydramine",
+       "quote": "taking higher than recommended doses of the antihistamine diphenhydramine can lead to serious heart problems, seizures, coma, or even death.",
+       "sha": "bbc555abf30049fe"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The sentence omits the required attribution to the FDA/review as specified by the editor and presents the warning as a bare fact without stating who issued it."
+    },
+    {
+     "part": "how3",
+     "text": "Children and teenagers intentionally overdose and post their altered behavior on TikTok.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "patel_2024",
+       "where": "1. Background › 1.3. Diphenhydramine Overdoses",
+       "quote": "including the popular Tik Tok “Benadryl Challenge”, where children and teenagers intentionally overdose on OTC Benadryl and record and post their altered behavior.",
+       "sha": "d0311096bed6b787"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "Adults most commonly present with sedation and coma, while children may also have agitation, hallucinations, and seizures.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "patel_2024",
+       "where": "1. Background › 1.3. Diphenhydramine Overdoses",
+       "quote": "Adults most commonly present with sedation and coma while children may be more likely to also experience agitation, hallucinations, and seizures.",
+       "sha": "6394ce591af47110"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The sentence changes 'children may be more likely to also experience' from the passage to 'children may also have'."
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. People use it for its mind-altering effects, and the US FDA has warned that more than the recommended amount can lead to serious heart problems, seizures, coma or death.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "clark_2025",
+       "where": "Adverse effects, abuse potential, and safer alternatives to diphenhydramine",
+       "quote": "there has been an increase in the number of cases involving excessive use of diphenhydramine.",
+       "sha": "bbc555abf30049fe"
+      },
+      {
+       "label": "F5",
+       "ref": "clark_2025",
+       "where": "Adverse effects, abuse potential, and safer alternatives to diphenhydramine",
+       "quote": "taking higher than recommended doses of the antihistamine diphenhydramine can lead to serious heart problems, seizures, coma, or even death.",
+       "sha": "bbc555abf30049fe"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Passage does not state that people use diphenhydramine for its mind‑altering effects."
+    },
+    {
+     "part": "but",
+     "text": "Not everyone experiences the side effects of diphenhydramine.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "nhs_diphenhydraminf",
+       "where": "Side effects of diphenhydramine",
+       "quote": "Like all medicines, diphenhydramine can cause side effects, although not everyone gets them.",
+       "sha": "7765dbac45c36424"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Children and teenagers intentionally overdose on Benadryl and post their altered behavior on TikTok.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "patel_2024",
+       "where": "1. Background › 1.3. Diphenhydramine Overdoses",
+       "quote": "including the popular Tik Tok “Benadryl Challenge”, where children and teenagers intentionally overdose on OTC Benadryl and record and post their altered behavior.",
+       "sha": "d0311096bed6b787"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Adults most commonly present with sedation and coma, while children may also experience agitation, hallucinations, and seizures.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "patel_2024",
+       "where": "1. Background › 1.3. Diphenhydramine Overdoses",
+       "quote": "Adults most commonly present with sedation and coma while children may be more likely to also experience agitation, hallucinations, and seizures.",
+       "sha": "6394ce591af47110"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "Taking extra doses of tablets or using large amounts of cream can be dangerous.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "nhs_diphenhydraminf",
+       "where": "How to take diphenhydramine / If you take too much diphenhydramine",
+       "quote": "Taking extra doses of diphenhydramine tablets, or using large amounts of cream, can be dangerous.",
+       "sha": "e7108c2fbdf30100"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. More cases of excessive use are rising as people seek legal alternatives. Taking extra doses can be dangerous.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "clark_2025",
+       "where": "Adverse effects, abuse potential, and safer alternatives to diphenhydramine",
+       "quote": "there has been an increase in the number of cases involving excessive use of diphenhydramine.",
+       "sha": "bbc555abf30049fe"
+      },
+      {
+       "label": "F8",
+       "ref": "nhs_diphenhydraminf",
+       "where": "How to take diphenhydramine / If you take too much diphenhydramine",
+       "quote": "Taking extra doses of diphenhydramine tablets, or using large amounts of cream, can be dangerous.",
+       "sha": "e7108c2fbdf30100"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The sentence drops the source and speaker of the FDA warning and turns an official warning into a plain 'It can', which violates the editor's specific rule against doing so."
+    },
+    {
+     "part": "but",
+     "text": "Not everyone experiences the side effects of diphenhydramine.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "nhs_diphenhydraminf",
+       "where": "Side effects of diphenhydramine",
+       "quote": "Like all medicines, diphenhydramine can cause side effects, although not everyone gets them.",
+       "sha": "7765dbac45c36424"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "Taking higher than recommended doses can lead to serious heart problems, seizures, coma, or even death.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "clark_2025",
+       "where": "Adverse effects, abuse potential, and safer alternatives to diphenhydramine",
+       "quote": "there has been an increase in the number of cases involving excessive use of diphenhydramine.",
+       "sha": "bbc555abf30049fe"
+      },
+      {
+       "label": "F5",
+       "ref": "clark_2025",
+       "where": "Adverse effects, abuse potential, and safer alternatives to diphenhydramine",
+       "quote": "taking higher than recommended doses of the antihistamine diphenhydramine can lead to serious heart problems, seizures, coma, or even death.",
+       "sha": "bbc555abf30049fe"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Children and teenagers intentionally overdose and post their altered behavior online. Adults most commonly present with sedation and coma.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "patel_2024",
+       "where": "1. Background › 1.3. Diphenhydramine Overdoses",
+       "quote": "including the popular Tik Tok “Benadryl Challenge”, where children and teenagers intentionally overdose on OTC Benadryl and record and post their altered behavior.",
+       "sha": "d0311096bed6b787"
+      },
+      {
+       "label": "F2",
+       "ref": "patel_2024",
+       "where": "1. Background › 1.3. Diphenhydramine Overdoses",
+       "quote": "Adults most commonly present with sedation and coma while children may be more likely to also experience agitation, hallucinations, and seizures.",
+       "sha": "6394ce591af47110"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Taking extra doses of tablets, or using large amounts of cream, can be dangerous.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "nhs_diphenhydraminf",
+       "where": "How to take diphenhydramine / If you take too much diphenhydramine",
+       "quote": "Taking extra doses of diphenhydramine tablets, or using large amounts of cream, can be dangerous.",
+       "sha": "e7108c2fbdf30100"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
  "place": {
   "home": "new:Diphenhydramine and similar antihistamines",
   "also": [],
