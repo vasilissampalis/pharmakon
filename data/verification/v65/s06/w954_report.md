@@ -25,3 +25,9 @@ Page pictures used; noted in the anchors.
 Pennings et al. (2002), whose drunkenness figures come partly from Farré 1993. The new answer leans on it rather than
 repeating it, but the two should be cross-linked, and that claim's "second-hand only" wording could now be patched,
 which needs the editor as it would move its grade and verification status.
+
+**Fix pass after checker 959**: checker statements applied and followed through plain, magnitude and grade notes
+(no "only one study"/"largest"; non-significant results hedged; Farré blood-alcohol P value dropped as partly
+unreadable). Duke Table 5 z scores cut from the answer (shock intensity and duration means used instead); the placebo
+belief sentence restored in a new p. 39 anchor read from the page picture (ai-located, needs a whole-page re-check).
+Duplicate alcohol-page cocaine cards replaced (rated drunkenness; cocaethylene). Anchor check clean, schema 0 errors.
