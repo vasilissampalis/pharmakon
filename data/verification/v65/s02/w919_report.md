@@ -14,3 +14,14 @@
 
 ## Papers adding nothing
 - stockwell_2016: not used (no PDF), as the task says.
+
+## Fix pass (checker 921)
+I accepted every correction and followed it through the text:
+- cl_alc_brain_cells: removed "post-mortem"; the cerebellum finding now reads "no consistent correlation", not "no change"; in plain, the vitamin B1 point is now given as the author's view.
+- cl_alc_red_wine_resveratrol: "the abstract reports" became "the authors report" (now backed by the Discussion anchor).
+- cl_alc_low_volume_mortality: no text change needed. "Prints no pooled figures" stays in the statement and magnitude, from my reading of every page, though no anchor now carries it.
+
+## Restored (unchecked, for a whole-page re-check)
+- cl_alc_brain_volume, anchor 6, PDF p. 11: funders, and one author's advisory and consulting roles.
+- cl_alc_red_wine_resveratrol, anchor 5, PDF pp. 5–6: Table 3 hazard ratios and the two sensitivity analyses.
+- cl_alc_red_wine_resveratrol, anchor 6, PDF p. 7: the authors linking resveratrol to wine, the 6 to 15 hour half-life, funding and conflicts of interest.
