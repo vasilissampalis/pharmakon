@@ -23,3 +23,11 @@
 - Section 11.
 - Status "mixed", because the dose findings conflict.
 - No naloxone amounts in the plain answer, lines or cards.
+
+## Fix pass after checker 930
+- Applied: `cl_fent_naloxone_works` 0.2.1, edited in place. Patch `patch_v65_w924_fix.json` brings `cl_opi_deaths_heroin_alone` to 0.8.2 (benzodiazepines are no longer "about as often"; the survey wording is now "most often alcohol"). I also updated the lines and cards and sc_mahonski_2020.
+- **Restored** (unchecked; the whole page carries each):
+  - Payne p. 111, Table row "Survived": RR 95% CI 0.07–8.99, survivors 100 and 248.
+  - Payne p. 112, Discussion: synthetic opioids including fentanyl in the supply.
+  - Moe p. 184, implications: "not answered whether higher naloxone doses are effective and safe". The shown quote moved here from anchor 17.
+- No replacement cards were needed: each answer keeps two cards per page. One fentanyl card is reworded, from "woke" to "lived without needing more naloxone".
