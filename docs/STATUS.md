@@ -5,6 +5,17 @@ page states the same in public terms. The project's history is in the GitHub rep
 
 ## Where things stand
 
+- **6 December 2026, 16:40 to about 19:30 (Athens), published: site 2.36.10, lean-pipeline batch s03 (Start here, batch 3), 10 new myth
+  answers and 4 answers revised.** New: is fentanyl resistant to naloxone (`cl_fent_naloxone_works`); can you overdose on weed
+  (`cl_can_overdose`: 1 of 3,455 English deaths with cannabis found was put down to cannabis poisoning alone); after an operation, do
+  painkillers get everyone hooked (`cl_opi_after_surgery`); how many pain patients become addicted (`cl_opi_pain_addiction_rates`:
+  0.7% to 34.1%); was the opioid crisis pills alone (`cl_opi_crisis_causes`); bath salts and "zombies" (`cl_cath_bath_salts_zombie`);
+  the 2016 Brooklyn "zombie" outbreak (`cl_scb_zombie_outbreak`: sedation, not violence); is "wet" embalming fluid
+  (`cl_pcp_wet_embalming`); do illegal drugs kill more than alcohol and tobacco (`cl_gen_deaths_legal_illegal`); does drug checking
+  encourage use (`cl_dc_encourage_use`: stated intent only). Revised: `cl_opi_deaths_heroin_alone`, `cl_gen_gateway`, `cl_mph_vs_cocaine`
+  (Kollins 2001), `cl_mdma_occasional_use` (Parrott 2002). Checkers (Sonnet) corrected 47 of 119 anchors; the editor's sample (3 of 14)
+  stood. Tokens: about 2.07 million in agents (writers 1.35M incl. fix passes, checkers 0.72M), about 148,000 per published answer.
+  Not in his folder: Murphy 2021 (dar.13259), Palamar 2020 (14659891.2019.1664660), Prosser 2012 (s13181-011-0193-z).
 - **5 December 2026, 21:10 to 22:20 (Athens), published: site 2.36.8, lean-pipeline batch s01 (Start here, batch 1), 7 new myth
   answers and 10 answers revised.** New: were the meth brain-damage animal studies anything like real use (`cl_meth_animal_doses`,
   rats, the pre-exposure regimen); does ecstasy put holes in your brain (`cl_mdma_holes_in_brain`: nothing read measures holes);
