@@ -17,4 +17,11 @@ Saleemi does measure stated intent after a result: 26% against 46%, RR 0.56, 168
 ## Not used
 Murphy 2021 and Palamar 2020 are not in his folder.
 
+## Fix pass (checker 929)
+All corrections applied and followed through (plain, statement hedges, risk-of-bias note). No disagreements.
+
+Restored (new anchors, unchecked, for a whole-page re-check):
+- cl_gen_deaths_legal_illegal[9], PDF p. 8: "High-Income North America region (the US and Canada)".
+- cl_gen_deaths_legal_illegal[10], PDF p. 10: DisMod gap-filling, "substantial uncertainties in these modelled estimates".
+
 No filter stopped a step. No patches.
