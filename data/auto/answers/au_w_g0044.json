@@ -17,19 +17,19 @@
  "made": {
   "on": "2026-12-06",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
+   "reader": "gemini:gemini-3.1-flash-lite",
    "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "groq:openai/gpt-oss-120b",
+   "checker": "gemini:gemini-3.5-flash-lite",
    "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "also1": "gemini:gemini-3.1-flash-lite",
+   "team": "team Z",
+   "reader_2": "gemini:gemini-3.1-flash-lite",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "also1_else": "gemini:gemma-4-31b-it",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "47679161858",
-  "read_seconds": 19,
+  "run": "47680542930",
+  "read_seconds": 36,
   "from": {
    "papers": 2,
    "summaries": 0,
@@ -38,17 +38,13 @@
   "neurons": 0.0,
   "seconds": 311
  },
- "status": "waiting",
- "why": "passed every reader that could be asked, but a further reader of its team could not be (gemini-3.6-flash): it is worked on again by itself when that reader can be asked",
+ "status": "none",
+ "why": "no draft passed: the form was wrong: no JSON",
  "gates": {
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
   "read": "9 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Opium is a sticky dark-brown gum. It strongly increases the risk of dying from a stroke, and mixing it with alcohol or benzodiazepines greatly increases the risk of overdose.”: a further reader (gemini-3.5-flash-lite) did not accept it: The passage says mixing opioids with depressa",
-  "rules": "2 How-do-we-know line(s) left out for a rule (how1: it repeats 10 words of the short answer (“opium is a sticky dark-brown gum with a strong”): each line of How adds something the short answer does not already say; how2: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that i)",
-  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 4 of 4; gemini-3.6-flash could not be asked: gemini could not be reached: The read operation timed out; gemini-3-flash-preview could not be asked: the time for this question was over before gemini-3-flash-preview could be asked; gemini-4-hydrogen could not be asked: the time for this question was over before gemini-4-hydrogen could be asked; gemini-3.8-flash could not be asked: the time for this question was over before gemini-3.8-flash could be asked",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.73, but 0.30, how3 0.92, how4 0.68",
-  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash; it also found that the short answer answers the question and that the But is about that answer",
-  "checked": "set beside the checked claims of the same page: nothing against them"
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
+  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9909) try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8934)"
  },
  "sources": [
   {
@@ -324,93 +320,8 @@
    "tag": "C"
   }
  ],
- "parts": [
-  {
-   "part": "short",
-   "text": "Opium is a sticky dark-brown gum with a strong odour. It can almost double the odds of being diagnosed with a stroke, and mixing it with depressant drugs like alcohol or benzodiazepines can greatly increase the risk of an overdose.",
-   "uses": [
-    "F7",
-    "F1",
-    "F9"
-   ],
-   "rests_on": [
-    {
-     "label": "F7",
-     "ref": "adf_opium",
-     "where": "What is opium? / What does it look like?",
-     "quote": "Opium is a sticky dark-brown gum with a strong odour. It can also be manufactured into a liquid or powder.",
-     "sha": "d51629bb91c2f60d"
-    },
-    {
-     "label": "F1",
-     "ref": "mardi_2022",
-     "where": "Results › Discussion",
-     "quote": "This study indicated that not only opium dependence almost doubles the odds of being diagnosed with a stroke but also it leads to a higher hazard of mortality due to stroke.",
-     "sha": "94c0817b0070bafa"
-    },
-    {
-     "label": "F9",
-     "ref": "adf_opium",
-     "where": "Reducing harm",
-     "quote": "mixing opioids with depressant drugs such as alcohol or benzodiazepines can greatly increase the risk of overdose",
-     "sha": "212e2d70ba7e47dd"
-    }
-   ]
-  },
-  {
-   "part": "but",
-   "text": "How opium affects a person can vary based on their size, weight, health, tolerance, the amount taken, the strength of the batch, other drugs taken, and the environment.",
-   "uses": [
-    "F8"
-   ],
-   "rests_on": [
-    {
-     "label": "F8",
-     "ref": "adf_opium",
-     "where": "Effects of opium",
-     "quote": "Opium can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of the drug (varies from batch to batch); the environment (where the drug is taken).",
-     "sha": "22b9f27afb48021e"
-    }
-   ]
-  },
-  {
-   "part": "how3",
-   "text": "Opium is a milky latex from unripe poppy capsules that turns into a dark brown, solidified substance when exposed to air.",
-   "uses": [
-    "F6"
-   ],
-   "rests_on": [
-    {
-     "label": "F6",
-     "ref": "najafipour_2016",
-     "where": "The origin and ingredients of opium and their pharmacology",
-     "quote": "Primary opium is a milky latex extracted by scoring unripe capsules of opium poppy plant (Papaver somniferum). After being exposed to air, it turns into a dark brown and solidified substance",
-     "sha": "1f19fe21ba5ca02d"
-    }
-   ],
-   "quote": "Primary opium is a milky latex extracted by scoring unripe capsules of opium poppy plant",
-   "quote_ref": "najafipour_2016"
-  },
-  {
-   "part": "how4",
-   "text": "Oral opium consumption has a delayed onset and long duration of action, while smoking it has a fast, intense onset and a shorter duration.",
-   "uses": [
-    "F5"
-   ],
-   "rests_on": [
-    {
-     "label": "F5",
-     "ref": "najafipour_2016",
-     "where": "The origin and ingredients of opium and their pharmacology",
-     "quote": "Furthermore, morphine is slowly absorbed into the bloodstream in the small intestine, thus the action of oral opium consumption starts after a delay, and the duration of this action is long. On the contrary, after smoking opium, the onset of action is fast and intense, and the duration of the action is shorter",
-     "sha": "97070277859ea6e6"
-    }
-   ],
-   "quote": "On the contrary, after smoking opium, the onset of action is fast and intense",
-   "quote_ref": "najafipour_2016"
-  }
- ],
- "complete": true,
+ "parts": [],
+ "complete": false,
  "missing": "",
  "wanted": [
   {
@@ -460,6 +371,14 @@
    "why": "the answer was not accepted: a further reader (gemini-3.5-flash-lite) did not accept it: The passage says mixing opioids with depressant drugs 'can greatly increase the risk', but the sentence says it 'greatly increases the risk'.",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-06",
+   "lane": 19,
+   "status": "waiting",
+   "why": "passed every reader that could be asked, but a further reader of its team could not be (gemini-3.6-flash): it is worked on again by itself when that reader can be asked",
+   "short": "Opium is a sticky dark-brown gum with a strong odour. It can almost double the odds of being diagnosed with a stroke, and mixing it with depressant drugs like alcohol or benzodiazepines can greatly increase the risk of an overdose.",
+   "complete": true
   }
  ],
  "looked": [
@@ -525,90 +444,7 @@
   ],
   "unanswered": ""
  },
- "dropped": [
-  {
-   "try": 1,
-   "part": "how1",
-   "text": "Opium is a sticky dark-brown gum with a strong odour, but it can also be made as a liquid or powder.",
-   "rests_on": [
-    {
-     "label": "F7",
-     "ref": "adf_opium",
-     "where": "What is opium? / What does it look like?",
-     "quote": "Opium is a sticky dark-brown gum with a strong odour. It can also be manufactured into a liquid or powder.",
-     "sha": "d51629bb91c2f60d"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it repeats 10 words of the short answer (“opium is a sticky dark-brown gum with a strong”): each line of How adds something the short answer does not already say"
-  },
-  {
-   "try": 1,
-   "part": "how2",
-   "text": "Mixing opium with depressant drugs like alcohol or benzodiazepines can greatly increase the risk of an overdose.",
-   "rests_on": [
-    {
-     "label": "F9",
-     "ref": "adf_opium",
-     "where": "Reducing harm",
-     "quote": "mixing opioids with depressant drugs such as alcohol or benzodiazepines can greatly increase the risk of overdose",
-     "sha": "212e2d70ba7e47dd"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 15 words of the short answer (“with depressant drugs like alcohol or benzodiazepines can greatly”): each line of How "
-  }
- ],
- "panel": {
-  "gemini:gemini-3.5-flash-lite": {
-   "short": [
-    true,
-    ""
-   ],
-   "but": [
-    true,
-    ""
-   ],
-   "how3": [
-    true,
-    ""
-   ],
-   "how4": [
-    true,
-    ""
-   ]
-  },
-  "gemini:gemini-3.6-flash": "could not be asked: gemini could not be reached: The read operation timed out",
-  "gemini:gemini-3-flash-preview": "could not be asked: the time for this question was over before gemini-3-flash-preview could be asked",
-  "gemini:gemini-4-hydrogen": "could not be asked: the time for this question was over before gemini-4-hydrogen could be asked",
-  "gemini:gemini-3.8-flash": "could not be asked: the time for this question was over before gemini-3.8-flash could be asked"
- },
- "panel_gap": [
-  "gemini-3.6-flash"
- ],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.7343,
-   "but": 0.2967,
-   "how3": 0.915,
-   "how4": 0.6762
-  },
-  "scores_quotes_alone": {
-   "short": 0.4346,
-   "but": 0.4272,
-   "how3": 0.6129,
-   "how4": 0.4729
-  }
- },
- "stakes": "overdose or an emergency",
- "with_checked": {
-  "differs": [],
-  "same": []
- },
- "for": "again",
- "soft": "a further reader could not be asked",
+ "soft": "the writer's reply was not in the form asked for",
  "place": {
   "home": "new:Opium",
   "also": [],
