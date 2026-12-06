@@ -18,3 +18,6 @@ Where the paper disagrees with itself or a reader could slip:
 - McKetin 2014: 138 people were left out because their diagnoses were missing.
 
 No paper added nothing. No study cards existed, so I wrote four slim cards (three in cross-cutting, one in methamphetamine). No automatic filter stopped any step.
+
+## Fix pass after checker 958 (2026-12-06)
+I followed every correction through. Oregon now describes a changepoint in the share of fentanyl seizure reports and says the interval fits a rise or a fall in deaths. Sugar uses the paper's wording on conditioned place preference, keeps the hedge on sweet taste, cuts the chow and weight detail, and states the Rippe Health sponsorship in the limits. Meth hostility now runs from pushing or slapping upward, and the NZ odds (1.6) are worded as only just clear (fix patch `patch_v65_w955_fix.json`). I restored four details that corrected anchors had dropped as new anchors: Westwater p. 66 (conflicts), Bennett p. 107 (Home Office funding), Bennett pp. 107/112 (abstract against results) and McKetin p. 804 (limits). I replaced four rejected myth-or-fact cards (cocaine, heroin, cannabis, fentanyl) with cards that give no amounts. The meth card no longer gives a number of days of use.
