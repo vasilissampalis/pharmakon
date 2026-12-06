@@ -17,38 +17,40 @@
   "dmt-ayahuasca"
  ],
  "made": {
-  "on": "2026-11-29",
+  "on": "2026-12-06",
   "models": {
-   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "reader": "openrouter:openai/gpt-oss-120b",
+   "writer": "openrouter:anthropic/claude-haiku-5.5",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "groq:openai/gpt-oss-120b",
-   "team": "team B",
-   "reader_2": "groq:openai/gpt-oss-20b",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "gemini:gemma-4-31b-it",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
    "writer_2": "groq:qwen/qwen3.8-27b"
   },
-  "run": "46206754992",
+  "run": "47603833505",
   "read_by": {
-   "llama-4-scout-17b-16e-instruct": 4,
-   "gpt-oss-120b": 1,
+   "gemini-3.5-flash-lite": 2,
+   "llama-4-scout-17b-16e-instruct": 2,
    "gpt-oss-20b": 1
   },
-  "read_seconds": 105,
+  "read_seconds": 41,
   "from": {
    "papers": 2,
    "summaries": 0,
-   "official": 2
+   "official": 1
   },
-  "neurons": 505.1,
-  "seconds": 116
+  "neurons": 164.4,
+  "seconds": 94
  },
  "status": "none",
- "why": "no draft passed: broken at try 3: but: words that are not person-first (“users”); how3: an amount of a drug (“75mg”); how3: words that are not person-first (“users”)",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (the word it opens with (“Sometimes”) is not the answer the passages bear out: “Not known” would be fair: the passages describe perceived encounters but do not establish whether the entities exist outside the experience.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "read": "9 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "rules": "broken at try 3: but: words that are not person-first (“users”); how3: an amount of a drug (“75mg”); how3: words that are not person-first (“users”)"
+  "read": "8 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
+  "rules": "broken at try 3: but: words that are not person-first (“users”); how2: a word a 14-year-old would not know (“serotonergic”): say it in everyday words, or explain it in brackets right after it; how3: words that are not person-first (“users”)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.28, but 0.06, how1 0.05, how2 0.66, how3 0.45",
+  "check": "not accepted at try 2: a second reader did not accept short (the word it opens with (“Sometimes”) is not the answer the passages bear out: “Not known” would be fair: the passages describe perceived encounters but do not establish whether the entities exist outside the experience.). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
  },
  "sources": [
   {
@@ -85,10 +87,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-29",
+     "verified_on": "2026-12-06",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-29"
+      "checked_on": "2026-12-06"
      }
     },
     "volume": "14",
@@ -109,32 +111,24 @@
    "design": {
     "passage": 2,
     "where": "Abstract",
-    "quote": "Screened, healthy, anonymized, and experienced DMT users were observed during their non-clinical use of the drug at home (40–75-mg inhaled).",
-    "text": "qualitative naturalistic field study of experienced DMT users"
+    "quote": "This is the second report on the first naturalistic field study of DMT use exploring its qualitative analysis. Screened, healthy, anonymized, and experienced DMT users were observed during their non-clinical use of the drug at home",
+    "text": "The second report on the first naturalistic field study of DMT use exploring its qualitative analysis, observing screened, healthy, anonymized, and experienced DMT users at home."
    },
    "findings": [
     {
      "passage": 108,
      "where": "Limitations",
      "quote": "Strassman's finding that, of the high-dose participants, most of whom were initially naïve to DMT, around half reported such encounters, as compared to the present study's 94% prevalence of encounters.",
-     "text": "In this study, 94% of participants reported encountering entities during their DMT experience.",
+     "text": "Around half of high-dose participants in Strassman's study reported such encounters, compared to the present study's 94% prevalence of encounters.",
      "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 104,
      "where": "Discussion › Therapeutic potential › “Emotional” experiences—Challenging",
-     "quote": "18% of DMT users were found to have undergone “conversion” experiences, constituting a drop of almost two‑thirds of those subscribing as “atheist” before encountering otherworldly entities on DMT to “non‑atheist” afterward",
-     "text": "18% of DMT users experienced conversion after encountering otherworldly entities, leading many former atheists to become non‑atheists.",
+     "quote": "18% of DMT users were found to have undergone “conversion” experiences, constituting a drop of almost two-thirds of those subscribing as “atheist” before encountering otherworldly entities on DMT to “non-atheist” afterward",
+     "text": "18% of DMT users were found to have undergone conversion experiences, constituting a drop of almost two-thirds of those subscribing as atheist before encountering otherworldly entities on DMT to non-atheist afterward.",
      "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 108,
-     "where": "Limitations",
-     "quote": "Strassman's finding that, of the high-dose participants, most of whom were initially naïve to DMT, around half reported such encounters",
-     "text": "In Strassman's high‑dose study, about half of participants reported encountering entities.",
-     "id": "F3",
      "second_hand": ""
     }
    ],
@@ -142,8 +136,8 @@
     {
      "passage": 108,
      "where": "Limitations",
-     "quote": "To elaborate on the self‑selection of those with a positive attitude to DMT use and recruitment of, often very, experienced users (see) engaged with the psychedelic subculture, this would have certainly introduced a bias in terms of the resultant content of the DMT experiences",
-     "text": "The study’s self‑selected sample of experienced DMT users may bias the reported content of the experiences.",
+     "quote": "To elaborate on the self-selection of those with a positive attitude to DMT use and recruitment of, often very, experienced users (see) engaged with the psychedelic subculture, this would have certainly introduced a bias in terms of the resultant content of the DMT experiences",
+     "text": "The self-selection of those with a positive attitude to DMT use and recruitment of often very experienced users engaged with the psychedelic subculture introduced a bias in terms of the resultant content of the DMT experiences.",
      "id": "L1",
      "second_hand": ""
     }
@@ -153,137 +147,96 @@
   {
    "read": "full",
    "ref": {
-    "id": "ruffell_2023",
+    "id": "bene_2025",
     "type": "article-journal",
-    "title": "Ayahuasca: A review of historical, pharmacological, and therapeutic aspects",
+    "title": "What fMRI studies say about the nature of the psychedelic effect: A scoping review",
     "author": [
      {
-      "family": "Ruffell",
-      "given": "Simon G. D."
+      "family": "Beneš",
+      "given": "Michal"
      },
      {
-      "family": "Crosland-Wood",
-      "given": "Max"
+      "family": "Páleníček",
+      "given": "Tomáš"
      },
      {
-      "family": "Palmer",
-      "given": "Rob"
-     },
-     {
-      "family": "Netzband",
-      "given": "Nige"
-     },
-     {
-      "family": "Tsang",
-      "given": "WaiFung"
-     },
-     {
-      "family": "Weiss",
-      "given": "Brandon"
-     },
-     {
-      "family": "Gandy",
-      "given": "Sam"
-     },
-     {
-      "family": "Cowley-Court",
-      "given": "Tessa"
-     },
-     {
-      "family": "Halman",
-      "given": "Andreas"
-     },
-     {
-      "family": "McHerron",
-      "given": "Diana"
-     },
-     {
-      "family": "Jong",
-      "given": "Angelina"
-     },
-     {
-      "family": "Kennedy",
-      "given": "Tom"
-     },
-     {
-      "family": "White",
-      "given": "Eleanor"
-     },
-     {
-      "family": "Perkins",
-      "given": "Daniel"
-     },
-     {
-      "family": "Terhune",
-      "given": "Devin B."
-     },
-     {
-      "family": "Sarris",
-      "given": "Jerome"
+      "family": "Horáček",
+      "given": "Jiří"
      }
     ],
-    "container-title": "Psychiatry and Clinical Neurosciences Reports",
+    "container-title": "Frontiers in Neuroscience",
     "issued": {
      "date-parts": [
       [
-       2023
+       2025
       ]
      ]
     },
-    "DOI": "10.1002/pcn5.146",
+    "DOI": "10.3389/fnins.2025.1606798",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-29",
+     "verified_on": "2026-12-06",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-29"
+      "checked_on": "2026-12-06"
      }
     },
-    "volume": "2",
-    "issue": "4",
-    "number": "e146",
-    "PMCID": "PMC11114307"
+    "volume": "19",
+    "number": "1606798",
+    "PMCID": "PMC12259628"
    },
-   "doi": "10.1002/pcn5.146",
-   "pmcid": "PMC11114307",
-   "title": "Ayahuasca: A review of historical, pharmacological, and therapeutic aspects",
-   "year": 2023,
-   "journal": "PCN reports : psychiatry and clinical neurosciences",
+   "doi": "10.3389/fnins.2025.1606798",
+   "pmcid": "PMC12259628",
+   "title": "What fMRI studies say about the nature of the psychedelic effect: a scoping review",
+   "year": 2025,
+   "journal": "Frontiers in neuroscience",
    "kind": "review",
    "people": false,
-   "near": 0.679,
+   "near": 0.7,
    "money": [
-    "Simon G. D. Ruffell, Nige Netzband, and WaiFung Tsang are directors of a not‐for‐profit research institute. Jerome Sarris and Daniel Perkins are directors of a not‐for‐profit medicinal psychedelics research institute. Simon G. D. Ruffell, Tessa Cowley‐Court, and Diana McHerron are employed at this not‐for‐profit medicinal psychedelics research institute. Jerome Sarris is supported by an National Health and Medical Research Council (NHMRC) Clinical (Fellowship APP1125000).",
-    "ACKNOWLEDGEMENTSWe would like to acknowledge the traditional custodians of ayahuasca, and their knowledge and wisdom regarding its therapeutic use. No funding was received for this project."
+    "The author(s) declare that financial support was received for the research and/or publication of this article. This work was supported by grants from Czech Health Research Council (projects NU21-04-00307 and NW24-04-00413), Horizon Europe (grant no. 101137378, HORIZON-HLTH-2023-DISEASE-03-01), Long-term conceptual development of research organization (RVO 00023752), and Specific University Research, Czech Ministry of Education, Youth and Sports (project 260648/SVV/2024), ERDF-Project Brain dynamics, No. CZ.02.01.01/00/22_008/0004643, project VVI CZECRIN (LM2023049), and Charles University research program Cooperatio-Neurosciences and private funds obtained via PSYRES, Psychedelic Research Foundation."
    ],
-   "design": null,
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Here we present a scoping review of existing fMRI studies of serotonergic psychedelics to date, with a focus on finding unifying themes among them, in order to comprehensively grasp current directions within this field.",
+    "text": "a scoping review of existing fMRI studies of serotonergic psychedelics"
+   },
    "findings": [
     {
-     "passage": 32,
-     "where": "SHORT‐TERM EFFECTS › Phenomenology",
-     "quote": "Participants reported interactions with nonhuman beings like spirits, angels, and aliens.",
-     "text": "People who use DMT report interactions with nonhuman beings.",
+     "passage": 29,
+     "where": "Limitations",
+     "quote": "perceived entity encounters, which is a phenomenon characteristic for DMT",
+     "text": "DMT is associated with perceived entity encounters.",
+     "id": "F3",
+     "second_hand": ""
+    },
+    {
+     "passage": 18,
+     "where": "Results › Resting-state functional connectivity",
+     "quote": "an infusion of DMT produced a deactivation of the hippocampi, which correlated with subjective meaningfulness of the experience",
+     "text": "In people who use DMT, deactivation of the hippocampi correlates with subjective meaningfulness of the experience.",
      "id": "F4",
      "second_hand": ""
     },
     {
-     "passage": 32,
-     "where": "SHORT‐TERM EFFECTS › Phenomenology",
-     "quote": "DMT experiences share similarities with near‐death experiences (NDEs) and folkloric, shamanic, and alien abduction experiences.",
-     "text": "DMT experiences share similarities with near‐death experiences, folkloric, shamanic, and alien abduction experiences.",
+     "passage": 25,
+     "where": "Discussion",
+     "quote": "recent studies on DMT, which take advantage of its short half-life allowing to capture the whole or most of the psychedelic state within the session",
+     "text": "Studies on DMT take advantage of its short half-life to capture the psychedelic state within the session.",
      "id": "F5",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 89,
-     "where": "CONCLUSION",
-     "quote": "it is unclear to what extent this efficacy is attributable to the drug's pharmacology alone, as other factors such as (neo‐)shamanic or alternative surrounding frameworks may contribute.",
-     "text": "The extent to which ayahuasca's efficacy is due to its pharmacology alone is unclear.",
+     "passage": 25,
+     "where": "Discussion",
+     "quote": "Further research into subdivision of the psychedelic state itself also appears crucial—this is exemplified by studies on ego dissolution, which generally show specific changes unique to this phenomenon and not present in the psychedelic state as a whole",
+     "text": "More research is needed to understand the subdivision of the psychedelic state, including ego dissolution.",
      "id": "L2",
      "second_hand": ""
     }
@@ -293,12 +246,12 @@
   {
    "read": "page",
    "ref": {
-    "id": "thelevel_dmt",
+    "id": "frank_tryptamines",
     "type": "webpage",
-    "title": "DMT",
+    "title": "Tryptamines",
     "author": [
      {
-      "literal": "NZ Drug Foundation"
+      "literal": "FRANK"
      }
     ],
     "issued": {
@@ -306,149 +259,82 @@
       []
      ]
     },
-    "URL": "https://thelevel.org.nz/drug-information/dmt",
+    "URL": "https://www.talktofrank.com/drug/tryptamines",
     "accessed": {
      "date-parts": [
       [
        2026,
-       11,
-       29
+       12,
+       6
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-29"
-    },
-    "publisher": "The Level"
+     "verified_on": "2026-12-06"
+    }
    },
-   "title": "DMT",
+   "title": "Tryptamines",
    "year": null,
    "kind": "official",
    "people": true,
-   "near": 0.665,
-   "name": "NZ Drug Foundation",
-   "short": "the NZ Drug Foundation",
-   "tier": 2,
-   "address": "https://thelevel.org.nz/drug-information/dmt",
+   "near": 0.503,
+   "name": "FRANK",
+   "short": "FRANK",
+   "tier": 1,
+   "address": "https://www.talktofrank.com/drug/tryptamines",
    "money": [],
    "label": false,
    "design": null,
    "findings": [
     {
-     "passage": 17,
-     "where": "Comedowns / What do comedowns from DMT feel like, and how can you feel better?",
-     "quote": "many people including myself gain the ability to channel themselves to the essence of the DMT experience... (extreme meditation/instant mental stillness and tripping / drifting out of your body) for months.",
-     "text": "many people including myself gain the ability to channel themselves to the essence of the DMT experience for months.",
+     "passage": 1,
+     "where": "Top of the page",
+     "quote": "These drugs appear to be no longer widely used",
+     "text": "Tryptamines appear to be no longer widely used.",
      "id": "F6",
      "second_hand": ""
     },
     {
-     "passage": 15,
-     "where": "Comedowns / What do comedowns from DMT feel like, and how can you feel better?",
-     "quote": "People may find their experience on DMT affects how they view themselves and the world around them.",
-     "text": "people may find their experience on DMT affects how they view themselves and the world around them.",
+     "passage": 7,
+     "where": "Mixing tryptamines with other drugs / Mental health risks",
+     "quote": "You might feel anxious, restless or aggressive. They can cause hallucinations which means you may see or hear things that aren’t there.",
+     "text": "Tryptamines can cause hallucinations which means people may see or hear things that aren’t there.",
      "id": "F7",
      "second_hand": ""
     },
     {
-     "passage": 18,
-     "where": "Long-term effects / What are the long-term effects of using DMT?",
-     "quote": "DMT may alter the way you see yourself, or the world around you.",
-     "text": "DMT may alter the way you see yourself, or the world around you.",
+     "passage": 4,
+     "where": "Mixing tryptamines with other drugs / How does it make you feel?",
+     "quote": "Users have also reported feeling euphoria.",
+     "text": "People who take tryptamines have reported feeling euphoria.",
      "id": "F8",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 19,
-     "where": "Long-term effects / What are the long-term effects of using DMT?",
-     "quote": "The research isn’t clear on how or why these happen or how common it is to experience HPPD, but it is considered relatively rare.",
-     "text": "the research isn’t clear on how or why HPPD happens or how common it is.",
+     "passage": 8,
+     "where": "Mixing tryptamines with other drugs / What are tryptamines cut with?",
+     "quote": "FRANK is currently not aware of any evidence that shows that tryptamines are being cut (being bulked up to increase profits) or have been contaminated during production and shipment, but you can never be sure that what trying is safe.",
+     "text": "There is currently no evidence about tryptamines being cut or contaminated during production and shipment.",
      "id": "L3",
      "second_hand": ""
     }
    ],
    "tag": "C"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "drugscience_ayahuasca",
-    "type": "webpage",
-    "title": "Ayahuasca",
-    "author": [
-     {
-      "literal": "Drug Science"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      []
-     ]
-    },
-    "URL": "https://www.drugscience.org.uk/drugs/ayahuasca",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       11,
-       29
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-29"
-    }
-   },
-   "title": "Ayahuasca",
-   "year": null,
-   "kind": "official",
-   "people": true,
-   "near": 0.622,
-   "name": "Drug Science",
-   "short": "Drug Science, a UK charity of scientists",
-   "tier": 2,
-   "address": "https://www.drugscience.org.uk/drugs/ayahuasca",
-   "money": [],
-   "label": false,
-   "design": null,
-   "findings": [
-    {
-     "passage": 10,
-     "where": "How might the drug make you feel?",
-     "quote": "Profound spiritual experiences; Perceived contact and interaction with other entities",
-     "text": "People report perceived contact and interaction with other entities.",
-     "id": "F9",
-     "second_hand": ""
-    }
-   ],
-   "limits": [
-    {
-     "passage": 4,
-     "where": "What is the science of Ayahuasca?",
-     "quote": "Pharmacokinetic studies in healthy volunteers",
-     "text": "The studies were done in healthy volunteers.",
-     "id": "L4",
-     "second_hand": ""
-    }
-   ],
-   "tag": "D"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "objective verification of entities",
+ "missing": "objective existence of the entities",
  "wanted": [
   {
    "doi": "10.1016/j.neubiorev.2025.106529",
    "apa": "Vollebregt, R., Storm, A. E. M., Lucassen, P. J., & Somers, M. (2026). Psychedelic experiences elicited by serotonergic psychedelics: Molecular mechanisms and functional connectivity changes in the brain. Neuroscience & Biobehavioral Reviews, 181, Article 106529. https://doi.org/10.1016/j.neubiorev.2025.106529",
    "near": 0.731,
-   "why": "a review or meta-analysis; nearness to the question 0.73; cited 7 times; its full text is not open",
+   "why": "a review or meta-analysis; nearness to the question 0.73; cited 8 times; its full text is not open",
    "file": "vollebregt_2026_j_neubiorev_2025_106529.pdf"
   },
   {
@@ -461,14 +347,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-21",
-   "lane": 19,
-   "status": "none",
-   "why": "no draft passed: broken at try 3: short: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words",
-   "short": "",
-   "complete": false
-  },
   {
    "on": "2026-11-25",
    "lane": 19,
@@ -508,6 +386,14 @@
    "why": "no draft passed: broken at try 3: but: words that are not person-first (“users”); how3: words that are not person-first (“users”)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-29",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: broken at try 3: but: words that are not person-first (“users”); how3: an amount of a drug (“75mg”); how3: words that are not person-first (“users”)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -516,36 +402,27 @@
    "read": "full",
    "kind": "other",
    "at": "10.3389/fpsyg.2023.1083356",
-   "kept": 3,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "The study does not examine how the number of prior DMT experiences influences the reported entity encounters.",
-     "quote": "it is beyond the scope of this one qualitative study to correlate the content of experience with the number of prior DMT experiences",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "kept": 2,
+   "thrown": []
   },
   {
    "title": "What fMRI studies say about the nature of the psychedelic effect: a scoping review",
    "read": "full",
    "kind": "review",
    "at": "10.3389/fnins.2025.1606798",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Ayahuasca: A review of historical, pharmacological, and therapeutic aspects",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1002/pcn5.146",
-   "kept": 2,
+   "kept": 3,
    "thrown": [
     {
-     "kind": "text",
-     "text": "A review of historical, pharmacological, and therapeutic aspects of ayahuasca",
-     "quote": "Ayahuasca is a psychedelic plant brew originating from the Amazon rainforest.",
-     "why": "the sentence is not carried by its quote and passage"
+     "kind": "finding",
+     "text": "In people who use ayahuasca, a decrease of connectivity within the DMN can last 24 hours after dosing.",
+     "quote": "a decrease of connectivity within the DMN lingered even 24 h after dosing",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "The review oversimplifies by treating serotonergic psychedelics as a whole, despite significant differences among substances.",
+     "quote": "With the decision to mostly treat the serotonergic psychedelics as a whole also necessary to formulate a somewhat digestible picture of the field, it is naturally an oversimplification, with significa",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
   },
@@ -558,51 +435,58 @@
    "thrown": []
   },
   {
-   "title": "DMT",
-   "read": "page",
-   "kind": "official",
-   "at": "https://thelevel.org.nz/drug-information/dmt",
-   "kept": 3,
-   "thrown": []
-  },
-  {
    "title": "Ayahuasca",
    "read": "page",
    "kind": "official",
-   "at": "https://www.drugscience.org.uk/drugs/ayahuasca",
-   "kept": 1,
+   "at": "https://adf.org.au/drug-facts/ayahuasca/",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Tryptamines",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.talktofrank.com/drug/tryptamines",
+   "kept": 3,
    "thrown": [
     {
+     "kind": "finding",
+     "text": "People who take tryptamines can experience a distorted view of objects and reality, and may see, and sometimes hear, things that aren’t there.",
+     "quote": "Users have also reported feeling euphoria. Time and movement can appear to speed up and slow down. Colour, sound and objects can get distorted and you can experience double vision.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
      "kind": "limit",
-     "text": "The studies were done in animals.",
-     "quote": "animal studies",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+     "text": "The information about tryptamine etryptamine (AET) is based on a test in the sixties and may not be applicable to other tryptamines.",
+     "quote": "The tryptamine etryptamine (also called AET) was tested as a potential antidepressant in the sixties but was withdrawn as it dangerously lowered white blood cell count (which can make you very vulnera",
+     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   }
  ],
  "plan": {
   "short": [
-   "F4",
-   "F9"
+   "F7",
+   "F3"
   ],
-  "direct": "Yes",
+  "direct": "Sometimes",
   "but": [
    "L1"
   ],
   "how": [
    [
-    "F9"
+    "F7"
    ],
    [
-    "F4"
+    "DB",
+    "F3"
    ],
    [
     "DA",
     "F1"
    ]
   ],
-  "unanswered": "objective verification of entities"
+  "unanswered": "objective existence of the entities"
  },
  "tries": [
   {
@@ -611,34 +495,34 @@
    "parts": [
     {
      "part": "short",
-     "text": "Not known if DMT entities exist, but people who use DMT report encounters with them",
+     "text": "It depends. People can perceive encounters with entities on DMT, which is characteristic of the drug, and tryptamines can cause hallucinations, meaning people see or hear things that are not there. Whether such beings exist outside the experience is not something these studies measured.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "ruffell_2023",
-       "where": "SHORT‐TERM EFFECTS › Phenomenology",
-       "quote": "Participants reported interactions with nonhuman beings like spirits, angels, and aliens.",
-       "sha": "80071c66a4ce0c06"
+       "label": "F3",
+       "ref": "bene_2025",
+       "where": "Limitations",
+       "quote": "perceived entity encounters, which is a phenomenon characteristic for DMT",
+       "sha": "84a6ecc6c3246acf"
       },
       {
-       "label": "F9",
-       "ref": "drugscience_ayahuasca",
-       "where": "How might the drug make you feel?",
-       "quote": "Profound spiritual experiences; Perceived contact and interaction with other entities",
-       "sha": "6ac8741999d8d623"
+       "label": "F7",
+       "ref": "frank_tryptamines",
+       "where": "Mixing tryptamines with other drugs / Mental health risks",
+       "quote": "You might feel anxious, restless or aggressive. They can cause hallucinations which means you may see or hear things that aren’t there.",
+       "sha": "23919f7f464e5c16"
       }
      ],
      "ok": true
     },
     {
      "part": "but",
-     "text": "The study’s self-selected sample of experienced DMT users may bias the reported content",
+     "text": "The people studied were mostly experienced users who already held a positive view of DMT and were drawn from the psychedelic subculture, which likely shaped what they experienced.",
      "rests_on": [
       {
        "label": "L1",
        "ref": "michael_2023",
        "where": "Limitations",
-       "quote": "To elaborate on the self‑selection of those with a positive attitude to DMT use and recruitment of, often very, experienced users (see) engaged with the psychedelic subculture, this would have certainly introduced a bias in terms of the resultant content of the DMT experiences",
+       "quote": "To elaborate on the self-selection of those with a positive attitude to DMT use and recruitment of, often very, experienced users (see) engaged with the psychedelic subculture, this would have certainly introduced a bias in terms of the resultant content of the DMT experiences",
        "sha": "da41cbfc4709b268"
       }
      ],
@@ -648,41 +532,48 @@
     },
     {
      "part": "how1",
-     "text": "Drug Science, a UK charity of scientists says people report perceived contact with entities",
+     "text": "Tryptamines can make people feel anxious, restless or aggressive.",
      "rests_on": [
       {
-       "label": "F9",
-       "ref": "drugscience_ayahuasca",
-       "where": "How might the drug make you feel?",
-       "quote": "Profound spiritual experiences; Perceived contact and interaction with other entities",
-       "sha": "6ac8741999d8d623"
+       "label": "F7",
+       "ref": "frank_tryptamines",
+       "where": "Mixing tryptamines with other drugs / Mental health risks",
+       "quote": "You might feel anxious, restless or aggressive. They can cause hallucinations which means you may see or hear things that aren’t there.",
+       "sha": "23919f7f464e5c16"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "A review of historical aspects says people who use DMT report interactions with nonhuman beings",
+     "text": "In a review of brain-scan (fMRI) studies of psychedelics, perceived entity encounters were described as a phenomenon characteristic of DMT.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "ruffell_2023",
-       "where": "SHORT‐TERM EFFECTS › Phenomenology",
-       "quote": "Participants reported interactions with nonhuman beings like spirits, angels, and aliens.",
-       "sha": "80071c66a4ce0c06"
+       "label": "DB",
+       "ref": "bene_2025",
+       "where": "Abstract",
+       "quote": "Here we present a scoping review of existing fMRI studies of serotonergic psychedelics to date, with a focus on finding unifying themes among them, in order to comprehensively grasp current directions within this field.",
+       "sha": "73385bdf757c0fde"
+      },
+      {
+       "label": "F3",
+       "ref": "bene_2025",
+       "where": "Limitations",
+       "quote": "perceived entity encounters, which is a phenomenon characteristic for DMT",
+       "sha": "84a6ecc6c3246acf"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "A naturalistic field study of 94% of experienced DMT users found encounters with entities",
+     "text": "In experienced, screened, healthy DMT users observed at home, 94% reported encounters; in an earlier high-dose study, around half did.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "michael_2023",
        "where": "Abstract",
-       "quote": "Screened, healthy, anonymized, and experienced DMT users were observed during their non-clinical use of the drug at home (40–75-mg inhaled).",
+       "quote": "This is the second report on the first naturalistic field study of DMT use exploring its qualitative analysis. Screened, healthy, anonymized, and experienced DMT users were observed during their non-clinical use of the drug at home",
        "sha": "c49c659bf100c0db"
       },
       {
@@ -701,82 +592,91 @@
   },
   {
    "try": 2,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Not known if DMT entities exist, but people who use DMT report encounters with them",
+     "text": "Sometimes. People who use DMT can perceive encounters with entities, and such encounters are characteristic of the drug. Whether these beings exist outside the experience is not something these studies measured.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "ruffell_2023",
-       "where": "SHORT‐TERM EFFECTS › Phenomenology",
-       "quote": "Participants reported interactions with nonhuman beings like spirits, angels, and aliens.",
-       "sha": "80071c66a4ce0c06"
+       "label": "F3",
+       "ref": "bene_2025",
+       "where": "Limitations",
+       "quote": "perceived entity encounters, which is a phenomenon characteristic for DMT",
+       "sha": "84a6ecc6c3246acf"
       },
       {
-       "label": "F9",
-       "ref": "drugscience_ayahuasca",
-       "where": "How might the drug make you feel?",
-       "quote": "Profound spiritual experiences; Perceived contact and interaction with other entities",
-       "sha": "6ac8741999d8d623"
+       "label": "F7",
+       "ref": "frank_tryptamines",
+       "where": "Mixing tryptamines with other drugs / Mental health risks",
+       "quote": "You might feel anxious, restless or aggressive. They can cause hallucinations which means you may see or hear things that aren’t there.",
+       "sha": "23919f7f464e5c16"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "the word it opens with (“Sometimes”) is not the answer the passages bear out: “Not known” would be fair: the passages describe perceived encounters but do not establish whether the entities exist outside the experience."
     },
     {
      "part": "but",
-     "text": "The study’s sample of experienced DMT users may bias the reported content",
+     "text": "The people studied were mostly experienced people who use DMT and already had a positive view of it, so the kinds of experiences reported may be shaped by that group.",
      "rests_on": [
       {
        "label": "L1",
        "ref": "michael_2023",
        "where": "Limitations",
-       "quote": "To elaborate on the self‑selection of those with a positive attitude to DMT use and recruitment of, often very, experienced users (see) engaged with the psychedelic subculture, this would have certainly introduced a bias in terms of the resultant content of the DMT experiences",
+       "quote": "To elaborate on the self-selection of those with a positive attitude to DMT use and recruitment of, often very, experienced users (see) engaged with the psychedelic subculture, this would have certainly introduced a bias in terms of the resultant content of the DMT experiences",
        "sha": "da41cbfc4709b268"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“users”)"
-    },
-    {
-     "part": "how1",
-     "text": "Drug Science, a UK charity of scientists says people report interactions with entities",
-     "rests_on": [
-      {
-       "label": "F9",
-       "ref": "drugscience_ayahuasca",
-       "where": "How might the drug make you feel?",
-       "quote": "Profound spiritual experiences; Perceived contact and interaction with other entities",
-       "sha": "6ac8741999d8d623"
       }
      ],
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "A review says people who use DMT report interactions with nonhuman beings",
+     "part": "how1",
+     "text": "Tryptamines, a group of drugs that includes DMT, can cause hallucinations, which means people may see or hear things that are not there.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "ruffell_2023",
-       "where": "SHORT‐TERM EFFECTS › Phenomenology",
-       "quote": "Participants reported interactions with nonhuman beings like spirits, angels, and aliens.",
-       "sha": "80071c66a4ce0c06"
+       "label": "F7",
+       "ref": "frank_tryptamines",
+       "where": "Mixing tryptamines with other drugs / Mental health risks",
+       "quote": "You might feel anxious, restless or aggressive. They can cause hallucinations which means you may see or hear things that aren’t there.",
+       "sha": "23919f7f464e5c16"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage supports that tryptamines can cause hallucinations, but it does not state that the group includes DMT."
+    },
+    {
+     "part": "how2",
+     "text": "In a scoping review of brain scan (fMRI) studies of psychedelics, perceived entity encounters were named as a phenomenon characteristic of DMT.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "bene_2025",
+       "where": "Abstract",
+       "quote": "Here we present a scoping review of existing fMRI studies of serotonergic psychedelics to date, with a focus on finding unifying themes among them, in order to comprehensively grasp current directions within this field.",
+       "sha": "73385bdf757c0fde"
+      },
+      {
+       "label": "F3",
+       "ref": "bene_2025",
+       "where": "Limitations",
+       "quote": "perceived entity encounters, which is a phenomenon characteristic for DMT",
+       "sha": "84a6ecc6c3246acf"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "A study of 40-75mg inhaled DMT found 94% of participants reported entity encounters",
+     "text": "In a naturalistic field study of people who use DMT at home, 94% reported encounters, compared with about half of high-dose participants in an earlier study by Strassman.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "michael_2023",
        "where": "Abstract",
-       "quote": "Screened, healthy, anonymized, and experienced DMT users were observed during their non-clinical use of the drug at home (40–75-mg inhaled).",
+       "quote": "This is the second report on the first naturalistic field study of DMT use exploring its qualitative analysis. Screened, healthy, anonymized, and experienced DMT users were observed during their non-clinical use of the drug at home",
        "sha": "c49c659bf100c0db"
       },
       {
@@ -787,9 +687,7 @@
        "sha": "da41cbfc4709b268"
       }
      ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: an amount of a drug (“75mg”)"
+     "ok": true
     }
    ]
   },
@@ -799,34 +697,34 @@
    "parts": [
     {
      "part": "short",
-     "text": "Not known if DMT entities exist, but people who use DMT report encounters with them",
+     "text": "Not known. People on DMT report encounters with entities, and these perceived encounters are described as characteristic of DMT. Whether such beings exist outside the experience is not something these studies measured.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "ruffell_2023",
-       "where": "SHORT‐TERM EFFECTS › Phenomenology",
-       "quote": "Participants reported interactions with nonhuman beings like spirits, angels, and aliens.",
-       "sha": "80071c66a4ce0c06"
+       "label": "F3",
+       "ref": "bene_2025",
+       "where": "Limitations",
+       "quote": "perceived entity encounters, which is a phenomenon characteristic for DMT",
+       "sha": "84a6ecc6c3246acf"
       },
       {
-       "label": "F9",
-       "ref": "drugscience_ayahuasca",
-       "where": "How might the drug make you feel?",
-       "quote": "Profound spiritual experiences; Perceived contact and interaction with other entities",
-       "sha": "6ac8741999d8d623"
+       "label": "F7",
+       "ref": "frank_tryptamines",
+       "where": "Mixing tryptamines with other drugs / Mental health risks",
+       "quote": "You might feel anxious, restless or aggressive. They can cause hallucinations which means you may see or hear things that aren’t there.",
+       "sha": "23919f7f464e5c16"
       }
      ],
      "ok": true
     },
     {
      "part": "but",
-     "text": "The study’s sample of experienced DMT users may bias the reported content",
+     "text": "Most participants had a positive attitude to DMT use, and many were very experienced users in the psychedelic subculture, which would have biased what their experiences contained.",
      "rests_on": [
       {
        "label": "L1",
        "ref": "michael_2023",
        "where": "Limitations",
-       "quote": "To elaborate on the self‑selection of those with a positive attitude to DMT use and recruitment of, often very, experienced users (see) engaged with the psychedelic subculture, this would have certainly introduced a bias in terms of the resultant content of the DMT experiences",
+       "quote": "To elaborate on the self-selection of those with a positive attitude to DMT use and recruitment of, often very, experienced users (see) engaged with the psychedelic subculture, this would have certainly introduced a bias in terms of the resultant content of the DMT experiences",
        "sha": "da41cbfc4709b268"
       }
      ],
@@ -836,41 +734,50 @@
     },
     {
      "part": "how1",
-     "text": "Drug Science, a UK charity of scientists says people report interactions with entities",
+     "text": "Official guidance on tryptamines says they can cause hallucinations, which means people may see or hear things that aren't there.",
      "rests_on": [
       {
-       "label": "F9",
-       "ref": "drugscience_ayahuasca",
-       "where": "How might the drug make you feel?",
-       "quote": "Profound spiritual experiences; Perceived contact and interaction with other entities",
-       "sha": "6ac8741999d8d623"
+       "label": "F7",
+       "ref": "frank_tryptamines",
+       "where": "Mixing tryptamines with other drugs / Mental health risks",
+       "quote": "You might feel anxious, restless or aggressive. They can cause hallucinations which means you may see or hear things that aren’t there.",
+       "sha": "23919f7f464e5c16"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "A review says people who use DMT report interactions with nonhuman beings",
+     "text": "In a scoping review of brain imaging (fMRI) studies of serotonergic psychedelics, perceived entity encounters were described as a phenomenon characteristic of DMT.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "ruffell_2023",
-       "where": "SHORT‐TERM EFFECTS › Phenomenology",
-       "quote": "Participants reported interactions with nonhuman beings like spirits, angels, and aliens.",
-       "sha": "80071c66a4ce0c06"
+       "label": "DB",
+       "ref": "bene_2025",
+       "where": "Abstract",
+       "quote": "Here we present a scoping review of existing fMRI studies of serotonergic psychedelics to date, with a focus on finding unifying themes among them, in order to comprehensively grasp current directions within this field.",
+       "sha": "73385bdf757c0fde"
+      },
+      {
+       "label": "F3",
+       "ref": "bene_2025",
+       "where": "Limitations",
+       "quote": "perceived entity encounters, which is a phenomenon characteristic for DMT",
+       "sha": "84a6ecc6c3246acf"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a word a 14-year-old would not know (“serotonergic”): say it in everyday words, or explain it in brackets right after it"
     },
     {
      "part": "how3",
-     "text": "A study of 40-75mg experienced DMT users found 94% reported entity encounters",
+     "text": "In a naturalistic field study of experienced DMT users observed at home, 94% reported encounters, compared with around half of high-dose participants in an earlier study.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "michael_2023",
        "where": "Abstract",
-       "quote": "Screened, healthy, anonymized, and experienced DMT users were observed during their non-clinical use of the drug at home (40–75-mg inhaled).",
+       "quote": "This is the second report on the first naturalistic field study of DMT use exploring its qualitative analysis. Screened, healthy, anonymized, and experienced DMT users were observed during their non-clinical use of the drug at home",
        "sha": "c49c659bf100c0db"
       },
       {
@@ -883,11 +790,30 @@
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: an amount of a drug (“75mg”); words that are not person-first (“users”)"
+     "said": "a rule: words that are not person-first (“users”)"
     }
    ]
   }
  ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.2816,
+   "but": 0.0571,
+   "how1": 0.0506,
+   "how2": 0.663,
+   "how3": 0.4475
+  },
+  "scores_quotes_alone": {
+   "short": 0.3077,
+   "but": 0.4201,
+   "how1": 0.1592,
+   "how2": 0.7273,
+   "how3": 0.4102
+  }
+ },
  "place": {
   "home": "dmt-ayahuasca",
   "also": [],

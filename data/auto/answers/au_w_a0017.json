@@ -17,223 +17,208 @@
   "methamphetamine"
  ],
  "made": {
-  "on": "2026-11-29",
+  "on": "2026-12-06",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
+   "reader": "openrouter:openai/gpt-oss-120b",
    "writer": "groq:qwen/qwen3.8-27b",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.6-flash",
-   "team": "team G",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "gemini:gemma-4-31b-it",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "groq:qwen/qwen3.8-27b",
+   "writer_first": "openrouter:anthropic/claude-haiku-5.5"
   },
-  "run": "46272036093",
+  "run": "47603833505",
   "read_by": {
-   "gemini-3.5-flash-lite": 6,
-   "gemini-3.1-flash-lite": 6
+   "llama-4-scout-17b-16e-instruct": 3,
+   "gemini-3.5-flash-lite": 2,
+   "gpt-oss-20b": 1
   },
-  "read_seconds": 29,
+  "read_seconds": 20,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
-  "neurons": 0.0,
-  "seconds": 118
+  "neurons": 277.8,
+  "seconds": 133
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept but (it is about something else than the short answer (Sentence 2 concerns the FDA warning about overdose risk from higher doses and certain administration methods, not the combination risks described in sentence 1.)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "read": "4 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "9 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 9 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.66, but 0.99, how2 0.90, how3 0.98",
-  "check": "short: NOT accepted: the checker gave no clear verdict; but: NOT accepted: the checker gave no clear verdict; how2: NOT accepted: the checker gave no clear verdict; how3: NOT accepted: the checker gave no clear verdict",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it copies 20 words of its source in a row (“serotonin syndrome a potentially life threatening reaction may …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most)"
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “No. Mixing methamphetamine with alcohol can increase the risk of harm or death. Serotonin syndrome, a potentially life-threatening reaction, may occur with other drugs.”: the checker gave no clear verdict | the But “Current studies on prenatal methamphetamine exposure are mainly ba",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: words that are not person-first (“user”))",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.39, but 0.02, how2 0.79, how3 0.87",
+  "check": "not accepted at try 2: a second reader did not accept but (it is about something else than the short answer (Sentence 2 concerns the FDA warning about overdose risk from higher doses and certain administration methods, not the combination risks described in sentence 1.)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+  "writer": "try 3: no JSON (how the reply ended: length; reasoned 2267 characters, wrote 764) claude-haiku-5.5 gave no answer in the form asked for: qwen3.8-27b wrote from there."
  },
  "sources": [
   {
    "read": "full",
    "ref": {
-    "id": "ramli_2025",
+    "id": "zhao_2020",
     "type": "article-journal",
-    "title": "A mechanistic review on toxicity effects of methamphetamine",
+    "title": "TBHQ-overview of multiple mechanisms against oxidative stress for attenuating methamphetamine-induced neurotoxicity",
     "author": [
      {
-      "family": "Ramli",
-      "given": "Fitri Fareez"
+      "family": "Zhao",
+      "given": "Yuan-Ling"
      },
      {
-      "family": "Rejeki",
-      "given": "Purwo Sri"
+      "family": "Zhao",
+      "given": "Wei"
      },
      {
-      "family": "Ibrahim",
-      "given": "Nurul 'Izzah"
+      "family": "Liu",
+      "given": "Ming"
      },
      {
-      "family": "Abdullayeva",
-      "given": "Gulnar"
+      "family": "Liu",
+      "given": "Lian"
      },
      {
-      "family": "Halim",
-      "given": "Shariff"
+      "family": "Wang",
+      "given": "Yun"
      }
     ],
-    "container-title": "International Journal of Medical Sciences",
+    "container-title": "Oxidative Medicine and Cellular Longevity",
     "issued": {
      "date-parts": [
       [
-       2025
+       2020
       ]
      ]
     },
-    "DOI": "10.7150/ijms.99159",
+    "DOI": "10.1155/2020/8874304",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-29",
+     "verified_on": "2026-12-06",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-29"
+      "checked_on": "2026-12-06"
      }
     },
-    "volume": "22",
-    "issue": "3",
-    "page": "482-507",
-    "PMCID": "PMC11783064"
+    "volume": "2020",
+    "page": "1-10",
+    "PMCID": "PMC7735854"
    },
-   "doi": "10.7150/ijms.99159",
-   "pmcid": "PMC11783064",
-   "title": "A Mechanistic Review on Toxicity Effects of Methamphetamine",
-   "year": 2025,
-   "journal": "International journal of medical sciences",
+   "doi": "10.1155/2020/8874304",
+   "pmcid": "PMC7735854",
+   "title": "TBHQ-Overview of Multiple Mechanisms against Oxidative Stress for Attenuating Methamphetamine-Induced Neurotoxicity",
+   "year": 2020,
+   "journal": "Oxidative medicine and cellular longevity",
    "kind": "review",
-   "people": false,
-   "near": 0.857,
-   "money": [],
+   "people": true,
+   "near": 0.777,
+   "money": [
+    "AcknowledgmentsThis research was funded by the National Natural Science Foundation of China (No. 81973404, 81503058), Department of Education of Liaoning Province (No. JC2019034), Natural Science Foundation of Liaoning Province (No. 2014021065), and Department of Science and Technology of Liaoning Province (No. 20170520137)."
+   ],
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "This review revisits the pharmacological profiles of methamphetamine and its effects on the brai",
-    "text": "A mechanistic review on the toxicity effects of methamphetamine"
+    "quote": "This review summarized the mechanisms of methamphetamine-induced neurotoxicity",
+    "text": "research paper on mechanisms of methamphetamine-induced neurotoxicity"
    },
    "findings": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "The extent of its toxicity depends on numerous pharmacological factors, including route of administration, dose, genetic polymorphism related to drug metabolism and polysubstance abuse.",
-     "text": "The extent of methamphetamine toxicity depends on numerous pharmacological factors, including polysubstance abuse.",
+     "passage": 3,
+     "where": "2. Methamphetamine and Neurotoxicity",
+     "quote": "The hyperthermic reaction induced by methamphetamine can affect the oxidation process of dopamine",
+     "text": "Methamphetamine can cause hyperthermia, which affects dopamine oxidation and leads to neurotoxicity.",
      "id": "F1",
      "second_hand": ""
-    }
-   ],
-   "limits": [
+    },
     {
-     "passage": 39,
-     "where": "Toxicity effects › Hepatotoxicity",
-     "quote": "The precise mechanisms underlying methamphetamine-induced liver damage remain unclear.",
-     "text": "The precise mechanisms underlying methamphetamine-induced liver damage remain unclear.",
-     "id": "L1",
+     "passage": 5,
+     "where": "2. Methamphetamine and Neurotoxicity › 2.2. Methamphetamine and Blood-Brain Barrier Breakdown",
+     "quote": "Methamphetamine disrupts the tight overlap of the endothelium by downregulating or redistributing these tight junction proteins",
+     "text": "Methamphetamine disrupts the blood-brain barrier by downregulating or redistributing tight junction proteins.",
+     "id": "F2",
      "second_hand": ""
     }
    ],
+   "limits": [],
    "tag": "A"
   },
   {
    "read": "full",
    "ref": {
-    "id": "li_2021",
+    "id": "yates_2024",
     "type": "article-journal",
-    "title": "The adverse effects of prenatal METH exposure on the offspring: A review",
+    "title": "Pharmacological treatments for methamphetamine use disorder: Current status and future targets",
     "author": [
      {
-      "family": "Li",
-      "given": "Jia-Hao"
-     },
-     {
-      "family": "Liu",
-      "given": "Jia-Li"
-     },
-     {
-      "family": "Zhang",
-      "given": "Kai-Kai"
-     },
-     {
-      "family": "Chen",
-      "given": "Li-Jian"
-     },
-     {
-      "family": "Xu",
-      "given": "Jing-Tao"
-     },
-     {
-      "family": "Xie",
-      "given": "Xiao-Li"
+      "family": "Yates",
+      "given": "Justin"
      }
     ],
-    "container-title": "Frontiers in Pharmacology",
+    "container-title": "Substance Abuse and Rehabilitation",
     "issued": {
      "date-parts": [
       [
-       2021
+       2024
       ]
      ]
     },
-    "DOI": "10.3389/fphar.2021.715176",
+    "DOI": "10.2147/sar.s431273",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-29",
+     "verified_on": "2026-12-06",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-29"
+      "checked_on": "2026-12-06"
      }
     },
-    "volume": "12",
-    "number": "715176",
-    "PMCID": "PMC8317262"
+    "volume": "Volume 15",
+    "page": "125-161",
+    "PMCID": "PMC11370775"
    },
-   "doi": "10.3389/fphar.2021.715176",
-   "pmcid": "PMC8317262",
-   "title": "The Adverse Effects of Prenatal METH Exposure on the Offspring: A Review",
-   "year": 2021,
-   "journal": "Frontiers in pharmacology",
+   "doi": "10.2147/sar.s431273",
+   "pmcid": "PMC11370775",
+   "title": "Pharmacological Treatments for Methamphetamine Use Disorder: Current Status and Future Targets",
+   "year": 2024,
+   "journal": "Substance abuse and rehabilitation",
    "kind": "review",
    "people": true,
-   "near": 0.728,
+   "near": 0.786,
    "money": [
-    "This paper was supported by the Guangdong Basic and Applied Basic Research Foundation under Grant No. 2020A1515010370 and 2018A0303130267.",
-    "The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest."
+    "The authors report no conflicts of interest in this work."
    ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "This review summarizes neurotoxicity, cardiovascular toxicity, hepatotoxicity, toxicity in other organs, and biomonitoring of prenatal METH exposure, as well as the possible emergence of sensitization associated with METH.",
-    "text": "a review of research on the effects of prenatal methamphetamine exposure"
-   },
+   "design": null,
    "findings": [
     {
-     "passage": 13,
-     "where": "Behavioral Sensitization and Cross-Sensitization",
-     "quote": "Nevertheless, behavioral sensitization may explain the occurrence of familial drug abuse and mixed drug abuse.",
-     "text": "Behavioral sensitization may explain the occurrence of familial drug use and mixed drug use.",
-     "id": "F2",
+     "passage": 3,
+     "where": "Introduction",
+     "quote": "METH can cause life-threatening hyperthermia and heart arrythmias,, and it can produce symptoms that mimic schizophrenia.",
+     "text": "Methamphetamine can cause life-threatening hyperthermia and heart arrhythmias, and produce symptoms that mimic schizophrenia in people.",
+     "id": "F3",
+     "second_hand": ""
+    },
+    {
+     "passage": 3,
+     "where": "Introduction",
+     "quote": "Long-term METH use can negatively impact one’s health, as individuals that use METH are at risk for dental problems (“meth mouth”), heart disease, stroke, and contraction of a sexually transmitted infection (STI).",
+     "text": "Long-term methamphetamine use can negatively impact health, with risks including dental problems, heart disease, stroke, and sexually transmitted infections in people who use methamphetamine.",
+     "id": "F4",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 20,
+     "passage": 100,
      "where": "Conclusion",
-     "quote": "Long-term studies are needed to investigate the adverse effects and mechanisms underlying the effects of METH exposure during pregnancy as current studies are mainly on animal models.",
-     "text": "Current studies are mainly based on animal models.",
-     "id": "L2",
+     "quote": "Currently, there is no single pharmacotherapy that prevents continuation of METH use or recurrence of METH use following abstinence.",
+     "text": "There is currently no single pharmacotherapy that prevents continued methamphetamine use or recurrence of use following abstinence in people.",
+     "id": "L1",
      "second_hand": ""
     }
    ],
@@ -260,15 +245,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       29
+       12,
+       6
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-29"
+     "verified_on": "2026-12-06"
     }
    },
    "title": "Methamphetamine",
@@ -288,8 +273,24 @@
      "passage": 5,
      "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
      "quote": "Mixing methamphetamine with alcohol can have serious consequences – as the stimulant effects of methamphetamine and the depressant effects of alcohol interact unpredictably, which can increase the risk of harm or even death.",
-     "text": "Mixing methamphetamine with alcohol can have serious consequences because their stimulant and depressant effects interact unpredictably, increasing the risk of harm or death.",
-     "id": "F3",
+     "text": "Mixing methamphetamine with alcohol can cause serious consequences because their stimulant and depressant effects interact unpredictably, increasing the risk of harm or death.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 5,
+     "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
+     "quote": "Dangerous combinations: + New Synthetic opioids; + Heroin",
+     "text": "New synthetic opioids and heroin are listed as dangerous combinations with methamphetamine.",
+     "id": "F6",
+     "second_hand": ""
+    },
+    {
+     "passage": 11,
+     "where": "Mixing methamphetamine with other drugs / What is methamphetamine cut with?",
+     "quote": "Some impurities can be added by mistake, as impurities can be formed during the manufacturing process for methamphetamine.",
+     "text": "Impurities can also be added by mistake as they are formed during the manufacturing process for methamphetamine.",
+     "id": "F7",
      "second_hand": ""
     }
    ],
@@ -321,15 +322,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       29
+       12,
+       6
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-29"
+     "verified_on": "2026-12-06"
     },
     "publisher": "DailyMed",
     "genre": "Drug label"
@@ -348,11 +349,19 @@
    "design": null,
    "findings": [
     {
-     "passage": 14,
+     "passage": 9,
      "where": "Warnings and precautions",
-     "quote": "Serotonin syndrome, a potentially life-threatening reaction, may occur when amphetamines are used in combination with other drugs that affect the serotonergic neurotransmitter systems",
-     "text": "Serotonin syndrome, which is a potentially life-threatening reaction, may occur when amphetamines are used in combination with other drugs that affect the serotonergic neurotransmitter systems.",
-     "id": "F4",
+     "quote": "Misuse and abuse of CNS stimulants, including methamphetamine, can result in overdose and death [see Overdosage ( 10 )], and this risk is increased with higher doses or unapproved methods of administration, such as snorting or injection.",
+     "text": "Misuse and abuse of methamphetamine can result in overdose and death, and this risk is increased with higher doses or unapproved methods of administration, such as snorting or injection.",
+     "id": "F8",
+     "second_hand": ""
+    },
+    {
+     "passage": 18,
+     "where": "Drug abuse and dependence",
+     "quote": "Anxiety, psychosis, hostility, aggression, and suicidal or homicidal ideation have also been observed with CNS stimulants abuse and/or misuse.",
+     "text": "Anxiety, psychosis, hostility, aggression, and suicidal or homicidal ideation have been observed with methamphetamine misuse.",
+     "id": "F9",
      "second_hand": ""
     }
    ],
@@ -362,7 +371,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "risk for other adulterants",
+ "missing": "Specific safety thresholds or which adulterants might be less harmful",
  "wanted": [
   {
    "doi": "10.1111/j.1360-0443.2009.02564.x",
@@ -388,14 +397,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-27",
-   "lane": 19,
-   "status": "none",
-   "why": "the second reader did not accept the answer",
-   "short": "",
-   "complete": false
-  },
   {
    "on": "2026-11-27",
    "lane": 19,
@@ -435,6 +436,14 @@
    "why": "no draft passed: the form was wrong: no JSON",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-29",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -443,7 +452,7 @@
    "read": "full",
    "kind": "review",
    "at": "10.7150/ijms.99159",
-   "kept": 1,
+   "kept": 0,
    "thrown": []
   },
   {
@@ -459,85 +468,55 @@
    "read": "full",
    "kind": "review",
    "at": "10.1155/2020/8874304",
-   "kept": 0,
-   "thrown": []
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Methamphetamine causes neurotoxicity by inducing reactive oxygen species production and redox imbalance.",
+     "quote": "Methamphetamine triggers neurotoxicity by inducing reactive oxygen species (ROS) production and redox imbalance",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "finding",
+     "text": "The redox imbalance caused by methamphetamine is an important reason for its neurotoxicity.",
+     "quote": "The redox imbalance induced by methamphetamine is an important reason for its neurotoxicity",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "The specific mechanism of how TBHQ resists methamphetamine-induced oxidative stress is not very clear.",
+     "quote": "the specific mechanism is not very clear",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Pharmacological Treatments for Methamphetamine Use Disorder: Current Status and Future Targets",
    "read": "full",
    "kind": "review",
    "at": "10.2147/sar.s431273",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "The Effectiveness of Mindfulness in the Treatment of Methamphetamine Addiction Symptoms: Does Neuroplasticity Play a Role?",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3390/brainsci14040320",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Current Understanding of Methamphetamine-Associated Metabolic Changes Revealed by the Metabolomics Approach",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3390/metabo9100195",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Methamphetamine-Induced Neuronal Damage: Neurotoxicity and Neuroinflammation",
-   "read": "full",
-   "kind": "review",
-   "at": "10.4062/biomolther.2020.044",
-   "kept": 0,
+   "kept": 2,
    "thrown": [
     {
+     "kind": "text",
+     "text": "research paper on pharmacotherapies for methamphetamine use disorder",
+     "quote": "The purpose of the current review is to discuss the molecular targets that have been tested in assays measuring the physiological, the cognitive, and the reinforcing effects of METH in both animals an",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
      "kind": "limit",
-     "text": "The specific mechanisms that cause neuronal damage from methamphetamine are not yet clear.",
-     "quote": "Cumulative studies have revealed the neurological effects of METH intake, however, specific mechanisms underlying METH-mediated neuronal damages remain unclear.",
+     "text": "The safety of pharmacotherapies for methamphetamine use disorder in pregnant women and their children has not been fully determined.",
+     "quote": "Given the increased prevalence of METH use in pregnant women, increased work is needed to determine if pharmacotherapies are safe for these individuals and do not cause serious, long-term side effects",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
-  },
-  {
-   "title": "Molecular mechanisms of programmed cell death in methamphetamine-induced neuronal damage",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3389/fphar.2022.980340",
-   "kept": 0,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "It is not clearly defined if programmed cell death defects are the real cause or a key factor of methamphetamine addiction.",
-     "quote": "It has not been clearly defined whether these defects are the real cause or a key factor of METH addiction.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
-  },
-  {
-   "title": "Immunopharmacotherapeutic advancements in addressing methamphetamine abuse",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1039/d0cb00165a",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "The Adverse Effects of Prenatal METH Exposure on the Offspring: A Review",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3389/fphar.2021.715176",
-   "kept": 1,
-   "thrown": []
   },
   {
    "title": "Methamphetamine",
    "read": "page",
    "kind": "official",
    "at": "https://www.talktofrank.com/drug/methamphetamine",
-   "kept": 1,
+   "kept": 3,
    "thrown": []
   },
   {
@@ -545,49 +524,147 @@
    "read": "page",
    "kind": "official",
    "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d0905e2c-a02f-ec4f-59a3-6f7ad0acbbf6",
-   "kept": 1,
-   "thrown": []
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Misuse and abuse of methamphetamine can result in overdose and death, and this risk is increased with higher doses or unapproved methods of administration, such as snorting or injection.",
+     "quote": "Misuse and abuse of CNS stimulants, including Methamphetamine, can result in overdose and death, and this risk is increased with higher doses or unapproved methods of administration, such as snorting ",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "finding",
+     "text": "Methamphetamine has a high potential for abuse and misuse, which can lead to the development of a substance use disorder, including addiction.",
+     "quote": "Methamphetamine has a high potential for abuse and misuse, which can lead to the development of a substance use disorder, including addiction.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "The effect of coadministration with other substances on methamphetamine safety is not fully known.",
+     "quote": "The coadministration with cytochrome P450 2D6 (CYP2D6) inhibitors may also increase the risk with increased exposure to methamphetamine.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "Not all possible effects of methamphetamine misuse are listed.",
+     "quote": "Misuse and abuse of methamphetamine may cause increased heart rate, respiratory rate, or blood pressure; sweating; dilated pupils; hyperactivity; restlessness; insomnia; decreased appetite; loss of co",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   }
  ],
  "plan": {
   "short": [
-   "F4",
-   "F3",
-   "F1"
+   "F5",
+   "F6"
   ],
   "direct": "No",
   "but": [
-   "L2"
+   "F8"
   ],
   "how": [
    [
+    "F5",
+    "F6",
+    "F7"
+   ],
+   [
+    "F8",
+    "F9"
+   ],
+   [
+    "F3",
     "F4"
-   ],
-   [
-    "F3"
-   ],
-   [
-    "DA",
-    "F1"
    ]
   ],
-  "unanswered": "risk for other adulterants"
+  "unanswered": "Specific safety thresholds or which adulterants might be less harmful"
  },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how1",
+   "text": "FRANK says alcohol's depressant effects and meth's stimulant effects interact unpredictably, which can raise the risk of harm or death. Some impurities can also be added by mistake during manufacturing.",
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "frank_methamphetamine",
+     "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
+     "quote": "Mixing methamphetamine with alcohol can have serious consequences – as the stimulant effects of methamphetamine and the depressant effects of alcohol interact unpredictably, which can increase the risk of harm or even death.",
+     "sha": "910aa7002e05b72a"
+    },
+    {
+     "label": "F6",
+     "ref": "frank_methamphetamine",
+     "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
+     "quote": "Dangerous combinations: + New Synthetic opioids; + Heroin",
+     "sha": "910aa7002e05b72a"
+    },
+    {
+     "label": "F7",
+     "ref": "frank_methamphetamine",
+     "where": "Mixing methamphetamine with other drugs / What is methamphetamine cut with?",
+     "quote": "Some impurities can be added by mistake, as impurities can be formed during the manufacturing process for methamphetamine.",
+     "sha": "1a4abcba7d92c641"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 8 words of the short answer (“can raise the risk of harm or death”): each line of How adds something the short answer does not already say"
+  },
+  {
+   "try": 1,
+   "part": "how2",
+   "text": "The FDA label says misuse can cause overdose and death, with higher risk at higher doses or when snorted or injected. Anxiety, psychosis, hostility, aggression, and suicidal or homicidal thoughts have been seen with misuse.",
+   "rests_on": [
+    {
+     "label": "F8",
+     "ref": "label_methamphetamine-hydrochloride",
+     "where": "Warnings and precautions",
+     "quote": "Misuse and abuse of CNS stimulants, including methamphetamine, can result in overdose and death [see Overdosage ( 10 )], and this risk is increased with higher doses or unapproved methods of administration, such as snorting or injection.",
+     "sha": "ede44e9c4a940a83"
+    },
+    {
+     "label": "F9",
+     "ref": "label_methamphetamine-hydrochloride",
+     "where": "Drug abuse and dependence",
+     "quote": "Anxiety, psychosis, hostility, aggression, and suicidal or homicidal ideation have also been observed with CNS stimulants abuse and/or misuse.",
+     "sha": "a3cf90e0af445e7a"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: words that are not person-first (“misuse”)"
+  },
+  {
+   "try": 2,
+   "part": "how1",
+   "text": "Some impurities can be added to methamphetamine by mistake, because they form during its manufacture. So what is in a given supply can differ from what the user expects.",
+   "rests_on": [
+    {
+     "label": "F7",
+     "ref": "frank_methamphetamine",
+     "where": "Mixing methamphetamine with other drugs / What is methamphetamine cut with?",
+     "quote": "Some impurities can be added by mistake, as impurities can be formed during the manufacturing process for methamphetamine.",
+     "sha": "1a4abcba7d92c641"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: words that are not person-first (“user”)"
+  }
+ ],
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.6608,
-   "but": 0.9865,
-   "how2": 0.8983,
-   "how3": 0.9784
+   "short": 0.3873,
+   "but": 0.0176,
+   "how2": 0.786,
+   "how3": 0.87
   },
   "scores_quotes_alone": {
-   "short": 0.7295,
-   "but": 0.9585,
-   "how2": 0.8406,
-   "how3": 0.9395
+   "short": 0.4086,
+   "but": 0.0186,
+   "how2": 0.5965,
+   "how3": 0.5956
   }
  },
  "tries": [
@@ -597,104 +674,61 @@
    "parts": [
     {
      "part": "short",
-     "text": "No. Mixing methamphetamine with other drugs can cause serious harm or death. Serotonin syndrome, a life-threatening reaction, may occur with some combinations.",
+     "text": "No. The sources speak of methamphetamine taken together with other drugs, not meth secretly mixed with something. Mixing it with alcohol can raise the risk of harm or death, and heroin and new synthetic opioids are listed as dangerous combinations.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "label_methamphetamine-hydrochloride",
-       "where": "Warnings and precautions",
-       "quote": "Serotonin syndrome, a potentially life-threatening reaction, may occur when amphetamines are used in combination with other drugs that affect the serotonergic neurotransmitter systems",
-       "sha": "7dc7b2b59a688173"
-      },
-      {
-       "label": "F3",
+       "label": "F5",
        "ref": "frank_methamphetamine",
        "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
        "quote": "Mixing methamphetamine with alcohol can have serious consequences – as the stimulant effects of methamphetamine and the depressant effects of alcohol interact unpredictably, which can increase the risk of harm or even death.",
        "sha": "910aa7002e05b72a"
       },
       {
-       "label": "F1",
-       "ref": "ramli_2025",
-       "where": "Abstract",
-       "quote": "The extent of its toxicity depends on numerous pharmacological factors, including route of administration, dose, genetic polymorphism related to drug metabolism and polysubstance abuse.",
-       "sha": "6bcbd2764ac3c987"
+       "label": "F6",
+       "ref": "frank_methamphetamine",
+       "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
+       "quote": "Dangerous combinations: + New Synthetic opioids; + Heroin",
+       "sha": "910aa7002e05b72a"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "the checker gave no clear verdict"
+     "ok": true
     },
     {
      "part": "but",
-     "text": "Current studies on prenatal exposure are mainly based on animal models, so long-term human effects are not fully known.",
+     "text": "The warning about overdose and death is tied to higher doses and to snorting or injection.",
      "rests_on": [
       {
-       "label": "L2",
-       "ref": "li_2021",
-       "where": "Conclusion",
-       "quote": "Long-term studies are needed to investigate the adverse effects and mechanisms underlying the effects of METH exposure during pregnancy as current studies are mainly on animal models.",
-       "sha": "2ccf2d7ce0213dc2"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "the checker gave no clear verdict"
-    },
-    {
-     "part": "how1",
-     "text": "Serotonin syndrome, a potentially life-threatening reaction, may occur when amphetamines are used with other drugs that affect serotonin systems.",
-     "rests_on": [
-      {
-       "label": "F4",
+       "label": "F8",
        "ref": "label_methamphetamine-hydrochloride",
        "where": "Warnings and precautions",
-       "quote": "Serotonin syndrome, a potentially life-threatening reaction, may occur when amphetamines are used in combination with other drugs that affect the serotonergic neurotransmitter systems",
-       "sha": "7dc7b2b59a688173"
+       "quote": "Misuse and abuse of CNS stimulants, including methamphetamine, can result in overdose and death [see Overdosage ( 10 )], and this risk is increased with higher doses or unapproved methods of administration, such as snorting or injection.",
+       "sha": "ede44e9c4a940a83"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "the checker gave no clear verdict"
-    },
-    {
-     "part": "how2",
-     "text": "Mixing methamphetamine with alcohol can have serious consequences because their effects interact unpredictably, increasing the risk of harm or death.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "frank_methamphetamine",
-       "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
-       "quote": "Mixing methamphetamine with alcohol can have serious consequences – as the stimulant effects of methamphetamine and the depressant effects of alcohol interact unpredictably, which can increase the risk of harm or even death.",
-       "sha": "910aa7002e05b72a"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "the checker gave no clear verdict"
+     "said": "it is about something else than the short answer"
     },
     {
      "part": "how3",
-     "text": "The extent of methamphetamine toxicity depends on factors like dose and polysubstance use, which can change how harmful it is.",
+     "text": "In people who use methamphetamine, a 2024 review reports that it can cause life-threatening overheating and heart rhythm problems, and symptoms that mimic schizophrenia. Long-term use is linked to dental problems, heart disease, stroke, and sexually transmitted infections.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "ramli_2025",
-       "where": "Abstract",
-       "quote": "This review revisits the pharmacological profiles of methamphetamine and its effects on the brai",
-       "sha": "6bcbd2764ac3c987"
+       "label": "F3",
+       "ref": "yates_2024",
+       "where": "Introduction",
+       "quote": "METH can cause life-threatening hyperthermia and heart arrythmias,, and it can produce symptoms that mimic schizophrenia.",
+       "sha": "46391daaf02f7a87"
       },
       {
-       "label": "F1",
-       "ref": "ramli_2025",
-       "where": "Abstract",
-       "quote": "The extent of its toxicity depends on numerous pharmacological factors, including route of administration, dose, genetic polymorphism related to drug metabolism and polysubstance abuse.",
-       "sha": "6bcbd2764ac3c987"
+       "label": "F4",
+       "ref": "yates_2024",
+       "where": "Introduction",
+       "quote": "Long-term METH use can negatively impact one’s health, as individuals that use METH are at risk for dental problems (“meth mouth”), heart disease, stroke, and contraction of a sexually transmitted infection (STI).",
+       "sha": "46391daaf02f7a87"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "the checker gave no clear verdict"
+     "ok": true
     }
    ]
   },
@@ -704,236 +738,86 @@
    "parts": [
     {
      "part": "short",
-     "text": "No. Mixing methamphetamine with other drugs can cause serious harm or death. Serotonin syndrome, a life-threatening reaction, may occur with some combinations.",
+     "text": "No. Mixing methamphetamine with alcohol can have serious consequences, because its stimulant effects and alcohol's depressant effects interact unpredictably and can raise the risk of harm or death. New synthetic opioids and heroin are listed as dangerous combinations with methamphetamine.",
      "rests_on": [
       {
-       "label": "F3",
+       "label": "F5",
        "ref": "frank_methamphetamine",
        "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
        "quote": "Mixing methamphetamine with alcohol can have serious consequences – as the stimulant effects of methamphetamine and the depressant effects of alcohol interact unpredictably, which can increase the risk of harm or even death.",
        "sha": "910aa7002e05b72a"
       },
       {
-       "label": "F4",
-       "ref": "label_methamphetamine-hydrochloride",
-       "where": "Warnings and precautions",
-       "quote": "Serotonin syndrome, a potentially life-threatening reaction, may occur when amphetamines are used in combination with other drugs that affect the serotonergic neurotransmitter systems",
-       "sha": "7dc7b2b59a688173"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages specify serious harm or death risk for mixing methamphetamine with alcohol; they do not state that mixing it with other drugs generally can cause those outcomes. The FDA passage also says serotonin syndrome is “potentially” lif"
-    },
-    {
-     "part": "but",
-     "text": "Current studies on methamphetamine effects are mainly based on animal models, so human results are not fully known.",
-     "rests_on": [
-      {
-       "label": "L2",
-       "ref": "li_2021",
-       "where": "Conclusion",
-       "quote": "Long-term studies are needed to investigate the adverse effects and mechanisms underlying the effects of METH exposure during pregnancy as current studies are mainly on animal models.",
-       "sha": "2ccf2d7ce0213dc2"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The review concerns prenatal methamphetamine exposure and its effects on offspring; it does not say that studies of methamphetamine effects generally are mainly animal-based or that human results generally are not fully known."
-    },
-    {
-     "part": "how1",
-     "text": "Serotonin syndrome, a potentially life-threatening reaction, may occur when amphetamines are used with other drugs that affect serotonin systems.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "label_methamphetamine-hydrochloride",
-       "where": "Warnings and precautions",
-       "quote": "Serotonin syndrome, a potentially life-threatening reaction, may occur when amphetamines are used in combination with other drugs that affect the serotonergic neurotransmitter systems",
-       "sha": "7dc7b2b59a688173"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "Mixing methamphetamine with alcohol can have serious consequences because their effects interact unpredictably, increasing the risk of harm or death.",
-     "rests_on": [
-      {
-       "label": "F3",
+       "label": "F6",
        "ref": "frank_methamphetamine",
        "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
-       "quote": "Mixing methamphetamine with alcohol can have serious consequences – as the stimulant effects of methamphetamine and the depressant effects of alcohol interact unpredictably, which can increase the risk of harm or even death.",
+       "quote": "Dangerous combinations: + New Synthetic opioids; + Heroin",
        "sha": "910aa7002e05b72a"
       }
      ],
      "ok": true
     },
     {
-     "part": "how3",
-     "text": "The extent of methamphetamine toxicity depends on factors like dose and polysubstance use.",
+     "part": "but",
+     "text": "The overdose warning is tied to higher doses and to snorting or injection, so it does not show how taking methamphetamine with other substances changes that risk.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "ramli_2025",
-       "where": "Abstract",
-       "quote": "This review revisits the pharmacological profiles of methamphetamine and its effects on the brai",
-       "sha": "6bcbd2764ac3c987"
-      },
-      {
-       "label": "F1",
-       "ref": "ramli_2025",
-       "where": "Abstract",
-       "quote": "The extent of its toxicity depends on numerous pharmacological factors, including route of administration, dose, genetic polymorphism related to drug metabolism and polysubstance abuse.",
-       "sha": "6bcbd2764ac3c987"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says toxicity depends on factors including polysubstance abuse, not polysubstance use generally."
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "No. Mixing methamphetamine with alcohol can increase the risk of harm or death. Serotonin syndrome, a potentially life-threatening reaction, may occur with other drugs.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "frank_methamphetamine",
-       "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
-       "quote": "Mixing methamphetamine with alcohol can have serious consequences – as the stimulant effects of methamphetamine and the depressant effects of alcohol interact unpredictably, which can increase the risk of harm or even death.",
-       "sha": "910aa7002e05b72a"
-      },
-      {
-       "label": "F4",
+       "label": "F8",
        "ref": "label_methamphetamine-hydrochloride",
        "where": "Warnings and precautions",
-       "quote": "Serotonin syndrome, a potentially life-threatening reaction, may occur when amphetamines are used in combination with other drugs that affect the serotonergic neurotransmitter systems",
-       "sha": "7dc7b2b59a688173"
+       "quote": "Misuse and abuse of CNS stimulants, including methamphetamine, can result in overdose and death [see Overdosage ( 10 )], and this risk is increased with higher doses or unapproved methods of administration, such as snorting or injection.",
+       "sha": "ede44e9c4a940a83"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "the checker gave no clear verdict"
-    },
-    {
-     "part": "but",
-     "text": "Current studies on prenatal methamphetamine exposure are mainly based on animal models.",
-     "rests_on": [
-      {
-       "label": "L2",
-       "ref": "li_2021",
-       "where": "Conclusion",
-       "quote": "Long-term studies are needed to investigate the adverse effects and mechanisms underlying the effects of METH exposure during pregnancy as current studies are mainly on animal models.",
-       "sha": "2ccf2d7ce0213dc2"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "the checker gave no clear verdict"
+     "said": "it is about something else than the short answer (Sentence 2 concerns the FDA warning about overdose risk from higher doses and certain administration methods, not the combination risks described in sentence 1.)"
     },
     {
      "part": "how2",
-     "text": "Mixing methamphetamine with alcohol can have serious consequences because their effects interact unpredictably, increasing the risk of harm or death.",
+     "text": "Overdose and death are described as more likely with higher doses and with snorting or injection. Anxiety, psychosis, hostility, aggression, and suicidal or homicidal thoughts have been observed with methamphetamine.",
      "rests_on": [
       {
-       "label": "F3",
-       "ref": "frank_methamphetamine",
-       "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
-       "quote": "Mixing methamphetamine with alcohol can have serious consequences – as the stimulant effects of methamphetamine and the depressant effects of alcohol interact unpredictably, which can increase the risk of harm or even death.",
-       "sha": "910aa7002e05b72a"
+       "label": "F8",
+       "ref": "label_methamphetamine-hydrochloride",
+       "where": "Warnings and precautions",
+       "quote": "Misuse and abuse of CNS stimulants, including methamphetamine, can result in overdose and death [see Overdosage ( 10 )], and this risk is increased with higher doses or unapproved methods of administration, such as snorting or injection.",
+       "sha": "ede44e9c4a940a83"
+      },
+      {
+       "label": "F9",
+       "ref": "label_methamphetamine-hydrochloride",
+       "where": "Drug abuse and dependence",
+       "quote": "Anxiety, psychosis, hostility, aggression, and suicidal or homicidal ideation have also been observed with CNS stimulants abuse and/or misuse.",
+       "sha": "a3cf90e0af445e7a"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "the checker gave no clear verdict"
+     "ok": true
     },
     {
      "part": "how3",
-     "text": "The extent of methamphetamine toxicity depends on numerous pharmacological factors, including polysubstance use.",
+     "text": "Methamphetamine can cause life-threatening overheating and heart rhythm problems, and it can produce symptoms that mimic schizophrenia. Long-term use is linked to dental problems, heart disease, stroke, and sexually transmitted infections.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "ramli_2025",
-       "where": "Abstract",
-       "quote": "This review revisits the pharmacological profiles of methamphetamine and its effects on the brai",
-       "sha": "6bcbd2764ac3c987"
+       "label": "F3",
+       "ref": "yates_2024",
+       "where": "Introduction",
+       "quote": "METH can cause life-threatening hyperthermia and heart arrythmias,, and it can produce symptoms that mimic schizophrenia.",
+       "sha": "46391daaf02f7a87"
       },
       {
-       "label": "F1",
-       "ref": "ramli_2025",
-       "where": "Abstract",
-       "quote": "The extent of its toxicity depends on numerous pharmacological factors, including route of administration, dose, genetic polymorphism related to drug metabolism and polysubstance abuse.",
-       "sha": "6bcbd2764ac3c987"
+       "label": "F4",
+       "ref": "yates_2024",
+       "where": "Introduction",
+       "quote": "Long-term METH use can negatively impact one’s health, as individuals that use METH are at risk for dental problems (“meth mouth”), heart disease, stroke, and contraction of a sexually transmitted infection (STI).",
+       "sha": "46391daaf02f7a87"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "the checker gave no clear verdict"
+     "said": "The cited claims come from a review introduction, which the editor’s note says is background, not a finding."
     }
    ]
-  }
- ],
- "dropped": [
-  {
-   "try": 3,
-   "part": "how1",
-   "text": "Serotonin syndrome, a potentially life-threatening reaction, may occur when amphetamines are used in combination with other drugs that affect serotonergic systems.",
-   "rests_on": [
-    {
-     "label": "F4",
-     "ref": "label_methamphetamine-hydrochloride",
-     "where": "Warnings and precautions",
-     "quote": "Serotonin syndrome, a potentially life-threatening reaction, may occur when amphetamines are used in combination with other drugs that affect the serotonergic neurotransmitter systems",
-     "sha": "7dc7b2b59a688173"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it copies 20 words of its source in a row (“serotonin syndrome a potentially life threatening reaction may …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
-  },
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "Mixing methamphetamine with alcohol can have serious consequences because their effects interact unpredictably, increasing the risk of harm or death.",
-   "rests_on": [
-    {
-     "label": "F3",
-     "ref": "frank_methamphetamine",
-     "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
-     "quote": "Mixing methamphetamine with alcohol can have serious consequences – as the stimulant effects of methamphetamine and the depressant effects of alcohol interact unpredictably, which can increase the risk of harm or even death.",
-     "sha": "910aa7002e05b72a"
-    }
-   ],
-   "by": "the second reader",
-   "said": "the checker gave no clear verdict"
-  },
-  {
-   "try": 3,
-   "part": "how3",
-   "text": "The extent of methamphetamine toxicity depends on numerous pharmacological factors, including polysubstance use.",
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "ramli_2025",
-     "where": "Abstract",
-     "quote": "This review revisits the pharmacological profiles of methamphetamine and its effects on the brai",
-     "sha": "6bcbd2764ac3c987"
-    },
-    {
-     "label": "F1",
-     "ref": "ramli_2025",
-     "where": "Abstract",
-     "quote": "The extent of its toxicity depends on numerous pharmacological factors, including route of administration, dose, genetic polymorphism related to drug metabolism and polysubstance abuse.",
-     "sha": "6bcbd2764ac3c987"
-    }
-   ],
-   "by": "the second reader",
-   "said": "the checker gave no clear verdict"
   }
  ],
  "place": {
