@@ -9,3 +9,15 @@
 **cl_can_driving_skills** (new, not a patch): Hartman & Huestis 2013 (7 anchors), narrative review, every figure second-hand. Patching cl_mix_cannabis_driving_alone would have turned the crash-risk answer into a skills answer. The review's epidemiology (about 2-fold crash risk, citing the 1.92 and 2.66 meta-analyses) is older than the re-analysis already in that answer, which revised these downwards. No patch file was written.
 
 No automatic filter stopped any step.
+
+## Fix pass after checker 966 (2026-12-06)
+
+All corrected anchors were followed through the statements, plain texts, magnitudes, lines and cards. Wording changes: plain text of cl_psy_crime ("less likely", no size word); cl_psy_partner_violence plain marks the opposite earlier study as described in the paper; cl_can_driving_skills separates closed course (lane weaving rose after THC) from highway (rose with dose), says no appraisal is described, and says "low to moderate" doses on roads. Removed cards replaced: psilocybin page, cl_psy_crime (other illegal drugs and theft or violence); lsd and psilocybin pages, cl_psy_partner_violence (link held after allowing for alcohol problems).
+
+Restored (unchecked; whole-page re-check wanted):
+- cl_psy_crime: p. 39, outcome definitions (theft over $50, assault meant to seriously hurt, selling); p. 46, Funding.
+- cl_psy_partner_violence: pp. 605–606, the other limits (arrest only, use measured before release, mixed hallucinogens, one institution); p. 606, Funding.
+- cl_lsd_alcoholism: p. 995, Data analysis (random effects, lost to follow-up counted as not improved); pp. 995–996, the six trials named with their years and Table 1 locations (the packet lacked Pahnke 1970, which the page names); p. 997, Figure 2 (editors' reading of the rendered figure); p. 1000, first follow-up 1 to 12 months.
+- cl_can_driving_skills: p. 490, first paragraph (design, setting, equipment as causes of inconsistency; the packet began mid-sentence).
+
+Disagreements: none.
