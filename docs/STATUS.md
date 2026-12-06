@@ -1,10 +1,22 @@
 # Project status and work queue
 
-Updated 2026-12-06 (site 2.36.13, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
+Updated 2026-12-06 (site 2.36.14, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
 page states the same in public terms. The project's history is in the GitHub repository vasilissampalis/pharmakon (METHODS §11).
 
 ## Where things stand
 
+- **6 December 2026, 21:36 to about 23:30 (Athens), published: site 2.36.14, lean-pipeline batch w01 (his WTF list, batch 1), 16 new myth
+  answers and 3 answers revised.** New: psychedelics and crime (`cl_psy_crime`), psychedelics and partner violence (`cl_psy_partner_violence`),
+  LSD for alcoholism (`cl_lsd_alcoholism`), weed and driving skills (`cl_can_driving_skills`), couples who smoke weed (`cl_can_couples_violence`),
+  which drugs make people aggressive (`cl_gen_drugs_aggression`), weed or alcohol and brain structure (`cl_can_vs_alc_brain`), years of cocaine
+  use without losing control (`cl_coc_controlled_use`), getting over cocaine addiction without treatment (`cl_coc_recovery_without_treatment`),
+  stopping drug use by the thirties (`cl_gen_stop_by_thirties`), ecstasy deaths and ecstasy alone (`cl_mdma_deaths_alone`), deaths inside
+  supervised injection sites (`cl_opi_sis_deaths_inside`), stopping opioid painkillers and overdose (`cl_opi_stopping_painkillers_overdose`),
+  medical cannabis and border crime (`cl_can_border_crime`), cannabis decriminalisation and teens (`cl_can_decrim_teens`), legal weed and police
+  clearance rates (`cl_can_legal_police_clearance`). Revised: `cl_can_brain_size` (Thayer 2017), `cl_opi_controlled_use` (Zinberg & Jacobson
+  1976), `cl_nic_quitting_mental_health` (Parrott 1999; Taylor 2014's depression subgroup figures as corrected, BMJ g2216). Checkers (Sonnet)
+  corrected 42 of 144 anchors (1 not-found, restored at its page); the whole-page re-check 2 of 25; the editor's sample (3 of 19) stood.
+  Waiting on him: Hansen, Miller & Weber 2020 (his file holds Makin 2019, used for that myth). Tokens per answer: about 163,000.
 - **6 December 2026, 19:05 to about 21:00 (Athens), published: site 2.36.13, lean-pipeline batch s06 (Start here, batch 6: the last of
   Start here), 9 new myth answers and 5 answers revised.** New: does quitting smoking make you more anxious (`cl_nic_quitting_mental_health`:
   people who quit improved more, observational); what caffeine withdrawal is like (`cl_caf_withdrawal_what_like`); does caffeine sober you
