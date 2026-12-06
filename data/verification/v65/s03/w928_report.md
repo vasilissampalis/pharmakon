@@ -15,6 +15,6 @@ Saleemi does measure stated intent after a result: 26% against 46%, RR 0.56, 168
 - The abstract and the conclusion ("decreases intent", p. 1059; "alter their behavioral intentions", p. 1060) go further than one intention question can carry. That wording is not adopted.
 
 ## Not used
-Murphy 2021 and Palamar 2020 are not in his folder (per task).
+Murphy 2021 and Palamar 2020 are not in his folder.
 
 No filter stopped a step. No patches.
