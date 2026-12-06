@@ -15,43 +15,252 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-30",
+  "on": "2026-12-06",
   "models": {
-   "reader": "groq:openai/gpt-oss-20b",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "gemini:gemini-3.5-flash-lite",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.1-flash-lite",
-   "team": "team Z",
-   "reader_2": "gemini:gemini-3.1-flash-lite",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "also1_else": "gemini:gemma-4-31b-it",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "reader": "gemini:gemini-3.1-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemini-3.5-flash-lite"
   },
-  "run": "46495434650",
-  "read_by": {
-   "gpt-oss-20b": 3,
-   "gemini-3.1-flash-lite": 3
-  },
-  "read_seconds": 90,
+  "run": "47665473732",
+  "read_seconds": 36,
   "from": {
-   "papers": 0,
+   "papers": 2,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 90
+  "seconds": 167
  },
  "status": "none",
- "why": "no source that can be read gave a finding for this question",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-20b read from there",
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "reader": "gemini-3.5-flash-lite could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
+  "read": "4 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "rules": "broken at try 2: short: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself; how2: its source says “subjective effects”: that is what people perceived or said of themselves, not what was measured. Keep the word (“perceived”), or say that people said so",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.48, but 0.26, how1 0.94, how2 0.68",
+  "check": "short: NOT accepted: it does not answer the question itself; but: NOT accepted: The passage states LSA is unpredictable but does not explicitly say the experience can vary widely.; how1: accepted; how2: NOT accepted: The passage does not mention that people perceived the compounds as causing the effects."
  },
- "sources": [],
+ "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "castro_2025",
+    "type": "article-journal",
+    "title": "Lysergic acid amide (LSA), an LSD analog: Systematic review of pharmacological effects, adverse outcomes, and therapeutic potentials",
+    "author": [
+     {
+      "family": "Castro",
+      "given": "Paula S. C. C."
+     },
+     {
+      "family": "Leopoldo",
+      "given": "Kae"
+     },
+     {
+      "family": "Pedro",
+      "given": "Maria Olivia Pozzolo"
+     },
+     {
+      "family": "Takitane",
+      "given": "Juliana"
+     },
+     {
+      "family": "Bombana",
+      "given": "Henrique Silva"
+     },
+     {
+      "family": "Negrão",
+      "given": "André Brooking"
+     },
+     {
+      "family": "Scholz",
+      "given": "Jaqueline R."
+     },
+     {
+      "family": "Castaldelli-Maia",
+      "given": "João Maurício"
+     }
+    ],
+    "container-title": "Pharmacy",
+    "issued": {
+     "date-parts": [
+      [
+       2025
+      ]
+     ]
+    },
+    "DOI": "10.3390/pharmacy13040098",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-06",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-06"
+     }
+    },
+    "volume": "13",
+    "issue": "4",
+    "number": "98",
+    "PMCID": "PMC12286086"
+   },
+   "doi": "10.3390/pharmacy13040098",
+   "pmcid": "PMC12286086",
+   "title": "Lysergic Acid Amide (LSA), an LSD Analog: Systematic Review of Pharmacological Effects, Adverse Outcomes, and Therapeutic Potentials",
+   "year": 2025,
+   "journal": "Pharmacy (Basel, Switzerland)",
+   "kind": "review",
+   "people": false,
+   "near": 0.603,
+   "money": [
+    "The authors declare no conflicts of interest.",
+    "This research was funded by Fundação de Amparo à Pesquisa do Estado de São Paulo (FAPESP), grant number 2023/07651-9 (PI: Castaldelli-Maia)."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "A systematic review was conducted across PubMed, Google Scholar, and Web of Science up to December 2023, using keywords such as “ergine,” “lysergic acid amide,” and “legal high.”",
+    "text": "a systematic review of scientific literature on LSA"
+   },
+   "findings": [
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Reported effects include euphoria, hallucinations, nausea, and anxiety. Severe adverse outcomes, such as psychosis, hypertension, and hospitalization, have also been documented.",
+     "text": "Reported effects of LSA include euphoria, hallucinations, nausea, and anxiety, with severe outcomes including psychosis, hypertension, and hospitalization.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 16,
+     "where": "3. Results › 3.2. Patient Sample and Intoxication Effects",
+     "quote": "The most reported symptoms included cardiovascular issues (e.g., tachycardia, hypertension), gastrointestinal complaints (e.g., nausea, vomiting, abdominal pain), and psychological disturbances (e.g., paranoid thoughts, hallucinations).",
+     "text": "The most reported symptoms include cardiovascular issues like tachycardia and hypertension, gastrointestinal complaints like nausea, vomiting, and abdominal pain, and psychological disturbances like paranoid thoughts and hallucinations.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 15,
+     "where": "3. Results › 3.1. Sources and Concentrations of LSA",
+     "quote": "Unlike LSD, whose dose–response curve is well established, LSA remains unpredictable, posing challenges for any potential therapeutic application.",
+     "text": "Unlike LSD, the effects of LSA remain unpredictable.",
+     "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 15,
+     "where": "3. Results › 3.1. Sources and Concentrations of LSA",
+     "quote": "These findings underscore the lack of standardization in LSA preparations, complicating both recreational use and clinical investigation.",
+     "text": "The lack of standardization in LSA preparations complicates both recreational use and clinical investigation.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
+   "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "graziano_2017",
+    "type": "article-journal",
+    "title": "Herbal highs: Review on psychoactive effects and neuropharmacology",
+    "author": [
+     {
+      "family": "Graziano",
+      "given": "Silvia"
+     },
+     {
+      "family": "Orsolini",
+      "given": "Laura"
+     },
+     {
+      "family": "Rotolo",
+      "given": "Maria Concetta"
+     },
+     {
+      "family": "Tittarelli",
+      "given": "Roberta"
+     },
+     {
+      "family": "Schifano",
+      "given": "Fabrizio"
+     },
+     {
+      "family": "Pichini",
+      "given": "Simona"
+     }
+    ],
+    "container-title": "Current Neuropharmacology",
+    "issued": {
+     "date-parts": [
+      [
+       2017
+      ]
+     ]
+    },
+    "DOI": "10.2174/1570159x14666161031144427",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-06",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-06"
+     }
+    },
+    "volume": "15",
+    "issue": "5",
+    "PMCID": "PMC5771051"
+   },
+   "doi": "10.2174/1570159x14666161031144427",
+   "pmcid": "PMC5771051",
+   "title": "Herbal Highs: Review on Psychoactive Effects and Neuropharmacology",
+   "year": 2017,
+   "journal": "Current neuropharmacology",
+   "kind": "review",
+   "people": true,
+   "near": 0.418,
+   "money": [
+    "ACKNOWLEDGEMENTSThe authors would like to thank Manuela Pellegrini and Emilia Marchei for their assistance during the preparation of the manuscript."
+   ],
+   "design": {
+    "passage": 2,
+    "where": "Abstract",
+    "quote": "We reviewed psychoactive effects and neuropharmacology of the most used “herbal highs” with characterized active principles, with studies reporting mechanisms of action, pharmacological and subjective effects, eventual secondary effects including intoxications and/or fatalities",
+    "text": "A review of the psychoactive effects and neuropharmacology of various herbal highs."
+   },
+   "findings": [
+    {
+     "passage": 24,
+     "where": "RESULTS › Argyreia nervosa, Ipomea violacea and Rivea corymbosa: The Plants with Hallucinogenic Seeds",
+     "quote": "The principal psychoactive alkaloids identified in the seeds are ergine (lysergamide, lysergic acid amide, LSA) and isoergine, compounds able to induce psychoactive effects like those from lysergic acid diethylammide (LSD), but with fewer intensity.",
+     "text": "The seeds contain psychoactive alkaloids called ergine and isoergine that cause psychoactive effects similar to LSD, but with less intensity.",
+     "id": "F4",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "B"
+  }
+ ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "duration",
  "wanted": [],
  "person": null,
  "history": [
@@ -62,6 +271,14 @@
    "why": "no draft passed: not accepted at try 1: a second reader did not accept but (it is about something else than the short answer). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-30",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -70,7 +287,7 @@
    "read": "full",
    "kind": "review",
    "at": "10.3390/pharmacy13040098",
-   "kept": 0,
+   "kept": 3,
    "thrown": []
   },
   {
@@ -78,54 +295,340 @@
    "read": "full",
    "kind": "review",
    "at": "10.2174/1570159x14666161031144427",
-   "kept": 0,
+   "kept": 1,
    "thrown": []
+  }
+ ],
+ "plan": {
+  "short": [
+   "F4",
+   "F1"
+  ],
+  "direct": "",
+  "but": [
+   "F3"
+  ],
+  "how": [
+   [
+    "DA",
+    "F1"
+   ],
+   [
+    "DB",
+    "F4"
+   ]
+  ],
+  "unanswered": "duration"
+ },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how2",
+   "text": "Seeds contain alkaloids called ergine and isoergine that cause psychoactive effects like LSD, but with fewer intensity.",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "graziano_2017",
+     "where": "Abstract",
+     "quote": "We reviewed psychoactive effects and neuropharmacology of the most used “herbal highs” with characterized active principles, with studies reporting mechanisms of action, pharmacological and subjective effects, eventual secondary effects including intoxications and/or fatalities",
+     "sha": "df58c20c86ddc773"
+    },
+    {
+     "label": "F4",
+     "ref": "graziano_2017",
+     "where": "RESULTS › Argyreia nervosa, Ipomea violacea and Rivea corymbosa: The Plants with Hallucinogenic Seeds",
+     "quote": "The principal psychoactive alkaloids identified in the seeds are ergine (lysergamide, lysergic acid amide, LSA) and isoergine, compounds able to induce psychoactive effects like those from lysergic acid diethylammide (LSD), but with fewer intensity.",
+     "sha": "edd6a8f9307ecaca"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: its source says “subjective effects”: that is what people perceived or said of themselves, not what was measured. Keep the word (“perceived”), or say that people said so"
   },
   {
-   "title": "Psychoactive Substances of Natural Origin: Toxicological Aspects, Therapeutic Properties and Analysis in Biological Samples",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3390/molecules26051397",
-   "kept": 0,
-   "thrown": [
+   "try": 3,
+   "part": "how2",
+   "text": "Seeds contain ergine and isoergine, which people perceived as causing effects like LSD but with less intensity.",
+   "rests_on": [
     {
-     "kind": "text",
-     "text": "Review of toxicological aspects and traditional uses of twelve plant specimens",
-     "quote": "The consumption of new psychoactive substances (NPSs) has been increasing, and this problem affects several countries worldwide.",
-     "why": "the sentence is not carried by its quote and passage"
+     "label": "DB",
+     "ref": "graziano_2017",
+     "where": "Abstract",
+     "quote": "We reviewed psychoactive effects and neuropharmacology of the most used “herbal highs” with characterized active principles, with studies reporting mechanisms of action, pharmacological and subjective effects, eventual secondary effects including intoxications and/or fatalities",
+     "sha": "df58c20c86ddc773"
+    },
+    {
+     "label": "F4",
+     "ref": "graziano_2017",
+     "where": "RESULTS › Argyreia nervosa, Ipomea violacea and Rivea corymbosa: The Plants with Hallucinogenic Seeds",
+     "quote": "The principal psychoactive alkaloids identified in the seeds are ergine (lysergamide, lysergic acid amide, LSA) and isoergine, compounds able to induce psychoactive effects like those from lysergic acid diethylammide (LSD), but with fewer intensity.",
+     "sha": "edd6a8f9307ecaca"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage does not mention that people perceived the compounds as causing the effects."
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.478,
+   "but": 0.2559,
+   "how1": 0.9408,
+   "how2": 0.6833
+  },
+  "scores_quotes_alone": {
+   "short": 0.4606,
+   "but": 0.2917,
+   "how1": 0.8175,
+   "how2": 0.5388
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "LSA causes feelings similar to LSD but with less intensity. People report euphoria, hallucinations, nausea, and anxiety.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "graziano_2017",
+       "where": "RESULTS › Argyreia nervosa, Ipomea violacea and Rivea corymbosa: The Plants with Hallucinogenic Seeds",
+       "quote": "The principal psychoactive alkaloids identified in the seeds are ergine (lysergamide, lysergic acid amide, LSA) and isoergine, compounds able to induce psychoactive effects like those from lysergic acid diethylammide (LSD), but with fewer intensity.",
+       "sha": "edd6a8f9307ecaca"
+      },
+      {
+       "label": "F1",
+       "ref": "castro_2025",
+       "where": "Abstract",
+       "quote": "Reported effects include euphoria, hallucinations, nausea, and anxiety. Severe adverse outcomes, such as psychosis, hypertension, and hospitalization, have also been documented.",
+       "sha": "092098331ffb11e1"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "the checker gave no clear verdict"
+    },
+    {
+     "part": "but",
+     "text": "Unlike LSD, LSA effects remain unpredictable, making it hard to know exactly how long they last or how strong they will be.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "castro_2025",
+       "where": "3. Results › 3.1. Sources and Concentrations of LSA",
+       "quote": "Unlike LSD, whose dose–response curve is well established, LSA remains unpredictable, posing challenges for any potential therapeutic application.",
+       "sha": "5624fccbb18cdfa6"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "the checker gave no clear verdict"
+    },
+    {
+     "part": "how1",
+     "text": "Reported effects include euphoria, hallucinations, nausea, and anxiety, with severe outcomes like psychosis and hospitalization.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "castro_2025",
+       "where": "Abstract",
+       "quote": "A systematic review was conducted across PubMed, Google Scholar, and Web of Science up to December 2023, using keywords such as “ergine,” “lysergic acid amide,” and “legal high.”",
+       "sha": "092098331ffb11e1"
+      },
+      {
+       "label": "F1",
+       "ref": "castro_2025",
+       "where": "Abstract",
+       "quote": "Reported effects include euphoria, hallucinations, nausea, and anxiety. Severe adverse outcomes, such as psychosis, hypertension, and hospitalization, have also been documented.",
+       "sha": "092098331ffb11e1"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "the checker gave no clear verdict"
     }
    ]
   },
   {
-   "title": "Psychedelics as a potential treatment for tobacco use disorder: a systematic review",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1007/s44192-024-00095-0",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Effect of Kuberaksha Patra Churna, Vriddhadaru Mula Churna and Kandughna Taila in Shlipada (Manifested filariasis)",
-   "read": "full",
-   "kind": "other",
-   "at": "10.4103/0974-8520.100324",
-   "kept": 0,
-   "thrown": [
+   "try": 2,
+   "why": "a rule was broken: written again",
+   "parts": [
     {
-     "kind": "limit",
-     "text": "The LD 50 of Argyreia nervosa seed extract is 500 mg/kg body weight.",
-     "quote": "Argyreia nervosa (Burm.f.) Boj, LD 50 of seed extract is 500 mg/ kg body weight.",
-     "why": "it holds an amount or a time between uses"
+     "part": "short",
+     "text": "Morning glory seeds cause feelings like LSD but weaker, including euphoria, hallucinations, nausea, and anxiety. The sources do not say how long these effects last.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "graziano_2017",
+       "where": "RESULTS › Argyreia nervosa, Ipomea violacea and Rivea corymbosa: The Plants with Hallucinogenic Seeds",
+       "quote": "The principal psychoactive alkaloids identified in the seeds are ergine (lysergamide, lysergic acid amide, LSA) and isoergine, compounds able to induce psychoactive effects like those from lysergic acid diethylammide (LSD), but with fewer intensity.",
+       "sha": "edd6a8f9307ecaca"
+      },
+      {
+       "label": "F1",
+       "ref": "castro_2025",
+       "where": "Abstract",
+       "quote": "Reported effects include euphoria, hallucinations, nausea, and anxiety. Severe adverse outcomes, such as psychosis, hypertension, and hospitalization, have also been documented.",
+       "sha": "092098331ffb11e1"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
+    },
+    {
+     "part": "but",
+     "text": "Unlike LSD, LSA effects remain unpredictable, so the experience can vary widely from person to person.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "castro_2025",
+       "where": "3. Results › 3.1. Sources and Concentrations of LSA",
+       "quote": "Unlike LSD, whose dose–response curve is well established, LSA remains unpredictable, posing challenges for any potential therapeutic application.",
+       "sha": "5624fccbb18cdfa6"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "Reported effects include euphoria, hallucinations, nausea, and anxiety, with severe outcomes like psychosis and hospitalization.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "castro_2025",
+       "where": "Abstract",
+       "quote": "A systematic review was conducted across PubMed, Google Scholar, and Web of Science up to December 2023, using keywords such as “ergine,” “lysergic acid amide,” and “legal high.”",
+       "sha": "092098331ffb11e1"
+      },
+      {
+       "label": "F1",
+       "ref": "castro_2025",
+       "where": "Abstract",
+       "quote": "Reported effects include euphoria, hallucinations, nausea, and anxiety. Severe adverse outcomes, such as psychosis, hypertension, and hospitalization, have also been documented.",
+       "sha": "092098331ffb11e1"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "The seeds contain alkaloids that cause psychoactive effects similar to LSD, but with less intensity.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "graziano_2017",
+       "where": "Abstract",
+       "quote": "We reviewed psychoactive effects and neuropharmacology of the most used “herbal highs” with characterized active principles, with studies reporting mechanisms of action, pharmacological and subjective effects, eventual secondary effects including intoxications and/or fatalities",
+       "sha": "df58c20c86ddc773"
+      },
+      {
+       "label": "F4",
+       "ref": "graziano_2017",
+       "where": "RESULTS › Argyreia nervosa, Ipomea violacea and Rivea corymbosa: The Plants with Hallucinogenic Seeds",
+       "quote": "The principal psychoactive alkaloids identified in the seeds are ergine (lysergamide, lysergic acid amide, LSA) and isoergine, compounds able to induce psychoactive effects like those from lysergic acid diethylammide (LSD), but with fewer intensity.",
+       "sha": "edd6a8f9307ecaca"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: its source says “subjective effects”: that is what people perceived or said of themselves, not what was measured. Keep the word (“perceived”), or say that people said so"
     }
    ]
   },
   {
-   "title": "Evaluation of botanical powders and extracts from Nigerian plants as protectants of maize grains against maize weevil, Sitophilus zeamais (Motschulsky) [Coleoptera: Curculionidae]",
-   "read": "full",
-   "kind": "other",
-   "at": "10.1016/j.bcab.2020.101702",
-   "kept": 0,
-   "thrown": []
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Morning glory seeds cause feelings similar to LSD but weaker. People report euphoria, hallucinations, nausea, and anxiety.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "graziano_2017",
+       "where": "RESULTS › Argyreia nervosa, Ipomea violacea and Rivea corymbosa: The Plants with Hallucinogenic Seeds",
+       "quote": "The principal psychoactive alkaloids identified in the seeds are ergine (lysergamide, lysergic acid amide, LSA) and isoergine, compounds able to induce psychoactive effects like those from lysergic acid diethylammide (LSD), but with fewer intensity.",
+       "sha": "edd6a8f9307ecaca"
+      },
+      {
+       "label": "F1",
+       "ref": "castro_2025",
+       "where": "Abstract",
+       "quote": "Reported effects include euphoria, hallucinations, nausea, and anxiety. Severe adverse outcomes, such as psychosis, hypertension, and hospitalization, have also been documented.",
+       "sha": "092098331ffb11e1"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it does not answer the question itself"
+    },
+    {
+     "part": "but",
+     "text": "Unlike LSD, LSA effects remain unpredictable, so the experience can vary widely.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "castro_2025",
+       "where": "3. Results › 3.1. Sources and Concentrations of LSA",
+       "quote": "Unlike LSD, whose dose–response curve is well established, LSA remains unpredictable, posing challenges for any potential therapeutic application.",
+       "sha": "5624fccbb18cdfa6"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage states LSA is unpredictable but does not explicitly say the experience can vary widely."
+    },
+    {
+     "part": "how1",
+     "text": "Reported effects include euphoria, hallucinations, nausea, and anxiety, with severe outcomes like psychosis and hospitalization.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "castro_2025",
+       "where": "Abstract",
+       "quote": "A systematic review was conducted across PubMed, Google Scholar, and Web of Science up to December 2023, using keywords such as “ergine,” “lysergic acid amide,” and “legal high.”",
+       "sha": "092098331ffb11e1"
+      },
+      {
+       "label": "F1",
+       "ref": "castro_2025",
+       "where": "Abstract",
+       "quote": "Reported effects include euphoria, hallucinations, nausea, and anxiety. Severe adverse outcomes, such as psychosis, hypertension, and hospitalization, have also been documented.",
+       "sha": "092098331ffb11e1"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Seeds contain ergine and isoergine, which people perceived as causing effects like LSD but with less intensity.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "graziano_2017",
+       "where": "Abstract",
+       "quote": "We reviewed psychoactive effects and neuropharmacology of the most used “herbal highs” with characterized active principles, with studies reporting mechanisms of action, pharmacological and subjective effects, eventual secondary effects including intoxications and/or fatalities",
+       "sha": "df58c20c86ddc773"
+      },
+      {
+       "label": "F4",
+       "ref": "graziano_2017",
+       "where": "RESULTS › Argyreia nervosa, Ipomea violacea and Rivea corymbosa: The Plants with Hallucinogenic Seeds",
+       "quote": "The principal psychoactive alkaloids identified in the seeds are ergine (lysergamide, lysergic acid amide, LSA) and isoergine, compounds able to induce psychoactive effects like those from lysergic acid diethylammide (LSD), but with fewer intensity.",
+       "sha": "edd6a8f9307ecaca"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not mention that people perceived the compounds as causing the effects."
+    }
+   ]
   }
  ],
  "place": {
