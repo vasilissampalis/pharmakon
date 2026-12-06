@@ -11,3 +11,7 @@
 - cl_gen_school_drug_testing: every anchor at pp. 159-164 (Table 5 .55 against .54, 6,488 and 2,062, read on the layout text of p. 163), statement, lines and both cards stand.
 - cl_gen_sniffer_dogs_accuracy: 225 alerts, 21 (15%) and 123 (85%), 12 runs of four or five alerts, three handlers, chi-square 3.86 and 4.67, the location table (marker 32 and 29, decoy 18, totals 57, 57, 56, 55) all at pp. 390-393; lines and both cards stand.
 - cl_opi_who_uses_heroin: Table 2 (PDF p. 5) and the text of PDF p. 4 carry every figure (1.90 against 1.05; 2.42, 1.95, 1.22; urban 1.70, rural 1.28, P = .17; 35.83 to 52.83 and 44.12 to 26.20); lines and both cards stand.
+
+## Replacement cards
+- cl_gen_release_deaths (general, false: same jump in every country): stands (UK 7.5, 5.7-9.9; Australia 4.0, 3.4-4.8; Merrall p. 1549).
+- cl_cath_bath_salts_zombie (true: other drugs too): 'most' said more than the answer's 'often reported or found'; reworded by the editor to 'often found or reported too'.
