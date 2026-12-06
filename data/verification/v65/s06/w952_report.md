@@ -16,3 +16,8 @@
 - The humphreys_2013 card still says Quinn was "not read".
 
 No paper added nothing.
+
+## Fix pass after checker 957
+- New anchors restoring details the checker cut: Compton PDF p. 6 (authors' lower bound), Dawson PDF pp. 3–4 (sample settings), Quinn pp. 883–884 (childhood treatment, commercial insurance, filled not taken, diversion). The prior-disorder odds ratios (0.85, 0.74) are cut and replaced by the text's wording.
+- ADHD relation kept as does-not-detectably-change: no study showed higher later risk; Quinn's lower odds are within-person, in teens and adults, for emergency visits, not causal and not seen between people at two years, so they do not establish "reduces".
+- A replacement amphetamine card for the dropped one (cocaine, 2013 review).
