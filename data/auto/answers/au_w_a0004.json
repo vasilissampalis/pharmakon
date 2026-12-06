@@ -17,251 +17,242 @@
   "heroin"
  ],
  "made": {
-  "on": "2026-11-29",
+  "on": "2026-12-06",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "openrouter:anthropic/claude-haiku-5.5",
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "gemini:gemma-4-31b-it",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
+   "planner": "groq:openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:openai/gpt-oss-120b"
   },
-  "run": "46274052020",
+  "run": "47607650641",
   "read_by": {
    "gemini-3.5-flash-lite": 5,
-   "gpt-oss-120b": 3
+   "llama-4-scout-17b-16e-instruct": 4
   },
-  "read_seconds": 49,
+  "read_seconds": 110,
   "from": {
    "papers": 2,
-   "summaries": 0,
-   "official": 1
+   "summaries": 2,
+   "official": 2
   },
-  "neurons": 0.0,
-  "seconds": 81
+  "neurons": 779.1,
+  "seconds": 139
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 1: a second reader did not accept short (it does not answer the question itself (Sentence 1 gives a rate for a specific group—prisoners with prior heroin injection use after release—not a general mortality rate associated with heroin use. Sentence 2’s passage concerns limited U.S. data on numbers at risk over time, not )); but (The passage says U.S. data on the number of people at risk of overdose over time are limited, but it does not say that the prison-release figure cannot be read as a rate for all people who use heroin.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The 0.04–46.6 range is for population-based crude overdose mortality rates generally, not heroin mortality rates. The other figures are average yearly increases during 2010–2015; the sentence omits those qualifications.); but (it is about something else than the short answer (Sentence 1 directly attempts to give a heroin mortality rate, but the passages do not support that attribution. Sentence 2 explains variation in general overdose mortality rates, not heroin mortality rates.)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "read": "8 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “The risk of death from heroin is high. Heroin-related overdose deaths rose from 1,842 in 2000 to 10,574 in 2014.”: our own checker does not find it in the words it rests on (0.03): say only what those words say, in their own measure | the But “Consistent data on the number of peopl",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.70, but 0.24, how1 0.86, how2 0.58, how3 0.95",
-  "check": "not accepted at try 1: a second reader did not accept short (it does not answer the question itself (Sentence 1 gives a rate for a specific group—prisoners with prior heroin injection use after release—not a general mortality rate associated with heroin use. Sentence 2’s passage concerns limited U.S. data on numbers at risk over time, not )); but (The passage says U.S. data on the number of people at risk of overdose over time are limited, but it does not say that the prison-release figure cannot be read as a rate for all people who use heroin.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
-  "rules": "broken at try 3: but: words that are not person-first (“users”)"
+  "read": "18 findings kept from 6 sources (2 papers read in full, 2 official pages, 2 papers read in summary); 7 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 2 official page(s), 2 paper(s) read in summary only",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Not known as a rate: the risk of overdose and death from heroin is high. When heroin is replaced by fentanyl, a larger share of overdoses are fatal.”: The passages describe high overdose and death risk and say replacing heroin with fentanyl increases the proportion of overdoses tha",
+  "rules": "broken at try 3: how1: it repeats 10 words of the short answer (“mortality rates ranged from 0.04 to 46.6 per 100,000”): each line of How adds something the short answer does not already say; how1: a number that is not in the paper's words it rests on (100000): it stands in [F2]; name that item too among the ones this sentence rests on if the sentence is about that same study, or leave the number out; how2: it repeats 12 words of the short answer (“1.02 and 0.89 deaths per 100,000 population in the”): each line of How adds something the short answer does not already say",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.83, but 0.98, how2 0.69",
+  "check": "not accepted at try 2: a second reader did not accept short (The 0.04–46.6 range is for population-based crude overdose mortality rates generally, not heroin mortality rates. The other figures are average yearly increases during 2010–2015; the sentence omits those qualifications.); but (it is about something else than the short answer (Sentence 1 directly attempts to give a heroin mortality rate, but the passages do not support that attribution. Sentence 2 explains variation in general overdose mortality rates, not heroin mortality rates.)). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
  },
  "sources": [
   {
    "read": "full",
    "ref": {
-    "id": "strang_2019",
+    "id": "odonnell_2017",
     "type": "article-journal",
-    "title": "Take-home naloxone for the emergency interim management of opioid overdose: The public health application of an emergency medicine",
+    "title": "Trends in deaths involving heroin and synthetic opioids excluding methadone, and law enforcement drug product reports, by census region — United States, 2006–2015",
     "author": [
      {
-      "family": "Strang",
-      "given": "John"
+      "family": "O’Donnell",
+      "given": "Julie K."
      },
      {
-      "family": "McDonald",
-      "given": "Rebecca"
+      "family": "Gladden",
+      "given": "R. Matthew"
      },
      {
-      "family": "Campbell",
-      "given": "Gabrielle"
-     },
-     {
-      "family": "Degenhardt",
-      "given": "Louisa"
-     },
-     {
-      "family": "Nielsen",
-      "given": "Suzanne"
-     },
-     {
-      "family": "Ritter",
-      "given": "Alison"
-     },
-     {
-      "family": "Dale",
-      "given": "Ola"
+      "family": "Seth",
+      "given": "Puja"
      }
     ],
-    "container-title": "Drugs",
+    "container-title": "MMWR. Morbidity and Mortality Weekly Report",
     "issued": {
      "date-parts": [
       [
-       2019
+       2017
       ]
      ]
     },
-    "DOI": "10.1007/s40265-019-01154-5",
+    "DOI": "10.15585/mmwr.mm6634a2",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-29",
+     "verified_on": "2026-12-06",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-29"
+      "checked_on": "2026-12-06"
      }
     },
-    "volume": "79",
-    "issue": "13",
-    "page": "1395-1418",
-    "PMCID": "PMC6728289"
+    "volume": "66",
+    "issue": "34",
+    "page": "897-903",
+    "PMCID": "PMC5657786"
    },
-   "doi": "10.1007/s40265-019-01154-5",
-   "pmcid": "PMC6728289",
-   "title": "Take-Home Naloxone for the Emergency Interim Management of Opioid Overdose: The Public Health Application of an Emergency Medicine",
-   "year": 2019,
-   "journal": "Drugs",
-   "kind": "review",
+   "doi": "10.15585/mmwr.mm6634a2",
+   "pmcid": "PMC5657786",
+   "title": "Trends in Deaths Involving Heroin and Synthetic Opioids Excluding Methadone, and Law Enforcement Drug Product Reports, by Census Region - United States, 2006-2015",
+   "year": 2017,
+   "journal": "MMWR. Morbidity and mortality weekly report",
+   "kind": "other",
    "people": true,
-   "near": 0.702,
-   "money": [
-    "No sources of funding were received for the preparation of this article.",
-    "John Strang, through his university, is working with the pharmaceutical industry to identify new or improved treatments and his employer (King’s College London) has received grants, travel costs and/or consultancy payments; this includes investigation of new naloxone formulations and has included work with in the past 3 years, Martindale, Indivior and Mundipharma (all of whom have naloxone products). His employer (King’s College London) has also registered intellectual property on a novel buccal naloxone formulation, naming John Strang et al., and he was earlier named in a patent registration by a pharmaceutical company regarding a concentrated nasal naloxone spray. John Strang et al. have worked as consultants for the United Nations Office on Drugs and Crime, supporting them with a project introducing take-home naloxone to four central and western Asian countries as well as contributing to local take-home naloxone schemes. For a fuller account, see John Strang’s web-page at. Rebecca McDonald has undertaken an unpaid student industry placement with Mundipharma Research Ltd. and has received conference-related travel funding and an honorarium from IOTOD (Improving Opioid Outcomes in the Treatment of Opioid Dependence). Rebecca McDonald has been involved in the development of a tablet formulation on which the university (King’s College London) has registered intellectual property. Rebecca McDonald has worked as a consultant for the United Nations Office on Drugs and Crime. Gabrielle Campbell is supported by a National Health and Medical Research Council fellowship (No. 1119992). The National Drug and Alcohol Research Centre at the University of New South Wales is supported by funding from the Australian Government under the Substance Misuse Prevention and Service Improvements Grant Fund. Gabrielle Campbell has received investigator‐initiated untied educational grants from Reckitt Benckiser/Indivior for a study of opioid substitution therapy uptake among patients with chronic non-cancer pain. None of these are directly relevant to the current article. Louisa Degenhardt is supported by National Drug and Alcohol Research Centre research fellowships (No. 1109366 and No. 1041472/No. 1 135 991) and by the National Institutes of Health grant NIDA R01DA1104470. The National Drug and Alcohol Research Centre at the University of New South Wales is supported by funding from the Australian Government under the Drug and Alcohol Program. Louisa Degenhardt has received investigator-initiated untied educational grants from Reckitt Benckiser/Indivior for studies of buprenorphine‐naloxone, buprenorphine depot, naloxone, the development of an opioid‐related behaviour scale and a study of opioid substitution therapy uptake among patients with chronic non‐cancer pain. Louisa Degenhardt has received an untied educational grant from Seqirus for a post‐marketing study of tapentadol and an untied educational grant from Mundipharma for a post‐marketing study of oxycodone. These bodies had no involvement in or knowledge of the current article. Suzanne Nielsen has been a named investigator on untied educational grants from Indivior and Seqirus and has delivered training on opioid dependence for Indivior for which honoraria were paid to her institution. Suzanne Nielsen has participated in an advisory board meeting by Mundipharma relating to naloxone for which she declined a sitting fee. Suzanne Nielsen is a current recipient of a National Health and Medical Research Council Research Fellowship (No. 1163961). Alison Ritter is funded through a National Health and Medical Research Council Research Fellowship (GNT1136944). She has received no funding or untied educational grants from any pharmaceutical company in the last 15 years. This article covers (among others) a naloxone formulation that has been approved by 12 European countries from 16 June, 2018 under the name of Ventizolve® (Respinal® in Sweden), produced by Sanivo Pharma AS. The sponsor of this trial was AS Den Norske Eterfabrikk. Ola Dale was engaged by AS Den Norske Eterfabrikk as the principal investigator in this study, for which Ola Dale receives no personal honorarium. Ola Dale’s employer, the Norwegian University of Science and Technology and its subsidiary Technical Transfer Office have signed cooperation and licensing contracts with DNE PHARMA to seek commercialisation of this nasal naloxone formulation. This regulates potential royalties for Ola Dale through the Norwegian University of Science and Technology. DNE Pharma AS has compensated Ola Dale for business travel from Trondheim to Oslo."
-   ],
+   "near": 0.739,
+   "money": [],
    "design": {
     "passage": 1,
-    "where": "Abstract",
-    "quote": "Naloxone is a well-established essential medicine for the treatment of life‑threatening heroin/opioid overdose in emergency medicine.",
-    "text": "Review of take‑home naloxone for emergency interim management of opioid overdose"
+    "where": "Text",
+    "quote": "CDC examined trends in unintentional and undetermined deaths involving heroin or synthetic opioids excluding methadone",
+    "text": "Trends in Deaths Involving Heroin and Synthetic Opioids"
    },
    "findings": [
     {
-     "passage": 26,
-     "where": "Clusters of Deaths and Crucial At-Risk Populations",
-     "quote": "For prisoners with a previous history of heroin use by injection, one in 200 will be dead within a fortnight of their release from prison, with most deaths being caused by opioid overdose.",
-     "text": "One in 200 prisoners who previously used heroin by injection die within two weeks of release, most from opioid overdose.",
+     "passage": 3,
+     "where": "Text",
+     "quote": "The rate of deaths involving heroin increased during 2006–2015 nationally and in all four U.S. Census regions",
+     "text": "The rate of deaths involving heroin increased during 2006–2015 nationally and in all four U.S. Census regions.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 2,
-     "where": "Introduction",
-     "quote": "In the USA, 20,000 deaths from prescription opioids and 13,000 deaths from heroin were registered in 2015 alone.",
-     "text": "In the USA, 13,000 deaths from heroin were registered in 2015.",
+     "passage": 3,
+     "where": "Text",
+     "quote": "Total deaths involving heroin increased more sharply during 2010–2015 than during 2006–2009 in all regions, with the largest increases occurring during 2010–2015 in the Northeast (average yearly increase of 1.02 deaths per 100,000 population) and Midwest (average yearly increase of 0.89 deaths per 100,000 population)",
+     "text": "The largest increases in total deaths involving heroin occurred in the Northeast (1.02 deaths per 100,000 population) and Midwest (0.89 deaths per 100,000 population) during 2010-2015.",
      "id": "F2",
      "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "A"
-  },
-  {
-   "read": "full",
-   "ref": {
-    "id": "dowell_2025",
-    "type": "article-journal",
-    "title": "Why have overdose deaths decreased? Widespread fentanyl saturation and decreased drug use among key drivers",
-    "author": [
-     {
-      "family": "Dowell",
-      "given": "Deborah"
-     },
-     {
-      "family": "Nataraj",
-      "given": "Nisha"
-     },
-     {
-      "family": "Rikard",
-      "given": "Michaela"
-     },
-     {
-      "family": "Park",
-      "given": "Joohyun"
-     },
-     {
-      "family": "Zhang",
-      "given": "Kun"
-     },
-     {
-      "family": "Baldwin",
-      "given": "Grant"
-     }
-    ],
-    "container-title": "The Lancet Regional Health - Americas",
-    "issued": {
-     "date-parts": [
-      [
-       2025
-      ]
-     ]
     },
-    "DOI": "10.1016/j.lana.2025.101226",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-29",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-11-29"
-     }
-    },
-    "volume": "51",
-    "number": "101226",
-    "PMCID": "PMC12664646"
-   },
-   "doi": "10.1016/j.lana.2025.101226",
-   "pmcid": "PMC12664646",
-   "title": "Why have overdose deaths decreased? Widespread fentanyl saturation and decreased drug use among key drivers",
-   "year": 2025,
-   "journal": "Lancet regional health. Americas",
-   "kind": "review",
-   "people": true,
-   "near": 0.714,
-   "money": [
-    "The authors declare no competing interests.",
-    "The views expressed in this article are those of the authors and do not necessarily represent the official position of the Centers for Disease Control and Prevention."
-   ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "We estimated overdose deaths and counterfactual scenarios from 2016 to 2023.",
-    "text": "A research paper studying opioid overdose deaths and the U.S. population exposed to overdose risk from 2016 to 2023."
-   },
-   "findings": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "Reductions since 2015 in the population exposed to overdose risk through drug use may have until recently been offset by an increased per-person mortality risk, driven by replacement of heroin with fentanyl in the drug supply.",
-     "text": "Reductions in the population exposed to overdose risk through drug use may have until recently been offset by an increased per-person mortality risk, driven by replacement of heroin with fentanyl in the drug supply.",
+     "passage": 6,
+     "where": "Discussion",
+     "quote": "Approximately half of the increase in deaths involving heroin after 2013 is attributable to increases in deaths involving use of both heroin and fentanyl",
+     "text": "Approximately half of the increase in deaths involving heroin after 2013 is attributable to increases in deaths involving use of both heroin and fentanyl.",
      "id": "F3",
-     "second_hand": ""
-    },
-    {
-     "passage": 4,
-     "where": "Widespread fentanyl saturation and decreased drug use among key drivers",
-     "quote": "Starting in 2013, fentanyl began replacing heroin in the Eastern U.S. and spread Westward, driving profound increases in overdose deaths, with the rate of increase accelerating during 2020 and 2021",
-     "text": "Starting in 2013, fentanyl began replacing heroin in the Eastern U.S. and spread Westward, driving profound increases in overdose deaths, with the rate of increase accelerating during 2020 and 2021.",
-     "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 5,
-     "where": "Widespread fentanyl saturation and decreased drug use among key drivers",
-     "quote": "Once fentanyl has nearly completely replaced heroin (or “saturated” the illegal opioid supply), there are much more limited opportunities for new introduction of fentanyl to people who are already using opioids.",
-     "text": "Once fentanyl has nearly completely replaced heroin, there are much more limited opportunities for new introduction of fentanyl to people who are already using opioids.",
-     "id": "F5",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 3,
-     "where": "Widespread fentanyl saturation and decreased drug use among key drivers",
-     "quote": "While consistent data on numbers of people at risk of overdose in the U.S. over time are limited, National Survey on Drug Use and Health (NSDUH) data show estimated prevalence of OUD",
-     "text": "Consistent data on numbers of people at risk of overdose in the U.S. over time are limited.",
+     "passage": 8,
+     "where": "Discussion",
+     "quote": "deaths involving heroin and synthetic opioids are likely underestimated because 17% of death certificates for drug overdose deaths lack information on the specific drug(s) involved",
+     "text": "Deaths involving heroin and synthetic opioids are likely underestimated due to incomplete death certificate information.",
      "id": "L1",
      "second_hand": ""
     }
    ],
+   "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "kravitzwirtz_2020",
+    "type": "article-journal",
+    "title": "Association of Medicaid expansion with opioid overdose mortality in the United States",
+    "author": [
+     {
+      "family": "Kravitz-Wirtz",
+      "given": "Nicole"
+     },
+     {
+      "family": "Davis",
+      "given": "Corey S."
+     },
+     {
+      "family": "Ponicki",
+      "given": "William R."
+     },
+     {
+      "family": "Rivera-Aguirre",
+      "given": "Ariadne"
+     },
+     {
+      "family": "Marshall",
+      "given": "Brandon D. L."
+     },
+     {
+      "family": "Martins",
+      "given": "Silvia S."
+     },
+     {
+      "family": "Cerdá",
+      "given": "Magdalena"
+     }
+    ],
+    "container-title": "JAMA Network Open",
+    "issued": {
+     "date-parts": [
+      [
+       2020
+      ]
+     ]
+    },
+    "DOI": "10.1001/jamanetworkopen.2019.19066",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-06",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-06"
+     }
+    },
+    "volume": "3",
+    "issue": "1",
+    "number": "e1919066",
+    "PMCID": "PMC6991255"
+   },
+   "doi": "10.1001/jamanetworkopen.2019.19066",
+   "pmcid": "PMC6991255",
+   "title": "Association of Medicaid Expansion With Opioid Overdose Mortality in the United States",
+   "year": 2020,
+   "journal": "JAMA network open",
+   "kind": "other",
+   "people": true,
+   "near": 0.749,
+   "money": [],
+   "design": {
+    "passage": 2,
+    "where": "Abstract",
+    "quote": "In this serial cross-sectional study of 3109 counties within 49 states and the District of Columbia from 2001 to 2017",
+    "text": "serial cross-sectional study of 3109 counties"
+   },
+   "findings": [
+    {
+     "passage": 16,
+     "where": "Results",
+     "quote": "Overdoses involving natural and semisynthetic opioids accounted for the largest share of all county-year opioid overdose deaths (40.9%), followed by those involving heroin (25.3%), synthetic opioids other than methadone (24.0%), and methadone (17.1%).",
+     "text": "Overdoses involving natural and semisynthetic opioids accounted for 40.9% of all county-year opioid overdose deaths, followed by heroin at 25.3%, synthetic opioids other than methadone at 24.0%, and methadone at 17.1%.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 17,
+     "where": "Results",
+     "quote": "counties within states that expanded Medicaid had an 11% decreased rate of fatal heroin overdoses (RR, 0.89; 95% CrI, 0.84-0.94)",
+     "text": "Counties within states that expanded Medicaid had an 11% decreased rate of fatal heroin overdoses after the expansion compared with counties in nonexpansion states.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 2,
+     "where": "Abstract",
+     "quote": "Medicaid expansion was associated with reductions in total opioid overdose deaths and deaths involving heroin and synthetic opioids other than methadone.",
+     "text": "Medicaid expansion was associated with reductions in deaths involving heroin.",
+     "id": "F6",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
    "tag": "B"
   },
   {
@@ -289,15 +280,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       29
+       12,
+       6
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-29"
+     "verified_on": "2026-12-06"
     },
     "publisher": "Government of Canada"
    },
@@ -315,37 +306,310 @@
    "design": null,
    "findings": [
     {
-     "passage": 1,
-     "where": "Top of the page",
-     "quote": "An overdose can be fatal.",
-     "text": "An overdose can be fatal.",
-     "id": "F6",
+     "passage": 11,
+     "where": "Risks related to heroin use",
+     "quote": "In large enough quantities heroin can stop your breathing. This can be fatal.",
+     "text": "Heroin can be fatal in large enough quantities.",
+     "id": "F7",
      "second_hand": ""
     },
     {
-     "passage": 14,
-     "where": "Substance use disorders and withdrawal",
-     "quote": "Mortality most often results from overdose, accidents or infections.",
-     "text": "Mortality most often results from overdose, accidents or infections.",
-     "id": "F7",
+     "passage": 11,
+     "where": "Risks related to heroin use",
+     "quote": "Overdose is more likely if you take heroin with other depressant drugs, such as: alcohol; benzodiazepines; other kinds of opioids like methadone",
+     "text": "Overdose is more likely if heroin is taken with other depressant drugs.",
+     "id": "F8",
      "second_hand": ""
     },
     {
      "passage": 10,
      "where": "Long-term effects of heroin / Physical effects",
-     "quote": "Using heroin during pregnancy can harm your unborn child. It is associated with: low birth weight; premature delivery; high infant mortality",
-     "text": "Using heroin during pregnancy is associated with high infant mortality.",
-     "id": "F8",
+     "quote": "high infant mortality",
+     "text": "Heroin use is associated with high infant mortality.",
+     "id": "F9",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 14,
+     "where": "Substance use disorders and withdrawal",
+     "quote": "About 20 to 30% of patients treated for opioid use disorder achieve long-term abstinence.",
+     "text": "The long-term success rate of treatment for opioid use disorder is about 20 to 30%.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
+   "tag": "C"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "frank_heroin",
+    "type": "webpage",
+    "title": "Heroin",
+    "author": [
+     {
+      "literal": "FRANK"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      []
+     ]
+    },
+    "URL": "https://www.talktofrank.com/drug/heroin",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       6
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-06"
+    }
+   },
+   "title": "Heroin",
+   "year": null,
+   "kind": "official",
+   "people": true,
+   "near": 0.681,
+   "name": "FRANK",
+   "short": "FRANK",
+   "tier": 1,
+   "address": "https://www.talktofrank.com/drug/heroin",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 13,
+     "where": "Mixing heroin with other drugs / Physical health risks",
+     "quote": "It's very easy to overdose from heroin, which kills far more people in the UK than any other illegal drug.",
+     "text": "Heroin kills far more people in the UK than any other illegal drug.",
+     "id": "F10",
+     "second_hand": ""
+    },
+    {
+     "passage": 14,
+     "where": "Mixing heroin with other drugs / Physical health risks",
+     "quote": "Other sedating drugs – such as benzodiazepine tranquillisers or methadone – are also linked with deaths from heroin overdose.",
+     "text": "Benzodiazepine tranquillisers or methadone are linked with deaths from heroin overdose.",
+     "id": "F11",
+     "second_hand": ""
+    },
+    {
+     "passage": 6,
+     "where": "Common risks",
+     "quote": "Risk of overdose and death is high.",
+     "text": "The risk of overdose and death from heroin is high.",
+     "id": "F12",
      "second_hand": ""
     }
    ],
    "limits": [],
-   "tag": "C"
+   "tag": "D"
+  },
+  {
+   "read": "summary",
+   "ref": {
+    "id": "martins_2015",
+    "type": "article-journal",
+    "title": "Worldwide prevalence and trends in unintentional drug overdose: A systematic review of the literature",
+    "author": [
+     {
+      "family": "Martins",
+      "given": "Silvia S."
+     },
+     {
+      "family": "Sampson",
+      "given": "Laura"
+     },
+     {
+      "family": "Cerdá",
+      "given": "Magdalena"
+     },
+     {
+      "family": "Galea",
+      "given": "Sandro"
+     }
+    ],
+    "container-title": "American Journal of Public Health",
+    "issued": {
+     "date-parts": [
+      [
+       2015
+      ]
+     ]
+    },
+    "DOI": "10.2105/ajph.2015.302843",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-06",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-06"
+     }
+    },
+    "volume": "105",
+    "issue": "11",
+    "page": "e29-e49"
+   },
+   "doi": "10.2105/ajph.2015.302843",
+   "title": "Worldwide Prevalence and Trends in Unintentional Drug Overdose: A Systematic Review of the Literature",
+   "year": 2015,
+   "journal": "American journal of public health",
+   "kind": "review",
+   "people": true,
+   "near": 0.734,
+   "money": [],
+   "design": {
+    "passage": 1,
+    "where": "Summary",
+    "quote": "The aim of this study was to systematically synthesize the peer-reviewed literature to document the global epidemiological profile of unintentional drug overdoses and the prevalence, time trends, mortality rates, and correlates of drug overdoses.",
+    "text": "a systematic review of the peer-reviewed literature documenting the global epidemiological profile of unintentional drug overdoses"
+   },
+   "findings": [
+    {
+     "passage": 4,
+     "where": "Summary",
+     "quote": "Lastly, cocaine, prescription opioids, and heroin are the drugs most commonly associated with unintentional drug overdoses worldwide",
+     "text": "Heroin is one of the drugs most commonly associated with unintentional drug overdoses worldwide.",
+     "id": "F13",
+     "second_hand": ""
+    },
+    {
+     "passage": 2,
+     "where": "Summary",
+     "quote": "We found wide variability in lifetime prevalence of experiencing a nonfatal overdose or witnessing an overdose, and in mortality rates attributable to overdose.",
+     "text": "There is wide variability in mortality rates attributable to overdose.",
+     "id": "F14",
+     "second_hand": ""
+    },
+    {
+     "passage": 3,
+     "where": "Summary",
+     "quote": "Most studies on longitudinal trends of overdose death rates or overdose-related hospitalization rates showed increases in overdose death rates and in overdose-related hospitalization rates across time, which have led to peaks in these rates at the present time.",
+     "text": "Most studies on longitudinal trends showed increases in overdose death rates across time, leading to current peaks.",
+     "id": "F15",
+     "second_hand": "Most studies on longitudinal trends of overdose death rates or overdose-related hospitalization rates showed increases in overdose death rates and in overdose-related hospitalizati"
+    }
+   ],
+   "limits": [
+    {
+     "passage": 3,
+     "where": "Summary",
+     "quote": "This range is likely attributable to the diversity in regions, time periods, and samples.",
+     "text": "The range in mortality rates is likely attributable to the diversity in regions, time periods, and samples.",
+     "id": "L3",
+     "second_hand": ""
+    }
+   ],
+   "tag": "E"
+  },
+  {
+   "read": "summary",
+   "ref": {
+    "id": "martins_2015b",
+    "type": "article-journal",
+    "title": "Worldwide prevalence and trends in unintentional drug overdose: A systematic review of the literature",
+    "author": [
+     {
+      "family": "Martins",
+      "given": "Silvia S."
+     },
+     {
+      "family": "Sampson",
+      "given": "Laura"
+     },
+     {
+      "family": "Cerdá",
+      "given": "Magdalena"
+     },
+     {
+      "family": "Galea",
+      "given": "Sandro"
+     }
+    ],
+    "container-title": "American Journal of Public Health",
+    "issued": {
+     "date-parts": [
+      [
+       2015
+      ]
+     ]
+    },
+    "DOI": "10.2105/ajph.2015.302843a",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-06",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-06"
+     }
+    },
+    "volume": "105",
+    "issue": "11",
+    "page": "2373"
+   },
+   "doi": "10.2105/ajph.2015.302843a",
+   "title": "Worldwide Prevalence and Trends in Unintentional Drug Overdose: A Systematic Review of the Literature",
+   "year": 2015,
+   "journal": "American journal of public health",
+   "kind": "review",
+   "people": true,
+   "near": 0.734,
+   "money": [],
+   "design": {
+    "passage": 1,
+    "where": "Summary",
+    "quote": "The aim of this study was to systematically synthesize the peer-reviewed literature to document the global epidemiological profile of unintentional drug overdoses and the prevalence, time trends, mortality rates, and correlates of drug overdoses.",
+    "text": "a systematic literature review documenting the global epidemiological profile of unintentional drug overdoses"
+   },
+   "findings": [
+    {
+     "passage": 4,
+     "where": "Summary",
+     "quote": "Lastly, cocaine, prescription opioids, and heroin are the drugs most commonly associated with unintentional drug overdoses worldwide",
+     "text": "Heroin is one of the drugs most commonly associated with unintentional drug overdoses worldwide.",
+     "id": "F16",
+     "second_hand": ""
+    },
+    {
+     "passage": 3,
+     "where": "Summary",
+     "quote": "Population-based crude overdose mortality rates (n = 28 samples) ranged from 0.04 to 46.6 per 100 000 person-years.",
+     "text": "Population-based crude overdose mortality rates ranged from 0.04 to 46.6 per 100 000 person-years.",
+     "id": "F17",
+     "second_hand": ""
+    },
+    {
+     "passage": 4,
+     "where": "Summary",
+     "quote": "An overall trend of increasing deaths from prescription opioid use and decreasing deaths from illicit drug use in the past several years has been noted across most of the literature.",
+     "text": "An overall trend of decreasing deaths from illicit drug use in the past several years has been noted across most of the literature.",
+     "id": "F18",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "F"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "overall population-level mortality rate",
+ "missing": "exact overall mortality rate",
  "wanted": [
   {
    "doi": "10.2105/ajph.2015.302843",
@@ -371,22 +635,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-19",
-   "lane": 19,
-   "status": "none",
-   "why": "the second reader did not accept the answer",
-   "short": "",
-   "complete": false
-  },
-  {
-   "on": "2026-11-20",
-   "lane": 19,
-   "status": "none",
-   "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (8 source(s) could not be fetched just now, 2 of them for want of time: tried again in the next run)",
-   "short": "",
-   "complete": false
-  },
   {
    "on": "2026-11-22",
    "lane": 19,
@@ -418,6 +666,22 @@
    "why": "the answer was not accepted: our own checker does not find it in the words it rests on (0.03): say only what those words say, in their own measure",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-29",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 1: a second reader did not accept short (it does not answer the question itself (Sentence 1 gives a rate for a specific group—prisoners with prior heroin injection use after release—not a general mortality rate associated with heroin use. Sentence 2’s passage concerns limited U.S. data on numbers at risk over time, not )); but (The passage says U.S. data on the number of people at risk of overdose over time are limited, but it does not say that the prison-release figure cannot be read as a rate for all people who use heroin.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
+  },
+  {
+   "on": "2026-12-06",
+   "lane": 19,
+   "status": "none",
+   "why": "about dying: written, but it does not meet the stricter bar for such an answer (no further reader read it; the question asks about a danger, and the answer opens with “Not”; a reader found that its lead can be read as saying a danger is small or absent): no answer yet",
+   "short": "Not known: none of the items gives a mortality rate for heroin use. The risk of overdose and death from heroin is high, and replacing heroin with fentanyl increases the share of overdoses that are fatal.",
+   "complete": false
   }
  ],
  "looked": [
@@ -426,16 +690,64 @@
    "read": "full",
    "kind": "review",
    "at": "10.1007/s40265-019-01154-5",
-   "kept": 2,
-   "thrown": []
+   "kept": 0,
+   "thrown": [
+    {
+     "why": "the reader gave no JSON"
+    }
+   ]
   },
   {
    "title": "Why have overdose deaths decreased? Widespread fentanyl saturation and decreased drug use among key drivers",
    "read": "full",
    "kind": "review",
    "at": "10.1016/j.lana.2025.101226",
-   "kept": 3,
+   "kept": 0,
    "thrown": []
+  },
+  {
+   "title": "Assessment of Changes in the Geographical Distribution of Opioid-Related Mortality Across the United States by Opioid Type, 1999-2016",
+   "read": "full",
+   "kind": "other",
+   "at": "10.1001/jamanetworkopen.2019.0040",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Trends in Deaths Involving Heroin and Synthetic Opioids Excluding Methadone, and Law Enforcement Drug Product Reports, by Census Region - United States, 2006-2015",
+   "read": "full",
+   "kind": "other",
+   "at": "10.15585/mmwr.mm6634a2",
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Heroin overdose deaths quadrupled from 3,036 in 2010 to 12,989 in 2015.",
+     "quote": "Heroin overdose deaths quadrupled from 3,036 to 12,989",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
+  },
+  {
+   "title": "Association of Medicaid Expansion With Opioid Overdose Mortality in the United States",
+   "read": "full",
+   "kind": "other",
+   "at": "10.1001/jamanetworkopen.2019.19066",
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "Deaths involving more than 1 class of opioid were included in the counts for each opioid subcategory; thus, opioid subcategories are not mutually exclusive.",
+     "why": "no sentence"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "Furthermore, because drug-specific overdose rates may be variously underestimated or overestimated among states and for comparison with prior research, we conducted a secondary analysis with all drug ",
+     "why": "no sentence"
+    }
+   ]
   },
   {
    "title": "Heroin",
@@ -450,78 +762,128 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.talktofrank.com/drug/heroin",
-   "kept": 0,
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The information about heroin mortality might not be specific to heroin alone.",
+     "quote": "This is happening in a wide range of drugs, not just heroin, and you can never really know what is in any street or counterfeit drug.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The risk of overdose and death might vary depending on the individual's tolerance.",
+     "quote": "If you have been taking heroin regularly you may have built up some tolerance.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
+  },
+  {
+   "title": "Worldwide Prevalence and Trends in Unintentional Drug Overdose: A Systematic Review of the Literature",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.2105/ajph.2015.302843",
+   "kept": 3,
    "thrown": []
   },
   {
-   "title": "Heroin",
-   "read": "page",
-   "kind": "official",
-   "at": "https://adf.org.au/drug-facts/heroin/",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Heroin",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.betterhealth.vic.gov.au/health/healthyliving/heroin",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Heroin dependence - medication treatments",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.betterhealth.vic.gov.au/health/healthyliving/heroin-dependence-medication-treatments",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Heroin addiction: get help",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.nhs.uk/live-well/addiction-support/heroin-get-help/",
-   "kept": 0,
-   "thrown": []
+   "title": "Worldwide Prevalence and Trends in Unintentional Drug Overdose: A Systematic Review of the Literature",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.2105/ajph.2015.302843a",
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "This range is likely attributable to the diversity in regions, time periods, and samples.",
+     "why": "no sentence"
+    }
+   ]
   }
  ],
  "plan": {
   "short": [
-   "F1"
+   "F17",
+   "F2"
   ],
   "direct": "",
   "but": [
-   "L1"
+   "L3"
   ],
   "how": [
    [
-    "DA",
-    "F1"
+    "DF",
+    "F17"
    ],
    [
-    "F6"
+    "DA",
+    "F2"
    ]
   ],
-  "unanswered": "overall population-level mortality rate"
+  "unanswered": "exact overall mortality rate"
  },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how1",
+   "text": "A systematic review found population-based crude overdose mortality rates ranged from 0.04 to 46.6 per 100,000 person-years.",
+   "rests_on": [
+    {
+     "label": "DF",
+     "ref": "martins_2015b",
+     "where": "Summary",
+     "quote": "The aim of this study was to systematically synthesize the peer-reviewed literature to document the global epidemiological profile of unintentional drug overdoses and the prevalence, time trends, mortality rates, and correlates of drug overdoses.",
+     "sha": "e7a01759e66b7df6"
+    },
+    {
+     "label": "F17",
+     "ref": "martins_2015b",
+     "where": "Summary",
+     "quote": "Population-based crude overdose mortality rates (n = 28 samples) ranged from 0.04 to 46.6 per 100 000 person-years.",
+     "sha": "7264950f4e37ec9c"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 11 words of the short answer (“overdose mortality rates ranged from 0.04 to 46.6 per”): each line of How adds somethi"
+  },
+  {
+   "try": 2,
+   "part": "how1",
+   "text": "Population-based crude overdose mortality rates ranged from 0.04 to 46.6 per 100,000 person-years.",
+   "rests_on": [
+    {
+     "label": "DF",
+     "ref": "martins_2015b",
+     "where": "Summary",
+     "quote": "The aim of this study was to systematically synthesize the peer-reviewed literature to document the global epidemiological profile of unintentional drug overdoses and the prevalence, time trends, mortality rates, and correlates of drug overdoses.",
+     "sha": "e7a01759e66b7df6"
+    },
+    {
+     "label": "F17",
+     "ref": "martins_2015b",
+     "where": "Summary",
+     "quote": "Population-based crude overdose mortality rates (n = 28 samples) ranged from 0.04 to 46.6 per 100 000 person-years.",
+     "sha": "7264950f4e37ec9c"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 11 words of the short answer (“overdose mortality rates ranged from 0.04 to 46.6 per”): each line of How adds somethi"
+  }
+ ],
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.6958,
-   "but": 0.2446,
-   "how1": 0.8587,
-   "how2": 0.576,
-   "how3": 0.9533
+   "short": 0.831,
+   "but": 0.9825,
+   "how2": 0.6947
   },
   "scores_quotes_alone": {
-   "short": 0.4741,
-   "but": 0.1407,
-   "how1": 0.4982,
-   "how2": 0.6013,
-   "how3": 0.9831
+   "short": 0.7448,
+   "but": 0.0817,
+   "how2": 0.6461
   }
  },
  "tries": [
@@ -531,74 +893,60 @@
    "parts": [
     {
      "part": "short",
-     "text": "In prisoners who previously used heroin by injection, one in 200 die within two weeks of release from prison, most from opioid overdose.",
+     "text": "Heroin overdose mortality rates ranged from 0.04 to 46.6 per 100,000 person-years. In the US, deaths involving heroin increased to 1.02 per 100,000 in the Northeast and 0.89 in the Midwest during 2010-2015.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "strang_2019",
-       "where": "Clusters of Deaths and Crucial At-Risk Populations",
-       "quote": "For prisoners with a previous history of heroin use by injection, one in 200 will be dead within a fortnight of their release from prison, with most deaths being caused by opioid overdose.",
-       "sha": "a4ac9b23bd0228d3"
+       "label": "F17",
+       "ref": "martins_2015b",
+       "where": "Summary",
+       "quote": "Population-based crude overdose mortality rates (n = 28 samples) ranged from 0.04 to 46.6 per 100 000 person-years.",
+       "sha": "7264950f4e37ec9c"
+      },
+      {
+       "label": "F2",
+       "ref": "odonnell_2017",
+       "where": "Text",
+       "quote": "Total deaths involving heroin increased more sharply during 2010–2015 than during 2006–2009 in all regions, with the largest increases occurring during 2010–2015 in the Northeast (average yearly increase of 1.02 deaths per 100,000 population) and Midwest (average yearly increase of 0.89 deaths per 100,000 population)",
+       "sha": "4e08259f0e62e910"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it does not answer the question itself (Sentence 1 gives a rate for a specific group—prisoners with prior heroin injection use after release—not a general mortality rate associated with heroin use. Sentence 2’s passage concerns limited U.S. data on numbers at risk over time, not )"
+     "said": "The 0.04–46.6 range is for population-based crude overdose mortality rates, not specifically heroin overdose mortality. The Northeast and Midwest figures are average yearly increases, not rates that deaths increased to."
     },
     {
      "part": "but",
-     "text": "Data on how many people are at risk of overdose in the U.S. over time are limited, so this figure cannot be read as a death rate for all people who use heroin.",
+     "text": "The range in mortality rates is likely due to diversity in regions, time periods, and samples.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "dowell_2025",
-       "where": "Widespread fentanyl saturation and decreased drug use among key drivers",
-       "quote": "While consistent data on numbers of people at risk of overdose in the U.S. over time are limited, National Survey on Drug Use and Health (NSDUH) data show estimated prevalence of OUD",
-       "sha": "f8c8f4c52a17d441"
+       "label": "L3",
+       "ref": "martins_2015",
+       "where": "Summary",
+       "quote": "This range is likely attributable to the diversity in regions, time periods, and samples.",
+       "sha": "7264950f4e37ec9c"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage says U.S. data on the number of people at risk of overdose over time are limited, but it does not say that the prison-release figure cannot be read as a rate for all people who use heroin."
-    },
-    {
-     "part": "how1",
-     "text": "In a review of take-home naloxone, the paper states that naloxone is a well-established essential medicine for treating life-threatening heroin or opioid overdose in emergency medicine.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "strang_2019",
-       "where": "Abstract",
-       "quote": "Naloxone is a well-established essential medicine for the treatment of life‑threatening heroin/opioid overdose in emergency medicine.",
-       "sha": "1d0f544e02759276"
-      }
-     ],
-     "ok": true
+     "said": "The passage attributes the range in population-based crude overdose mortality rates to diversity in regions, time periods, and samples; it does not attribute a heroin-specific mortality-rate range that way."
     },
     {
      "part": "how2",
-     "text": "In prisoners with a previous history of heroin use by injection, most deaths within two weeks of release were caused by opioid overdose.",
+     "text": "In the US, total deaths involving heroin increased more sharply during 2010-2015 than during 2006-2009, with the largest increases in the Northeast and Midwest.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "strang_2019",
-       "where": "Clusters of Deaths and Crucial At-Risk Populations",
-       "quote": "For prisoners with a previous history of heroin use by injection, one in 200 will be dead within a fortnight of their release from prison, with most deaths being caused by opioid overdose.",
-       "sha": "a4ac9b23bd0228d3"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "An overdose can be fatal.",
-     "rests_on": [
+       "label": "DA",
+       "ref": "odonnell_2017",
+       "where": "Text",
+       "quote": "CDC examined trends in unintentional and undetermined deaths involving heroin or synthetic opioids excluding methadone",
+       "sha": "4ef8b4dd7d6350c2"
+      },
       {
-       "label": "F6",
-       "ref": "healthcanada_heroin",
-       "where": "Top of the page",
-       "quote": "An overdose can be fatal.",
-       "sha": "d81cd05d3b808043"
+       "label": "F2",
+       "ref": "odonnell_2017",
+       "where": "Text",
+       "quote": "Total deaths involving heroin increased more sharply during 2010–2015 than during 2006–2009 in all regions, with the largest increases occurring during 2010–2015 in the Northeast (average yearly increase of 1.02 deaths per 100,000 population) and Midwest (average yearly increase of 0.89 deaths per 100,000 population)",
+       "sha": "4e08259f0e62e910"
       }
      ],
      "ok": true
@@ -607,79 +955,69 @@
   },
   {
    "try": 2,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "In prisoners who had used heroin by injection, 1 in 200 died within two weeks of release from prison. Most of these deaths were caused by opioid overdose.",
+     "text": "Heroin overdose mortality rates ranged from 0.04 to 46.6 per 100,000 person-years. The largest increases in heroin deaths were 1.02 and 0.89 per 100,000 in the Northeast and Midwest.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "strang_2019",
-       "where": "Clusters of Deaths and Crucial At-Risk Populations",
-       "quote": "For prisoners with a previous history of heroin use by injection, one in 200 will be dead within a fortnight of their release from prison, with most deaths being caused by opioid overdose.",
-       "sha": "a4ac9b23bd0228d3"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "Consistent data on numbers of people at risk of overdose in the U.S. over time are limited.",
-     "rests_on": [
+       "label": "F17",
+       "ref": "martins_2015b",
+       "where": "Summary",
+       "quote": "Population-based crude overdose mortality rates (n = 28 samples) ranged from 0.04 to 46.6 per 100 000 person-years.",
+       "sha": "7264950f4e37ec9c"
+      },
       {
-       "label": "L1",
-       "ref": "dowell_2025",
-       "where": "Widespread fentanyl saturation and decreased drug use among key drivers",
-       "quote": "While consistent data on numbers of people at risk of overdose in the U.S. over time are limited, National Survey on Drug Use and Health (NSDUH) data show estimated prevalence of OUD",
-       "sha": "f8c8f4c52a17d441"
+       "label": "F2",
+       "ref": "odonnell_2017",
+       "where": "Text",
+       "quote": "Total deaths involving heroin increased more sharply during 2010–2015 than during 2006–2009 in all regions, with the largest increases occurring during 2010–2015 in the Northeast (average yearly increase of 1.02 deaths per 100,000 population) and Midwest (average yearly increase of 0.89 deaths per 100,000 population)",
+       "sha": "4e08259f0e62e910"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: it copies 18 words of its source in a row (“consistent data on numbers of people at risk …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+     "by": "the second reader",
+     "said": "The 0.04–46.6 range is for population-based crude overdose mortality rates generally, not heroin mortality rates. The other figures are average yearly increases during 2010–2015; the sentence omits those qualifications."
     },
     {
-     "part": "how1",
-     "text": "A review of take-home naloxone calls it a well-established essential medicine for life-threatening heroin or opioid overdose in emergency medicine.",
+     "part": "but",
+     "text": "The range in mortality rates is likely due to diversity in regions, time periods, and samples.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "strang_2019",
-       "where": "Abstract",
-       "quote": "Naloxone is a well-established essential medicine for the treatment of life‑threatening heroin/opioid overdose in emergency medicine.",
-       "sha": "1d0f544e02759276"
+       "label": "L3",
+       "ref": "martins_2015",
+       "where": "Summary",
+       "quote": "This range is likely attributable to the diversity in regions, time periods, and samples.",
+       "sha": "7264950f4e37ec9c"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (Sentence 1 directly attempts to give a heroin mortality rate, but the passages do not support that attribution. Sentence 2 explains variation in general overdose mortality rates, not heroin mortality rates.)"
     },
     {
      "part": "how2",
-     "text": "In prisoners with a past history of heroin use by injection, 1 in 200 died within two weeks of release, with most deaths caused by opioid overdose.",
+     "text": "The largest increases in total deaths involving heroin occurred in the Northeast and Midwest at 1.02 and 0.89 deaths per 100,000 population.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "strang_2019",
-       "where": "Clusters of Deaths and Crucial At-Risk Populations",
-       "quote": "For prisoners with a previous history of heroin use by injection, one in 200 will be dead within a fortnight of their release from prison, with most deaths being caused by opioid overdose.",
-       "sha": "a4ac9b23bd0228d3"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "An overdose can be fatal.",
-     "rests_on": [
+       "label": "DA",
+       "ref": "odonnell_2017",
+       "where": "Text",
+       "quote": "CDC examined trends in unintentional and undetermined deaths involving heroin or synthetic opioids excluding methadone",
+       "sha": "4ef8b4dd7d6350c2"
+      },
       {
-       "label": "F6",
-       "ref": "healthcanada_heroin",
-       "where": "Top of the page",
-       "quote": "An overdose can be fatal.",
-       "sha": "d81cd05d3b808043"
+       "label": "F2",
+       "ref": "odonnell_2017",
+       "where": "Text",
+       "quote": "Total deaths involving heroin increased more sharply during 2010–2015 than during 2006–2009 in all regions, with the largest increases occurring during 2010–2015 in the Northeast (average yearly increase of 1.02 deaths per 100,000 population) and Midwest (average yearly increase of 0.89 deaths per 100,000 population)",
+       "sha": "4e08259f0e62e910"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage gives average yearly increases during 2010–2015, qualifications the sentence omits."
     }
    ]
   },
@@ -689,68 +1027,84 @@
    "parts": [
     {
      "part": "short",
-     "text": "Not known from these items. One paper reports that one in 200 prisoners who previously used heroin by injection die within two weeks of release, most from opioid overdose.",
+     "text": "Heroin mortality rates ranged from 0.04 to 46.6 per 100,000 person-years, with increases of 1.02 and 0.89 deaths per 100,000 population in the Northeast and Midwest.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "strang_2019",
-       "where": "Clusters of Deaths and Crucial At-Risk Populations",
-       "quote": "For prisoners with a previous history of heroin use by injection, one in 200 will be dead within a fortnight of their release from prison, with most deaths being caused by opioid overdose.",
-       "sha": "a4ac9b23bd0228d3"
+       "label": "F17",
+       "ref": "martins_2015b",
+       "where": "Summary",
+       "quote": "Population-based crude overdose mortality rates (n = 28 samples) ranged from 0.04 to 46.6 per 100 000 person-years.",
+       "sha": "7264950f4e37ec9c"
+      },
+      {
+       "label": "F2",
+       "ref": "odonnell_2017",
+       "where": "Text",
+       "quote": "Total deaths involving heroin increased more sharply during 2010–2015 than during 2006–2009 in all regions, with the largest increases occurring during 2010–2015 in the Northeast (average yearly increase of 1.02 deaths per 100,000 population) and Midwest (average yearly increase of 0.89 deaths per 100,000 population)",
+       "sha": "4e08259f0e62e910"
       }
      ],
      "ok": true
     },
     {
      "part": "but",
-     "text": "The items give no overall death rate for people who use heroin, and the one figure given is for people released from prison, not all heroin users.",
+     "text": "The range in mortality rates is likely due to diversity in regions, time periods, and samples.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "strang_2019",
-       "where": "Clusters of Deaths and Crucial At-Risk Populations",
-       "quote": "For prisoners with a previous history of heroin use by injection, one in 200 will be dead within a fortnight of their release from prison, with most deaths being caused by opioid overdose.",
-       "sha": "a4ac9b23bd0228d3"
+       "label": "L3",
+       "ref": "martins_2015",
+       "where": "Summary",
+       "quote": "This range is likely attributable to the diversity in regions, time periods, and samples.",
+       "sha": "7264950f4e37ec9c"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "Population-based crude overdose mortality rates ranged from 0.04 to 46.6 per 100,000 person-years.",
+     "rests_on": [
+      {
+       "label": "DF",
+       "ref": "martins_2015b",
+       "where": "Summary",
+       "quote": "The aim of this study was to systematically synthesize the peer-reviewed literature to document the global epidemiological profile of unintentional drug overdoses and the prevalence, time trends, mortality rates, and correlates of drug overdoses.",
+       "sha": "e7a01759e66b7df6"
       },
       {
-       "label": "L1",
-       "ref": "dowell_2025",
-       "where": "Widespread fentanyl saturation and decreased drug use among key drivers",
-       "quote": "While consistent data on numbers of people at risk of overdose in the U.S. over time are limited, National Survey on Drug Use and Health (NSDUH) data show estimated prevalence of OUD",
-       "sha": "f8c8f4c52a17d441"
+       "label": "F17",
+       "ref": "martins_2015b",
+       "where": "Summary",
+       "quote": "Population-based crude overdose mortality rates (n = 28 samples) ranged from 0.04 to 46.6 per 100 000 person-years.",
+       "sha": "7264950f4e37ec9c"
       }
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: words that are not person-first (“users”)"
-    },
-    {
-     "part": "how1",
-     "text": "Naloxone is an established essential medicine for treating life-threatening heroin and opioid overdose in emergency medicine.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "strang_2019",
-       "where": "Abstract",
-       "quote": "Naloxone is a well-established essential medicine for the treatment of life‑threatening heroin/opioid overdose in emergency medicine.",
-       "sha": "1d0f544e02759276"
-      }
-     ],
-     "ok": true
+     "said": "a rule: it repeats 10 words of the short answer (“mortality rates ranged from 0.04 to 46.6 per 100,000”): each line of How adds something the short answer does not already say; a number that is not in the paper's words it rests on (100000): it stands in [F2]; name that item too among the ones this s"
     },
     {
      "part": "how2",
-     "text": "In prisoners with a past history of heroin use by injection, about 1 in 200 died within two weeks of release from prison, most from opioid overdose.",
+     "text": "Total deaths involving heroin increased by 1.02 and 0.89 deaths per 100,000 population in the Northeast and Midwest during 2010-2015.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "strang_2019",
-       "where": "Clusters of Deaths and Crucial At-Risk Populations",
-       "quote": "For prisoners with a previous history of heroin use by injection, one in 200 will be dead within a fortnight of their release from prison, with most deaths being caused by opioid overdose.",
-       "sha": "a4ac9b23bd0228d3"
+       "label": "DA",
+       "ref": "odonnell_2017",
+       "where": "Text",
+       "quote": "CDC examined trends in unintentional and undetermined deaths involving heroin or synthetic opioids excluding methadone",
+       "sha": "4ef8b4dd7d6350c2"
+      },
+      {
+       "label": "F2",
+       "ref": "odonnell_2017",
+       "where": "Text",
+       "quote": "Total deaths involving heroin increased more sharply during 2010–2015 than during 2006–2009 in all regions, with the largest increases occurring during 2010–2015 in the Northeast (average yearly increase of 1.02 deaths per 100,000 population) and Midwest (average yearly increase of 0.89 deaths per 100,000 population)",
+       "sha": "4e08259f0e62e910"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it repeats 12 words of the short answer (“1.02 and 0.89 deaths per 100,000 population in the”): each line of How adds something the short answer does not already say"
     }
    ]
   }
