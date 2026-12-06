@@ -25,3 +25,21 @@ convention opposite to Roberts 2016 (said in the statement).
 22 anchors, 0 to fix; schema valid; slim cards `sc_muller_2019` (AMSTAR 2, moderate confidence) and `sc_mccann_2000`
 (narrative review, high) pass `check_card.py`. Editor: add both answers to `data/site/pages.json` myths
 (`m-stimulants`, `m-stories`).
+
+## Fix pass after checker 922
+
+Followed through: null results read "no clear difference" (statements, plain, grade notes, lines, cards);
+"volunteers", "small sample" and "withdrawn for the study" taken out of `cl_mdma_spinal_fluid` and its lines (not on the
+review's pages); "these papers" became "the review". `cl_mdma_occasional_use` thinned: group results, tablet counts and
+the authors' caveats now point to `cl_mdma_holes_in_brain` by id; magnitude keeps only what it adds. One departure from
+the checker: its holes short said "no difference in markers of brain cells"; changed to "no clear difference", per the
+coordinator's rule.
+
+Restored, unchecked (ai-located), for a whole-page re-check:
+- `cl_mdma_holes_in_brain` [22] PDF p. 15 (other-drug differences in all but one study); [23] PDF p. 17 (the
+  six-tablet study); [24] PDF pp. 18-19 (neuron and glial markers, not validated; limits). Thalamus fail-safe N not
+  restored: no sentence uses it.
+- `cl_mdma_occasional_use` [8] p. 407 (measures analysed; no serotonin, mood, sleep, temperature or blood measure,
+  editors' reading of all pages).
+- Cards, one replacement each for the two rejected: occasional use ("also measured mood, sleep and body temperature",
+  false); holes in the brain ("the scan marker shows damage directly", false).
