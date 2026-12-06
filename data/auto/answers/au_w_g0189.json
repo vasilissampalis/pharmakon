@@ -20,37 +20,41 @@
   "on": "2026-12-06",
   "models": {
    "reader": "gemini:gemini-3.1-flash-lite",
-   "writer": "gemini:gemma-4-26b-a4b-it",
+   "writer": "groq:qwen/qwen3.8-27b",
    "checker": "gemini:gemini-3.5-flash-lite",
    "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.1-flash-lite",
-   "team": "team Z",
-   "reader_2": "gemini:gemini-3.1-flash-lite",
+   "also1": "gemini:gemini-3.6-flash",
+   "team": "team L",
+   "reader_2": "groq:openai/gpt-oss-20b",
    "reader_3": "openrouter:openai/gpt-oss-120b",
-   "also1_else": "gemini:gemma-4-31b-it",
+   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
    "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "47698923796",
+  "run": "47700023775",
   "read_by": {
-   "gemini-3.1-flash-lite": 2,
-   "gemma-4-31b-it": 1
+   "gemini-3.1-flash-lite": 8,
+   "gpt-oss-20b": 1
   },
-  "read_seconds": 100,
+  "read_seconds": 58,
   "from": {
    "papers": 1,
    "summaries": 0,
-   "official": 0
+   "official": 2
   },
   "neurons": 0.0,
-  "seconds": 100
+  "seconds": 248
  },
- "status": "none",
- "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
+ "status": "published",
+ "why": "passed every gate",
  "gates": {
   "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
-  "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "1 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 0 official page(s), 0 paper(s) read in summary only"
+  "read": "6 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 2 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how2: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.57, but 0.83, how1 0.93, how3 0.96, how4 0.88",
+  "check": "every sentence kept was accepted by the second reader (gemini:gemini-3.5-flash-lite) and by gemini:gemini-3.6-flash; 1 How-do-we-know line(s) dropped",
+  "but": "the writer's But was not accepted (The passage says it would be useful to know rather than stating it is not yet known.): the code wrote the But itself, from what this answer rests on",
+  "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
   {
@@ -114,7 +118,7 @@
      "where": "Discussion",
      "quote": "this study examined detoxification admissions among the only 2 drug classes without a diagnostically defined withdrawal syndrome: hallucinogens and inhalants, based on the Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text Revision criteria.",
      "text": "Hallucinogens and inhalants are the only two drug classes that do not have a diagnostically defined withdrawal syndrome according to the Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text Revision criteria.",
-     "id": "F1",
+     "id": "F4",
      "second_hand": ""
     }
    ],
@@ -124,15 +128,243 @@
      "where": "Discussion",
      "quote": "Study limitations must be considered alongside these findings, such as the dataset only capturing treatment in facilities that receive public funds.",
      "text": "The findings are limited because the dataset only includes treatment episodes from facilities that receive public funds.",
-     "id": "L1",
+     "id": "L2",
      "second_hand": ""
     }
    ],
-   "tag": "A"
+   "tag": "B"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "frank_poppers",
+    "type": "webpage",
+    "title": "alkyl nitrites",
+    "author": [
+     {
+      "literal": "FRANK"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      []
+     ]
+    },
+    "URL": "https://www.talktofrank.com/drug/poppers",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       6
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-06"
+    }
+   },
+   "title": "alkyl nitrites",
+   "year": null,
+   "kind": "official",
+   "people": true,
+   "near": 0.575,
+   "name": "FRANK",
+   "short": "FRANK",
+   "tier": 1,
+   "address": "https://www.talktofrank.com/drug/poppers",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 12,
+     "where": "Mixing Alkyl nitrites with other drugs / Can you get addicted?",
+     "quote": "There’s no evidence to suggest that poppers are physically or psychologically addictive.",
+     "text": "There is no evidence to suggest that poppers are physically or psychologically addictive.",
+     "id": "F5",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "C"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "adf_amyl-nitrite",
+    "type": "webpage",
+    "title": "Alkyl nitrites (amyl)",
+    "author": [
+     {
+      "literal": "Alcohol and Drug Foundation"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       5,
+       20
+      ]
+     ]
+    },
+    "URL": "https://adf.org.au/drug-facts/amyl-nitrite/",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       6
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-06"
+    }
+   },
+   "title": "Alkyl nitrites (amyl)",
+   "year": 2025,
+   "kind": "official",
+   "people": true,
+   "near": 0.537,
+   "name": "Alcohol and Drug Foundation",
+   "short": "Australia's Alcohol and Drug Foundation",
+   "tier": 2,
+   "address": "https://adf.org.au/drug-facts/amyl-nitrite/",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 20,
+     "where": "Withdrawal",
+     "quote": "There are no known alkyl nitrite withdrawal symptoms, however if you experience symptoms after stopping or reducing your use, or have concerns, contact your doctor or the help and support services listed below for advice and support.",
+     "text": "There are no known withdrawal symptoms for alkyl nitrites, though people who use them should contact a doctor if they experience symptoms or have concerns after stopping or reducing their use.",
+     "id": "F6",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "D"
   }
  ],
- "parts": [],
- "complete": false,
+ "parts": [
+  {
+   "part": "short",
+   "text": "No known withdrawal symptoms exist for poppers. There is no evidence they are physically or psychologically addictive.",
+   "uses": [
+    "F6",
+    "F5",
+    "F4"
+   ],
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "adf_amyl-nitrite",
+     "where": "Withdrawal",
+     "quote": "There are no known alkyl nitrite withdrawal symptoms, however if you experience symptoms after stopping or reducing your use, or have concerns, contact your doctor or the help and support services listed below for advice and support.",
+     "sha": "e055c570d2880a03"
+    },
+    {
+     "label": "F5",
+     "ref": "frank_poppers",
+     "where": "Mixing Alkyl nitrites with other drugs / Can you get addicted?",
+     "quote": "There’s no evidence to suggest that poppers are physically or psychologically addictive.",
+     "sha": "42d4628bfcbbe266"
+    },
+    {
+     "label": "F4",
+     "ref": "geiger_2025",
+     "where": "Discussion",
+     "quote": "this study examined detoxification admissions among the only 2 drug classes without a diagnostically defined withdrawal syndrome: hallucinogens and inhalants, based on the Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text Revision criteria.",
+     "sha": "f5a7ce05c3e6f3a4"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "This rests on 1 other paper and 2 official pages.",
+   "uses": [
+    "DB",
+    "F5",
+    "F6"
+   ],
+   "fixed": true,
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "geiger_2025",
+     "where": "Abstract",
+     "quote": "This descriptive study provides an analysis of detoxification admissions for individuals with hallucinogens or inhalants as their primary substance.",
+     "sha": "9444f140a7d830a7"
+    },
+    {
+     "label": "F5",
+     "ref": "frank_poppers",
+     "where": "Mixing Alkyl nitrites with other drugs / Can you get addicted?",
+     "quote": "There’s no evidence to suggest that poppers are physically or psychologically addictive.",
+     "sha": "42d4628bfcbbe266"
+    },
+    {
+     "label": "F6",
+     "ref": "adf_amyl-nitrite",
+     "where": "Withdrawal",
+     "quote": "There are no known alkyl nitrite withdrawal symptoms, however if you experience symptoms after stopping or reducing your use, or have concerns, contact your doctor or the help and support services listed below for advice and support.",
+     "sha": "e055c570d2880a03"
+    }
+   ]
+  },
+  {
+   "part": "how1",
+   "text": "People who use alkyl nitrites should contact a doctor if they experience symptoms after stopping or reducing use.",
+   "uses": [
+    "F6"
+   ],
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "adf_amyl-nitrite",
+     "where": "Withdrawal",
+     "quote": "There are no known alkyl nitrite withdrawal symptoms, however if you experience symptoms after stopping or reducing your use, or have concerns, contact your doctor or the help and support services listed below for advice and support.",
+     "sha": "e055c570d2880a03"
+    }
+   ],
+   "quote": "There are no known alkyl nitrite withdrawal symptoms, however if you experience symptoms",
+   "quote_ref": "adf_amyl-nitrite"
+  },
+  {
+   "part": "how3",
+   "text": "Inhalants are one of only two drug classes without a defined withdrawal syndrome in the main mental health manual.",
+   "uses": [
+    "DB",
+    "F4"
+   ],
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "geiger_2025",
+     "where": "Abstract",
+     "quote": "This descriptive study provides an analysis of detoxification admissions for individuals with hallucinogens or inhalants as their primary substance.",
+     "sha": "9444f140a7d830a7"
+    },
+    {
+     "label": "F4",
+     "ref": "geiger_2025",
+     "where": "Discussion",
+     "quote": "this study examined detoxification admissions among the only 2 drug classes without a diagnostically defined withdrawal syndrome: hallucinogens and inhalants, based on the Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text Revision criteria.",
+     "sha": "f5a7ce05c3e6f3a4"
+    }
+   ],
+   "quote": "examined detoxification admissions among the only 2 drug classes without a diagnostically defined withdrawal syndrome",
+   "quote_ref": "geiger_2025"
+  }
+ ],
+ "complete": true,
  "missing": "",
  "wanted": [
   {
@@ -166,6 +398,14 @@
    "why": "no draft passed: broken at try 3: short: a clinical word where an everyday one exists (“withdrawal syndrome”): say it plainly",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-06",
+   "lane": 19,
+   "status": "none",
+   "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -182,9 +422,8 @@
    "read": "full",
    "kind": "other",
    "at": "10.2147/sar.s14937",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 3,
+   "thrown": []
   },
   {
    "title": "A Descriptive Study of Hallucinogen and Inhalant Detoxification Admissions From 2006 to 2022",
@@ -208,9 +447,421 @@
    "at": "https://www.fda.gov/consumers/consumer-updates/ingesting-or-inhaling-nitrite-poppers-can-cause-severe-injury-or-death",
    "kept": 0,
    "thrown": []
+  },
+  {
+   "title": "alkyl nitrites",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.talktofrank.com/drug/poppers",
+   "kept": 1,
+   "thrown": []
+  },
+  {
+   "title": "Alkyl nitrites (amyl)",
+   "read": "page",
+   "kind": "official",
+   "at": "https://adf.org.au/drug-facts/amyl-nitrite/",
+   "kept": 1,
+   "thrown": []
+  },
+  {
+   "title": "Commonalities and Differences Across Substance Use Disorders: Phenomenological and Epidemiological Aspects",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.1111/acer.12838",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Queering poppers literature: A critical interpretive synthesis of health sciences research on alkyl nitrite use and Canadian policy",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.1016/j.drugpo.2021.103546",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "'Poppers Maculopathy' and the adverse ophthalmic outcomes from the recreational use of alkyl nitrate inhalants: a systematic review",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.1080/08820538.2022.2108717",
+   "kept": 0,
+   "thrown": []
   }
  ],
- "soft": "a source could not be fetched",
+ "plan": {
+  "short": [
+   "F6",
+   "F5",
+   "F4"
+  ],
+  "direct": "",
+  "but": [
+   "L1"
+  ],
+  "how": [
+   [
+    "F6"
+   ],
+   [
+    "F5"
+   ],
+   [
+    "DB",
+    "F4"
+   ],
+   [
+    "DA",
+    "F1",
+    "F3"
+   ]
+  ],
+  "unanswered": ""
+ },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how2",
+   "text": "There is no evidence to suggest that poppers are physically or psychologically addictive.",
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "frank_poppers",
+     "where": "Mixing Alkyl nitrites with other drugs / Can you get addicted?",
+     "quote": "There’s no evidence to suggest that poppers are physically or psychologically addictive.",
+     "sha": "42d4628bfcbbe266"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "There is no evidence to suggest that poppers are physically or psychologically addictive.",
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "frank_poppers",
+     "where": "Mixing Alkyl nitrites with other drugs / Can you get addicted?",
+     "quote": "There’s no evidence to suggest that poppers are physically or psychologically addictive.",
+     "sha": "42d4628bfcbbe266"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  },
+  {
+   "try": 3,
+   "part": "but",
+   "text": "It is not yet known which symptoms are most common for specific types of inhalants.",
+   "rests_on": [
+    {
+     "label": "L1",
+     "ref": "perron_2011",
+     "where": "Conclusion › Reprise of findings",
+     "quote": "Ideally, it would be useful to know which symptoms are most common among inhalant users, especially for different types of inhalants.",
+     "sha": "c4bad77e06d6f76b"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage says it would be useful to know rather than stating it is not yet known."
+  },
+  {
+   "try": 3,
+   "part": "how4",
+   "text": "In a national survey, 53.4% of people with inhalant dependence experienced withdrawal, with tiredness and nausea common.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "perron_2011",
+     "where": "Abstract",
+     "quote": "Using data from the National Epidemiologic Survey on Alcohol and Related Conditions, this study examines the prevalence of withdrawal symptoms among inhalant users.",
+     "sha": "8e207c9ca4f43a85"
+    },
+    {
+     "label": "F1",
+     "ref": "perron_2011",
+     "where": "Results › Comparison of inhalant withdrawal symptoms",
+     "quote": "The most commonly reported withdrawal symptoms among persons with inhalant dependence were hypersomnia (63.6%), feeling tired (55.4%), and nausea (46.0%).",
+     "sha": "61e8da8f566f10db"
+    },
+    {
+     "label": "F3",
+     "ref": "perron_2011",
+     "where": "Results › Summary of DSM-IV diagnostic criterion for inhalant use disorders",
+     "quote": "Among persons with inhalant dependence, the majority (53.4%) experienced withdrawal.",
+     "sha": "06a7234ead94f2cf"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage states that feeling tired was 55.4%, not mentioned as 53.4% (53.4% is the percentage of people with inhalant dependence who experienced withdrawal)."
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.5694,
+   "but": 0.8343,
+   "how1": 0.9293,
+   "how3": 0.9617,
+   "how4": 0.8758
+  },
+  "scores_quotes_alone": {
+   "short": 0.4901,
+   "but": 0.828,
+   "how1": 0.9253,
+   "how3": 0.6541,
+   "how4": 0.938
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "There are no known withdrawal symptoms for poppers. There is no evidence they are physically or psychologically addictive.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "adf_amyl-nitrite",
+       "where": "Withdrawal",
+       "quote": "There are no known alkyl nitrite withdrawal symptoms, however if you experience symptoms after stopping or reducing your use, or have concerns, contact your doctor or the help and support services listed below for advice and support.",
+       "sha": "e055c570d2880a03"
+      },
+      {
+       "label": "F5",
+       "ref": "frank_poppers",
+       "where": "Mixing Alkyl nitrites with other drugs / Can you get addicted?",
+       "quote": "There’s no evidence to suggest that poppers are physically or psychologically addictive.",
+       "sha": "42d4628bfcbbe266"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "It is not yet known which withdrawal symptoms are most common for specific types of inhalants.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "perron_2011",
+       "where": "Conclusion › Reprise of findings",
+       "quote": "Ideally, it would be useful to know which symptoms are most common among inhalant users, especially for different types of inhalants.",
+       "sha": "c4bad77e06d6f76b"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer"
+    },
+    {
+     "part": "how1",
+     "text": "People who use alkyl nitrites should contact a doctor if they experience symptoms or have concerns after stopping or reducing their use.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "adf_amyl-nitrite",
+       "where": "Withdrawal",
+       "quote": "There are no known alkyl nitrite withdrawal symptoms, however if you experience symptoms after stopping or reducing your use, or have concerns, contact your doctor or the help and support services listed below for advice and support.",
+       "sha": "e055c570d2880a03"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Inhalants are one of only two drug classes without a diagnostically defined withdrawal syndrome in the Diagnostic and Statistical Manual of Mental Disorders.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "geiger_2025",
+       "where": "Abstract",
+       "quote": "This descriptive study provides an analysis of detoxification admissions for individuals with hallucinogens or inhalants as their primary substance.",
+       "sha": "9444f140a7d830a7"
+      },
+      {
+       "label": "F4",
+       "ref": "geiger_2025",
+       "where": "Discussion",
+       "quote": "this study examined detoxification admissions among the only 2 drug classes without a diagnostically defined withdrawal syndrome: hallucinogens and inhalants, based on the Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text Revision criteria.",
+       "sha": "f5a7ce05c3e6f3a4"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "In a national sample, 53.4% of people with inhalant dependence experienced withdrawal, with hypersomnia, tiredness, and nausea being most common.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "perron_2011",
+       "where": "Abstract",
+       "quote": "Using data from the National Epidemiologic Survey on Alcohol and Related Conditions, this study examines the prevalence of withdrawal symptoms among inhalant users.",
+       "sha": "8e207c9ca4f43a85"
+      },
+      {
+       "label": "F1",
+       "ref": "perron_2011",
+       "where": "Results › Comparison of inhalant withdrawal symptoms",
+       "quote": "The most commonly reported withdrawal symptoms among persons with inhalant dependence were hypersomnia (63.6%), feeling tired (55.4%), and nausea (46.0%).",
+       "sha": "61e8da8f566f10db"
+      },
+      {
+       "label": "F3",
+       "ref": "perron_2011",
+       "where": "Results › Summary of DSM-IV diagnostic criterion for inhalant use disorders",
+       "quote": "Among persons with inhalant dependence, the majority (53.4%) experienced withdrawal.",
+       "sha": "06a7234ead94f2cf"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The sentence states that hypersomnia, tiredness, and nausea were the most common withdrawal symptoms, but the passage states that hypersomnia (63.6%), feeling tired (55.4%), and nausea (46.0%) were the most commonly reported withdrawal symp"
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "No known withdrawal symptoms exist for poppers. There is no evidence they are physically or psychologically addictive, and they lack a defined withdrawal syndrome in medical manuals.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "adf_amyl-nitrite",
+       "where": "Withdrawal",
+       "quote": "There are no known alkyl nitrite withdrawal symptoms, however if you experience symptoms after stopping or reducing your use, or have concerns, contact your doctor or the help and support services listed below for advice and support.",
+       "sha": "e055c570d2880a03"
+      },
+      {
+       "label": "F5",
+       "ref": "frank_poppers",
+       "where": "Mixing Alkyl nitrites with other drugs / Can you get addicted?",
+       "quote": "There’s no evidence to suggest that poppers are physically or psychologically addictive.",
+       "sha": "42d4628bfcbbe266"
+      },
+      {
+       "label": "F4",
+       "ref": "geiger_2025",
+       "where": "Discussion",
+       "quote": "this study examined detoxification admissions among the only 2 drug classes without a diagnostically defined withdrawal syndrome: hallucinogens and inhalants, based on the Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text Revision criteria.",
+       "sha": "f5a7ce05c3e6f3a4"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a clinical word where an everyday one exists (“withdrawal syndrome”): say it plainly"
+    },
+    {
+     "part": "but",
+     "text": "It is not yet known which withdrawal symptoms are most common for specific types of inhalants.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "perron_2011",
+       "where": "Conclusion › Reprise of findings",
+       "quote": "Ideally, it would be useful to know which symptoms are most common among inhalant users, especially for different types of inhalants.",
+       "sha": "c4bad77e06d6f76b"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "People who use alkyl nitrites should contact a doctor if they experience symptoms or have concerns after stopping or reducing their use.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "adf_amyl-nitrite",
+       "where": "Withdrawal",
+       "quote": "There are no known alkyl nitrite withdrawal symptoms, however if you experience symptoms after stopping or reducing your use, or have concerns, contact your doctor or the help and support services listed below for advice and support.",
+       "sha": "e055c570d2880a03"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "There is no evidence to suggest that poppers are physically or psychologically addictive.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "frank_poppers",
+       "where": "Mixing Alkyl nitrites with other drugs / Can you get addicted?",
+       "quote": "There’s no evidence to suggest that poppers are physically or psychologically addictive.",
+       "sha": "42d4628bfcbbe266"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+    },
+    {
+     "part": "how3",
+     "text": "Hallucinogens and inhalants are the only two drug classes without a diagnostically defined withdrawal syndrome in the Diagnostic and Statistical Manual of Mental Disorders.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "geiger_2025",
+       "where": "Abstract",
+       "quote": "This descriptive study provides an analysis of detoxification admissions for individuals with hallucinogens or inhalants as their primary substance.",
+       "sha": "9444f140a7d830a7"
+      },
+      {
+       "label": "F4",
+       "ref": "geiger_2025",
+       "where": "Discussion",
+       "quote": "this study examined detoxification admissions among the only 2 drug classes without a diagnostically defined withdrawal syndrome: hallucinogens and inhalants, based on the Diagnostic and Statistical Manual of Mental Disorders, Fifth Edition, Text Revision criteria.",
+       "sha": "f5a7ce05c3e6f3a4"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "In a national sample of inhalant users, 53.4% of those meeting dependence criteria experienced withdrawal, with hypersomnia, tiredness, and nausea most common.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "perron_2011",
+       "where": "Abstract",
+       "quote": "Using data from the National Epidemiologic Survey on Alcohol and Related Conditions, this study examines the prevalence of withdrawal symptoms among inhalant users.",
+       "sha": "8e207c9ca4f43a85"
+      },
+      {
+       "label": "F1",
+       "ref": "perron_2011",
+       "where": "Results › Comparison of inhalant withdrawal symptoms",
+       "quote": "The most commonly reported withdrawal symptoms among persons with inhalant dependence were hypersomnia (63.6%), feeling tired (55.4%), and nausea (46.0%).",
+       "sha": "61e8da8f566f10db"
+      },
+      {
+       "label": "F3",
+       "ref": "perron_2011",
+       "where": "Results › Summary of DSM-IV diagnostic criterion for inhalant use disorders",
+       "quote": "Among persons with inhalant dependence, the majority (53.4%) experienced withdrawal.",
+       "sha": "06a7234ead94f2cf"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“users”)"
+    }
+   ]
+  }
+ ],
+ "with_checked": {
+  "differs": [],
+  "same": []
+ },
  "place": {
   "home": "alkyl-nitrites-and-inhalants",
   "also": [],
