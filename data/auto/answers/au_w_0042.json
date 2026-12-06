@@ -17,137 +17,139 @@
   "lsd"
  ],
  "made": {
-  "on": "2026-11-29",
+  "on": "2026-12-06",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "openrouter:openai/gpt-oss-120b",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "46215577551",
+  "run": "47650567668",
+  "read_by": {
+   "gemini-3.5-flash-lite": 4,
+   "gemini-3.1-flash-lite": 2,
+   "gpt-oss-20b": 1
+  },
   "read_seconds": 100,
   "from": {
    "papers": 2,
    "summaries": 0,
-   "official": 0
+   "official": 1
   },
   "neurons": 0.0,
-  "seconds": 100
+  "seconds": 171
  },
  "status": "none",
- "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service",
+ "why": "the answer was not accepted: our own checker does not find it in the words it rests on (0.05): say only what those words say, in their own measure",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-120b read from there",
-  "read": "3 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 0 official page(s), 0 paper(s) read in summary only"
+  "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
+  "read": "6 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 3 of 5",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.05, but 0.95, how1 0.92, how2 0.90, how3 0.11",
+  "check": "short: NOT accepted: our own checker does not find it in the words it rests on (0.05): say only what those words say, in their own measure; but: NOT accepted: it is about something else than the short answer (Sentence 2 talks about the difficulty of predicting which individuals will experience adverse effects, which is a limitation about prediction rather than a direct doubt or restriction on the claim in sentence 1 that large doses can cause ov); how1: accepted; how2: accepted; how3: accepted",
+  "rules": "broken at try 2: short: a clinical word where an everyday one exists (“cardiovascular”): say it plainly"
  },
  "sources": [
   {
    "read": "full",
    "ref": {
-    "id": "dolder_2017",
+    "id": "suleria_2025",
     "type": "article-journal",
-    "title": "Pharmacokinetics and pharmacodynamics of lysergic acid diethylamide in healthy subjects",
+    "title": "Lysergic acid diethylamide (LSD) and the heart: Exploring the potential impacts of LSD on cardiovascular function",
     "author": [
      {
-      "family": "Dolder",
-      "given": "Patrick C."
+      "family": "Suleria",
+      "given": "Akshita"
      },
      {
-      "family": "Schmid",
-      "given": "Yasmin"
+      "family": "Verma",
+      "given": "Sakshi"
      },
      {
-      "family": "Steuer",
-      "given": "Andrea E."
+      "family": "Arya",
+      "given": "Khanij"
      },
      {
-      "family": "Kraemer",
-      "given": "Thomas"
+      "family": "Stoltzfus",
+      "given": "Mason T"
      },
      {
-      "family": "Rentsch",
-      "given": "Katharina M."
+      "family": "Gupta",
+      "given": "Ira"
      },
      {
-      "family": "Hammann",
-      "given": "Felix"
+      "family": "Singh",
+      "given": "Bhupinder"
      },
      {
-      "family": "Liechti",
-      "given": "Matthias E."
+      "family": "Shaik",
+      "given": "Tanveer"
      }
     ],
-    "container-title": "Clinical Pharmacokinetics",
+    "container-title": "Cureus",
     "issued": {
      "date-parts": [
       [
-       2017
+       2025
       ]
      ]
     },
-    "DOI": "10.1007/s40262-017-0513-9",
+    "DOI": "10.7759/cureus.87356",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-29",
+     "verified_on": "2026-12-06",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-29"
+      "checked_on": "2026-12-06"
      }
     },
-    "volume": "56",
-    "issue": "10",
-    "page": "1219-1230",
-    "PMCID": "PMC5591798"
+    "PMCID": "PMC12322343"
    },
-   "doi": "10.1007/s40262-017-0513-9",
-   "pmcid": "PMC5591798",
-   "title": "Pharmacokinetics and Pharmacodynamics of Lysergic Acid Diethylamide in Healthy Subjects",
-   "year": 2017,
-   "journal": "Clinical pharmacokinetics",
-   "kind": "study",
-   "people": true,
-   "near": 0.724,
+   "doi": "10.7759/cureus.87356",
+   "pmcid": "PMC12322343",
+   "title": "Lysergic Acid Diethylamide (LSD) and the Heart: Exploring the Potential Impacts of LSD on Cardiovascular Function",
+   "year": 2025,
+   "journal": "Cureus",
+   "kind": "review",
+   "people": false,
+   "near": 0.67,
    "money": [
-    "This work was supported by the Swiss National Science Foundation (Grant No. 320030_170249 to ML) and the University Hospital Basel.",
-    "Patrick C. Dolder, Yasmin Schmid, Andrea E. Steuer, Thomas Kraemer, Katharina M. Rentsch, Felix Hammann, and Matthias E. Liechti declare no conflicts of interest."
+    "Conflicts of interest: In compliance with the ICMJE uniform disclosure form, all authors declare the following:",
+    "Payment/services info: All authors have declared that no financial support was received from any organization for the submitted work.",
+    "Financial relationships: All authors have declared that they have no financial relationships at present or within the previous three years with any organizations that might have an interest in the submitted work."
    ],
    "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "The aim of the present study was to characterize the pharmacokinetics and exposure–response relationship of oral LSD.",
-    "text": "Pharmacokinetic and exposure–response study of oral LSD in healthy subjects"
+    "passage": 6,
+    "where": "Introduction and background",
+    "quote": "This review does not assume therapeutic benefit but rather aims to explore the mechanisms by which LSD may influence cardiovascular health by exploring underlying mechanisms and comparing the existing literature",
+    "text": "a review of existing literature on the cardiovascular effects of LSD"
    },
    "findings": [
     {
-     "passage": 25,
-     "where": "Discussion",
-     "quote": "Overall, we observed linear dose and elimination kinetics of LSD up to 12 h after drug administration.",
-     "text": "LSD showed linear dose and elimination kinetics for up to 12 hours after oral administration.",
+     "passage": 17,
+     "where": "Review",
+     "quote": "It can cause major cardiovascular incidents like carotid artery occlusion and peripheral vascular occlusion, leading to cardiovascular collapse, cerebrovascular incidents, and peripheral ischemia in susceptible individuals.",
+     "text": "Large recreational doses of LSD can cause major cardiovascular incidents like carotid artery occlusion and peripheral vascular occlusion, leading to cardiovascular collapse, cerebrovascular incidents, and peripheral ischemia in susceptible individuals.",
      "id": "F1",
-     "second_hand": ""
-    },
-    {
-     "passage": 33,
-     "where": "Conclusion",
-     "quote": "LSD had dose-proportional pharmacokinetics and first-order elimination up to 12 h.",
-     "text": "LSD exhibited dose‑proportional pharmacokinetics and first‑order elimination for up to 12 hours.",
-     "id": "F2",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 32,
-     "where": "Discussion",
-     "quote": "First, the two doses of LSD were evaluated in two separate studies in different participants and not within subjects.",
-     "text": "The study did not evaluate both doses within the same participants.",
+     "passage": 29,
+     "where": "Conclusions",
+     "quote": "more detailed epidemiological studies that account for the doses and number of times LSD has been used will be needed to better understand any potential risks to the general population.",
+     "text": "More detailed epidemiological studies accounting for the doses and frequency of LSD use are needed to better understand potential risks to the general population.",
      "id": "L1",
      "second_hand": ""
     }
@@ -157,91 +159,186 @@
   {
    "read": "full",
    "ref": {
-    "id": "dolder_2016",
+    "id": "pouyan_2023",
     "type": "article-journal",
-    "title": "Pharmacokinetics and concentration-effect relationship of oral LSD in humans",
+    "title": "The effects of lysergic acid diethylamide (LSD) on the positive valence systems: A research domain criteria (RDoC)-informed systematic review",
     "author": [
      {
-      "family": "Dolder",
-      "given": "Patrick C."
+      "family": "Pouyan",
+      "given": "Niloufar"
      },
      {
-      "family": "Schmid",
-      "given": "Yasmin"
+      "family": "Younesi Sisi",
+      "given": "Farnaz"
      },
      {
-      "family": "Haschke",
-      "given": "Manuel"
+      "family": "Kargar",
+      "given": "Alireza"
      },
      {
-      "family": "Rentsch",
-      "given": "Katharina M."
+      "family": "Scheidegger",
+      "given": "Milan"
      },
      {
-      "family": "Liechti",
-      "given": "Matthias E."
+      "family": "McIntyre",
+      "given": "Roger S."
+     },
+     {
+      "family": "Morrow",
+      "given": "Jonathan D."
      }
     ],
-    "container-title": "International Journal of Neuropsychopharmacology",
+    "container-title": "CNS Drugs",
     "issued": {
      "date-parts": [
       [
-       2016
+       2023
       ]
      ]
     },
-    "DOI": "10.1093/ijnp/pyv072",
+    "DOI": "10.1007/s40263-023-01044-1",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-29",
+     "verified_on": "2026-12-06",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-29"
-     },
-     "online_first_year": 2015
+      "checked_on": "2026-12-06"
+     }
     },
-    "volume": "19",
-    "issue": "1",
-    "page": "pyv072",
-    "PMCID": "PMC4772267"
+    "volume": "37",
+    "issue": "12",
+    "page": "1027-1063",
+    "PMCID": "PMC10703966"
    },
-   "doi": "10.1093/ijnp/pyv072",
-   "pmcid": "PMC4772267",
-   "title": "Pharmacokinetics and Concentration-Effect Relationship of Oral LSD in Humans",
-   "year": 2015,
-   "journal": "The international journal of neuropsychopharmacology",
-   "kind": "study",
-   "people": false,
-   "near": 0.718,
-   "money": [
-    "AcknowledgmentsThe authors thank Stefan Borgwardt, Felix Müller, and Florian Enzler for their assistance with conducting the clinical study; Stephan Krähenbühl for comments on the manuscript; and Michael Arends for editorial assistance. Supported by the University Hospital Basel, Switzerland, and Swiss National Science Foundation (grant no. 320030_1449493)."
-   ],
+   "doi": "10.1007/s40263-023-01044-1",
+   "pmcid": "PMC10703966",
+   "title": "The effects of Lysergic Acid Diethylamide (LSD) on the Positive Valence Systems: A Research Domain Criteria (RDoC)-Informed Systematic Review",
+   "year": 2023,
+   "journal": "CNS drugs",
+   "kind": "review",
+   "people": true,
+   "near": 0.623,
+   "money": [],
    "design": {
-    "passage": 2,
+    "passage": 1,
     "where": "Abstract",
-    "quote": "We characterized the pharmacokinetic profile, pharmacokinetic‑pharmacodynamic relationship, and urine recovery of lysergic acid diethylamide and its main metabolite after administration of a single oral dose of lysergic acid diethylamide (200 μg) in 8 male and 8 female healthy subjects.",
-    "text": "single‑dose pharmacokinetic study in healthy human subjects"
+    "quote": "we aim to synthesize the existing literature concerning the impact of lysergic acid diethylamide (LSD) on the RDoC’s Positive Valence Systems (PVS) domain, and to identify potential avenues for further research.",
+    "text": "a systematic review of clinical studies investigating the effects of LSD on positive valence systems"
    },
    "findings": [
     {
-     "passage": 19,
-     "where": "Results › PK",
-     "quote": "Concentrations of LSD decreased following first‑order kinetics up to 12 hours with a half‑life of 3.6±0.9 hours.",
-     "text": "LSD has a first‑order elimination half‑life of 3.6 ± 0.9 hours during the first 12 hours after dosing.",
+     "passage": 72,
+     "where": "Discussion › Effects of LSD on Reward Responsiveness",
+     "quote": "It is also worth mentioning that LSD can elicit adverse reactions in certain individuals, and the ability to predict who may experience positive or adverse drug effects remains challenging.",
+     "text": "LSD can cause adverse reactions in some individuals, though it is difficult to predict who will experience these effects.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 72,
+     "where": "Discussion › Effects of LSD on Reward Responsiveness",
+     "quote": "While the consideration of factors like the setting, dosage, and individual risk profiles has generally contributed to a high level of safety, the identification of reliable predictors for distinguishing beneficial from adverse reactions to psychedelics remains an ongoing research priority.",
+     "text": "Factors such as setting, dosage, and individual risk profiles have generally contributed to a high level of safety for LSD.",
      "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 72,
+     "where": "Discussion › Effects of LSD on Reward Responsiveness",
+     "quote": "the ability to predict who may experience positive or adverse drug effects remains challenging.",
+     "text": "It is difficult to predict which individuals will experience positive or adverse effects from LSD.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
    "tag": "B"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "adf_lsd",
+    "type": "webpage",
+    "title": "LSD",
+    "author": [
+     {
+      "literal": "Alcohol and Drug Foundation"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       3,
+       17
+      ]
+     ]
+    },
+    "URL": "https://adf.org.au/drug-facts/lsd/",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       6
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-06"
+    }
+   },
+   "title": "LSD",
+   "year": 2025,
+   "kind": "official",
+   "people": true,
+   "near": 0.767,
+   "name": "Alcohol and Drug Foundation",
+   "short": "Australia's Alcohol and Drug Foundation",
+   "tier": 2,
+   "address": "https://adf.org.au/drug-facts/lsd/",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 11,
+     "where": "Overdose",
+     "quote": "If you take a large amount or have a strong batch, you could overdose.",
+     "text": "You could overdose if you take a large amount or have a strong batch.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 11,
+     "where": "Overdose",
+     "quote": "While LSD overdose deaths have been reported in Australia, most deaths linked to LSD are caused by accidents like falls or car crashes.",
+     "text": "While LSD overdose deaths have been reported in Australia, most deaths linked to LSD are caused by accidents like falls or car crashes.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "What is LSD?",
+     "quote": "Sometimes, what is sold as LSD can actually be other chemicals such as NBOMe or the 2C family of drugs (part of the new psychoactive substances). These drugs can be dangerous as their quality is inconsistent, and taking too much can be fatal - with a number of deaths having been reported.",
+     "text": "Sometimes, what is sold as LSD can actually be other chemicals such as NBOMe or the 2C family of drugs, and taking too much of these can be fatal with a number of deaths reported.",
+     "id": "F6",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "C"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "exact lethal dose amount",
  "wanted": [
   {
    "doi": "10.1016/j.forsciint.2018.01.006",
@@ -290,6 +387,14 @@
    "why": "about dying: written, but it does not meet the stricter bar for such an answer (a reader found that its lead can be read as saying a danger is small or absent): no answer yet",
    "short": "Yes, taking a large amount or a strong batch can lead to an overdose. LSD does not often cause overdoses, but it can lead to emotional and mental changes in perspective that may be upsetting or unsettling for some people.",
    "complete": false
+  },
+  {
+   "on": "2026-11-29",
+   "lane": 19,
+   "status": "none",
+   "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -298,7 +403,7 @@
    "read": "full",
    "kind": "study",
    "at": "10.1007/s40262-017-0513-9",
-   "kept": 2,
+   "kept": 0,
    "thrown": []
   },
   {
@@ -306,37 +411,415 @@
    "read": "full",
    "kind": "study",
    "at": "10.1093/ijnp/pyv072",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Suicidal cut-throat wound during LSD intoxication",
+   "read": "full",
+   "kind": "case",
+   "at": "10.1002/ccr3.5100",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Lysergic Acid Diethylamide (LSD) and the Heart: Exploring the Potential Impacts of LSD on Cardiovascular Function",
+   "read": "full",
+   "kind": "review",
+   "at": "10.7759/cureus.87356",
    "kept": 1,
    "thrown": [
     {
      "kind": "finding",
-     "text": "At the studied 200 μg oral dose, LSD did not produce acute tolerance.",
-     "quote": "No evidence of acute tolerance was observed, which would become apparent as clockwise hysteresis in the concentration‑response curve and has been shown for 3,4‑methylenedioxymethamphetamine (MDMA).",
-     "why": "a number of the sentence is not in its quote"
+     "text": "The lethal dosage of LSD ranges from 200 μg/kg to more than 1 mg/kg of human body mass, although most sources state that no such overdose has been reported in humans.",
+     "quote": "The lethal dosage (LD50) of LSD ranges from 200 μg/kg to more than 1 mg/kg of human body mass, while most sources state that no such overdose has been reported in humans.",
+     "why": "it holds an amount or a time between uses"
     },
     {
      "kind": "finding",
-     "text": "A single 200 μg oral dose of LSD produces physiological and psychotropic effects that last up to 12 hours.",
-     "quote": "LSD produces physiological and psychotropic effects lasting up to 12 hours, closely related to the plasma concentrations of LSD and inhibiting no acute tolerance.",
-     "why": "a number of the sentence is not in its quote"
+     "text": "One young man with an unremarkable medical history suffered a seizure, cardiorespiratory arrest, and severe neurological sequelae after ingesting 300 μg of LSD.",
+     "quote": "Aakerøy et al. described a case of a young man with an unremarkable medical history who suffered a seizure with subsequent cardiorespiratory arrest and severe neurological sequelae after ingesting a b",
+     "why": "it holds an amount or a time between uses"
+    }
+   ]
+  },
+  {
+   "title": "The effects of Lysergic Acid Diethylamide (LSD) on the Positive Valence Systems: A Research Domain Criteria (RDoC)-Informed Systematic Review",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1007/s40263-023-01044-1",
+   "kept": 2,
+   "thrown": []
+  },
+  {
+   "title": "LSD",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.talktofrank.com/drug/lsd",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "LSD",
+   "read": "page",
+   "kind": "official",
+   "at": "https://adf.org.au/drug-facts/lsd/",
+   "kept": 3,
+   "thrown": []
+  },
+  {
+   "title": "LSD",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/lsd.html",
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
+  }
+ ],
+ "plan": {
+  "short": [
+   "F4",
+   "F1"
+  ],
+  "direct": "Yes",
+  "but": [
+   "L2"
+  ],
+  "how": [
+   [
+    "F4",
+    "F5",
+    "F6"
+   ],
+   [
+    "DA",
+    "F1"
+   ]
+  ],
+  "unanswered": "exact lethal dose amount"
+ },
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    false,
+    "The passage discusses 'huge recreational dose (>100 μg)' rather than 'a large amount' causing major cardiovascular incidents, and the passage states that major cardiovascular incidents happen specifically in 'susceptible individuals', which"
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    true,
+    ""
+   ],
+   "how2": [
+    true,
+    ""
+   ],
+   "how3": [
+    false,
+    "The passage specifies 'huge recreational dose (>100 μg)' and 'carotid artery occlusion and peripheral vascular occlusion', while the sentence changes 'huge' to 'Large', and changes specific occlusions to 'blocked arteries' and 'heart failur"
+   ]
+  }
+ },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.049,
+   "but": 0.9526,
+   "how1": 0.917,
+   "how2": 0.8971,
+   "how3": 0.1051
+  },
+  "scores_quotes_alone": {
+   "short": 0.2554,
+   "but": 0.8366,
+   "how1": 0.7474,
+   "how2": 0.8161,
+   "how3": 0.0207
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. You could overdose if you take a large amount or have a strong batch. Large doses can cause major heart and blood vessel problems.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "adf_lsd",
+       "where": "Overdose",
+       "quote": "If you take a large amount or have a strong batch, you could overdose.",
+       "sha": "6a645e94367a8016"
+      },
+      {
+       "label": "F1",
+       "ref": "suleria_2025",
+       "where": "Review",
+       "quote": "It can cause major cardiovascular incidents like carotid artery occlusion and peripheral vascular occlusion, leading to cardiovascular collapse, cerebrovascular incidents, and peripheral ischemia in susceptible individuals.",
+       "sha": "cb1f033e496cae7a"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passage discusses 'huge recreational dose (>100 μg)' rather than 'a large amount' causing major cardiovascular incidents, and the passage states that major cardiovascular incidents happen specifically in 'susceptible individuals', which"
     },
     {
-     "kind": "finding",
-     "text": "Only 1 % of an oral LSD dose is excreted unchanged in urine within 24 hours.",
-     "quote": "Only 1% (2.1 μg or 6.4 nM) of the dose of LSD was eliminated in urine as LSD within 24 hours.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+     "part": "but",
+     "text": "It is difficult to predict which individuals will experience adverse effects from LSD.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "pouyan_2023",
+       "where": "Discussion › Effects of LSD on Reward Responsiveness",
+       "quote": "the ability to predict who may experience positive or adverse drug effects remains challenging.",
+       "sha": "ce2bff803aab904b"
+      }
+     ],
+     "ok": true
     },
     {
-     "kind": "limit",
-     "text": "The study could not reliably determine whether pharmacokinetics differ between males and females.",
-     "quote": "The study was too underpowered to statistically exclude sex differences in the PK of LSD.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+     "part": "how1",
+     "text": "Most deaths linked to LSD are caused by accidents like falls or car crashes, though overdose deaths have been reported in Australia.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "adf_lsd",
+       "where": "Overdose",
+       "quote": "While LSD overdose deaths have been reported in Australia, most deaths linked to LSD are caused by accidents like falls or car crashes.",
+       "sha": "6a645e94367a8016"
+      }
+     ],
+     "ok": true
     },
     {
-     "kind": "limit",
-     "text": "Only a single 200 μg oral dose was examined, so effects of higher doses or overdose were not assessed.",
-     "quote": "after administration of a single oral dose of lysergic acid diethylamide (200 μg)",
-     "why": "the sentence is not carried by its quote and passage"
+     "part": "how2",
+     "text": "Sometimes what is sold as LSD is actually other chemicals like NBOMe or 2C drugs, and taking too much of these can be fatal.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "adf_lsd",
+       "where": "What is LSD?",
+       "quote": "Sometimes, what is sold as LSD can actually be other chemicals such as NBOMe or the 2C family of drugs (part of the new psychoactive substances). These drugs can be dangerous as their quality is inconsistent, and taking too much can be fatal - with a number of deaths having been reported.",
+       "sha": "6e6eae942ac426d1"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Large recreational doses can cause major cardiovascular incidents like blocked arteries, leading to heart failure or stroke in susceptible individuals.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "suleria_2025",
+       "where": "Introduction and background",
+       "quote": "This review does not assume therapeutic benefit but rather aims to explore the mechanisms by which LSD may influence cardiovascular health by exploring underlying mechanisms and comparing the existing literature",
+       "sha": "cf6d116842cff562"
+      },
+      {
+       "label": "F1",
+       "ref": "suleria_2025",
+       "where": "Review",
+       "quote": "It can cause major cardiovascular incidents like carotid artery occlusion and peripheral vascular occlusion, leading to cardiovascular collapse, cerebrovascular incidents, and peripheral ischemia in susceptible individuals.",
+       "sha": "cb1f033e496cae7a"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passage specifies 'huge recreational dose (>100 μg)' and 'carotid artery occlusion and peripheral vascular occlusion', while the sentence changes 'huge' to 'Large', and changes specific occlusions to 'blocked arteries' and 'heart failur"
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes, you could overdose if you take a large amount or have a strong batch. Large recreational doses can cause major cardiovascular incidents in susceptible individuals.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "adf_lsd",
+       "where": "Overdose",
+       "quote": "If you take a large amount or have a strong batch, you could overdose.",
+       "sha": "6a645e94367a8016"
+      },
+      {
+       "label": "F1",
+       "ref": "suleria_2025",
+       "where": "Review",
+       "quote": "It can cause major cardiovascular incidents like carotid artery occlusion and peripheral vascular occlusion, leading to cardiovascular collapse, cerebrovascular incidents, and peripheral ischemia in susceptible individuals.",
+       "sha": "cb1f033e496cae7a"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a clinical word where an everyday one exists (“cardiovascular”): say it plainly"
+    },
+    {
+     "part": "but",
+     "text": "It is difficult to predict which individuals will experience positive or adverse effects from LSD.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "pouyan_2023",
+       "where": "Discussion › Effects of LSD on Reward Responsiveness",
+       "quote": "the ability to predict who may experience positive or adverse drug effects remains challenging.",
+       "sha": "ce2bff803aab904b"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "LSD overdose deaths have been reported in Australia, but most deaths linked to LSD are caused by accidents like falls or car crashes.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "adf_lsd",
+       "where": "Overdose",
+       "quote": "While LSD overdose deaths have been reported in Australia, most deaths linked to LSD are caused by accidents like falls or car crashes.",
+       "sha": "6a645e94367a8016"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Sometimes, what is sold as LSD is actually other chemicals like NBOMe or the 2C family, and taking too much of these can be fatal.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "adf_lsd",
+       "where": "What is LSD?",
+       "quote": "Sometimes, what is sold as LSD can actually be other chemicals such as NBOMe or the 2C family of drugs (part of the new psychoactive substances). These drugs can be dangerous as their quality is inconsistent, and taking too much can be fatal - with a number of deaths having been reported.",
+       "sha": "6e6eae942ac426d1"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Large recreational doses of LSD can cause major cardiovascular incidents like carotid artery occlusion, leading to cardiovascular collapse in susceptible individuals.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "suleria_2025",
+       "where": "Introduction and background",
+       "quote": "This review does not assume therapeutic benefit but rather aims to explore the mechanisms by which LSD may influence cardiovascular health by exploring underlying mechanisms and comparing the existing literature",
+       "sha": "cf6d116842cff562"
+      },
+      {
+       "label": "F1",
+       "ref": "suleria_2025",
+       "where": "Review",
+       "quote": "It can cause major cardiovascular incidents like carotid artery occlusion and peripheral vascular occlusion, leading to cardiovascular collapse, cerebrovascular incidents, and peripheral ischemia in susceptible individuals.",
+       "sha": "cb1f033e496cae7a"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. Taking a large amount or a strong batch can cause an overdose. Large doses can also block blood vessels in the heart and brain.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "adf_lsd",
+       "where": "Overdose",
+       "quote": "If you take a large amount or have a strong batch, you could overdose.",
+       "sha": "6a645e94367a8016"
+      },
+      {
+       "label": "F1",
+       "ref": "suleria_2025",
+       "where": "Review",
+       "quote": "It can cause major cardiovascular incidents like carotid artery occlusion and peripheral vascular occlusion, leading to cardiovascular collapse, cerebrovascular incidents, and peripheral ischemia in susceptible individuals.",
+       "sha": "cb1f033e496cae7a"
+      }
+     ],
+     "ok": false,
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.05): say only what those words say, in their own measure"
+    },
+    {
+     "part": "but",
+     "text": "It is difficult to predict which individuals will experience adverse effects from LSD.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "pouyan_2023",
+       "where": "Discussion › Effects of LSD on Reward Responsiveness",
+       "quote": "the ability to predict who may experience positive or adverse drug effects remains challenging.",
+       "sha": "ce2bff803aab904b"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (Sentence 2 talks about the difficulty of predicting which individuals will experience adverse effects, which is a limitation about prediction rather than a direct doubt or restriction on the claim in sentence 1 that large doses can cause ov)"
+    },
+    {
+     "part": "how1",
+     "text": "LSD overdose deaths have been reported in Australia, but most deaths linked to LSD are caused by accidents like falls or car crashes.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "adf_lsd",
+       "where": "Overdose",
+       "quote": "While LSD overdose deaths have been reported in Australia, most deaths linked to LSD are caused by accidents like falls or car crashes.",
+       "sha": "6a645e94367a8016"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Sometimes, what is sold as LSD is actually other chemicals like NBOMe or the 2C family, and taking too much of these can be fatal.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "adf_lsd",
+       "where": "What is LSD?",
+       "quote": "Sometimes, what is sold as LSD can actually be other chemicals such as NBOMe or the 2C family of drugs (part of the new psychoactive substances). These drugs can be dangerous as their quality is inconsistent, and taking too much can be fatal - with a number of deaths having been reported.",
+       "sha": "6e6eae942ac426d1"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Large recreational doses of LSD can cause major incidents like blocked arteries, leading to heart failure or stroke in susceptible individuals.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "suleria_2025",
+       "where": "Introduction and background",
+       "quote": "This review does not assume therapeutic benefit but rather aims to explore the mechanisms by which LSD may influence cardiovascular health by exploring underlying mechanisms and comparing the existing literature",
+       "sha": "cf6d116842cff562"
+      },
+      {
+       "label": "F1",
+       "ref": "suleria_2025",
+       "where": "Review",
+       "quote": "It can cause major cardiovascular incidents like carotid artery occlusion and peripheral vascular occlusion, leading to cardiovascular collapse, cerebrovascular incidents, and peripheral ischemia in susceptible individuals.",
+       "sha": "cb1f033e496cae7a"
+      }
+     ],
+     "ok": true
     }
    ]
   }
