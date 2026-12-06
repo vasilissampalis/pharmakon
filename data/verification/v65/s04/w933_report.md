@@ -11,3 +11,8 @@ No new answers (`v65_w933.json` is `[]`). Two patches; dry run clean; anchor che
 - chen_2022, a narrative review: 2 anchors (rat findings labelled animal; stopping called the treatment). Its "most changes reversible" cites refs 70–71, a rat uracil study and a rabbit outlet-obstruction study, not ketamine. It places Pal's sample in the US and gives 30% and 49.5% without saying in whom: not used.
 
 Slim cards: sc_morgan_2014, sc_pal_2013, sc_chen_2022 (check_card passes).
+
+## Fix pass (checker 938), patch_v65_w933_fix.json
+- Restored, unchecked: cl_ket_frequent_use_cognition, anchor 21, PDF p. 5 (analysis without covariates, backing "none adjusted for").
+- Dropped from claim and cards: urine checks, Table 2 counts and alcohol days, Pal's "more than 80% under 10 days", the infection/neoplasia limit (now "other possible confounders"), Chen's oxidative stress, the ref 48 note.
+- Fixed a run-on in the cognition grade note. Added a bladder card to replace the one the checker removed.
