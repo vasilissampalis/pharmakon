@@ -22,3 +22,22 @@ The site's second-hand Parrott row (cl_mdma_deaths_medicines: 75 deaths, other d
 **For the editor.**
 - The task said substance "opioids", which is not a site slug. I used heroin and prescription-opioids instead.
 - No paper went unused.
+
+## Fix pass after checker 967 (2026-12-06)
+
+Applied every correction and followed it through the statement, plain, magnitude and lines.
+- **Schifano.** Cut the cannabinoid and GHB shares, which come from Table 2 and were not in the checked packet.
+- **Kennedy.** Made four changes:
+  - cut the search dates;
+  - placed the Sydney ambulance falls in the facility's opening hours, and added the second pair (80 against 60);
+  - named Thomas Kerr as one of the authors, not the last author;
+  - plain now says "did not fall significantly more".
+- **Oliva.** Plain now opens "This study did not show that."
+- **Replacement cards.** I wrote 4 cards to replace the removed ones: 1 for mdma, 1 for prescription-opioids and 2 for nicotine.
+
+**Restored anchors** (each unchecked, at its own page):
+- cl_opi_sis_deaths_inside [11], p. 177: the Sydney study was likely underpowered.
+- cl_opi_stopping_painkillers_overdose [8], PDF p. 8: 4,071 (0.5%) of those who stopped were prescribed opioids again, none of them died, and the findings may not apply to other populations.
+- cl_nic_quitting_mental_health [5], Taylor PDF p. 6: the depression figures as corrected by BMJ 2014;348:g2216. As expected, the anchor check flags the corrected figures because they are not on the paper's page.
+
+No disagreements with the checker.
