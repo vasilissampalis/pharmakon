@@ -13,7 +13,7 @@ page states the same in public terms. The project's history is in the GitHub rep
   contested, with a debate box); Oregon's decriminalisation and overdoses (`cl_gen_oregon_decrim`); do drugs cause crime (`cl_gen_drugs_crime`).
   Revised: `cl_can_not_addictive` (Compton 2019, Dawson 2024), `cl_mph_adhd_later_drug_problems` (Quinn 2017), `cl_caf_hydration` (Maughan
   2003, Armstrong 2005), `cl_meth_violence` (McKetin 2014), `cl_gen_adrenochrome` (Hoffer 1954, Lea 1955, Smythies 2002, Mills 2010;
-  contested, debate box). Checkers (Sonnet) corrected 42 of 141 anchors; the whole-page re-check 2 of 14; the editor's sample (3 of 14) stood.
+  contested, debate box). Checkers (Sonnet) corrected 40 of 127 anchors; the whole-page re-check 2 of 14; the editor's sample (3 of 14) stood.
   Tokens: about 2.48 million in agents (writers 1.60M incl. fix passes, checkers 0.88M), about 177,000 per published answer. Held:
   Parrott 1999 (the file holds only two of its pages). Asked of him: the whole Parrott 1999 file and Taylor 2014's correction (bmj.g2216).
 - **6 December 2026, 16:40 to about 19:30 (Athens), published: site 2.36.10, lean-pipeline batch s03 (Start here, batch 3), 10 new myth
