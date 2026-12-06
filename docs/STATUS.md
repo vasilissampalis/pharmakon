@@ -1,10 +1,21 @@
 # Project status and work queue
 
-Updated 2026-12-05 (site 2.36.8, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
+Updated 2026-12-06 (site 2.36.13, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
 page states the same in public terms. The project's history is in the GitHub repository vasilissampalis/pharmakon (METHODS §11).
 
 ## Where things stand
 
+- **6 December 2026, 19:05 to about 21:00 (Athens), published: site 2.36.13, lean-pipeline batch s06 (Start here, batch 6: the last of
+  Start here), 9 new myth answers and 5 answers revised.** New: does quitting smoking make you more anxious (`cl_nic_quitting_mental_health`:
+  people who quit improved more, observational); what caffeine withdrawal is like (`cl_caf_withdrawal_what_like`); does caffeine sober you
+  up (`cl_alc_caffeine_sober`); does cocaine sober you up when drunk (`cl_mix_cocaine_sober`); does a drink help your foreign language
+  (`cl_alc_foreign_language`); does alcohol make people violent (`cl_alc_violence`); is sugar as addictive as cocaine (`cl_gen_sugar_addiction`,
+  contested, with a debate box); Oregon's decriminalisation and overdoses (`cl_gen_oregon_decrim`); do drugs cause crime (`cl_gen_drugs_crime`).
+  Revised: `cl_can_not_addictive` (Compton 2019, Dawson 2024), `cl_mph_adhd_later_drug_problems` (Quinn 2017), `cl_caf_hydration` (Maughan
+  2003, Armstrong 2005), `cl_meth_violence` (McKetin 2014), `cl_gen_adrenochrome` (Hoffer 1954, Lea 1955, Smythies 2002, Mills 2010;
+  contested, debate box). Checkers (Sonnet) corrected 42 of 141 anchors; the whole-page re-check 2 of 14; the editor's sample (3 of 14) stood.
+  Tokens: about 2.48 million in agents (writers 1.60M incl. fix passes, checkers 0.88M), about 177,000 per published answer. Held:
+  Parrott 1999 (the file holds only two of its pages). Asked of him: the whole Parrott 1999 file and Taylor 2014's correction (bmj.g2216).
 - **6 December 2026, 16:40 to about 19:30 (Athens), published: site 2.36.10, lean-pipeline batch s03 (Start here, batch 3), 10 new myth
   answers and 4 answers revised.** New: is fentanyl resistant to naloxone (`cl_fent_naloxone_works`); can you overdose on weed
   (`cl_can_overdose`: 1 of 3,455 English deaths with cannabis found was put down to cannabis poisoning alone); after an operation, do
