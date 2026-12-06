@@ -15,47 +15,40 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-01",
+  "on": "2026-12-06",
   "models": {
-   "reader": "groq:openai/gpt-oss-20b",
-   "writer": "groq:qwen/qwen3.8-27b",
+   "reader": "gemini:gemma-4-31b-it",
+   "writer": "gemini:gemma-4-26b-a4b-it",
    "checker": "groq:openai/gpt-oss-120b",
-   "planner": "groq:openai/gpt-oss-120b",
+   "planner": "gemini:gemma-4-31b-it",
    "also1": "gemini:gemini-3.5-flash-lite",
    "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "team": "team K",
+   "reader_2": "gemini:gemini-3.5-flash-lite",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "gemini:gemini-3.5-flash-lite"
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "46650944594",
-  "read_by": {
-   "gpt-oss-20b": 1,
-   "gemini-3.5-flash-lite": 1,
-   "gemini-3.1-flash-lite": 1
-  },
-  "read_seconds": 63,
+  "run": "47679161858",
+  "read_seconds": 19,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 1
   },
   "neurons": 0.0,
-  "seconds": 253
+  "seconds": 311
  },
- "status": "none",
- "why": "the answer was not accepted: a further reader (gemini-3.5-flash-lite) did not accept it: The passage says mixing opioids with depressant drugs 'can greatly increase the risk', but the sentence says it 'greatly increases the risk'.",
+ "status": "waiting",
+ "why": "passed every reader that could be asked, but a further reader of its team could not be (gemini-3.6-flash): it is worked on again by itself when that reader can be asked",
  "gates": {
-  "reader": "gemini-3.5-flash-lite could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-20b read from there",
-  "read": "9 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the But “Opium can affect everyone differently based on size, weight, health, tolerance, other drugs, amount, strength, and environment.”: a further reader (gemini-3.6-flash) did not accept it: The passages do not mention \"tolerance\", stating instead \"whether the person is used to taking it\".",
-  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 2 of 6",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.81, but 0.54, how1 0.65, how2 0.82, how3 0.99, how4 0.07",
-  "check": "short: NOT accepted: a further reader (gemini-3.5-flash-lite) did not accept it: The passage says mixing opioids with depressant drugs 'can greatly increase the risk', but the sentence says it 'greatly increases the risk'.; but: NOT accepted: a further reader (gemini-3.5-flash-lite) did not accept it: The passage lists environment (where the drug is taken) as an influencing factor, but the sentence leaves environment out.; how1: accepted; how2: NOT accepted: a further reader (gemini-3.5-flash-lite) did not accept it: The passage says mixing opioids with depressant drugs 'can greatly increase the risk', but the sentence says it 'significantly increases the risk'.; how3: accepted; how4: NOT accepted: a further reader (gemini-3.5-flash-lite) did not accept it: The passage states that the results of the studies into the effect of opium on blood glucose, blood lipids and blood pressure are 'relatively incoherent'.",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how2: it repeats 10 words of the short answer (“alcohol or benzodiazepines can greatly increase the risk of”): each line of How adds something the short answer does not already say)"
+  "read": "9 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Opium is a sticky dark-brown gum. It strongly increases the risk of dying from a stroke, and mixing it with alcohol or benzodiazepines greatly increases the risk of overdose.”: a further reader (gemini-3.5-flash-lite) did not accept it: The passage says mixing opioids with depressa",
+  "rules": "2 How-do-we-know line(s) left out for a rule (how1: it repeats 10 words of the short answer (“opium is a sticky dark-brown gum with a strong”): each line of How adds something the short answer does not already say; how2: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that i)",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 4 of 4; gemini-3.6-flash could not be asked: gemini could not be reached: The read operation timed out; gemini-3-flash-preview could not be asked: the time for this question was over before gemini-3-flash-preview could be asked; gemini-4-hydrogen could not be asked: the time for this question was over before gemini-4-hydrogen could be asked; gemini-3.8-flash could not be asked: the time for this question was over before gemini-3.8-flash could be asked",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.73, but 0.30, how3 0.92, how4 0.68",
+  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash; it also found that the short answer answers the question and that the But is about that answer",
+  "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
   {
@@ -84,10 +77,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-01",
+     "verified_on": "2026-12-06",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-01"
+      "checked_on": "2026-12-06"
      }
     },
     "volume": "13",
@@ -105,34 +98,48 @@
    "money": [
     "The author declares that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest."
    ],
-   "design": null,
+   "design": {
+    "passage": 2,
+    "where": "Abstract",
+    "quote": "I conducted a systematic search based on Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) guidelines to evaluate the association between opium dependence and stroke.",
+    "text": "A systematic review and meta-analysis of studies on opium dependence and stroke in Iran."
+   },
    "findings": [
     {
-     "passage": 27,
+     "passage": 21,
      "where": "Results › Discussion",
-     "quote": "opium consumption leads to strongly increased risks of death due to a stroke",
-     "text": "Opium consumption leads to strongly increased risks of death due to a stroke.",
+     "quote": "This study indicated that not only opium dependence almost doubles the odds of being diagnosed with a stroke but also it leads to a higher hazard of mortality due to stroke.",
+     "text": "Opium dependence almost doubles the odds of being diagnosed with a stroke and leads to a higher hazard of mortality due to stroke.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 19,
-     "where": "Results › Study characteristics › Qualitative findings",
-     "quote": "opium use increases the hazard of mortality due to stroke",
-     "text": "Opium use increases the hazard of mortality due to stroke.",
+     "passage": 5,
+     "where": "Introduction",
+     "quote": "Golestan Cohort Study (GCS), a prospective study focusing on the effects of opium conducted in northern Iran, estimated that ever-use of opium results in an 86% higher hazard of all-cause mortality.",
+     "text": "In the Golestan Cohort Study, ever-use of opium resulted in an 86% higher hazard of all-cause mortality.",
      "id": "F2",
      "second_hand": ""
     },
     {
      "passage": 23,
      "where": "Results › Discussion",
-     "quote": "opium imposes brain cell damage by inducing apoptosis, which may prone the brain to cerebrovascular incidents",
-     "text": "Opium induces apoptosis in brain cells, which may predispose the brain to cerebrovascular incidents.",
+     "quote": "Moreover, the Asiabanha et al. study demonstrated that opium imposes brain cell damage by inducing apoptosis, which may prone the brain to cerebrovascular incidents.",
+     "text": "Opium imposes brain cell damage by inducing apoptosis, which may prone the brain to cerebrovascular incidents.",
      "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 21,
+     "where": "Results › Discussion",
+     "quote": "It should be clarified that this study and included records are all focused on the cerebrovascular effects of opium abuse, rather than the effects of prescribed opium, as a component of a medical treatment plan.",
+     "text": "The findings are focused on the cerebrovascular effects of opium use rather than the effects of opium prescribed as part of a medical treatment plan.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "A"
   },
   {
@@ -165,10 +172,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-01",
+     "verified_on": "2026-12-06",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-01"
+      "checked_on": "2026-12-06"
      }
     },
     "volume": "7",
@@ -190,30 +197,30 @@
     "passage": 2,
     "where": "Abstract",
     "quote": "The results of available studies on both humans and animals searched in different search engines up to mid-2016 were integrated (78 articles).",
-    "text": "integration of available studies on humans and animals"
+    "text": "A review of human and animal studies on the effects of opium on cardio-metabolic factors."
    },
    "findings": [
-    {
-     "passage": 19,
-     "where": "The impact of opiumonlipid profile and dyslipidemia › Human studies",
-     "quote": "although opium may reduce blood lipids in some cases, the majority of human studies have demonstrated that opium consumption either is ineffective or has unfavorable impact on serum lipids.",
-     "text": "Although opium may reduce blood lipids in some cases, the majority of human studies have demonstrated that opium consumption either is ineffective or has an unfavorable impact on serum lipids.",
-     "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 22,
-     "where": "The impact of opium on blood pressure and hypertension › Human studies",
-     "quote": "Most studies indicated that opium addiction had no significant relation with the rate of hypertension",
-     "text": "Most studies indicated that opium addiction had no significant relation with the rate of hypertension.",
-     "id": "F5",
-     "second_hand": "Most studies indicated that opium addiction had no significant relation with the rate of hypertension (Davoodi et al,; Masoomi et al,,; Hosseini et al,; Najafi and Sheikhvatan,,; R"
-    },
     {
      "passage": 29,
      "where": "Conclusion",
      "quote": "these findings, not only do not support the traditional beliefs about beneficial effects of opium and its derivatives on diabetes, dyslipidemia and hypertension, but they also represents their long term detrimental effects on these disorders and on many body organs.",
-     "text": "These findings do not support the traditional beliefs about the beneficial effects of opium and its derivatives on diabetes, dyslipidemia, and hypertension, but instead represent their long-term detrimental effects on these disorders and on many body organs.",
+     "text": "The findings do not support traditional beliefs that opium is beneficial for diabetes, dyslipidemia, and hypertension, and instead show it has long-term detrimental effects on these disorders and many body organs.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 10,
+     "where": "The origin and ingredients of opium and their pharmacology",
+     "quote": "Furthermore, morphine is slowly absorbed into the bloodstream in the small intestine, thus the action of oral opium consumption starts after a delay, and the duration of this action is long. On the contrary, after smoking opium, the onset of action is fast and intense, and the duration of the action is shorter",
+     "text": "Oral opium consumption has a delayed onset and long duration of action, whereas smoking opium has a fast, intense onset and a shorter duration of action.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 8,
+     "where": "The origin and ingredients of opium and their pharmacology",
+     "quote": "Primary opium is a milky latex extracted by scoring unripe capsules of opium poppy plant (Papaver somniferum). After being exposed to air, it turns into a dark brown and solidified substance",
+     "text": "Opium is a milky latex from unripe opium poppy capsules that turns into a dark brown, solidified substance when exposed to air.",
      "id": "F6",
      "second_hand": ""
     }
@@ -223,8 +230,8 @@
      "passage": 7,
      "where": "Introduction",
      "quote": "Some of these variables that may alter the effect of opium in human include, sex and age range of subjects, nutritional factors, psycho-social conditions, physical activity level, concomitant use of other substances such as alcohol, cigarette, tobacco, and underlying diseases.",
-     "text": "Variables that may alter the effect of opium in humans include sex and age range of subjects, nutritional factors, psycho-social conditions, physical activity level, concomitant use of other substances such as alcohol, cigarette, tobacco, and underlying diseases.",
-     "id": "L1",
+     "text": "Factors such as age, sex, nutrition, physical activity, underlying diseases, and the use of other substances like alcohol or tobacco may alter the effects of opium in humans.",
+     "id": "L2",
      "second_hand": ""
     }
    ],
@@ -256,14 +263,14 @@
       [
        2026,
        12,
-       1
+       6
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-01"
+     "verified_on": "2026-12-06"
     }
    },
    "title": "Opium",
@@ -283,15 +290,15 @@
      "passage": 2,
      "where": "What is opium? / What does it look like?",
      "quote": "Opium is a sticky dark-brown gum with a strong odour. It can also be manufactured into a liquid or powder.",
-     "text": "Opium is a sticky dark-brown gum with a strong odour that can also be manufactured into a liquid or powder.",
+     "text": "Opium is a sticky dark-brown gum with a strong odour, though it can also be manufactured as a liquid or powder.",
      "id": "F7",
      "second_hand": ""
     },
     {
      "passage": 6,
      "where": "Effects of opium",
-     "quote": "Opium can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of the drug",
-     "text": "The effects of opium vary between people based on their size, weight, health, tolerance, the amount taken, the strength of the drug, and whether other drugs are taken at the same time.",
+     "quote": "Opium can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of the drug (varies from batch to batch); the environment (where the drug is taken).",
+     "text": "The effects of opium vary between people based on their size, weight, health, tolerance, the amount taken, the strength of the specific batch, other drugs taken, and the environment.",
      "id": "F8",
      "second_hand": ""
     },
@@ -299,7 +306,7 @@
      "passage": 14,
      "where": "Reducing harm",
      "quote": "mixing opioids with depressant drugs such as alcohol or benzodiazepines can greatly increase the risk of overdose",
-     "text": "Mixing opium with depressant drugs like alcohol or benzodiazepines significantly increases the risk of overdose.",
+     "text": "Mixing opium with depressant drugs like alcohol or benzodiazepines significantly increases the risk of an overdose.",
      "id": "F9",
      "second_hand": ""
     }
@@ -310,16 +317,101 @@
      "where": "Effects of opium",
      "quote": "the strength of the drug (varies from batch to batch)",
      "text": "The strength of opium is not consistent and varies between different batches.",
-     "id": "L2",
+     "id": "L3",
      "second_hand": ""
     }
    ],
    "tag": "C"
   }
  ],
- "parts": [],
- "complete": false,
- "missing": "exact magnitude of overall health risk",
+ "parts": [
+  {
+   "part": "short",
+   "text": "Opium is a sticky dark-brown gum with a strong odour. It can almost double the odds of being diagnosed with a stroke, and mixing it with depressant drugs like alcohol or benzodiazepines can greatly increase the risk of an overdose.",
+   "uses": [
+    "F7",
+    "F1",
+    "F9"
+   ],
+   "rests_on": [
+    {
+     "label": "F7",
+     "ref": "adf_opium",
+     "where": "What is opium? / What does it look like?",
+     "quote": "Opium is a sticky dark-brown gum with a strong odour. It can also be manufactured into a liquid or powder.",
+     "sha": "d51629bb91c2f60d"
+    },
+    {
+     "label": "F1",
+     "ref": "mardi_2022",
+     "where": "Results › Discussion",
+     "quote": "This study indicated that not only opium dependence almost doubles the odds of being diagnosed with a stroke but also it leads to a higher hazard of mortality due to stroke.",
+     "sha": "94c0817b0070bafa"
+    },
+    {
+     "label": "F9",
+     "ref": "adf_opium",
+     "where": "Reducing harm",
+     "quote": "mixing opioids with depressant drugs such as alcohol or benzodiazepines can greatly increase the risk of overdose",
+     "sha": "212e2d70ba7e47dd"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "How opium affects a person can vary based on their size, weight, health, tolerance, the amount taken, the strength of the batch, other drugs taken, and the environment.",
+   "uses": [
+    "F8"
+   ],
+   "rests_on": [
+    {
+     "label": "F8",
+     "ref": "adf_opium",
+     "where": "Effects of opium",
+     "quote": "Opium can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of the drug (varies from batch to batch); the environment (where the drug is taken).",
+     "sha": "22b9f27afb48021e"
+    }
+   ]
+  },
+  {
+   "part": "how3",
+   "text": "Opium is a milky latex from unripe poppy capsules that turns into a dark brown, solidified substance when exposed to air.",
+   "uses": [
+    "F6"
+   ],
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "najafipour_2016",
+     "where": "The origin and ingredients of opium and their pharmacology",
+     "quote": "Primary opium is a milky latex extracted by scoring unripe capsules of opium poppy plant (Papaver somniferum). After being exposed to air, it turns into a dark brown and solidified substance",
+     "sha": "1f19fe21ba5ca02d"
+    }
+   ],
+   "quote": "Primary opium is a milky latex extracted by scoring unripe capsules of opium poppy plant",
+   "quote_ref": "najafipour_2016"
+  },
+  {
+   "part": "how4",
+   "text": "Oral opium consumption has a delayed onset and long duration of action, while smoking it has a fast, intense onset and a shorter duration.",
+   "uses": [
+    "F5"
+   ],
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "najafipour_2016",
+     "where": "The origin and ingredients of opium and their pharmacology",
+     "quote": "Furthermore, morphine is slowly absorbed into the bloodstream in the small intestine, thus the action of oral opium consumption starts after a delay, and the duration of this action is long. On the contrary, after smoking opium, the onset of action is fast and intense, and the duration of the action is shorter",
+     "sha": "97070277859ea6e6"
+    }
+   ],
+   "quote": "On the contrary, after smoking opium, the onset of action is fast and intense",
+   "quote_ref": "najafipour_2016"
+  }
+ ],
+ "complete": true,
+ "missing": "",
  "wanted": [
   {
    "doi": "10.1038/nrcardio.2013.159",
@@ -360,6 +452,14 @@
    "why": "the answer was not accepted: a further reader (gemini-3.6-flash) did not accept it: The passages do not mention \"tolerance\", stating instead \"whether the person is used to taking it\".",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-01",
+   "lane": 19,
+   "status": "none",
+   "why": "the answer was not accepted: a further reader (gemini-3.5-flash-lite) did not accept it: The passage says mixing opioids with depressant drugs 'can greatly increase the risk', but the sentence says it 'greatly increases the risk'.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -371,22 +471,10 @@
    "kept": 3,
    "thrown": [
     {
-     "kind": "text",
-     "text": "Systematic review and meta‑analysis of opium dependence and stroke risk",
-     "quote": "Opium dependence is a significant health concern in low and middle‑income countries, leading to a considerable number of deaths annually. Opium has several detrimental effects on its consumers.",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "All included studies were conducted in Iran, limiting generalizability to other settings.",
-     "quote": "all included studies were from Iran in the current review",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "Even though studies adjusted for confounders, residual confounding may still affect the observed associations.",
-     "quote": "Studies, included in the current meta‑analysis, were adjusted for potential confounders such as dyslipidemia, diabetes, and hypertension",
-     "why": "the sentence is not carried by its quote and passage"
+     "kind": "finding",
+     "text": "Opium consumption worsens glucose metabolism in patients with or without diabetes and results in a significant disturbance in lipid profile, which may provoke stroke.",
+     "quote": "Opium consumption worsens glucose metabolism in patients both with diabetes and non-diabetes, and it results in a significant disturbance in lipid profile, which in turn may provoke stroke.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
   },
@@ -423,423 +511,41 @@
     "F9"
    ],
    [
-    "F1",
-    "F2"
+    "DB",
+    "F6",
+    "F5",
+    "F4"
    ],
    [
-    "DB",
-    "F6"
+    "DA",
+    "F1",
+    "F2",
+    "F3"
    ]
   ],
-  "unanswered": "exact magnitude of overall health risk"
+  "unanswered": ""
  },
- "panel": {
-  "gemini:gemini-3.5-flash-lite": {
-   "short": [
-    false,
-    "The passage says mixing opioids with depressant drugs 'can greatly increase the risk', but the sentence says it 'greatly increases the risk'."
-   ],
-   "but": [
-    false,
-    "The passage lists environment (where the drug is taken) as an influencing factor, but the sentence leaves environment out."
-   ],
-   "how1": [
-    true,
-    ""
-   ],
-   "how2": [
-    false,
-    "The passage says mixing opioids with depressant drugs 'can greatly increase the risk', but the sentence says it 'significantly increases the risk'."
-   ],
-   "how3": [
-    true,
-    ""
-   ],
-   "how4": [
-    false,
-    "The passage states that the results of the studies into the effect of opium on blood glucose, blood lipids and blood pressure are 'relatively incoherent'."
-   ]
-  }
- },
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.8134,
-   "but": 0.54,
-   "how1": 0.6462,
-   "how2": 0.8196,
-   "how3": 0.9853,
-   "how4": 0.0738
-  },
-  "scores_quotes_alone": {
-   "short": 0.4082,
-   "but": 0.6798,
-   "how1": 0.7099,
-   "how2": 0.6463,
-   "how3": 0.8667,
-   "how4": 0.0946
-  }
- },
- "tries": [
-  {
-   "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Opium is a sticky dark-brown gum. It strongly increases the risk of dying from a stroke, and mixing it with alcohol or benzodiazepines greatly increases the risk of overdose.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "adf_opium",
-       "where": "What is opium? / What does it look like?",
-       "quote": "Opium is a sticky dark-brown gum with a strong odour. It can also be manufactured into a liquid or powder.",
-       "sha": "d51629bb91c2f60d"
-      },
-      {
-       "label": "F1",
-       "ref": "mardi_2022",
-       "where": "Results › Discussion",
-       "quote": "opium consumption leads to strongly increased risks of death due to a stroke",
-       "sha": "f687baef9a4c1698"
-      },
-      {
-       "label": "F9",
-       "ref": "adf_opium",
-       "where": "Reducing harm",
-       "quote": "mixing opioids with depressant drugs such as alcohol or benzodiazepines can greatly increase the risk of overdose",
-       "sha": "212e2d70ba7e47dd"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passages do not mention that opium is a sticky dark-brown gum and also state that mixing it with alcohol or benzodiazepines 'can greatly increase', not 'greatly increases'."
-    },
-    {
-     "part": "but",
-     "text": "Effects vary based on size, weight, health, whether the person is used to taking it, other drugs, amount, and strength.",
-     "rests_on": [
-      {
-       "label": "F8",
-       "ref": "adf_opium",
-       "where": "Effects of opium",
-       "quote": "Opium can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of the drug",
-       "sha": "22b9f27afb48021e"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passage states that the strength varies from batch to batch, but leaves out 'the environment (where the drug is taken)' which is listed in the source as one of the factors."
-    },
-    {
-     "part": "how1",
-     "text": "Opium is a sticky dark-brown gum with a strong odour that can also be made into a liquid or powder.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "adf_opium",
-       "where": "What is opium? / What does it look like?",
-       "quote": "Opium is a sticky dark-brown gum with a strong odour. It can also be manufactured into a liquid or powder.",
-       "sha": "d51629bb91c2f60d"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "Mixing opium with depressant drugs like alcohol or benzodiazepines significantly increases the risk of overdose.",
-     "rests_on": [
-      {
-       "label": "F9",
-       "ref": "adf_opium",
-       "where": "Reducing harm",
-       "quote": "mixing opioids with depressant drugs such as alcohol or benzodiazepines can greatly increase the risk of overdose",
-       "sha": "212e2d70ba7e47dd"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "Sentence states a definite increase ('significantly increases') while the passage only says it 'can greatly increase' (possibility, not certainty)."
-    },
-    {
-     "part": "how3",
-     "text": "Opium use increases the risk of death due to a stroke.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "mardi_2022",
-       "where": "Results › Discussion",
-       "quote": "opium consumption leads to strongly increased risks of death due to a stroke",
-       "sha": "f687baef9a4c1698"
-      },
-      {
-       "label": "F2",
-       "ref": "mardi_2022",
-       "where": "Results › Study characteristics › Qualitative findings",
-       "quote": "opium use increases the hazard of mortality due to stroke",
-       "sha": "25baea8791d1e7d1"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how4",
-     "text": "In studies on humans and animals, opium has long-term detrimental effects on diabetes, high cholesterol, and high blood pressure.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "najafipour_2016",
-       "where": "Abstract",
-       "quote": "The results of available studies on both humans and animals searched in different search engines up to mid-2016 were integrated (78 articles).",
-       "sha": "6a42e80603522b74"
-      },
-      {
-       "label": "F6",
-       "ref": "najafipour_2016",
-       "where": "Conclusion",
-       "quote": "these findings, not only do not support the traditional beliefs about beneficial effects of opium and its derivatives on diabetes, dyslipidemia and hypertension, but they also represents their long term detrimental effects on these disorders and on many body organs.",
-       "sha": "c50f9bac0dc6d580"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passages do not explicitly list diabetes, high cholesterol, and high blood pressure as the specific conditions affected in the conclusion, but rather refer to 'diabetes, dyslipidemia and hypertension' as the traditional beliefs not supp"
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Opium is a sticky dark-brown gum. Mixing it with alcohol or benzodiazepines can greatly increase the risk of overdose.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "adf_opium",
-       "where": "What is opium? / What does it look like?",
-       "quote": "Opium is a sticky dark-brown gum with a strong odour. It can also be manufactured into a liquid or powder.",
-       "sha": "d51629bb91c2f60d"
-      },
-      {
-       "label": "F9",
-       "ref": "adf_opium",
-       "where": "Reducing harm",
-       "quote": "mixing opioids with depressant drugs such as alcohol or benzodiazepines can greatly increase the risk of overdose",
-       "sha": "212e2d70ba7e47dd"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "Effects vary based on size, weight, health, whether the person is used to taking it, other drugs, amount, and strength.",
-     "rests_on": [
-      {
-       "label": "F8",
-       "ref": "adf_opium",
-       "where": "Effects of opium",
-       "quote": "Opium can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of the drug",
-       "sha": "22b9f27afb48021e"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: the sentence leaves out environment as a factor affecting how opium affects people"
-    },
-    {
-     "part": "how1",
-     "text": "Opium is a sticky dark-brown gum with a strong odour that can also be made into a liquid or powder.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "adf_opium",
-       "where": "What is opium? / What does it look like?",
-       "quote": "Opium is a sticky dark-brown gum with a strong odour. It can also be manufactured into a liquid or powder.",
-       "sha": "d51629bb91c2f60d"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "Opium use leads to strongly increased risks of death due to a stroke.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "mardi_2022",
-       "where": "Results › Discussion",
-       "quote": "opium consumption leads to strongly increased risks of death due to a stroke",
-       "sha": "f687baef9a4c1698"
-      },
-      {
-       "label": "F2",
-       "ref": "mardi_2022",
-       "where": "Results › Study characteristics › Qualitative findings",
-       "quote": "opium use increases the hazard of mortality due to stroke",
-       "sha": "25baea8791d1e7d1"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how4",
-     "text": "In studies on humans and animals, opium has long-term detrimental effects on diabetes, blood lipids, and blood pressure.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "najafipour_2016",
-       "where": "Abstract",
-       "quote": "The results of available studies on both humans and animals searched in different search engines up to mid-2016 were integrated (78 articles).",
-       "sha": "6a42e80603522b74"
-      },
-      {
-       "label": "F6",
-       "ref": "najafipour_2016",
-       "where": "Conclusion",
-       "quote": "these findings, not only do not support the traditional beliefs about beneficial effects of opium and its derivatives on diabetes, dyslipidemia and hypertension, but they also represents their long term detrimental effects on these disorders and on many body organs.",
-       "sha": "c50f9bac0dc6d580"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Opium is a sticky dark-brown gum. It strongly increases the risk of dying from a stroke, and mixing it with alcohol or benzodiazepines greatly increases the risk of overdose.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "adf_opium",
-       "where": "What is opium? / What does it look like?",
-       "quote": "Opium is a sticky dark-brown gum with a strong odour. It can also be manufactured into a liquid or powder.",
-       "sha": "d51629bb91c2f60d"
-      },
-      {
-       "label": "F1",
-       "ref": "mardi_2022",
-       "where": "Results › Discussion",
-       "quote": "opium consumption leads to strongly increased risks of death due to a stroke",
-       "sha": "f687baef9a4c1698"
-      },
-      {
-       "label": "F9",
-       "ref": "adf_opium",
-       "where": "Reducing harm",
-       "quote": "mixing opioids with depressant drugs such as alcohol or benzodiazepines can greatly increase the risk of overdose",
-       "sha": "212e2d70ba7e47dd"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passage says mixing opioids with depressant drugs 'can greatly increase the risk', but the sentence says it 'greatly increases the risk'."
-    },
-    {
-     "part": "but",
-     "text": "How opium affects a person depends on their size, weight, health, whether they are used to taking it, other drugs, amount, and strength.",
-     "rests_on": [
-      {
-       "label": "F8",
-       "ref": "adf_opium",
-       "where": "Effects of opium",
-       "quote": "Opium can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of the drug",
-       "sha": "22b9f27afb48021e"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passage lists environment (where the drug is taken) as an influencing factor, but the sentence leaves environment out."
-    },
-    {
-     "part": "how1",
-     "text": "Opium is a sticky dark-brown gum with a strong odour that can also be made into a liquid or powder.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "adf_opium",
-       "where": "What is opium? / What does it look like?",
-       "quote": "Opium is a sticky dark-brown gum with a strong odour. It can also be manufactured into a liquid or powder.",
-       "sha": "d51629bb91c2f60d"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "Mixing opium with depressant drugs like alcohol or benzodiazepines significantly increases the risk of overdose.",
-     "rests_on": [
-      {
-       "label": "F9",
-       "ref": "adf_opium",
-       "where": "Reducing harm",
-       "quote": "mixing opioids with depressant drugs such as alcohol or benzodiazepines can greatly increase the risk of overdose",
-       "sha": "212e2d70ba7e47dd"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passage says mixing opioids with depressant drugs 'can greatly increase the risk', but the sentence says it 'significantly increases the risk'."
-    },
-    {
-     "part": "how3",
-     "text": "Opium use leads to strongly increased risks of death due to a stroke.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "mardi_2022",
-       "where": "Results › Discussion",
-       "quote": "opium consumption leads to strongly increased risks of death due to a stroke",
-       "sha": "f687baef9a4c1698"
-      },
-      {
-       "label": "F2",
-       "ref": "mardi_2022",
-       "where": "Results › Study characteristics › Qualitative findings",
-       "quote": "opium use increases the hazard of mortality due to stroke",
-       "sha": "25baea8791d1e7d1"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how4",
-     "text": "In studies on humans and animals, opium has long-term detrimental effects on diabetes, high cholesterol, and high blood pressure.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "najafipour_2016",
-       "where": "Abstract",
-       "quote": "The results of available studies on both humans and animals searched in different search engines up to mid-2016 were integrated (78 articles).",
-       "sha": "6a42e80603522b74"
-      },
-      {
-       "label": "F6",
-       "ref": "najafipour_2016",
-       "where": "Conclusion",
-       "quote": "these findings, not only do not support the traditional beliefs about beneficial effects of opium and its derivatives on diabetes, dyslipidemia and hypertension, but they also represents their long term detrimental effects on these disorders and on many body organs.",
-       "sha": "c50f9bac0dc6d580"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passage states that the results of the studies into the effect of opium on blood glucose, blood lipids and blood pressure are 'relatively incoherent'."
-    }
-   ]
-  }
- ],
  "dropped": [
   {
-   "try": 2,
+   "try": 1,
+   "part": "how1",
+   "text": "Opium is a sticky dark-brown gum with a strong odour, but it can also be made as a liquid or powder.",
+   "rests_on": [
+    {
+     "label": "F7",
+     "ref": "adf_opium",
+     "where": "What is opium? / What does it look like?",
+     "quote": "Opium is a sticky dark-brown gum with a strong odour. It can also be manufactured into a liquid or powder.",
+     "sha": "d51629bb91c2f60d"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 10 words of the short answer (“opium is a sticky dark-brown gum with a strong”): each line of How adds something the short answer does not already say"
+  },
+  {
+   "try": 1,
    "part": "how2",
-   "text": "Mixing opium with depressant drugs like alcohol or benzodiazepines can greatly increase the risk of overdose.",
+   "text": "Mixing opium with depressant drugs like alcohol or benzodiazepines can greatly increase the risk of an overdose.",
    "rests_on": [
     {
      "label": "F9",
@@ -850,48 +556,59 @@
     }
    ],
    "by": "a rule",
-   "said": "a rule: it repeats 10 words of the short answer (“alcohol or benzodiazepines can greatly increase the risk of”): each line of How adds something the short answer does not already say"
-  },
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "Mixing opium with depressant drugs like alcohol or benzodiazepines significantly increases the risk of overdose.",
-   "rests_on": [
-    {
-     "label": "F9",
-     "ref": "adf_opium",
-     "where": "Reducing harm",
-     "quote": "mixing opioids with depressant drugs such as alcohol or benzodiazepines can greatly increase the risk of overdose",
-     "sha": "212e2d70ba7e47dd"
-    }
-   ],
-   "by": "a further reader",
-   "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passage says mixing opioids with depressant drugs 'can greatly increase the risk', but the sentence says it 'significantly increases the risk'."
-  },
-  {
-   "try": 3,
-   "part": "how4",
-   "text": "In studies on humans and animals, opium has long-term detrimental effects on diabetes, high cholesterol, and high blood pressure.",
-   "rests_on": [
-    {
-     "label": "DB",
-     "ref": "najafipour_2016",
-     "where": "Abstract",
-     "quote": "The results of available studies on both humans and animals searched in different search engines up to mid-2016 were integrated (78 articles).",
-     "sha": "6a42e80603522b74"
-    },
-    {
-     "label": "F6",
-     "ref": "najafipour_2016",
-     "where": "Conclusion",
-     "quote": "these findings, not only do not support the traditional beliefs about beneficial effects of opium and its derivatives on diabetes, dyslipidemia and hypertension, but they also represents their long term detrimental effects on these disorders and on many body organs.",
-     "sha": "c50f9bac0dc6d580"
-    }
-   ],
-   "by": "a further reader",
-   "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passage states that the results of the studies into the effect of opium on blood glucose, blood lipids and blood pressure are 'relatively incoherent'."
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 15 words of the short answer (“with depressant drugs like alcohol or benzodiazepines can greatly”): each line of How "
   }
  ],
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    true,
+    ""
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how3": [
+    true,
+    ""
+   ],
+   "how4": [
+    true,
+    ""
+   ]
+  },
+  "gemini:gemini-3.6-flash": "could not be asked: gemini could not be reached: The read operation timed out",
+  "gemini:gemini-3-flash-preview": "could not be asked: the time for this question was over before gemini-3-flash-preview could be asked",
+  "gemini:gemini-4-hydrogen": "could not be asked: the time for this question was over before gemini-4-hydrogen could be asked",
+  "gemini:gemini-3.8-flash": "could not be asked: the time for this question was over before gemini-3.8-flash could be asked"
+ },
+ "panel_gap": [
+  "gemini-3.6-flash"
+ ],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.7343,
+   "but": 0.2967,
+   "how3": 0.915,
+   "how4": 0.6762
+  },
+  "scores_quotes_alone": {
+   "short": 0.4346,
+   "but": 0.4272,
+   "how3": 0.6129,
+   "how4": 0.4729
+  }
+ },
+ "stakes": "overdose or an emergency",
+ "with_checked": {
+  "differs": [],
+  "same": []
+ },
+ "for": "again",
+ "soft": "a further reader could not be asked",
  "place": {
   "home": "new:Opium",
   "also": [],
