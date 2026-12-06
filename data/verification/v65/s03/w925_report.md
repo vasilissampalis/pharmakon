@@ -13,3 +13,11 @@ Hall & Lynskey (2005), narrative review, new card, 8 anchors: authors' conclusio
 ## For the editor
 - Hall & Lynskey 2005 relays primary studies not in our library (Kandel 1984; Fergusson & Horwood 2000); figures stay second-hand.
 - Lines for cl_gen_gateway: page cannabis only, as the task gives.
+
+## Fix pass (checker 929)
+- Calabria p. 318: the page shows no citation on that sentence (the citations [2,3] belong to the sentence before), so the verdict stands; statement, magnitude, plain and grade note now call it a remark without citation or data.
+- cl_gen_gateway (fix patch, applied): dropped "no search method described"; opioid sentence now "more readily available than cannabis".
+- Card "rat cross-sensitisation" removed by the checker; replaced with a model card that the lines carry.
+
+### Restored (for a whole-page re-check)
+- cl_gen_gateway, new anchor morral_2002 p. 1502, Model limitations, 3rd paragraph: under-reporting could produce the relative-risk and dose-response patterns (page: "these biases could lead to the appearance of both the relative risk and dose–response gateway phenomena"). Left ai-located; statement and plain keep the point.
