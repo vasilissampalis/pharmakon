@@ -18,3 +18,12 @@ Insufficient evidence, very low certainty, single study. 11 anchors, all `ai-loc
 5. Neither paper covers trials after 2015, and the answer says so.
 
 No paper added nothing. No automatic filter stopped a step.
+
+## Fix pass after checker 948 (2026-12-06)
+
+- Anchors 1, 3 and 8 corrected by the checker (in main). The quote shown to readers ("clearly supports") is removed from anchor 8, because its packet ended before the quote.
+- **Restored:** anchor 12, p. 203, right column, 1st paragraph. It carries the authors' conclusion that THC did not speed tumour growth or shorten survival "at least in our cohort", and the one quote now sits there. It is unchecked and needs a whole-page re-check. It is the source for the editors' note in the statement.
+- Statement: the editors' note is narrowed to "at least in their patients". Plain: it now says first that survival could not be judged (as the authors say), and then that all 9 died of a cancer that had already come back. Version 0.2.1.
+- Lines: the checker's new short and myth-or-fact card are kept. `but` is reworded so that it does not repeat the short ("lab dishes and animals do not show it treats cancer in people").
+- The chemotherapy-nausea sentence and the abstract's 24-week dating, both cut by the checker, are not restored: the answer does not need them (Kramer p. 110 carries the nausea point).
+- Anchor check: 1 unchecked anchor, exact; schema valid.
