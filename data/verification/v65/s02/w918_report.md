@@ -14,3 +14,23 @@ Verheyden et al. (2003) says nothing about a waiting period: no question on it, 
 - `cl_mdma_tolerance_chronic` now has one primary survey behind it. The editor decides whether it can leave draft.
 
 Every paper added something.
+
+## Fix pass after checker 921 (2026-12-06)
+Every correction is now carried through the statement, plain text, magnitude, lines and cards. Two changes:
+- `cl_mdma_midweek_low`: the grade reasoning no longer says that only the Sussex study had a baseline and a comparison group of people who use ecstasy. Melbourne had both.
+- `cl_mdma_lasting_depression`: "did not differ" now reads "did not differ significantly" (7.9 against 6.0, p=0.74), in the statement and in the plain text.
+
+I disagree with none of the corrections.
+
+### Restored
+Each fact was cut only because the checker's packet ended early. Each is restored as a new anchor, `ai-located` and not yet checked:
+- `cl_mdma_tolerance_chronic` [6], p. 510: tablets per unit time did not change significantly. The statement and a line of How rest on this.
+- `cl_mdma_midweek_low` [10], p. 288: the authors' conclusion, "little evidence ... more than modest and relatively transient" effects.
+- `cl_mdma_lasting_depression` [7], p. 416: only a longitudinal study can answer the question. The statement rests on this.
+
+### New cards (not yet checked)
+The checker removed two cards, so these replace them and each answer keeps two:
+- Tolerance: the review's 85-95% figure appears in the survey's own pages (false).
+- Lasting depression: people who had stopped for at least a year scored highest (true).
+
+No card about waiting periods is left, so myth 1's own question has no card.
