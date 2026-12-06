@@ -18,41 +18,39 @@
   "prescription-opioids"
  ],
  "made": {
-  "on": "2026-11-30",
+  "on": "2026-12-06",
   "models": {
-   "reader": "gemini:gemini-3.1-flash-lite",
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
    "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "checker": "openrouter:openai/gpt-6-luna",
+   "checker": "groq:openai/gpt-oss-120b",
    "planner": "groq:openai/gpt-oss-120b",
    "team": "team B",
    "reader_2": "groq:openai/gpt-oss-20b",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "46399603858",
+  "run": "47608984823",
   "read_by": {
-   "gemini-3.1-flash-lite": 3,
-   "gemini-3.5-flash-lite": 1
+   "llama-4-scout-17b-16e-instruct": 2,
+   "gemini-3.5-flash-lite": 2
   },
-  "read_seconds": 78,
+  "read_seconds": 17,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
-  "neurons": 377.2,
-  "seconds": 115
+  "neurons": 775.4,
+  "seconds": 162
  },
  "status": "none",
  "why": "the second reader did not accept the answer",
  "gates": {
-  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gemini-3.1-flash-lite read from there",
-  "read": "8 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "11 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Opioid withdrawal may include chills, diarrhea, and body aches. A 2020 study states symptoms for short-acting opioids peak in 1 to 3 days.”: The timing is stated in a methods passage. The editor’s instruction requires saying that the study states it while describing the scale it us",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.70, but 0.92, how1 0.94, how3 0.97",
-  "check": "short: NOT accepted: The symptoms are supported, but the peak timing is stated only in a 2020 study’s methods section describing its criteria. The sentence presents that timing as a general fact rather than saying the study states it there.; but: NOT accepted: it is about something else than the short answer (Sentence 1 directly addresses what opioid withdrawal may be like and when it may be at its worst. Sentence 2 discusses opioid use on a spectrum of benefits and harms; it does not qualify or express doubt about sentence 1.); how1: accepted; how3: NOT accepted: The timing is stated in a 2020 study’s methods section describing its criteria, but the sentence presents it as a general fact rather than saying the study states it there.",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how2: a word a 14-year-old would not know (“agonism”): say it in everyday words, or explain it in brackets right after it)"
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Opioid withdrawal may include chills, diarrhea, and body aches, and can peak in 1 to 3 days for short-acting opioids.”: The symptoms are supported, but the peak timing is stated only in a 2020 study’s methods section describing its criteria. The sentence presents that timing as a g",
+  "rules": "broken at try 1: but: it copies 20 words of its source in a row (“the severity of withdrawal and how long it …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most; how2: too long (46 words); how2: it copies 23 words of its source in a row (“physical withdrawal effects may include chills diarrhea insomnia …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most; how3: too long (44 words); how3: it copies 22 words of its source in a row (“irritability anxiety backache joint pain weakness abdominal cramps …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.69, but 0.80, how1 0.98, how2 0.96, how3 0.97, how4 0.98",
+  "check": "short: NOT accepted: The passage does not state that withdrawal can peak in intensity.; but: accepted; how1: accepted; how2: accepted; how3: accepted; how4: accepted"
  },
  "sources": [
   {
@@ -109,10 +107,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
+     "verified_on": "2026-12-06",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-06"
      }
     },
     "volume": "23",
@@ -130,36 +128,39 @@
    "money": [
     "The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper."
    ],
-   "design": {
-    "passage": 2,
-    "where": "Abstract",
-    "quote": "We searched the scientific databases MEDLINE, Embase, CINAHL, PsycInfo, Web of Science Core Collection, and the Cochrane Library for studies with adults whose opioid withdrawal symptoms were treated with SAFAOs.",
-    "text": "a systematic review of literature on adults whose opioid withdrawal symptoms were treated with short-acting, full agonist opioids"
-   },
+   "design": null,
    "findings": [
     {
      "passage": 5,
      "where": "Introduction",
      "quote": "OWS occurs following the abrupt or gradual cessation of opioid receptor activity after weeks to months of agonism, resulting in distressing symptoms such as nausea, vomiting, diarrhea, muscle pain, anxiety, and intense cravings.",
-     "text": "Opioid withdrawal syndrome happens following the abrupt or gradual cessation of opioid receptor activity after weeks to months of agonism, resulting in distressing symptoms such as nausea, vomiting, diarrhea, muscle pain, anxiety, and intense cravings.",
+     "text": "Opioid withdrawal syndrome includes symptoms such as nausea, vomiting, diarrhea, muscle pain, anxiety, and intense cravings.",
      "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 5,
      "where": "Introduction",
-     "quote": "Patients also report fentanyl withdrawal to have a faster onset, higher severity, and longer duration than other opioids, resulting in inadequately controlled OWS despite MOUD and self-directed discharge from hospital.",
-     "text": "Patients report fentanyl withdrawal to have a faster onset, higher severity, and longer duration than other opioids, resulting in inadequately controlled opioid withdrawal syndrome despite medications for opioid use disorder and self-directed discharge from hospital.",
+     "quote": "Patients also report fentanyl withdrawal to have a faster onset, higher severity, and longer duration than other opioids",
+     "text": "Fentanyl withdrawal has a faster onset, higher severity, and longer duration than other opioids.",
      "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 19,
+     "where": "Discussion",
+     "quote": "Recent publications using fentanyl for fentanyl-using patients showed control of OWS refractory to traditional withdrawal management methods",
+     "text": "Fentanyl can be used to control opioid withdrawal symptoms that are refractory to traditional withdrawal management methods.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 6,
-     "where": "Introduction",
-     "quote": "This method is thereby increasingly used across varied clinical settings, despite a lack of robust evidence supporting its safety and efficacy and a corresponding lack of guidance regarding their integration into existing clinical guidelines.",
-     "text": "This method is increasingly used across varied clinical settings despite a lack of robust evidence supporting its safety and efficacy and a corresponding lack of guidance regarding their integration into existing clinical guidelines.",
+     "passage": 8,
+     "where": "Methods",
+     "quote": "Papers for which full texts were not available or written in non-English languages were excluded.",
+     "text": "The review only included papers with full texts available in English.",
      "id": "L1",
      "second_hand": ""
     }
@@ -208,10 +209,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
+     "verified_on": "2026-12-06",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-06"
      }
     },
     "volume": "2",
@@ -231,43 +232,39 @@
     "Supported, in part, by Post-doctoral Master of Science in Clinical and Translational Research Program/Hispanic Clinical and Translational Research Education and Career Development Program R25MD007607 and by Puerto Rico Clinical and Translational Research Consortium (National Institute on Minority Health and Health Disparities and the National Institute of Allergy and Infectious Diseases of the National Institutes of Health U54MD007587).",
     "The authors have disclosed that they do not have any potential conflicts of interest."
    ],
-   "design": null,
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Trauma ICU patients may require high and/or prolonged doses of opioids and/or benzodiazepines as part of their treatment.",
+    "text": "A prospective exploratory study of trauma ICU patients who received opioids and/or benzodiazepines"
+   },
    "findings": [
     {
      "passage": 14,
      "where": "MATERIALS AND METHODS › Instruments",
      "quote": "Withdrawal signs and symptoms may begin to appear within 6–12 hours for short-acting opioids (peak intensity 1–3 d)",
-     "text": "For short-acting opioids, withdrawal signs and symptoms may start to appear within 6–12 hours, with peak intensity occurring between 1 and 3 days.",
-     "id": "F3",
+     "text": "Withdrawal signs and symptoms for short-acting opioids may begin to appear within 6 to 12 hours, with peak intensity at 1 to 3 days.",
+     "id": "F4",
      "second_hand": "(the paper's methods, where it tells how the study was done: what it says there is not what it found)"
     },
     {
      "passage": 6,
      "where": "Text",
-     "quote": "Once drug dependence has developed, patients are then at risk for withdrawal syndrome (WS), a group of serious physical and psychologic symptoms that occur upon the abrupt discontinuation of these medications.",
-     "text": "Withdrawal syndrome is a group of serious physical and psychological symptoms that occur when these medications are abruptly discontinued after drug dependence has developed.",
-     "id": "F4",
+     "quote": "withdrawal syndrome (WS), a group of serious physical and psychologic symptoms that occur upon the abrupt discontinuation of these medications.",
+     "text": "Withdrawal syndrome is a group of serious physical and psychologic symptoms that occur upon the abrupt discontinuation of these medications.",
+     "id": "F5",
      "second_hand": ""
     },
     {
      "passage": 29,
      "where": "DISCUSSION",
      "quote": "They included restlessness, high blood pressure, lacrimation, diarrhea, agitation, and hallucinations.",
-     "text": "Symptoms of opioid-associated withdrawal syndrome include restlessness, high blood pressure, lacrimation, diarrhea, agitation, and hallucinations.",
-     "id": "F5",
+     "text": "Signs and symptoms of opioid-associated withdrawal syndrome included restlessness, high blood pressure, lacrimation, diarrhea, agitation, and hallucinations.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 6,
-     "where": "Text",
-     "quote": "The effect of WS on patient recovery and prolonged ICU stay is unclear.",
-     "text": "It is not clear what effect withdrawal syndrome has on patient recovery and the length of an ICU stay.",
-     "id": "L2",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "B"
   },
   {
@@ -295,15 +292,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       30
+       12,
+       6
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-30"
+     "verified_on": "2026-12-06"
     },
     "publisher": "Government of Canada"
    },
@@ -324,29 +321,28 @@
      "passage": 9,
      "where": "Substance use disorder",
      "quote": "Physical withdrawal effects may include: chills; diarrhea; insomnia; sweating; body aches; nervousness; widespread or increased pain; irritability and agitation; nausea and stomach pain",
-     "text": "Physical withdrawal effects from opioids may include chills, diarrhea, insomnia, sweating, body aches, nervousness, widespread or increased pain, irritability, agitation, nausea, and stomach pain.",
-     "id": "F6",
+     "text": "Physical withdrawal effects may include chills, diarrhea, insomnia, sweating, body aches, nervousness, widespread or increased pain, irritability and agitation, nausea and stomach pain.",
+     "id": "F7",
      "second_hand": ""
     },
     {
      "passage": 9,
      "where": "Substance use disorder",
      "quote": "The severity of withdrawal and how long it lasts depend on: how much drug was taken; which opioid was used; how long the drug was used",
-     "text": "The severity and duration of opioid withdrawal depend on the amount of the drug taken, the specific opioid used, and the length of time the drug was used.",
-     "id": "F7",
+     "text": "The severity of withdrawal and how long it lasts depend on how much drug was taken, which opioid was used, and how long the drug was used.",
+     "id": "F8",
      "second_hand": ""
-    }
-   ],
-   "limits": [
+    },
     {
-     "passage": 8,
-     "where": "Higher-risk opioid use",
-     "quote": "Substance use, including opioid use, is different for everyone and can be viewed on a spectrum with varying stages of benefits and harms.",
-     "text": "Opioid use experiences vary for everyone, as they exist on a spectrum of different benefits and harms.",
-     "id": "L3",
+     "passage": 7,
+     "where": "Long-term effects of opioids",
+     "quote": "You are likely to experience withdrawal symptoms when you lower your opioid dose quickly or you suddenly stop taking it.",
+     "text": "Withdrawal symptoms are likely to occur when opioid dose is lowered quickly or stopped suddenly.",
+     "id": "F9",
      "second_hand": ""
     }
    ],
+   "limits": [],
    "tag": "C"
   },
   {
@@ -374,15 +370,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       30
+       12,
+       6
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-30"
+     "verified_on": "2026-12-06"
     },
     "publisher": "DailyMed",
     "genre": "Drug label"
@@ -403,9 +399,17 @@
     {
      "passage": 22,
      "where": "Dosage and administration",
+     "quote": "Common withdrawal symptoms include restlessness, lacrimation, rhinorrhea, yawning, perspiration, chills, myalgia, and mydriasis.",
+     "text": "Common withdrawal symptoms include restlessness, lacrimation, rhinorrhea, yawning, perspiration, chills, myalgia, and mydriasis.",
+     "id": "F10",
+     "second_hand": ""
+    },
+    {
+     "passage": 22,
+     "where": "Dosage and administration",
      "quote": "Other signs and symptoms also may develop, including irritability, anxiety, backache, joint pain, weakness, abdominal cramps, insomnia, nausea, anorexia, vomiting, diarrhea, or increased blood pressure, respiratory rate, or heart rate.",
-     "text": "Other symptoms that may occur include irritability, anxiety, back pain, joint pain, weakness, stomach cramps, trouble sleeping, nausea, loss of appetite, vomiting, diarrhea, or increases in blood pressure, breathing rate, or heart rate.",
-     "id": "F8",
+     "text": "Other signs and symptoms that may develop include irritability, anxiety, backache, joint pain, weakness, abdominal cramps, insomnia, nausea, anorexia, vomiting, diarrhea, or increased blood pressure, respiratory rate, or heart rate.",
+     "id": "F11",
      "second_hand": ""
     }
    ],
@@ -472,6 +476,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-30",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -480,13 +492,19 @@
    "read": "full",
    "kind": "review",
    "at": "10.1016/j.abrep.2026.100691",
-   "kept": 2,
+   "kept": 3,
    "thrown": [
     {
+     "kind": "text",
+     "text": "A systematic review of literature on short-acting, full agonist opioids for opioid withdrawal",
+     "quote": "We searched the scientific databases MEDLINE, Embase, CINAHL, PsycInfo, Web of Science Core Collection, and the Cochrane Library for studies with adults whose opioid withdrawal symptoms were treated w",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
      "kind": "limit",
-     "text": "The clinical adoption of short-acting full-agonist opioids remains inconsistent due to concerns over their misuse potential, the absence of standardized dosing protocols, and ongoing debates regarding",
-     "quote": "Clinical adoption of SAFAOs remains inconsistent due to remaining concerns over their misuse potential, the absence of standardized dosing protocols, and ongoing debates regarding their safety.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+     "text": "There is a need for more clinical studies to confirm the findings.",
+     "quote": "More clinical studies are needed to further investigate their clinical utility as a combination treatment with MOUD.",
+     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   },
@@ -498,10 +516,16 @@
    "kept": 3,
    "thrown": [
     {
-     "kind": "text",
-     "text": "A prospective exploratory study of 50 trauma ICU patients who received opioids and/or benzodiazepines for at least 5 days.",
-     "quote": "Fifty patients who received opioids and/or benzodiazepines for greater than or equal to 5 days.",
-     "why": "a number of the sentence is not in its quote"
+     "kind": "limit",
+     "text": "",
+     "quote": "Taking DSM-5 criteria into account and given that the checklist has not undergone a formal validation process, we developed the following categories for our patients",
+     "why": "no sentence"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "WS literature in adults has generally not reported the specific sign and symptoms that commonly occur.",
+     "why": "no sentence"
     }
    ]
   },
@@ -510,83 +534,203 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.canada.ca/en/health-canada/services/opioids/about-opioids.html",
-   "kept": 2,
-   "thrown": []
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The passages do not provide specific information on how much drug was taken, which opioid was used, or how long the drug was used for individual cases.",
+     "quote": "The severity of withdrawal and how long it lasts depend on: how much drug was taken; which opioid was used; how long the drug was used",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Oxycodone Hydrochloride",
    "read": "page",
    "kind": "official",
    "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aa7ac2bf-d9ed-445d-b394-4d3fe39780ca",
-   "kept": 1,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "Common symptoms of opioid withdrawal include restlessness, tearing of the eyes, runny nose, yawning, sweating, chills, muscle pain, and dilated pupils.",
-     "quote": "Common withdrawal symptoms include restlessness, lacrimation, rhinorrhea, yawning, perspiration, chills, myalgia, and mydriasis.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "kept": 2,
+   "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "F6",
-   "F3"
+   "F1",
+   "F4"
   ],
   "direct": "",
   "but": [
-   "L3"
+   "F8"
   ],
   "how": [
    [
+    "F1",
+    "F2"
+   ],
+   [
+    "F7",
+    "F8"
+   ],
+   [
+    "F10",
+    "F11"
+   ],
+   [
+    "F4",
     "F6"
-   ],
-   [
-    "DA",
-    "F1"
-   ],
-   [
-    "F3"
    ]
   ],
   "unanswered": ""
  },
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.7039,
-   "but": 0.9196,
-   "how1": 0.9437,
-   "how3": 0.9735
-  },
-  "scores_quotes_alone": {
-   "short": 0.7086,
-   "but": 0.7953,
-   "how1": 0.6235,
-   "how3": 0.5728
-  }
- },
  "tries": [
   {
    "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Opioid withdrawal can include chills, diarrhea, and body aches. Symptoms may peak in 1 to 3 days for short-acting opioids.",
+     "text": "Opioid withdrawal includes symptoms like nausea and anxiety, and can peak in 1 to 3 days for short-acting opioids.",
      "rests_on": [
       {
-       "label": "F6",
+       "label": "F1",
+       "ref": "azar_2026",
+       "where": "Introduction",
+       "quote": "OWS occurs following the abrupt or gradual cessation of opioid receptor activity after weeks to months of agonism, resulting in distressing symptoms such as nausea, vomiting, diarrhea, muscle pain, anxiety, and intense cravings.",
+       "sha": "1d4b96707428a697"
+      },
+      {
+       "label": "F4",
+       "ref": "arroyonovoa_2020",
+       "where": "MATERIALS AND METHODS › Instruments",
+       "quote": "Withdrawal signs and symptoms may begin to appear within 6–12 hours for short-acting opioids (peak intensity 1–3 d)",
+       "sha": "695c9ee5629c3be7"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "The severity of withdrawal and how long it lasts depend on how much drug was taken, which opioid was used, and how long the drug was used.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "healthcanada_about-opioids",
+       "where": "Substance use disorder",
+       "quote": "The severity of withdrawal and how long it lasts depend on: how much drug was taken; which opioid was used; how long the drug was used",
+       "sha": "2775f8f8032fde7c"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it copies 20 words of its source in a row (“the severity of withdrawal and how long it …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+    },
+    {
+     "part": "how1",
+     "text": "Opioid withdrawal syndrome includes symptoms such as nausea, vomiting, diarrhea, muscle pain, anxiety, and intense cravings, and fentanyl withdrawal has a faster onset, higher severity, and longer duration.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "azar_2026",
+       "where": "Introduction",
+       "quote": "OWS occurs following the abrupt or gradual cessation of opioid receptor activity after weeks to months of agonism, resulting in distressing symptoms such as nausea, vomiting, diarrhea, muscle pain, anxiety, and intense cravings.",
+       "sha": "1d4b96707428a697"
+      },
+      {
+       "label": "F2",
+       "ref": "azar_2026",
+       "where": "Introduction",
+       "quote": "Patients also report fentanyl withdrawal to have a faster onset, higher severity, and longer duration than other opioids",
+       "sha": "1d4b96707428a697"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Physical withdrawal effects may include chills, diarrhea, insomnia, sweating, body aches, nervousness, widespread or increased pain, irritability and agitation, nausea and stomach pain, and the severity of withdrawal depends on how much drug was taken, which opioid was used, and how long the drug was used.",
+     "rests_on": [
+      {
+       "label": "F7",
        "ref": "healthcanada_about-opioids",
        "where": "Substance use disorder",
        "quote": "Physical withdrawal effects may include: chills; diarrhea; insomnia; sweating; body aches; nervousness; widespread or increased pain; irritability and agitation; nausea and stomach pain",
        "sha": "2775f8f8032fde7c"
       },
       {
-       "label": "F3",
+       "label": "F8",
+       "ref": "healthcanada_about-opioids",
+       "where": "Substance use disorder",
+       "quote": "The severity of withdrawal and how long it lasts depend on: how much drug was taken; which opioid was used; how long the drug was used",
+       "sha": "2775f8f8032fde7c"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: too long (46 words); it copies 23 words of its source in a row (“physical withdrawal effects may include chills diarrhea insomnia …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+    },
+    {
+     "part": "how3",
+     "text": "Common withdrawal symptoms include restlessness, lacrimation, rhinorrhea, yawning, perspiration, chills, myalgia, and mydriasis, and other signs and symptoms that may develop include irritability, anxiety, backache, joint pain, weakness, abdominal cramps, insomnia, nausea, anorexia, vomiting, diarrhea, or increased blood pressure, respiratory rate, or heart rate.",
+     "rests_on": [
+      {
+       "label": "F10",
+       "ref": "label_oxycodone-hydrochloride",
+       "where": "Dosage and administration",
+       "quote": "Common withdrawal symptoms include restlessness, lacrimation, rhinorrhea, yawning, perspiration, chills, myalgia, and mydriasis.",
+       "sha": "674296dbb46cf4c5"
+      },
+      {
+       "label": "F11",
+       "ref": "label_oxycodone-hydrochloride",
+       "where": "Dosage and administration",
+       "quote": "Other signs and symptoms also may develop, including irritability, anxiety, backache, joint pain, weakness, abdominal cramps, insomnia, nausea, anorexia, vomiting, diarrhea, or increased blood pressure, respiratory rate, or heart rate.",
+       "sha": "674296dbb46cf4c5"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: too long (44 words); it copies 22 words of its source in a row (“irritability anxiety backache joint pain weakness abdominal cramps …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+    },
+    {
+     "part": "how4",
+     "text": "Signs and symptoms of opioid-associated withdrawal syndrome included restlessness, high blood pressure, lacrimation, diarrhea, agitation, and hallucinations, and withdrawal signs and symptoms for short-acting opioids may begin to appear within 6 to 12 hours.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "arroyonovoa_2020",
+       "where": "MATERIALS AND METHODS › Instruments",
+       "quote": "Withdrawal signs and symptoms may begin to appear within 6–12 hours for short-acting opioids (peak intensity 1–3 d)",
+       "sha": "695c9ee5629c3be7"
+      },
+      {
+       "label": "F6",
+       "ref": "arroyonovoa_2020",
+       "where": "DISCUSSION",
+       "quote": "They included restlessness, high blood pressure, lacrimation, diarrhea, agitation, and hallucinations.",
+       "sha": "a10f3905cb0f27ff"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Opioid withdrawal includes symptoms like nausea and anxiety, and can peak in 1 to 3 days for short-acting opioids.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "azar_2026",
+       "where": "Introduction",
+       "quote": "OWS occurs following the abrupt or gradual cessation of opioid receptor activity after weeks to months of agonism, resulting in distressing symptoms such as nausea, vomiting, diarrhea, muscle pain, anxiety, and intense cravings.",
+       "sha": "1d4b96707428a697"
+      },
+      {
+       "label": "F4",
        "ref": "arroyonovoa_2020",
        "where": "MATERIALS AND METHODS › Instruments",
        "quote": "Withdrawal signs and symptoms may begin to appear within 6–12 hours for short-acting opioids (peak intensity 1–3 d)",
@@ -595,49 +739,146 @@
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The symptoms are supported, but the timing comes from a methods section describing the criteria and scale used. The sentence does not attribute the timing to the 2020 study or say that it is given in that context, as the editor requires."
+     "said": "The timing information (peak 1–3 days) comes from a Methods section, which is not a finding; using it to state a fact about withdrawal timing is not supported."
     },
     {
      "part": "but",
-     "text": "Opioid use experiences vary for everyone, as they exist on a spectrum of different benefits and harms.",
+     "text": "Withdrawal severity and duration vary with the opioid, dose, and use time.",
      "rests_on": [
       {
-       "label": "L3",
-       "ref": "healthcanada_about-opioids",
-       "where": "Higher-risk opioid use",
-       "quote": "Substance use, including opioid use, is different for everyone and can be viewed on a spectrum with varying stages of benefits and harms.",
-       "sha": "7871525e7f285fc5"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 directly describes withdrawal symptoms and when they may peak. Sentence 2 is about opioid-use experiences and their benefits and harms, not a limit or doubt about the symptoms or timing in sentence 1.)"
-    },
-    {
-     "part": "how1",
-     "text": "Physical withdrawal effects may include chills, diarrhea, insomnia, and body aches.",
-     "rests_on": [
-      {
-       "label": "F6",
+       "label": "F8",
        "ref": "healthcanada_about-opioids",
        "where": "Substance use disorder",
-       "quote": "Physical withdrawal effects may include: chills; diarrhea; insomnia; sweating; body aches; nervousness; widespread or increased pain; irritability and agitation; nausea and stomach pain",
+       "quote": "The severity of withdrawal and how long it lasts depend on: how much drug was taken; which opioid was used; how long the drug was used",
        "sha": "2775f8f8032fde7c"
       }
      ],
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "Opioid withdrawal syndrome happens following the cessation of opioid receptor activity after weeks to months, resulting in distressing symptoms.",
+     "part": "how1",
+     "text": "Opioid withdrawal syndrome includes nausea, vomiting, and intense cravings.",
      "rests_on": [
       {
-       "label": "DA",
+       "label": "F1",
        "ref": "azar_2026",
-       "where": "Abstract",
-       "quote": "We searched the scientific databases MEDLINE, Embase, CINAHL, PsycInfo, Web of Science Core Collection, and the Cochrane Library for studies with adults whose opioid withdrawal symptoms were treated with SAFAOs.",
-       "sha": "b43ddc9df5fffe99"
+       "where": "Introduction",
+       "quote": "OWS occurs following the abrupt or gradual cessation of opioid receptor activity after weeks to months of agonism, resulting in distressing symptoms such as nausea, vomiting, diarrhea, muscle pain, anxiety, and intense cravings.",
+       "sha": "1d4b96707428a697"
       },
+      {
+       "label": "F2",
+       "ref": "azar_2026",
+       "where": "Introduction",
+       "quote": "Patients also report fentanyl withdrawal to have a faster onset, higher severity, and longer duration than other opioids",
+       "sha": "1d4b96707428a697"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Physical withdrawal effects include chills, diarrhea, and body aches.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "healthcanada_about-opioids",
+       "where": "Substance use disorder",
+       "quote": "Physical withdrawal effects may include: chills; diarrhea; insomnia; sweating; body aches; nervousness; widespread or increased pain; irritability and agitation; nausea and stomach pain",
+       "sha": "2775f8f8032fde7c"
+      },
+      {
+       "label": "F8",
+       "ref": "healthcanada_about-opioids",
+       "where": "Substance use disorder",
+       "quote": "The severity of withdrawal and how long it lasts depend on: how much drug was taken; which opioid was used; how long the drug was used",
+       "sha": "2775f8f8032fde7c"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Common withdrawal symptoms include restlessness, lacrimation, and yawning.",
+     "rests_on": [
+      {
+       "label": "F10",
+       "ref": "label_oxycodone-hydrochloride",
+       "where": "Dosage and administration",
+       "quote": "Common withdrawal symptoms include restlessness, lacrimation, rhinorrhea, yawning, perspiration, chills, myalgia, and mydriasis.",
+       "sha": "674296dbb46cf4c5"
+      },
+      {
+       "label": "F11",
+       "ref": "label_oxycodone-hydrochloride",
+       "where": "Dosage and administration",
+       "quote": "Other signs and symptoms also may develop, including irritability, anxiety, backache, joint pain, weakness, abdominal cramps, insomnia, nausea, anorexia, vomiting, diarrhea, or increased blood pressure, respiratory rate, or heart rate.",
+       "sha": "674296dbb46cf4c5"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "Withdrawal signs include restlessness, high blood pressure, and hallucinations.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "arroyonovoa_2020",
+       "where": "MATERIALS AND METHODS › Instruments",
+       "quote": "Withdrawal signs and symptoms may begin to appear within 6–12 hours for short-acting opioids (peak intensity 1–3 d)",
+       "sha": "695c9ee5629c3be7"
+      },
+      {
+       "label": "F6",
+       "ref": "arroyonovoa_2020",
+       "where": "DISCUSSION",
+       "quote": "They included restlessness, high blood pressure, lacrimation, diarrhea, agitation, and hallucinations.",
+       "sha": "a10f3905cb0f27ff"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Opioid withdrawal includes symptoms like nausea and anxiety, and can peak in intensity.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "azar_2026",
+       "where": "Introduction",
+       "quote": "OWS occurs following the abrupt or gradual cessation of opioid receptor activity after weeks to months of agonism, resulting in distressing symptoms such as nausea, vomiting, diarrhea, muscle pain, anxiety, and intense cravings.",
+       "sha": "1d4b96707428a697"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not state that withdrawal can peak in intensity."
+    },
+    {
+     "part": "but",
+     "text": "The severity and duration of withdrawal depend on the amount and type of opioid used, and how long it was used.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "healthcanada_about-opioids",
+       "where": "Substance use disorder",
+       "quote": "The severity of withdrawal and how long it lasts depend on: how much drug was taken; which opioid was used; how long the drug was used",
+       "sha": "2775f8f8032fde7c"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "Opioid withdrawal syndrome includes symptoms like nausea, vomiting, and intense cravings.",
+     "rests_on": [
       {
        "label": "F1",
        "ref": "azar_2026",
@@ -649,72 +890,25 @@
      "ok": true
     },
     {
+     "part": "how2",
+     "text": "Fentanyl withdrawal has a faster onset, higher severity, and longer duration than other opioids.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "azar_2026",
+       "where": "Introduction",
+       "quote": "Patients also report fentanyl withdrawal to have a faster onset, higher severity, and longer duration than other opioids",
+       "sha": "1d4b96707428a697"
+      }
+     ],
+     "ok": true
+    },
+    {
      "part": "how3",
-     "text": "For short-acting opioids, withdrawal signs and symptoms may start to appear within 6–12 hours, with peak intensity occurring between 1 and 3 days.",
+     "text": "Physical withdrawal effects may include chills, diarrhea, and body aches.",
      "rests_on": [
       {
-       "label": "F3",
-       "ref": "arroyonovoa_2020",
-       "where": "MATERIALS AND METHODS › Instruments",
-       "quote": "Withdrawal signs and symptoms may begin to appear within 6–12 hours for short-acting opioids (peak intensity 1–3 d)",
-       "sha": "695c9ee5629c3be7"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The timing is stated in a methods section describing the criteria and scale used. The sentence does not attribute the timing to the 2020 study or say that it is given in that context, as the editor requires."
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Opioid withdrawal may include chills, diarrhea, and body aches, and can peak in 1 to 3 days for short-acting opioids.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "healthcanada_about-opioids",
-       "where": "Substance use disorder",
-       "quote": "Physical withdrawal effects may include: chills; diarrhea; insomnia; sweating; body aches; nervousness; widespread or increased pain; irritability and agitation; nausea and stomach pain",
-       "sha": "2775f8f8032fde7c"
-      },
-      {
-       "label": "F3",
-       "ref": "arroyonovoa_2020",
-       "where": "MATERIALS AND METHODS › Instruments",
-       "quote": "Withdrawal signs and symptoms may begin to appear within 6–12 hours for short-acting opioids (peak intensity 1–3 d)",
-       "sha": "695c9ee5629c3be7"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The symptoms are supported, but the peak timing is taken from a methods section describing criteria and a scale, not presented as a finding. The sentence also omits the passage’s context of withdrawal after prolonged use."
-    },
-    {
-     "part": "but",
-     "text": "Opioid use experiences vary for everyone, as they exist on a spectrum of different benefits and harms.",
-     "rests_on": [
-      {
-       "label": "L3",
-       "ref": "healthcanada_about-opioids",
-       "where": "Higher-risk opioid use",
-       "quote": "Substance use, including opioid use, is different for everyone and can be viewed on a spectrum with varying stages of benefits and harms.",
-       "sha": "7871525e7f285fc5"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 directly addresses what opioid withdrawal may be like and when it may peak. Sentence 2 discusses variation in opioid use and benefits and harms, not a limit or doubt about sentence 1’s account of withdrawal symptoms or timing.)"
-    },
-    {
-     "part": "how1",
-     "text": "Physical withdrawal effects from opioids may include chills, diarrhea, insomnia, sweating, body aches, nervousness, widespread or increased pain, irritability, agitation, nausea, and stomach pain.",
-     "rests_on": [
-      {
-       "label": "F6",
+       "label": "F7",
        "ref": "healthcanada_about-opioids",
        "where": "Substance use disorder",
        "quote": "Physical withdrawal effects may include: chills; diarrhea; insomnia; sweating; body aches; nervousness; widespread or increased pain; irritability and agitation; nausea and stomach pain",
@@ -724,156 +918,43 @@
      "ok": true
     },
     {
-     "part": "how3",
-     "text": "For short-acting opioids, withdrawal signs and symptoms may start to appear within 6–12 hours, with peak intensity occurring between 1 and 3 days.",
+     "part": "how4",
+     "text": "Common withdrawal symptoms include restlessness, lacrimation, and yawning.",
      "rests_on": [
       {
-       "label": "F3",
-       "ref": "arroyonovoa_2020",
-       "where": "MATERIALS AND METHODS › Instruments",
-       "quote": "Withdrawal signs and symptoms may begin to appear within 6–12 hours for short-acting opioids (peak intensity 1–3 d)",
-       "sha": "695c9ee5629c3be7"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The timing comes from a methods section describing criteria and a scale, not a finding. The sentence does not say that the 2020 study states this while describing the scale it used, as required by the editor’s note."
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Opioid withdrawal may include chills, diarrhea, and body aches, and can peak in 1 to 3 days for short-acting opioids.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "healthcanada_about-opioids",
-       "where": "Substance use disorder",
-       "quote": "Physical withdrawal effects may include: chills; diarrhea; insomnia; sweating; body aches; nervousness; widespread or increased pain; irritability and agitation; nausea and stomach pain",
-       "sha": "2775f8f8032fde7c"
-      },
-      {
-       "label": "F3",
-       "ref": "arroyonovoa_2020",
-       "where": "MATERIALS AND METHODS › Instruments",
-       "quote": "Withdrawal signs and symptoms may begin to appear within 6–12 hours for short-acting opioids (peak intensity 1–3 d)",
-       "sha": "695c9ee5629c3be7"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The symptoms are supported, but the peak timing is stated only in a 2020 study’s methods section describing its criteria. The sentence presents that timing as a general fact rather than saying the study states it there."
-    },
-    {
-     "part": "but",
-     "text": "Opioid use experiences vary for everyone, as they exist on a spectrum of different benefits and harms.",
-     "rests_on": [
-      {
-       "label": "L3",
-       "ref": "healthcanada_about-opioids",
-       "where": "Higher-risk opioid use",
-       "quote": "Substance use, including opioid use, is different for everyone and can be viewed on a spectrum with varying stages of benefits and harms.",
-       "sha": "7871525e7f285fc5"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 directly addresses what opioid withdrawal may be like and when it may be at its worst. Sentence 2 discusses opioid use on a spectrum of benefits and harms; it does not qualify or express doubt about sentence 1.)"
-    },
-    {
-     "part": "how1",
-     "text": "Physical withdrawal effects from opioids may include chills, diarrhea, insomnia, sweating, body aches, and nausea.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "healthcanada_about-opioids",
-       "where": "Substance use disorder",
-       "quote": "Physical withdrawal effects may include: chills; diarrhea; insomnia; sweating; body aches; nervousness; widespread or increased pain; irritability and agitation; nausea and stomach pain",
-       "sha": "2775f8f8032fde7c"
+       "label": "F10",
+       "ref": "label_oxycodone-hydrochloride",
+       "where": "Dosage and administration",
+       "quote": "Common withdrawal symptoms include restlessness, lacrimation, rhinorrhea, yawning, perspiration, chills, myalgia, and mydriasis.",
+       "sha": "674296dbb46cf4c5"
       }
      ],
      "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "For short-acting opioids, withdrawal signs and symptoms may start to appear within 6–12 hours, with peak intensity occurring between 1 and 3 days.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "arroyonovoa_2020",
-       "where": "MATERIALS AND METHODS › Instruments",
-       "quote": "Withdrawal signs and symptoms may begin to appear within 6–12 hours for short-acting opioids (peak intensity 1–3 d)",
-       "sha": "695c9ee5629c3be7"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The timing is stated in a 2020 study’s methods section describing its criteria, but the sentence presents it as a general fact rather than saying the study states it there."
     }
    ]
   }
  ],
- "dropped": [
-  {
-   "try": 2,
-   "part": "how2",
-   "text": "Opioid withdrawal syndrome happens following the abrupt or gradual cessation of opioid receptor activity after weeks to months of agonism, resulting in distressing symptoms such as nausea, vomiting, diarrhea, muscle pain, anxiety, and intense cravings.",
-   "rests_on": [
-    {
-     "label": "F1",
-     "ref": "azar_2026",
-     "where": "Introduction",
-     "quote": "OWS occurs following the abrupt or gradual cessation of opioid receptor activity after weeks to months of agonism, resulting in distressing symptoms such as nausea, vomiting, diarrhea, muscle pain, anxiety, and intense cravings.",
-     "sha": "1d4b96707428a697"
-    },
-    {
-     "label": "DA",
-     "ref": "azar_2026",
-     "where": "Abstract",
-     "quote": "We searched the scientific databases MEDLINE, Embase, CINAHL, PsycInfo, Web of Science Core Collection, and the Cochrane Library for studies with adults whose opioid withdrawal symptoms were treated with SAFAOs.",
-     "sha": "b43ddc9df5fffe99"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: a word a 14-year-old would not know (“agonism”): say it in everyday words, or explain it in brackets right after it; it copies 31 words of its source in a row (“following the abrupt or gradual cessation of opioid …”): say it in your own plain words; a source's words stand only in its quotati"
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.6945,
+   "but": 0.7974,
+   "how1": 0.9756,
+   "how2": 0.9635,
+   "how3": 0.9703,
+   "how4": 0.9827
   },
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "Opioid withdrawal syndrome happens following the cessation of opioid receptor activity after weeks to months of agonism, resulting in distressing symptoms.",
-   "rests_on": [
-    {
-     "label": "F1",
-     "ref": "azar_2026",
-     "where": "Introduction",
-     "quote": "OWS occurs following the abrupt or gradual cessation of opioid receptor activity after weeks to months of agonism, resulting in distressing symptoms such as nausea, vomiting, diarrhea, muscle pain, anxiety, and intense cravings.",
-     "sha": "1d4b96707428a697"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: a word a 14-year-old would not know (“agonism”): say it in everyday words, or explain it in brackets right after it"
-  },
-  {
-   "try": 3,
-   "part": "how3",
-   "text": "For short-acting opioids, withdrawal signs and symptoms may start to appear within 6–12 hours, with peak intensity occurring between 1 and 3 days.",
-   "rests_on": [
-    {
-     "label": "F3",
-     "ref": "arroyonovoa_2020",
-     "where": "MATERIALS AND METHODS › Instruments",
-     "quote": "Withdrawal signs and symptoms may begin to appear within 6–12 hours for short-acting opioids (peak intensity 1–3 d)",
-     "sha": "695c9ee5629c3be7"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The timing is stated in a 2020 study’s methods section describing its criteria, but the sentence presents it as a general fact rather than saying the study states it there."
+  "scores_quotes_alone": {
+   "short": 0.3088,
+   "but": 0.6117,
+   "how1": 0.8116,
+   "how2": 0.5564,
+   "how3": 0.9363,
+   "how4": 0.9012
   }
- ],
+ },
  "place": {
   "home": "heroin",
   "also": [],
