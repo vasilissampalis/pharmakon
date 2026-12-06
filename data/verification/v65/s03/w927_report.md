@@ -44,3 +44,36 @@ page, and the Yale 1.8% positivity rate was left out for that reason.
    because a negative cannot be located on a page. If the checker wants it anchored differently, say so.
 3. The MDMA patch adds a second paper to an answer whose grade domains are all written about Jager 2007; the domains
    were left as they are and the reasoning explains why the survey does not raise the rating.
+
+## Fix pass after checker 930 (6 December 2026)
+
+Corrections applied and followed through statement, plain, magnitude, lines and cards. Editor's decisions taken:
+`cl_cath_bath_salts_zombie` is now **single-study** (every series reaches us through one narrative review; said so in
+the grade reasoning), and the cannibalism line reads only as what this review holds.
+
+**Checked at the page and fixed (the checker's catch).** Adams et al. Table 1 lists 12.5 mg per gram for bag 6, so the
+eight bags run **12.5 to 25.2**, not the 14.2 to 25.2 the paper's own text prints. The table is followed in the
+statement, magnitude and card, and the contradiction is now in `sc_adams_2017`'s reporting issues.
+
+**Followed through.** "Found in blood" now says what was found: AMB-FUBINACA itself was in nobody, only its acid
+breakdown product (statement, plain, magnitude, card). The sedation description is scoped to the one patient described
+in full. "Chemicals left over from making PCP" reads "used to make PCP". The Hartford Yale figure no longer carries the
+year the scan breaks.
+
+**Restored** (facts the whole page carries that the checker's packet could not show; left `ai-located`, unchecked):
+1. `cl_cath_bath_salts_zombie`, Karila p. 15, Experimental Data 1st paragraph - sparse studies, confounding,
+   polysubstance use, no dose-effect studies. The answer's limits rest on it.
+2. `cl_cath_bath_salts_zombie`, Karila pp. 12-20 - editors' reading of the whole review: no cannibalism anywhere in it,
+   and Table 3 attaches no frequency to any entry.
+3. `cl_scb_zombie_outbreak`, Adams p. 237, Figure 1 legend - the potency values are cell assays that do not necessarily
+   correspond to potency in humans.
+4. `cl_pcp_wet_embalming`, Holland p. 218 - the end of the Angleton account: none of the three thought they were using
+   PCP.
+
+**Replacement card.** The pcp page was left with one card after the checker dropped "Everyone who smokes 'wet' tests
+positive for PCP"; a scoped replacement was written ("In that 1998 report, everyone treated after smoking 'wet' had a
+urine test positive for PCP" - false, with the six negative tests and the clinicians' mixed counts).
+
+`cl_mdma_occasional_use`: `patch_v65_w927_fix.json` applied (now 0.5.0) - "most of the group also used other drugs"
+reads "many of the group also took other drugs", which is what the checked anchor carries. Grade domains left as they
+were, per the editor.
