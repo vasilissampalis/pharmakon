@@ -21,3 +21,19 @@
 Slim cards: `sc_quigley_2009`, `sc_bachhuber_2014`, `sc_shover_2019`, `sc_prosser_2012`. One warning is left: "User" in a section heading of the paper.
 
 No paper added nothing.
+
+## Fix pass after checker 948 (6 December 2026)
+- I took every correction (c948_applied.json). Text changes are in `patch_v65_w944_fix.json` (dry-run clean):
+  - Bath salts statement: the search sentence now says only what the search passage gives.
+  - Bath salts statement: the sentence on human pharmacokinetic data is gone (no anchor carries it now).
+  - Bath salts statement: "people may not know what they took" now rests on the Table 4 footnote.
+  - Drink spiking: no text change.
+- Lines: I kept the checker's fixes (how, rate, cards). I added one new bath salts card in place of the removed one (other drugs taken too; carried by `but` and `rate`). The `v` values follow the new versions.
+- The medical cannabis claim is now 0.2.1, with the restored anchors and no change of text. I checked the statement, magnitude and plain against the corrected anchors. The comment on wide intervals already applied only to recreational and low-THC laws.
+
+### Restored (unchecked, for a whole-page re-check)
+1. `cl_ghb_drink_spiking`, Quigley p. 228, Conclusion: spiking occurred but was rare, and alcohol is the likely agent.
+2. `cl_cath_bath_salts_zombie`, Prosser p. 37, Table 4 and its footnote.
+3. `cl_cath_bath_salts_zombie`, Prosser pp. 33–42: editors' reading of the whole text, no cannibalism. Needs all ten pages.
+4. `cl_can_medical_laws_overdoses`, Bachhuber PDF p. 2: the models' four covariates.
+5. `cl_can_medical_laws_overdoses`, Bachhuber PDF p. 5: further limitations and conclusions.
