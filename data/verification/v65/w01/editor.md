@@ -12,3 +12,5 @@
 ## Sample (3 of 19, one in five): cl_lsd_alcoholism, cl_opi_stopping_painkillers_overdose, cl_can_decrim_teens
 - Every number of each statement searched in the cited pages' text: all found (Oliva's counts printed with spaces, e.g. "1 394 102"; Grucza's relative changes are Table 4's proportional changes, p. 73: -0.002 (-0.046, 0.043), RI -0.045, MA 0.038, lead -0.062 (-0.104, -0.019), lag -0.034 (-0.070, 0.003); text p. 71 prints -0.045 for the lower bound, as the answer says of the abstract).
 - Lines and cards of the three read against the statements after checker 969: see the log.
+- Checker 969 trimmed Hoaken anchor [9] (cl_gen_drugs_aggression) to its page; the statement's "no search method or study selection described" checked by the editor on all 22 page texts (pp. 1533-1554): no "search", "database", "PsycINFO", "Medline" or inclusion criteria anywhere ("criteria" only for DSM-III-R, "Selected" only in a reference title): stands as an editors' note (precedent: s03, Karila absence).
+- Taylor corrected anchor: confirmed by checker 969 against page 6 and the notice (c969t).
