@@ -31,3 +31,6 @@ Read `data/verification/v65/ROLE-writer.md` first: it is your whole rulebook. Th
 - Paper: Grucza et al. 2018 (`grucza_2018`; Int J Drug Policy, California's 2010 decriminalization of cannabis and youth outcomes). The site has `cl_can_legal_teens` (recreational legalization, read it): NEW `cl_can_decrim_teens` (decriminalization differs from legalization: say so), or PATCH `cl_can_legal_teens` only if it is the same question. `myth_section`: `m-policy`.
 
 Hand over as the role sheet says (anchor check clean, schema valid, patch dry-run clean, commit and push your files only: `git add` named paths, never `-A`).
+
+## Added by the editor after your first hand-over: Myth 4: "Did legal weed free police to solve other crimes?"
+- Paper: Makin et al. 2019 (`makin_2019`; Police Quarterly, recreational marijuana legalization and crime clearance rates in Colorado and Washington; the file you found under hansen's name; PDF pages, texts in `text/makin_2019/`). NEW `cl_can_legal_police_clearance` (substance cannabis): what was compared, what was found for each crime type and state, and what the design can and cannot show. `myth_section`: `m-policy`. Hansen 2020 stays out (the right file is asked of him).
