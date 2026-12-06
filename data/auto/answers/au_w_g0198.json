@@ -15,20 +15,19 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-05",
+  "on": "2026-12-06",
   "models": {
    "reader": "gemini:gemma-4-31b-it",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "groq:openai/gpt-oss-120b",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "gemini:gemini-3.5-flash-lite",
    "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "also1": "gemini:gemini-3.6-flash",
+   "team": "team L",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "47515869997",
+  "run": "47709180909",
   "read_seconds": 6,
   "from": {
    "papers": 2,
@@ -36,16 +35,16 @@
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 188
+  "seconds": 362
  },
  "status": "none",
- "why": "no draft passed: broken at try 1: but: a clinical word where an everyday one exists (“pharmacology”): say it plainly",
+ "why": "the second reader did not accept the answer",
  "gates": {
   "read": "3 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Carisoprodol may work by binding to a specific part of the GABAA receptor. It can also work by blocking certain pathways in the central nervous system. It may increase the breathing-slowing effects of benzodiazepines.”: Sentence copies source wording and does not rephrase in plain ",
-  "rules": "broken at try 1: but: a clinical word where an everyday one exists (“pharmacology”): say it plainly",
-  "writer": "try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8709) try 3: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8839)"
+  "writer": "try 1: no JSON (how the reply ended: stop; reasoned 0 characters, wrote 2762)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.97, but 0.04, how1 0.98",
+  "check": "short: NOT accepted: The sentence is copied directly or nearly directly from the source instead of using plain words as instructed by the editor.; but: NOT accepted: it is about something else than the short answer; how1: NOT accepted: The sentence is copied directly from the source instead of using plain words as instructed by the editor."
  },
  "sources": [
   {
@@ -82,10 +81,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-05",
+     "verified_on": "2026-12-06",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-06"
      }
     },
     "volume": "Volume 17",
@@ -180,10 +179,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-05",
+     "verified_on": "2026-12-06",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-06"
      }
     },
     "volume": "10",
@@ -298,6 +297,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-05",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: broken at try 1: but: a clinical word where an everyday one exists (“pharmacology”): say it plainly",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -332,14 +339,29 @@
   ],
   "unanswered": "the specific mechanism of action in the brain"
  },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.9724,
+   "but": 0.0383,
+   "how1": 0.9755
+  },
+  "scores_quotes_alone": {
+   "short": 0.6841,
+   "but": 0.0328,
+   "how1": 0.7462
+  }
+ },
  "tries": [
   {
-   "try": 1,
-   "why": "a rule was broken: written again",
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Carisoprodol is turned into meprobamate by the body, which is a medicine used to treat anxiety disorders by calming people down.",
+     "text": "Carisoprodol is broken down by the body into meprobamate, a sedative that calms the brain.",
      "rests_on": [
       {
        "label": "F1",
@@ -349,11 +371,13 @@
        "sha": "568501f3a0ec5735"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The sentence says meprobamate 'calms the brain', whereas the passage states it is 'a sedative used in the treatment of anxiety disorders'."
     },
     {
      "part": "but",
-     "text": "This information comes from an update review of pharmacology and therapeutics.",
+     "text": "This comes from a review of tizanidine, not a study focused on carisoprodol.",
      "rests_on": [
       {
        "label": "DA",
@@ -364,13 +388,20 @@
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: a clinical word where an everyday one exists (“pharmacology”): say it plainly"
+     "by": "the second reader",
+     "said": "The passage does not state that the review focuses on tizanidine and not carisoprodol in a way that matches this sentence's specific claim as a limit about carisoprodol."
     },
     {
      "part": "how1",
-     "text": "Carisoprodol is changed by an enzyme called CYP2C19 into meprobamate, which acts as a sedative to treat anxiety disorders.",
+     "text": "Carisoprodol is metabolized by CYP2C19 into meprobamate, a sedative used to treat anxiety disorders.",
      "rests_on": [
+      {
+       "label": "DA",
+       "ref": "zhu_2024",
+       "where": "Abstract",
+       "quote": "An update review of tizanidine was thus presented, aiming to bring the latest knowledge to clinicians and promote further research and practical exploration.",
+       "sha": "da78912c02777766"
+      },
       {
        "label": "F1",
        "ref": "zhu_2024",
@@ -382,9 +413,80 @@
      "ok": true
     }
    ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Carisoprodol is broken down by the body into meprobamate, a sedative used to treat anxiety disorders.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "zhu_2024",
+       "where": "Discussion › Why or How is Tizanidine Better Than Other SMRs › Carisoprodol",
+       "quote": "Carisoprodol is metabolized by CYP2C19 to meprobamate, a sedative used in the treatment of anxiety disorders.",
+       "sha": "568501f3a0ec5735"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The sentence is copied directly or nearly directly from the source instead of using plain words as instructed by the editor."
+    },
+    {
+     "part": "but",
+     "text": "This information comes from a review of tizanidine, not a study focused on carisoprodol.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "zhu_2024",
+       "where": "Abstract",
+       "quote": "An update review of tizanidine was thus presented, aiming to bring the latest knowledge to clinicians and promote further research and practical exploration.",
+       "sha": "da78912c02777766"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer"
+    },
+    {
+     "part": "how1",
+     "text": "Carisoprodol is metabolized by CYP2C19 into meprobamate, a sedative used in the treatment of anxiety disorders.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "zhu_2024",
+       "where": "Discussion › Why or How is Tizanidine Better Than Other SMRs › Carisoprodol",
+       "quote": "Carisoprodol is metabolized by CYP2C19 to meprobamate, a sedative used in the treatment of anxiety disorders.",
+       "sha": "568501f3a0ec5735"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The sentence is copied directly from the source instead of using plain words as instructed by the editor."
+    }
+   ]
   }
  ],
- "soft": "the writer's reply was not in the form asked for",
+ "dropped": [
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "Carisoprodol is metabolized by CYP2C19 into meprobamate, a sedative used in the treatment of anxiety disorders.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "zhu_2024",
+     "where": "Discussion › Why or How is Tizanidine Better Than Other SMRs › Carisoprodol",
+     "quote": "Carisoprodol is metabolized by CYP2C19 to meprobamate, a sedative used in the treatment of anxiety disorders.",
+     "sha": "568501f3a0ec5735"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The sentence is copied directly from the source instead of using plain words as instructed by the editor."
+  }
+ ],
  "place": {
   "home": "new:Carisoprodol",
   "also": [],
