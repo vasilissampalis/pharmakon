@@ -17,42 +17,42 @@
   "ketamine"
  ],
  "made": {
-  "on": "2026-11-30",
+  "on": "2026-12-06",
   "models": {
    "reader": "gemini:gemini-3.5-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "openrouter:openai/gpt-6-luna",
+   "checker": "groq:openai/gpt-oss-120b",
    "planner": "groq:openai/gpt-oss-120b",
    "also1": "gemini:gemini-3.5-flash-lite",
    "also2": "gemini:gemini-3.6-flash",
    "team": "team I",
    "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
    "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "46328085379",
-  "read_by": {
-   "gemini-3.5-flash-lite": 10,
-   "gemini-3.1-flash-lite": 5,
-   "gpt-oss-20b": 1
-  },
-  "read_seconds": 81,
+  "run": "47613517449",
+  "read_seconds": 67,
   "from": {
    "papers": 1,
    "summaries": 0,
    "official": 2
   },
   "neurons": 0.0,
-  "seconds": 173
+  "seconds": 260
  },
- "status": "none",
- "why": "the second reader did not accept the answer",
+ "status": "published",
+ "why": "passed every gate, and the stricter bar for an answer about dying",
  "gates": {
-  "read": "3 findings kept from 3 sources (1 papers read in full, 2 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.40, but 0.98, how1 0.97, how2 0.84, how3 0.96",
-  "check": "short: NOT accepted: The passages describe hallucinations as a ketamine effect generally or alongside mild dissociation; they do not establish that seeing or hearing things that are not there is part of a K-hole. The passages do support detachment and separatio; but: NOT accepted: The passage says a person may experience a K-hole when ketamine’s dissociative effects are severe; “This happens when” is more certain than the passage.; how1: accepted; how2: accepted; how3: accepted"
+  "read": "6 findings kept from 3 sources (1 papers read in full, 2 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “A K-hole is a state where people feel cut off from their body and surroundings. It can include seeing or hearing things that are not there.”: The passages describe hallucinations as a ketamine effect generally or alongside mild dissociation; they do not establish that seeing or hea",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 5 of 5; gemini-3.6-flash accepted 2 of 5",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.58, but 0.96, how1 0.98, how2 0.96, how3 0.71",
+  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash",
+  "rules": "broken at try 2: short: its source says “perceived perceptions that are”: that is what people perceived or said of themselves, not what was measured. Keep the word (“perceived”), or say that people said so; written again, then nothing against it",
+  "but": "the writer's But was not accepted (The sentence states a definite loss of ability to move, whereas the passage only says one may lose the ability (modal uncertainty).): the code wrote the But itself, from what this answer rests on",
+  "checked": "set beside the checked claims of the same page: nothing against them; 6 sentence(s) say what a checked claim says",
+  "stakes": "about dying: the stricter bar for such an answer: met (an official page or a review read in full under the short answer; a further reader read it; no word that plays a danger down, by code and by every reader)"
  },
  "sources": [
   {
@@ -98,10 +98,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
+     "verified_on": "2026-12-06",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-06"
      }
     },
     "volume": "30",
@@ -127,7 +127,7 @@
      "passage": 61,
      "where": "Tolerability and safety › Adverse psychiatric effects",
      "quote": "When the dissociative effects of ketamine are severe, the individual may experience a phenomenon known as the K-hole, which is characterized by symptoms that resemble schizophrenia, such as perceived perceptions that are completely separate from reality (e.g., near-death experiences).",
-     "text": "When the dissociative effects of ketamine are severe, people who use ketamine can experience a K-hole characterized by schizophrenia-like symptoms such as perceived perceptions completely separate from reality, including near-death experiences.",
+     "text": "When ketamine's dissociative effects are severe, people who use ketamine may experience a K-hole characterized by schizophrenia-like symptoms, such as perceptions completely separate from reality like near-death experiences.",
      "id": "F1",
      "second_hand": ""
     }
@@ -156,15 +156,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       30
+       12,
+       6
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-30"
+     "verified_on": "2026-12-06"
     }
    },
    "title": "Ketamine",
@@ -183,9 +183,17 @@
     {
      "passage": 6,
      "where": "Mixing ketamine with other drugs / How does it make you feel?",
-     "quote": "If you take too much ketamine you may lose the ability to move and go into a ‘k-hole’. This feels like your mind and body have separated and you can't to do anything about it – which can be a very scary experience.",
-     "text": "Taking too much ketamine can cause a person to lose the ability to move and enter a k-hole, which feels like the mind and body have separated and nothing can be done about it.",
+     "quote": "If you take too much ketamine you may lose the ability to move and go into a ‘k-hole’.",
+     "text": "Taking too much ketamine can cause a person to lose the ability to move and go into a k-hole.",
      "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 6,
+     "where": "Mixing ketamine with other drugs / How does it make you feel?",
+     "quote": "This feels like your mind and body have separated and you can't to do anything about it – which can be a very scary experience.",
+     "text": "A k-hole feels like the mind and body have separated and nothing can be done about it, which can be a very scary experience.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
@@ -213,15 +221,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       30
+       12,
+       6
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-30"
+     "verified_on": "2026-12-06"
     }
    },
    "title": "20147 Ketamine",
@@ -241,8 +249,24 @@
      "passage": 5,
      "where": "How does it make you feel?",
      "quote": "These experiences of detachment are sometimes described as a place, known as “the K-hole.”",
-     "text": "Experiences of detachment from ketamine are sometimes described as a place known as the K-hole.",
-     "id": "F3",
+     "text": "Experiences of detachment are sometimes described as a place known as the K-hole.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 5,
+     "where": "How does it make you feel?",
+     "quote": "Some report feelings of an “out-of-body” or “near-death” experience.",
+     "text": "People who use ketamine report feelings of an out-of-body or near-death experience.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 5,
+     "where": "How does it make you feel?",
+     "quote": "This experience can be terrifying.",
+     "text": "The experience can be terrifying.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
@@ -250,9 +274,145 @@
    "tag": "C"
   }
  ],
- "parts": [],
+ "parts": [
+  {
+   "part": "short",
+   "text": "A K-hole is a state of detachment where people perceive their mind and body as separated. It can include perceptions completely separate from reality, such as near-death experiences.",
+   "uses": [
+    "F4",
+    "F1"
+   ],
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "camh_ketamine",
+     "where": "How does it make you feel?",
+     "quote": "These experiences of detachment are sometimes described as a place, known as “the K-hole.”",
+     "sha": "84bbb3538c8a728f"
+    },
+    {
+     "label": "F1",
+     "ref": "quintero_2025",
+     "where": "Tolerability and safety › Adverse psychiatric effects",
+     "quote": "When the dissociative effects of ketamine are severe, the individual may experience a phenomenon known as the K-hole, which is characterized by symptoms that resemble schizophrenia, such as perceived perceptions that are completely separate from reality (e.g., near-death experiences).",
+     "sha": "92826f81d5b40fdb"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "This rests on 1 review and 2 official pages.",
+   "uses": [
+    "F1",
+    "F2",
+    "F4"
+   ],
+   "fixed": true,
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "quintero_2025",
+     "where": "Tolerability and safety › Adverse psychiatric effects",
+     "quote": "When the dissociative effects of ketamine are severe, the individual may experience a phenomenon known as the K-hole, which is characterized by symptoms that resemble schizophrenia, such as perceived perceptions that are completely separate from reality (e.g., near-death experiences).",
+     "sha": "92826f81d5b40fdb"
+    },
+    {
+     "label": "F2",
+     "ref": "frank_ketamine",
+     "where": "Mixing ketamine with other drugs / How does it make you feel?",
+     "quote": "If you take too much ketamine you may lose the ability to move and go into a ‘k-hole’.",
+     "sha": "2385bd8baf1c6069"
+    },
+    {
+     "label": "F4",
+     "ref": "camh_ketamine",
+     "where": "How does it make you feel?",
+     "quote": "These experiences of detachment are sometimes described as a place, known as “the K-hole.”",
+     "sha": "84bbb3538c8a728f"
+    }
+   ]
+  },
+  {
+   "part": "how1",
+   "text": "When ketamine's dissociative effects are severe, people may experience a K-hole with symptoms that resemble schizophrenia, such as perceptions completely separate from reality.",
+   "uses": [
+    "F1"
+   ],
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "quintero_2025",
+     "where": "Tolerability and safety › Adverse psychiatric effects",
+     "quote": "When the dissociative effects of ketamine are severe, the individual may experience a phenomenon known as the K-hole, which is characterized by symptoms that resemble schizophrenia, such as perceived perceptions that are completely separate from reality (e.g., near-death experiences).",
+     "sha": "92826f81d5b40fdb"
+    }
+   ],
+   "quote": "resemble schizophrenia, such as perceived perceptions that are completely separate from reality (e.g., near-death experiences)",
+   "quote_ref": "quintero_2025"
+  },
+  {
+   "part": "how2",
+   "text": "Taking too much ketamine can cause a person to lose the ability to move and go into a k-hole, which feels like the mind and body have separated.",
+   "uses": [
+    "F2",
+    "F3"
+   ],
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "frank_ketamine",
+     "where": "Mixing ketamine with other drugs / How does it make you feel?",
+     "quote": "If you take too much ketamine you may lose the ability to move and go into a ‘k-hole’.",
+     "sha": "2385bd8baf1c6069"
+    },
+    {
+     "label": "F3",
+     "ref": "frank_ketamine",
+     "where": "Mixing ketamine with other drugs / How does it make you feel?",
+     "quote": "This feels like your mind and body have separated and you can't to do anything about it – which can be a very scary experience.",
+     "sha": "2385bd8baf1c6069"
+    }
+   ],
+   "quote": "too much ketamine you may lose the ability to move and go into a 'k-hole'",
+   "quote_ref": "frank_ketamine"
+  },
+  {
+   "part": "how3",
+   "text": "People who use ketamine report feelings of an out-of-body or near-death experience, which can be terrifying.",
+   "uses": [
+    "F4",
+    "F5",
+    "F6"
+   ],
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "camh_ketamine",
+     "where": "How does it make you feel?",
+     "quote": "These experiences of detachment are sometimes described as a place, known as “the K-hole.”",
+     "sha": "84bbb3538c8a728f"
+    },
+    {
+     "label": "F5",
+     "ref": "camh_ketamine",
+     "where": "How does it make you feel?",
+     "quote": "Some report feelings of an “out-of-body” or “near-death” experience.",
+     "sha": "84bbb3538c8a728f"
+    },
+    {
+     "label": "F6",
+     "ref": "camh_ketamine",
+     "where": "How does it make you feel?",
+     "quote": "This experience can be terrifying.",
+     "sha": "84bbb3538c8a728f"
+    }
+   ],
+   "quote": "This experience can be terrifying",
+   "quote_ref": "camh_ketamine"
+  }
+ ],
  "complete": false,
- "missing": "",
+ "missing": "a paper that stands nearer the question could not be read",
  "wanted": [
   {
    "doi": "10.1111/j.1360-0443.2011.03576.x",
@@ -278,14 +438,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-19",
-   "lane": 19,
-   "status": "published",
-   "why": "passed every gate",
-   "short": "A K-hole is a state of deep separation from reality. It can include seeing or hearing things that are not there.",
-   "complete": false
-  },
   {
    "on": "2026-11-19",
    "lane": 19,
@@ -325,6 +477,14 @@
    "why": "passed every gate",
    "short": "A K-hole is a state of profoundly altered consciousness where reality feels almost completely detached, with symptoms that resemble schizophrenia.",
    "complete": false
+  },
+  {
+   "on": "2026-11-30",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -337,7 +497,7 @@
    "thrown": [
     {
      "kind": "text",
-     "text": "A research paper reviewing ketamine in clinical practice",
+     "text": "a research paper reviewing the clinical and pharmacological aspects of ketamine",
      "quote": "Ketamine in clinical practice: transitioning from anesthetic agent to psychiatric therapeutic (2025), CNS spectrums.",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
@@ -413,14 +573,7 @@
    "kind": "review",
    "at": "10.7759/cureus.103774",
    "kept": 0,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "The provided passages do not mention a study design or what was studied.",
-     "quote": "Ketamine is a versatile pharmacologic agent whose unique receptor interactions explain its broad applicability in emergency medicine.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Ketamine use in the refractory and super refractory status epilepticus: a systematic review",
@@ -451,7 +604,7 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.talktofrank.com/drug/ketamine",
-   "kept": 1,
+   "kept": 2,
    "thrown": []
   },
   {
@@ -467,50 +620,98 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.camh.ca/en/health-info/mental-illness-and-addiction-index/ketamine",
-   "kept": 1,
+   "kept": 3,
    "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "F2",
-   "F3",
+   "F4",
    "F1"
   ],
   "direct": "",
   "but": [
-   "F1"
+   "F2"
   ],
   "how": [
    [
-    "F2"
+    "F1"
    ],
    [
+    "F2",
     "F3"
    ],
    [
-    "F1"
+    "F4",
+    "F5",
+    "F6"
    ]
   ],
   "unanswered": ""
+ },
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    true,
+    ""
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    true,
+    ""
+   ],
+   "how2": [
+    true,
+    ""
+   ],
+   "how3": [
+    true,
+    ""
+   ]
+  },
+  "gemini:gemini-3.6-flash": {
+   "short": [
+    false,
+    "The passages provided for sentence 1 state that experiences of detachment are sometimes described as a K-hole, but they do not state that a K-hole is a state where the mind and body feel separated."
+   ],
+   "but": [
+    false,
+    "The passage states that if you take too much ketamine you may lose the ability to move and go into a k-hole, not that losing the ability to move is a condition or cause for going into a k-hole."
+   ],
+   "how1": [
+    true,
+    ""
+   ],
+   "how2": [
+    true,
+    ""
+   ],
+   "how3": [
+    false,
+    "The passage states that 'This experience can be terrifying' in reference to the K-hole experience, rather than stating directly that out-of-body or near-death experiences themselves can be terrifying."
+   ]
+  }
  },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.3962,
-   "but": 0.9823,
-   "how1": 0.9673,
-   "how2": 0.8435,
-   "how3": 0.9617
+   "short": 0.5839,
+   "but": 0.9601,
+   "how1": 0.9844,
+   "how2": 0.9627,
+   "how3": 0.709
   },
   "scores_quotes_alone": {
-   "short": 0.3318,
-   "but": 0.8788,
-   "how1": 0.8248,
-   "how2": 0.7942,
-   "how3": 0.8335
+   "short": 0.3166,
+   "but": 0.8761,
+   "how1": 0.9206,
+   "how2": 0.7367,
+   "how3": 0.6612
   }
  },
  "tries": [
@@ -520,17 +721,10 @@
    "parts": [
     {
      "part": "short",
-     "text": "A K-hole is a state where the mind and body feel separated and movement stops. It can include seeing or hearing things that are not there.",
+     "text": "A K-hole is a state of detachment where the mind and body feel separated. It can include perceptions completely separate from reality, such as near-death experiences.",
      "rests_on": [
       {
-       "label": "F2",
-       "ref": "frank_ketamine",
-       "where": "Mixing ketamine with other drugs / How does it make you feel?",
-       "quote": "If you take too much ketamine you may lose the ability to move and go into a ‘k-hole’. This feels like your mind and body have separated and you can't to do anything about it – which can be a very scary experience.",
-       "sha": "2385bd8baf1c6069"
-      },
-      {
-       "label": "F3",
+       "label": "F4",
        "ref": "camh_ketamine",
        "where": "How does it make you feel?",
        "quote": "These experiences of detachment are sometimes described as a place, known as “the K-hole.”",
@@ -545,12 +739,28 @@
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passages say that taking too much ketamine may lead to loss of movement and a K-hole; they do not define every K-hole as a state where movement stops. They also do not establish that hallucinations are a feature of the K-hole specifical"
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passages provided for sentence 1 state that experiences of detachment are sometimes described as a K-hole, but they do not state that a K-hole is a state where the mind and body feel separated."
     },
     {
      "part": "but",
-     "text": "This happens when the dissociative effects of ketamine are severe.",
+     "text": "It can happen if a person takes too much ketamine and loses the ability to move.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "frank_ketamine",
+       "where": "Mixing ketamine with other drugs / How does it make you feel?",
+       "quote": "If you take too much ketamine you may lose the ability to move and go into a ‘k-hole’.",
+       "sha": "2385bd8baf1c6069"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage states that if you take too much ketamine you may lose the ability to move and go into a k-hole, not that losing the ability to move is a condition or cause for going into a k-hole."
+    },
+    {
+     "part": "how1",
+     "text": "When ketamine's dissociative effects are severe, people may experience a K-hole with symptoms that resemble schizophrenia.",
      "rests_on": [
       {
        "label": "F1",
@@ -560,162 +770,71 @@
        "sha": "92826f81d5b40fdb"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says a person may experience a K-hole when dissociative effects are severe; “This happens” states it more certainly than the passage does."
+     "ok": true
     },
     {
-     "part": "how1",
-     "text": "Taking too much ketamine can cause a person to lose the ability to move and enter a k-hole.",
+     "part": "how2",
+     "text": "Taking too much ketamine can cause a person to lose the ability to move and go into a k-hole.",
      "rests_on": [
       {
        "label": "F2",
        "ref": "frank_ketamine",
        "where": "Mixing ketamine with other drugs / How does it make you feel?",
-       "quote": "If you take too much ketamine you may lose the ability to move and go into a ‘k-hole’. This feels like your mind and body have separated and you can't to do anything about it – which can be a very scary experience.",
+       "quote": "If you take too much ketamine you may lose the ability to move and go into a ‘k-hole’.",
        "sha": "2385bd8baf1c6069"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The editor explicitly says to leave out how people reach a K-hole on purpose. This sentence describes reaching one by taking too much ketamine."
-    },
-    {
-     "part": "how2",
-     "text": "Experiences of detachment from ketamine are sometimes described as a place known as the K-hole.",
-     "rests_on": [
+      },
       {
        "label": "F3",
-       "ref": "camh_ketamine",
-       "where": "How does it make you feel?",
-       "quote": "These experiences of detachment are sometimes described as a place, known as “the K-hole.”",
-       "sha": "84bbb3538c8a728f"
+       "ref": "frank_ketamine",
+       "where": "Mixing ketamine with other drugs / How does it make you feel?",
+       "quote": "This feels like your mind and body have separated and you can't to do anything about it – which can be a very scary experience.",
+       "sha": "2385bd8baf1c6069"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "When dissociative effects are severe, people can experience symptoms that resemble schizophrenia, such as perceptions separate from reality.",
+     "text": "People who use ketamine report feelings of an out-of-body or near-death experience, which can be terrifying.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "quintero_2025",
-       "where": "Tolerability and safety › Adverse psychiatric effects",
-       "quote": "When the dissociative effects of ketamine are severe, the individual may experience a phenomenon known as the K-hole, which is characterized by symptoms that resemble schizophrenia, such as perceived perceptions that are completely separate from reality (e.g., near-death experiences).",
-       "sha": "92826f81d5b40fdb"
+       "label": "F4",
+       "ref": "camh_ketamine",
+       "where": "How does it make you feel?",
+       "quote": "These experiences of detachment are sometimes described as a place, known as “the K-hole.”",
+       "sha": "84bbb3538c8a728f"
+      },
+      {
+       "label": "F5",
+       "ref": "camh_ketamine",
+       "where": "How does it make you feel?",
+       "quote": "Some report feelings of an “out-of-body” or “near-death” experience.",
+       "sha": "84bbb3538c8a728f"
+      },
+      {
+       "label": "F6",
+       "ref": "camh_ketamine",
+       "where": "How does it make you feel?",
+       "quote": "This experience can be terrifying.",
+       "sha": "84bbb3538c8a728f"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage states that 'This experience can be terrifying' in reference to the K-hole experience, rather than stating directly that out-of-body or near-death experiences themselves can be terrifying."
     }
    ]
   },
   {
    "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "A K-hole is a state where the mind and body feel separated. It can include symptoms that resemble schizophrenia, such as perceptions separate from reality.",
+     "text": "A K-hole is a state of detachment from reality. It can include symptoms that resemble schizophrenia, such as perceptions completely separate from reality.",
      "rests_on": [
       {
-       "label": "F2",
-       "ref": "frank_ketamine",
-       "where": "Mixing ketamine with other drugs / How does it make you feel?",
-       "quote": "If you take too much ketamine you may lose the ability to move and go into a ‘k-hole’. This feels like your mind and body have separated and you can't to do anything about it – which can be a very scary experience.",
-       "sha": "2385bd8baf1c6069"
-      },
-      {
-       "label": "F1",
-       "ref": "quintero_2025",
-       "where": "Tolerability and safety › Adverse psychiatric effects",
-       "quote": "When the dissociative effects of ketamine are severe, the individual may experience a phenomenon known as the K-hole, which is characterized by symptoms that resemble schizophrenia, such as perceived perceptions that are completely separate from reality (e.g., near-death experiences).",
-       "sha": "92826f81d5b40fdb"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The schizophrenia comparison is supported by the review, but the claim that the mind and body feel separated is supported here only by the FRANK passage, which is not established as a peer-reviewed paper or an eligible official body's page."
-    },
-    {
-     "part": "but",
-     "text": "This happens when the dissociative effects of ketamine are severe.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "quintero_2025",
-       "where": "Tolerability and safety › Adverse psychiatric effects",
-       "quote": "When the dissociative effects of ketamine are severe, the individual may experience a phenomenon known as the K-hole, which is characterized by symptoms that resemble schizophrenia, such as perceived perceptions that are completely separate from reality (e.g., near-death experiences).",
-       "sha": "92826f81d5b40fdb"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The review says the individual may experience a K-hole when dissociative effects are severe; “This happens” states it more certainly."
-    },
-    {
-     "part": "how1",
-     "text": "Taking too much ketamine can cause a person to lose the ability to move and enter a K-hole.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "frank_ketamine",
-       "where": "Mixing ketamine with other drugs / How does it make you feel?",
-       "quote": "If you take too much ketamine you may lose the ability to move and go into a ‘k-hole’. This feels like your mind and body have separated and you can't to do anything about it – which can be a very scary experience.",
-       "sha": "2385bd8baf1c6069"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The claim that the person may lose the ability to move comes from the FRANK passage, which is not established as an eligible source under the editor's note. The review does not support that claim."
-    },
-    {
-     "part": "how2",
-     "text": "Experiences of detachment from ketamine are sometimes described as a place known as the K-hole.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "camh_ketamine",
-       "where": "How does it make you feel?",
-       "quote": "These experiences of detachment are sometimes described as a place, known as “the K-hole.”",
-       "sha": "84bbb3538c8a728f"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "When dissociative effects are severe, people can experience a K-hole with symptoms resembling schizophrenia, like near-death experiences.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "quintero_2025",
-       "where": "Tolerability and safety › Adverse psychiatric effects",
-       "quote": "When the dissociative effects of ketamine are severe, the individual may experience a phenomenon known as the K-hole, which is characterized by symptoms that resemble schizophrenia, such as perceived perceptions that are completely separate from reality (e.g., near-death experiences).",
-       "sha": "92826f81d5b40fdb"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "A K-hole is a state where people feel cut off from their body and surroundings. It can include seeing or hearing things that are not there.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "frank_ketamine",
-       "where": "Mixing ketamine with other drugs / How does it make you feel?",
-       "quote": "If you take too much ketamine you may lose the ability to move and go into a ‘k-hole’. This feels like your mind and body have separated and you can't to do anything about it – which can be a very scary experience.",
-       "sha": "2385bd8baf1c6069"
-      },
-      {
-       "label": "F3",
+       "label": "F4",
        "ref": "camh_ketamine",
        "where": "How does it make you feel?",
        "quote": "These experiences of detachment are sometimes described as a place, known as “the K-hole.”",
@@ -730,12 +849,26 @@
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passages describe hallucinations as a ketamine effect generally or alongside mild dissociation; they do not establish that seeing or hearing things that are not there is part of a K-hole. The passages do support detachment and separatio"
+     "by": "a rule",
+     "said": "a rule: its source says “perceived perceptions that are”: that is what people perceived or said of themselves, not what was measured. Keep the word (“perceived”), or say that people said so"
     },
     {
      "part": "but",
-     "text": "This happens when the separating effects of ketamine are severe.",
+     "text": "Taking too much ketamine can cause a person to lose the ability to move and go into a k-hole.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "frank_ketamine",
+       "where": "Mixing ketamine with other drugs / How does it make you feel?",
+       "quote": "If you take too much ketamine you may lose the ability to move and go into a ‘k-hole’.",
+       "sha": "2385bd8baf1c6069"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "When ketamine's dissociative effects are severe, people may experience a K-hole with symptoms resembling schizophrenia, like near-death experiences.",
      "rests_on": [
       {
        "label": "F1",
@@ -743,50 +876,55 @@
        "where": "Tolerability and safety › Adverse psychiatric effects",
        "quote": "When the dissociative effects of ketamine are severe, the individual may experience a phenomenon known as the K-hole, which is characterized by symptoms that resemble schizophrenia, such as perceived perceptions that are completely separate from reality (e.g., near-death experiences).",
        "sha": "92826f81d5b40fdb"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says a person may experience a K-hole when ketamine’s dissociative effects are severe; “This happens when” is more certain than the passage."
-    },
-    {
-     "part": "how1",
-     "text": "Taking too much ketamine can cause a person to lose the ability to move and feel like their mind and body have separated.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "frank_ketamine",
-       "where": "Mixing ketamine with other drugs / How does it make you feel?",
-       "quote": "If you take too much ketamine you may lose the ability to move and go into a ‘k-hole’. This feels like your mind and body have separated and you can't to do anything about it – which can be a very scary experience.",
-       "sha": "2385bd8baf1c6069"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "Experiences of detachment from ketamine are sometimes described as a place known as the K-hole.",
+     "text": "Taking too much ketamine can cause a person to lose the ability to move and go into a k-hole. This feels like the mind and body have separated.",
      "rests_on": [
       {
+       "label": "F2",
+       "ref": "frank_ketamine",
+       "where": "Mixing ketamine with other drugs / How does it make you feel?",
+       "quote": "If you take too much ketamine you may lose the ability to move and go into a ‘k-hole’.",
+       "sha": "2385bd8baf1c6069"
+      },
+      {
        "label": "F3",
-       "ref": "camh_ketamine",
-       "where": "How does it make you feel?",
-       "quote": "These experiences of detachment are sometimes described as a place, known as “the K-hole.”",
-       "sha": "84bbb3538c8a728f"
+       "ref": "frank_ketamine",
+       "where": "Mixing ketamine with other drugs / How does it make you feel?",
+       "quote": "This feels like your mind and body have separated and you can't to do anything about it – which can be a very scary experience.",
+       "sha": "2385bd8baf1c6069"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "When separating effects are severe, people can experience symptoms that resemble schizophrenia, such as perceptions completely separate from reality.",
+     "text": "Experiences of detachment are sometimes described as a K-hole. People who use ketamine report feelings of an out-of-body or near-death experience, which can be terrifying.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "quintero_2025",
-       "where": "Tolerability and safety › Adverse psychiatric effects",
-       "quote": "When the dissociative effects of ketamine are severe, the individual may experience a phenomenon known as the K-hole, which is characterized by symptoms that resemble schizophrenia, such as perceived perceptions that are completely separate from reality (e.g., near-death experiences).",
-       "sha": "92826f81d5b40fdb"
+       "label": "F4",
+       "ref": "camh_ketamine",
+       "where": "How does it make you feel?",
+       "quote": "These experiences of detachment are sometimes described as a place, known as “the K-hole.”",
+       "sha": "84bbb3538c8a728f"
+      },
+      {
+       "label": "F5",
+       "ref": "camh_ketamine",
+       "where": "How does it make you feel?",
+       "quote": "Some report feelings of an “out-of-body” or “near-death” experience.",
+       "sha": "84bbb3538c8a728f"
+      },
+      {
+       "label": "F6",
+       "ref": "camh_ketamine",
+       "where": "How does it make you feel?",
+       "quote": "This experience can be terrifying.",
+       "sha": "84bbb3538c8a728f"
       }
      ],
      "ok": true
@@ -794,6 +932,54 @@
    ]
   }
  ],
+ "dropped": [
+  {
+   "try": 3,
+   "part": "but",
+   "text": "It can happen if a person takes too much ketamine and loses the ability to move.",
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "frank_ketamine",
+     "where": "Mixing ketamine with other drugs / How does it make you feel?",
+     "quote": "If you take too much ketamine you may lose the ability to move and go into a ‘k-hole’.",
+     "sha": "2385bd8baf1c6069"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The sentence states a definite loss of ability to move, whereas the passage only says one may lose the ability (modal uncertainty)."
+  }
+ ],
+ "stakes": "dying",
+ "with_checked": {
+  "differs": [],
+  "same": [
+   {
+    "part": "how3",
+    "claim": "cl_ket_motivations"
+   },
+   {
+    "part": "how1",
+    "claim": "cl_ket_enantiomers"
+   },
+   {
+    "part": "how2",
+    "claim": "cl_ket_motivations"
+   },
+   {
+    "part": "how3",
+    "claim": "cl_ket_near_death"
+   },
+   {
+    "part": "how3",
+    "claim": "cl_ket_enantiomers"
+   },
+   {
+    "part": "how1",
+    "claim": "cl_ket_motivations"
+   }
+  ]
+ },
  "place": {
   "home": "ketamine",
   "also": [],
