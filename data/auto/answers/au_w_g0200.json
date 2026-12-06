@@ -15,38 +15,139 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-04",
+  "on": "2026-12-06",
   "models": {
-   "reader": "groq:openai/gpt-oss-20b",
+   "reader": "gemini:gemma-4-31b-it",
    "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "gemini:gemini-3.5-flash-lite",
+   "checker": "groq:openai/gpt-oss-120b",
    "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.1-flash-lite",
-   "team": "team Z",
-   "reader_2": "gemini:gemini-3.1-flash-lite",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "also1_else": "gemini:gemma-4-31b-it",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team K",
+   "reader_2": "gemini:gemini-3.5-flash-lite",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "47363238466",
-  "read_seconds": 100,
+  "run": "47711465646",
+  "read_seconds": 15,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 100
+  "seconds": 422
  },
  "status": "none",
- "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
+ "why": "the answer was not accepted: our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-20b read from there",
-  "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 2 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only"
+  "read": "4 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 1 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "rules": "2 How-do-we-know line(s) left out for a rule (how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how1: it repeats 9 words of the short answer (“in a review of case reports common symptoms included”): each line of How adds somet)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.02, but 0.94, how3 0.42, how4 0.31",
+  "check": "short: NOT accepted: our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure; but: accepted; how3: NOT accepted: The passage does not report irritability, fast heart rate, or seizures for the specific 54‑year‑old male case; it only mentions anxiety, hallucinations, and hypertension history.; how4: accepted",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 3 of 4; gemini-3.6-flash could not be asked: gemini could not be reached: The read operation timed out; gemini-3-flash-preview could not be asked: the time for this question was over before gemini-3-flash-preview could be asked; gemini-4-hydrogen could not be asked: the time for this question was over before gemini-4-hydrogen could be asked; gemini-3.8-flash could not be asked: the time for this question was over before gemini-3.8-flash could be asked"
  },
  "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "stewart_2024",
+    "type": "article-journal",
+    "title": "A systematic review of phenibut withdrawals",
+    "author": [
+     {
+      "family": "Stewart",
+      "given": "Christopher"
+     },
+     {
+      "family": "Simonsen",
+      "given": "Hunter"
+     },
+     {
+      "family": "Satyasi",
+      "given": "Savitha K"
+     },
+     {
+      "family": "Ashraf",
+      "given": "Nauman"
+     },
+     {
+      "family": "Sukpraprut-Braaten",
+      "given": "Suporn"
+     }
+    ],
+    "container-title": "Cureus",
+    "issued": {
+     "date-parts": [
+      [
+       2024
+      ]
+     ]
+    },
+    "DOI": "10.7759/cureus.68775",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-06",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-06"
+     }
+    },
+    "PMCID": "PMC11456982"
+   },
+   "doi": "10.7759/cureus.68775",
+   "pmcid": "PMC11456982",
+   "title": "A Systematic Review of Phenibut Withdrawals",
+   "year": 2024,
+   "journal": "Cureus",
+   "kind": "review",
+   "people": true,
+   "near": 0.919,
+   "money": [
+    "Conflicts of interest: In compliance with the ICMJE uniform disclosure form, all authors declare the following:",
+    "Payment/services info: All authors have declared that no financial support was received from any organization for the submitted work.",
+    "Financial relationships: All authors have declared that they have no financial relationships at present or within the previous three years with any organizations that might have an interest in the submitted work."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "This is a systematic review of case reports of phenibut patients with withdrawal symptoms published in the PubMed database between January 2010 and October 2023.",
+    "text": "a systematic review of case reports of patients with phenibut withdrawal symptoms"
+   },
+   "findings": [
+    {
+     "passage": 13,
+     "where": "Review",
+     "quote": "The withdrawal symptoms were categorized into self-harm, psychomotor agitation, and hallucinations. These categories were selected because they are common withdrawal symptoms and were the common symptoms seen in the reported cases.",
+     "text": "Common withdrawal symptoms include self-harm, psychomotor agitation, and hallucinations.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 22,
+     "where": "Review",
+     "quote": "Physicians should keep phenibut on their differential when encountering patients with alcohol-like withdrawal symptoms and negative test results.",
+     "text": "Phenibut withdrawal symptoms are similar to those of alcohol.",
+     "id": "F2",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 28,
+     "where": "Review",
+     "quote": "Another limitation of this study is that the study is based on cases that have been reported. The doses reported are based on the dosages reported by the patient.",
+     "text": "The study relies on reported cases and patient-reported dosages.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
+   "tag": "A"
+  },
   {
    "read": "full",
    "ref": {
@@ -77,10 +178,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-04",
+     "verified_on": "2026-12-06",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-04"
+      "checked_on": "2026-12-06"
      }
     },
     "volume": "2024",
@@ -100,117 +201,36 @@
     "The authors report no conflicts of interest."
    ],
    "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "This case report explores the management of phenibut withdrawal in an outpatient setting using a baclofen taper.",
-    "text": "Case report of phenibut withdrawal management in an outpatient setting"
+    "passage": 4,
+    "where": "2. Case Presentation",
+    "quote": "This case highlights a 54-year-old male with a past medical history of hypertension, chronic back pain, and depression who needed assistance with outpatient detoxification from phenibut.",
+    "text": "a case report of a 54-year-old male undergoing outpatient detoxification from phenibut"
    },
    "findings": [
     {
      "passage": 3,
      "where": "1. Introduction",
      "quote": "Reported symptoms associated with phenibut withdrawal include hallucinations, anxiety, irritability, psychomotor agitation, hypertension, tachycardia, and even seizures.",
-     "text": "Phenibut withdrawal can include hallucinations, anxiety, irritability, psychomotor agitation, hypertension, tachycardia, and seizures.",
-     "id": "F1",
+     "text": "Symptoms of phenibut withdrawal include hallucinations, anxiety, irritability, psychomotor agitation, hypertension, tachycardia, and seizures.",
+     "id": "F3",
      "second_hand": "(the paper's introduction, where it tells what is known from earlier work)"
     },
     {
      "passage": 5,
      "where": "2. Case Presentation",
      "quote": "Throughout this time, the taper was complicated by various symptoms including spikes in blood pressure, hallucinations, dizziness, akathisia, diaphoresis, irritability, and anxiety.",
-     "text": "A baclofen taper can be complicated by blood pressure spikes, hallucinations, dizziness, akathisia, diaphoresis, irritability, and anxiety.",
-     "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 6,
-     "where": "2. Case Presentation",
-     "quote": "Attempts to taper off of baclofen have been unsuccessful due to symptoms similar to what was experienced during withdrawal from phenibut (e.g., anxiety, irritability) but to a much lesser extent.",
-     "text": "After phenibut detox, tapering off baclofen may be difficult because of similar withdrawal-like symptoms.",
-     "id": "F3",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "A"
-  },
-  {
-   "read": "full",
-   "ref": {
-    "id": "simon_2026",
-    "type": "article-journal",
-    "title": "Outpatient phenibut taper supported by baclofen and gabapentin",
-    "author": [
-     {
-      "family": "Simon",
-      "given": "Paul"
-     },
-     {
-      "family": "Yost",
-      "given": "Jason"
-     }
-    ],
-    "container-title": "Cureus",
-    "issued": {
-     "date-parts": [
-      [
-       2026
-      ]
-     ]
-    },
-    "DOI": "10.7759/cureus.110132",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-04",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-12-04"
-     }
-    },
-    "PMCID": "PMC13327044"
-   },
-   "doi": "10.7759/cureus.110132",
-   "pmcid": "PMC13327044",
-   "title": "Outpatient Phenibut Taper Supported by Baclofen and Gabapentin",
-   "year": 2026,
-   "journal": "Cureus",
-   "kind": "case",
-   "people": true,
-   "near": 0.824,
-   "money": [
-    "Human subjects: Informed consent for treatment and open access publication was obtained or waived by all participants in this study.",
-    "Conflicts of interest: In compliance with the ICMJE uniform disclosure form, all authors declare the following:",
-    "Payment/services info: All authors have declared that no financial support was received from any organization for the submitted work."
-   ],
-   "design": null,
-   "findings": [
-    {
-     "passage": 6,
-     "where": "Case presentation",
-     "quote": "Missed doses produced withdrawal symptoms within 24 hours, including anxiety, insomnia, lethargy, dysphoria, and a subjective sense of impending doom.",
-     "text": "Withdrawal from phenibut occurs within 24 hours of missed doses and includes anxiety, insomnia, lethargy, dysphoria, and a subjective sense of impending doom.",
+     "text": "Withdrawal during a taper can include spikes in blood pressure, hallucinations, dizziness, akathisia, diaphoresis, irritability, and anxiety.",
      "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "Phenibut (β-phenyl-γ-aminobutyric acid) is a non-regulated gamma-aminobutyric acid (GABA)ergic compound associated with dependence and a clinically significant withdrawal syndrome characterized by anxiety, insomnia, and autonomic symptoms.",
-     "text": "Phenibut withdrawal is clinically significant and is characterized by anxiety, insomnia, and autonomic symptoms.",
-     "id": "F5",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 14,
-     "where": "Discussion",
-     "quote": "First, causality cannot be attributed to baclofen or gabapentin independently, as multiple interventions were used concurrently, including gradual phenibut tapering, adjunctive gabapentin, and behavioral counseling.",
-     "text": "Causality of specific interventions on withdrawal symptoms cannot be isolated because multiple treatments were used concurrently.",
-     "id": "L1",
+     "passage": 3,
+     "where": "1. Introduction",
+     "quote": "There are few case reports of phenibut taper and withdrawal management in the outpatient setting using baclofen.",
+     "text": "There is a limited amount of case report data regarding the management of phenibut withdrawal using baclofen in an outpatient setting.",
+     "id": "L2",
      "second_hand": ""
     }
    ],
@@ -268,6 +288,14 @@
    "why": "about overdose or an emergency: written, but it does not meet the stricter bar for such an answer (no further reader read it): no answer yet",
    "short": "Withdrawal from phenibut can include hallucinations, anxiety, and seizures. Symptoms also include psychomotor agitation and self-harm.",
    "complete": true
+  },
+  {
+   "on": "2026-12-04",
+   "lane": 19,
+   "status": "none",
+   "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -276,60 +304,416 @@
    "read": "full",
    "kind": "review",
    "at": "10.7759/cureus.68775",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 2,
+   "thrown": []
   },
   {
    "title": "A Case of Phenibut Withdrawal Management and Detoxification Using Baclofen in the Outpatient Setting",
    "read": "full",
    "kind": "case",
    "at": "10.1155/2024/8824770",
-   "kept": 3,
-   "thrown": [
+   "kept": 2,
+   "thrown": []
+  }
+ ],
+ "plan": {
+  "short": [
+   "F1",
+   "F2",
+   "F3"
+  ],
+  "direct": "",
+  "but": [
+   "L1"
+  ],
+  "how": [
+   [
+    "DA",
+    "F1",
+    "F2"
+   ],
+   [
+    "DB",
+    "F3",
+    "F4"
+   ]
+  ],
+  "unanswered": ""
+ },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how1",
+   "text": "In a review of case reports published between 2010 and 2023, common symptoms included self-harm, psychomotor agitation, and hallucinations.",
+   "rests_on": [
     {
-     "kind": "finding",
-     "text": "Withdrawal can be severe enough to require hospitalization and benzodiazepine treatment.",
-     "quote": "He attempted to self-taper but developed hallucinations and severe anxiety. He was hospitalized for 3 days due to withdrawal symptoms and was discharged on lorazepam.",
-     "why": "the sentence is not carried by its quote and passage"
+     "label": "DA",
+     "ref": "stewart_2024",
+     "where": "Abstract",
+     "quote": "This is a systematic review of case reports of phenibut patients with withdrawal symptoms published in the PubMed database between January 2010 and October 2023.",
+     "sha": "e8018770f8536c9e"
     },
     {
-     "kind": "limit",
-     "text": "The findings are based on a single case report, limiting generalizability.",
-     "quote": "To our knowledge, this is the only case in current literature where a patient has had difficulty tapering off of baclofen following its use for phenibut detoxification.",
-     "why": "the sentence is not carried by its quote and passage"
+     "label": "F1",
+     "ref": "stewart_2024",
+     "where": "Review",
+     "quote": "The withdrawal symptoms were categorized into self-harm, psychomotor agitation, and hallucinations. These categories were selected because they are common withdrawal symptoms and were the common symptoms seen in the reported cases.",
+     "sha": "3c17210a27d2a5ae"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  },
+  {
+   "try": 2,
+   "part": "how1",
+   "text": "In a review of case reports published between 2010 and 2023, common symptoms included self-harm, hallucinations, and psychomotor agitation.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "stewart_2024",
+     "where": "Abstract",
+     "quote": "This is a systematic review of case reports of phenibut patients with withdrawal symptoms published in the PubMed database between January 2010 and October 2023.",
+     "sha": "e8018770f8536c9e"
     },
     {
-     "kind": "limit",
-     "text": "The patient’s high phenibut dose (up to 14 g/day) may not represent typical users, limiting applicability.",
-     "quote": "It is also important to keep in mind that, prior to his admission to the hospital, he was taking up to 14 g/day of phenibut.",
-     "why": "the sentence is not carried by its quote and passage"
+     "label": "F1",
+     "ref": "stewart_2024",
+     "where": "Review",
+     "quote": "The withdrawal symptoms were categorized into self-harm, psychomotor agitation, and hallucinations. These categories were selected because they are common withdrawal symptoms and were the common symptoms seen in the reported cases.",
+     "sha": "3c17210a27d2a5ae"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  },
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "In a review of case reports, common symptoms included self-harm, hallucinations, and psychomotor agitation [restlessness/inability to sit still].",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "stewart_2024",
+     "where": "Abstract",
+     "quote": "This is a systematic review of case reports of phenibut patients with withdrawal symptoms published in the PubMed database between January 2010 and October 2023.",
+     "sha": "e8018770f8536c9e"
+    },
+    {
+     "label": "F1",
+     "ref": "stewart_2024",
+     "where": "Review",
+     "quote": "The withdrawal symptoms were categorized into self-harm, psychomotor agitation, and hallucinations. These categories were selected because they are common withdrawal symptoms and were the common symptoms seen in the reported cases.",
+     "sha": "3c17210a27d2a5ae"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 9 words of the short answer (“in a review of case reports common symptoms included”): each line of How adds something"
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "In a review of case reports, phenibut withdrawal symptoms were found to be similar to those of alcohol.",
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "stewart_2024",
+     "where": "Review",
+     "quote": "Physicians should keep phenibut on their differential when encountering patients with alcohol-like withdrawal symptoms and negative test results.",
+     "sha": "98348b29dac5de62"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  },
+  {
+   "try": 3,
+   "part": "how3",
+   "text": "In one reported case of a 54-year-old male, withdrawal symptoms included anxiety, irritability, high blood pressure, fast heart rate, and seizures.",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "difiore_2024",
+     "where": "2. Case Presentation",
+     "quote": "This case highlights a 54-year-old male with a past medical history of hypertension, chronic back pain, and depression who needed assistance with outpatient detoxification from phenibut.",
+     "sha": "d180f352c9edc9eb"
+    },
+    {
+     "label": "F3",
+     "ref": "difiore_2024",
+     "where": "1. Introduction",
+     "quote": "Reported symptoms associated with phenibut withdrawal include hallucinations, anxiety, irritability, psychomotor agitation, hypertension, tachycardia, and even seizures.",
+     "sha": "5c1039296b6c5375"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage does not report irritability, fast heart rate, or seizures for the specific 54‑year‑old male case; it only mentions anxiety, hallucinations, and hypertension history."
+  }
+ ],
+ "panel_gap": [
+  "gemini-3.6-flash"
+ ],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.0207,
+   "but": 0.9403,
+   "how3": 0.4162,
+   "how4": 0.3116
+  },
+  "scores_quotes_alone": {
+   "short": 0.0421,
+   "but": 0.7971,
+   "how3": 0.196,
+   "how4": 0.4281
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Phenibut withdrawal symptoms can be similar to alcohol withdrawal. In a review of case reports, common symptoms included hallucinations, self-harm, and psychomotor agitation [restlessness/inability to sit still].",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "stewart_2024",
+       "where": "Review",
+       "quote": "The withdrawal symptoms were categorized into self-harm, psychomotor agitation, and hallucinations. These categories were selected because they are common withdrawal symptoms and were the common symptoms seen in the reported cases.",
+       "sha": "3c17210a27d2a5ae"
+      },
+      {
+       "label": "F2",
+       "ref": "stewart_2024",
+       "where": "Review",
+       "quote": "Physicians should keep phenibut on their differential when encountering patients with alcohol-like withdrawal symptoms and negative test results.",
+       "sha": "98348b29dac5de62"
+      }
+     ],
+     "ok": false,
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure"
+    },
+    {
+     "part": "but",
+     "text": "The information comes from reported cases and dosages that were provided by the patients themselves.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "stewart_2024",
+       "where": "Review",
+       "quote": "Another limitation of this study is that the study is based on cases that have been reported. The doses reported are based on the dosages reported by the patient.",
+       "sha": "4b0b9b9701386c9a"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer"
+    },
+    {
+     "part": "how2",
+     "text": "Earlier work found that symptoms can include anxiety, irritability, high blood pressure, fast heart rate, and seizures. In one 54-year-old male, a taper caused dizziness, sweating, and spikes in blood pressure.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "difiore_2024",
+       "where": "2. Case Presentation",
+       "quote": "This case highlights a 54-year-old male with a past medical history of hypertension, chronic back pain, and depression who needed assistance with outpatient detoxification from phenibut.",
+       "sha": "d180f352c9edc9eb"
+      },
+      {
+       "label": "F3",
+       "ref": "difiore_2024",
+       "where": "1. Introduction",
+       "quote": "Reported symptoms associated with phenibut withdrawal include hallucinations, anxiety, irritability, psychomotor agitation, hypertension, tachycardia, and even seizures.",
+       "sha": "5c1039296b6c5375"
+      },
+      {
+       "label": "F4",
+       "ref": "difiore_2024",
+       "where": "2. Case Presentation",
+       "quote": "Throughout this time, the taper was complicated by various symptoms including spikes in blood pressure, hallucinations, dizziness, akathisia, diaphoresis, irritability, and anxiety.",
+       "sha": "1b844388a558b74f"
+      }
+     ],
+     "ok": false,
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.01): say only what those words say, in their own measure"
     }
    ]
   },
   {
-   "title": "Outpatient Phenibut Taper Supported by Baclofen and Gabapentin",
-   "read": "full",
-   "kind": "case",
-   "at": "10.7759/cureus.110132",
-   "kept": 2,
-   "thrown": [
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
     {
-     "kind": "text",
-     "text": "Case report of an outpatient phenibut taper in a motivated individual",
-     "quote": "Phenibut (β-phenyl-γ-aminobutyric acid) is a non-regulated gamma-aminobutyric acid (GABA)ergic compound associated with dependence and a clinically significant withdrawal syndrome characterized by anx",
-     "why": "the sentence is not carried by its quote and passage"
+     "part": "short",
+     "text": "Phenibut withdrawal symptoms can be similar to alcohol withdrawal. In a review of case reports, common symptoms included hallucinations, self-harm, and psychomotor agitation [restlessness/inability to sit still].",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "stewart_2024",
+       "where": "Review",
+       "quote": "The withdrawal symptoms were categorized into self-harm, psychomotor agitation, and hallucinations. These categories were selected because they are common withdrawal symptoms and were the common symptoms seen in the reported cases.",
+       "sha": "3c17210a27d2a5ae"
+      },
+      {
+       "label": "F2",
+       "ref": "stewart_2024",
+       "where": "Review",
+       "quote": "Physicians should keep phenibut on their differential when encountering patients with alcohol-like withdrawal symptoms and negative test results.",
+       "sha": "98348b29dac5de62"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3-flash-preview) did not accept it: The definition of psychomotor agitation [restlessness/inability to sit still] is not stated in the passages."
     },
     {
-     "kind": "limit",
-     "text": "The severity of phenibut withdrawal was assessed clinically, not with validated symptom scales.",
-     "quote": "Withdrawal severity was assessed clinically rather than using validated symptom scales.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+     "part": "but",
+     "text": "The findings are based on reported cases and the amounts used were based on what patients reported.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "stewart_2024",
+       "where": "Review",
+       "quote": "Another limitation of this study is that the study is based on cases that have been reported. The doses reported are based on the dosages reported by the patient.",
+       "sha": "4b0b9b9701386c9a"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "In a case report of a 54-year-old male, withdrawal during a taper included hallucinations, dizziness, anxiety, irritability, and spikes in blood pressure.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "difiore_2024",
+       "where": "2. Case Presentation",
+       "quote": "This case highlights a 54-year-old male with a past medical history of hypertension, chronic back pain, and depression who needed assistance with outpatient detoxification from phenibut.",
+       "sha": "d180f352c9edc9eb"
+      },
+      {
+       "label": "F4",
+       "ref": "difiore_2024",
+       "where": "2. Case Presentation",
+       "quote": "Throughout this time, the taper was complicated by various symptoms including spikes in blood pressure, hallucinations, dizziness, akathisia, diaphoresis, irritability, and anxiety.",
+       "sha": "1b844388a558b74f"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Phenibut withdrawal symptoms can be similar to alcohol withdrawal. In a review of case reports, common symptoms included hallucinations, self-harm, and psychomotor agitation [restlessness/inability to sit still].",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "stewart_2024",
+       "where": "Review",
+       "quote": "The withdrawal symptoms were categorized into self-harm, psychomotor agitation, and hallucinations. These categories were selected because they are common withdrawal symptoms and were the common symptoms seen in the reported cases.",
+       "sha": "3c17210a27d2a5ae"
+      },
+      {
+       "label": "F2",
+       "ref": "stewart_2024",
+       "where": "Review",
+       "quote": "Physicians should keep phenibut on their differential when encountering patients with alcohol-like withdrawal symptoms and negative test results.",
+       "sha": "98348b29dac5de62"
+      }
+     ],
+     "ok": false,
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure"
+    },
+    {
+     "part": "but",
+     "text": "The information is based on reported cases and the amounts people said they took.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "stewart_2024",
+       "where": "Review",
+       "quote": "Another limitation of this study is that the study is based on cases that have been reported. The doses reported are based on the dosages reported by the patient.",
+       "sha": "4b0b9b9701386c9a"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "In one reported case of a 54-year-old male, withdrawal symptoms included anxiety, irritability, high blood pressure, fast heart rate, and seizures.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "difiore_2024",
+       "where": "2. Case Presentation",
+       "quote": "This case highlights a 54-year-old male with a past medical history of hypertension, chronic back pain, and depression who needed assistance with outpatient detoxification from phenibut.",
+       "sha": "d180f352c9edc9eb"
+      },
+      {
+       "label": "F3",
+       "ref": "difiore_2024",
+       "where": "1. Introduction",
+       "quote": "Reported symptoms associated with phenibut withdrawal include hallucinations, anxiety, irritability, psychomotor agitation, hypertension, tachycardia, and even seizures.",
+       "sha": "5c1039296b6c5375"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not report irritability, fast heart rate, or seizures for the specific 54‑year‑old male case; it only mentions anxiety, hallucinations, and hypertension history."
+    },
+    {
+     "part": "how4",
+     "text": "In that same case, tapering the drug led to dizziness, sweating, and spikes in blood pressure.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "difiore_2024",
+       "where": "2. Case Presentation",
+       "quote": "Throughout this time, the taper was complicated by various symptoms including spikes in blood pressure, hallucinations, dizziness, akathisia, diaphoresis, irritability, and anxiety.",
+       "sha": "1b844388a558b74f"
+      }
+     ],
+     "ok": true
     }
    ]
   }
  ],
- "soft": "a source could not be fetched",
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    true,
+    ""
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how3": [
+    false,
+    "The passages state that the 54-year-old male developed hallucinations and severe anxiety during a self-taper, and list seizures, anxiety, irritability, high blood pressure, and fast heart rate as symptoms associated with phenibut withdrawal"
+   ],
+   "how4": [
+    true,
+    ""
+   ]
+  },
+  "gemini:gemini-3.6-flash": "could not be asked: gemini could not be reached: The read operation timed out",
+  "gemini:gemini-3-flash-preview": "could not be asked: the time for this question was over before gemini-3-flash-preview could be asked",
+  "gemini:gemini-4-hydrogen": "could not be asked: the time for this question was over before gemini-4-hydrogen could be asked",
+  "gemini:gemini-3.8-flash": "could not be asked: the time for this question was over before gemini-3.8-flash could be asked"
+ },
  "place": {
   "home": "new:Phenibut",
   "also": [],
