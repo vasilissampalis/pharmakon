@@ -25,4 +25,13 @@ Paper disagrees with itself in these places:
 - The discussion says the lag analysis was "protective", but it was not significant (p. 72). The significant fall was in the lead analysis.
 - "Between 2009 and 2014" (p. 72), but Massachusetts changed its law in 2008.
 
+## Myth 4: cl_can_legal_police_clearance (new, 11 anchors; added by the editor)
+Rests on Makin et al. 2019. The PDF is the online-first version: its pages are printed 1–25. Following the prepared basis, they are cited as pp. 31–55, that is PDF page + 30. Please confirm this matches the issue pagination.
+
+The text layer of Tables 1 and 2 dropped the minus signs, so I read both tables from pages rendered at 150 dpi. Places where the paper disagrees with itself or looks wrong:
+- In Table 1, the property-crime and larceny columns are identical in most rows. This is probably a duplicated column, so the claim does not lean on the property-crime figure.
+- On p. 46, "much greater for the rest of the country" should read "than".
+- Colorado's agencies cover 79.6% of the population in the text but 79.7% in the Figure 1 note.
+- The robustness models (Kansas and Idaho as comparisons, seasonal models) are reported as similar but not shown.
+
 No patch file written.
