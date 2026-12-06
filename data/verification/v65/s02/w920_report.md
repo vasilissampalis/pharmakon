@@ -16,3 +16,16 @@ A new answer, not a patch: `cl_mdma_pill_content` covers European tablets, and n
 
 ## Checks
 Anchor check: 25 anchors, 0 to fix. Both claims pass the schema. The patch dry run is clean. All 5 slim cards pass check_card.
+
+## Fix pass (checker 921), 2026-12-06
+I applied every correction and carried it through. The plain text of `cl_opi_overdose_too_much` now says "Heroin's own part is not ruled out", in line with the new "but" line. How line 4 of `cl_opi_experienced_overdose` now says "Of those who had overdosed". Saleemi's conclusion is now worded as his closing paragraph puts it. My Palamar anchor 7 cited Table 2 on PDF p. 25, but the table is on PDF p. 26. That is why the checker's packet did not have it. I changed the anchor's page to PDF pp. 4, 12. I disagree with none of the corrections.
+
+### restored (unchecked, for the whole-page re-check)
+- cl_opi_overdose_too_much [21], PDF pp. 6, 8 (tolerance could not be determined)
+- cl_opi_experienced_overdose [7], pp. 406–407 (definition of overdose)
+- cl_mdma_molly [9], p. 1058 (Figure 1a readings)
+- cl_mdma_molly [10], p. 1059 (Figure 2 counts)
+- cl_mdma_molly [11], PDF p. 26 (Table 2)
+- cl_mdma_molly [12], PDF pp. 13, 15–16 (limitations)
+
+Anchor check: 6 new anchors, 0 to fix. Schema: 0 errors.
