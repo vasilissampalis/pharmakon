@@ -15,36 +15,44 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-28",
+  "on": "2026-12-06",
   "models": {
-   "reader": "groq:openai/gpt-oss-20b",
-   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "groq:openai/gpt-oss-120b",
-   "team": "team B",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "reader_3": "openrouter:openai/gpt-oss-120b"
+   "reader": "gemini:gemini-3.1-flash-lite",
+   "writer": "gemini:gemma-4-26b-a4b-it",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "gemini:gemma-4-31b-it",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team K",
+   "reader_2": "gemini:gemini-3.5-flash-lite",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "46138667358",
+  "run": "47702121904",
   "read_by": {
-   "gemini-3.5-flash-lite": 5,
-   "gpt-oss-20b": 2,
-   "gemini-3.1-flash-lite": 1
+   "gemini-3.1-flash-lite": 5,
+   "gemini-3.5-flash-lite": 2
   },
-  "read_seconds": 23,
+  "read_seconds": 48,
   "from": {
    "papers": 0,
-   "summaries": 0,
-   "official": 1
+   "summaries": 1,
+   "official": 2
   },
   "neurons": 0.0,
-  "seconds": 23
+  "seconds": 256
  },
  "status": "none",
- "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service",
+ "why": "no draft passed: not accepted at try 1: a second reader did not accept short (Sentence presents tolerance as a bare fact without attribution, which the editor's note warns against; therefore it is not supported despite the passages.); but (it is about something else than the short answer). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "read": "3 findings kept from 1 sources (0 papers read in full, 1 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only"
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
+  "read": "7 findings kept from 3 sources (0 papers read in full, 2 official pages, 1 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 1 paper(s) read in summary only",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it repeats 8 words of the short answer (“regularly taking nitazenes can lead to a tolerance”): each line of How adds something the short answer does not already say)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.74, but 0.97, how2 0.86",
+  "check": "not accepted at try 1: a second reader did not accept short (Sentence presents tolerance as a bare fact without attribution, which the editor's note warns against; therefore it is not supported despite the passages.); but (it is about something else than the short answer). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+  "writer": "try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9767) try 3: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9379)"
  },
  "sources": [
   {
@@ -72,15 +80,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       28
+       12,
+       6
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-28"
+     "verified_on": "2026-12-06"
     }
    },
    "title": "Nitazenes",
@@ -100,7 +108,7 @@
      "passage": 18,
      "where": "Long-term effects / Tolerance",
      "quote": "Regularly taking nitazenes can lead to developing a tolerance, which means you need to take larger amounts to get the same effects.",
-     "text": "Regularly taking nitazenes can lead to developing a tolerance, meaning larger amounts are needed to get the same effects.",
+     "text": "Regularly taking nitazenes can lead to developing a tolerance, which means you need to take larger amounts to get the same effects.",
      "id": "F1",
      "second_hand": ""
     },
@@ -108,7 +116,7 @@
      "passage": 18,
      "where": "Long-term effects / Tolerance",
      "quote": "Tolerance to nitazenes also affects other opioids (known as cross-tolerance). For example, tolerance to nitazenes will also result in a higher tolerance to oxycodone or fentanyl.",
-     "text": "Tolerance to nitazenes also affects other opioids, resulting in a higher tolerance to oxycodone or fentanyl.",
+     "text": "Tolerance to nitazenes also results in a higher tolerance to other opioids, such as oxycodone or fentanyl.",
      "id": "F2",
      "second_hand": ""
     },
@@ -116,13 +124,181 @@
      "passage": 18,
      "where": "Long-term effects / Tolerance",
      "quote": "Tolerance should return to normal within 1 – 2 weeks of not using opioids.",
-     "text": "Tolerance should return to normal within 1 to 2 weeks of not using opioids.",
+     "text": "Tolerance should return to normal within 1 – 2 weeks of not using opioids.",
      "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 5,
+     "where": "Effects of nitazenes",
+     "quote": "There are many types of nitazenes, and research on them is limited.",
+     "text": "Research on the many types of nitazenes is limited.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "A"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "label_fentanyl",
+    "type": "webpage",
+    "title": "Fentanyl Citrate",
+    "author": [
+     {
+      "literal": "Phlow Corp."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       10,
+       23
+      ]
+     ]
+    },
+    "URL": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=58dcd3f7-e3d8-4929-a186-8f680a51ff11",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       6
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-06"
+    },
+    "publisher": "DailyMed",
+    "genre": "Drug label"
+   },
+   "title": "Fentanyl Citrate",
+   "year": 2026,
+   "kind": "official",
+   "people": true,
+   "near": 0.444,
+   "name": "U.S. Food and Drug Administration",
+   "short": "the US label for fentanyl",
+   "tier": 1,
+   "address": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=58dcd3f7-e3d8-4929-a186-8f680a51ff11",
+   "money": [],
+   "label": true,
+   "design": null,
+   "findings": [
+    {
+     "passage": 39,
+     "where": "Drug abuse and dependence",
+     "quote": "Tolerance is a physiological state characterized by a reduced response to a drug after repeated administration (i.e., a higher dose of a drug is required to produce the same effect that was once obtained at a lower dose).",
+     "text": "Tolerance is a physiological state where a higher dose of a drug is required to produce the same effect that was once obtained at a lower dose after repeated administration.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 39,
+     "where": "Drug abuse and dependence",
+     "quote": "Both tolerance and physical dependence can develop during chronic opioid therapy.",
+     "text": "Both tolerance and physical dependence can develop during chronic opioid therapy.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 36,
+     "where": "Drug abuse and dependence",
+     "quote": "Abuse of and addiction to opioids in some individuals may not be accompanied by concurrent tolerance and symptoms of physical dependence.",
+     "text": "Some individuals who use opioids may not experience concurrent tolerance and symptoms of physical dependence.",
+     "id": "F6",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "B"
+  },
+  {
+   "read": "summary",
+   "ref": {
+    "id": "hong_2026",
+    "type": "article-journal",
+    "title": "Perioperative pain in the era of emerging and unregulated substances: Recognition, risk assessment, and management",
+    "author": [
+     {
+      "family": "Hong",
+      "given": "Abraham"
+     },
+     {
+      "family": "Okundaye",
+      "given": "Amanda"
+     },
+     {
+      "family": "Shapiro",
+      "given": "Fred E."
+     }
+    ],
+    "container-title": "Current Pain and Headache Reports",
+    "issued": {
+     "date-parts": [
+      [
+       2026
+      ]
+     ]
+    },
+    "DOI": "10.1007/s11916-026-01564-7",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-06",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-06"
+     }
+    },
+    "volume": "30",
+    "issue": "1",
+    "number": "126"
+   },
+   "doi": "10.1007/s11916-026-01564-7",
+   "title": "Perioperative Pain in the Era of Emerging and Unregulated Substances: Recognition, Risk Assessment, and Management",
+   "year": 2026,
+   "journal": "Current pain and headache reports",
+   "kind": "review",
+   "people": false,
+   "near": 0.377,
+   "money": [],
+   "design": {
+    "passage": 1,
+    "where": "Summary",
+    "quote": "This review examines the perioperative implications of selected substances in the contemporary unregulated drug supply and outlines a physiology-based approach to preoperative assessment, risk recognition, and postoperative pain management.",
+    "text": "A review examining the perioperative implications of selected substances in the contemporary unregulated drug supply"
+   },
+   "findings": [
+    {
+     "passage": 1,
+     "where": "Summary",
+     "quote": "Clinically important patterns include respiratory depression, prolonged sedation, bradycardia, hypotension, opioid tolerance, withdrawal, and difficult postoperative pain.",
+     "text": "Clinically important patterns include opioid tolerance among patients who may be exposed intentionally or unknowingly to fentanyl and nitazenes.",
+     "id": "F7",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 1,
+     "where": "Summary",
+     "quote": "Polysubstance exposure, uncertain product composition, and limitations of routine toxicology screening may complicate identification of the responsible substance.",
+     "text": "Polysubstance exposure, uncertain product composition, and limitations of routine toxicology screening may complicate identification of the responsible substance.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
+   "tag": "C"
   }
  ],
  "parts": [],
@@ -139,14 +315,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-26",
-   "lane": 19,
-   "status": "published",
-   "why": "passed every gate",
-   "short": "Yes, regularly taking nitazenes can lead to developing a tolerance.",
-   "complete": false
-  },
   {
    "on": "2026-11-27",
    "lane": 19,
@@ -186,6 +354,14 @@
    "why": "no draft passed: not accepted at try 2: a second reader did not accept short (our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure); but (a further reader (gemini-3.5-flash-lite) did not accept it: says what is not in the passage). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-28",
+   "lane": 19,
+   "status": "none",
+   "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -195,7 +371,14 @@
    "kind": "review",
    "at": "10.7759/cureus.40736",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "There is very little information available regarding nitazenes.",
+     "quote": "There is a paucity of information on nitazenes.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Nitazenes: The Emergence of a Potent Synthetic Opioid Threat",
@@ -203,7 +386,14 @@
    "kind": "review",
    "at": "10.3390/molecules30193890",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "a perspective paper on the emergence of nitazenes as a class of novel synthetic opioids",
+     "quote": "This perspective paper highlights critical gaps in detection, clinical management, and regulatory controls regarding the emergence of nitazenes, a class of novel synthetic opioids (NSOs) structurally ",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "A Comprehensive Narrative Review of Protonitazene: Pharmacological Characteristics, Detection Techniques, and Toxicology",
@@ -234,15 +424,7 @@
    "read": "page",
    "kind": "official",
    "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=58dcd3f7-e3d8-4929-a186-8f680a51ff11",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Xylazine",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.cdc.gov/overdose-prevention/about/what-you-should-know-about-xylazine.html",
-   "kept": 0,
+   "kept": 3,
    "thrown": []
   },
   {
@@ -250,10 +432,148 @@
    "read": "summary",
    "kind": "review",
    "at": "10.1007/s11916-026-01564-7",
-   "kept": 0,
+   "kept": 1,
    "thrown": []
   }
  ],
+ "plan": {
+  "short": [
+   "F1",
+   "F7"
+  ],
+  "direct": "Yes",
+  "but": [
+   "L1"
+  ],
+  "how": [
+   [
+    "F1",
+    "F2",
+    "F3"
+   ],
+   [
+    "DC",
+    "F7"
+   ]
+  ],
+  "unanswered": ""
+ },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how1",
+   "text": "Regularly taking nitazenes can lead to a tolerance, which results in a higher tolerance to other opioids like oxycodone or fentanyl. Tolerance should return to normal within 1 to 2 weeks of not using opioids.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "adf_nitazenes",
+     "where": "Long-term effects / Tolerance",
+     "quote": "Regularly taking nitazenes can lead to developing a tolerance, which means you need to take larger amounts to get the same effects.",
+     "sha": "20f973cc5baef11d"
+    },
+    {
+     "label": "F2",
+     "ref": "adf_nitazenes",
+     "where": "Long-term effects / Tolerance",
+     "quote": "Tolerance to nitazenes also affects other opioids (known as cross-tolerance). For example, tolerance to nitazenes will also result in a higher tolerance to oxycodone or fentanyl.",
+     "sha": "20f973cc5baef11d"
+    },
+    {
+     "label": "F3",
+     "ref": "adf_nitazenes",
+     "where": "Long-term effects / Tolerance",
+     "quote": "Tolerance should return to normal within 1 – 2 weeks of not using opioids.",
+     "sha": "20f973cc5baef11d"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 8 words of the short answer (“regularly taking nitazenes can lead to a tolerance”): each line of How adds something the short answer does not already say"
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.7367,
+   "but": 0.9715,
+   "how2": 0.864
+  },
+  "scores_quotes_alone": {
+   "short": 0.0787,
+   "but": 0.9636,
+   "how2": 0.0101
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. Regularly taking nitazenes can lead to a tolerance, meaning people need larger amounts to get the same effects. This can also include patterns of tolerance among people who may be exposed to fentanyl and nitazenes.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "adf_nitazenes",
+       "where": "Long-term effects / Tolerance",
+       "quote": "Regularly taking nitazenes can lead to developing a tolerance, which means you need to take larger amounts to get the same effects.",
+       "sha": "20f973cc5baef11d"
+      },
+      {
+       "label": "F7",
+       "ref": "hong_2026",
+       "where": "Summary",
+       "quote": "Clinically important patterns include respiratory depression, prolonged sedation, bradycardia, hypotension, opioid tolerance, withdrawal, and difficult postoperative pain.",
+       "sha": "1e654efa79b73310"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Sentence presents tolerance as a bare fact without attribution, which the editor's note warns against; therefore it is not supported despite the passages."
+    },
+    {
+     "part": "but",
+     "text": "Research on the many different types of nitazenes is limited.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "adf_nitazenes",
+       "where": "Effects of nitazenes",
+       "quote": "There are many types of nitazenes, and research on them is limited.",
+       "sha": "d4255a9a618fa5cb"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer"
+    },
+    {
+     "part": "how2",
+     "text": "Clinically important patterns include opioid tolerance among patients who may be exposed intentionally or unknowingly to fentanyl and nitazenes.",
+     "rests_on": [
+      {
+       "label": "DC",
+       "ref": "hong_2026",
+       "where": "Summary",
+       "quote": "This review examines the perioperative implications of selected substances in the contemporary unregulated drug supply and outlines a physiology-based approach to preoperative assessment, risk recognition, and postoperative pain management.",
+       "sha": "1e654efa79b73310"
+      },
+      {
+       "label": "F7",
+       "ref": "hong_2026",
+       "where": "Summary",
+       "quote": "Clinically important patterns include respiratory depression, prolonged sedation, bradycardia, hypotension, opioid tolerance, withdrawal, and difficult postoperative pain.",
+       "sha": "1e654efa79b73310"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "soft": "the writer's reply was not in the form asked for",
  "place": {
   "home": "new:Nitazenes and other new synthetic opioids",
   "also": [
