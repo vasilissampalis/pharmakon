@@ -20,3 +20,18 @@
 
 ## Papers that added nothing
 None.
+
+## Fix pass after checker 966 (2026-12-06)
+- Applied every correction through the statement, plain text, grade reasoning, lines and cards. The couples answer no longer says "either spouse"/"either partner": wives' use showed no clear link with their own aggression.
+- cl_can_brain_size is single-study again, as the editor ruled. The possible overlap with Weiland's sample is stated in the limits. Verification goes to draft until the restored anchors are checked.
+- Replaced the 6 removed cards. Each answer now has two cards on each page.
+
+**Restored (unchecked):**
+- cl_can_couples_violence: Smith p. 736, Table 1 row (0.23/0.81, 0.41/1.09) plus the recoding to times per month.
+- cl_can_couples_violence: Smith pp. 740–741, use at most once a week, the authors' limits and their call for replication.
+- cl_gen_drugs_aggression: Hoaken p. 1535, where the authors introduce the review as a "discussion". That nothing describes a search method is my editors' note from reading pp. 1533–1547.
+- cl_can_brain_size: Thayer PDF p. 1 (author list), PDF p. 5 (pooled design; subsamples reported before) and PDF p. 14 (the authors' limits).
+
+**Disagreements:** none with the checker.
+
+**For the editor:** validate.py fails cl_can_brain_size only because it points to the unmerged card sc_thayer_2017. The card is in _incoming/cannabis and needs merging.
