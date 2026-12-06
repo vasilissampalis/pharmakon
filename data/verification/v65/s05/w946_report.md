@@ -16,3 +16,15 @@ None.
 
 ## For the editor
 Szigeti p. 516 cites ketamine against placebo under general anaesthesia (Lii et al.: similar large responses). It is relevant to the ketamine myth but not used, because the paper was assigned to the psilocybin myth.
+
+## Fix pass (checker 950)
+I followed every correction through the statements, plain lines, magnitude and grades. The Haikazian low-dose result (−0.65, P = 0.01) is now stated as a clear difference. For ketamine I now use "reduce suicide completion" and "deaths by suicide", name the comparator as placebo plus a new antidepressant, and keep "in repeat trials". I cut the esketamine maintenance point, the "who it helps" point, the niacin-trials point, the first-author reanalysis point and "no funding".
+
+## Restored (unchecked, for a whole-page re-check)
+- cl_psi_miracle_cure, Haikazian PDF p. 3: the pooled 95% CI.
+- Haikazian PDF pp. 4, 7: the escitalopram trial (Table 2), plus a reading of Fig. 2.
+- Haikazian PDF p. 9: competing interests.
+- Li p. 423: study counts and the design definitions.
+- Li pp. 421, 427: conclusions, limitations and funding.
+- cl_ket_miracle_cure, McIntyre PDF p. 31: Box 2 (onset within 1–2 days; routes; long-term evidence; suicide completion).
+- McIntyre PDF pp. 19–20: disclosures.
