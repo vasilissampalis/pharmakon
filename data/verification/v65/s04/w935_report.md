@@ -18,3 +18,10 @@ An unverified tabloid death claim is left out.
 - Palamar tests a headline, not a checking service. Its effect appears in a subgroup only (interaction not significant, no main effect). The percentages are weighted, and group sizes are not printed.
 
 Lines written fresh (s03 file not opened).
+
+## Fix pass (checker 940)
+All corrections followed through (`patch_v65_w935_fix.json` applied, cl_dc_encourage_use 0.3.1; v65_w935.json edited).
+- Restored, unchecked: cl_pop_aids, anchor 6, p. 104 (CDC criteria regardless of HIV); cl_dc_encourage_use, anchor 12, p. 974 (Murphy n = 35).
+- Dropped: funding/conflict lines, Palamar weighting, "(not shown)", the four drugs named.
+- Disputed: cl_5meo_toad_licking anchor 3 (child case) is on p. 275, not 274: the page image shows it under footer 275. Its page also reads "274" without "p.". Not edited (checked anchor).
+- Checked extracts still say "users" (cl_dc anchors 8, 9; cl_pop anchor 5).
