@@ -15,42 +15,39 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-29",
+  "on": "2026-12-06",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "groq:openai/gpt-oss-120b",
-   "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.6-flash",
-   "team": "team G",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader": "openrouter:openai/gpt-oss-120b",
+   "writer": "openrouter:anthropic/claude-haiku-5.5",
+   "checker": "openrouter:openai/gpt-6-luna",
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "gemini:gemma-4-31b-it",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
   },
-  "run": "46300179163",
+  "run": "47607650641",
   "read_by": {
-   "gemini-3.1-flash-lite": 1,
-   "gemini-3.5-flash-lite": 1
+   "gpt-oss-20b": 1,
+   "llama-4-scout-17b-16e-instruct": 1
   },
-  "read_seconds": 6,
+  "read_seconds": 17,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
-  "neurons": 0.0,
-  "seconds": 181
+  "neurons": 99.0,
+  "seconds": 134
  },
  "status": "none",
- "why": "the answer was not accepted: a further reader (gemini-3-flash-preview) did not accept it: The sentence repeats a clause from the first sentence, which the editor's note explicitly warns against (\"Do not repeat a clause of the short answer anywhere\").",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (the checker gave no clear verdict); but (the checker gave no clear verdict). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "read": "4 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 6 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "1 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "mended": "the item that holds a number of a sentence was added to what the sentence rests on: short + DB (16)",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how2: a word a 14-year-old would not know (“circuitry”): say it in everyday words, or explain it in brackets right after it; how2: it repeats 8 words of the short answer (“in 16 healthy adults brain scans showed the”): each line of How adds something the short answer does not already say)",
-  "panel": "further readers, each of which must accept every sentence too: gemini-3.6-flash could not be asked: gemini could not be reached: The read operation timed out; gemini-3-flash-preview accepted 2 of 3",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.35, but 0.81, how1 0.99",
-  "check": "short: accepted; but: accepted; how1: NOT accepted: a further reader (gemini-3-flash-preview) did not accept it: The sentence repeats a clause from the first sentence, which the editor's note explicitly warns against (\"Do not repeat a clause of the short answer anywhere\")."
+  "rules": "broken at try 3: short: a number that is not in the paper's words it rests on (16)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.18, but 0.07, how1 0.88, how2 0.29",
+  "check": "not accepted at try 2: a second reader did not accept short (the checker gave no clear verdict); but (the checker gave no clear verdict). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
  },
  "sources": [
   {
@@ -91,10 +88,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-29",
+     "verified_on": "2026-12-06",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-29"
+      "checked_on": "2026-12-06"
      }
     },
     "volume": "26",
@@ -113,27 +110,39 @@
    "money": [
     "AcknowledgmentsThe authors acknowledge their respective universities or research niche, Department of Biological and Environmental Sciences, Walter Sisulu University (M.C.M.), the Unit for Environmental Sciences and Management, Faculty of Natural and Agricultural Sciences, North-West University (C.C.B.), the Department of Biotechnology and Food Technology, Tshwane University of Technology, (T.R.), and the Food Security and Safety Niche Area, Faculty of Natural and Agricultural Sciences, North-West University (C.N.A.)."
    ],
-   "design": null,
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Sceletium tortuosum (L.) N.E.Br. (Mesembryanthemaceae), commonly known as kanna or kougoed, is an effective indigenous medicinal plant in South Africa, specifically to the native San and Khoikhoi tribes.",
+    "text": "Review paper summarizing biological and pharmaceutical properties of Sceletium tortuosum (kanna)"
+   },
    "findings": [
     {
-     "passage": 26,
-     "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.4. Anxiolytic Properties of Sceletium Plants",
-     "quote": "The phytochemical profile of S. tortuosum has been isolated and has identified psychoactive compounds.",
-     "text": "The phytochemical profile of S. tortuosum has been isolated and has identified psychoactive compounds.",
+     "passage": 19,
+     "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.2. Anti-Stress Properties of Sceletium Plants",
+     "quote": "Sceletium is one of the potential sources of an anti-stress agent.",
+     "text": "Sceletium tortuosum is a potential anti‑stress agent.",
      "id": "F1",
      "second_hand": ""
-    }
-   ],
-   "limits": [
+    },
     {
-     "passage": 27,
-     "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.5. Analgesic Properties of Sceletium Plants",
-     "quote": "Despite the extensive documented history of the psychological and biological effect, few studies have proved that the Sceletium plant possesses useful analgesic properties.",
-     "text": "Few studies have proven that the Sceletium plant has useful analgesic properties despite its documented history of psychological and biological effects.",
-     "id": "L1",
+     "passage": 22,
+     "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.3. Anti-Depressant Properties of Sceletium Plants",
+     "quote": "It has been found that compounds such as mesembrine, mesembrenol, and mesembranone are the key players.",
+     "text": "The alkaloids mesembrine, mesembrenol, and mesembranone are key psychoactive compounds in Sceletium tortuosum.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 25,
+     "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.4. Anxiolytic Properties of Sceletium Plants",
+     "quote": "S. tortuosum displayed an anti-anxiety effect in zebrafish larvae.",
+     "text": "Sceletium tortuosum shows anti‑anxiety effects in zebrafish larvae.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
+   "limits": [],
    "tag": "A"
   },
   {
@@ -190,10 +199,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-29",
+     "verified_on": "2026-12-06",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-29"
+      "checked_on": "2026-12-06"
      }
     },
     "volume": "38",
@@ -212,39 +221,43 @@
    "money": [
     "This study was made possible by funds from H.L. Hall and Sons, Ltd, South Africa and the Netherlands Organization of Scientific Research (Brain and Cognition Grant 056-24-010). NG is the Director, Medical and Scientific Affairs, of HG&H Pharmaceuticals (Pty) Ltd, the company that has developed the extract of Sceletium tortuosum (Zembrin). DJS has received research grants and/or consultancy honoraria from Abbott, Astrazeneca, Eli-Lilly, GlaxoSmithKline, Jazz Pharmaceuticals, Johnson & Johnson, Lundbeck, Orion, Pfizer, Pharmacia, Roche, Servier, Solvay, Sumitomo, Takeda, Tikvah, and Wyeth. The other authors declare no conflict of interest."
    ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "In a double-blind, placebo-controlled, cross-over design, 16 healthy participants were scanned during performance in a perceptual-load and an emotion-matching task.",
-    "text": "a double-blind, placebo-controlled, cross-over design studying 16 healthy participants"
-   },
+   "design": null,
    "findings": [
-    {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "These results demonstrate, for the first time, the attenuating effects of S. tortuosum on the threat circuitry of the human brain",
-     "text": "Sceletium tortuosum has attenuating effects on the threat circuitry of the human brain.",
-     "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "Follow-up connectivity analysis on the emotion-matching task showed that amygdala–hypothalamus coupling was also reduced.",
-     "text": "Amygdala-hypothalamus coupling was reduced during the emotion-matching task.",
-     "id": "F3",
-     "second_hand": ""
-    },
     {
      "passage": 28,
      "where": "DISCUSSION",
-     "quote": "Although we did not observe general subjective mood effects, the effects noted here arguably reflect a reduction of responsivity of the threat system related to the anxiolytic properties of S. tortuosum",
-     "text": "General subjective mood effects were not observed, though the noted effects reflect a reduction of responsivity of the threat system related to anxiolytic properties of S. tortuosum.",
+     "quote": "amygdala reactivity to facial fear under low-load conditions was significantly attenuated after Zembrin administration",
+     "text": "Zembrin attenuated amygdala reactivity to fearful faces under low perceptual load conditions in healthy people.",
      "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 29,
+     "where": "DISCUSSION",
+     "quote": "a decrease in functional connectivity of the amygdala and hypothalamus was observed after Zembrin administration",
+     "text": "Zembrin reduced functional connectivity of the amygdala and hypothalamus in healthy people.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 25,
+     "where": "RESULTS › EMT",
+     "quote": "a marginally significant interaction effect (F(1,14)=3.13, P=0.099, partial η2=0.18) indicating marginally stronger amygdala activity on the emotion>shape-matching contrast in the Zembrin",
+     "text": "There was a marginally significant interaction effect in amygdala activity between Zembrin and placebo conditions.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 28,
+     "where": "DISCUSSION",
+     "quote": "Most likely this is due to a ceiling effect in performance in the low-load condition, as the error rate in the current study (∼3%) was only half of the error rate in the earlier study (∼6%)",
+     "text": "The study had a ceiling effect in performance in the low-load condition.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "B"
   }
  ],
@@ -262,14 +275,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-27",
-   "lane": 19,
-   "status": "published",
-   "why": "passed every gate",
-   "short": "Yes, kanna can have psychoactive effects, as it contains compounds that act on the mind.",
-   "complete": true
-  },
   {
    "on": "2026-11-28",
    "lane": 19,
@@ -309,6 +314,14 @@
    "why": "the answer was not accepted: a further reader (gemini-3-flash-preview) did not accept it: The word \"Scientists\" is not in the passages, which attribute the identification of the compounds to the \"phytochemical profile\" of the plant.",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-29",
+   "lane": 19,
+   "status": "none",
+   "why": "the answer was not accepted: a further reader (gemini-3-flash-preview) did not accept it: The sentence repeats a clause from the first sentence, which the editor's note explicitly warns against (\"Do not repeat a clause of the short answer anywhere\").",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -317,13 +330,25 @@
    "read": "full",
    "kind": "review",
    "at": "10.3390/molecules26092557",
-   "kept": 1,
+   "kept": 3,
    "thrown": [
     {
-     "kind": "text",
-     "text": "a review of the biological and pharmaceutical properties of Sceletium tortuosum",
-     "quote": "Thus, this review provides an extensive overview of the biological and pharmaceutical properties of Sceletium tortuosum, a South African botanical asset",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+     "kind": "finding",
+     "text": "In a double‑blind human study, a single 25 mg dose of Zembrin® reduced anxiety levels compared with placebo.",
+     "quote": "The results showed levels of anxiety were inferior in the Zembrin® group compared to the placebo group.",
+     "why": "a number of the sentence is not in its quote"
+    },
+    {
+     "kind": "limit",
+     "text": "The human study included only 16 healthy participants, limiting generalizability.",
+     "quote": "The study involved 16 healthy patients in a perceptual-load and an emotion-matching task.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The study assessed only acute effects, so long‑term psychoactive outcomes remain unknown.",
+     "quote": "The study involved 16 healthy patients in a perceptual-load and an emotion-matching task.",
+     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   },
@@ -335,37 +360,43 @@
    "kept": 3,
    "thrown": [
     {
+     "kind": "text",
+     "text": "pharmaco-fMRI study",
+     "quote": "In a double-blind, placebo-controlled, cross-over design, 16 healthy participants were scanned during performance in a perceptual-load and an emotion-matching task.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
      "kind": "finding",
-     "text": "A single 25 mg dose of Zembrin attenuates amygdala reactivity to fearful faces under low perceptual load conditions.",
-     "quote": "Amygdala reactivity to fearful faces under low perceptual load conditions was attenuated after a single 25 mg dose of Zembrin.",
-     "why": "it holds an amount or a time between uses"
+     "text": "The attenuation happened in the low-load condition, with a significant interaction (F(1,14)=6.81, P=0.028).",
+     "quote": "a significant attenuation of amygdala activity after Zembrin administration on the contrast fear>neutral in the low-load condition",
+     "why": "a number of the sentence is not in its quote"
     },
     {
      "kind": "limit",
-     "text": "",
-     "quote": "Most likely this is due to a ceiling effect in performance in the low-load condition, as the error rate in the current study (~3%) was only half of the error rate in the earlier study (~6%).",
-     "why": "no sentence"
+     "text": "The study could not separate the pharmacological actions of dual 5-HT reuptake and PDE4 inhibitors.",
+     "quote": "Although we cannot separate these pharmacological actions in the present results",
+     "why": "a number of the sentence is not in its quote"
     }
    ]
   }
  ],
  "plan": {
   "short": [
-   "F1",
-   "F2"
+   "F2",
+   "F4"
   ],
   "direct": "Yes",
   "but": [
-   "F4"
+   "F6"
   ],
   "how": [
    [
-    "F1"
-   ],
-   [
-    "DB",
     "F2",
     "F3"
+   ],
+   [
+    "F4",
+    "F5"
    ]
   ],
   "unanswered": ""
@@ -374,144 +405,279 @@
   {
    "try": 1,
    "part": "how2",
-   "text": "In 16 healthy adults, brain scans showed the threat circuitry responded less, and the link between the danger center and the body's stress system was weaker.",
+   "text": "In healthy people given Zembrin, the part of the brain that reacts to fearful faces responded less on a brain scan when the task was easy. Links between the amygdala and hypothalamus (brain areas tied to fear and body control) weakened.",
    "rests_on": [
     {
-     "label": "DB",
+     "label": "F4",
      "ref": "terburg_2013",
-     "where": "Abstract",
-     "quote": "In a double-blind, placebo-controlled, cross-over design, 16 healthy participants were scanned during performance in a perceptual-load and an emotion-matching task.",
-     "sha": "89076b899c033ad3"
+     "where": "DISCUSSION",
+     "quote": "amygdala reactivity to facial fear under low-load conditions was significantly attenuated after Zembrin administration",
+     "sha": "354d675da7f1d2e8"
     },
     {
-     "label": "F2",
+     "label": "F5",
      "ref": "terburg_2013",
-     "where": "Abstract",
-     "quote": "These results demonstrate, for the first time, the attenuating effects of S. tortuosum on the threat circuitry of the human brain",
-     "sha": "89076b899c033ad3"
-    },
-    {
-     "label": "F3",
-     "ref": "terburg_2013",
-     "where": "Abstract",
-     "quote": "Follow-up connectivity analysis on the emotion-matching task showed that amygdala–hypothalamus coupling was also reduced.",
-     "sha": "89076b899c033ad3"
+     "where": "DISCUSSION",
+     "quote": "a decrease in functional connectivity of the amygdala and hypothalamus was observed after Zembrin administration",
+     "sha": "63de7ec1111c5388"
     }
    ],
    "by": "a rule",
-   "said": "a rule: a word a 14-year-old would not know (“circuitry”): say it in everyday words, or explain it in brackets right after it; it repeats 8 words of the short answer (“in 16 healthy adults brain scans showed the”): each line of How adds something the short answer does not already say"
-  },
-  {
-   "try": 1,
-   "part": "how1",
-   "text": "Scientists identified psychoactive compounds in the plant.",
-   "rests_on": [
-    {
-     "label": "F1",
-     "ref": "manganyi_2021",
-     "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.4. Anxiolytic Properties of Sceletium Plants",
-     "quote": "The phytochemical profile of S. tortuosum has been isolated and has identified psychoactive compounds.",
-     "sha": "23bc920c7b6a25cf"
-    }
-   ],
-   "by": "a further reader",
-   "said": "a further reader (gemini-3-flash-preview) did not accept it: The sentence repeats a clause from the first sentence, which the editor's note explicitly warns against (\"Do not repeat a clause of the short answer anywhere\")."
+   "said": "a rule: too long (41 words)"
   }
  ],
- "panel": {
-  "gemini:gemini-3.6-flash": "could not be asked: gemini could not be reached: The read operation timed out",
-  "gemini:gemini-3-flash-preview": {
-   "short": [
-    true,
-    ""
-   ],
-   "but": [
-    true,
-    ""
-   ],
-   "how1": [
-    false,
-    "The sentence repeats a clause from the first sentence, which the editor's note explicitly warns against (\"Do not repeat a clause of the short answer anywhere\")."
-   ]
-  }
- },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.3539,
-   "but": 0.8102,
-   "how1": 0.987
+   "short": 0.1809,
+   "but": 0.0683,
+   "how1": 0.8797,
+   "how2": 0.2929
   },
   "scores_quotes_alone": {
-   "short": 0.0151,
-   "but": 0.922,
-   "how1": 0.9758
+   "short": 0.0481,
+   "but": 0.015,
+   "how1": 0.6057,
+   "how2": 0.012
   }
  },
  "tries": [
   {
    "try": 1,
-   "why": "the last draft: no answer",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Yes. Kanna contains psychoactive compounds. In 16 healthy adults, brain scans showed the part of the brain that reacts to danger responded less.",
+     "text": "Yes, kanna contains compounds that act on the brain. One study in healthy people found that Zembrin, a kanna product, changed brain activity linked to threat.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "manganyi_2021",
-       "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.4. Anxiolytic Properties of Sceletium Plants",
-       "quote": "The phytochemical profile of S. tortuosum has been isolated and has identified psychoactive compounds.",
-       "sha": "23bc920c7b6a25cf"
-      },
-      {
        "label": "F2",
-       "ref": "terburg_2013",
-       "where": "Abstract",
-       "quote": "These results demonstrate, for the first time, the attenuating effects of S. tortuosum on the threat circuitry of the human brain",
-       "sha": "89076b899c033ad3"
+       "ref": "manganyi_2021",
+       "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.3. Anti-Depressant Properties of Sceletium Plants",
+       "quote": "It has been found that compounds such as mesembrine, mesembrenol, and mesembranone are the key players.",
+       "sha": "a2a1a8fb7ba7f860"
       },
       {
-       "label": "DB",
+       "label": "F4",
        "ref": "terburg_2013",
-       "where": "Abstract",
-       "quote": "In a double-blind, placebo-controlled, cross-over design, 16 healthy participants were scanned during performance in a perceptual-load and an emotion-matching task.",
-       "sha": "89076b899c033ad3"
+       "where": "DISCUSSION",
+       "quote": "amygdala reactivity to facial fear under low-load conditions was significantly attenuated after Zembrin administration",
+       "sha": "354d675da7f1d2e8"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The review reports 5-HT uptake inhibitory activity, but does not state that the compounds act on the brain. The separate claim about a Zembrin-related change in threat-linked brain activity is supported by the study passage."
     },
     {
      "part": "but",
-     "text": "In that study, people did not report any general change in how they felt.",
+     "text": "Only one study tested this in people, and its main brain result was only marginally significant, meaning it could be due to chance.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "terburg_2013",
+       "where": "RESULTS › EMT",
+       "quote": "a marginally significant interaction effect (F(1,14)=3.13, P=0.099, partial η2=0.18) indicating marginally stronger amygdala activity on the emotion>shape-matching contrast in the Zembrin",
+       "sha": "2b7ae03f91716303"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages do not establish that this was the only study testing kanna in people, and they do not say that a marginal result could be due to chance. The passage reports a marginally significant amygdala interaction (P=0.099), not a margin"
+    },
+    {
+     "part": "how1",
+     "text": "A 2021 review names mesembrine, mesembrenol and mesembranone as the plant's key psychoactive compounds. In zebrafish larvae (young fish), the plant reduced signs of anxiety.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "manganyi_2021",
+       "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.3. Anti-Depressant Properties of Sceletium Plants",
+       "quote": "It has been found that compounds such as mesembrine, mesembrenol, and mesembranone are the key players.",
+       "sha": "a2a1a8fb7ba7f860"
+      },
+      {
+       "label": "F3",
+       "ref": "manganyi_2021",
+       "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.4. Anxiolytic Properties of Sceletium Plants",
+       "quote": "S. tortuosum displayed an anti-anxiety effect in zebrafish larvae.",
+       "sha": "eac5b4c9f6b450a2"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage calls the compounds “key players,” but does not call them “key psychoactive compounds.” Also, the editor explicitly says not to write a sentence about what a review examined; the first sentence does that. The zebrafish-larvae cl"
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. Kanna contains compounds that act on the mind (psychoactive compounds). In healthy people, a brain scan showed that the part of the brain that reacts to danger responded less after Zembrin, a form of kanna.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "manganyi_2021",
+       "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.3. Anti-Depressant Properties of Sceletium Plants",
+       "quote": "It has been found that compounds such as mesembrine, mesembrenol, and mesembranone are the key players.",
+       "sha": "a2a1a8fb7ba7f860"
+      },
+      {
+       "label": "F4",
+       "ref": "terburg_2013",
+       "where": "DISCUSSION",
+       "quote": "amygdala reactivity to facial fear under low-load conditions was significantly attenuated after Zembrin administration",
+       "sha": "354d675da7f1d2e8"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "the checker gave no clear verdict"
+    },
+    {
+     "part": "but",
+     "text": "The main brain difference in the one human study was only marginally significant (P=0.099), just short of the usual bar, so it is not a firm result.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "terburg_2013",
+       "where": "RESULTS › EMT",
+       "quote": "a marginally significant interaction effect (F(1,14)=3.13, P=0.099, partial η2=0.18) indicating marginally stronger amygdala activity on the emotion>shape-matching contrast in the Zembrin",
+       "sha": "2b7ae03f91716303"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "the checker gave no clear verdict"
+    },
+    {
+     "part": "how1",
+     "text": "The compounds mesembrine, mesembrenol and mesembranone have been identified as the plant's key psychoactive compounds. In zebrafish larvae, the plant showed an anti-anxiety effect.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "manganyi_2021",
+       "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.3. Anti-Depressant Properties of Sceletium Plants",
+       "quote": "It has been found that compounds such as mesembrine, mesembrenol, and mesembranone are the key players.",
+       "sha": "a2a1a8fb7ba7f860"
+      },
+      {
+       "label": "F3",
+       "ref": "manganyi_2021",
+       "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.4. Anxiolytic Properties of Sceletium Plants",
+       "quote": "S. tortuosum displayed an anti-anxiety effect in zebrafish larvae.",
+       "sha": "eac5b4c9f6b450a2"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "the checker gave no clear verdict"
+    },
+    {
+     "part": "how2",
+     "text": "In healthy people, Zembrin reduced how much the amygdala (the brain area that handles fear) responded to fearful faces. The amygdala and the hypothalamus (a brain area that controls body states) also signalled to each other less.",
      "rests_on": [
       {
        "label": "F4",
        "ref": "terburg_2013",
        "where": "DISCUSSION",
-       "quote": "Although we did not observe general subjective mood effects, the effects noted here arguably reflect a reduction of responsivity of the threat system related to the anxiolytic properties of S. tortuosum",
+       "quote": "amygdala reactivity to facial fear under low-load conditions was significantly attenuated after Zembrin administration",
        "sha": "354d675da7f1d2e8"
+      },
+      {
+       "label": "F5",
+       "ref": "terburg_2013",
+       "where": "DISCUSSION",
+       "quote": "a decrease in functional connectivity of the amygdala and hypothalamus was observed after Zembrin administration",
+       "sha": "63de7ec1111c5388"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "the checker gave no clear verdict"
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. The plant contains chemicals that act on the brain: a review names mesembrine, mesembrenol and mesembranone as its key psychoactive compounds. In 16 healthy adults given Zembrin, an extract of the plant, the part of the brain that reacts to fearful faces responded less on a brain scan.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "manganyi_2021",
+       "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.3. Anti-Depressant Properties of Sceletium Plants",
+       "quote": "It has been found that compounds such as mesembrine, mesembrenol, and mesembranone are the key players.",
+       "sha": "a2a1a8fb7ba7f860"
+      },
+      {
+       "label": "F4",
+       "ref": "terburg_2013",
+       "where": "DISCUSSION",
+       "quote": "amygdala reactivity to facial fear under low-load conditions was significantly attenuated after Zembrin administration",
+       "sha": "354d675da7f1d2e8"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a number that is not in the paper's words it rests on (16)"
+    },
+    {
+     "part": "but",
+     "text": "This brain-scan result comes from a single study, and it was only marginally significant (P=0.099), just short of the usual cutoff.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "terburg_2013",
+       "where": "RESULTS › EMT",
+       "quote": "a marginally significant interaction effect (F(1,14)=3.13, P=0.099, partial η2=0.18) indicating marginally stronger amygdala activity on the emotion>shape-matching contrast in the Zembrin",
+       "sha": "2b7ae03f91716303"
       }
      ],
      "ok": true
     },
     {
      "part": "how1",
-     "text": "Scientists identified psychoactive compounds in the plant.",
+     "text": "A review reports that the plant's compounds mesembrine, mesembrenol and mesembranone are its key psychoactive ones. In zebrafish larvae, the plant reduced signs of anxiety.",
      "rests_on": [
       {
-       "label": "F1",
+       "label": "F2",
+       "ref": "manganyi_2021",
+       "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.3. Anti-Depressant Properties of Sceletium Plants",
+       "quote": "It has been found that compounds such as mesembrine, mesembrenol, and mesembranone are the key players.",
+       "sha": "a2a1a8fb7ba7f860"
+      },
+      {
+       "label": "F3",
        "ref": "manganyi_2021",
        "where": "5. Biological and Pharmaceutical Properties of Sceletium sp. › 5.4. Anxiolytic Properties of Sceletium Plants",
-       "quote": "The phytochemical profile of S. tortuosum has been isolated and has identified psychoactive compounds.",
-       "sha": "23bc920c7b6a25cf"
+       "quote": "S. tortuosum displayed an anti-anxiety effect in zebrafish larvae.",
+       "sha": "eac5b4c9f6b450a2"
       }
      ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3-flash-preview) did not accept it: The sentence repeats a clause from the first sentence, which the editor's note explicitly warns against (\"Do not repeat a clause of the short answer anywhere\")."
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "In the same study, two brain areas, the amygdala (which senses threat) and the hypothalamus (which controls body states), worked together less on a brain scan after Zembrin.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "terburg_2013",
+       "where": "DISCUSSION",
+       "quote": "a decrease in functional connectivity of the amygdala and hypothalamus was observed after Zembrin administration",
+       "sha": "63de7ec1111c5388"
+      }
+     ],
+     "ok": true
     }
    ]
   }

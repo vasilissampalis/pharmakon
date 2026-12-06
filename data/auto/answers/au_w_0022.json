@@ -15,41 +15,38 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-30",
+  "on": "2026-12-06",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "openrouter:openai/gpt-6-luna",
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "groq:openai/gpt-oss-120b",
    "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "46398122605",
+  "run": "47607650641",
   "read_by": {
-   "gemini-3.5-flash-lite": 4,
-   "gemini-3.1-flash-lite": 3,
-   "gpt-oss-20b": 1
+   "llama-4-scout-17b-16e-instruct": 4,
+   "gemini-3.5-flash-lite": 1
   },
-  "read_seconds": 15,
+  "read_seconds": 14,
   "from": {
    "papers": 2,
    "summaries": 0,
-   "official": 0
+   "official": 2
   },
-  "neurons": 0.0,
-  "seconds": 79
+  "neurons": 613.8,
+  "seconds": 105
  },
  "status": "none",
- "why": "no draft passed: broken at try 3: how2: words that are not person-first (“users”); short: it says “the most addictive”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out; how1: it says “quickly”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (it does not answer the question itself (Sentence 1 lists three drugs as highly addictive but does not identify which single drug is the most addictive, so it does not answer the question. Sentence 2 discusses experimental factors and does not serve as a limitation or doubt about )); but (it is about something else than the short answer (Sentence 1 lists three drugs as highly addictive but does not identify which single drug is the most addictive, so it does not answer the question. Sentence 2 discusses experimental factors and does not serve as a limitation or doubt about )). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "read": "4 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 6 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "rules": "broken at try 3: how2: words that are not person-first (“users”); short: it says “the most addictive”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out; how1: it says “quickly”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
+  "read": "12 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 6 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
+  "rules": "broken at try 3: how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how3: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; but: it says “the most addictive”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.02, but 0.99, how1 0.96, how3 0.99",
+  "check": "not accepted at try 2: a second reader did not accept short (it does not answer the question itself (Sentence 1 lists three drugs as highly addictive but does not identify which single drug is the most addictive, so it does not answer the question. Sentence 2 discusses experimental factors and does not serve as a limitation or doubt about )); but (it is about something else than the short answer (Sentence 1 lists three drugs as highly addictive but does not identify which single drug is the most addictive, so it does not answer the question. Sentence 2 discusses experimental factors and does not serve as a limitation or doubt about )). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
  },
  "sources": [
   {
@@ -82,10 +79,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
+     "verified_on": "2026-12-06",
      "retraction_check": {
       "status": "correction",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-06",
       "note": "Crossref lists a correction; read it with the paper."
      }
     },
@@ -109,117 +106,290 @@
    "design": {
     "passage": 3,
     "where": "Introduction",
-    "quote": "In the present review we use the term addiction or substance dependence in reference to more severe forms of SUD, which are characterized by chronic drug seeking and drug use.",
-    "text": "A review of research on substance use disorder and adolescent neurodevelopment."
+    "quote": "Substance use disorder is characterized by drug craving and loss of control over drug consumption",
+    "text": "research paper on substance use disorder"
    },
    "findings": [
     {
-     "passage": 17,
-     "where": "Etiology of substance abuse and relevance to adolescence",
-     "quote": "Nearly 8000 teenagers initiate substance use each day, but only 5–14% of those who try drugs develop SUD, suggesting early risk factors interact with the sensitive adolescent period to mediate the transition from substance use to dependence.",
-     "text": "Between 5% and 14% of teenagers who try drugs develop substance use disorder.",
+     "passage": 34,
+     "where": "Etiology of substance abuse and relevance to adolescence › Habit formation › Evidence from humans",
+     "quote": "early substance use (<14 years;,,,,) is associated with the highest risk of developing SUD",
+     "text": "people who use substances before age 14 have the highest risk of developing substance use disorder",
      "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 12,
      "where": "Sensitive periods of substance abuse › Evidence for sensitive periods of substance abuse in animals",
-     "quote": "treatment with stimulant drugs during adolescence (post-natal days [P] 28–55) enhanced the rate to acquire cocaine self-administration, and increases the efficacy and motivating influence of cocaine reinforcement",
-     "text": "In rats, treatment with stimulant drugs during adolescence increases the efficacy and motivating influence of cocaine reinforcement.",
+     "quote": "treatment with stimulant drugs during adolescence (post-natal days [P] 28–55) enhanced the rate to acquire cocaine self-administration",
+     "text": "in rats, adolescent exposure to stimulant drugs increases the rate of acquiring cocaine self-administration",
      "id": "F2",
      "second_hand": ""
-    }
-   ],
-   "limits": [
+    },
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "Recommendations for future research include a focus on the juvenile and adolescent periods as well as on sex differences to better understand early risk and identify the most efficacious preventions for SUD.",
-     "text": "Future research is needed to better understand sex differences and early risk factors for substance use disorder.",
-     "id": "L1",
+     "passage": 35,
+     "where": "Etiology of substance abuse and relevance to adolescence › Habit formation › Evidence from humans",
+     "quote": "In drug-dependent humans, drug cues consistently increase BOLD responses in the STR, BLA, VTA, PFC, hippocampus, and NAc",
+     "text": "in drug-dependent humans, drug cues increase brain activity in several regions",
+     "id": "F3",
      "second_hand": ""
     }
    ],
+   "limits": [],
    "tag": "A"
   },
   {
    "read": "full",
    "ref": {
-    "id": "hakami_2026",
+    "id": "crummy_2020",
     "type": "article-journal",
-    "title": "Treating addiction with an addictive drug: The ketamine paradox revisited",
+    "title": "One is not enough: Understanding and modeling polysubstance use",
     "author": [
      {
-      "family": "Hakami",
-      "given": "Alqassem Y."
+      "family": "Crummy",
+      "given": "Elizabeth A."
+     },
+     {
+      "family": "O’Neal",
+      "given": "Timothy J."
+     },
+     {
+      "family": "Baskin",
+      "given": "Britahny M."
+     },
+     {
+      "family": "Ferguson",
+      "given": "Susan M."
      }
     ],
-    "container-title": "Frontiers in Psychiatry",
+    "container-title": "Frontiers in Neuroscience",
     "issued": {
      "date-parts": [
       [
-       2026
+       2020
       ]
      ]
     },
-    "DOI": "10.3389/fpsyt.2026.1866092",
+    "DOI": "10.3389/fnins.2020.00569",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
+     "verified_on": "2026-12-06",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-06"
      }
     },
-    "volume": "17",
-    "number": "1866092",
-    "PMCID": "PMC13391515"
+    "volume": "14",
+    "number": "569",
+    "PMCID": "PMC7309369"
    },
-   "doi": "10.3389/fpsyt.2026.1866092",
-   "pmcid": "PMC13391515",
-   "title": "Treating addiction with an addictive drug: the ketamine paradox revisited",
-   "year": 2026,
-   "journal": "Frontiers in psychiatry",
+   "doi": "10.3389/fnins.2020.00569",
+   "pmcid": "PMC7309369",
+   "title": "One Is Not Enough: Understanding and Modeling Polysubstance Use",
+   "year": 2020,
+   "journal": "Frontiers in neuroscience",
    "kind": "review",
    "people": true,
-   "near": 0.609,
+   "near": 0.568,
    "money": [
-    "The author(s) declared that financial support was not received for this work and/or its publication.",
-    "The author(s) declared that this work was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest."
+    "The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest."
    ],
    "design": null,
    "findings": [
     {
-     "passage": 67,
-     "where": "Abuse risks and safety concerns › Psychological dependence on ketamine: a comparative view of therapeutic vs. recreational use › Patterns in recreational/non−medical use › Strong psychological dependence and compulsive use",
-     "quote": "In a large global survey of past-year ketamine users (n = 4,151), 8.6% met probable dependence criteria using the Severity of Dependence Scale (SDS threshold ≥3).",
-     "text": "In one survey of 4,151 people who use ketamine, 8.6% met criteria for probable dependence.",
-     "id": "F3",
+     "passage": 5,
+     "where": "Public Health Trends in Substance Use",
+     "quote": "Indeed, drug-dependent individuals report an average use of 3.5 substances, including both simultaneous and sequential polydrug use.",
+     "text": "People with substance use disorders use an average of 3.5 substances.",
+     "id": "F4",
      "second_hand": ""
     },
     {
-     "passage": 67,
-     "where": "Abuse risks and safety concerns › Psychological dependence on ketamine: a comparative view of therapeutic vs. recreational use › Patterns in recreational/non−medical use › Strong psychological dependence and compulsive use",
-     "quote": "Heavy recreational users frequently report cravings, high tolerance, and use “until supplies run out,” resembling stimulant-type dependence without clear physical withdrawal.",
-     "text": "People who use ketamine recreationally and heavily report cravings, high tolerance, and use until supplies are gone, which resembles stimulant-type dependence.",
-     "id": "F4",
+     "passage": 6,
+     "where": "Public Health Trends in Substance Use › Psychostimulants",
+     "quote": "Psychostimulants are the second-most widely used class of drugs, with 18 million current cocaine users and 29 million current prescription stimulant users worldwide.",
+     "text": "There are 18 million current cocaine users and 29 million current prescription stimulant users worldwide.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 33,
+     "where": "Neurobiology of Addiction › Mechanisms of Addiction: Acute Drug Effects",
+     "quote": "A unique feature of all potentially addictive drugs is the ability to reinforce the binge/intoxication phase of the addiction cycle via evoked phasic DA release into the NAc, yet the underlying mechanisms vary across drugs.",
+     "text": "All potentially addictive drugs can reinforce the binge/intoxication phase of addiction via evoked phasic DA release into the NAc.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 76,
+     "passage": 45,
      "where": "Conclusion",
-     "quote": "For cannabis and tobacco use disorders, there is a lack of controlled clinical data for ketamine currently",
-     "text": "There is currently a lack of controlled clinical data regarding the use of ketamine for cannabis and tobacco use disorders.",
-     "id": "L2",
+     "quote": "Nevertheless, when designing experiments in clinical or preclinical populations, factors such as time of day of intake, temporal proximity of intake, and environmental preferences for administration must be consideredfor each substance class.",
+     "text": "Factors such as time of day of intake, temporal proximity of intake, and environmental preferences for administration must be considered for each substance class.",
+     "id": "L1",
      "second_hand": ""
     }
    ],
    "tag": "B"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "healthcanada_controlled-illegal-drugs",
+    "type": "webpage",
+    "title": "Controlled and illegal drugs",
+    "author": [
+     {
+      "literal": "Health Canada"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       8,
+       27
+      ]
+     ]
+    },
+    "URL": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs.html",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       6
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-06"
+    },
+    "publisher": "Government of Canada"
+   },
+   "title": "Controlled and illegal drugs",
+   "year": 2025,
+   "kind": "official",
+   "people": true,
+   "near": 0.575,
+   "name": "Health Canada",
+   "short": "Health Canada",
+   "tier": 1,
+   "address": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs.html",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 7,
+     "where": "Services and information / Heroin",
+     "quote": "Highly addictive opioid, many negative mental and physical side effects, painful withdrawal.",
+     "text": "Heroin is highly addictive.",
+     "id": "F7",
+     "second_hand": ""
+    },
+    {
+     "passage": 5,
+     "where": "Services and information / Fentanyl",
+     "quote": "Highly dangerous and potent opioid, high risks of addiction, overdose and death.",
+     "text": "Fentanyl has high risks of addiction.",
+     "id": "F8",
+     "second_hand": ""
+    },
+    {
+     "passage": 10,
+     "where": "Services and information / Methamphetamine",
+     "quote": "Highly addictive, strong stimulant, dangerous to your health, long-lasting effects, can be fatal.",
+     "text": "Methamphetamine is highly addictive.",
+     "id": "F9",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "C"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "cdc_other-drug-use",
+    "type": "webpage",
+    "title": "Drinking Alcohol While Using Other Drugs Can Be Deadly",
+    "author": [
+     {
+      "literal": "Centers for Disease Control and Prevention"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       1,
+       31
+      ]
+     ]
+    },
+    "URL": "https://www.cdc.gov/alcohol/about-alcohol-use/other-drug-use.html",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       6
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-06"
+    }
+   },
+   "title": "Drinking Alcohol While Using Other Drugs Can Be Deadly",
+   "year": 2025,
+   "kind": "official",
+   "people": true,
+   "near": 0.537,
+   "name": "Centers for Disease Control and Prevention",
+   "short": "the US Centers for Disease Control and Prevention",
+   "tier": 1,
+   "address": "https://www.cdc.gov/alcohol/about-alcohol-use/other-drug-use.html",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 3,
+     "where": "Background / Alcohol and other drug use",
+     "quote": "Opioids—commonly used to reduce pain.",
+     "text": "Opioids are commonly used to reduce pain.",
+     "id": "F10",
+     "second_hand": ""
+    },
+    {
+     "passage": 3,
+     "where": "Background / Alcohol and other drug use",
+     "quote": "Benzodiazepines—help treat sleep problems, seizures, and mental health conditions like depression and anxiety.",
+     "text": "Benzodiazepines help treat sleep problems, seizures, and mental health conditions like depression and anxiety.",
+     "id": "F11",
+     "second_hand": ""
+    },
+    {
+     "passage": 7,
+     "where": "Health effects / Fact",
+     "quote": "Drinking alcohol at the same time or within a few hours of using other drugs like opioids or benzodiazepines can cause serious harm.",
+     "text": "Drinking alcohol with opioids or benzodiazepines can cause serious harm.",
+     "id": "F12",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "D"
   }
  ],
  "parts": [],
@@ -281,6 +451,14 @@
    "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (3 source(s) could not be fetched just now, 3 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-30",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: broken at try 3: how2: words that are not person-first (“users”); short: it says “the most addictive”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out; how1: it says “quickly”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -297,35 +475,46 @@
    "read": "full",
    "kind": "review",
    "at": "10.1016/j.dcn.2016.10.004",
-   "kept": 2,
-   "thrown": []
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "5 to 14 percent of people who try drugs develop substance use disorder",
+     "quote": "Nearly 8000 teenagers initiate substance use each day, but only 5–14% of those who try drugs develop SUD",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "findings may be limited to laboratory animals",
+     "quote": "Environment, genetics, and neurobiology can be manipulated in laboratory animals to determine mechanistic contributions to individual responses to drugs of abuse",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "the paper is based on theories and previous work, not direct evidence",
+     "quote": "Building on the work of others, we suggest that early risk for SUD emerges from an immature prefrontal control system, combined with hyper-reactivity of reward salience (,,,,), habit, and stress syste",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "One Is Not Enough: Understanding and Modeling Polysubstance Use",
    "read": "full",
    "kind": "review",
    "at": "10.3389/fnins.2020.00569",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Treating addiction with an addictive drug: the ketamine paradox revisited",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3389/fpsyt.2026.1866092",
-   "kept": 2,
+   "kept": 3,
    "thrown": [
     {
      "kind": "text",
-     "text": "A review of ketamine's potential for treating substance use disorders and its associated risks.",
-     "quote": "This review critically evaluates ketamine’s therapeutic potential for SUDs while examining its neurobiological mechanisms, clinical efficacy, and risk of misuse within a unified risk–benefit framework",
+     "text": "A research paper on polysubstance use and addiction",
+     "quote": "Substance use disorder (SUD) is a chronic, relapsing disease with a highly multifaceted pathology that includes (but is not limited to) sensitivity to drug-associated cues, negative affect, and motiva",
      "why": "the sentence is not carried by its quote and passage"
     },
     {
-     "kind": "limit",
-     "text": "Cannabis use disorder remains an unaddressed indication for ketamine treatment because there are no approved medications for it.",
-     "quote": "the former remains an important unaddressed indication given the absence of any approved pharmacotherapy.",
-     "why": "the sentence is not carried by its quote and passage"
+     "kind": "finding",
+     "text": "An estimated 35 million people worldwide and 19.3 million people in the US have a substance use disorder.",
+     "quote": "An estimated 35 million people world-wide and 19.3 million people in the United States (US) currently meeting diagnostic criteria for a substance use disorder (SUD).",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
   },
@@ -334,31 +523,13 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs.html",
-   "kept": 0,
+   "kept": 3,
    "thrown": [
     {
      "kind": "finding",
      "text": "Cocaine and crack are highly addictive.",
-     "quote": "Cocaine and crack ... Highly addictive, strong stimulant, dangerous to your health, can be fatal.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "finding",
-     "text": "Fentanyl carries high risks of addiction.",
-     "quote": "Fentanyl ... Highly dangerous and potent opioid, high risks of addiction, overdose and death.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "finding",
-     "text": "Heroin is a highly addictive opioid.",
-     "quote": "Heroin ... Highly addictive opioid, many negative mental and physical side effects, painful withdrawal.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "finding",
-     "text": "Methamphetamine is highly addictive.",
-     "quote": "Methamphetamine ... Highly addictive, strong stimulant, dangerous to your health, long-lasting effects, can be fatal.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+     "quote": "Highly addictive, strong stimulant, dangerous to your health, can be fatal.",
+     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   },
@@ -367,114 +538,165 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.cdc.gov/alcohol/about-alcohol-use/other-drug-use.html",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Canadian Drugs and Substances Strategy: Overview",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.canada.ca/en/health-canada/services/substance-use/canadian-drugs-substances-strategy.html",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Mixing alcohol with medicines or drugs",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www2.hse.ie/living-well/alcohol/health/how-alcohol-can-affect-everyday-life/mixing-alcohol-with-medicines-or-drugs/",
-   "kept": 0,
+   "kept": 3,
    "thrown": []
   }
  ],
  "plan": "the planner gave no plan that could be used: the writer chose the items itself",
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how2",
+   "text": "Heroin, fentanyl, and methamphetamine are highly addictive.",
+   "rests_on": [
+    {
+     "label": "F7",
+     "ref": "healthcanada_controlled-illegal-drugs",
+     "where": "Services and information / Heroin",
+     "quote": "Highly addictive opioid, many negative mental and physical side effects, painful withdrawal.",
+     "sha": "a59a00667941facb"
+    },
+    {
+     "label": "F8",
+     "ref": "healthcanada_controlled-illegal-drugs",
+     "where": "Services and information / Fentanyl",
+     "quote": "Highly dangerous and potent opioid, high risks of addiction, overdose and death.",
+     "sha": "3f7cbbf60e76fcac"
+    },
+    {
+     "label": "F9",
+     "ref": "healthcanada_controlled-illegal-drugs",
+     "where": "Services and information / Methamphetamine",
+     "quote": "Highly addictive, strong stimulant, dangerous to your health, long-lasting effects, can be fatal.",
+     "sha": "0093cf2634de5e2a"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  },
+  {
+   "try": 2,
+   "part": "how2",
+   "text": "Heroin, fentanyl, and methamphetamine are highly addictive.",
+   "rests_on": [
+    {
+     "label": "F7",
+     "ref": "healthcanada_controlled-illegal-drugs",
+     "where": "Services and information / Heroin",
+     "quote": "Highly addictive opioid, many negative mental and physical side effects, painful withdrawal.",
+     "sha": "a59a00667941facb"
+    },
+    {
+     "label": "F8",
+     "ref": "healthcanada_controlled-illegal-drugs",
+     "where": "Services and information / Fentanyl",
+     "quote": "Highly dangerous and potent opioid, high risks of addiction, overdose and death.",
+     "sha": "3f7cbbf60e76fcac"
+    },
+    {
+     "label": "F9",
+     "ref": "healthcanada_controlled-illegal-drugs",
+     "where": "Services and information / Methamphetamine",
+     "quote": "Highly addictive, strong stimulant, dangerous to your health, long-lasting effects, can be fatal.",
+     "sha": "0093cf2634de5e2a"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.0247,
+   "but": 0.9859,
+   "how1": 0.9645,
+   "how3": 0.9856
+  },
+  "scores_quotes_alone": {
+   "short": 0.0429,
+   "but": 0.9652,
+   "how1": 0.8654,
+   "how3": 0.9677
+  }
+ },
  "tries": [
   {
    "try": 1,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "It is not known which drug is the most addictive. Research shows different risks for different drugs and people.",
+     "text": "Heroin, fentanyl, and methamphetamine are highly addictive.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "jordan_2017",
-       "where": "Etiology of substance abuse and relevance to adolescence",
-       "quote": "Nearly 8000 teenagers initiate substance use each day, but only 5–14% of those who try drugs develop SUD, suggesting early risk factors interact with the sensitive adolescent period to mediate the transition from substance use to dependence.",
-       "sha": "552b99ba9222df78"
+       "label": "F7",
+       "ref": "healthcanada_controlled-illegal-drugs",
+       "where": "Services and information / Heroin",
+       "quote": "Highly addictive opioid, many negative mental and physical side effects, painful withdrawal.",
+       "sha": "a59a00667941facb"
       },
       {
-       "label": "F3",
-       "ref": "hakami_2026",
-       "where": "Abuse risks and safety concerns › Psychological dependence on ketamine: a comparative view of therapeutic vs. recreational use › Patterns in recreational/non−medical use › Strong psychological dependence and compulsive use",
-       "quote": "In a large global survey of past-year ketamine users (n = 4,151), 8.6% met probable dependence criteria using the Severity of Dependence Scale (SDS threshold ≥3).",
-       "sha": "2a42be3512ff97a9"
+       "label": "F8",
+       "ref": "healthcanada_controlled-illegal-drugs",
+       "where": "Services and information / Fentanyl",
+       "quote": "Highly dangerous and potent opioid, high risks of addiction, overdose and death.",
+       "sha": "3f7cbbf60e76fcac"
+      },
+      {
+       "label": "F9",
+       "ref": "healthcanada_controlled-illegal-drugs",
+       "where": "Services and information / Methamphetamine",
+       "quote": "Highly addictive, strong stimulant, dangerous to your health, long-lasting effects, can be fatal.",
+       "sha": "0093cf2634de5e2a"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says “the most addictive”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
+     "by": "the second reader",
+     "said": "it does not answer the question itself"
     },
     {
      "part": "but",
-     "text": "The sources do not compare addiction rates across different drugs to rank them.",
+     "text": "Factors like time of day and environment must be considered.",
      "rests_on": [
       {
        "label": "L1",
-       "ref": "jordan_2017",
-       "where": "Abstract",
-       "quote": "Recommendations for future research include a focus on the juvenile and adolescent periods as well as on sex differences to better understand early risk and identify the most efficacious preventions for SUD.",
-       "sha": "7aa4dc2f839292cb"
-      },
-      {
-       "label": "L2",
-       "ref": "hakami_2026",
+       "ref": "crummy_2020",
        "where": "Conclusion",
-       "quote": "For cannabis and tobacco use disorders, there is a lack of controlled clinical data for ketamine currently",
-       "sha": "63da7b22ab1f314a"
+       "quote": "Nevertheless, when designing experiments in clinical or preclinical populations, factors such as time of day of intake, temporal proximity of intake, and environmental preferences for administration must be consideredfor each substance class.",
+       "sha": "7867b0616543a568"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer"
     },
     {
      "part": "how1",
-     "text": "Between 5% and 14% of teenagers who try drugs develop substance use disorder.",
+     "text": "In drug-dependent humans, drug cues increase brain activity.",
      "rests_on": [
       {
-       "label": "F1",
+       "label": "F3",
        "ref": "jordan_2017",
-       "where": "Etiology of substance abuse and relevance to adolescence",
-       "quote": "Nearly 8000 teenagers initiate substance use each day, but only 5–14% of those who try drugs develop SUD, suggesting early risk factors interact with the sensitive adolescent period to mediate the transition from substance use to dependence.",
-       "sha": "552b99ba9222df78"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "In rats, stimulant drugs during adolescence increased the motivating power of cocaine.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "jordan_2017",
-       "where": "Sensitive periods of substance abuse › Evidence for sensitive periods of substance abuse in animals",
-       "quote": "treatment with stimulant drugs during adolescence (post-natal days [P] 28–55) enhanced the rate to acquire cocaine self-administration, and increases the efficacy and motivating influence of cocaine reinforcement",
-       "sha": "e080bd073bba3942"
+       "where": "Etiology of substance abuse and relevance to adolescence › Habit formation › Evidence from humans",
+       "quote": "In drug-dependent humans, drug cues consistently increase BOLD responses in the STR, BLA, VTA, PFC, hippocampus, and NAc",
+       "sha": "26a9d347ddac7abc"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "In a survey of 4,151 people who use ketamine, 8.6% met criteria for probable dependence.",
+     "text": "People with substance use disorders use an average of 3.5 substances.",
      "rests_on": [
       {
-       "label": "F3",
-       "ref": "hakami_2026",
-       "where": "Abuse risks and safety concerns › Psychological dependence on ketamine: a comparative view of therapeutic vs. recreational use › Patterns in recreational/non−medical use › Strong psychological dependence and compulsive use",
-       "quote": "In a large global survey of past-year ketamine users (n = 4,151), 8.6% met probable dependence criteria using the Severity of Dependence Scale (SDS threshold ≥3).",
-       "sha": "2a42be3512ff97a9"
+       "label": "F4",
+       "ref": "crummy_2020",
+       "where": "Public Health Trends in Substance Use",
+       "quote": "Indeed, drug-dependent individuals report an average use of 3.5 substances, including both simultaneous and sequential polydrug use.",
+       "sha": "d7df742519d40f43"
       }
      ],
      "ok": true
@@ -483,78 +705,78 @@
   },
   {
    "try": 2,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "It is not known which drug is the most addictive. Between 5% and 14% of teenagers who try drugs develop substance use disorder.",
+     "text": "Heroin, fentanyl, and methamphetamine are highly addictive.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "jordan_2017",
-       "where": "Etiology of substance abuse and relevance to adolescence",
-       "quote": "Nearly 8000 teenagers initiate substance use each day, but only 5–14% of those who try drugs develop SUD, suggesting early risk factors interact with the sensitive adolescent period to mediate the transition from substance use to dependence.",
-       "sha": "552b99ba9222df78"
+       "label": "F7",
+       "ref": "healthcanada_controlled-illegal-drugs",
+       "where": "Services and information / Heroin",
+       "quote": "Highly addictive opioid, many negative mental and physical side effects, painful withdrawal.",
+       "sha": "a59a00667941facb"
+      },
+      {
+       "label": "F8",
+       "ref": "healthcanada_controlled-illegal-drugs",
+       "where": "Services and information / Fentanyl",
+       "quote": "Highly dangerous and potent opioid, high risks of addiction, overdose and death.",
+       "sha": "3f7cbbf60e76fcac"
+      },
+      {
+       "label": "F9",
+       "ref": "healthcanada_controlled-illegal-drugs",
+       "where": "Services and information / Methamphetamine",
+       "quote": "Highly addictive, strong stimulant, dangerous to your health, long-lasting effects, can be fatal.",
+       "sha": "0093cf2634de5e2a"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says “the most addictive”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
+     "by": "the second reader",
+     "said": "it does not answer the question itself (Sentence 1 lists three drugs as highly addictive but does not identify which single drug is the most addictive, so it does not answer the question. Sentence 2 discusses experimental factors and does not serve as a limitation or doubt about )"
     },
     {
      "part": "but",
-     "text": "The sources do not compare addiction rates across different drugs to rank them.",
+     "text": "Factors like time of day and environment must be considered for each substance.",
      "rests_on": [
       {
        "label": "L1",
-       "ref": "jordan_2017",
-       "where": "Abstract",
-       "quote": "Recommendations for future research include a focus on the juvenile and adolescent periods as well as on sex differences to better understand early risk and identify the most efficacious preventions for SUD.",
-       "sha": "7aa4dc2f839292cb"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Between 5% and 14% of teenagers who try drugs develop substance use disorder.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "jordan_2017",
-       "where": "Etiology of substance abuse and relevance to adolescence",
-       "quote": "Nearly 8000 teenagers initiate substance use each day, but only 5–14% of those who try drugs develop SUD, suggesting early risk factors interact with the sensitive adolescent period to mediate the transition from substance use to dependence.",
-       "sha": "552b99ba9222df78"
+       "ref": "crummy_2020",
+       "where": "Conclusion",
+       "quote": "Nevertheless, when designing experiments in clinical or preclinical populations, factors such as time of day of intake, temporal proximity of intake, and environmental preferences for administration must be consideredfor each substance class.",
+       "sha": "7867b0616543a568"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 13 words of the short answer (“between 5 and 14 of teenagers who try drugs”): each line of How adds something the sho"
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (Sentence 1 lists three drugs as highly addictive but does not identify which single drug is the most addictive, so it does not answer the question. Sentence 2 discusses experimental factors and does not serve as a limitation or doubt about )"
     },
     {
-     "part": "how2",
-     "text": "In rats, stimulant drugs during adolescence increased the motivating influence of cocaine.",
+     "part": "how1",
+     "text": "In drug-dependent humans, drug cues increase brain activity.",
      "rests_on": [
       {
-       "label": "F2",
+       "label": "F3",
        "ref": "jordan_2017",
-       "where": "Sensitive periods of substance abuse › Evidence for sensitive periods of substance abuse in animals",
-       "quote": "treatment with stimulant drugs during adolescence (post-natal days [P] 28–55) enhanced the rate to acquire cocaine self-administration, and increases the efficacy and motivating influence of cocaine reinforcement",
-       "sha": "e080bd073bba3942"
+       "where": "Etiology of substance abuse and relevance to adolescence › Habit formation › Evidence from humans",
+       "quote": "In drug-dependent humans, drug cues consistently increase BOLD responses in the STR, BLA, VTA, PFC, hippocampus, and NAc",
+       "sha": "26a9d347ddac7abc"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "In a survey of 4,151 people who use ketamine, 8.6% met criteria for probable dependence.",
+     "text": "All potentially addictive drugs can reinforce addiction via phasic DA release.",
      "rests_on": [
       {
-       "label": "F3",
-       "ref": "hakami_2026",
-       "where": "Abuse risks and safety concerns › Psychological dependence on ketamine: a comparative view of therapeutic vs. recreational use › Patterns in recreational/non−medical use › Strong psychological dependence and compulsive use",
-       "quote": "In a large global survey of past-year ketamine users (n = 4,151), 8.6% met probable dependence criteria using the Severity of Dependence Scale (SDS threshold ≥3).",
-       "sha": "2a42be3512ff97a9"
+       "label": "F6",
+       "ref": "crummy_2020",
+       "where": "Neurobiology of Addiction › Mechanisms of Addiction: Acute Drug Effects",
+       "quote": "A unique feature of all potentially addictive drugs is the ability to reinforce the binge/intoxication phase of the addiction cycle via evoked phasic DA release into the NAc, yet the underlying mechanisms vary across drugs.",
+       "sha": "fcefcf6020e0928e"
       }
      ],
      "ok": true
@@ -567,14 +789,56 @@
    "parts": [
     {
      "part": "short",
-     "text": "No single drug is proven the most addictive. In one survey, 8.6% of people who use ketamine met criteria for probable dependence.",
+     "text": "Heroin, fentanyl, and methamphetamine are highly addictive.",
      "rests_on": [
       {
-       "label": "F3",
-       "ref": "hakami_2026",
-       "where": "Abuse risks and safety concerns › Psychological dependence on ketamine: a comparative view of therapeutic vs. recreational use › Patterns in recreational/non−medical use › Strong psychological dependence and compulsive use",
-       "quote": "In a large global survey of past-year ketamine users (n = 4,151), 8.6% met probable dependence criteria using the Severity of Dependence Scale (SDS threshold ≥3).",
-       "sha": "2a42be3512ff97a9"
+       "label": "F7",
+       "ref": "healthcanada_controlled-illegal-drugs",
+       "where": "Services and information / Heroin",
+       "quote": "Highly addictive opioid, many negative mental and physical side effects, painful withdrawal.",
+       "sha": "a59a00667941facb"
+      },
+      {
+       "label": "F8",
+       "ref": "healthcanada_controlled-illegal-drugs",
+       "where": "Services and information / Fentanyl",
+       "quote": "Highly dangerous and potent opioid, high risks of addiction, overdose and death.",
+       "sha": "3f7cbbf60e76fcac"
+      },
+      {
+       "label": "F9",
+       "ref": "healthcanada_controlled-illegal-drugs",
+       "where": "Services and information / Methamphetamine",
+       "quote": "Highly addictive, strong stimulant, dangerous to your health, long-lasting effects, can be fatal.",
+       "sha": "0093cf2634de5e2a"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "No comparison shows which is the most addictive.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "healthcanada_controlled-illegal-drugs",
+       "where": "Services and information / Heroin",
+       "quote": "Highly addictive opioid, many negative mental and physical side effects, painful withdrawal.",
+       "sha": "a59a00667941facb"
+      },
+      {
+       "label": "F8",
+       "ref": "healthcanada_controlled-illegal-drugs",
+       "where": "Services and information / Fentanyl",
+       "quote": "Highly dangerous and potent opioid, high risks of addiction, overdose and death.",
+       "sha": "3f7cbbf60e76fcac"
+      },
+      {
+       "label": "F9",
+       "ref": "healthcanada_controlled-illegal-drugs",
+       "where": "Services and information / Methamphetamine",
+       "quote": "Highly addictive, strong stimulant, dangerous to your health, long-lasting effects, can be fatal.",
+       "sha": "0093cf2634de5e2a"
       }
      ],
      "ok": false,
@@ -582,50 +846,50 @@
      "said": "a rule: it says “the most addictive”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
     },
     {
-     "part": "but",
-     "text": "The sources do not compare addiction rates across different drugs, so they cannot rank which is most addictive.",
+     "part": "how1",
+     "text": "Heroin is highly addictive.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "jordan_2017",
-       "where": "Abstract",
-       "quote": "Recommendations for future research include a focus on the juvenile and adolescent periods as well as on sex differences to better understand early risk and identify the most efficacious preventions for SUD.",
-       "sha": "7aa4dc2f839292cb"
+       "label": "F7",
+       "ref": "healthcanada_controlled-illegal-drugs",
+       "where": "Services and information / Heroin",
+       "quote": "Highly addictive opioid, many negative mental and physical side effects, painful withdrawal.",
+       "sha": "a59a00667941facb"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+    },
+    {
+     "part": "how2",
+     "text": "Fentanyl has high risks of addiction.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "healthcanada_controlled-illegal-drugs",
+       "where": "Services and information / Fentanyl",
+       "quote": "Highly dangerous and potent opioid, high risks of addiction, overdose and death.",
+       "sha": "3f7cbbf60e76fcac"
       }
      ],
      "ok": true
     },
     {
-     "part": "how1",
-     "text": "In rats, stimulant drugs during adolescence increased how quickly they learned to self-administer cocaine.",
+     "part": "how3",
+     "text": "Methamphetamine is highly addictive.",
      "rests_on": [
       {
-       "label": "F2",
-       "ref": "jordan_2017",
-       "where": "Sensitive periods of substance abuse › Evidence for sensitive periods of substance abuse in animals",
-       "quote": "treatment with stimulant drugs during adolescence (post-natal days [P] 28–55) enhanced the rate to acquire cocaine self-administration, and increases the efficacy and motivating influence of cocaine reinforcement",
-       "sha": "e080bd073bba3942"
+       "label": "F9",
+       "ref": "healthcanada_controlled-illegal-drugs",
+       "where": "Services and information / Methamphetamine",
+       "quote": "Highly addictive, strong stimulant, dangerous to your health, long-lasting effects, can be fatal.",
+       "sha": "0093cf2634de5e2a"
       }
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: it says “quickly”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
-    },
-    {
-     "part": "how2",
-     "text": "Heavy recreational ketamine users report cravings and high tolerance, resembling stimulant-type dependence.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "hakami_2026",
-       "where": "Abuse risks and safety concerns › Psychological dependence on ketamine: a comparative view of therapeutic vs. recreational use › Patterns in recreational/non−medical use › Strong psychological dependence and compulsive use",
-       "quote": "Heavy recreational users frequently report cravings, high tolerance, and use “until supplies run out,” resembling stimulant-type dependence without clear physical withdrawal.",
-       "sha": "2a42be3512ff97a9"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“users”)"
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
     }
    ]
   }
