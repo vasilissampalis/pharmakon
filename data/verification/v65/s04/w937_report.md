@@ -19,3 +19,8 @@ None.
 
 ## For the editor
 `cl_gen_arrests_race` is rated up one level for a large effect and down one for indirectness. The checker may question the upgrade.
+
+## Fix pass (checker 939)
+- I followed all 7 corrections and 3 fixed lines through my answers. In cl_gen_arrests_race, the statement, plain text, grade reasoning and `but` no longer say the Seattle team blamed implicit bias. They now give that team's own finding: the practices are hard to explain in race-neutral terms (anchor 8 as corrected). Only Mitchell & Caudy are said to judge the gap consistent with bias. The plain text now says "largest group of sellers", "serious drugs" and "suggest that is not the main reason". The general myth-or-fact card says "serious drugs".
+- I dropped two facts rather than restoring them: Beckett's animus vs implicit bias view (p. 130), and Ray's "no conflicts of interest". No anchors were restored. The two slim cards still record these facts with their page (sc_beckett_2006 "claimed"; sc_ray_2023 conflicts, now marked as outside the checker's packet).
+- On fentanyl-and-analogues, one of the two myth-or-fact cards was removed, so I added a new one (false: "overdoses fell at some distances or times after police seized opioids"). It rests on how point 4 and the statement. It is new and not yet checked.
