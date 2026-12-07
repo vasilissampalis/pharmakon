@@ -17,38 +17,41 @@
   "cannabis"
  ],
  "made": {
-  "on": "2026-11-30",
+  "on": "2026-12-07",
   "models": {
-   "reader": "groq:openai/gpt-oss-20b",
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
    "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "checker": "openrouter:openai/gpt-6-luna",
+   "checker": "groq:openai/gpt-oss-120b",
    "planner": "groq:openai/gpt-oss-120b",
    "team": "team B",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "reader_3": "openrouter:openai/gpt-oss-120b"
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "46402374162",
+  "run": "47735165828",
   "read_by": {
-   "gemini-3.1-flash-lite": 4,
-   "gemini-3.5-flash-lite": 4,
-   "gpt-oss-20b": 2
+   "gemini-3.5-flash-lite": 5,
+   "gemini-3.1-flash-lite": 3,
+   "llama-4-scout-17b-16e-instruct": 1
   },
-  "read_seconds": 61,
+  "read_seconds": 32,
   "from": {
    "papers": 2,
    "summaries": 0,
-   "official": 1
+   "official": 2
   },
-  "neurons": 411.1,
-  "seconds": 132
+  "neurons": 664.1,
+  "seconds": 280
  },
- "status": "none",
- "why": "the second reader did not accept the answer",
+ "status": "published",
+ "why": "passed every gate",
  "gates": {
-  "read": "6 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 6 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.46, but 0.63, how1 0.15, how2 0.16, how3 0.94",
-  "check": "short: NOT accepted: The passages say low doses of cannabis are anxiolytic, and that a low THC dose reduced subjective stress; they do not state that low doses of THC reduce anxiety.; but: NOT accepted: The passage says that more researchers have attempted to study cannabis in the past 5–10 years, not that the number of studies has increased only during that period.; how1: NOT accepted: The passage ties the increased risk from high-dose dronabinol to abuse or misuse; the sentence leaves out that condition.; how2: accepted; how3: accepted"
+  "read": "9 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “THC, the main part of cannabis, can cause anxiety, panic or paranoia, especially in high doses or in people who are inexperienced. Low doses can reduce anxiety, but high doses can increase it.”: The passages say low doses of cannabis are anxiolytic, and that a low THC dose reduced ",
+  "rules": "2 How-do-we-know line(s) left out for a rule (how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how3: a word a 14-year-old would not know (“anxiolytic”): say it in everyday words, or explain it in brackets right after it)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.68, but 0.98, how2 0.20, how4 0.99",
+  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b); it also found that the short answer answers the question and that the But is about that answer",
+  "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
   {
@@ -93,10 +96,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
+     "verified_on": "2026-12-07",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-07"
      }
     },
     "volume": "7",
@@ -117,26 +120,34 @@
     "Grant money for the study was provided by the Center for Medical Cannabis Research at the University of California, San Diego (UCSD)."
    ],
    "design": {
-    "passage": 1,
+    "passage": 2,
     "where": "Abstract",
-    "quote": "Cannabis has been reported to have both anxiogenic and anxiolytic effects. Habitual cannabis use has been associated with anxiety disorders (AD).",
-    "text": "Systematic review of literature on cannabis use and anxiety disorders"
+    "quote": "Critical systematic review of published literature examining the relationship of CU/CUD to AD or state-anxiety, including case reports, literature reviews, observational studies, and preclinical and clinical studies.",
+    "text": "Critical systematic review of published literature examining the relationship of cannabis use to anxiety disorders or state-anxiety"
    },
    "findings": [
     {
-     "passage": 13,
-     "where": "Results › Causality",
-     "quote": "several studies reporting the acute anxiogenic effects of cannabis.",
-     "text": "In several studies, people who use cannabis experienced acute anxiety symptoms after use.",
+     "passage": 19,
+     "where": "Discussion",
+     "quote": "It’s important to note that cannabis has a dose-dependent relationship on anxiety; that is, low doses are anxiolytic and high doses are anxiogenic.",
+     "text": "Cannabis has a dose-dependent relationship on anxiety, where low doses are anxiolytic and high doses are anxiogenic.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 19,
-     "where": "Discussion",
-     "quote": "cannabis has a dose-dependent relationship on anxiety; that is, low doses are anxiolytic and high doses are anxiogenic.",
-     "text": "In one survey, low doses of cannabis were reported to reduce anxiety while high doses were reported to increase anxiety.",
+     "passage": 13,
+     "where": "Results › Causality",
+     "quote": "This directional interpretation is consistent with several studies reporting the acute anxiogenic effects of cannabis.",
+     "text": "Several studies report the acute anxiogenic effects of cannabis.",
      "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Cannabis has been reported to have both anxiogenic and anxiolytic effects.",
+     "text": "Cannabis has been reported to have both anxiogenic and anxiolytic effects.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
@@ -144,8 +155,8 @@
     {
      "passage": 19,
      "where": "Discussion",
-     "quote": "there are limited studies of cannabis on anxiety, and only recently (i.e., in the past 5–10 years) have more researchers attempts to study cannabis given the complex medicolegal environment surrounding the drug.",
-     "text": "The paper notes that studies on cannabis and anxiety are limited and have only increased in the past 5–10 years due to legal complexities.",
+     "quote": "First, there are limited studies of cannabis on anxiety, and only recently (i.e., in the past 5–10 years) have more researchers attempts to study cannabis given the complex medicolegal environment surrounding the drug.",
+     "text": "There are limited studies of cannabis on anxiety, and more researchers have only recently attempted to study cannabis given the complex medicolegal environment surrounding the drug.",
      "id": "L1",
      "second_hand": ""
     }
@@ -194,10 +205,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
+     "verified_on": "2026-12-07",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-07"
      }
     },
     "volume": "23",
@@ -228,29 +239,109 @@
      "passage": 11,
      "where": "1. Introduction",
      "quote": "THC is the primary intoxicating component of cannabis and is known to be anxiogenic and produce related symptoms (e.g., panic or paranoia) at higher doses or in people who were inexperienced with cannabis use.",
-     "text": "THC is the main intoxicating part of cannabis and is known to cause anxiety and symptoms like panic or paranoia in people who are inexperienced or take higher doses.",
-     "id": "F3",
+     "text": "THC is the main intoxicating part of cannabis and is known to cause anxiety, panic, or paranoia at higher doses or in people who are inexperienced with cannabis use.",
+     "id": "F4",
      "second_hand": "(the paper's introduction, where it tells what is known from earlier work)"
     },
     {
      "passage": 11,
      "where": "1. Introduction",
      "quote": "recent work by our lab found that in a naturalistic, at-home use setting where participants self-selected their desired dose, acute cannabis use containing THC was associated with significant elevations in paranoia.",
-     "text": "In a naturalistic, at-home setting, using cannabis containing THC was linked to significant increases in paranoia.",
-     "id": "F4",
+     "text": "In a naturalistic, at-home setting where people chose their own dose, acute use of cannabis containing THC was linked to significant increases in paranoia.",
+     "id": "F5",
      "second_hand": ""
     },
     {
      "passage": 14,
      "where": "1. Introduction",
-     "quote": "The delayed onset of edibles also increases the risk of overconsumption, as people who use it may ingest additional doses before the initial effects emerge, leading to more visits to medical professionals.",
-     "text": "The delayed onset of edible cannabis increases the risk of overconsumption, which can lead to more visits to medical professionals.",
-     "id": "F5",
-     "second_hand": "(the paper's introduction, where it tells what is known from earlier work)"
+     "quote": "One study found that edible or oral cannabis was associated with more frequent negative effects (i.e., feeling lazy, drowsy, or out of control).",
+     "text": "One study found that edible or oral cannabis was linked to more frequent negative effects, such as feeling lazy, drowsy, or out of control.",
+     "id": "F6",
+     "second_hand": "One study found that edible or oral cannabis was associated with more frequent negative effects (i."
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 13,
+     "where": "1. Introduction",
+     "quote": "However, not all data support CBD countering the anxiogenic properties of THC.",
+     "text": "Not all data support the idea that CBD counters the anxiety-causing properties of THC.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
    "tag": "B"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "healthcanada_about",
+    "type": "webpage",
+    "title": "About cannabis",
+    "author": [
+     {
+      "literal": "Health Canada"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2023,
+       11,
+       6
+      ]
+     ]
+    },
+    "URL": "https://www.canada.ca/en/health-canada/services/drugs-medication/cannabis/about.html",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       7
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-07"
+    },
+    "publisher": "Government of Canada"
+   },
+   "title": "About cannabis",
+   "year": 2023,
+   "kind": "official",
+   "people": true,
+   "near": 0.557,
+   "name": "Health Canada",
+   "short": "Health Canada",
+   "tier": 1,
+   "address": "https://www.canada.ca/en/health-canada/services/drugs-medication/cannabis/about.html",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 4,
+     "where": "Cannabis and its components / Chemical substances in cannabis / THC",
+     "quote": "Harmful effects may be greater when the strength of THC is higher.",
+     "text": "Harmful effects from cannabis, which could include anxiety, panic, or paranoia, may be greater when the strength of THC is higher.",
+     "id": "F7",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 5,
+     "where": "Cannabis and its components / Other intoxicating cannabinoids",
+     "quote": "While less researched and understood, the risks from consuming these other intoxicating cannabinoids are probably similar to the risks from consuming delta-9-THC. However, not all intoxicating cannabinoids may cause the same level or type of effects.",
+     "text": "The risks from consuming other intoxicating cannabinoids are not as well researched as those of delta-9-THC, and their effects may vary.",
+     "id": "L3",
+     "second_hand": ""
+    }
+   ],
+   "tag": "C"
   },
   {
    "read": "page",
@@ -277,15 +368,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       30
+       12,
+       7
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-30"
+     "verified_on": "2026-12-07"
     },
     "publisher": "DailyMed",
     "genre": "Drug label"
@@ -306,19 +397,118 @@
     {
      "passage": 16,
      "where": "Drug abuse and dependence",
-     "quote": "Ingestion of high doses of dronabinol increases the risk of psychiatric adverse reactions if abused or misused, while continued administration can lead to addiction. Psychiatric adverse reactions may include psychosis, hallucinations, depersonalization, mood alteration, and paranoia.",
-     "text": "Ingesting high doses of dronabinol increases the risk of psychiatric adverse reactions like paranoia, psychosis, hallucinations, depersonalization, and mood alteration if it is abused or misused.",
-     "id": "F6",
+     "quote": "Ingestion of high doses of dronabinol increases the risk of psychiatric adverse reactions if abused or misused, while continued administration can lead to addiction.",
+     "text": "Ingestion of high doses increases the risk of psychiatric adverse reactions if abused or misused.",
+     "id": "F8",
+     "second_hand": ""
+    },
+    {
+     "passage": 16,
+     "where": "Drug abuse and dependence",
+     "quote": "Psychiatric adverse reactions may include psychosis, hallucinations, depersonalization, mood alteration, and paranoia.",
+     "text": "Psychiatric adverse reactions may include paranoia, psychosis, hallucinations, depersonalization, and mood alteration.",
+     "id": "F9",
      "second_hand": ""
     }
    ],
    "limits": [],
-   "tag": "C"
+   "tag": "D"
   }
  ],
- "parts": [],
+ "parts": [
+  {
+   "part": "short",
+   "text": "Sometimes, cannabis causes anxiety, panic or paranoia, especially in high doses or in people who are inexperienced. Harmful effects, including anxiety, may be greater with higher THC strength.",
+   "uses": [
+    "F5",
+    "F1",
+    "F7"
+   ],
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "rosa_2026",
+     "where": "1. Introduction",
+     "quote": "recent work by our lab found that in a naturalistic, at-home use setting where participants self-selected their desired dose, acute cannabis use containing THC was associated with significant elevations in paranoia.",
+     "sha": "4df285193ea9e757"
+    },
+    {
+     "label": "F1",
+     "ref": "beletsky_2024",
+     "where": "Discussion",
+     "quote": "It’s important to note that cannabis has a dose-dependent relationship on anxiety; that is, low doses are anxiolytic and high doses are anxiogenic.",
+     "sha": "3f837d57b482fb11"
+    },
+    {
+     "label": "F7",
+     "ref": "healthcanada_about",
+     "where": "Cannabis and its components / Chemical substances in cannabis / THC",
+     "quote": "Harmful effects may be greater when the strength of THC is higher.",
+     "sha": "05a5cd2d4e534d91"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "There are limited studies on cannabis and anxiety, and more researchers have only recently attempted to study it.",
+   "uses": [
+    "L1"
+   ],
+   "rests_on": [
+    {
+     "label": "L1",
+     "ref": "beletsky_2024",
+     "where": "Discussion",
+     "quote": "First, there are limited studies of cannabis on anxiety, and only recently (i.e., in the past 5–10 years) have more researchers attempts to study cannabis given the complex medicolegal environment surrounding the drug.",
+     "sha": "3f837d57b482fb11"
+    }
+   ]
+  },
+  {
+   "part": "how2",
+   "text": "Ingestion of high doses of a THC-based medicine increases the risk of psychiatric adverse reactions.",
+   "uses": [
+    "F8"
+   ],
+   "rests_on": [
+    {
+     "label": "F8",
+     "ref": "label_dronabinol",
+     "where": "Drug abuse and dependence",
+     "quote": "Ingestion of high doses of dronabinol increases the risk of psychiatric adverse reactions if abused or misused, while continued administration can lead to addiction.",
+     "sha": "7eaa457811b9dd3f"
+    }
+   ]
+  },
+  {
+   "part": "how4",
+   "text": "Acute use of cannabis containing THC was linked to significant increases in paranoia in a naturalistic, at-home setting.",
+   "uses": [
+    "F5",
+    "F4"
+   ],
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "rosa_2026",
+     "where": "1. Introduction",
+     "quote": "recent work by our lab found that in a naturalistic, at-home use setting where participants self-selected their desired dose, acute cannabis use containing THC was associated with significant elevations in paranoia.",
+     "sha": "4df285193ea9e757"
+    },
+    {
+     "label": "F4",
+     "ref": "rosa_2026",
+     "where": "1. Introduction",
+     "quote": "THC is the primary intoxicating component of cannabis and is known to be anxiogenic and produce related symptoms (e.g., panic or paranoia) at higher doses or in people who were inexperienced with cannabis use.",
+     "sha": "4df285193ea9e757"
+    }
+   ],
+   "quote": "acute cannabis use containing THC was associated with significant elevations in paranoia",
+   "quote_ref": "rosa_2026"
+  }
+ ],
  "complete": false,
- "missing": "individual susceptibility and role of other cannabinoids",
+ "missing": "a paper that stands nearer the question could not be read",
  "wanted": [
   {
    "doi": "10.1016/j.neubiorev.2025.106269",
@@ -383,6 +573,14 @@
    "why": "no draft passed: not accepted at try 2: a second reader did not accept short (It repeats the rejected framing by attributing anxiety, panic, and paranoia to cannabis itself rather than plainly to THC. The passages report near-panic anxiety in a THC study, but do not support the broad claim that cannabis causes parano); but (it is about something else than the short answer (Sentence 1 describes effects but does not explain why they happen. Sentence 2 concerns the effect of CBD reducing THC’s anxiogenic effects, not the claims in sentence 1.)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-30",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -391,27 +589,8 @@
    "read": "full",
    "kind": "review",
    "at": "10.1159/000534855",
-   "kept": 2,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "In one meta-analysis, people who use cannabis had a higher odds of anxiety (OR = 1.24) and people with cannabis use disorder had an even higher odds (OR = 1.68).",
-     "quote": "a meta-analysis has reported a positive association between anxiety and CU (OR = 1.24, 95% CI: 1.06–1.45, p = 0.006; N = 15 studies) and a stronger positive association between anxiety and CUD (OR = 1",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "finding",
-     "text": "In one laboratory study, people who use CBD experienced reduced anxiety induced by THC and by experimental stressors.",
-     "quote": "CBD has been shown to reduce THC-induced anxiety and experimentally induced anxiety, most likely due to agonist activity at the 5HT1A receptor.",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "The paper states that heterogeneity in anxiety measures across studies limits the ability to draw firm conclusions.",
-     "quote": "Another important limitation associated with this first point is heterogeneity in the data.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "kept": 3,
+   "thrown": []
   },
   {
    "title": "Therapeutically Motivated Cannabis Use for Anxiety: Daily and Longitudinal Reductions Vary Between Flower and Edible Products",
@@ -421,21 +600,9 @@
    "kept": 3,
    "thrown": [
     {
-     "kind": "finding",
-     "text": "In a study, a 12.5 mg dose of THC increased anxiety and was linked to a more negative mood.",
-     "quote": "a slightly higher 12.5 mg dose actually increased anxiety and was associated with a more negative mood throughout the test.",
-     "why": "it holds an amount or a time between uses"
-    },
-    {
      "kind": "limit",
      "text": "The interaction between using THC and CBD at the same time is not well understood.",
      "quote": "Within the complexity of the individual impact of THC or CBD on anxiety, the interaction between their concurrent use is not well understood.",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "The passages do not provide a complete statement regarding the limitations of direct clinical comparisons.",
-     "quote": "Although direct clinical comparison",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -461,8 +628,21 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.canada.ca/en/health-canada/services/drugs-medication/cannabis/about.html",
-   "kept": 0,
-   "thrown": []
+   "kept": 1,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "CBD may block or lower some of the effects of THC on the mind, which could potentially include anxiety, panic, or paranoia caused by THC.",
+     "quote": "There is some evidence that CBD may block or lower some of the effects of THC on the mind.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The effect of CBD on THC's effects on the mind is not fully understood and may depend on the ratio of CBD to THC.",
+     "quote": "There is some evidence that CBD may block or lower some of the effects of THC on the mind. This may occur when the amount of CBD in the cannabis is the same or higher than the amount of THC.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "About Cannabis",
@@ -486,71 +666,164 @@
    "kind": "official",
    "at": "https://www.nhs.uk/medicines/medical-cannabis/",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Depending on the type of medical cannabis taken, it is possible to develop side effects such as a behavioural or mood change and hallucinations.",
+     "quote": "Depending on the type of medical cannabis you take, it's possible to develop side effects such as: ... a behavioural or mood change; ... hallucinations",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "Dronabinol",
    "read": "page",
    "kind": "official",
    "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fd8c5d57-0173-4f62-8ff0-d8147986a976",
-   "kept": 1,
-   "thrown": []
-  },
-  {
-   "title": "Cannabis",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.canada.ca/en/health-canada/services/drugs-medication/cannabis.html",
-   "kept": 0,
+   "kept": 2,
    "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "F3",
-   "F4",
-   "F2",
-   "F5"
+   "F5",
+   "F1",
+   "F7"
   ],
-  "direct": "",
+  "direct": "Sometimes",
   "but": [
    "L1"
   ],
   "how": [
    [
-    "F6"
+    "F7"
    ],
    [
-    "DA",
-    "F1",
-    "F2"
+    "F8"
    ],
    [
-    "DB",
-    "F3",
-    "F4",
-    "F5"
+    "F1"
+   ],
+   [
+    "F5",
+    "F4"
    ]
   ],
-  "unanswered": "individual susceptibility and role of other cannabinoids"
+  "unanswered": "individual susceptibility and context"
  },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how1",
+   "text": "Harmful effects from cannabis, including anxiety, panic, or paranoia, may be greater when THC strength is higher.",
+   "rests_on": [
+    {
+     "label": "F7",
+     "ref": "healthcanada_about",
+     "where": "Cannabis and its components / Chemical substances in cannabis / THC",
+     "quote": "Harmful effects may be greater when the strength of THC is higher.",
+     "sha": "05a5cd2d4e534d91"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  },
+  {
+   "try": 1,
+   "part": "how3",
+   "text": "Cannabis has a dose-dependent relationship with anxiety, where low doses are anxiolytic and high doses are anxiogenic.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "beletsky_2024",
+     "where": "Discussion",
+     "quote": "It’s important to note that cannabis has a dose-dependent relationship on anxiety; that is, low doses are anxiolytic and high doses are anxiogenic.",
+     "sha": "3f837d57b482fb11"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: a word a 14-year-old would not know (“anxiolytic”): say it in everyday words, or explain it in brackets right after it"
+  },
+  {
+   "try": 2,
+   "part": "how1",
+   "text": "Harmful effects from cannabis, which could include anxiety, panic, or paranoia, may be greater when the strength of THC is higher.",
+   "rests_on": [
+    {
+     "label": "F7",
+     "ref": "healthcanada_about",
+     "where": "Cannabis and its components / Chemical substances in cannabis / THC",
+     "quote": "Harmful effects may be greater when the strength of THC is higher.",
+     "sha": "05a5cd2d4e534d91"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  },
+  {
+   "try": 2,
+   "part": "how3",
+   "text": "Cannabis has a dose-dependent relationship on anxiety, where low doses are anxiolytic and high doses are anxiogenic.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "beletsky_2024",
+     "where": "Discussion",
+     "quote": "It’s important to note that cannabis has a dose-dependent relationship on anxiety; that is, low doses are anxiolytic and high doses are anxiogenic.",
+     "sha": "3f837d57b482fb11"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: a word a 14-year-old would not know (“anxiolytic”): say it in everyday words, or explain it in brackets right after it"
+  },
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "Harmful effects from cannabis, including anxiety, panic, or paranoia, may be greater when the THC strength is higher.",
+   "rests_on": [
+    {
+     "label": "F7",
+     "ref": "healthcanada_about",
+     "where": "Cannabis and its components / Chemical substances in cannabis / THC",
+     "quote": "Harmful effects may be greater when the strength of THC is higher.",
+     "sha": "05a5cd2d4e534d91"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  },
+  {
+   "try": 3,
+   "part": "how3",
+   "text": "Cannabis has a dose-dependent relationship with anxiety, where low doses are anxiolytic and high doses are anxiogenic.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "beletsky_2024",
+     "where": "Discussion",
+     "quote": "It’s important to note that cannabis has a dose-dependent relationship on anxiety; that is, low doses are anxiolytic and high doses are anxiogenic.",
+     "sha": "3f837d57b482fb11"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: a word a 14-year-old would not know (“anxiolytic”): say it in everyday words, or explain it in brackets right after it"
+  }
+ ],
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.457,
-   "but": 0.6255,
-   "how1": 0.1504,
-   "how2": 0.1615,
-   "how3": 0.9362
+   "short": 0.6813,
+   "but": 0.9805,
+   "how2": 0.2034,
+   "how4": 0.9888
   },
   "scores_quotes_alone": {
-   "short": 0.2162,
-   "but": 0.6553,
-   "how1": 0.0693,
-   "how2": 0.0594,
-   "how3": 0.927
+   "short": 0.2671,
+   "but": 0.8568,
+   "how2": 0.1757,
+   "how4": 0.9392
   }
  },
  "tries": [
@@ -560,130 +833,81 @@
    "parts": [
     {
      "part": "short",
-     "text": "THC, the main active part of cannabis, can cause anxiety, panic or paranoia, especially in high doses or in inexperienced people. Low doses can reduce anxiety, but high doses increase it.",
+     "text": "Sometimes cannabis causes anxiety, panic or paranoia, especially in high doses or in inexperienced people. Harmful effects, including anxiety, may be greater with higher THC strength.",
      "rests_on": [
       {
-       "label": "F3",
-       "ref": "rosa_2026",
-       "where": "1. Introduction",
-       "quote": "THC is the primary intoxicating component of cannabis and is known to be anxiogenic and produce related symptoms (e.g., panic or paranoia) at higher doses or in people who were inexperienced with cannabis use.",
-       "sha": "4df285193ea9e757"
-      },
-      {
-       "label": "F4",
+       "label": "F5",
        "ref": "rosa_2026",
        "where": "1. Introduction",
        "quote": "recent work by our lab found that in a naturalistic, at-home use setting where participants self-selected their desired dose, acute cannabis use containing THC was associated with significant elevations in paranoia.",
        "sha": "4df285193ea9e757"
       },
       {
-       "label": "F2",
+       "label": "F1",
        "ref": "beletsky_2024",
        "where": "Discussion",
-       "quote": "cannabis has a dose-dependent relationship on anxiety; that is, low doses are anxiolytic and high doses are anxiogenic.",
+       "quote": "It’s important to note that cannabis has a dose-dependent relationship on anxiety; that is, low doses are anxiolytic and high doses are anxiogenic.",
        "sha": "3f837d57b482fb11"
       },
       {
-       "label": "F5",
-       "ref": "rosa_2026",
-       "where": "1. Introduction",
-       "quote": "The delayed onset of edibles also increases the risk of overconsumption, as people who use it may ingest additional doses before the initial effects emerge, leading to more visits to medical professionals.",
-       "sha": "bc34afb4eb6f6e1b"
+       "label": "F7",
+       "ref": "healthcanada_about",
+       "where": "Cannabis and its components / Chemical substances in cannabis / THC",
+       "quote": "Harmful effects may be greater when the strength of THC is higher.",
+       "sha": "05a5cd2d4e534d91"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "It leads with THC rather than cannabis itself, repeating the editor’s warning. The passages call THC the primary intoxicating component, not the “main active part,” and the low-dose finding is specific to a 7.5 mg oral dose and reduced subj"
+     "ok": true
     },
     {
      "part": "but",
-     "text": "Studies on cannabis and anxiety are limited and have only increased in the past 5-10 years.",
+     "text": "There are limited studies on cannabis and anxiety, with more research attempted only recently.",
      "rests_on": [
       {
        "label": "L1",
        "ref": "beletsky_2024",
        "where": "Discussion",
-       "quote": "there are limited studies of cannabis on anxiety, and only recently (i.e., in the past 5–10 years) have more researchers attempts to study cannabis given the complex medicolegal environment surrounding the drug.",
+       "quote": "First, there are limited studies of cannabis on anxiety, and only recently (i.e., in the past 5–10 years) have more researchers attempts to study cannabis given the complex medicolegal environment surrounding the drug.",
        "sha": "3f837d57b482fb11"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (Sentence 1 directly answers why weed sometimes causes anxiety, panic or paranoia; sentence 2 does not serve as a limit or doubt on sentence 1 but rather comments on the literature, so but_fits is false.)"
     },
     {
-     "part": "how1",
-     "text": "Ingesting high doses of dronabinol, a medicine made of THC, increases the risk of psychiatric adverse reactions like paranoia.",
+     "part": "how2",
+     "text": "Ingestion of high doses of a THC-based medicine increases the risk of psychiatric adverse reactions.",
      "rests_on": [
       {
-       "label": "F6",
+       "label": "F8",
        "ref": "label_dronabinol",
        "where": "Drug abuse and dependence",
-       "quote": "Ingestion of high doses of dronabinol increases the risk of psychiatric adverse reactions if abused or misused, while continued administration can lead to addiction. Psychiatric adverse reactions may include psychosis, hallucinations, depersonalization, mood alteration, and paranoia.",
+       "quote": "Ingestion of high doses of dronabinol increases the risk of psychiatric adverse reactions if abused or misused, while continued administration can lead to addiction.",
        "sha": "7eaa457811b9dd3f"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage says high-dose ingestion increases the risk of psychiatric adverse reactions if dronabinol is abused or misused; the sentence omits that condition. The passage also does not say dronabinol is a medicine made of THC."
+     "said": "The passage states the increased psychiatric risk occurs only when high‑dose dronabinol is abused or misused; the sentence omits this condition and thus overstates the claim."
     },
     {
-     "part": "how2",
-     "text": "In several studies, people who use cannabis experienced acute anxiety symptoms after use, and low doses were reported to reduce anxiety while high doses increased it.",
+     "part": "how4",
+     "text": "In a naturalistic setting, acute use of cannabis containing THC was linked to significant increases in paranoia.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "beletsky_2024",
-       "where": "Abstract",
-       "quote": "Cannabis has been reported to have both anxiogenic and anxiolytic effects. Habitual cannabis use has been associated with anxiety disorders (AD).",
-       "sha": "dcfe056a9ff9c938"
-      },
-      {
-       "label": "F1",
-       "ref": "beletsky_2024",
-       "where": "Results › Causality",
-       "quote": "several studies reporting the acute anxiogenic effects of cannabis.",
-       "sha": "967d6f486a5777a3"
-      },
-      {
-       "label": "F2",
-       "ref": "beletsky_2024",
-       "where": "Discussion",
-       "quote": "cannabis has a dose-dependent relationship on anxiety; that is, low doses are anxiolytic and high doses are anxiogenic.",
-       "sha": "3f837d57b482fb11"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "In a naturalistic, at-home setting, using cannabis containing THC was linked to significant increases in paranoia, and the delayed onset of edible cannabis increases the risk of overconsumption.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "rosa_2026",
-       "where": "Abstract",
-       "quote": "This paper tracked 30-day daily anxiety alongside product use, comparing flower vs. edible cannabis and different cannabinoid contents (THC-dominant, CBD-dominant, and THC + CBD).",
-       "sha": "cf23da7179beb039"
-      },
-      {
-       "label": "F3",
-       "ref": "rosa_2026",
-       "where": "1. Introduction",
-       "quote": "THC is the primary intoxicating component of cannabis and is known to be anxiogenic and produce related symptoms (e.g., panic or paranoia) at higher doses or in people who were inexperienced with cannabis use.",
-       "sha": "4df285193ea9e757"
-      },
-      {
-       "label": "F4",
+       "label": "F5",
        "ref": "rosa_2026",
        "where": "1. Introduction",
        "quote": "recent work by our lab found that in a naturalistic, at-home use setting where participants self-selected their desired dose, acute cannabis use containing THC was associated with significant elevations in paranoia.",
        "sha": "4df285193ea9e757"
       },
       {
-       "label": "F5",
+       "label": "F4",
        "ref": "rosa_2026",
        "where": "1. Introduction",
-       "quote": "The delayed onset of edibles also increases the risk of overconsumption, as people who use it may ingest additional doses before the initial effects emerge, leading to more visits to medical professionals.",
-       "sha": "bc34afb4eb6f6e1b"
+       "quote": "THC is the primary intoxicating component of cannabis and is known to be anxiogenic and produce related symptoms (e.g., panic or paranoia) at higher doses or in people who were inexperienced with cannabis use.",
+       "sha": "4df285193ea9e757"
       }
      ],
      "ok": true
@@ -696,261 +920,81 @@
    "parts": [
     {
      "part": "short",
-     "text": "Cannabis can cause anxiety, panic or paranoia, especially at high doses. In people who use cannabis, low doses may reduce anxiety while high doses increase it.",
+     "text": "Sometimes, cannabis causes anxiety, panic or paranoia, especially in high doses or in people who are inexperienced. Harmful effects, including anxiety, may be greater with higher THC strength.",
      "rests_on": [
       {
-       "label": "F2",
-       "ref": "beletsky_2024",
-       "where": "Discussion",
-       "quote": "cannabis has a dose-dependent relationship on anxiety; that is, low doses are anxiolytic and high doses are anxiogenic.",
-       "sha": "3f837d57b482fb11"
-      },
-      {
-       "label": "F3",
-       "ref": "rosa_2026",
-       "where": "1. Introduction",
-       "quote": "THC is the primary intoxicating component of cannabis and is known to be anxiogenic and produce related symptoms (e.g., panic or paranoia) at higher doses or in people who were inexperienced with cannabis use.",
-       "sha": "4df285193ea9e757"
-      },
-      {
-       "label": "F4",
+       "label": "F5",
        "ref": "rosa_2026",
        "where": "1. Introduction",
        "quote": "recent work by our lab found that in a naturalistic, at-home use setting where participants self-selected their desired dose, acute cannabis use containing THC was associated with significant elevations in paranoia.",
        "sha": "4df285193ea9e757"
+      },
+      {
+       "label": "F1",
+       "ref": "beletsky_2024",
+       "where": "Discussion",
+       "quote": "It’s important to note that cannabis has a dose-dependent relationship on anxiety; that is, low doses are anxiolytic and high doses are anxiogenic.",
+       "sha": "3f837d57b482fb11"
+      },
+      {
+       "label": "F7",
+       "ref": "healthcanada_about",
+       "where": "Cannabis and its components / Chemical substances in cannabis / THC",
+       "quote": "Harmful effects may be greater when the strength of THC is higher.",
+       "sha": "05a5cd2d4e534d91"
       }
      ],
      "ok": true
     },
     {
      "part": "but",
-     "text": "Studies on cannabis and anxiety are limited and have only increased in the past 5-10 years.",
+     "text": "There are limited studies of cannabis on anxiety.",
      "rests_on": [
       {
        "label": "L1",
        "ref": "beletsky_2024",
        "where": "Discussion",
-       "quote": "there are limited studies of cannabis on anxiety, and only recently (i.e., in the past 5–10 years) have more researchers attempts to study cannabis given the complex medicolegal environment surrounding the drug.",
+       "quote": "First, there are limited studies of cannabis on anxiety, and only recently (i.e., in the past 5–10 years) have more researchers attempts to study cannabis given the complex medicolegal environment surrounding the drug.",
        "sha": "3f837d57b482fb11"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage says more researchers have attempted to study cannabis in the past 5–10 years; it does not say that the number of studies has only increased during that period."
+     "said": "it is about something else than the short answer (Sentence 1 directly answers the question about why weed sometimes causes anxiety, panic or paranoia. Sentence 2 merely notes limited research and does not serve as a limitation on the claim made in sentence 1, so it is not a relevant ‘but‑f)"
     },
     {
-     "part": "how1",
-     "text": "Ingesting high doses of dronabinol, a medicine made of THC, increases the risk of psychiatric adverse reactions like paranoia.",
+     "part": "how2",
+     "text": "Ingestion of high doses increases the risk of psychiatric adverse reactions.",
      "rests_on": [
       {
-       "label": "F6",
+       "label": "F8",
        "ref": "label_dronabinol",
        "where": "Drug abuse and dependence",
-       "quote": "Ingestion of high doses of dronabinol increases the risk of psychiatric adverse reactions if abused or misused, while continued administration can lead to addiction. Psychiatric adverse reactions may include psychosis, hallucinations, depersonalization, mood alteration, and paranoia.",
+       "quote": "Ingestion of high doses of dronabinol increases the risk of psychiatric adverse reactions if abused or misused, while continued administration can lead to addiction.",
        "sha": "7eaa457811b9dd3f"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage limits the increased risk to high doses when dronabinol is abused or misused, a qualification the sentence omits. It also does not state that dronabinol is a medicine made of THC, and the sentence again leads with dronabinol rat"
+     "said": "The passage discusses high‑dose dronabinol (a synthetic THC medication), not cannabis itself, and adds a condition (“if abused or misused”) that the sentence omits."
     },
     {
-     "part": "how2",
-     "text": "In several studies, people who use cannabis experienced acute anxiety symptoms after use, and low doses were reported to reduce anxiety while high doses were reported to increase anxiety.",
+     "part": "how4",
+     "text": "Acute use of cannabis containing THC was linked to significant increases in paranoia in a naturalistic, at-home setting.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "beletsky_2024",
-       "where": "Abstract",
-       "quote": "Cannabis has been reported to have both anxiogenic and anxiolytic effects. Habitual cannabis use has been associated with anxiety disorders (AD).",
-       "sha": "dcfe056a9ff9c938"
-      },
-      {
-       "label": "F1",
-       "ref": "beletsky_2024",
-       "where": "Results › Causality",
-       "quote": "several studies reporting the acute anxiogenic effects of cannabis.",
-       "sha": "967d6f486a5777a3"
-      },
-      {
-       "label": "F2",
-       "ref": "beletsky_2024",
-       "where": "Discussion",
-       "quote": "cannabis has a dose-dependent relationship on anxiety; that is, low doses are anxiolytic and high doses are anxiogenic.",
-       "sha": "3f837d57b482fb11"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "In a naturalistic, at-home setting, using cannabis containing THC was linked to significant increases in paranoia, and the delayed onset of edible cannabis increases the risk of overconsumption.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "rosa_2026",
-       "where": "Abstract",
-       "quote": "This paper tracked 30-day daily anxiety alongside product use, comparing flower vs. edible cannabis and different cannabinoid contents (THC-dominant, CBD-dominant, and THC + CBD).",
-       "sha": "cf23da7179beb039"
-      },
-      {
-       "label": "F3",
-       "ref": "rosa_2026",
-       "where": "1. Introduction",
-       "quote": "THC is the primary intoxicating component of cannabis and is known to be anxiogenic and produce related symptoms (e.g., panic or paranoia) at higher doses or in people who were inexperienced with cannabis use.",
-       "sha": "4df285193ea9e757"
-      },
-      {
-       "label": "F4",
+       "label": "F5",
        "ref": "rosa_2026",
        "where": "1. Introduction",
        "quote": "recent work by our lab found that in a naturalistic, at-home use setting where participants self-selected their desired dose, acute cannabis use containing THC was associated with significant elevations in paranoia.",
        "sha": "4df285193ea9e757"
       },
       {
-       "label": "F5",
-       "ref": "rosa_2026",
-       "where": "1. Introduction",
-       "quote": "The delayed onset of edibles also increases the risk of overconsumption, as people who use it may ingest additional doses before the initial effects emerge, leading to more visits to medical professionals.",
-       "sha": "bc34afb4eb6f6e1b"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "THC, the main part of cannabis, can cause anxiety, panic or paranoia, especially in high doses or in people who are inexperienced. Low doses can reduce anxiety, but high doses can increase it.",
-     "rests_on": [
-      {
-       "label": "F3",
+       "label": "F4",
        "ref": "rosa_2026",
        "where": "1. Introduction",
        "quote": "THC is the primary intoxicating component of cannabis and is known to be anxiogenic and produce related symptoms (e.g., panic or paranoia) at higher doses or in people who were inexperienced with cannabis use.",
        "sha": "4df285193ea9e757"
-      },
-      {
-       "label": "F4",
-       "ref": "rosa_2026",
-       "where": "1. Introduction",
-       "quote": "recent work by our lab found that in a naturalistic, at-home use setting where participants self-selected their desired dose, acute cannabis use containing THC was associated with significant elevations in paranoia.",
-       "sha": "4df285193ea9e757"
-      },
-      {
-       "label": "F2",
-       "ref": "beletsky_2024",
-       "where": "Discussion",
-       "quote": "cannabis has a dose-dependent relationship on anxiety; that is, low doses are anxiolytic and high doses are anxiogenic.",
-       "sha": "3f837d57b482fb11"
-      },
-      {
-       "label": "F5",
-       "ref": "rosa_2026",
-       "where": "1. Introduction",
-       "quote": "The delayed onset of edibles also increases the risk of overconsumption, as people who use it may ingest additional doses before the initial effects emerge, leading to more visits to medical professionals.",
-       "sha": "bc34afb4eb6f6e1b"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages say low doses of cannabis are anxiolytic, and that a low THC dose reduced subjective stress; they do not state that low doses of THC reduce anxiety."
-    },
-    {
-     "part": "but",
-     "text": "Studies on cannabis and anxiety are limited and have only increased in the past 5–10 years.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "beletsky_2024",
-       "where": "Discussion",
-       "quote": "there are limited studies of cannabis on anxiety, and only recently (i.e., in the past 5–10 years) have more researchers attempts to study cannabis given the complex medicolegal environment surrounding the drug.",
-       "sha": "3f837d57b482fb11"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says that more researchers have attempted to study cannabis in the past 5–10 years, not that the number of studies has increased only during that period."
-    },
-    {
-     "part": "how1",
-     "text": "Ingesting high doses of dronabinol, a medicine made of THC, increases the risk of psychiatric adverse reactions like paranoia.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "label_dronabinol",
-       "where": "Drug abuse and dependence",
-       "quote": "Ingestion of high doses of dronabinol increases the risk of psychiatric adverse reactions if abused or misused, while continued administration can lead to addiction. Psychiatric adverse reactions may include psychosis, hallucinations, depersonalization, mood alteration, and paranoia.",
-       "sha": "7eaa457811b9dd3f"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage ties the increased risk from high-dose dronabinol to abuse or misuse; the sentence leaves out that condition."
-    },
-    {
-     "part": "how2",
-     "text": "In several studies, people who use cannabis experienced acute anxiety symptoms after use, and low doses were reported to reduce anxiety while high doses were reported to increase anxiety.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "beletsky_2024",
-       "where": "Abstract",
-       "quote": "Cannabis has been reported to have both anxiogenic and anxiolytic effects. Habitual cannabis use has been associated with anxiety disorders (AD).",
-       "sha": "dcfe056a9ff9c938"
-      },
-      {
-       "label": "F1",
-       "ref": "beletsky_2024",
-       "where": "Results › Causality",
-       "quote": "several studies reporting the acute anxiogenic effects of cannabis.",
-       "sha": "967d6f486a5777a3"
-      },
-      {
-       "label": "F2",
-       "ref": "beletsky_2024",
-       "where": "Discussion",
-       "quote": "cannabis has a dose-dependent relationship on anxiety; that is, low doses are anxiolytic and high doses are anxiogenic.",
-       "sha": "3f837d57b482fb11"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "In a naturalistic, at-home setting, using cannabis containing THC was linked to significant increases in paranoia, and the delayed onset of edible cannabis increases the risk of overconsumption.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "rosa_2026",
-       "where": "Abstract",
-       "quote": "This paper tracked 30-day daily anxiety alongside product use, comparing flower vs. edible cannabis and different cannabinoid contents (THC-dominant, CBD-dominant, and THC + CBD).",
-       "sha": "cf23da7179beb039"
-      },
-      {
-       "label": "F3",
-       "ref": "rosa_2026",
-       "where": "1. Introduction",
-       "quote": "THC is the primary intoxicating component of cannabis and is known to be anxiogenic and produce related symptoms (e.g., panic or paranoia) at higher doses or in people who were inexperienced with cannabis use.",
-       "sha": "4df285193ea9e757"
-      },
-      {
-       "label": "F4",
-       "ref": "rosa_2026",
-       "where": "1. Introduction",
-       "quote": "recent work by our lab found that in a naturalistic, at-home use setting where participants self-selected their desired dose, acute cannabis use containing THC was associated with significant elevations in paranoia.",
-       "sha": "4df285193ea9e757"
-      },
-      {
-       "label": "F5",
-       "ref": "rosa_2026",
-       "where": "1. Introduction",
-       "quote": "The delayed onset of edibles also increases the risk of overconsumption, as people who use it may ingest additional doses before the initial effects emerge, leading to more visits to medical professionals.",
-       "sha": "bc34afb4eb6f6e1b"
       }
      ],
      "ok": true
@@ -958,24 +1002,10 @@
    ]
   }
  ],
- "dropped": [
-  {
-   "try": 3,
-   "part": "how1",
-   "text": "Ingesting high doses of dronabinol, a medicine made of THC, increases the risk of psychiatric adverse reactions like paranoia.",
-   "rests_on": [
-    {
-     "label": "F6",
-     "ref": "label_dronabinol",
-     "where": "Drug abuse and dependence",
-     "quote": "Ingestion of high doses of dronabinol increases the risk of psychiatric adverse reactions if abused or misused, while continued administration can lead to addiction. Psychiatric adverse reactions may include psychosis, hallucinations, depersonalization, mood alteration, and paranoia.",
-     "sha": "7eaa457811b9dd3f"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The passage ties the increased risk from high-dose dronabinol to abuse or misuse; the sentence leaves out that condition."
-  }
- ],
+ "with_checked": {
+  "differs": [],
+  "same": []
+ },
  "place": {
   "home": "cannabis",
   "also": [],
