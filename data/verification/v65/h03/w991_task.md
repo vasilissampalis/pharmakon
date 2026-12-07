@@ -1,0 +1,11 @@
+# Writer 991, batch h03 (rest of the myth list, batch 3; 7 December 2026): your task
+
+Read `data/verification/v65/ROLE-writer.md` first: it is your whole rulebook. Then `data/verification/v65/h03/_common.md` (paths, files,
+hand-over; N = 991 there). Then this file. Date to write: 2026-12-07.
+
+## Myth 1: "Is addiction a brain disease?"
+- Papers: Volkow, Koob & McLellan 2016 (`volkow_2016`; NEJM review, the brain disease model's case by its leading proponents) and Heilig et al. 2021 (`heilig_2021`; Neuropsychopharmacology review, "addiction as a brain disease revised", answering its critics). The site has `cl_gen_brain_disease` (read it: it already gives the critics' side). PATCH it with what these two carry that it lacks: what the model claims and what evidence its proponents cite, and what Heilig et al. concede or change (e.g. that most people recover, that not everyone who uses becomes addicted), every point marked as the authors' view or as second-hand where it reports others' findings. Keep the answer's verdict unless the papers change it. `myth_section`: `m-addiction`.
+## Myth 2: "How do people see someone addicted to opioids?"
+- Paper: Kennedy-Hendricks et al. 2017 (`kennedy-hendricks_2017`; Psychiatric Services, US national survey on stigma toward people with prescription opioid use disorder and its link to support for punitive vs public-health policies). The site has `cl_gen_words_labels_stigma`, `cl_gen_deaths_news_stigma`, `cl_gen_stigma_health_care`, `cl_gen_treatable_stigma` (read them; do not repeat). NEW `cl_opi_stigma_policy` (substance prescription-opioids or as the schema allows; section 14 or 10): how many held each stigmatizing view, and how holding them went with policy support (association, cross-sectional: say so). Use the paper's tables over its abstract. Person-first language. `myth_section`: `m-opioids`.
+## Myth 3: "Have drug laws held back research?"
+- Paper: Nutt, King & Nichols 2013 (`nutt_2013`; Nature Reviews Neuroscience perspective on Schedule I laws and research). NEW `cl_gen_laws_research` (section 14): what the authors argue and what facts they give (costs, licences, the history of research halting), every point marked as the authors' view or as second-hand; a perspective, not a study: grade and limits say so. `myth_section`: `m-policy`.
