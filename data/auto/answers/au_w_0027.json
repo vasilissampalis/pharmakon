@@ -17,41 +17,42 @@
   "alcohol"
  ],
  "made": {
-  "on": "2026-11-30",
+  "on": "2026-12-07",
   "models": {
    "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "writer": "groq:qwen/qwen3.8-27b",
    "checker": "openrouter:openai/gpt-6-luna",
    "planner": "groq:openai/gpt-oss-120b",
-   "team": "team B",
-   "reader_2": "groq:openai/gpt-oss-20b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
    "reader_3": "openrouter:openai/gpt-oss-120b",
-   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "46401174922",
+  "run": "47733337829",
   "read_by": {
    "gemini-3.5-flash-lite": 3,
-   "gemini-3.1-flash-lite": 1
+   "gpt-oss-20b": 1
   },
-  "read_seconds": 47,
+  "read_seconds": 12,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
-  "neurons": 341.9,
-  "seconds": 93
+  "neurons": 0.0,
+  "seconds": 91
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The passages do not state that alcohol poisoning causes death or that alcohol causes liver and heart failure. They do support the claim about breathing difficulty and early death when alcohol is used with other drugs.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gemini-3.5-flash-lite read from there",
-  "read": "8 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "7 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 7 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “It can cause alcohol poisoning, liver and heart failure, and breathing difficulties that damage organs and lead to early death.”: The breathing difficulty, organ damage, and early-death claim is specifically about drinking alcohol with other drugs; the sentence presents it as an ef",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.27, but 0.89, how1 0.70, how2 0.85, how3 0.78",
-  "check": "not accepted at try 2: a second reader did not accept short (The passages do not state that alcohol poisoning causes death or that alcohol causes liver and heart failure. They do support the claim about breathing difficulty and early death when alcohol is used with other drugs.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
-  "rules": "broken at try 3: how3: it repeats 11 words of the short answer (“can make it hard to breathe and lead to”): each line of How adds something the short answer does not already say; how3: it copies 20 words of its source in a row (“drinking alcohol at the same time or within …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most; short: a clinical word where an everyday one exists (“intoxication”): say it plainly"
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it repeats 15 words of the short answer (“when too much alcohol in the blood makes normal”): each line of How adds something the short answer does not already say)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.59, but 0.02, how2 0.79, how3 0.77",
+  "check": "short: NOT accepted: The HSE passage does not say alcohol poisoning can kill. The CDC passage says alcohol use at the same time as, or within a few hours of, other drugs such as opioids or benzodiazepines can lead to early death; the sentence omits that timing ; but: NOT accepted: The passage says alcohol poisoning happens when too much alcohol is in the blood and bodily functions begin to shut down, but it does not establish a risk of death or say that this risk applies when alcohol is mixed with other drugs.; how2: NOT accepted: The passage limits the harm to alcohol use at the same time as, or within a few hours of, using other drugs. The sentence leaves out that timing condition.; how3: NOT accepted: The passage says cumulative consumption leads to adverse effects on organs and tissues, not necessarily that it damages them. It also says dependent drinking can potentially lead to self-harm or violence; the sentence states this more certa"
  },
  "sources": [
   {
@@ -96,10 +97,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
+     "verified_on": "2026-12-07",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-07"
      }
     },
     "volume": "24",
@@ -122,31 +123,15 @@
     "passage": 2,
     "where": "Abstract",
     "quote": "Data from Russian regions were analysed separately for men and women aged 20–59 years from 2000 to 2019.",
-    "text": "Regional panel data analysis of Russian men and women aged 20-59 years from 2000 to 2019"
+    "text": "Observational panel study of mortality in Russian regions"
    },
    "findings": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "Changes in life expectancy have shown a strong negative temporal correlation with mortality from alcohol poisoning; however, the total burden of alcohol‑attributable mortality has been difficult to assess, since many such deaths are not explicitly recorded as alcohol‑related.",
-     "text": "Changes in life expectancy have shown a strong negative temporal correlation with mortality from alcohol poisoning, and many such deaths are not explicitly recorded as alcohol-related.",
-     "id": "F1",
-     "second_hand": ""
-    },
-    {
-     "passage": 2,
-     "where": "Abstract",
-     "quote": "Total alcohol-attributable mortality was estimated as the sum of certified and hidden alcohol-attributable mortality.",
-     "text": "Total alcohol-attributable mortality was estimated as the sum of certified and hidden alcohol-attributable mortality.",
-     "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 37,
+     "passage": 39,
      "where": "Results › Total alcohol-attributable mortality and its components",
-     "quote": "By 2019, alcohol-attributable mortality accounted for 29.5% of all deaths among men (27.5–31.5%) and 17.0% among women (16.0–18.2%).",
-     "text": "By 2019, alcohol-attributable mortality accounted for 29.5% of all deaths among men and 17.0% among women.",
-     "id": "F3",
+     "quote": "Over the study period, the share of deaths medically certified as alcohol-related within total alcohol-attributable mortality increased from 19% to 31% among men and from 25% to 47% among women (Fig.).",
+     "text": "The proportion of deaths officially certified as alcohol-related rose from 19% to 31% in men and from 25% to 47% in women during the study period.",
+     "id": "F1",
      "second_hand": ""
     }
    ],
@@ -178,10 +163,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
+     "verified_on": "2026-12-07",
      "retraction_check": {
       "status": "correction",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-07",
       "note": "Crossref lists a correction; read it with the paper."
      },
      "metadata_corrections": {
@@ -210,29 +195,28 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "With our comprehensive approach to health accounting within the Global Burden of Diseases, Injuries, and Risk Factors Study 2016, we generated improved estimates of alcohol use and alcohol-attributable deaths and disability-adjusted life-years (DALYs) for 195 locations from 1990 to 2016",
-    "text": "A systematic analysis of alcohol use and its health burden for 195 countries and territories from 1990 to 2016."
+    "quote": "With our comprehensive approach to health accounting within the Global Burden of Diseases, Injuries, and Risk Factors Study 2016, we generated improved estimates of alcohol use and alcohol-attributable deaths and disability-adjusted life-years (DALYs) for 195 locations from 1990 to 2016, for both sexes and for 5-year age groups between the ages of 15 years and 95 years and older.",
+    "text": "a systematic analysis of alcohol use and attributable deaths for 195 locations from 1990 to 2016"
    },
    "findings": [
     {
      "passage": 6,
      "where": "Introduction",
-     "quote": "through cumulative consumption leading to adverse effects on organs and tissues; by acute intoxication leading to injuries or poisoning; and by dependent drinking leading to impairments and potentially self-harm or violence.",
-     "text": "Alcohol use causes death through cumulative consumption affecting organs and tissues, acute intoxication leading to injuries or poisoning, and dependent drinking leading to impairments, self-harm, or violence.",
-     "id": "F4",
+     "quote": "Determination of harm due to alcohol use is complicated further by the multiple mechanisms through which alcohol use affects health: through cumulative consumption leading to adverse effects on organs and tissues; by acute intoxication leading to injuries or poisoning; and by dependent drinking leading to impairments and potentially self-harm or violence.",
+     "text": "Harm due to alcohol use occurs through multiple mechanisms including cumulative consumption leading to adverse effects on organs and tissues, acute intoxication leading to injuries or poisoning, and dependent drinking leading to impairments and potentially self-harm or violence.",
+     "id": "F2",
      "second_hand": ""
-    }
-   ],
-   "limits": [
+    },
     {
      "passage": 37,
      "where": "Discussion",
-     "quote": "However, these studies were limited by small sample sizes, inadequate control for confounders, and non-optimal choices of a reference category for calculating relative risks.",
-     "text": "Previous research on all-cause risk due to alcohol use was limited by small sample sizes, inadequate control for confounders, and non-optimal choices of a reference category.",
-     "id": "L1",
+     "quote": "Although we found some protective effects for ischaemic heart disease and diabetes among women, these effects were offset when overall health risks were considered—especially because of the strong association between alcohol consumption and the risk of cancer, injuries, and communicable disease.",
+     "text": "Protective effects for ischaemic heart disease and diabetes among women were offset when overall health risks were considered due to the strong association between alcohol consumption and the risk of cancer, injuries, and communicable disease.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
+   "limits": [],
    "tag": "B"
   },
   {
@@ -256,15 +240,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       30
+       12,
+       7
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-30"
+     "verified_on": "2026-12-07"
     }
    },
    "title": "Alcohol poisoning",
@@ -284,16 +268,16 @@
      "passage": 1,
      "where": "Top of the page",
      "quote": "Alcohol poisoning happens when you have too much alcohol in your blood and your normal bodily functions begin to shut down.",
-     "text": "Alcohol poisoning occurs when there is too much alcohol in the blood and normal bodily functions begin to shut down.",
-     "id": "F5",
+     "text": "You can die from alcohol because alcohol poisoning happens when you have too much alcohol in your blood and your normal bodily functions begin to shut down.",
+     "id": "F4",
      "second_hand": ""
     },
     {
      "passage": 11,
      "where": "What happens in hospital",
      "quote": "This can help prevent complications, such as liver and heart failure. These can be fatal.",
-     "text": "Complications such as liver and heart failure can be fatal.",
-     "id": "F6",
+     "text": "Complications from alcohol poisoning such as liver and heart failure can be fatal.",
+     "id": "F5",
      "second_hand": ""
     }
    ],
@@ -325,15 +309,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       30
+       12,
+       7
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-30"
+     "verified_on": "2026-12-07"
     }
    },
    "title": "Drinking Alcohol While Using Other Drugs Can Be Deadly",
@@ -353,16 +337,16 @@
      "passage": 7,
      "where": "Health effects / Fact",
      "quote": "Drinking alcohol at the same time or within a few hours of using other drugs like opioids or benzodiazepines can cause serious harm. It can make it hard to breathe, which can damage your brain and other organs. This can also lead to early death.",
-     "text": "Drinking alcohol at the same time or within a few hours of using other drugs like opioids or benzodiazepines can make it hard to breathe and lead to early death.",
-     "id": "F7",
+     "text": "Drinking alcohol at the same time or within a few hours of using other drugs like opioids or benzodiazepines can make it hard to breathe, damage your brain and other organs, and lead to early death.",
+     "id": "F6",
      "second_hand": ""
     },
     {
-     "passage": 1,
-     "where": "Key points",
-     "quote": "If you drink alcohol while using other drugs, the effects may be stronger and more deadly than using either one alone.",
-     "text": "If you drink alcohol while using other drugs, the effects may be more deadly than using either one alone.",
-     "id": "F8",
+     "passage": 7,
+     "where": "Health effects / Fact",
+     "quote": "Using alcohol together with other drugs can increase your risk of: Overdose.",
+     "text": "Using alcohol together with other drugs can increase your risk of overdose.",
+     "id": "F7",
      "second_hand": ""
     }
    ],
@@ -372,7 +356,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "chronic diseases such as liver cirrhosis or cancer",
+ "missing": "exact lethal blood alcohol concentration and how common it is",
  "wanted": [
   {
    "doi": "10.1001/jama.291.10.1238",
@@ -398,14 +382,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-24",
-   "lane": 19,
-   "status": "none",
-   "why": "no source that can be read gave a finding for this question (4 source(s) could not be fetched just now, 4 of them for want of time: tried again in the next run)",
-   "short": "",
-   "complete": false
-  },
   {
    "on": "2026-11-25",
    "lane": 19,
@@ -445,6 +421,14 @@
    "why": "about dying: written, but it does not meet the stricter bar for such an answer (no further reader read it; a reader found that its lead can be read as saying a danger is small or absent): no answer yet",
    "short": "It can cause death through alcohol poisoning, liver and heart failure, and breathing difficulties when used with other drugs.",
    "complete": true
+  },
+  {
+   "on": "2026-11-30",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The passages do not state that alcohol poisoning causes death or that alcohol causes liver and heart failure. They do support the claim about breathing difficulty and early death when alcohol is used with other drugs.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -453,16 +437,60 @@
    "read": "full",
    "kind": "other",
    "at": "10.1186/s12963-026-00524-y",
-   "kept": 3,
-   "thrown": []
+   "kept": 1,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "In 2019, alcohol caused 29.5% of all deaths among men and 17.0% among women aged 20–59.",
+     "quote": "By 2019, alcohol-attributable mortality accounted for 29.5% of all deaths among men (27.5–31.5%) and 17.0% among women (16.0–18.2%).",
+     "why": "a number of the sentence is not in its quote"
+    },
+    {
+     "kind": "finding",
+     "text": "The peak of alcohol-related deaths was 333,400 in 2003, dropping to 108,400 in 2019, representing 27% of all deaths in that age group.",
+     "quote": "The number of alcohol-attributable deaths peaked in 2003 at 333,400 (46% of all deaths among individuals aged 20–59 years) and declined to 108,400 in 2019 (27%) (Fig.).",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "finding",
+     "text": "Alcohol-attributable mortality fell sharply after 2003, with a brief pause in 2014–2015.",
+     "quote": "After 2002–2003, both the share and absolute level of alcohol-attributable mortality declined markedly, with a temporary interruption in 2014–2015.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The study only includes Russian residents aged 20–59, excluding other age groups and countries.",
+     "quote": "Data from Russian regions were analysed separately for men and women aged 20–59 years from 2000 to 2019.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The estimation of hidden alcohol-attributable deaths relies on indirect inference rather than direct cause-of-death recording.",
+     "quote": "While this section shows the results based on all-cause mortality, the subsequent analysis focuses on mortality not explicitly attributed to alcohol to estimate the hidden component of alcohol-attribu",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Alcohol use and burden for 195 countries and territories, 1990-2016: a systematic analysis for the Global Burden of Disease Study 2016",
    "read": "full",
    "kind": "review",
    "at": "10.1016/s0140-6736(18)31310-2",
-   "kept": 1,
-   "thrown": []
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "In 2016, 2.8 million deaths were attributed to alcohol use.",
+     "quote": "In 2016, 2·8 million deaths (95% UI 2·4–3·3) were attributed to alcohol use.",
+     "why": "a number of the sentence is not in its quote"
+    },
+    {
+     "kind": "finding",
+     "text": "Among the population aged 15-49 years, 3.8% of female deaths and 12.2% of male deaths were attributable to alcohol use.",
+     "quote": "Among the population aged 15–49 years, 3·8% (95% UI 3·2–4·3) of female deaths and 12·2% (10·8–13·6) of male deaths were attributable to alcohol use.",
+     "why": "a number of the sentence is not in its quote"
+    }
+   ]
   },
   {
    "title": "Alcohol poisoning",
@@ -483,103 +511,40 @@
  ],
  "plan": {
   "short": [
-   "F5",
    "F4",
-   "F7"
+   "F6",
+   "F2"
   ],
   "direct": "",
   "but": [
-   "F8"
+   "F4"
   ],
   "how": [
    [
-    "F5",
-    "F6"
+    "F4",
+    "F5"
    ],
    [
-    "F4"
+    "F6",
+    "F7"
    ],
    [
-    "F7",
-    "F8"
+    "F2"
    ]
   ],
-  "unanswered": "chronic diseases such as liver cirrhosis or cancer"
- },
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.2661,
-   "but": 0.8876,
-   "how1": 0.6971,
-   "how2": 0.8471,
-   "how3": 0.7844
-  },
-  "scores_quotes_alone": {
-   "short": 0.1722,
-   "but": 0.8901,
-   "how1": 0.403,
-   "how2": 0.6838,
-   "how3": 0.7404
-  }
+  "unanswered": "exact lethal blood alcohol concentration and how common it is"
  },
  "tries": [
   {
    "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Alcohol poisoning occurs when there is too much alcohol in the blood. Drinking alcohol with other drugs can lead to breathing difficulties and early death.",
+     "text": "You can die from alcohol poisoning when too much alcohol shuts down bodily functions. Mixing it with opioids or benzodiazepines can also stop breathing and cause early death.",
      "rests_on": [
-      {
-       "label": "F5",
-       "ref": "hse_alcohol-poisoning",
-       "where": "Top of the page",
-       "quote": "Alcohol poisoning happens when you have too much alcohol in your blood and your normal bodily functions begin to shut down.",
-       "sha": "5ac9c740aafa14a1"
-      },
       {
        "label": "F4",
-       "ref": "griswold_2018",
-       "where": "Introduction",
-       "quote": "through cumulative consumption leading to adverse effects on organs and tissues; by acute intoxication leading to injuries or poisoning; and by dependent drinking leading to impairments and potentially self-harm or violence.",
-       "sha": "3073d9bc157d510c"
-      },
-      {
-       "label": "F7",
-       "ref": "cdc_other-drug-use",
-       "where": "Health effects / Fact",
-       "quote": "Drinking alcohol at the same time or within a few hours of using other drugs like opioids or benzodiazepines can cause serious harm. It can make it hard to breathe, which can damage your brain and other organs. This can also lead to early death.",
-       "sha": "10c41e0615fd0d12"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage limits the drug-related risk to drinking at the same time as, or within a few hours of, using other drugs; the sentence omits that timing."
-    },
-    {
-     "part": "but",
-     "text": "The effects may be more deadly when drinking alcohol with other drugs.",
-     "rests_on": [
-      {
-       "label": "F8",
-       "ref": "cdc_other-drug-use",
-       "where": "Key points",
-       "quote": "If you drink alcohol while using other drugs, the effects may be stronger and more deadly than using either one alone.",
-       "sha": "e936af6adcec14bc"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Alcohol poisoning can cause liver and heart failure.",
-     "rests_on": [
-      {
-       "label": "F5",
        "ref": "hse_alcohol-poisoning",
        "where": "Top of the page",
        "quote": "Alcohol poisoning happens when you have too much alcohol in your blood and your normal bodily functions begin to shut down.",
@@ -587,6 +552,59 @@
       },
       {
        "label": "F6",
+       "ref": "cdc_other-drug-use",
+       "where": "Health effects / Fact",
+       "quote": "Drinking alcohol at the same time or within a few hours of using other drugs like opioids or benzodiazepines can cause serious harm. It can make it hard to breathe, which can damage your brain and other organs. This can also lead to early death.",
+       "sha": "10c41e0615fd0d12"
+      },
+      {
+       "label": "F2",
+       "ref": "griswold_2018",
+       "where": "Introduction",
+       "quote": "Determination of harm due to alcohol use is complicated further by the multiple mechanisms through which alcohol use affects health: through cumulative consumption leading to adverse effects on organs and tissues; by acute intoxication leading to injuries or poisoning; and by dependent drinking leading to impairments and potentially self-harm or violence.",
+       "sha": "3073d9bc157d510c"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "Alcohol poisoning happens when you have too much alcohol in your blood and your normal bodily functions begin to shut down.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "hse_alcohol-poisoning",
+       "where": "Top of the page",
+       "quote": "Alcohol poisoning happens when you have too much alcohol in your blood and your normal bodily functions begin to shut down.",
+       "sha": "5ac9c740aafa14a1"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it copies 21 words of its source in a row (“alcohol poisoning happens when you have too much …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+    },
+    {
+     "part": "how1",
+     "text": "Alcohol poisoning happens when you have too much alcohol in your blood and your normal bodily functions begin to shut down.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "hse_alcohol-poisoning",
+       "where": "Top of the page",
+       "quote": "Alcohol poisoning happens when you have too much alcohol in your blood and your normal bodily functions begin to shut down.",
+       "sha": "5ac9c740aafa14a1"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it copies 21 words of its source in a row (“alcohol poisoning happens when you have too much …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+    },
+    {
+     "part": "how2",
+     "text": "Complications from alcohol poisoning, such as liver and heart failure, can be fatal.",
+     "rests_on": [
+      {
+       "label": "F5",
        "ref": "hse_alcohol-poisoning",
        "where": "What happens in hospital",
        "quote": "This can help prevent complications, such as liver and heart failure. These can be fatal.",
@@ -596,43 +614,39 @@
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "Cumulative consumption and dependent drinking can affect organs and tissues.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "griswold_2018",
-       "where": "Introduction",
-       "quote": "through cumulative consumption leading to adverse effects on organs and tissues; by acute intoxication leading to injuries or poisoning; and by dependent drinking leading to impairments and potentially self-harm or violence.",
-       "sha": "3073d9bc157d510c"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage links cumulative consumption to adverse effects on organs and tissues, but links dependent drinking to impairments and potentially self-harm or violence—not to effects on organs and tissues."
-    },
-    {
      "part": "how3",
-     "text": "Drinking alcohol with opioids or benzodiazepines can make it hard to breathe.",
+     "text": "Drinking alcohol at the same time or within a few hours of using opioids or benzodiazepines can make it hard to breathe and lead to early death.",
      "rests_on": [
       {
-       "label": "F7",
+       "label": "F6",
        "ref": "cdc_other-drug-use",
        "where": "Health effects / Fact",
        "quote": "Drinking alcohol at the same time or within a few hours of using other drugs like opioids or benzodiazepines can cause serious harm. It can make it hard to breathe, which can damage your brain and other organs. This can also lead to early death.",
        "sha": "10c41e0615fd0d12"
       },
       {
-       "label": "F8",
+       "label": "F7",
        "ref": "cdc_other-drug-use",
-       "where": "Key points",
-       "quote": "If you drink alcohol while using other drugs, the effects may be stronger and more deadly than using either one alone.",
-       "sha": "e936af6adcec14bc"
+       "where": "Health effects / Fact",
+       "quote": "Using alcohol together with other drugs can increase your risk of: Overdose.",
+       "sha": "10c41e0615fd0d12"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage limits this risk to drinking at the same time as, or within a few hours of, using opioids, benzodiazepines, or other drugs; the sentence omits that timing."
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "Harm from alcohol use occurs through cumulative consumption damaging organs, acute intoxication causing injuries or poisoning, and dependent drinking leading to self-harm or violence.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "griswold_2018",
+       "where": "Introduction",
+       "quote": "Determination of harm due to alcohol use is complicated further by the multiple mechanisms through which alcohol use affects health: through cumulative consumption leading to adverse effects on organs and tissues; by acute intoxication leading to injuries or poisoning; and by dependent drinking leading to impairments and potentially self-harm or violence.",
+       "sha": "3073d9bc157d510c"
+      }
+     ],
+     "ok": true
     }
    ]
   },
@@ -642,54 +656,10 @@
    "parts": [
     {
      "part": "short",
-     "text": "Alcohol can cause death through poisoning, liver and heart failure. Drinking alcohol with other drugs can lead to breathing difficulties and early death.",
+     "text": "Alcohol can kill by shutting down body functions or causing organ failure. Mixing it with opioids or benzodiazepines can stop breathing and lead to early death.",
      "rests_on": [
-      {
-       "label": "F5",
-       "ref": "hse_alcohol-poisoning",
-       "where": "Top of the page",
-       "quote": "Alcohol poisoning happens when you have too much alcohol in your blood and your normal bodily functions begin to shut down.",
-       "sha": "5ac9c740aafa14a1"
-      },
       {
        "label": "F4",
-       "ref": "griswold_2018",
-       "where": "Introduction",
-       "quote": "through cumulative consumption leading to adverse effects on organs and tissues; by acute intoxication leading to injuries or poisoning; and by dependent drinking leading to impairments and potentially self-harm or violence.",
-       "sha": "3073d9bc157d510c"
-      },
-      {
-       "label": "F7",
-       "ref": "cdc_other-drug-use",
-       "where": "Health effects / Fact",
-       "quote": "Drinking alcohol at the same time or within a few hours of using other drugs like opioids or benzodiazepines can cause serious harm. It can make it hard to breathe, which can damage your brain and other organs. This can also lead to early death.",
-       "sha": "10c41e0615fd0d12"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not state that alcohol poisoning causes death or that alcohol causes liver and heart failure. They do support the claim about breathing difficulty and early death when alcohol is used with other drugs."
-    },
-    {
-     "part": "but",
-     "text": "The risk of deadly effects may be stronger when drinking with other drugs.",
-     "rests_on": [
-      {
-       "label": "F8",
-       "ref": "cdc_other-drug-use",
-       "where": "Key points",
-       "quote": "If you drink alcohol while using other drugs, the effects may be stronger and more deadly than using either one alone.",
-       "sha": "e936af6adcec14bc"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Alcohol poisoning shuts down normal bodily functions and can cause liver and heart failure.",
-     "rests_on": [
-      {
-       "label": "F5",
        "ref": "hse_alcohol-poisoning",
        "where": "Top of the page",
        "quote": "Alcohol poisoning happens when you have too much alcohol in your blood and your normal bodily functions begin to shut down.",
@@ -697,111 +667,109 @@
       },
       {
        "label": "F6",
-       "ref": "hse_alcohol-poisoning",
-       "where": "What happens in hospital",
-       "quote": "This can help prevent complications, such as liver and heart failure. These can be fatal.",
-       "sha": "d17954f9059ee72a"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says normal bodily functions begin to shut down, not that they shut down. It describes liver and heart failure as complications treatment can help prevent, but does not directly say poisoning causes them."
-    },
-    {
-     "part": "how2",
-     "text": "Cumulative consumption, acute intoxication, and dependent drinking can affect organs and tissues.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "griswold_2018",
-       "where": "Introduction",
-       "quote": "through cumulative consumption leading to adverse effects on organs and tissues; by acute intoxication leading to injuries or poisoning; and by dependent drinking leading to impairments and potentially self-harm or violence.",
-       "sha": "3073d9bc157d510c"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "Only cumulative consumption is linked to adverse effects on organs and tissues; acute intoxication and dependent drinking are linked to different harms."
-    },
-    {
-     "part": "how3",
-     "text": "Drinking alcohol with opioids or benzodiazepines can make it hard to breathe and lead to early death.",
-     "rests_on": [
-      {
-       "label": "F7",
        "ref": "cdc_other-drug-use",
        "where": "Health effects / Fact",
        "quote": "Drinking alcohol at the same time or within a few hours of using other drugs like opioids or benzodiazepines can cause serious harm. It can make it hard to breathe, which can damage your brain and other organs. This can also lead to early death.",
        "sha": "10c41e0615fd0d12"
       },
       {
-       "label": "F8",
-       "ref": "cdc_other-drug-use",
-       "where": "Key points",
-       "quote": "If you drink alcohol while using other drugs, the effects may be stronger and more deadly than using either one alone.",
-       "sha": "e936af6adcec14bc"
+       "label": "F2",
+       "ref": "griswold_2018",
+       "where": "Introduction",
+       "quote": "Determination of harm due to alcohol use is complicated further by the multiple mechanisms through which alcohol use affects health: through cumulative consumption leading to adverse effects on organs and tissues; by acute intoxication leading to injuries or poisoning; and by dependent drinking leading to impairments and potentially self-harm or violence.",
+       "sha": "3073d9bc157d510c"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage limits the claim to drinking alcohol at the same time as, or within a few hours of, using opioids or benzodiazepines; the sentence omits that timing."
+     "said": "The passages say alcohol poisoning causes bodily functions to begin shutting down, but do not say this can kill by causing organ failure. They say mixing alcohol with opioids or benzodiazepines can make breathing difficult, not stop breathi"
+    },
+    {
+     "part": "but",
+     "text": "This risk applies when too much alcohol is in the blood, causing normal body functions to stop working.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "hse_alcohol-poisoning",
+       "where": "Top of the page",
+       "quote": "Alcohol poisoning happens when you have too much alcohol in your blood and your normal bodily functions begin to shut down.",
+       "sha": "5ac9c740aafa14a1"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says bodily functions begin to shut down, not that they stop working; it also does not establish a risk of death."
+    },
+    {
+     "part": "how1",
+     "text": "When blood alcohol levels get too high, the body's normal functions start to shut down, which can be fatal.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "hse_alcohol-poisoning",
+       "where": "Top of the page",
+       "quote": "Alcohol poisoning happens when you have too much alcohol in your blood and your normal bodily functions begin to shut down.",
+       "sha": "5ac9c740aafa14a1"
+      },
+      {
+       "label": "F5",
+       "ref": "hse_alcohol-poisoning",
+       "where": "What happens in hospital",
+       "quote": "This can help prevent complications, such as liver and heart failure. These can be fatal.",
+       "sha": "d17954f9059ee72a"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Using alcohol with opioids or benzodiazepines can make breathing difficult, damage the brain and organs, and increase overdose risk.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "cdc_other-drug-use",
+       "where": "Health effects / Fact",
+       "quote": "Drinking alcohol at the same time or within a few hours of using other drugs like opioids or benzodiazepines can cause serious harm. It can make it hard to breathe, which can damage your brain and other organs. This can also lead to early death.",
+       "sha": "10c41e0615fd0d12"
+      },
+      {
+       "label": "F7",
+       "ref": "cdc_other-drug-use",
+       "where": "Health effects / Fact",
+       "quote": "Using alcohol together with other drugs can increase your risk of: Overdose.",
+       "sha": "10c41e0615fd0d12"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Alcohol harms health by damaging organs over time, causing acute injuries or poisoning, and leading to self-harm or violence.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "griswold_2018",
+       "where": "Introduction",
+       "quote": "Determination of harm due to alcohol use is complicated further by the multiple mechanisms through which alcohol use affects health: through cumulative consumption leading to adverse effects on organs and tissues; by acute intoxication leading to injuries or poisoning; and by dependent drinking leading to impairments and potentially self-harm or violence.",
+       "sha": "3073d9bc157d510c"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage narrows self-harm or violence to dependent drinking and says these outcomes are potential; the sentence omits both qualifications."
     }
    ]
   },
   {
    "try": 3,
-   "why": "a rule was broken: written again",
+   "why": "the last draft: no answer",
    "parts": [
     {
      "part": "short",
-     "text": "Alcohol can cause death through cumulative consumption, acute intoxication, and dependent drinking. Drinking alcohol with other drugs can make it hard to breathe and lead to early death.",
+     "text": "Alcohol poisoning can kill when too much alcohol in the blood makes normal bodily functions begin to shut down. Mixing alcohol with opioids or benzodiazepines can also lead to early death.",
      "rests_on": [
       {
        "label": "F4",
-       "ref": "griswold_2018",
-       "where": "Introduction",
-       "quote": "through cumulative consumption leading to adverse effects on organs and tissues; by acute intoxication leading to injuries or poisoning; and by dependent drinking leading to impairments and potentially self-harm or violence.",
-       "sha": "3073d9bc157d510c"
-      },
-      {
-       "label": "F5",
-       "ref": "hse_alcohol-poisoning",
-       "where": "Top of the page",
-       "quote": "Alcohol poisoning happens when you have too much alcohol in your blood and your normal bodily functions begin to shut down.",
-       "sha": "5ac9c740aafa14a1"
-      },
-      {
-       "label": "F7",
-       "ref": "cdc_other-drug-use",
-       "where": "Health effects / Fact",
-       "quote": "Drinking alcohol at the same time or within a few hours of using other drugs like opioids or benzodiazepines can cause serious harm. It can make it hard to breathe, which can damage your brain and other organs. This can also lead to early death.",
-       "sha": "10c41e0615fd0d12"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: a clinical word where an everyday one exists (“intoxication”): say it plainly"
-    },
-    {
-     "part": "but",
-     "text": "The effects may be more deadly when using alcohol with other drugs.",
-     "rests_on": [
-      {
-       "label": "F8",
-       "ref": "cdc_other-drug-use",
-       "where": "Key points",
-       "quote": "If you drink alcohol while using other drugs, the effects may be stronger and more deadly than using either one alone.",
-       "sha": "e936af6adcec14bc"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Alcohol poisoning occurs when there is too much alcohol in the blood and normal bodily functions begin to shut down, and complications like liver and heart failure can be fatal.",
-     "rests_on": [
-      {
-       "label": "F5",
        "ref": "hse_alcohol-poisoning",
        "where": "Top of the page",
        "quote": "Alcohol poisoning happens when you have too much alcohol in your blood and your normal bodily functions begin to shut down.",
@@ -809,52 +777,153 @@
       },
       {
        "label": "F6",
-       "ref": "hse_alcohol-poisoning",
-       "where": "What happens in hospital",
-       "quote": "This can help prevent complications, such as liver and heart failure. These can be fatal.",
-       "sha": "d17954f9059ee72a"
+       "ref": "cdc_other-drug-use",
+       "where": "Health effects / Fact",
+       "quote": "Drinking alcohol at the same time or within a few hours of using other drugs like opioids or benzodiazepines can cause serious harm. It can make it hard to breathe, which can damage your brain and other organs. This can also lead to early death.",
+       "sha": "10c41e0615fd0d12"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The HSE passage does not say alcohol poisoning can kill. The CDC passage says alcohol use at the same time as, or within a few hours of, other drugs such as opioids or benzodiazepines can lead to early death; the sentence omits that timing "
     },
     {
-     "part": "how2",
-     "text": "Alcohol use causes death through cumulative consumption affecting organs and tissues, acute intoxication, and dependent drinking.",
+     "part": "but",
+     "text": "This risk applies when alcohol levels are high enough to start shutting down bodily functions, or when mixed with other drugs.",
      "rests_on": [
       {
        "label": "F4",
-       "ref": "griswold_2018",
-       "where": "Introduction",
-       "quote": "through cumulative consumption leading to adverse effects on organs and tissues; by acute intoxication leading to injuries or poisoning; and by dependent drinking leading to impairments and potentially self-harm or violence.",
-       "sha": "3073d9bc157d510c"
+       "ref": "hse_alcohol-poisoning",
+       "where": "Top of the page",
+       "quote": "Alcohol poisoning happens when you have too much alcohol in your blood and your normal bodily functions begin to shut down.",
+       "sha": "5ac9c740aafa14a1"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says alcohol poisoning happens when too much alcohol is in the blood and bodily functions begin to shut down, but it does not establish a risk of death or say that this risk applies when alcohol is mixed with other drugs."
     },
     {
-     "part": "how3",
-     "text": "Drinking alcohol at the same time or within a few hours of using other drugs like opioids or benzodiazepines can make it hard to breathe and lead to early death.",
+     "part": "how2",
+     "text": "Drinking alcohol with opioids or benzodiazepines can make it hard to breathe, damage the brain and other organs, and lead to early death. It can also increase the risk of overdose.",
      "rests_on": [
       {
-       "label": "F7",
+       "label": "F6",
        "ref": "cdc_other-drug-use",
        "where": "Health effects / Fact",
        "quote": "Drinking alcohol at the same time or within a few hours of using other drugs like opioids or benzodiazepines can cause serious harm. It can make it hard to breathe, which can damage your brain and other organs. This can also lead to early death.",
        "sha": "10c41e0615fd0d12"
       },
       {
-       "label": "F8",
+       "label": "F7",
        "ref": "cdc_other-drug-use",
-       "where": "Key points",
-       "quote": "If you drink alcohol while using other drugs, the effects may be stronger and more deadly than using either one alone.",
-       "sha": "e936af6adcec14bc"
+       "where": "Health effects / Fact",
+       "quote": "Using alcohol together with other drugs can increase your risk of: Overdose.",
+       "sha": "10c41e0615fd0d12"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: it repeats 11 words of the short answer (“can make it hard to breathe and lead to”): each line of How adds something the short answer does not already say; it copies 20 words of its source in a row (“drinking alcohol at the same time or within …”): say it in your own plain words; a source's "
+     "by": "the second reader",
+     "said": "The passage limits the harm to alcohol use at the same time as, or within a few hours of, using other drugs. The sentence leaves out that timing condition."
+    },
+    {
+     "part": "how3",
+     "text": "Harm from alcohol use occurs through cumulative consumption damaging organs, acute intoxication causing injuries or poisoning, and dependent drinking leading to self-harm or violence.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "griswold_2018",
+       "where": "Introduction",
+       "quote": "Determination of harm due to alcohol use is complicated further by the multiple mechanisms through which alcohol use affects health: through cumulative consumption leading to adverse effects on organs and tissues; by acute intoxication leading to injuries or poisoning; and by dependent drinking leading to impairments and potentially self-harm or violence.",
+       "sha": "3073d9bc157d510c"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says cumulative consumption leads to adverse effects on organs and tissues, not necessarily that it damages them. It also says dependent drinking can potentially lead to self-harm or violence; the sentence states this more certa"
     }
    ]
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.5946,
+   "but": 0.0186,
+   "how2": 0.7855,
+   "how3": 0.7701
+  },
+  "scores_quotes_alone": {
+   "short": 0.3274,
+   "but": 0.1393,
+   "how2": 0.4226,
+   "how3": 0.7847
+  }
+ },
+ "dropped": [
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "Alcohol poisoning happens when too much alcohol in the blood makes normal bodily functions begin to shut down. Complications like liver and heart failure can be fatal.",
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "hse_alcohol-poisoning",
+     "where": "Top of the page",
+     "quote": "Alcohol poisoning happens when you have too much alcohol in your blood and your normal bodily functions begin to shut down.",
+     "sha": "5ac9c740aafa14a1"
+    },
+    {
+     "label": "F5",
+     "ref": "hse_alcohol-poisoning",
+     "where": "What happens in hospital",
+     "quote": "This can help prevent complications, such as liver and heart failure. These can be fatal.",
+     "sha": "d17954f9059ee72a"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 15 words of the short answer (“when too much alcohol in the blood makes normal”): each line of How adds something the short answer does not already say"
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "Drinking alcohol with opioids or benzodiazepines can make it hard to breathe, damage the brain and other organs, and lead to early death. It can also increase the risk of overdose.",
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "cdc_other-drug-use",
+     "where": "Health effects / Fact",
+     "quote": "Drinking alcohol at the same time or within a few hours of using other drugs like opioids or benzodiazepines can cause serious harm. It can make it hard to breathe, which can damage your brain and other organs. This can also lead to early death.",
+     "sha": "10c41e0615fd0d12"
+    },
+    {
+     "label": "F7",
+     "ref": "cdc_other-drug-use",
+     "where": "Health effects / Fact",
+     "quote": "Using alcohol together with other drugs can increase your risk of: Overdose.",
+     "sha": "10c41e0615fd0d12"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage limits the harm to alcohol use at the same time as, or within a few hours of, using other drugs. The sentence leaves out that timing condition."
+  },
+  {
+   "try": 3,
+   "part": "how3",
+   "text": "Harm from alcohol use occurs through cumulative consumption damaging organs, acute intoxication causing injuries or poisoning, and dependent drinking leading to self-harm or violence.",
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "griswold_2018",
+     "where": "Introduction",
+     "quote": "Determination of harm due to alcohol use is complicated further by the multiple mechanisms through which alcohol use affects health: through cumulative consumption leading to adverse effects on organs and tissues; by acute intoxication leading to injuries or poisoning; and by dependent drinking leading to impairments and potentially self-harm or violence.",
+     "sha": "3073d9bc157d510c"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage says cumulative consumption leads to adverse effects on organs and tissues, not necessarily that it damages them. It also says dependent drinking can potentially lead to self-harm or violence; the sentence states this more certa"
   }
  ],
  "place": {
