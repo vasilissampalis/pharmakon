@@ -1,6 +1,6 @@
 {
  "_note": "Lean pipeline of decision 65 (docs/HANDOFF-2026-12-04.md). One batch per chat. Written at every step so a chat stopped by a usage limit resumes here. 'next' is the step to do; each batch lists its myths, papers, agents, state and tokens.",
- "next": "h04",
+ "next": "h05",
  "steps": [
   {
    "id": "build",
@@ -1828,9 +1828,10 @@
   {
    "id": "hart-rest",
    "state": "next",
-   "what": "the rest of hart.tsv by rank. h01, h02, h03 done. Next h04: ONLY 174 rows of the rest have no file in his folder (checked 7 Dec: of 180 unused rows only 6 had files, 5 of them already used). Before staging, list his PDFs folder (device_list_dir recursive; parse the saved JSON) and take only rows whose file is there and not yet cited (search claims by ref id, not DOI). If too few files are there, ask him to save the next papers (the papers page's All myth papers tab, from rank 186) and give him the list.",
+   "what": "the rest of hart.tsv by rank. h01, h02, h03, h04 done. Next h04: ONLY 174 rows of the rest have no file in his folder (checked 7 Dec: of 180 unused rows only 6 had files, 5 of them already used). Before staging, list his PDFs folder (device_list_dir recursive; parse the saved JSON) and take only rows whose file is there and not yet cited (search claims by ref id, not DOI). If too few files are there, ask him to save the next papers (the papers page's All myth papers tab, from rank 186) and give him the list.",
    "first_in_h02": "Skip hart_2000b and every paper whose earlier reading or check an automatic filter stopped (search the claim's changelog and editor notes for 'stopped' before staging). Re-stage schlag_2022 and dos-santos_2017 only if he says he re-saved them (check title and SHA-256 against litjens_2014). A checker's 'confirmed' with a note that part of extracted lies past the packet is set to not-found and re-checked on whole pages.",
-   "first_in_h04": "He was given a page of the 168 papers not on his laptop (artifact 3b487d2b-ac78-4237-b458-ca9d41f756e7, 7 Dec; list in data/verification/v65/to-save-2026-12-07.tsv). When he says he saved some: list his PDFs folder, take rows of that file whose file is now there, stage, title-check, then the usual run."
+   "first_in_h04": "He was given a page of the 168 papers not on his laptop (artifact 3b487d2b-ac78-4237-b458-ca9d41f756e7, 7 Dec; list in data/verification/v65/to-save-2026-12-07.tsv). When he says he saved some: list his PDFs folder, take rows of that file whose file is now there, stage, title-check, then the usual run.",
+   "first_in_h05": "Continue the 168 saved papers (to-save-2026-12-07.tsv) by rank after the 14 myths of h04: group by hart.tsv question as in h04 (skip the PCP strength myth: writer 858's, filtered), take about the next 14 myths (from 'Does naloxone...' is done; start at 'What are ecstasy's real long-term risks? The case for harm', rank 204), check each myth for existing answers (patch, not new), refs_from_saved.py before v65_prep.py. Stage all PDFs first, then tell him he can close the laptop."
   },
   {
    "id": "h03",
@@ -1970,7 +1971,7 @@
   },
   {
    "id": "h04",
-   "state": "running",
+   "state": "published",
    "started": "2026-12-07",
    "what": "rest of hart.tsv, batch 4: first 14 myths (by rank) of the 168 papers he saved on 7 December (to-save-2026-12-07.tsv); writers on the session's model (effort high), checkers Sonnet (effort medium)",
    "myths": [
@@ -2099,8 +2100,43 @@
     "fix pass 1002 done (c57dd8e): cl_coc_heart 0.2.1 (no 'autopsy study'; new anchors 14-15), cl_pop_eye_symptoms_survey 0.2.1 (new anchor 9), fix patch w1002b (levamisole: 'no figure, count or source') applied; no disagreement",
     "re-check c1007 (Sonnet, whole pages): new anchors of the fix passes, lines and cards of all 14 answers",
     "re-check c1007 (Sonnet, whole pages; 15 new anchors, lines of 14 answers, 28 cards): its anchor_index labels for results 6-15 were wrong (set from the task file by n); 11 confirmed, 4 corrected; lines 10 ok 4 fix (aya hospital care as the authors' link; nicotine 'no studies'; CBD 'no dulled thinking'; dark spirits 'most could tell'); rate 12 ok 2 fix; cards 24 ok 3 fix 1 reject (duplicate), 2 weak",
-    "editor's follow-through (editor.md): cl_nic_focus 'methods describe no test for publication bias' dropped (no checked anchor); cl_pop_eye_symptoms_survey 25.7% marked editors' calculation; cl_alc_dark_spirits_hangover plain and grade narrowed to 36 of 43 / 30 of 52; anchor check 139, 0 to fix"
-   ]
+    "editor's follow-through (editor.md): cl_nic_focus 'methods describe no test for publication bias' dropped (no checked anchor); cl_pop_eye_symptoms_survey 25.7% marked editors' calculation; cl_alc_dark_spirits_hangover plain and grade narrowed to 36 of 43 / 30 of 52; anchor check 139, 0 to fix",
+    "14 study cards merged; 10 new answers merged; editor's debate box for contested cl_can_use_trends_us (patch_v65_h04_editor.json); v65_publish placed all 14; snapshot; validator 0 hard; build (Insight index not built locally: 'tokenizers' missing here, built on GitHub), build_public, worker tests (296) passed; site 2.36.18, deploy request deploy-h04",
+    "cl_alc_dark_spirits_hangover: section 7, left out by the build until he approves it"
+   ],
+   "published": {
+    "site": "2.36.18",
+    "claims": [
+     "cl_aya_depression",
+     "cl_nic_focus",
+     "cl_kra_poison_centres",
+     "cl_coc_heart",
+     "cl_pop_eye_symptoms_survey",
+     "cl_can_use_trends_us",
+     "cl_can_heart_survey",
+     "cl_can_cbd_high",
+     "cl_opi_naloxone_waking"
+    ],
+    "revised": [
+     "cl_coc_levamisole",
+     "cl_can_legal_road_deaths",
+     "cl_can_dependence_how_many",
+     "cl_opi_who_uses_heroin"
+    ],
+    "held_for_his_approval": [
+     "cl_alc_dark_spirits_hangover (section 7)"
+    ]
+   },
+   "tokens": {
+    "writer_1001": 273409,
+    "writer_1002": 358687,
+    "writer_1003": 322334,
+    "writer_1004": 293972,
+    "checker_1005": 283065,
+    "checker_1006": 296872,
+    "checker_1007": 185083,
+    "note": "agent totals incl. fix passes (2013422); 13 answers published (9 new, 4 revised) plus 1 held for section 7 approval; per answer about 143800 (14 answers); the editor's share not counted"
+   }
   }
  ],
  "skipped_papers": [
@@ -2130,7 +2166,9 @@
   "s05 writer 945's commit (cl_amph_study_drug_grades, cl_lsd_microdosing): stopped by an automatic filter; held"
  ],
  "for_him": [
-  "s05 writer 945: its answers 'Do students who take Adderall get better grades?' and 'Does microdosing LSD really work?' were written, but an automatic filter stopped its save; held, not published, his call"
+  "s05 writer 945: its answers 'Do students who take Adderall get better grades?' and 'Does microdosing LSD really work?' were written, but an automatic filter stopped its save; held, not published, his call",
+  "h04: approve (or not) the section 7 answer 'Do dark spirits give worse hangovers?' (cl_alc_dark_spirits_hangover, bourbon vs vodka, Rohsenow 2010); checked, held until he approves",
+  "h04: 3 papers of the 168 are not in his folder: Caffeine/temple_2017_fpsyt_2017_00080.pdf (10.3389/fpsyt.2017.00080), DMT-Ayahuasca/gmezsousa_2021_JCP_0000000000001343.pdf (10.1097/JCP.0000000000001343), Kratom/singh_2014_j_drugalcdep_2014_03_017.pdf (10.1016/j.drugalcdep.2014.03.017)"
  ],
  "paper_file_names": "When asking him for a paper, always give the folder and the exact file name, ready to copy (his standing rule, 6 December 2026). Folder: the folder column of papers-2026-12-03/hart.tsv. File name: the reference id (as the Crossref records' \"id\" gives it, punctuation dropped: scott-ham_2005 -> scottham_2005) + '_' + the DOI's last path segment with every non-alphanumeric turned into '_' + '.pdf'. So 10.1016/j.neubiorev.2016.02.003 -> roberts_2016_j_neubiorev_2016_02_003.pdf; 10.1093/brain/awh046 -> moszczynska_2004_awh046.pdf. It goes in PDFs/<folder>/."
 }
