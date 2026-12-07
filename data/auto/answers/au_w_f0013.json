@@ -17,40 +17,39 @@
   "benzodiazepines"
  ],
  "made": {
-  "on": "2026-11-30",
+  "on": "2026-12-07",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
    "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "groq:openai/gpt-oss-120b",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "@cf/openai/gpt-oss-120b",
    "team": "team B",
    "reader_2": "groq:openai/gpt-oss-20b",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "46326766913",
+  "run": "47736422552",
   "read_by": {
-   "gemini-3.5-flash-lite": 3,
-   "gemini-3.1-flash-lite": 1
+   "gemini-3.1-flash-lite": 2,
+   "gemini-3.5-flash-lite": 2
   },
-  "read_seconds": 47,
+  "read_seconds": 29,
   "from": {
-   "papers": 2,
+   "papers": 1,
    "summaries": 0,
    "official": 2
   },
-  "neurons": 246.3,
-  "seconds": 87
+  "neurons": 746.3,
+  "seconds": 187
  },
- "status": "none",
- "why": "the second reader did not accept the answer",
+ "status": "published",
+ "why": "passed every gate",
  "gates": {
-  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gemini-3.5-flash-lite read from there",
-  "read": "11 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.95, but 0.97, how2 0.86, how3 0.99, how4 0.97",
-  "check": "short: accepted; but: accepted; how2: NOT accepted: The passage states this, but its source is the Alcohol and Drug Foundation, not a peer-reviewed paper or an official body's page as the editor requires.; how3: NOT accepted: The review reports these as the most common adverse events among the studies it examined, which were in patients with mental and behavioral disorders; the sentence presents the finding as applying to lorazepam generally.; how4: NOT accepted: The passage reports giddiness and dizziness in the study, but does not establish that sublingual lorazepam caused them.",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out)"
+  "read": "11 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how4: a word a 14-year-old would not know (“anxiolytic”): say it in everyday words, or explain it in brackets right after it)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.12, but 0.97, how1 0.83, how2 0.91, how3 0.99",
+  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b); it also found that the short answer answers the question and that the But is about that answer",
+  "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
   {
@@ -87,10 +86,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
+     "verified_on": "2026-12-07",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-07"
      }
     },
     "volume": "12",
@@ -113,14 +112,14 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "We performed a systematic review with focus on lorazepam, including all randomized clinical trials on lorazepam in mental and behavioral disorders, excluding studies on dementia and pediatric patients and in mixed conditions.",
-    "text": "a systematic review of randomized clinical trials on lorazepam in mental and behavioral disorders"
+    "text": "A systematic review of randomized clinical trials on the use of lorazepam for acute agitation in patients with mental and behavioral disorders."
    },
    "findings": [
     {
      "passage": 1,
      "where": "Abstract",
-     "quote": "As expected, the safety of lorazepam among the different studies was consistent with its well-characterized profile with dizziness, sedation, and somnolence being the most common adverse events.",
-     "text": "The safety profile of lorazepam includes dizziness, sedation, and somnolence as the most common adverse events.",
+     "quote": "the safety of lorazepam among the different studies was consistent with its well-characterized profile with dizziness, sedation, and somnolence being the most common adverse events.",
+     "text": "The most common adverse events associated with lorazepam are dizziness, sedation, and somnolence.",
      "id": "F1",
      "second_hand": ""
     },
@@ -128,121 +127,22 @@
      "passage": 16,
      "where": "Results › Safety",
      "quote": "Dizziness was reported in ≥10% of patients in 3 trials; sedation/somnolence was documented in about 10% of patients in three trials as well.",
-     "text": "Dizziness was reported in 10% or more of patients in three trials, and sedation or somnolence was documented in about 10% of patients in three trials.",
+     "text": "Dizziness was reported in 10% or more of patients in 3 trials, and sedation or somnolence was documented in about 10% of patients in three trials.",
      "id": "F2",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "A"
-  },
-  {
-   "read": "full",
-   "ref": {
-    "id": "hasanzarrini_2023",
-    "type": "article-journal",
-    "title": "Evaluation of the sedative effect of sublingual lorazepam versus placebo in patients underwent endoscopy: A double-blind, randomized controlled clinical trial",
-    "author": [
-     {
-      "family": "Hasanzarrini",
-      "given": "Maryam"
-     },
-     {
-      "family": "Nirumandi Jahromi",
-      "given": "Samira"
-     },
-     {
-      "family": "Mohammad Salehi",
-      "given": "Amir"
-     },
-     {
-      "family": "Ataei",
-      "given": "Sara"
-     },
-     {
-      "family": "Seyfi",
-      "given": "Zohreh"
-     },
-     {
-      "family": "Poorolajal",
-      "given": "Jalal"
-     }
-    ],
-    "container-title": "Therapeutic Advances in Gastrointestinal Endoscopy",
-    "issued": {
-     "date-parts": [
-      [
-       2023
-      ]
-     ]
-    },
-    "DOI": "10.1177/26317745231219597",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-11-30"
-     }
-    },
-    "volume": "16",
-    "number": "26317745231219597",
-    "PMCID": "PMC10748895"
-   },
-   "doi": "10.1177/26317745231219597",
-   "pmcid": "PMC10748895",
-   "title": "Evaluation of the sedative effect of sublingual lorazepam versus placebo in patients underwent endoscopy: a double-blind, randomized controlled clinical trial",
-   "year": 2023,
-   "journal": "Therapeutic advances in gastrointestinal endoscopy",
-   "kind": "other",
-   "people": true,
-   "near": 0.676,
-   "money": [
-    "None.",
-    "Funding: The authors disclosed receipt of the following financial support for the research, authorship, and/or publication of this article: This study was funded by Hamadan University of Medical Science, Hamadan, Iran (951126764).",
-    "The authors declare that there is no conflict of interest."
-   ],
-   "design": null,
-   "findings": [
-    {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "Lorazepam is a potent benzodiazepine with anxiolytic and sedative effects.",
-     "text": "Lorazepam is a potent benzodiazepine that has sedative and anxiolytic effects.",
-     "id": "F3",
-     "second_hand": ""
-    },
-    {
-     "passage": 42,
-     "where": "Discussion",
-     "quote": "sublingual lorazepam showed the desired sedative and anxiolytic effect but it was associated with more significant side effects, such as dizziness, ptosis, and lengthy psychomotor impairment",
-     "text": "Sublingual lorazepam provides sedative and anxiolytic effects but can cause side effects including dizziness, ptosis, and lengthy psychomotor impairment.",
-     "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 42,
-     "where": "Discussion",
-     "quote": "in our study except for giddiness and dizziness, no other side effects were observed.",
-     "text": "In this study, the only observed side effects of sublingual lorazepam were giddiness and dizziness.",
-     "id": "F5",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 44,
-     "where": "Strengths and limitations",
-     "quote": "The most important limitations of the present study were the investigation of a single dose of sublingual lorazepam and there is no comparison with other sedative agents",
-     "text": "The study was limited by investigating only a single dose of sublingual lorazepam and failing to compare it with other sedative agents.",
+     "passage": 21,
+     "where": "Discussion",
+     "quote": "the heterogeneity of trials from multiple points of view hindered additional analyses.",
+     "text": "The heterogeneity of the trials from multiple points of view hindered additional analyses.",
      "id": "L1",
      "second_hand": ""
     }
    ],
-   "tag": "B"
+   "tag": "A"
   },
   {
    "read": "page",
@@ -269,15 +169,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       30
+       12,
+       7
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-30"
+     "verified_on": "2026-12-07"
     },
     "publisher": "DailyMed",
     "genre": "Drug label"
@@ -299,15 +199,15 @@
      "passage": 23,
      "where": "Adverse reactions",
      "quote": "In a sample of about 3500 patients treated for anxiety, the most frequent adverse reaction to lorazepam was sedation (15.9%), followed by dizziness (6.9%), weakness (4.2%), and unsteadiness (3.4%).",
-     "text": "In a sample of about 3500 patients treated for anxiety, the most frequent adverse reaction to lorazepam was sedation (15.9%), followed by dizziness (6.9%), weakness (4.2%), and unsteadiness (3.4%).",
+     "text": "In a sample of about 3500 patients treated for anxiety, the most frequent adverse reactions were sedation (15.9%), dizziness (6.9%), weakness (4.2%), and unsteadiness (3.4%).",
      "id": "F6",
      "second_hand": ""
     },
     {
      "passage": 24,
      "where": "Adverse reactions",
-     "quote": "Other adverse reactions to benzodiazepines, including lorazepam are fatigue, drowsiness, amnesia, memory impairment, confusion, disorientation, depression, unmasking of depression, disinhibition, euphoria, suicidal ideation/attempt, ataxia, asthenia, extrapyramidal symptoms, convulsions/seizures, tremor, vertigo, eye function/visual disturbance (including diplopia and blurred vision), dysarthria/slurred speech, change in libido, impotence, decreased orgasm; headache, coma; respiratory depression, apnea, worsening of sleep apnea, worsening of obstructive pulmonary disease;",
-     "text": "Other adverse reactions to benzodiazepines, including lorazepam are fatigue, drowsiness, amnesia, memory impairment, confusion, disorientation, depression, unmasking of depression, disinhibition, euphoria, suicidal ideation/attempt, ataxia, asthenia, extrapyramidal symptoms, convulsions/seizures, tremor, vertigo, eye function/visual disturbance (including diplopia and blurred vision), dysarthria/slurred speech, change in libido, impotence, decreased orgasm; headache, coma; respiratory depression, apnea, worsening of sleep apnea, worsening of obstructive pulmonary disease.",
+     "quote": "Other adverse reactions to benzodiazepines, including lorazepam are fatigue, drowsiness, amnesia, memory impairment, confusion, disorientation, depression, unmasking of depression, disinhibition, euphoria, suicidal ideation/attempt, ataxia, asthenia, extrapyramidal symptoms, convulsions/seizures, tremor, vertigo",
+     "text": "Other adverse reactions to lorazepam include fatigue, drowsiness, amnesia, memory impairment, confusion, disorientation, depression, disinhibition, euphoria, suicidal ideation/attempt, ataxia, asthenia, extrapyramidal symptoms, convulsions/seizures, tremor, and vertigo.",
      "id": "F7",
      "second_hand": ""
     },
@@ -315,12 +215,21 @@
      "passage": 25,
      "where": "Adverse reactions",
      "quote": "Paradoxical reactions, including anxiety, excitation, agitation, hostility, aggression, rage, sleep disturbances/insomnia, sexual arousal, and hallucinations may occur.",
-     "text": "Paradoxical reactions, including anxiety, excitation, agitation, hostility, aggression, rage, sleep disturbances/insomnia, sexual arousal, and hallucinations may occur.",
+     "text": "Paradoxical reactions, including anxiety, excitation, agitation, hostility, aggression, rage, sleep disturbances/insomnia, sexual arousal, and hallucinations, may occur.",
      "id": "F8",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 3,
+     "where": "Indications and usage",
+     "quote": "The effectiveness of lorazepam tablets in long-term use, that is, more than 4 months, has not been assessed by systematic clinical studies.",
+     "text": "The effectiveness of lorazepam tablets for use longer than 4 months has not been assessed by systematic clinical studies.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
    "tag": "C"
   },
   {
@@ -348,15 +257,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       30
+       12,
+       7
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-30"
+     "verified_on": "2026-12-07"
     }
    },
    "title": "Benzodiazepines",
@@ -373,26 +282,26 @@
    "design": null,
    "findings": [
     {
-     "passage": 1,
-     "where": "What are benzodiazepines?",
-     "quote": "Benzodiazepines (benzos) are depressants, which means they slow down the messages travelling between the brain and the body. Depressants can make people feel calm, relaxed and drowsy.",
-     "text": "Benzodiazepines are depressants that slow down the messages between the brain and the body, which can make people feel calm, relaxed, and drowsy.",
-     "id": "F9",
-     "second_hand": ""
-    },
-    {
      "passage": 9,
      "where": "Effects of benzodiazepines / Effects",
      "quote": "Effects can include: reduced anxiety; feeling calm; drowsiness, sleepiness; fatigue; relaxed muscles; reduced coordination; impaired thinking; lower inhibitions; intense pleasure; dizziness; impulsive behaviours; short term memory loss; slurred speech.",
-     "text": "Effects of benzodiazepines can include reduced anxiety, feeling calm, drowsiness, sleepiness, fatigue, relaxed muscles, reduced coordination, impaired thinking, lower inhibitions, intense pleasure, dizziness, impulsive behaviours, short term memory loss, and slurred speech.",
-     "id": "F10",
+     "text": "Effects can include reduced anxiety, feeling calm, drowsiness, sleepiness, fatigue, relaxed muscles, reduced coordination, impaired thinking, lower inhibitions, intense pleasure, dizziness, impulsive behaviours, short term memory loss, and slurred speech.",
+     "id": "F9",
      "second_hand": ""
     },
     {
      "passage": 1,
      "where": "What are benzodiazepines?",
      "quote": "Benzodiazepines have anxiety-reducing, sleep-promoting, anti-seizure, muscle relaxant and memory impairing effects.",
-     "text": "Benzodiazepines have anxiety-reducing, sleep-promoting, anti-seizure, muscle relaxant, and memory-impairing effects.",
+     "text": "Benzodiazepines have anxiety-reducing, sleep-promoting, anti-seizure, muscle relaxant and memory impairing effects.",
+     "id": "F10",
+     "second_hand": ""
+    },
+    {
+     "passage": 9,
+     "where": "Effects of benzodiazepines / Effects",
+     "quote": "In some cases, even when only taken occasionally, benzos can have the opposite of the intended calming effect, causing increased anxiety, trouble sleeping, excessive talking, restlessness and mania.",
+     "text": "In some cases, even when only taken occasionally, benzos can have the opposite of the intended calming effect, causing increased anxiety, trouble sleeping, excessive talking, restlessness and mania.",
      "id": "F11",
      "second_hand": ""
     }
@@ -401,9 +310,144 @@
    "tag": "D"
   }
  ],
- "parts": [],
+ "parts": [
+  {
+   "part": "short",
+   "text": "Lorazepam can make people feel calm, drowsy, and relaxed, but also cause dizziness and impaired thinking. It can also have anxiety-reducing, sleep-promoting, and muscle relaxant effects.",
+   "uses": [
+    "F9",
+    "F7"
+   ],
+   "rests_on": [
+    {
+     "label": "F9",
+     "ref": "adf_benzodiazepines",
+     "where": "Effects of benzodiazepines / Effects",
+     "quote": "Effects can include: reduced anxiety; feeling calm; drowsiness, sleepiness; fatigue; relaxed muscles; reduced coordination; impaired thinking; lower inhibitions; intense pleasure; dizziness; impulsive behaviours; short term memory loss; slurred speech.",
+     "sha": "46362f3114e51134"
+    },
+    {
+     "label": "F7",
+     "ref": "label_lorazepam",
+     "where": "Adverse reactions",
+     "quote": "Other adverse reactions to benzodiazepines, including lorazepam are fatigue, drowsiness, amnesia, memory impairment, confusion, disorientation, depression, unmasking of depression, disinhibition, euphoria, suicidal ideation/attempt, ataxia, asthenia, extrapyramidal symptoms, convulsions/seizures, tremor, vertigo",
+     "sha": "cfece30078b4827a"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "Paradoxical reactions, including anxiety and agitation, may occur.",
+   "uses": [
+    "F8"
+   ],
+   "rests_on": [
+    {
+     "label": "F8",
+     "ref": "label_lorazepam",
+     "where": "Adverse reactions",
+     "quote": "Paradoxical reactions, including anxiety, excitation, agitation, hostility, aggression, rage, sleep disturbances/insomnia, sexual arousal, and hallucinations may occur.",
+     "sha": "0a4ddff1e4ee78c6"
+    }
+   ]
+  },
+  {
+   "part": "how1",
+   "text": "In a sample of about 3500 patients treated for anxiety, the most frequent adverse reactions were sedation, dizziness, weakness, and unsteadiness.",
+   "uses": [
+    "F6",
+    "F7",
+    "F8"
+   ],
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "label_lorazepam",
+     "where": "Adverse reactions",
+     "quote": "In a sample of about 3500 patients treated for anxiety, the most frequent adverse reaction to lorazepam was sedation (15.9%), followed by dizziness (6.9%), weakness (4.2%), and unsteadiness (3.4%).",
+     "sha": "67cb81b8af5c05fe"
+    },
+    {
+     "label": "F7",
+     "ref": "label_lorazepam",
+     "where": "Adverse reactions",
+     "quote": "Other adverse reactions to benzodiazepines, including lorazepam are fatigue, drowsiness, amnesia, memory impairment, confusion, disorientation, depression, unmasking of depression, disinhibition, euphoria, suicidal ideation/attempt, ataxia, asthenia, extrapyramidal symptoms, convulsions/seizures, tremor, vertigo",
+     "sha": "cfece30078b4827a"
+    },
+    {
+     "label": "F8",
+     "ref": "label_lorazepam",
+     "where": "Adverse reactions",
+     "quote": "Paradoxical reactions, including anxiety, excitation, agitation, hostility, aggression, rage, sleep disturbances/insomnia, sexual arousal, and hallucinations may occur.",
+     "sha": "0a4ddff1e4ee78c6"
+    }
+   ],
+   "quote": "In a sample of about 3500 patients treated for anxiety, the most frequent adverse reaction",
+   "quote_ref": "label_lorazepam"
+  },
+  {
+   "part": "how2",
+   "text": "Effects can include reduced anxiety, feeling calm, drowsiness, sleepiness, fatigue, relaxed muscles, and impaired thinking.",
+   "uses": [
+    "F9",
+    "F10",
+    "F11"
+   ],
+   "rests_on": [
+    {
+     "label": "F9",
+     "ref": "adf_benzodiazepines",
+     "where": "Effects of benzodiazepines / Effects",
+     "quote": "Effects can include: reduced anxiety; feeling calm; drowsiness, sleepiness; fatigue; relaxed muscles; reduced coordination; impaired thinking; lower inhibitions; intense pleasure; dizziness; impulsive behaviours; short term memory loss; slurred speech.",
+     "sha": "46362f3114e51134"
+    },
+    {
+     "label": "F10",
+     "ref": "adf_benzodiazepines",
+     "where": "What are benzodiazepines?",
+     "quote": "Benzodiazepines have anxiety-reducing, sleep-promoting, anti-seizure, muscle relaxant and memory impairing effects.",
+     "sha": "3237a142f791c10f"
+    },
+    {
+     "label": "F11",
+     "ref": "adf_benzodiazepines",
+     "where": "Effects of benzodiazepines / Effects",
+     "quote": "In some cases, even when only taken occasionally, benzos can have the opposite of the intended calming effect, causing increased anxiety, trouble sleeping, excessive talking, restlessness and mania.",
+     "sha": "46362f3114e51134"
+    }
+   ],
+   "quote": "reduced anxiety; feeling calm; drowsiness, sleepiness; fatigue; relaxed muscles; reduced coordination; impaired thinking; lower inhibitions",
+   "quote_ref": "adf_benzodiazepines"
+  },
+  {
+   "part": "how3",
+   "text": "In patients with mental and behavioral disorders, lorazepam was associated with dizziness, sedation, and somnolence.",
+   "uses": [
+    "DA",
+    "F1"
+   ],
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "amore_2021",
+     "where": "Abstract",
+     "quote": "We performed a systematic review with focus on lorazepam, including all randomized clinical trials on lorazepam in mental and behavioral disorders, excluding studies on dementia and pediatric patients and in mixed conditions.",
+     "sha": "11f8b3b5ab0d8036"
+    },
+    {
+     "label": "F1",
+     "ref": "amore_2021",
+     "where": "Abstract",
+     "quote": "the safety of lorazepam among the different studies was consistent with its well-characterized profile with dizziness, sedation, and somnolence being the most common adverse events.",
+     "sha": "11f8b3b5ab0d8036"
+    }
+   ],
+   "quote": "lorazepam among the different studies was consistent with its well-characterized profile with dizziness, sedation",
+   "quote_ref": "amore_2021"
+  }
+ ],
  "complete": false,
- "missing": "",
+ "missing": "a paper that stands nearer the question could not be read",
  "wanted": [
   {
    "doi": "10.1016/j.pharmthera.2010.01.004",
@@ -444,6 +488,14 @@
    "why": "passed every gate",
    "short": "Lorazepam calms the nervous system, reducing anxiety and relaxing muscles. It can cause sedation, dizziness, weakness, and unsteadiness. Some people feel euphoria or confusion.",
    "complete": false
+  },
+  {
+   "on": "2026-11-30",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -453,20 +505,7 @@
    "kind": "review",
    "at": "10.3389/fpsyt.2021.628965",
    "kept": 2,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "Despite its widespread use, there is remarkably little clinical evidence for the benefits of lorazepam in acute agitation.",
-     "why": "no sentence"
-    },
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "The studies were highly heterogeneous, especially regarding treatment arms, doses, and outcome measures, rendering meta-analysis impossible.",
-     "why": "no sentence"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Evaluation of the sedative effect of sublingual lorazepam versus placebo in patients underwent endoscopy: a double-blind, randomized controlled clinical trial",
@@ -477,9 +516,15 @@
    "thrown": [
     {
      "kind": "text",
-     "text": "A double-blind, randomized controlled clinical trial evaluating the sedative effect of sublingual lorazepam in patients undergoing digestive endoscopy.",
-     "quote": "This study aims to determine the sedative effect of sublingual lorazepam versus placebo as a premedication in patients who underwent DE.",
-     "why": "a number of the sentence is not in its quote"
+     "text": "a double-blind, randomized controlled clinical trial evaluating sublingual lorazepam versus placebo in patients undergoing digestive endoscopy",
+     "quote": "Evaluation of the sedative effect of sublingual lorazepam versus placebo in patients underwent endoscopy: a double-blind, randomized controlled clinical trial (2023)",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "in our study except for giddiness and dizziness, no other side effects were observed.",
+     "why": "no sentence"
     }
    ]
   },
@@ -489,14 +534,7 @@
    "kind": "official",
    "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00960fbd-a5da-408b-9867-62982f20906f",
    "kept": 3,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "The effectiveness of lorazepam tablets in long-term use, that is, more than 4 months, has not been assessed by systematic clinical studies.",
-     "why": "no sentence"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Benzodiazepines",
@@ -509,8 +547,8 @@
  ],
  "plan": {
   "short": [
-   "F6",
-   "F1"
+   "F9",
+   "F7"
   ],
   "direct": "",
   "but": [
@@ -518,38 +556,92 @@
   ],
   "how": [
    [
-    "F6"
+    "F6",
+    "F7",
+    "F8"
    ],
    [
     "F9",
-    "F10"
+    "F10",
+    "F11"
    ],
    [
+    "DA",
     "F1"
    ],
    [
     "F5"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "duration of the effects"
  },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how4",
+   "text": "Sublingual lorazepam showed sedative and anxiolytic effects, but also caused dizziness, ptosis, and lengthy psychomotor impairment.",
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "hasanzarrini_2023",
+     "where": "Discussion",
+     "quote": "sublingual lorazepam showed the desired sedative and anxiolytic effect but it was associated with more significant side effects, such as dizziness, ptosis, and lengthy psychomotor impairment",
+     "sha": "a2fbae98b6b8414e"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: a word a 14-year-old would not know (“anxiolytic”): say it in everyday words, or explain it in brackets right after it"
+  },
+  {
+   "try": 2,
+   "part": "how4",
+   "text": "Sublingual lorazepam showed sedative and anxiolytic effects, but was associated with side effects like dizziness and psychomotor impairment.",
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "hasanzarrini_2023",
+     "where": "Discussion",
+     "quote": "sublingual lorazepam showed the desired sedative and anxiolytic effect but it was associated with more significant side effects, such as dizziness, ptosis, and lengthy psychomotor impairment",
+     "sha": "a2fbae98b6b8414e"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: a word a 14-year-old would not know (“anxiolytic”): say it in everyday words, or explain it in brackets right after it"
+  },
+  {
+   "try": 3,
+   "part": "how4",
+   "text": "Sublingual lorazepam showed sedative and anxiolytic effects, but also caused dizziness, ptosis, and lengthy psychomotor impairment.",
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "hasanzarrini_2023",
+     "where": "Discussion",
+     "quote": "sublingual lorazepam showed the desired sedative and anxiolytic effect but it was associated with more significant side effects, such as dizziness, ptosis, and lengthy psychomotor impairment",
+     "sha": "a2fbae98b6b8414e"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: a word a 14-year-old would not know (“anxiolytic”): say it in everyday words, or explain it in brackets right after it"
+  }
+ ],
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.9506,
-   "but": 0.9745,
-   "how2": 0.8649,
-   "how3": 0.9876,
-   "how4": 0.9695
+   "short": 0.124,
+   "but": 0.9749,
+   "how1": 0.8319,
+   "how2": 0.9129,
+   "how3": 0.989
   },
   "scores_quotes_alone": {
-   "short": 0.7947,
-   "but": 0.9119,
-   "how2": 0.5983,
-   "how3": 0.9587,
-   "how4": 0.6538
+   "short": 0.2845,
+   "but": 0.8951,
+   "how1": 0.9391,
+   "how2": 0.8449,
+   "how3": 0.9026
   }
  },
  "tries": [
@@ -559,30 +651,30 @@
    "parts": [
     {
      "part": "short",
-     "text": "Lorazepam can cause dizziness, sedation, and somnolence. In about 3500 patients, sedation was the most frequent adverse reaction.",
+     "text": "Lorazepam can make people feel calm, drowsy, and relaxed, but also cause dizziness and impaired thinking. It can also have anxiety-reducing and sleep-promoting effects.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "amore_2021",
-       "where": "Abstract",
-       "quote": "As expected, the safety of lorazepam among the different studies was consistent with its well-characterized profile with dizziness, sedation, and somnolence being the most common adverse events.",
-       "sha": "11f8b3b5ab0d8036"
+       "label": "F9",
+       "ref": "adf_benzodiazepines",
+       "where": "Effects of benzodiazepines / Effects",
+       "quote": "Effects can include: reduced anxiety; feeling calm; drowsiness, sleepiness; fatigue; relaxed muscles; reduced coordination; impaired thinking; lower inhibitions; intense pleasure; dizziness; impulsive behaviours; short term memory loss; slurred speech.",
+       "sha": "46362f3114e51134"
       },
       {
-       "label": "F6",
+       "label": "F7",
        "ref": "label_lorazepam",
        "where": "Adverse reactions",
-       "quote": "In a sample of about 3500 patients treated for anxiety, the most frequent adverse reaction to lorazepam was sedation (15.9%), followed by dizziness (6.9%), weakness (4.2%), and unsteadiness (3.4%).",
-       "sha": "67cb81b8af5c05fe"
+       "quote": "Other adverse reactions to benzodiazepines, including lorazepam are fatigue, drowsiness, amnesia, memory impairment, confusion, disorientation, depression, unmasking of depression, disinhibition, euphoria, suicidal ideation/attempt, ataxia, asthenia, extrapyramidal symptoms, convulsions/seizures, tremor, vertigo",
+       "sha": "cfece30078b4827a"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The 3,500 patients in the passage were treated for anxiety; the sentence omits that narrowing."
+     "said": "Relies on non‑official source (Alcohol and Drug Foundation) and includes claims (calm, relaxed, anxiety‑reducing, sleep‑promoting) not found in the FDA passage."
     },
     {
      "part": "but",
-     "text": "Paradoxical reactions, including anxiety and agitation, may occur.",
+     "text": "Paradoxical reactions, including anxiety and agitation, may occur in some cases.",
      "rests_on": [
       {
        "label": "F8",
@@ -592,13 +684,11 @@
        "sha": "0a4ddff1e4ee78c6"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 directly describes effects a person may experience. Sentence 2 adds other possible reactions, but does not limit or cast doubt on the effects stated in sentence 1.)"
+     "ok": true
     },
     {
      "part": "how1",
-     "text": "In about 3500 patients treated for anxiety, sedation was the most frequent adverse reaction.",
+     "text": "In a sample of about 3500 patients treated for anxiety, the most frequent adverse reactions were sedation, dizziness, weakness, and unsteadiness.",
      "rests_on": [
       {
        "label": "F6",
@@ -606,50 +696,71 @@
        "where": "Adverse reactions",
        "quote": "In a sample of about 3500 patients treated for anxiety, the most frequent adverse reaction to lorazepam was sedation (15.9%), followed by dizziness (6.9%), weakness (4.2%), and unsteadiness (3.4%).",
        "sha": "67cb81b8af5c05fe"
+      },
+      {
+       "label": "F7",
+       "ref": "label_lorazepam",
+       "where": "Adverse reactions",
+       "quote": "Other adverse reactions to benzodiazepines, including lorazepam are fatigue, drowsiness, amnesia, memory impairment, confusion, disorientation, depression, unmasking of depression, disinhibition, euphoria, suicidal ideation/attempt, ataxia, asthenia, extrapyramidal symptoms, convulsions/seizures, tremor, vertigo",
+       "sha": "cfece30078b4827a"
+      },
+      {
+       "label": "F8",
+       "ref": "label_lorazepam",
+       "where": "Adverse reactions",
+       "quote": "Paradoxical reactions, including anxiety, excitation, agitation, hostility, aggression, rage, sleep disturbances/insomnia, sexual arousal, and hallucinations may occur.",
+       "sha": "0a4ddff1e4ee78c6"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "Benzodiazepines can make people feel calm, relaxed, and drowsy.",
+     "text": "Benzodiazepines, including lorazepam, can have anxiety-reducing, sleep-promoting, and muscle relaxant effects, but also cause short-term memory loss and impaired thinking.",
      "rests_on": [
       {
        "label": "F9",
        "ref": "adf_benzodiazepines",
+       "where": "Effects of benzodiazepines / Effects",
+       "quote": "Effects can include: reduced anxiety; feeling calm; drowsiness, sleepiness; fatigue; relaxed muscles; reduced coordination; impaired thinking; lower inhibitions; intense pleasure; dizziness; impulsive behaviours; short term memory loss; slurred speech.",
+       "sha": "46362f3114e51134"
+      },
+      {
+       "label": "F10",
+       "ref": "adf_benzodiazepines",
        "where": "What are benzodiazepines?",
-       "quote": "Benzodiazepines (benzos) are depressants, which means they slow down the messages travelling between the brain and the body. Depressants can make people feel calm, relaxed and drowsy.",
+       "quote": "Benzodiazepines have anxiety-reducing, sleep-promoting, anti-seizure, muscle relaxant and memory impairing effects.",
        "sha": "3237a142f791c10f"
+      },
+      {
+       "label": "F11",
+       "ref": "adf_benzodiazepines",
+       "where": "Effects of benzodiazepines / Effects",
+       "quote": "In some cases, even when only taken occasionally, benzos can have the opposite of the intended calming effect, causing increased anxiety, trouble sleeping, excessive talking, restlessness and mania.",
+       "sha": "46362f3114e51134"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "Its passage is from the Alcohol and Drug Foundation, which is neither a peer-reviewed paper nor an official body's page as required by the editor's note."
+     "said": "Relies on non‑official source; positive effects (anxiety‑reducing, sleep‑promoting, muscle relaxant) are not documented by an official or peer‑reviewed source."
     },
     {
      "part": "how3",
-     "text": "The safety profile of lorazepam includes dizziness, sedation, and somnolence.",
+     "text": "In patients with mental and behavioral disorders, lorazepam was associated with dizziness, sedation, and somnolence.",
      "rests_on": [
+      {
+       "label": "DA",
+       "ref": "amore_2021",
+       "where": "Abstract",
+       "quote": "We performed a systematic review with focus on lorazepam, including all randomized clinical trials on lorazepam in mental and behavioral disorders, excluding studies on dementia and pediatric patients and in mixed conditions.",
+       "sha": "11f8b3b5ab0d8036"
+      },
       {
        "label": "F1",
        "ref": "amore_2021",
        "where": "Abstract",
-       "quote": "As expected, the safety of lorazepam among the different studies was consistent with its well-characterized profile with dizziness, sedation, and somnolence being the most common adverse events.",
+       "quote": "the safety of lorazepam among the different studies was consistent with its well-characterized profile with dizziness, sedation, and somnolence being the most common adverse events.",
        "sha": "11f8b3b5ab0d8036"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how4",
-     "text": "In a study, the only observed side effects of sublingual lorazepam were giddiness and dizziness.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "hasanzarrini_2023",
-       "where": "Discussion",
-       "quote": "in our study except for giddiness and dizziness, no other side effects were observed.",
-       "sha": "a2fbae98b6b8414e"
       }
      ],
      "ok": true
@@ -658,25 +769,25 @@
   },
   {
    "try": 2,
-   "why": "the last draft: no answer",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Lorazepam can make people feel sedated, dizzy, and weak. In about 3500 patients treated for anxiety, the most frequent adverse reaction was sedation.",
+     "text": "Lorazepam can cause dizziness, sedation, and somnolence. It also has other adverse reactions like fatigue, drowsiness, and amnesia.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "amore_2021",
        "where": "Abstract",
-       "quote": "As expected, the safety of lorazepam among the different studies was consistent with its well-characterized profile with dizziness, sedation, and somnolence being the most common adverse events.",
+       "quote": "the safety of lorazepam among the different studies was consistent with its well-characterized profile with dizziness, sedation, and somnolence being the most common adverse events.",
        "sha": "11f8b3b5ab0d8036"
       },
       {
-       "label": "F6",
+       "label": "F7",
        "ref": "label_lorazepam",
        "where": "Adverse reactions",
-       "quote": "In a sample of about 3500 patients treated for anxiety, the most frequent adverse reaction to lorazepam was sedation (15.9%), followed by dizziness (6.9%), weakness (4.2%), and unsteadiness (3.4%).",
-       "sha": "67cb81b8af5c05fe"
+       "quote": "Other adverse reactions to benzodiazepines, including lorazepam are fatigue, drowsiness, amnesia, memory impairment, confusion, disorientation, depression, unmasking of depression, disinhibition, euphoria, suicidal ideation/attempt, ataxia, asthenia, extrapyramidal symptoms, convulsions/seizures, tremor, vertigo",
+       "sha": "cfece30078b4827a"
       }
      ],
      "ok": true
@@ -693,125 +804,66 @@
        "sha": "0a4ddff1e4ee78c6"
       }
      ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer"
+    },
+    {
+     "part": "how1",
+     "text": "In a sample of about 3500 patients treated for anxiety, the most frequent adverse reactions were sedation, dizziness, weakness, and unsteadiness.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "label_lorazepam",
+       "where": "Adverse reactions",
+       "quote": "In a sample of about 3500 patients treated for anxiety, the most frequent adverse reaction to lorazepam was sedation (15.9%), followed by dizziness (6.9%), weakness (4.2%), and unsteadiness (3.4%).",
+       "sha": "67cb81b8af5c05fe"
+      }
+     ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "Benzodiazepines can make people feel calm, relaxed, and drowsy.",
+     "text": "Effects can include reduced anxiety, feeling calm, drowsiness, sleepiness, fatigue, and relaxed muscles.",
      "rests_on": [
       {
        "label": "F9",
        "ref": "adf_benzodiazepines",
-       "where": "What are benzodiazepines?",
-       "quote": "Benzodiazepines (benzos) are depressants, which means they slow down the messages travelling between the brain and the body. Depressants can make people feel calm, relaxed and drowsy.",
-       "sha": "3237a142f791c10f"
+       "where": "Effects of benzodiazepines / Effects",
+       "quote": "Effects can include: reduced anxiety; feeling calm; drowsiness, sleepiness; fatigue; relaxed muscles; reduced coordination; impaired thinking; lower inhibitions; intense pleasure; dizziness; impulsive behaviours; short term memory loss; slurred speech.",
+       "sha": "46362f3114e51134"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage states this, but its source is the Alcohol and Drug Foundation, not a peer-reviewed paper or an official body's page as the editor requires."
+     "ok": true
     },
     {
      "part": "how3",
-     "text": "The most common adverse events of lorazepam include dizziness, sedation, and somnolence.",
+     "text": "In patients with mental and behavioral disorders, lorazepam is associated with dizziness, sedation, and somnolence.",
      "rests_on": [
+      {
+       "label": "DA",
+       "ref": "amore_2021",
+       "where": "Abstract",
+       "quote": "We performed a systematic review with focus on lorazepam, including all randomized clinical trials on lorazepam in mental and behavioral disorders, excluding studies on dementia and pediatric patients and in mixed conditions.",
+       "sha": "11f8b3b5ab0d8036"
+      },
       {
        "label": "F1",
        "ref": "amore_2021",
        "where": "Abstract",
-       "quote": "As expected, the safety of lorazepam among the different studies was consistent with its well-characterized profile with dizziness, sedation, and somnolence being the most common adverse events.",
+       "quote": "the safety of lorazepam among the different studies was consistent with its well-characterized profile with dizziness, sedation, and somnolence being the most common adverse events.",
        "sha": "11f8b3b5ab0d8036"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The review reports these as the most common adverse events among the studies it examined, which were in patients with mental and behavioral disorders; the sentence presents the finding as applying to lorazepam generally."
-    },
-    {
-     "part": "how4",
-     "text": "Sublingual lorazepam caused giddiness and dizziness in patients.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "hasanzarrini_2023",
-       "where": "Discussion",
-       "quote": "in our study except for giddiness and dizziness, no other side effects were observed.",
-       "sha": "a2fbae98b6b8414e"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage reports giddiness and dizziness in the study, but does not establish that sublingual lorazepam caused them."
+     "ok": true
     }
    ]
   }
  ],
- "dropped": [
-  {
-   "try": 2,
-   "part": "how1",
-   "text": "In about 3500 patients treated for anxiety, sedation was the most frequent adverse reaction.",
-   "rests_on": [
-    {
-     "label": "F6",
-     "ref": "label_lorazepam",
-     "where": "Adverse reactions",
-     "quote": "In a sample of about 3500 patients treated for anxiety, the most frequent adverse reaction to lorazepam was sedation (15.9%), followed by dizziness (6.9%), weakness (4.2%), and unsteadiness (3.4%).",
-     "sha": "67cb81b8af5c05fe"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
-  },
-  {
-   "try": 2,
-   "part": "how2",
-   "text": "Benzodiazepines can make people feel calm, relaxed, and drowsy.",
-   "rests_on": [
-    {
-     "label": "F9",
-     "ref": "adf_benzodiazepines",
-     "where": "What are benzodiazepines?",
-     "quote": "Benzodiazepines (benzos) are depressants, which means they slow down the messages travelling between the brain and the body. Depressants can make people feel calm, relaxed and drowsy.",
-     "sha": "3237a142f791c10f"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The passage states this, but its source is the Alcohol and Drug Foundation, not a peer-reviewed paper or an official body's page as the editor requires."
-  },
-  {
-   "try": 2,
-   "part": "how3",
-   "text": "The most common adverse events of lorazepam include dizziness, sedation, and somnolence.",
-   "rests_on": [
-    {
-     "label": "F1",
-     "ref": "amore_2021",
-     "where": "Abstract",
-     "quote": "As expected, the safety of lorazepam among the different studies was consistent with its well-characterized profile with dizziness, sedation, and somnolence being the most common adverse events.",
-     "sha": "11f8b3b5ab0d8036"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The review reports these as the most common adverse events among the studies it examined, which were in patients with mental and behavioral disorders; the sentence presents the finding as applying to lorazepam generally."
-  },
-  {
-   "try": 2,
-   "part": "how4",
-   "text": "Sublingual lorazepam caused giddiness and dizziness in patients.",
-   "rests_on": [
-    {
-     "label": "F5",
-     "ref": "hasanzarrini_2023",
-     "where": "Discussion",
-     "quote": "in our study except for giddiness and dizziness, no other side effects were observed.",
-     "sha": "a2fbae98b6b8414e"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The passage reports giddiness and dizziness in the study, but does not establish that sublingual lorazepam caused them."
-  }
- ],
+ "with_checked": {
+  "differs": [],
+  "same": []
+ },
  "place": {
   "home": "benzodiazepines",
   "also": [],
