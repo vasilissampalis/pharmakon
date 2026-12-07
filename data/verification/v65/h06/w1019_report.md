@@ -18,3 +18,15 @@ Disagreements:
 - The conclusion says contingency management works "during and after" treatment (p. 1556). But the last post-treatment quarter's estimate does not differ from zero (0.12, -0.06 to 0.29; p. 1553). The answer does not adopt the after-treatment claim.
 
 No paper added nothing. No retraction or correction notice was seen on the pages read. No filter stops.
+
+## Fix pass after checker 1024 (2026-12-07)
+All verdicts were applied. No disagreements with the checker.
+
+Facts that the checker's packets cut off, restored as new anchors with their locating words found on the page:
+- Kelly: AA 13 (PDF pp. 19-20), AA 14 (PDF p. 24) and AA 15 (PDF p. 38).
+- Prendergast: CM 7 (p. 1546) and CM 8 (p. 1555).
+
+Text changes:
+- AA plain text: "no clear difference was found" instead of "about as well".
+- CM: the between-study caveat now covers every moderator, including in the plain text, and the effect faded "within a year".
+- The cocaine page was dropped from the CM lines after its two cards were removed. The answer stays on the general page with two cards.
