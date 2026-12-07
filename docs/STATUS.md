@@ -1,10 +1,21 @@
 # Project status and work queue
 
-Updated 2026-12-07 (site 2.36.19, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
+Updated 2026-12-07 (site 2.36.20, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
 page states the same in public terms. The project's history is in the GitHub repository vasilissampalis/pharmakon (METHODS §11).
 
 ## Where things stand
 
+- **7 December 2026, 21:40 to about 23:45 (Athens), published: site 2.36.20, lean-pipeline batch h06 (the rest of the myth list, batch 6;
+  ranks 220-238 of the papers he saved on 7 December), 11 new myth answers and 3 answers revised.** New: AA and 12-step programmes
+  (`cl_alc_aa_evidence`, Cochrane 2020), rewards for staying off drugs (`cl_gen_contingency_management`), self-medication as one clinician's theory
+  (`cl_gen_self_medication`), hard childhood and drug use (`cl_gen_hard_childhood`, a link from recall), weed and drinking (`cl_can_alcohol_substitution`),
+  rising midlife deaths in white Americans (`cl_gen_deaths_of_despair`; the phrase is not in the 2015 paper), unemployment and opioid deaths
+  (`cl_opi_unemployment_deaths`), what drove drug deaths (`cl_gen_drug_deaths_drivers`), legal cannabis and crime in Washington
+  (`cl_can_legal_crime_washington`), what people report from mephedrone (`cl_cath_mephedrone_effects`), 2C-B in people (`cl_2cb_effects`),
+  how fast the body clears alcohol (`cl_alc_elimination_speed`; sweating, running, showers: not measured). Revised: `cl_gen_release_deaths`
+  (Binswanger 2007), `cl_alc_sleep_onset` (Thakkar 2015, animal mechanisms marked). Writers Opus 5.5 (effort high), checkers Sonnet (effort
+  medium): 2,359,056 agent tokens for 14 answers, about 168,500 an answer (as h05). One checker wrote page numbers as anchor numbers: the apply
+  stopped and nothing was half-applied; fixed from its task numbers. Progress: `data/verification/v65/progress.json`, h06.
 - **7 December 2026, 20:42 to about 23:00 (Athens), published: site 2.36.19, lean-pipeline batch h05 (the rest of the myth list, batch 5;
   ranks 204-219 of the papers he saved on 7 December), 10 new myth answers and 5 answers revised.** New: the case for long-term ecstasy harm as
   one review makes it (`cl_mdma_long_term_harm_case`), what psychedelics do in the brain (`cl_xc_how_they_work`), traditional kratom use
