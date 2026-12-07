@@ -15,32 +15,37 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-30",
+  "on": "2026-12-07",
   "models": {
    "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "openrouter:anthropic/claude-haiku-5.5",
-   "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "openrouter:openai/gpt-oss-120b",
+   "writer": "gemini:gemma-4-26b-a4b-it",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "gemini:gemma-4-31b-it",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team K",
+   "reader_2": "gemini:gemini-3.5-flash-lite",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "groq:qwen/qwen3.8-27b",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
    "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "46418746825",
-  "read_seconds": 83,
+  "run": "47761004280",
+  "read_seconds": 100,
   "from": {
    "papers": 0,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 83
+  "seconds": 100
  },
  "status": "none",
- "why": "no source that can be read gave a finding for this question",
+ "why": "no source that can be read gave a finding for this question (3 source(s) could not be fetched just now, 3 of them for want of time: tried again in the next run)",
  "gates": {
   "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "time": "3 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
+  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)"
  },
  "sources": [],
  "parts": [],
@@ -75,14 +80,6 @@
    "on": "2026-11-20",
    "lane": 19,
    "status": "none",
-   "why": "no source that can be read gave a finding for this question (3 source(s) could not be fetched just now, 3 of them for want of time: tried again in the next run)",
-   "short": "",
-   "complete": false
-  },
-  {
-   "on": "2026-11-20",
-   "lane": 19,
-   "status": "none",
    "why": "no source that can be read gave a finding for this question (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
@@ -113,6 +110,14 @@
   },
   {
    "on": "2026-11-28",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question",
+   "short": "",
+   "complete": false
+  },
+  {
+   "on": "2026-11-30",
    "lane": 19,
    "status": "none",
    "why": "no source that can be read gave a finding for this question",
@@ -159,7 +164,8 @@
    "kind": "review",
    "at": "10.3390/ph17111484",
    "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   },
   {
    "title": "A systematic review of the pharmacokinetics of classical serotonergic psychedelic compounds in healthy adult subjects",
@@ -183,39 +189,14 @@
    "kind": "review",
    "at": "10.1021/acschemneuro.5c00892",
    "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Psychedelic Therapies for Comorbid Major Depressive Disorder and Chronic Pain: A Review of Putative Mechanisms of Action",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1002/prp2.70238",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "The Therapeutic Potential of Psychedelics in Treating Substance Use Disorders: A Review of Clinical Trials",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3390/medicina61020278",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Psychedelic use in Poland: prevalence, correlates and social attitudes",
-   "read": "full",
-   "kind": "other",
-   "at": "10.5114/ppn.2025.153566",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Psychedelic Drugs or Hallucinogens: Exploring Their Medicinal Potential",
-   "read": "full",
-   "kind": "review",
-   "at": "10.7759/cureus.48719",
-   "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "not mentioned in the provided passages",
+     "quote": "Psychedelics are a diverse class of psychoactive compounds that profoundly alter perception, cognition, and emotional states.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "LSD",
@@ -223,7 +204,8 @@
    "kind": "official",
    "at": "https://adf.org.au/drug-facts/lsd/",
    "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   },
   {
    "title": "LSD",
@@ -231,41 +213,11 @@
    "kind": "official",
    "at": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/lsd.html",
    "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "LSD",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.talktofrank.com/drug/lsd",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Efficacy and Safety of LSD in the treatment of mental and substance use disorders: A systematic review of randomized controlled trials",
-   "read": "summary",
-   "kind": "review",
-   "at": "10.1016/j.psychres.2025.116622",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "The neurobiology of psychedelic drugs: implications for the treatment of mood disorders",
-   "read": "summary",
-   "kind": "review",
-   "at": "10.1038/nrn2884",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "The pharmacology of lysergic acid diethylamide: a review",
-   "read": "summary",
-   "kind": "review",
-   "at": "10.1111/j.1755-5949.2008.00059.x",
-   "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   }
  ],
+ "soft": "a source could not be fetched",
  "place": {
   "home": "new:LSD analogues (1P-LSD, AL-LAD)",
   "also": [
