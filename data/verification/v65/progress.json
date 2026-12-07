@@ -1,6 +1,6 @@
 {
  "_note": "Lean pipeline of decision 65 (docs/HANDOFF-2026-12-04.md). One batch per chat. Written at every step so a chat stopped by a usage limit resumes here. 'next' is the step to do; each batch lists its myths, papers, agents, state and tokens.",
- "next": "h03",
+ "next": "h04",
  "steps": [
   {
    "id": "build",
@@ -1828,12 +1828,13 @@
   {
    "id": "hart-rest",
    "state": "next",
-   "what": "the rest of hart.tsv by rank. h01, h02 done; h03 running. h03 running (7 Dec); after it h04: hart.tsv rest from rank 188 on (188 nicotine focus, 189 kratom poison centres, 191 legal weed road deaths, 192 cocaine heart, 194 poppers eyes, 195-198 cannabis ...), recomputed as in h01 (rows not in Start here, WTF, claims or cards). In h02 many files of ranks 175-185 were NOT in his folder (garakani_2016, johnson_2011, kennedyhendricks_2017, heilig_2021, volkow_2016, nutt_2013, rucker_2018): device_stage_files stops a whole call at the first missing file, so list each folder first (device_list_dir) and stage only what is there; ask him once at the batch's end for the missing ones.",
-   "first_in_h02": "Skip hart_2000b and every paper whose earlier reading or check an automatic filter stopped (search the claim's changelog and editor notes for 'stopped' before staging). Re-stage schlag_2022 and dos-santos_2017 only if he says he re-saved them (check title and SHA-256 against litjens_2014). A checker's 'confirmed' with a note that part of extracted lies past the packet is set to not-found and re-checked on whole pages."
+   "what": "the rest of hart.tsv by rank. h01, h02, h03 done. Next h04: ONLY 174 rows of the rest have no file in his folder (checked 7 Dec: of 180 unused rows only 6 had files, 5 of them already used). Before staging, list his PDFs folder (device_list_dir recursive; parse the saved JSON) and take only rows whose file is there and not yet cited (search claims by ref id, not DOI). If too few files are there, ask him to save the next papers (the papers page's All myth papers tab, from rank 186) and give him the list.",
+   "first_in_h02": "Skip hart_2000b and every paper whose earlier reading or check an automatic filter stopped (search the claim's changelog and editor notes for 'stopped' before staging). Re-stage schlag_2022 and dos-santos_2017 only if he says he re-saved them (check title and SHA-256 against litjens_2014). A checker's 'confirmed' with a note that part of extracted lies past the packet is set to not-found and re-checked on whole pages.",
+   "first_in_h04": "Wait for files: when he says he saved more, recompute (rows not in Start here, WTF, claims or cards by ref id; file present), stage, title-check, then the usual run."
   },
   {
    "id": "h03",
-   "state": "running",
+   "state": "done",
    "started": "2026-12-07",
    "what": "rest of hart.tsv, batch 3: the papers he re-saved on 7 December (held in h01, h02) and Hansen 2020; writers on the session's model (effort high), checkers Sonnet (effort medium)",
    "myths": [
@@ -1931,8 +1932,40 @@
     "fix pass 994 done (ff5d320): cl_can_legal_road_deaths 0.3.0 (no reassurance past the data: 3 to 8 in 100, chance, larger rises not ruled out; new anchors 9-13); cl_n2o_* unchanged; no disagreement",
     "fix pass 992 done (3c2f2a9): cl_xc_real_harms 0.2.0 (new anchor 16), cl_aya_psychosis 0.2.0 (25,000 and 250,000 servings both as printed; new anchors 12-14), cl_xc_research_safety 0.1.2 (new anchors 14-19); no disagreement",
     "editor: sample 2 of 10 (cl_can_legal_road_deaths, cl_aya_psychosis): every figure found at its page; the servings discrepancy is the review's own (Gable 25,000, court document 250,000), reported as such",
-    "re-check c997 (Sonnet, whole pages): 21 new anchors, lines of 11 answers, 29 cards"
-   ]
+    "re-check c997 (Sonnet, whole pages): 21 new anchors, lines of 11 answers, 29 cards",
+    "re-check c997 applied: 18 confirmed, 3 corrected; lines 8 ok 3 fix (laughing gas 'Not always', ayahuasca 4/5/10 split); cards 24 ok 5 fix, 2 weak; editor's follow-through (editor.md); anchor check 140, 0 to fix",
+    "11 study cards merged; 9 new answers merged; v65_publish placed all 11; snapshot; validator 0 hard; build, build_public, worker tests (296) passed; site 2.36.17, deploy request deploy-h03"
+   ],
+   "tokens": {
+    "writer_991": 289523,
+    "writer_992": 343315,
+    "writer_993": 222425,
+    "writer_994": 272773,
+    "checker_995": 252145,
+    "checker_996": 247841,
+    "checker_997": 182848,
+    "per_answer": 164625,
+    "note": "agent totals incl. fix passes (1810870); 11 answers published (9 new, 2 revised); the editor's share not counted"
+   },
+   "done": "2026-12-07",
+   "published": {
+    "site": "2.36.17",
+    "claims": [
+     "cl_opi_stigma_policy",
+     "cl_gen_laws_research",
+     "cl_xc_real_harms",
+     "cl_aya_psychosis",
+     "cl_xc_research_safety",
+     "cl_xc_psychiatry_history",
+     "cl_sal_what_it_does",
+     "cl_n2o_harms_beyond_nerves",
+     "cl_can_legal_road_deaths"
+    ],
+    "revised": [
+     "cl_gen_brain_disease",
+     "cl_n2o_nerve_damage"
+    ]
+   }
   }
  ],
  "skipped_papers": [

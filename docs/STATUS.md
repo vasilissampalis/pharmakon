@@ -803,3 +803,9 @@ page states the same in public terms. The project's history is in the GitHub rep
 - hart.tsv rest from rank 164: 9 papers staged (7 of ranks 175-185 not in his folder; johnson_2008 a copy of Liechti 2017). Writer 981 (MDMA therapy, LSD in healthy people, modern LSD research) stopped by an automatic filter: never retried.
 - Published: new cl_ghb_what_it_does, cl_opi_painkillers_to_heroin, cl_opi_three_waves; revised cl_ket_bladder (Chu 2008), cl_dc_after_positive (Peiper 2019).
 - Measure: Opus writers (effort high), Sonnet checkers (effort medium): about 229k agent tokens per published answer, writer 981's spend included (1.14M agent tokens, 5 answers); checker 984: 14 of 43 anchors corrected, re-check 7 of 7 confirmed.
+
+## 7 December 2026: v65 batch h03 (site 2.36.17)
+- The papers he re-saved on 7 December (held in h01 and h02) and Hansen 2020: 16 staged, all title checks clear (schlag_2022, dos-santos_2017, johnson_2008 now the right papers); 5 of them already cited, dropped.
+- Published: new cl_opi_stigma_policy, cl_gen_laws_research, cl_xc_real_harms, cl_aya_psychosis, cl_xc_research_safety, cl_xc_psychiatry_history, cl_sal_what_it_does, cl_n2o_harms_beyond_nerves, cl_can_legal_road_deaths; revised cl_gen_brain_disease (Volkow 2016, Heilig 2021), cl_n2o_nerve_damage (Garakani 2016).
+- Measure: Opus writers (effort high), Sonnet checkers (effort medium): about 165k agent tokens per published answer (1.81M agent tokens, 11 answers); no step stopped by a filter. Checkers 995, 996: 29 of 119 anchors corrected; re-check 997: 3 of 21.
+- Of the 180 unused rows of hart.tsv, 174 have no file in his folder: the next batch waits for him to save more.
