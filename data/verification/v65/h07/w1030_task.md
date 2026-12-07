@@ -1,0 +1,11 @@
+# Writer 1030, batch h07 (rest of the myth list, batch 7; 7 December 2026): your task
+
+Read `data/verification/v65/ROLE-writer.md` first: it is your whole rulebook. Then `data/verification/v65/h07/_common.md` (paths, files,
+hand-over; N = 1030 there). Then this file. Date to write: 2026-12-07. Every answer's lines list in `pages` every drug page it bears on (v65_publish places the question on each).
+
+## Myth 1: "Do hangover cures work?"
+- Papers: Podobnik et al. 2024 (`podobnik_2024`; Toxics, N-acetylcysteine for hangover, a trial) and Pittler et al. 2005 (`pittler_2005`; BMJ systematic review; ALREADY the source of `cl_alc_hangover_cures`, card `sc_pittler_2005`). The site has `cl_alc_hangover_cures` (Pittler) and `cl_alc_nac_hangover` (Coppersmith 2021, an NAC trial): read both; do not repeat. PATCH `cl_alc_nac_hangover` with Podobnik (a second NAC trial: who, design, what was measured, what it found, its limits; whether the two trials agree) unless Podobnik tests something the NAC answer cannot hold, then say why in your report. Pittler needs nothing new unless the hangover-cures answer misses something people ask. `myth_section`: `m-everyday`.
+## Myth 2: "Is a hangover just dehydration?"
+- Paper: Prat et al. 2009 (`prat_2009`; Human Psychopharmacology, a review of hangover research). The site has `cl_alc_water_hangover`, `cl_alc_water_dehydration` (read; do not repeat). NEW only for what the review itself says about the causes people ask about (dehydration, acetaldehyde, congeners, immune/inflammation, sleep, withdrawal) and how well each is supported, with the review's own hedges; a review's view is attributed as its view, not stated as fact; else PATCH. `myth_section`: `m-everyday`.
+## Myth 3: "Does mixing energy drinks with alcohol keep you alert and safer?"
+- Paper: McKetin et al. 2015 (`mcketin_2015`; Drug and Alcohol Dependence, a comprehensive review of alcohol mixed with energy drinks). Check the site for an existing answer first (search claims for "energy"). NEW `cl_alc_energy_drinks` (or patch if one exists): what lab studies found on feeling drunk vs measured impairment, what surveys found on drinking more or risky behaviour, and that survey associations do not show cause (the review's own words on this). `myth_section`: `m-everyday`.

@@ -1,0 +1,11 @@
+# Writer 1032, batch h07 (rest of the myth list, batch 7; 7 December 2026): your task
+
+Read `data/verification/v65/ROLE-writer.md` first: it is your whole rulebook. Then `data/verification/v65/h07/_common.md` (paths, files,
+hand-over; N = 1032 there). Then this file. Date to write: 2026-12-07. Every answer's lines list in `pages` every drug page it bears on (v65_publish places the question on each).
+
+## Myth 1: "Is it safe to stop drinking cold turkey after heavy daily drinking?"
+- Paper: Mayo-Smith 1997 (`mayo-smith_1997`; JAMA meta-analysis and practice guideline; ALREADY cited by `cl_alc_withdrawal_delirium` and `cl_alc_withdrawal_medicines`, which answer most of this). Read both. Most likely: no new answer; the myth gets its own lines entry (the people's question, a short answer drawn only from those two answers' statements) under ONE of the two existing ids, plus a patch only if the paper carries something the myth needs that neither answer says (e.g. seizures in untreated withdrawal, as the paper gives it). No dosing or regimen anywhere. `myth_section`: `m-everyday`.
+## Myth 2: "Is alcohol a depressant, or does it pep you up?"
+- Paper: King et al. 2011 (`king_2011`; Archives of General Psychiatry, alcohol's stimulant and sedative effects in heavy vs light social drinkers, a lab study with follow-up). Check for an existing answer (search claims for "stimul", "biphasic", "sedat"). NEW `cl_alc_stimulant_sedative`: who (heavy vs light social drinkers, how many), what was measured, what each group felt as levels rose and fell, and what the follow-up linked it to, as the paper gives it; that feelings are self-report. `myth_section`: `m-everyday`.
+## Myth 3: "Are benzos safe to stop suddenly after taking them for a long time?"
+- Paper: Lader 2014 (`lader_2014`; British Journal of Clinical Pharmacology, benzodiazepine harm: a review). The site has `cl_benzo_stopping_suddenly` (Brett 2015, Lader 2011) and `cl_benzo_dependence_withdrawal` (read; do not repeat). PATCH `cl_benzo_stopping_suddenly` where Lader 2014 adds what people ask (withdrawal symptoms, how common, how long, the risk with sudden stopping), attributed as a narrative review's view where it is opinion; no tapering schedules or amounts. `myth_section`: `m-addiction`.
