@@ -17,3 +17,6 @@
 **Papers that added nothing:** none; every paper is anchored.
 
 No automatic filter stopped any step.
+
+## Fix pass after checker 1039 (patch_v65_w1034b.json, applied)
+New anchors replace figures the corrected anchors dropped: PAQUID funding (PDF p. 5); Tapiainen attributable proportion with "assuming no uncontrolled bias" (p. 96), Table 5 (p. 97), limitations and funding (p. 98); Friesen methods (PDF p. 4) and Table 4 middle stratum (PDF p. 6); Schep split into p. 459, p. 462 and p. 463; Hockenhull p. 93. Age-adjusted 1.59 removed. Values read on page pictures, for the whole-page re-check: Tapiainen Table 5, BZDR DDD thirds: unadjusted 1.15 (1.12–1.18), 1.20 (1.17–1.23), 1.23 (1.20–1.26); adjusted 1: 1.10 (1.07–1.13), 1.14 (1.11–1.17), 1.15 (1.12–1.19); adjusted 2: 1.06 (1.03–1.08), 1.08 (1.05–1.10), 1.05 (1.02–1.08). Friesen Table 4, stratum born 1934–1944: >30 DDDs crude 1.14 (1, 1.3), adjusted 1.07 (0.94, 1.22); >90 DDDs crude 1.1 (0.92, 1.31), adjusted 1.02 (0.86, 1.22).
