@@ -1,0 +1,11 @@
+# Writer 1009, batch h05 (rest of the myth list, batch 5; 7 December 2026): your task
+
+Read `data/verification/v65/ROLE-writer.md` first: it is your whole rulebook. Then `data/verification/v65/h05/_common.md` (paths, files,
+hand-over; N = 1009 there). Then this file. Date to write: 2026-12-07.
+
+## Myth 1: "Can laughing gas damage your nerves?"
+- Paper: Winstock & Ferris 2020 (`winstock_2020`; Journal of Psychopharmacology, Global Drug Survey data on nitrous oxide use and nerve symptoms such as tingling and numbness). The site has `cl_n2o_nerve_damage` (case reports) and `cl_n2o_harms_beyond_nerves` (read both). PATCH `cl_n2o_nerve_damage` with what this survey adds (how common self-reported nerve symptoms were, how they related to how much people used, as the paper reports), self-report and a non-random sample said plainly; amounts only as the paper's grouping of use, never as guidance. A new answer only if the survey carries what a patch cannot. `myth_section`: `m-everyday`.
+## Myth 2: "Is GHB the usual 'date rape drug'?"
+- Paper: Németh, Kun & Demetrovics 2010 (`nemeth_2010`; Journal of Psychopharmacology, review of GHB's role in drug-facilitated sexual assault). The site has `cl_ghb_drink_spiking` (read it). PATCH it with what this paper adds (how often GHB was found in cases compared with alcohol and other drugs, why testing misses GHB, what this kind of evidence cannot tell), second-hand where the paper reviews others' data; no detail that could help anyone spike a drink. `myth_section`: `m-stories`.
+## Myth 3: "How has kratom traditionally been used?"
+- Paper: Singh, Narayanan & Vicknasingam 2016 (`singh_2016`; Brain Research Bulletin, review of traditional and current kratom use in Southeast Asia). The site has `cl_kra_use_survey`, `cl_kra_addictive`, `cl_kra_deaths`, `cl_kra_poison_centres`, `cl_kra_ban` (read; do not repeat). NEW `cl_kra_traditional_use`: who used it traditionally and for what (work, social, medicinal uses as the paper reports), how that differs from use in the West if the paper says, and the harms or dependence the paper reports in traditional users, each with what it rests on. No amounts, no ways of preparing. `myth_section`: `m-opioids`.

@@ -1,0 +1,11 @@
+# Writer 1011, batch h05 (rest of the myth list, batch 5; 7 December 2026): your task
+
+Read `data/verification/v65/ROLE-writer.md` first: it is your whole rulebook. Then `data/verification/v65/h05/_common.md` (paths, files,
+hand-over; N = 1011 there). Then this file. Date to write: 2026-12-07.
+
+## Myth 1: "Did quitting smoking with psilocybin last?"
+- Paper: Johnson, Garcia-Romeu & Griffiths 2017 (`johnson_2017`; American Journal of Drug and Alcohol Abuse, long-term follow-up of the open-label psilocybin smoking-cessation pilot). The site has `cl_psi_smoking` (read it: likely the same 15 people). PATCH it: how many were still not smoking at about 12 months and at the long-term follow-up, how that was checked (breath or urine tests vs self-report), and the limits (15 people, no comparison group, open label, volunteers with CBT too). `myth_section`: `m-psychedelics`.
+## Myth 2: "Can psilocybin ease anxiety and depression in people with cancer?" (two trials)
+- Papers: Ross et al. 2016 (`ross_2016`) and Griffiths et al. 2016 (`griffiths_2016`), both Journal of Psychopharmacology, randomized double-blind crossover trials in people with cancer and anxiety or depression. The site has `cl_psi_depression`, `cl_xc_trials_blinding`, `cl_psi_mystical` (read; do not repeat). NEW `cl_psi_cancer_distress`: who was studied and how many in each, what changed and when (with the comparison condition's figures beside), how long it lasted, side effects as reported, and the limits (small, crossover so the comparison ends after the switch, blinding, therapy support, selected volunteers). Each trial's figures kept apart; no amounts beyond study conditions. `myth_section`: `m-psychedelics`.
+## Myth 3: "Can LSD therapy ease anxiety in people who are seriously ill?"
+- Paper: Gasser et al. 2014 (`gasser_2014`; Journal of Nervous and Mental Disease, pilot randomized double-blind trial of LSD-assisted psychotherapy for anxiety with life-threatening illness). The site has `cl_lsd_alcoholism`, `cl_xc_trials_blinding` (read; do not repeat). NEW `cl_lsd_anxiety_illness`: 12 people (check), what changed against the low-dose comparison, what was and was not statistically significant, follow-up, side effects, limits. `myth_section`: `m-psychedelics`.
