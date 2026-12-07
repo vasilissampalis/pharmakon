@@ -15,36 +15,41 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-29",
+  "on": "2026-12-07",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "openrouter:openai/gpt-oss-120b",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "@cf/openai/gpt-oss-120b",
+   "planner": "@cf/openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "46228746566",
-  "read_seconds": 97,
+  "run": "47737470990",
+  "read_by": {
+   "llama-4-scout-17b-16e-instruct": 3,
+   "gemini-3.5-flash-lite": 2,
+   "gemini-3.1-flash-lite": 2
+  },
+  "read_seconds": 79,
   "from": {
-   "papers": 2,
-   "summaries": 1,
+   "papers": 1,
+   "summaries": 2,
    "official": 0
   },
-  "neurons": 0.0,
-  "seconds": 221
+  "neurons": 743.3,
+  "seconds": 120
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The passage attributes toxicity to barbiturates generally, not specifically to butalbital. It attributes tolerance and dependence to butalbital-containing analgesics, not to butalbital itself.); but (The passages do not say that a single item was both a review and a single study.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "about overdose or an emergency: written, but it does not meet the stricter bar for such an answer (its short answer rests on no official body's page and on no review read in full; no further reader read it): no answer yet",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-120b read from there",
-  "read": "6 findings kept from 3 sources (2 papers read in full, 0 official pages, 1 papers read in summary); 10 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 0 official page(s), 1 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes, butalbital works for headaches, but it can cause dependence and harm.”: The evidence for efficacy is limited to butalbital-containing compounds in patients with episodic tension-type headaches; it does not establish that butalbital generally works for headaches. The risks are ",
-  "rules": "broken at try 3: short: a clinical word where an everyday one exists (“intoxication”): say it plainly",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.88, but 0.09, how1 0.94, how2 0.98, how3 0.05",
-  "check": "not accepted at try 2: a second reader did not accept short (The passage attributes toxicity to barbiturates generally, not specifically to butalbital. It attributes tolerance and dependence to butalbital-containing analgesics, not to butalbital itself.); but (The passages do not say that a single item was both a review and a single study.). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
+  "read": "13 findings kept from 5 sources (3 papers read in full, 0 official pages, 2 papers read in summary); 7 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 2 paper(s) read in summary only (the ones the answer rests on)",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: a word a 14-year-old would not know (“placebo-controlled”): say it in everyday words, or explain it in brackets right after it)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.33, but 0.97, how2 0.33, how3 0.73",
+  "check": "every sentence kept was accepted by the second reader (@cf/openai/gpt-oss-120b); it also found that the short answer answers the question and that the But is about that answer",
+  "checked": "set beside the checked claims of the same page: nothing against them",
+  "stakes": "about overdose or an emergency: the stricter bar for such an answer: NOT met: its short answer rests on no official body's page and on no review read in full; no further reader read it"
  },
  "sources": [
   {
@@ -81,10 +86,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-29",
+     "verified_on": "2026-12-07",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-29"
+      "checked_on": "2026-12-07"
      }
     },
     "volume": "11",
@@ -108,129 +113,35 @@
     "passage": 2,
     "where": "Abstract",
     "quote": "We conducted a cohort study of patients with deliberate drug poisoning admitted to the intensive care unit of a university hospital located in Tokyo, Japan, between September 2006 and June 2013.",
-    "text": "Cohort study of ICU patients with deliberate drug poisoning"
+    "text": "a cohort study of patients with deliberate drug poisoning"
    },
    "findings": [
+    {
+     "passage": 19,
+     "where": "Results › Risk factors for adverse clinical courses",
+     "quote": "Barbiturate/non-barbiturate overdose was independently associated with increased odds for a prolonged ICU stay (OR: 2.97; 95% CI: 1.60, 5.55) and aspiration pneumonitis (OR: 3.83; 95% CI: 2.18, 6.79) relative to overdose with only other sedative-hypnotics (i.e., benzodiazepine overdose).",
+     "text": "Barbiturate overdose was associated with increased odds for a prolonged ICU stay and aspiration pneumonitis.",
+     "id": "F4",
+     "second_hand": ""
+    },
     {
      "passage": 23,
      "where": "Discussion",
      "quote": "One potential explanation for the adverse effects is that barbiturates have respiratory depressant effects.",
-     "text": "Barbiturates have respiratory depressant effects, which may explain their adverse effects.",
-     "id": "F1",
+     "text": "Barbiturates have respiratory depressant effects.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 24,
+     "where": "Discussion",
+     "quote": "Patients with barbiturate poisoning sometimes require treatment for aspiration pneumonitis and consequently have an increased risk of prolonged ICU stay.",
+     "text": "Patients with barbiturate poisoning have an increased risk of prolonged ICU stay.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
    "limits": [],
-   "tag": "A"
-  },
-  {
-   "read": "full",
-   "ref": {
-    "id": "rosen_2026",
-    "type": "article-journal",
-    "title": "Reduction of opioid and barbiturate use following initiation of rimegepant for migraine in the United States",
-    "author": [
-     {
-      "family": "Rosen",
-      "given": "Noah"
-     },
-     {
-      "family": "Jenkins",
-      "given": "Aaron"
-     },
-     {
-      "family": "Hygge Blakeman",
-      "given": "Karin"
-     },
-     {
-      "family": "Dai",
-      "given": "Feng"
-     },
-     {
-      "family": "Abraham",
-      "given": "Lucy"
-     },
-     {
-      "family": "Leroue",
-      "given": "Chelsea"
-     },
-     {
-      "family": "Brown",
-      "given": "Josh"
-     }
-    ],
-    "container-title": "Headache: The Journal of Head and Face Pain",
-    "issued": {
-     "date-parts": [
-      [
-       2026
-      ]
-     ]
-    },
-    "DOI": "10.1111/head.15004",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-29",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-11-29"
-     },
-     "online_first_year": 2025
-    },
-    "volume": "66",
-    "issue": "4",
-    "page": "835-845",
-    "PMCID": "PMC13044565"
-   },
-   "doi": "10.1111/head.15004",
-   "pmcid": "PMC13044565",
-   "title": "Reduction of opioid and barbiturate use following initiation of rimegepant for migraine in the United States",
-   "year": 2026,
-   "journal": "Headache",
-   "kind": "other",
-   "people": true,
-   "near": 0.58,
-   "money": [
-    "This study was sponsored by Pfizer.",
-    "Noah Rosen reports speaker for AbbVie, American Headache Society, and Pfizer, and advisory boards for AbbVie, Eli Lilly, Lundbeck, and Pfizer. He has received research support from Amgen and Eli Lilly. He is a board member of AHS and section editor for Current Pain and Headache Reports. Aaron Jenkins, Karin Hygge Blakeman, Feng Dai, Lucy Abraham, and Chelsea Leroue are employees of Pfizer and own stock/stock options in Pfizer. Josh Brown was an employee of Pfizer at the time the study was conducted and owns stock/stock options in Pfizer."
-   ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "The primary objective of this study was to evaluate opioid and barbiturate utilization before and after the first prescription of the calcitonin gene–related peptide receptor antagonist rimegepant in individuals with migraine.",
-    "text": "Observational study evaluating opioid and barbiturate utilization before and after rimegepant initiation in individuals with migraine"
-   },
-   "findings": [
-    {
-     "passage": 2,
-     "where": "Abstract",
-     "quote": "Although not recommended in migraine treatment guidelines, opioids and barbiturates are often prescribed for the acute treatment of migraine, despite the risks of dependence and harm.",
-     "text": "Butalbital, a barbiturate, is often prescribed for the acute treatment of migraine even though it carries risks of dependence and harm.",
-     "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 41,
-     "where": "CONCLUSIONS",
-     "quote": "Reduction in utilization of opioids and butalbital will benefit both the individual and society.",
-     "text": "Lower use of butalbital is considered beneficial for both the individual and society.",
-     "id": "F3",
-     "second_hand": ""
-    }
-   ],
-   "limits": [
-    {
-     "passage": 40,
-     "where": "DISCUSSION",
-     "quote": "It is not known if the drugs investigated here (including opioids, butalbital, and the prior treatments) were being used to treat migraine, although in some cases migraine is the main use (e.g., butalbital) or only licensed indication (e.g., triptans).",
-     "text": "The study does not know whether butalbital was being used specifically to treat migraine.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
    "tag": "B"
   },
   {
@@ -263,12 +174,11 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-29",
+     "verified_on": "2026-12-07",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-29"
-     },
-     "online_first_year": 2008
+      "checked_on": "2026-12-07"
+     }
     },
     "volume": "41",
     "issue": "10",
@@ -285,51 +195,264 @@
    "design": {
     "passage": 1,
     "where": "Summary",
-    "quote": "Analgesics containing butalbital compounded with aspirin, acetaminophen, and/or caffeine are widely used for the treatment of migraine and tension-type headache.",
-    "text": "review of butalbital-containing analgesics for headache treatment"
+    "quote": "efficacious in placebo-controlled trials among patients with episodic tension-type headaches",
+    "text": "efficacy in placebo-controlled trials"
    },
    "findings": [
     {
      "passage": 1,
      "where": "Summary",
-     "quote": "Barbiturates can produce intoxication, hangover, tolerance, dependence, and toxicity.",
-     "text": "Barbiturates, including butalbital, can cause intoxication, hangover, tolerance, dependence, and toxicity.",
-     "id": "F4",
+     "quote": "Butalbital can result in intoxication that is clinically indistinguishable from that produced by alcohol",
+     "text": "Butalbital can cause intoxication similar to alcohol intoxication",
+     "id": "F8",
      "second_hand": ""
     },
     {
      "passage": 1,
      "where": "Summary",
-     "quote": "Butalbital-containing analgesics can produce drug-induced headache in addition to tolerance and dependence.",
-     "text": "Butalbital-containing analgesics can cause drug‑induced headache, tolerance, and dependence.",
-     "id": "F5",
+     "quote": "Butalbital-containing analgesics can produce drug-induced headache in addition to tolerance and dependence",
+     "text": "Butalbital-containing analgesics can cause drug-induced headache, tolerance, and dependence",
+     "id": "F9",
      "second_hand": ""
     },
     {
      "passage": 1,
      "where": "Summary",
-     "quote": "Higher doses can produce withdrawal syndromes after discontinuation.",
-     "text": "Higher doses of butalbital can lead to withdrawal syndromes after stopping.",
-     "id": "F6",
+     "quote": "Higher doses can produce withdrawal syndromes after discontinuation",
+     "text": "Higher doses of butalbital can cause withdrawal syndromes after stopping",
+     "id": "F10",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 1,
+     "passage": 2,
      "where": "Summary",
-     "quote": "they have not been studied in placebo-controlled trials among patients with migraine.",
-     "text": "The efficacy of butalbital for migraine has not been studied in placebo‑controlled trials.",
-     "id": "L2",
+     "quote": "Because of concerns about overuse, medication-overuse headache, and withdrawal, their use should be limited and carefully monitored",
+     "text": "The use of butalbital-containing analgesics should be limited and carefully monitored due to concerns about overuse and withdrawal",
+     "id": "L3",
      "second_hand": ""
     }
    ],
-   "tag": "C"
+   "tag": "D"
+  },
+  {
+   "read": "summary",
+   "ref": {
+    "id": "wisowskastanek_2025",
+    "type": "article-journal",
+    "title": "Rebound effect, discontinuation, and withdrawal syndromes associated with drugs used in psychiatric and neurological disorders",
+    "author": [
+     {
+      "family": "Wisłowska-Stanek",
+      "given": "Aleksandra"
+     },
+     {
+      "family": "Jarkiewicz",
+      "given": "Michał"
+     },
+     {
+      "family": "Mirowska-Guzel",
+      "given": "Dagmara"
+     }
+    ],
+    "container-title": "Pharmacological Reports",
+    "issued": {
+     "date-parts": [
+      [
+       2025
+      ]
+     ]
+    },
+    "DOI": "10.1007/s43440-024-00689-z",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-07",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-07"
+     },
+     "online_first_year": 2024
+    },
+    "volume": "77",
+    "issue": "2",
+    "page": "303-314"
+   },
+   "doi": "10.1007/s43440-024-00689-z",
+   "title": "Rebound effect, discontinuation, and withdrawal syndromes associated with drugs used in psychiatric and neurological disorders",
+   "year": 2025,
+   "journal": "Pharmacological reports : PR",
+   "kind": "review",
+   "people": false,
+   "near": 0.612,
+   "money": [],
+   "design": {
+    "passage": 2,
+    "where": "Summary",
+    "quote": "In the current review, we describe withdrawal and discontinuation syndromes associated with selected drugs used in psychiatry and neurology, risk factors, and recommendations for diminishing syndrome occurrence.",
+    "text": "a review of withdrawal and discontinuation syndromes associated with selected drugs used in psychiatry and neurology"
+   },
+   "findings": [
+    {
+     "passage": 1,
+     "where": "Summary",
+     "quote": "Originally withdrawal syndrome was described for drugs with addictive properties such as barbiturates or benzodiazepines.",
+     "text": "Withdrawal syndrome was originally described for drugs with addictive properties such as barbiturates.",
+     "id": "F11",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "Summary",
+     "quote": "Sudden cessation of the drug can cause withdrawal syndrome, discontinuation syndrome, or rebound effect.",
+     "text": "Sudden cessation of the drug can cause withdrawal syndrome, discontinuation syndrome, or a rebound effect.",
+     "id": "F12",
+     "second_hand": ""
+    },
+    {
+     "passage": 2,
+     "where": "Summary",
+     "quote": "Classically the pathogenesis of withdrawal syndrome, based on physical dependence, results in life-threatening, long-lasting manifestations such as, seizures and delirium, different from the treated disease.",
+     "text": "The pathogenesis of withdrawal syndrome, based on physical dependence, results in life-threatening and long-lasting manifestations such as seizures and delirium.",
+     "id": "F13",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "E"
   }
  ],
- "parts": [],
+ "parts": [
+  {
+   "part": "short",
+   "text": "Yes, butalbital can make people feel drunk, cause headaches, tolerance, and dependence, and stopping it can cause withdrawal symptoms.",
+   "uses": [
+    "F8",
+    "F9",
+    "F10"
+   ],
+   "rests_on": [
+    {
+     "label": "F8",
+     "ref": "silberstein_2001",
+     "where": "Summary",
+     "quote": "Butalbital can result in intoxication that is clinically indistinguishable from that produced by alcohol",
+     "sha": "7dd86bf2148df0d3"
+    },
+    {
+     "label": "F9",
+     "ref": "silberstein_2001",
+     "where": "Summary",
+     "quote": "Butalbital-containing analgesics can produce drug-induced headache in addition to tolerance and dependence",
+     "sha": "7dd86bf2148df0d3"
+    },
+    {
+     "label": "F10",
+     "ref": "silberstein_2001",
+     "where": "Summary",
+     "quote": "Higher doses can produce withdrawal syndromes after discontinuation",
+     "sha": "7dd86bf2148df0d3"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "Its use should be limited and carefully monitored due to concerns about overuse and withdrawal.",
+   "uses": [
+    "L3"
+   ],
+   "rests_on": [
+    {
+     "label": "L3",
+     "ref": "silberstein_2001",
+     "where": "Summary",
+     "quote": "Because of concerns about overuse, medication-overuse headache, and withdrawal, their use should be limited and carefully monitored",
+     "sha": "71c854e47898dc07"
+    }
+   ]
+  },
+  {
+   "part": "how2",
+   "text": "In a Japanese hospital, patients with barbiturate poisoning had trouble breathing and a higher risk of a long ICU stay.",
+   "uses": [
+    "DB",
+    "F5",
+    "F6"
+   ],
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "ichikura_2016",
+     "where": "Abstract",
+     "quote": "We conducted a cohort study of patients with deliberate drug poisoning admitted to the intensive care unit of a university hospital located in Tokyo, Japan, between September 2006 and June 2013.",
+     "sha": "6b767579132f8765"
+    },
+    {
+     "label": "F5",
+     "ref": "ichikura_2016",
+     "where": "Discussion",
+     "quote": "One potential explanation for the adverse effects is that barbiturates have respiratory depressant effects.",
+     "sha": "53cb214cef8108b9"
+    },
+    {
+     "label": "F6",
+     "ref": "ichikura_2016",
+     "where": "Discussion",
+     "quote": "Patients with barbiturate poisoning sometimes require treatment for aspiration pneumonitis and consequently have an increased risk of prolonged ICU stay.",
+     "sha": "7156372425a96f1b"
+    }
+   ],
+   "quote": "Patients with barbiturate poisoning sometimes require treatment for aspiration pneumonitis and consequently have an increased",
+   "quote_ref": "ichikura_2016"
+  },
+  {
+   "part": "how3",
+   "text": "Withdrawal syndrome was first seen in people taking barbiturates, and stopping them suddenly can cause seizures and delirium.",
+   "uses": [
+    "DE",
+    "F11",
+    "F12",
+    "F13"
+   ],
+   "rests_on": [
+    {
+     "label": "DE",
+     "ref": "wisowskastanek_2025",
+     "where": "Summary",
+     "quote": "In the current review, we describe withdrawal and discontinuation syndromes associated with selected drugs used in psychiatry and neurology, risk factors, and recommendations for diminishing syndrome occurrence.",
+     "sha": "5f18beff644abaac"
+    },
+    {
+     "label": "F11",
+     "ref": "wisowskastanek_2025",
+     "where": "Summary",
+     "quote": "Originally withdrawal syndrome was described for drugs with addictive properties such as barbiturates or benzodiazepines.",
+     "sha": "f73af0303d8364be"
+    },
+    {
+     "label": "F12",
+     "ref": "wisowskastanek_2025",
+     "where": "Summary",
+     "quote": "Sudden cessation of the drug can cause withdrawal syndrome, discontinuation syndrome, or rebound effect.",
+     "sha": "f73af0303d8364be"
+    },
+    {
+     "label": "F13",
+     "ref": "wisowskastanek_2025",
+     "where": "Summary",
+     "quote": "Classically the pathogenesis of withdrawal syndrome, based on physical dependence, results in life-threatening, long-lasting manifestations such as, seizures and delirium, different from the treated disease.",
+     "sha": "5f18beff644abaac"
+    }
+   ],
+   "quote": "Originally withdrawal syndrome was described for drugs with addictive properties such as barbiturates or benzodiazepines",
+   "quote_ref": "wisowskastanek_2025"
+  }
+ ],
  "complete": false,
- "missing": "how common serious adverse events are",
+ "missing": "2 paper(s) could be read in summary only",
  "wanted": [
   {
    "doi": "10.1046/j.1526-4610.2001.01189.x",
@@ -386,6 +509,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-29",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The passage attributes toxicity to barbiturates generally, not specifically to butalbital. It attributes tolerance and dependence to butalbital-containing analgesics, not to butalbital itself.); but (The passages do not say that a single item was both a review and a single study.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -402,57 +533,26 @@
    "read": "full",
    "kind": "other",
    "at": "10.1155/2013/713065",
-   "kept": 0,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "Case report of a single patient with barbiturate automatism",
-     "quote": "A 48 year old man with a diagnosis of HIV infection since 1993, on highly active anti-retro viral therapy (HAART) with stable CD4 count and undetectable viral load for years and seizure disorder prese",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "The phenomenon of automatism remains controversial and not definitively proven.",
-     "quote": "despite the controversial nature of this phenomenon, we feel it merits continued consideration given its significance for patient safety.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "kept": 3,
+   "thrown": []
   },
   {
    "title": "Associations of Adverse Clinical Course and Ingested Substances among Patients with Deliberate Drug Poisoning: A Cohort Study from an Intensive Care Unit in Japan",
    "read": "full",
    "kind": "other",
    "at": "10.1371/journal.pone.0161996",
-   "kept": 1,
+   "kept": 3,
    "thrown": [
     {
-     "kind": "finding",
-     "text": "Barbiturate overdose increases the odds of a prolonged ICU stay (OR: 2.97; 95% CI: 1.60, 5.55) compared with benzodiazepine overdose.",
-     "quote": "Barbiturate/non-barbiturate overdose was independently associated with increased odds for a prolonged ICU stay (OR: 2.97; 95% CI: 1.60, 5.55) relative to overdose with only other sedative-hypnotics (i",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "finding",
-     "text": "Barbiturate overdose increases the odds of aspiration pneumonitis (OR: 3.83; 95% CI: 2.18, 6.79) compared with benzodiazepine overdose.",
-     "quote": "Barbiturate/non-barbiturate overdose was independently associated with aspiration pneumonitis (OR: 3.83; 95% CI: 2.18, 6.79) relative to overdose with only other sedative-hypnotics (i.e., benzodiazepi",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "finding",
-     "text": "Twenty‑three percent of patients in the study presented with barbiturate poisoning.",
-     "quote": "Our study showed that 23% of patients presented poisoning by barbiturates.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
      "kind": "limit",
-     "text": "The accuracy of information on the ingested drugs was unknown.",
+     "text": "The accuracy of information on ingested drugs and psychiatric diagnoses was unknown.",
      "quote": "The accuracy of information on the ingested drugs and psychiatric diagnoses was unknown.",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     },
     {
      "kind": "limit",
-     "text": "Selection bias may exist because the study was conducted at a single center.",
-     "quote": "A selection bias might be present because this was a single-center study.",
+     "text": "The study lacked information on certain clinical characteristics that might affect the risk of an adverse clinical course.",
+     "quote": "This study lacks information on clinical, physiological, and procedural characteristics (e.g., coma at admission, acute severity scores, duration of mechanical ventilation) that might affect the risk ",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
@@ -462,35 +562,37 @@
    "read": "full",
    "kind": "case",
    "at": "10.5811/westjem.2015.8.26127",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Epidemiology of overdose episodes from the period prior to hospitalization for drug poisoning until discharge in Japan: An exploratory descriptive study using a nationwide claims database",
-   "read": "full",
-   "kind": "other",
-   "at": "10.1016/j.je.2016.08.010",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Reduction of opioid and barbiturate use following initiation of rimegepant for migraine in the United States",
-   "read": "full",
-   "kind": "other",
-   "at": "10.1111/head.15004",
-   "kept": 2,
+   "kept": 1,
    "thrown": [
     {
-     "kind": "finding",
-     "text": "Starting rimegepant was linked to a decrease in how often butalbital was prescribed, the amount dispensed, and the length of use.",
-     "quote": "Rimegepant initiation was also associated with reduction in utilization of butalbital, including number of prescription fills, total quantity dispensed, average dispensed mg, and duration of use (Tabl",
+     "kind": "text",
+     "text": "A case report of a drug overdose",
+     "quote": "Our patient was a 34-year-old male with a history of MS, who was brought to the emergency department after being found unresponsive.",
      "why": "the sentence is not carried by its quote and passage"
     },
     {
+     "kind": "finding",
+     "text": "At levels approaching 0.5mg/kg, patients experience dizziness, paresthesias and restlessness.",
+     "quote": "Patients in this study experienced dizziness, paresthesias and restlessness at levels approaching 0.5mg/kg.",
+     "why": "it holds an amount or a time between uses"
+    },
+    {
+     "kind": "finding",
+     "text": "Seizures usually occur at levels of 0.8mg/kg body weight.",
+     "quote": "No patient in the study had a seizure, as the level at which seizures usually occur is 0.8mg/kg body weight.",
+     "why": "it holds an amount or a time between uses"
+    },
+    {
+     "kind": "finding",
+     "text": "A patient with a 4-AP level of 530ng/mL stopped seizing on hospital day 3 and was discharged 14 days later with normal mental status and neurologic exam.",
+     "quote": "The patient stopped seizing on hospital day 3 and was discharged 14 days later with normal mental status and neurologic exam.",
+     "why": "a number of the sentence is not in its quote"
+    },
+    {
      "kind": "limit",
-     "text": "Clinical outcomes were not available, so it is unknown whether reduced butalbital use improves patient outcomes or lowers dependency risk.",
-     "quote": "Information on the clinical outcome related to migraine management was not available so the implications of the observed reduction in opioid and butalbital utilization after rimegepant initiation are ",
-     "why": "the sentence is not carried by its quote and passage"
+     "text": "The optimal therapy for 4-AP overdose is unknown.",
+     "quote": "Optimal therapy for this overdose is unknown.",
+     "why": "a number of the sentence is not in its quote"
     }
    ]
   },
@@ -500,14 +602,7 @@
    "kind": "review",
    "at": "10.1046/j.1526-4610.2001.01189.x",
    "kept": 3,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "Butalbital can cause intoxication that looks the same as alcohol intoxication.",
-     "quote": "Butalbital can result in intoxication that is clinically indistinguishable from that produced by alcohol.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "The clinical toxicology of γ-hydroxybutyrate, γ-butyrolactone and 1,4-butanediol",
@@ -522,32 +617,40 @@
    "read": "summary",
    "kind": "review",
    "at": "10.1007/s43440-024-00689-z",
-   "kept": 0,
+   "kept": 3,
    "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "F4",
-   "F5",
-   "F6"
+   "F8",
+   "F9",
+   "F10"
   ],
   "direct": "Yes",
-  "but": [],
+  "but": [
+   "L3"
+  ],
   "how": [
    [
-    "F4",
+    "DD",
+    "F8",
+    "F9",
+    "F10"
+   ],
+   [
+    "DB",
     "F5",
     "F6"
    ],
    [
-    "F1"
-   ],
-   [
-    "F2"
+    "DE",
+    "F11",
+    "F12",
+    "F13"
    ]
   ],
-  "unanswered": "how common serious adverse events are"
+  "unanswered": ""
  },
  "tries": [
   {
@@ -556,27 +659,27 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, butalbital can cause intoxication, dependence, and toxicity.",
+     "text": "Yes, butalbital can cause intoxication, drug-induced headache, tolerance, and dependence. Higher doses can cause withdrawal syndromes after stopping.",
      "rests_on": [
       {
-       "label": "F4",
+       "label": "F8",
        "ref": "silberstein_2001",
        "where": "Summary",
-       "quote": "Barbiturates can produce intoxication, hangover, tolerance, dependence, and toxicity.",
+       "quote": "Butalbital can result in intoxication that is clinically indistinguishable from that produced by alcohol",
        "sha": "7dd86bf2148df0d3"
       },
       {
-       "label": "F5",
+       "label": "F9",
        "ref": "silberstein_2001",
        "where": "Summary",
-       "quote": "Butalbital-containing analgesics can produce drug-induced headache in addition to tolerance and dependence.",
+       "quote": "Butalbital-containing analgesics can produce drug-induced headache in addition to tolerance and dependence",
        "sha": "7dd86bf2148df0d3"
       },
       {
-       "label": "F6",
+       "label": "F10",
        "ref": "silberstein_2001",
        "where": "Summary",
-       "quote": "Higher doses can produce withdrawal syndromes after discontinuation.",
+       "quote": "Higher doses can produce withdrawal syndromes after discontinuation",
        "sha": "7dd86bf2148df0d3"
       }
      ],
@@ -586,332 +689,114 @@
     },
     {
      "part": "but",
-     "text": "But it was a review and a single study.",
+     "text": "Its use should be limited and carefully monitored due to concerns about overuse and withdrawal.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "ichikura_2016",
-       "where": "Abstract",
-       "quote": "We conducted a cohort study of patients with deliberate drug poisoning admitted to the intensive care unit of a university hospital located in Tokyo, Japan, between September 2006 and June 2013.",
-       "sha": "6b767579132f8765"
-      },
-      {
-       "label": "DB",
-       "ref": "rosen_2026",
-       "where": "Abstract",
-       "quote": "The primary objective of this study was to evaluate opioid and barbiturate utilization before and after the first prescription of the calcitonin gene–related peptide receptor antagonist rimegepant in individuals with migraine.",
-       "sha": "b16d708208c64293"
-      },
-      {
-       "label": "DC",
+       "label": "L3",
        "ref": "silberstein_2001",
        "where": "Summary",
-       "quote": "Analgesics containing butalbital compounded with aspirin, acetaminophen, and/or caffeine are widely used for the treatment of migraine and tension-type headache.",
-       "sha": "7dd86bf2148df0d3"
+       "quote": "Because of concerns about overuse, medication-overuse headache, and withdrawal, their use should be limited and carefully monitored",
+       "sha": "71c854e47898dc07"
       }
      ],
      "ok": true
     },
     {
      "part": "how1",
-     "text": "A review found barbiturates can cause intoxication, dependence, and toxicity.",
+     "text": "In placebo-controlled trials, butalbital was efficacious among patients with episodic tension-type headaches.",
      "rests_on": [
       {
-       "label": "F4",
+       "label": "DD",
        "ref": "silberstein_2001",
        "where": "Summary",
-       "quote": "Barbiturates can produce intoxication, hangover, tolerance, dependence, and toxicity.",
+       "quote": "efficacious in placebo-controlled trials among patients with episodic tension-type headaches",
        "sha": "7dd86bf2148df0d3"
       },
       {
-       "label": "F5",
+       "label": "F8",
        "ref": "silberstein_2001",
        "where": "Summary",
-       "quote": "Butalbital-containing analgesics can produce drug-induced headache in addition to tolerance and dependence.",
+       "quote": "Butalbital can result in intoxication that is clinically indistinguishable from that produced by alcohol",
        "sha": "7dd86bf2148df0d3"
       },
       {
-       "label": "F6",
+       "label": "F9",
        "ref": "silberstein_2001",
        "where": "Summary",
-       "quote": "Higher doses can produce withdrawal syndromes after discontinuation.",
-       "sha": "7dd86bf2148df0d3"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "A study in Japan found barbiturates have respiratory depressant effects.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "ichikura_2016",
-       "where": "Discussion",
-       "quote": "One potential explanation for the adverse effects is that barbiturates have respiratory depressant effects.",
-       "sha": "53cb214cef8108b9"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "A US study found butalbital carries risks of dependence and harm.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "rosen_2026",
-       "where": "Abstract",
-       "quote": "Although not recommended in migraine treatment guidelines, opioids and barbiturates are often prescribed for the acute treatment of migraine, despite the risks of dependence and harm.",
-       "sha": "e2d518be432c9a87"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes, butalbital can cause dependence, tolerance, and toxicity",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "silberstein_2001",
-       "where": "Summary",
-       "quote": "Barbiturates can produce intoxication, hangover, tolerance, dependence, and toxicity.",
+       "quote": "Butalbital-containing analgesics can produce drug-induced headache in addition to tolerance and dependence",
        "sha": "7dd86bf2148df0d3"
       },
       {
-       "label": "F5",
+       "label": "F10",
        "ref": "silberstein_2001",
        "where": "Summary",
-       "quote": "Butalbital-containing analgesics can produce drug-induced headache in addition to tolerance and dependence.",
-       "sha": "7dd86bf2148df0d3"
-      },
-      {
-       "label": "F6",
-       "ref": "silberstein_2001",
-       "where": "Summary",
-       "quote": "Higher doses can produce withdrawal syndromes after discontinuation.",
-       "sha": "7dd86bf2148df0d3"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage attributes toxicity to barbiturates generally, not specifically to butalbital. It attributes tolerance and dependence to butalbital-containing analgesics, not to butalbital itself."
-    },
-    {
-     "part": "but",
-     "text": "But it was a review and a single study",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "ichikura_2016",
-       "where": "Abstract",
-       "quote": "We conducted a cohort study of patients with deliberate drug poisoning admitted to the intensive care unit of a university hospital located in Tokyo, Japan, between September 2006 and June 2013.",
-       "sha": "6b767579132f8765"
-      },
-      {
-       "label": "DB",
-       "ref": "rosen_2026",
-       "where": "Abstract",
-       "quote": "The primary objective of this study was to evaluate opioid and barbiturate utilization before and after the first prescription of the calcitonin gene–related peptide receptor antagonist rimegepant in individuals with migraine.",
-       "sha": "b16d708208c64293"
-      },
-      {
-       "label": "DC",
-       "ref": "silberstein_2001",
-       "where": "Summary",
-       "quote": "Analgesics containing butalbital compounded with aspirin, acetaminophen, and/or caffeine are widely used for the treatment of migraine and tension-type headache.",
-       "sha": "7dd86bf2148df0d3"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not say that a single item was both a review and a single study."
-    },
-    {
-     "part": "how1",
-     "text": "A review found barbiturates can cause dependence and toxicity",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "silberstein_2001",
-       "where": "Summary",
-       "quote": "Barbiturates can produce intoxication, hangover, tolerance, dependence, and toxicity.",
-       "sha": "7dd86bf2148df0d3"
-      },
-      {
-       "label": "F5",
-       "ref": "silberstein_2001",
-       "where": "Summary",
-       "quote": "Butalbital-containing analgesics can produce drug-induced headache in addition to tolerance and dependence.",
-       "sha": "7dd86bf2148df0d3"
-      },
-      {
-       "label": "F6",
-       "ref": "silberstein_2001",
-       "where": "Summary",
-       "quote": "Higher doses can produce withdrawal syndromes after discontinuation.",
-       "sha": "7dd86bf2148df0d3"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says barbiturates can produce dependence and toxicity, but it does not state that the source is a review."
-    },
-    {
-     "part": "how2",
-     "text": "A study in Japan found barbiturates have respiratory depressant effects",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "ichikura_2016",
-       "where": "Discussion",
-       "quote": "One potential explanation for the adverse effects is that barbiturates have respiratory depressant effects.",
-       "sha": "53cb214cef8108b9"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage presents respiratory-depressant effects as one potential explanation, not as a finding that barbiturates have those effects."
-    },
-    {
-     "part": "how3",
-     "text": "A US study found butalbital carries risks of dependence and harm",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "rosen_2026",
-       "where": "Abstract",
-       "quote": "Although not recommended in migraine treatment guidelines, opioids and barbiturates are often prescribed for the acute treatment of migraine, despite the risks of dependence and harm.",
-       "sha": "e2d518be432c9a87"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage discusses opioids and barbiturates generally; it does not specifically say that butalbital carries those risks or that the study found this about butalbital."
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes, butalbital can cause intoxication, hangover, tolerance, dependence, and toxicity, and butalbital-containing analgesics can cause drug-induced headache, tolerance, and dependence, and higher doses can lead to withdrawal symptoms after stopping",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "silberstein_2001",
-       "where": "Summary",
-       "quote": "Barbiturates can produce intoxication, hangover, tolerance, dependence, and toxicity.",
-       "sha": "7dd86bf2148df0d3"
-      },
-      {
-       "label": "F5",
-       "ref": "silberstein_2001",
-       "where": "Summary",
-       "quote": "Butalbital-containing analgesics can produce drug-induced headache in addition to tolerance and dependence.",
-       "sha": "7dd86bf2148df0d3"
-      },
-      {
-       "label": "F6",
-       "ref": "silberstein_2001",
-       "where": "Summary",
-       "quote": "Higher doses can produce withdrawal syndromes after discontinuation.",
+       "quote": "Higher doses can produce withdrawal syndromes after discontinuation",
        "sha": "7dd86bf2148df0d3"
       }
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: a clinical word where an everyday one exists (“intoxication”): say it plainly"
+     "said": "a rule: a word a 14-year-old would not know (“placebo-controlled”): say it in everyday words, or explain it in brackets right after it"
     },
     {
-     "part": "but",
-     "text": "But it was found in a review and single studies",
+     "part": "how2",
+     "text": "In a cohort study of patients with deliberate drug poisoning in Japan, barbiturates have respiratory depressant effects and increase the risk of prolonged ICU stay.",
      "rests_on": [
       {
-       "label": "DA",
+       "label": "DB",
        "ref": "ichikura_2016",
        "where": "Abstract",
        "quote": "We conducted a cohort study of patients with deliberate drug poisoning admitted to the intensive care unit of a university hospital located in Tokyo, Japan, between September 2006 and June 2013.",
        "sha": "6b767579132f8765"
       },
       {
-       "label": "DB",
-       "ref": "rosen_2026",
-       "where": "Abstract",
-       "quote": "The primary objective of this study was to evaluate opioid and barbiturate utilization before and after the first prescription of the calcitonin gene–related peptide receptor antagonist rimegepant in individuals with migraine.",
-       "sha": "b16d708208c64293"
+       "label": "F5",
+       "ref": "ichikura_2016",
+       "where": "Discussion",
+       "quote": "One potential explanation for the adverse effects is that barbiturates have respiratory depressant effects.",
+       "sha": "53cb214cef8108b9"
       },
       {
-       "label": "DC",
-       "ref": "silberstein_2001",
-       "where": "Summary",
-       "quote": "Analgesics containing butalbital compounded with aspirin, acetaminophen, and/or caffeine are widely used for the treatment of migraine and tension-type headache.",
-       "sha": "7dd86bf2148df0d3"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "A review says barbiturates, including butalbital, can cause intoxication, hangover, tolerance, dependence, and toxicity",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "silberstein_2001",
-       "where": "Summary",
-       "quote": "Barbiturates can produce intoxication, hangover, tolerance, dependence, and toxicity.",
-       "sha": "7dd86bf2148df0d3"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "The same review says butalbital-containing analgesics can cause drug-induced headache, tolerance, and dependence",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "silberstein_2001",
-       "where": "Summary",
-       "quote": "Butalbital-containing analgesics can produce drug-induced headache in addition to tolerance and dependence.",
-       "sha": "7dd86bf2148df0d3"
+       "label": "F6",
+       "ref": "ichikura_2016",
+       "where": "Discussion",
+       "quote": "Patients with barbiturate poisoning sometimes require treatment for aspiration pneumonitis and consequently have an increased risk of prolonged ICU stay.",
+       "sha": "7156372425a96f1b"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "A single study found barbiturates have respiratory depressant effects",
+     "text": "Withdrawal syndrome was originally described for drugs with addictive properties such as barbiturates, and can cause life-threatening manifestations.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "ichikura_2016",
-       "where": "Discussion",
-       "quote": "One potential explanation for the adverse effects is that barbiturates have respiratory depressant effects.",
-       "sha": "53cb214cef8108b9"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how4",
-     "text": "Another single study says butalbital carries risks of dependence and harm",
-     "rests_on": [
+       "label": "DE",
+       "ref": "wisowskastanek_2025",
+       "where": "Summary",
+       "quote": "In the current review, we describe withdrawal and discontinuation syndromes associated with selected drugs used in psychiatry and neurology, risk factors, and recommendations for diminishing syndrome occurrence.",
+       "sha": "5f18beff644abaac"
+      },
       {
-       "label": "F2",
-       "ref": "rosen_2026",
-       "where": "Abstract",
-       "quote": "Although not recommended in migraine treatment guidelines, opioids and barbiturates are often prescribed for the acute treatment of migraine, despite the risks of dependence and harm.",
-       "sha": "e2d518be432c9a87"
+       "label": "F11",
+       "ref": "wisowskastanek_2025",
+       "where": "Summary",
+       "quote": "Originally withdrawal syndrome was described for drugs with addictive properties such as barbiturates or benzodiazepines.",
+       "sha": "f73af0303d8364be"
+      },
+      {
+       "label": "F12",
+       "ref": "wisowskastanek_2025",
+       "where": "Summary",
+       "quote": "Sudden cessation of the drug can cause withdrawal syndrome, discontinuation syndrome, or rebound effect.",
+       "sha": "f73af0303d8364be"
+      },
+      {
+       "label": "F13",
+       "ref": "wisowskastanek_2025",
+       "where": "Summary",
+       "quote": "Classically the pathogenesis of withdrawal syndrome, based on physical dependence, results in life-threatening, long-lasting manifestations such as, seizures and delirium, different from the treated disease.",
+       "sha": "5f18beff644abaac"
       }
      ],
      "ok": true
@@ -919,24 +804,66 @@
    ]
   }
  ],
+ "dropped": [
+  {
+   "try": 2,
+   "part": "how1",
+   "text": "In placebo-controlled trials [studies where some people got the real thing and others got a fake version], butalbital worked for people with episodic tension-type headaches.",
+   "rests_on": [
+    {
+     "label": "DD",
+     "ref": "silberstein_2001",
+     "where": "Summary",
+     "quote": "efficacious in placebo-controlled trials among patients with episodic tension-type headaches",
+     "sha": "7dd86bf2148df0d3"
+    },
+    {
+     "label": "F8",
+     "ref": "silberstein_2001",
+     "where": "Summary",
+     "quote": "Butalbital can result in intoxication that is clinically indistinguishable from that produced by alcohol",
+     "sha": "7dd86bf2148df0d3"
+    },
+    {
+     "label": "F9",
+     "ref": "silberstein_2001",
+     "where": "Summary",
+     "quote": "Butalbital-containing analgesics can produce drug-induced headache in addition to tolerance and dependence",
+     "sha": "7dd86bf2148df0d3"
+    },
+    {
+     "label": "F10",
+     "ref": "silberstein_2001",
+     "where": "Summary",
+     "quote": "Higher doses can produce withdrawal syndromes after discontinuation",
+     "sha": "7dd86bf2148df0d3"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: a word a 14-year-old would not know (“placebo-controlled”): say it in everyday words, or explain it in brackets right after it"
+  }
+ ],
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.8782,
-   "but": 0.0854,
-   "how1": 0.9353,
-   "how2": 0.9806,
-   "how3": 0.0485
+   "short": 0.3262,
+   "but": 0.9715,
+   "how2": 0.3287,
+   "how3": 0.7275
   },
   "scores_quotes_alone": {
-   "short": 0.5988,
-   "but": 0.3227,
-   "how1": 0.9591,
-   "how2": 0.9446,
-   "how3": 0.1909
+   "short": 0.1882,
+   "but": 0.9467,
+   "how2": 0.7094,
+   "how3": 0.4791
   }
+ },
+ "stakes": "overdose or an emergency",
+ "with_checked": {
+  "differs": [],
+  "same": []
  },
  "place": {
   "home": "new:Barbiturates",
