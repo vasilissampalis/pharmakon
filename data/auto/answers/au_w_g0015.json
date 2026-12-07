@@ -15,39 +15,37 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-30",
+  "on": "2026-12-07",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
-   "writer": "openrouter:anthropic/claude-haiku-5.5",
-   "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "openrouter:openai/gpt-oss-120b",
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "@cf/openai/gpt-oss-120b",
+   "planner": "@cf/openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "46432478645",
+  "run": "47738550035",
   "read_by": {
-   "gemini-3.5-flash-lite": 5,
-   "gemini-3.1-flash-lite": 5
+   "gemini-3.5-flash-lite": 4,
+   "llama-4-scout-17b-16e-instruct": 4,
+   "gemini-3.1-flash-lite": 3
   },
-  "read_seconds": 27,
+  "read_seconds": 51,
   "from": {
    "papers": 2,
    "summaries": 0,
-   "official": 1
+   "official": 2
   },
-  "neurons": 0.0,
-  "seconds": 58
+  "neurons": 840.0,
+  "seconds": 80
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 2: a second reader did not accept short (it does not answer the question itself (Sentence 1 gives detection information about ecstasy, but the question asks about 6-APB and other MDMA-like drugs.)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "no draft passed: broken at try 3: short: a number that is not in the paper's words it rests on (4): it stands in [F8]; name that item too among the ones this sentence rests on if the sentence is about that same study, or leave the number out; how3: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how3: a number that is not in the paper's words it rests on (3, 4): it stands in [F1], [F8]; name that item too among the ones this sentence rests on if the sentence is about that same study, or leave the number out",
  "gates": {
-  "read": "5 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
-  "mended": "the item that holds a number of a sentence was added to what the sentence rests on: but + F4 (1)",
-  "rules": "broken at try 3: how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how2: too long (42 words)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.68, but 0.18, how3 0.89",
-  "check": "not accepted at try 2: a second reader did not accept short (it does not answer the question itself (Sentence 1 gives detection information about ecstasy, but the question asks about 6-APB and other MDMA-like drugs.)). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
+  "read": "10 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
+  "rules": "broken at try 3: short: a number that is not in the paper's words it rests on (4): it stands in [F8]; name that item too among the ones this sentence rests on if the sentence is about that same study, or leave the number out; how3: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how3: a number that is not in the paper's words it rests on (3, 4): it stands in [F1], [F8]; name that item too among the ones this sentence rests on if the sentence is about that same study, or leave the number out"
  },
  "sources": [
   {
@@ -76,10 +74,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
+     "verified_on": "2026-12-07",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-07"
      },
      "online_first_year": 2020
     },
@@ -96,7 +94,10 @@
    "kind": "review",
    "people": true,
    "near": 0.517,
-   "money": [],
+   "money": [
+    "Declaration of conflicting interests: The author declared no potential conflicts of interest with respect to the research, authorship, and/or publication of this article.",
+    "Funding: The author received no financial support for the research, authorship, and/or publication of this article."
+   ],
    "design": {
     "passage": 1,
     "where": "Abstract",
@@ -123,10 +124,10 @@
    ],
    "limits": [
     {
-     "passage": 81,
-     "where": "Discussion",
-     "quote": "While little is known about their long-term neurological effects, they generally seem to be tolerated better than MDMA by users.",
-     "text": "Little is known about the long-term neurological effects of benzofurans.",
+     "passage": 50,
+     "where": "Benzofurans",
+     "quote": "To date, no research has been conducted to ascertain the neurotoxic potential of benzofurans.",
+     "text": "The neurotoxic potential of benzofurans has not been researched to date.",
      "id": "L1",
      "second_hand": ""
     }
@@ -136,86 +137,94 @@
   {
    "read": "full",
    "ref": {
-    "id": "cainamisir_2025",
+    "id": "vanamsterdam_2021",
     "type": "article-journal",
-    "title": "Wastewater analyses for psychoactive substances at music festivals: A systematic review",
+    "title": "Hard boiled: Alcohol use as a risk factor for MDMA-induced hyperthermia: A systematic review",
     "author": [
      {
-      "family": "Cainamisir",
-      "given": "Ringala"
+      "family": "van Amsterdam",
+      "given": "Jan"
      },
      {
-      "family": "Zeng",
-      "given": "Xiao"
+      "family": "Brunt",
+      "given": "Tibor M."
      },
      {
-      "family": "Himmerich",
-      "given": "Samuel B."
+      "family": "Pierce",
+      "given": "Mimi"
      },
      {
-      "family": "Himmerich",
-      "given": "Hubertus"
+      "family": "van den Brink",
+      "given": "Wim"
      }
     ],
-    "container-title": "Behavioral Sciences",
+    "container-title": "Neurotoxicity Research",
     "issued": {
      "date-parts": [
       [
-       2025
+       2021
       ]
      ]
     },
-    "DOI": "10.3390/bs15121672",
+    "DOI": "10.1007/s12640-021-00416-z",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
+     "verified_on": "2026-12-07",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-07"
      }
     },
-    "volume": "15",
-    "issue": "12",
-    "number": "1672",
-    "PMCID": "PMC12729779"
+    "volume": "39",
+    "issue": "6",
+    "page": "2120-2133",
+    "PMCID": "PMC8639540"
    },
-   "doi": "10.3390/bs15121672",
-   "pmcid": "PMC12729779",
-   "title": "Wastewater Analyses for Psychoactive Substances at Music Festivals: A Systematic Review",
-   "year": 2025,
-   "journal": "Behavioral sciences (Basel, Switzerland)",
+   "doi": "10.1007/s12640-021-00416-z",
+   "pmcid": "PMC8639540",
+   "title": "Hard Boiled: Alcohol Use as a Risk Factor for MDMA-Induced Hyperthermia: a Systematic Review",
+   "year": 2021,
+   "journal": "Neurotoxicity research",
    "kind": "review",
-   "people": false,
-   "near": 0.539,
-   "money": [
-    "This research received no external funding.",
-    "AcknowledgmentsR.C. completed this study as a dissertation project of the MSc Mental HealthStudies Program, Institute of Psychiatry, Psychology, and Neuroscience, King’s College London. H.H. received salary support from the National Institute for Health and Care Research (NIHR) Biomedical Research Centre for Mental Health, South London, UK, the Maudsley NHS Foundation Trust, and the Institute of Psychiatry, Psychology, and Neuroscience, King’s College London, UK."
-   ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "This systematic review provides the first critical evaluation and synthesis of published wastewater analyses for detecting recreational drug use at music festivals worldwide.",
-    "text": "a systematic review of wastewater analyses for detecting recreational drug use at music festivals"
-   },
+   "people": true,
+   "near": 0.478,
+   "money": [],
+   "design": null,
    "findings": [
     {
-     "passage": 88,
-     "where": "4. Discussion › 4.2. Limitations › 4.2.6. Data Interpretation Challenges",
-     "quote": "substances exhibit varying excretion rates; for instance, cannabis has significantly prolonged excretion rates compared to drugs such as MDMA.",
-     "text": "Different substances have different excretion rates, with cannabis having a much longer excretion rate than MDMA.",
+     "passage": 30,
+     "where": "Results › Effect of MDMA and/or Alcohol on Hyponatremia",
+     "quote": "Synthetic phenethylamines such as cathinones and amphetamines, including met-amphetamine and MDMA, are known for their induction of hyponatremia.",
+     "text": "MDMA can induce hyponatremia.",
      "id": "F3",
+     "second_hand": ""
+    },
+    {
+     "passage": 29,
+     "where": "Results › Effect of MDMA and/or Alcohol on Hydration",
+     "quote": "MDMA stimulates the secretion of AVP, resulting in higher plasma AVP levels accompanied by a small decrease in serum sodium",
+     "text": "MDMA can increase AVP secretion and decrease serum sodium levels.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 3,
+     "where": "Introduction",
+     "quote": "Around 90% of all ecstasy users also consume alcohol with over 70% of them at hazardous levels",
+     "text": "About 90% of ecstasy users also use alcohol, with over 70% at hazardous levels.",
+     "id": "F5",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 85,
-     "where": "4. Discussion › 4.2. Limitations › 4.2.5. Analytical Methodology and Technical Constraints",
-     "quote": "The absence of standardised analytical protocols creates significant comparability challenges across studies.",
-     "text": "The lack of standard analytical protocols makes it difficult to compare results between different studies.",
+     "passage": 34,
+     "where": "Summary and Conclusion",
+     "quote": "only one of the nine studies about the direct interaction of MDMA and alcohol on hyperthermia, retrieved by the systematic search (cf. Table), was performed in humans",
+     "text": "Most studies on MDMA and alcohol interaction were performed in rats, not humans.",
      "id": "L2",
      "second_hand": ""
     }
@@ -225,81 +234,160 @@
   {
    "read": "page",
    "ref": {
-    "id": "frank_ecstasy",
+    "id": "adf_mda",
     "type": "webpage",
-    "title": "Ecstasy",
+    "title": "MDA",
     "author": [
      {
-      "literal": "FRANK"
+      "literal": "Alcohol and Drug Foundation"
      }
     ],
     "issued": {
      "date-parts": [
-      []
+      [
+       2021
+      ]
      ]
     },
-    "URL": "https://www.talktofrank.com/drug/ecstasy",
+    "URL": "https://adf.org.au/drug-facts/mda/",
     "accessed": {
      "date-parts": [
       [
        2026,
-       11,
-       30
+       12,
+       7
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-30"
+     "verified_on": "2026-12-07"
     }
    },
-   "title": "Ecstasy",
-   "year": null,
+   "title": "MDA",
+   "year": 2021,
    "kind": "official",
    "people": true,
-   "near": 0.474,
-   "name": "FRANK",
-   "short": "FRANK",
-   "tier": 1,
-   "address": "https://www.talktofrank.com/drug/ecstasy",
+   "near": 0.565,
+   "name": "Alcohol and Drug Foundation",
+   "short": "Australia's Alcohol and Drug Foundation",
+   "tier": 2,
+   "address": "https://adf.org.au/drug-facts/mda/",
    "money": [],
    "label": false,
    "design": null,
    "findings": [
     {
-     "passage": 12,
-     "where": "Mixing ecstasy with other drugs / How long will it be detectable?",
-     "quote": "Ecstasy can normally be detected in a urine test between 1 to 4 days after taking it.",
-     "text": "Ecstasy can normally be detected in a urine test between 1 to 4 days after taking it.",
-     "id": "F4",
+     "passage": 7,
+     "where": "Effects of MDA / Onset and duration of effects",
+     "quote": "The effects of MDA can be felt within 15 to 70 minutes when swallowed.",
+     "text": "The effects of MDA can be felt within 15 to 70 minutes when swallowed.",
+     "id": "F6",
+     "second_hand": ""
+    },
+    {
+     "passage": 7,
+     "where": "Effects of MDA / Onset and duration of effects",
+     "quote": "Effects can last for 5 to 8 hours.",
+     "text": "Effects of MDA can last for 5 to 8 hours.",
+     "id": "F7",
+     "second_hand": ""
+    },
+    {
+     "passage": 7,
+     "where": "Effects of MDA / Onset and duration of effects",
+     "quote": "The ‘peak’, when the effects feel most intense, can last about 2.5 to 4 hours.",
+     "text": "The peak effects of MDA can last about 2.5 to 4 hours.",
+     "id": "F8",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "C"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "adf_mdma",
+    "type": "webpage",
+    "title": "MDMA (ecstasy)",
+    "author": [
+     {
+      "literal": "Alcohol and Drug Foundation"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2025,
+       9,
+       17
+      ]
+     ]
+    },
+    "URL": "https://adf.org.au/drug-facts/mdma/",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       7
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-07"
+    }
+   },
+   "title": "MDMA (ecstasy)",
+   "year": 2025,
+   "kind": "official",
+   "people": true,
+   "near": 0.519,
+   "name": "Alcohol and Drug Foundation",
+   "short": "Australia's Alcohol and Drug Foundation",
+   "tier": 2,
+   "address": "https://adf.org.au/drug-facts/mdma/",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 6,
+     "where": "Effects of MDMA / Onset and duration of effects",
+     "quote": "The effects of MDMA are usually felt about 20 minutes to an hour after it’s taken and last for around three to four hours.",
+     "text": "The effects of MDMA last for around three to four hours.",
+     "id": "F9",
      "second_hand": ""
     },
     {
      "passage": 12,
-     "where": "Mixing ecstasy with other drugs / How long will it be detectable?",
-     "quote": "How long a drug can be detected for depends on how much is taken and which testing kit is used.",
-     "text": "The duration of detection for a drug depends on the amount taken and the specific testing kit used.",
-     "id": "F5",
+     "where": "Mixing with other drugs",
+     "quote": "MAOIs can last up to two weeks within the body after stopping treatment.",
+     "text": "MAOIs can last up to two weeks in the body.",
+     "id": "F10",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 12,
-     "where": "Mixing ecstasy with other drugs / How long will it be detectable?",
-     "quote": "This is only a general guide.",
-     "text": "The provided detection timeframe is only a general guide.",
+     "passage": 18,
+     "where": "Long-term effects",
+     "quote": "Long-term effects can vary depending on how much and how often MDMA is consumed.",
+     "text": "Long-term effects of MDMA vary and depend on consumption amount and frequency.",
      "id": "L3",
      "second_hand": ""
     }
    ],
-   "tag": "C"
+   "tag": "D"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "specific detection window for 6‑APB",
+ "missing": "Detection windows and whether standard drug tests can detect 6‑APB or related benzofurans",
  "wanted": [
   {
    "doi": "10.1097/00007691-200404000-00009",
@@ -340,6 +428,14 @@
    "why": "no source that can be read gave a finding for this question (3 source(s) could not be fetched just now, 3 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-30",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (it does not answer the question itself (Sentence 1 gives detection information about ecstasy, but the question asks about 6-APB and other MDMA-like drugs.)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -373,33 +469,48 @@
    "kind": "review",
    "at": "10.2147/sar.s37258",
    "kept": 0,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "It is currently unproven whether the aftereffects of MDMA use are caused by temporary serotonin depletion because neurochemical measurements cannot easily be performed in living humans.",
-     "quote": "because of the limitations associated with performing neurochemical measurements in living human subjects, this hypothesis remains unproven at the present time.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Wastewater Analyses for Psychoactive Substances at Music Festivals: A Systematic Review",
    "read": "full",
    "kind": "review",
    "at": "10.3390/bs15121672",
-   "kept": 1,
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Side-effects of mdma-assisted psychotherapy: a systematic review and meta-analysis",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1038/s41386-024-01865-8",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Hard Boiled: Alcohol Use as a Risk Factor for MDMA-Induced Hyperthermia: a Systematic Review",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1007/s12640-021-00416-z",
+   "kept": 3,
    "thrown": [
     {
-     "kind": "finding",
-     "text": "Many novel psychoactive substances are extensively metabolized, meaning urine samples mostly contain metabolites rather than the original drug.",
-     "quote": "extensive metabolism of many NPS, which results in predominantly metabolite detection with minimal parent drug concentrations in urine samples.",
+     "kind": "text",
+     "text": "A systematic review of research paper",
+     "quote": "This review summarizes the main drivers of MDMA-induced hyperthermia, dehydration, and hyponatremia and the role of concomitant alcohol use.",
      "why": "the sentence is not carried by its quote and passage"
     },
     {
+     "kind": "finding",
+     "text": "In a laboratory, 125 mg of MDMA can elevate body temperature in healthy subjects.",
+     "quote": "administration of 125 mg MDMA in a controlled laboratory setting produced an acute and dose-dependent elevation in core body temperature in healthy subjects",
+     "why": "it holds an amount or a time between uses"
+    },
+    {
      "kind": "limit",
-     "text": "Differences in how drugs are processed by the body can make it difficult to accurately determine when substances were used or their relative consumption levels.",
-     "quote": "These pharmacokinetic differences mean that detection patterns may not accurately reflect contemporaneous consumption patterns, potentially leading to misinterpretation of substance use timing and rel",
-     "why": "the sentence is not carried by its quote and passage"
+     "text": "The conclusions are based on assumptions, not direct evidence.",
+     "quote": "the conclusions are based to a large extent on assumptions regarding a combined effect of alcohol and MDMA on the main outcomes",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
   },
@@ -408,8 +519,15 @@
    "read": "page",
    "kind": "official",
    "at": "https://adf.org.au/drug-facts/mda/",
-   "kept": 0,
-   "thrown": []
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The findings on duration may not apply to people who take MDA by routes other than swallowing.",
+     "quote": "Different ways of taking a drug, such as snorting, swallowing, or injecting, can impact how quickly a drug’s effects are felt.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "MDMA (ecstasy)",
@@ -432,39 +550,41 @@
    "read": "page",
    "kind": "official",
    "at": "https://adf.org.au/drug-facts/mdma/",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Ecstasy",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.talktofrank.com/drug/ecstasy",
    "kept": 2,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The information about MAOIs lasting up to two weeks is in the context of their interaction with MDMA.",
+     "quote": "MAOIs have a much higher risk of harm when mixed with MDMA compared to other antidepressants. MAOIs can last up to two weeks within the body after stopping treatment.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   }
  ],
  "plan": {
   "short": [
-   "F4",
-   "F5",
-   "F1"
+   "F1",
+   "F2",
+   "F9"
   ],
   "direct": "",
-  "but": [
-   "L3"
-  ],
+  "but": [],
   "how": [
    [
-    "F4",
-    "F5"
+    "DA",
+    "F1",
+    "F2"
    ],
    [
-    "DA",
-    "F1"
+    "F6",
+    "F7",
+    "F8"
+   ],
+   [
+    "F9"
    ]
   ],
-  "unanswered": "specific detection window for 6‑APB"
+  "unanswered": "Detection windows and whether standard drug tests can detect 6‑APB or related benzofurans"
  },
  "tries": [
   {
@@ -473,65 +593,37 @@
    "parts": [
     {
      "part": "short",
-     "text": "Not known for 6-APB: the sources give no detection time for it. Ecstasy can normally be detected in a urine test 1 to 4 days after taking it.",
+     "text": "6-APB and other MDMA-like drugs' effects last 5-8 hours, twice as long as MDMA's 3-4 hours.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "frank_ecstasy",
-       "where": "Mixing ecstasy with other drugs / How long will it be detectable?",
-       "quote": "Ecstasy can normally be detected in a urine test between 1 to 4 days after taking it.",
-       "sha": "7c8e6fba44fad1e7"
+       "label": "F1",
+       "ref": "oeri_2021",
+       "where": "Benzofurans",
+       "quote": "The duration of the entactogenic effects is also described as being longer (around 5–8 h for all four of the benzofurans as opposed to 3–6 h for MDMA)",
+       "sha": "d7703f669ae5449e"
       },
       {
-       "label": "F5",
-       "ref": "frank_ecstasy",
-       "where": "Mixing ecstasy with other drugs / How long will it be detectable?",
-       "quote": "How long a drug can be detected for depends on how much is taken and which testing kit is used.",
-       "sha": "7c8e6fba44fad1e7"
+       "label": "F2",
+       "ref": "oeri_2021",
+       "where": "Discussion",
+       "quote": "All benzofurans share the common property that their effects last about twice as long as those of MDMA",
+       "sha": "851a000d3b124e96"
+      },
+      {
+       "label": "F9",
+       "ref": "adf_mdma",
+       "where": "Effects of MDMA / Onset and duration of effects",
+       "quote": "The effects of MDMA are usually felt about 20 minutes to an hour after it’s taken and last for around three to four hours.",
+       "sha": "403541ed3c921033"
       }
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
+     "said": "a rule: a number that is not in the paper's words it rests on (4): it stands in [F8]; name that item too among the ones this sentence rests on if the sentence is about that same study, or leave the number out"
     },
     {
      "part": "but",
-     "text": "The 1 to 4 day window is only a general guide.",
-     "rests_on": [
-      {
-       "label": "L3",
-       "ref": "frank_ecstasy",
-       "where": "Mixing ecstasy with other drugs / How long will it be detectable?",
-       "quote": "This is only a general guide.",
-       "sha": "7c8e6fba44fad1e7"
-      },
-      {
-       "label": "F4",
-       "ref": "frank_ecstasy",
-       "where": "Mixing ecstasy with other drugs / How long will it be detectable?",
-       "quote": "Ecstasy can normally be detected in a urine test between 1 to 4 days after taking it.",
-       "sha": "7c8e6fba44fad1e7"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "How long ecstasy can be detected depends on how much was taken and which testing kit is used.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "frank_ecstasy",
-       "where": "Mixing ecstasy with other drugs / How long will it be detectable?",
-       "quote": "How long a drug can be detected for depends on how much is taken and which testing kit is used.",
-       "sha": "7c8e6fba44fad1e7"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "A review of MDMA alternatives found that four benzofuran drugs had effects lasting around 5 to 8 hours, compared with 3 to 6 hours for MDMA.",
+     "text": "But this comes from a review of existing literature.",
      "rests_on": [
       {
        "label": "DA",
@@ -539,70 +631,84 @@
        "where": "Abstract",
        "quote": "This review examines the existing literature on a host of entactogenic drugs, which may prove to be useful alternatives in the future, paying particularly close attention to any neurotoxic risks",
        "sha": "5c4b60dc8cf76178"
-      },
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "The entactogenic effects of benzofurans last 5-8 hours, compared to 3-6 hours for MDMA.",
+     "rests_on": [
       {
        "label": "F1",
        "ref": "oeri_2021",
        "where": "Benzofurans",
        "quote": "The duration of the entactogenic effects is also described as being longer (around 5–8 h for all four of the benzofurans as opposed to 3–6 h for MDMA)",
        "sha": "d7703f669ae5449e"
+      },
+      {
+       "label": "F2",
+       "ref": "oeri_2021",
+       "where": "Discussion",
+       "quote": "All benzofurans share the common property that their effects last about twice as long as those of MDMA",
+       "sha": "851a000d3b124e96"
       }
      ],
      "ok": true
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Urine tests can usually detect ecstasy between 1 and 4 days after taking it. How long it can be found depends on how much was taken and which testing kit is used.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "frank_ecstasy",
-       "where": "Mixing ecstasy with other drugs / How long will it be detectable?",
-       "quote": "Ecstasy can normally be detected in a urine test between 1 to 4 days after taking it.",
-       "sha": "7c8e6fba44fad1e7"
-      },
-      {
-       "label": "F5",
-       "ref": "frank_ecstasy",
-       "where": "Mixing ecstasy with other drugs / How long will it be detectable?",
-       "quote": "How long a drug can be detected for depends on how much is taken and which testing kit is used.",
-       "sha": "7c8e6fba44fad1e7"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it does not answer the question itself (Sentence 1 gives detection information about ecstasy, but the question asks about 6-APB and other MDMA-like drugs.)"
     },
     {
-     "part": "but",
-     "text": "The 1 to 4 day window is only a general guide, so it does not give an exact time for any one person.",
+     "part": "how2",
+     "text": "MDA's effects can be felt within 15-70 minutes and last 5-8 hours, with peak effects at 2.5-4 hours.",
      "rests_on": [
       {
-       "label": "L3",
-       "ref": "frank_ecstasy",
-       "where": "Mixing ecstasy with other drugs / How long will it be detectable?",
-       "quote": "This is only a general guide.",
-       "sha": "7c8e6fba44fad1e7"
+       "label": "F6",
+       "ref": "adf_mda",
+       "where": "Effects of MDA / Onset and duration of effects",
+       "quote": "The effects of MDA can be felt within 15 to 70 minutes when swallowed.",
+       "sha": "c811d3e7e2f27f4c"
       },
       {
-       "label": "F4",
-       "ref": "frank_ecstasy",
-       "where": "Mixing ecstasy with other drugs / How long will it be detectable?",
-       "quote": "Ecstasy can normally be detected in a urine test between 1 to 4 days after taking it.",
-       "sha": "7c8e6fba44fad1e7"
+       "label": "F7",
+       "ref": "adf_mda",
+       "where": "Effects of MDA / Onset and duration of effects",
+       "quote": "Effects can last for 5 to 8 hours.",
+       "sha": "c811d3e7e2f27f4c"
+      },
+      {
+       "label": "F8",
+       "ref": "adf_mda",
+       "where": "Effects of MDA / Onset and duration of effects",
+       "quote": "The ‘peak’, when the effects feel most intense, can last about 2.5 to 4 hours.",
+       "sha": "c811d3e7e2f27f4c"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "The entactogenic effects of the four benzofurans last around 5–8 hours, compared to 3–6 hours for MDMA.",
+     "text": "MDMA's effects last around 3-4 hours.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "adf_mdma",
+       "where": "Effects of MDMA / Onset and duration of effects",
+       "quote": "The effects of MDMA are usually felt about 20 minutes to an hour after it’s taken and last for around three to four hours.",
+       "sha": "403541ed3c921033"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; a number that is not in the paper's words it rests on (3, 4): it stands in [F1], [F8]; name that item too among the ones this se"
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "The effects of 6-APB and other MDMA-like drugs last 5-8 hours, like MDA, and 3-4 hours for MDMA.",
      "rests_on": [
       {
        "label": "F1",
@@ -610,9 +716,104 @@
        "where": "Benzofurans",
        "quote": "The duration of the entactogenic effects is also described as being longer (around 5–8 h for all four of the benzofurans as opposed to 3–6 h for MDMA)",
        "sha": "d7703f669ae5449e"
+      },
+      {
+       "label": "F2",
+       "ref": "oeri_2021",
+       "where": "Discussion",
+       "quote": "All benzofurans share the common property that their effects last about twice as long as those of MDMA",
+       "sha": "851a000d3b124e96"
+      },
+      {
+       "label": "F9",
+       "ref": "adf_mdma",
+       "where": "Effects of MDMA / Onset and duration of effects",
+       "quote": "The effects of MDMA are usually felt about 20 minutes to an hour after it’s taken and last for around three to four hours.",
+       "sha": "403541ed3c921033"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a number that is not in the paper's words it rests on (4): it stands in [F8]; name that item too among the ones this sentence rests on if the sentence is about that same study, or leave the number out"
+    },
+    {
+     "part": "but",
+     "text": "But this comes from a review of existing literature.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "oeri_2021",
+       "where": "Abstract",
+       "quote": "This review examines the existing literature on a host of entactogenic drugs, which may prove to be useful alternatives in the future, paying particularly close attention to any neurotoxic risks",
+       "sha": "5c4b60dc8cf76178"
       }
      ],
      "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "The entactogenic effects of benzofurans last around 5-8 hours, compared to 3-6 hours for MDMA.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "oeri_2021",
+       "where": "Benzofurans",
+       "quote": "The duration of the entactogenic effects is also described as being longer (around 5–8 h for all four of the benzofurans as opposed to 3–6 h for MDMA)",
+       "sha": "d7703f669ae5449e"
+      },
+      {
+       "label": "F2",
+       "ref": "oeri_2021",
+       "where": "Discussion",
+       "quote": "All benzofurans share the common property that their effects last about twice as long as those of MDMA",
+       "sha": "851a000d3b124e96"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "MDA effects can be felt within 15-70 minutes and last 5-8 hours, with peak effects at 2.5-4 hours.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "adf_mda",
+       "where": "Effects of MDA / Onset and duration of effects",
+       "quote": "The effects of MDA can be felt within 15 to 70 minutes when swallowed.",
+       "sha": "c811d3e7e2f27f4c"
+      },
+      {
+       "label": "F7",
+       "ref": "adf_mda",
+       "where": "Effects of MDA / Onset and duration of effects",
+       "quote": "Effects can last for 5 to 8 hours.",
+       "sha": "c811d3e7e2f27f4c"
+      },
+      {
+       "label": "F8",
+       "ref": "adf_mda",
+       "where": "Effects of MDA / Onset and duration of effects",
+       "quote": "The ‘peak’, when the effects feel most intense, can last about 2.5 to 4 hours.",
+       "sha": "c811d3e7e2f27f4c"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "MDMA effects last around 3-4 hours.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "adf_mdma",
+       "where": "Effects of MDMA / Onset and duration of effects",
+       "quote": "The effects of MDMA are usually felt about 20 minutes to an hour after it’s taken and last for around three to four hours.",
+       "sha": "403541ed3c921033"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; a number that is not in the paper's words it rests on (3, 4): it stands in [F1], [F8]; name that item too among the ones this se"
     }
    ]
   },
@@ -622,72 +823,37 @@
    "parts": [
     {
      "part": "short",
-     "text": "Not known for 6-APB: the items do not say how long it stays in the body or whether tests find it. For ecstasy, urine tests can detect it 1 to 4 days after taking it, and the time depends on the amount taken and the test kit used.",
+     "text": "The effects of 6-APB and other MDMA-like drugs last 5-8 hours, like MDA, and 3-4 hours for MDMA.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "frank_ecstasy",
-       "where": "Mixing ecstasy with other drugs / How long will it be detectable?",
-       "quote": "Ecstasy can normally be detected in a urine test between 1 to 4 days after taking it.",
-       "sha": "7c8e6fba44fad1e7"
+       "label": "F1",
+       "ref": "oeri_2021",
+       "where": "Benzofurans",
+       "quote": "The duration of the entactogenic effects is also described as being longer (around 5–8 h for all four of the benzofurans as opposed to 3–6 h for MDMA)",
+       "sha": "d7703f669ae5449e"
       },
       {
-       "label": "F5",
-       "ref": "frank_ecstasy",
-       "where": "Mixing ecstasy with other drugs / How long will it be detectable?",
-       "quote": "How long a drug can be detected for depends on how much is taken and which testing kit is used.",
-       "sha": "7c8e6fba44fad1e7"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "The 1 to 4 day timeframe is only a general guide, and it is for ecstasy, not 6-APB.",
-     "rests_on": [
-      {
-       "label": "L3",
-       "ref": "frank_ecstasy",
-       "where": "Mixing ecstasy with other drugs / How long will it be detectable?",
-       "quote": "This is only a general guide.",
-       "sha": "7c8e6fba44fad1e7"
+       "label": "F2",
+       "ref": "oeri_2021",
+       "where": "Discussion",
+       "quote": "All benzofurans share the common property that their effects last about twice as long as those of MDMA",
+       "sha": "851a000d3b124e96"
       },
       {
-       "label": "F4",
-       "ref": "frank_ecstasy",
-       "where": "Mixing ecstasy with other drugs / How long will it be detectable?",
-       "quote": "Ecstasy can normally be detected in a urine test between 1 to 4 days after taking it.",
-       "sha": "7c8e6fba44fad1e7"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Ecstasy can normally be detected in a urine test between 1 and 4 days after taking it. How long it can be detected depends on how much was taken and which testing kit is used.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "frank_ecstasy",
-       "where": "Mixing ecstasy with other drugs / How long will it be detectable?",
-       "quote": "Ecstasy can normally be detected in a urine test between 1 to 4 days after taking it.",
-       "sha": "7c8e6fba44fad1e7"
-      },
-      {
-       "label": "F5",
-       "ref": "frank_ecstasy",
-       "where": "Mixing ecstasy with other drugs / How long will it be detectable?",
-       "quote": "How long a drug can be detected for depends on how much is taken and which testing kit is used.",
-       "sha": "7c8e6fba44fad1e7"
+       "label": "F9",
+       "ref": "adf_mdma",
+       "where": "Effects of MDMA / Onset and duration of effects",
+       "quote": "The effects of MDMA are usually felt about 20 minutes to an hour after it’s taken and last for around three to four hours.",
+       "sha": "403541ed3c921033"
       }
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+     "said": "a rule: a number that is not in the paper's words it rests on (4): it stands in [F8]; name that item too among the ones this sentence rests on if the sentence is about that same study, or leave the number out"
     },
     {
-     "part": "how2",
-     "text": "A review of MDMA alternatives found that effects making people feel open and close to others lasted about 5 to 8 hours for four benzofuran drugs, versus 3 to 6 hours for MDMA. These are effect lengths, not time in the body.",
+     "part": "but",
+     "text": "But this comes from a review of existing literature.",
      "rests_on": [
       {
        "label": "DA",
@@ -695,71 +861,78 @@
        "where": "Abstract",
        "quote": "This review examines the existing literature on a host of entactogenic drugs, which may prove to be useful alternatives in the future, paying particularly close attention to any neurotoxic risks",
        "sha": "5c4b60dc8cf76178"
-      },
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "The entactogenic effects of benzofurans last around 5-8 hours, compared to 3-6 hours for MDMA.",
+     "rests_on": [
       {
        "label": "F1",
        "ref": "oeri_2021",
        "where": "Benzofurans",
        "quote": "The duration of the entactogenic effects is also described as being longer (around 5–8 h for all four of the benzofurans as opposed to 3–6 h for MDMA)",
        "sha": "d7703f669ae5449e"
+      },
+      {
+       "label": "F2",
+       "ref": "oeri_2021",
+       "where": "Discussion",
+       "quote": "All benzofurans share the common property that their effects last about twice as long as those of MDMA",
+       "sha": "851a000d3b124e96"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "MDA effects can be felt within 15-70 minutes and last 5-8 hours, with peak effects at 2.5-4 hours.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "adf_mda",
+       "where": "Effects of MDA / Onset and duration of effects",
+       "quote": "The effects of MDA can be felt within 15 to 70 minutes when swallowed.",
+       "sha": "c811d3e7e2f27f4c"
+      },
+      {
+       "label": "F7",
+       "ref": "adf_mda",
+       "where": "Effects of MDA / Onset and duration of effects",
+       "quote": "Effects can last for 5 to 8 hours.",
+       "sha": "c811d3e7e2f27f4c"
+      },
+      {
+       "label": "F8",
+       "ref": "adf_mda",
+       "where": "Effects of MDA / Onset and duration of effects",
+       "quote": "The ‘peak’, when the effects feel most intense, can last about 2.5 to 4 hours.",
+       "sha": "c811d3e7e2f27f4c"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "MDMA effects last around 3-4 hours.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "adf_mdma",
+       "where": "Effects of MDMA / Onset and duration of effects",
+       "quote": "The effects of MDMA are usually felt about 20 minutes to an hour after it’s taken and last for around three to four hours.",
+       "sha": "403541ed3c921033"
       }
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: too long (42 words)"
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; a number that is not in the paper's words it rests on (3, 4): it stands in [F1], [F8]; name that item too among the ones this se"
     }
    ]
   }
  ],
- "dropped": [
-  {
-   "try": 2,
-   "part": "how1",
-   "text": "Ecstasy can normally be detected in a urine test between 1 to 4 days after taking it.",
-   "rests_on": [
-    {
-     "label": "F4",
-     "ref": "frank_ecstasy",
-     "where": "Mixing ecstasy with other drugs / How long will it be detectable?",
-     "quote": "Ecstasy can normally be detected in a urine test between 1 to 4 days after taking it.",
-     "sha": "7c8e6fba44fad1e7"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it copies 17 words of its source in a row (“ecstasy can normally be detected in a urine …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
-  },
-  {
-   "try": 2,
-   "part": "how2",
-   "text": "How long a drug can be detected for depends on how much is taken and which testing kit is used.",
-   "rests_on": [
-    {
-     "label": "F5",
-     "ref": "frank_ecstasy",
-     "where": "Mixing ecstasy with other drugs / How long will it be detectable?",
-     "quote": "How long a drug can be detected for depends on how much is taken and which testing kit is used.",
-     "sha": "7c8e6fba44fad1e7"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it copies 20 words of its source in a row (“how long a drug can be detected for …”): say it in your own plain words; a source's "
-  }
- ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.6767,
-   "but": 0.1756,
-   "how3": 0.888
-  },
-  "scores_quotes_alone": {
-   "short": 0.7364,
-   "but": 0.1073,
-   "how3": 0.7188
-  }
- },
  "place": {
   "home": "new:MDA-like drugs (MDEA, MDAI, benzofurans)",
   "also": [],

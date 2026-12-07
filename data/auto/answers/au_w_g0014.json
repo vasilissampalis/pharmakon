@@ -15,41 +15,38 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-11-30",
+  "on": "2026-12-07",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "openrouter:anthropic/claude-haiku-5.5",
-   "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "openrouter:openai/gpt-oss-120b",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "@cf/openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "46432478645",
+  "run": "47738550035",
   "read_by": {
-   "gemini-3.5-flash-lite": 4,
-   "gemini-3.1-flash-lite": 4
+   "gemini-3.5-flash-lite": 3,
+   "llama-4-scout-17b-16e-instruct": 1,
+   "gemini-3.1-flash-lite": 1
   },
-  "read_seconds": 54,
+  "read_seconds": 28,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
-  "neurons": 0.0,
-  "seconds": 117
+  "neurons": 574.2,
+  "seconds": 51
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "no draft passed: broken at try 3: but: words that are not person-first (“abuse”); how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
-  "read": "5 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "7 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “It can be addictive. MDMA is considered to have low addictive potential, but it can still be addictive.”: it does not answer the question itself",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how1: it repeats 11 words of the short answer (“become tolerant so people need more to feel the”): each line of How adds something)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.37, but 0.11, how1 0.87, how2 0.75, how3 0.98",
-  "check": "short: NOT accepted: The passages support the claims about MDMA itself, but do not say that the items do not cover 6-APB or other MDMA-like drugs.; but: accepted; how1: accepted; how2: NOT accepted: The passage says regular use may eventually contribute to needing more for the same effect; “may lead to” is stronger than “may eventually contribute to.”; how3: accepted"
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “It can be, for MDMA itself: MDMA can be addictive, and using too much can make the body tolerant, so more is needed for the same effects. The items do not cover 6-APB or other MDMA-like drugs.”: The passages support the claims about MDMA itself, but do not say that the items do not",
+  "rules": "broken at try 3: but: words that are not person-first (“abuse”); how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
  },
  "sources": [
   {
@@ -78,10 +75,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
+     "verified_on": "2026-12-07",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-07"
      }
     },
     "page": "83",
@@ -99,8 +96,8 @@
    "design": {
     "passage": 4,
     "where": "Introduction",
-    "quote": "Despite over 30 years of intensive research on MDMA both in humans and in animal models, there remain several major controversies that have yet to be resolved.",
-    "text": "A critical review of MDMA based on over 30 years of research in humans and animal models."
+    "quote": "The present review offers a critical perspective on the current status of MDMA with particular emphasis on the abovementioned controversies.",
+    "text": "a critical perspective review on MDMA in humans and animal models"
    },
    "findings": [
     {
@@ -118,28 +115,24 @@
   {
    "read": "full",
    "ref": {
-    "id": "pantoni_2022",
+    "id": "pomrenze_2022",
     "type": "article-journal",
-    "title": "MDMA and memory, addiction, and depression: Dose-effect analysis",
+    "title": "Friend of the devil: Negative social influences driving substance use disorders",
     "author": [
      {
-      "family": "Pantoni",
-      "given": "Madeline M."
+      "family": "Pomrenze",
+      "given": "Matthew B."
      },
      {
-      "family": "Kim",
-      "given": "Jinah L."
+      "family": "Paliarin",
+      "given": "Franciely"
      },
      {
-      "family": "Van Alstyne",
-      "given": "Kaitlin R."
-     },
-     {
-      "family": "Anagnostaras",
-      "given": "Stephan G."
+      "family": "Maiya",
+      "given": "Rajani"
      }
     ],
-    "container-title": "Psychopharmacology",
+    "container-title": "Frontiers in Behavioral Neuroscience",
     "issued": {
      "date-parts": [
       [
@@ -147,52 +140,71 @@
       ]
      ]
     },
-    "DOI": "10.1007/s00213-022-06086-9",
+    "DOI": "10.3389/fnbeh.2022.836996",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
+     "verified_on": "2026-12-07",
      "retraction_check": {
-      "status": "correction",
-      "checked_on": "2026-11-30",
-      "note": "Crossref lists a correction; read it with the paper."
+      "status": "clear",
+      "checked_on": "2026-12-07"
      }
     },
-    "volume": "239",
-    "issue": "3",
-    "page": "935-949",
-    "PMCID": "PMC8891111"
+    "volume": "16",
+    "number": "836996",
+    "PMCID": "PMC8866771"
    },
-   "doi": "10.1007/s00213-022-06086-9",
-   "pmcid": "PMC8891111",
-   "title": "MDMA and memory, addiction, and depression: dose-effect analysis",
+   "doi": "10.3389/fnbeh.2022.836996",
+   "pmcid": "PMC8866771",
+   "title": "Friend of the Devil: Negative Social Influences Driving Substance Use Disorders",
    "year": 2022,
-   "journal": "Psychopharmacology",
+   "journal": "Frontiers in behavioral neuroscience",
    "kind": "review",
    "people": false,
-   "near": 0.659,
+   "near": 0.606,
    "money": [
-    "AcknowledgementsWe gratefully acknowledge Mary Alarcon, Jessica Kim, and Emma Thomsen for invaluable technical assistance. We also thank Roy Jungay and Gilberto Sanchez for exceptional animal care."
+    "The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest."
    ],
-   "design": null,
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Substance use disorders in humans have significant social influences, both positive and negative.",
+    "text": "a research paper on substance use disorders"
+   },
    "findings": [
     {
-     "passage": 38,
-     "where": "Discussion",
-     "quote": "It is generally accepted that DAT is responsible for the addictive properties of MDMA, although there is some evidence that SERT may play a lesser role (Trigo et al.). In any case, the evidence is that MDMA use does not often result in addiction (Degenhardt et al.).",
-     "text": "MDMA use does not often result in addiction.",
+     "passage": 48,
+     "where": "The Interplay of Drug Use and Social Behavior › Interactions of Social and Reward Circuits",
+     "quote": "This has led to the hypothesis that most amphetamines have high abuse liability while MDMA maintains a low abuse liability due to differential effects on DA and 5-HT.",
+     "text": "MDMA has a low abuse liability compared to other amphetamines.",
      "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 49,
+     "where": "The Interplay of Drug Use and Social Behavior › Interactions of Social and Reward Circuits",
+     "quote": "It can also promote the effects of stress on relapse by setting the stage for a negative affective state that motivates an individual to self-medicate.",
+     "text": "A 5-HT deficit may contribute to relapse by promoting a negative affective state.",
+     "id": "F3",
+     "second_hand": ""
+    },
+    {
+     "passage": 36,
+     "where": "Negative Social Experiences and Drug Intake › Social Isolation Stress and Addiction › Neural Mechanisms of aSI-Induced Escalation of Drug Intake",
+     "quote": "However, there seems to be a marked species difference in the effects of aSI on drug intake with most of the literature focusing on studies in rats.",
+     "text": "The effects of social isolation on drug intake vary by species, with most studies conducted in rats.",
+     "id": "F4",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "We previously explored the role of dose in the cognitive effects of MDMA in a systematic review of existing literature and found no evidence in animals that MDMA impairs memory at low doses (< 3 mg/kg) but mixed results at high doses (≥ 3 mg/kg). Since this review comprised mostly of single-dose studies and an assortment of methodologies, an empirical dose-ranging study on this topic is warranted.",
-     "text": "The previous review comprised mostly of single-dose studies and an assortment of methodologies.",
+     "passage": 36,
+     "where": "Negative Social Experiences and Drug Intake › Social Isolation Stress and Addiction › Neural Mechanisms of aSI-Induced Escalation of Drug Intake",
+     "quote": "While social isolation in adults results in a plethora of behavioral effects including anxiety, aggression, and depressive like behavior, its effects on drug intake are modest and variable.",
+     "text": "The effects of social isolation on drug intake are modest and variable.",
      "id": "L1",
      "second_hand": ""
     }
@@ -224,15 +236,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       30
+       12,
+       7
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-30"
+     "verified_on": "2026-12-07"
     },
     "publisher": "Government of Canada"
    },
@@ -253,8 +265,8 @@
      "passage": 11,
      "where": "Substance use disorders and withdrawal",
      "quote": "MDMA can be addictive. If you use too much your body may become tolerant of the drug. This means you need to take more and more of it to feel the same effects.",
-     "text": "MDMA can be addictive and can cause the body to become tolerant to the drug, requiring higher amounts to achieve the same effects.",
-     "id": "F3",
+     "text": "MDMA can be addictive, and using too much can lead to tolerance, where more of the drug is needed to achieve the same effects.",
+     "id": "F5",
      "second_hand": ""
     }
    ],
@@ -286,15 +298,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       30
+       12,
+       7
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-30"
+     "verified_on": "2026-12-07"
     }
    },
    "title": "MDMA (ecstasy)",
@@ -314,16 +326,16 @@
      "passage": 21,
      "where": "Long-term effects / Dependence",
      "quote": "People who regularly use MDMA may become dependent. They may feel they need to use MDMA to go about usual activities like working, studying and socialising, or just to get through the day.",
-     "text": "People who regularly use MDMA may become dependent and feel they need the drug to perform daily activities or socialize.",
-     "id": "F4",
+     "text": "People who regularly use MDMA may become dependent and may feel they need to use it to go about usual activities or just to get through the day.",
+     "id": "F6",
      "second_hand": ""
     },
     {
      "passage": 18,
      "where": "Long-term effects",
-     "quote": "Regular use may eventually contribute to: reduced immune function (regular colds and flu); depression; needing to use more to get the same effect; memory and concentration problems; liver problems.",
-     "text": "Regular use of MDMA may lead to needing to use more of the drug to achieve the same effect.",
-     "id": "F5",
+     "quote": "Long-term effects can vary depending on how much and how often MDMA is consumed. Regular use may eventually contribute to: reduced immune function (regular colds and flu); depression; needing to use more to get the same effect; memory and concentration problems; liver problems.",
+     "text": "Regular use of MDMA may eventually contribute to needing to use more to get the same effect.",
+     "id": "F7",
      "second_hand": ""
     }
    ],
@@ -374,6 +386,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-11-30",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -383,69 +403,20 @@
    "kind": "review",
    "at": "10.2147/sar.s37258",
    "kept": 1,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "Can MDMA cause dependence, and, if so, what treatment approaches are currently available?",
-     "why": "no sentence"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Friend of the Devil: Negative Social Influences Driving Substance Use Disorders",
    "read": "full",
    "kind": "review",
    "at": "10.3389/fnbeh.2022.836996",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "The Efficacy of MDMA (3,4-Methylenedioxymethamphetamine) for Post-traumatic Stress Disorder in Humans: A Systematic Review and Meta-Analysis",
-   "read": "full",
-   "kind": "review",
-   "at": "10.7759/cureus.15070",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Hard Boiled: Alcohol Use as a Risk Factor for MDMA-Induced Hyperthermia: a Systematic Review",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1007/s12640-021-00416-z",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "MDMA and memory, addiction, and depression: dose-effect analysis",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1007/s00213-022-06086-9",
-   "kept": 1,
+   "kept": 3,
    "thrown": [
     {
-     "kind": "text",
-     "text": "an empirical dose-ranging study on animals",
-     "quote": "we found no evidence in animals that MDMA impairs memory at low doses (< 3 mg/kg) but mixed results at high doses (≥ 3 mg/kg). Since this review comprised mostly of single-dose studies and an assortme",
+     "kind": "finding",
+     "text": "As addiction progresses, 5-HT function decreases while DA function increases in response to drug cues.",
+     "quote": "As addiction cycles progress, 5-HT function becomes increasingly dampened while the DA function is increasingly engaged by drug cues.",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "finding",
-     "text": "In the study, high doses of MDMA produced some evidence of an addictive potential (at 10 mg/kg), while low doses of MDMA (≤ 1 mg/kg) did not.",
-     "quote": "we found that high doses of MDMA produced fear memory impairments (at 3 and 10 mg/kg), some evidence of an addictive potential (at 10 mg/kg), and antidepressant effects (at 3 and 10 mg/kg), while low ",
-     "why": "it holds an amount or a time between uses"
-    },
-    {
-     "kind": "finding",
-     "text": "Treatment with low, clinically relevant doses of 0.01 and 1 mg/kg MDMA did not lead to any addiction-related behaviors, even when tested with the 10 mg/kg MDMA high-dose challenge.",
-     "quote": "Treatment with low, clinically relevant doses of 0.01 and 1 mg/kg MDMA did not lead to any addiction-related behaviors, even when tested with the 10 mg/kg MDMA high-dose challenge.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "finding",
-     "text": "Treatment with a high, memory-impairing dose of 10 mg/kg MDMA did lead to behavioral sensitization and conditioned responding, but not acute locomotor stimulation or conditioned place preference.",
-     "quote": "Treatment with a high, memory-impairing dose of 10 mg/kg MDMA did lead to behavioral sensitization and conditioned responding, but not acute locomotor stimulation or conditioned place preference.",
-     "why": "it holds an amount or a time between uses"
     }
    ]
   },
@@ -476,22 +447,24 @@
  ],
  "plan": {
   "short": [
-   "F3",
+   "F5",
+   "F6",
    "F1"
   ],
   "direct": "It can",
   "but": [
-   "F1"
+   "F2"
   ],
   "how": [
    [
-    "F3"
-   ],
-   [
-    "F4",
     "F5"
    ],
    [
+    "F6",
+    "F7"
+   ],
+   [
+    "DA",
     "F1"
    ]
   ],
@@ -504,14 +477,21 @@
    "parts": [
     {
      "part": "short",
-     "text": "For MDMA, it can be: it can be addictive and can cause tolerance, so more is needed to feel the same effects. The items do not cover 6-APB.",
+     "text": "It can be addictive, using too much can lead to tolerance, and people who regularly use it may become dependent.",
      "rests_on": [
       {
-       "label": "F3",
+       "label": "F5",
        "ref": "healthcanada_ecstasy",
        "where": "Substance use disorders and withdrawal",
        "quote": "MDMA can be addictive. If you use too much your body may become tolerant of the drug. This means you need to take more and more of it to feel the same effects.",
        "sha": "eca62c0231c7a122"
+      },
+      {
+       "label": "F6",
+       "ref": "adf_mdma",
+       "where": "Long-term effects / Dependence",
+       "quote": "People who regularly use MDMA may become dependent. They may feel they need to use MDMA to go about usual activities like working, studying and socialising, or just to get through the day.",
+       "sha": "56ab3d23c04657e3"
       },
       {
        "label": "F1",
@@ -519,56 +499,58 @@
        "where": "Summary and conclusion",
        "quote": "Moreover, long-term use, particularly with dose escalation, can lead to dependence on the drug.",
        "sha": "ee1340b8da49a4c9"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "MDMA has a low abuse liability compared to other amphetamines.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "pomrenze_2022",
+       "where": "The Interplay of Drug Use and Social Behavior › Interactions of Social and Reward Circuits",
+       "quote": "This has led to the hypothesis that most amphetamines have high abuse liability while MDMA maintains a low abuse liability due to differential effects on DA and 5-HT.",
+       "sha": "7d8688aaf40f95ca"
       }
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words"
-    },
-    {
-     "part": "but",
-     "text": "The dependence point is tied to long-term use, particularly when the amount is increased over time.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "meyer_2013",
-       "where": "Summary and conclusion",
-       "quote": "Moreover, long-term use, particularly with dose escalation, can lead to dependence on the drug.",
-       "sha": "ee1340b8da49a4c9"
-      }
-     ],
-     "ok": true
+     "said": "a rule: words that are not person-first (“abuse”)"
     },
     {
      "part": "how1",
-     "text": "MDMA can be addictive and can cause the body to become tolerant, so higher amounts are needed to achieve the same effects.",
+     "text": "MDMA can be addictive, and using too much can lead to tolerance.",
      "rests_on": [
       {
-       "label": "F3",
+       "label": "F5",
        "ref": "healthcanada_ecstasy",
        "where": "Substance use disorders and withdrawal",
        "quote": "MDMA can be addictive. If you use too much your body may become tolerant of the drug. This means you need to take more and more of it to feel the same effects.",
        "sha": "eca62c0231c7a122"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
     },
     {
      "part": "how2",
-     "text": "People who regularly use MDMA may become dependent and may feel they need it to work, study, socialise or get through the day. Regular use may lead to needing more to get the same effect.",
+     "text": "People who regularly use MDMA may become dependent and need to use it to go about usual activities.",
      "rests_on": [
       {
-       "label": "F4",
+       "label": "F6",
        "ref": "adf_mdma",
        "where": "Long-term effects / Dependence",
        "quote": "People who regularly use MDMA may become dependent. They may feel they need to use MDMA to go about usual activities like working, studying and socialising, or just to get through the day.",
        "sha": "56ab3d23c04657e3"
       },
       {
-       "label": "F5",
+       "label": "F7",
        "ref": "adf_mdma",
        "where": "Long-term effects",
-       "quote": "Regular use may eventually contribute to: reduced immune function (regular colds and flu); depression; needing to use more to get the same effect; memory and concentration problems; liver problems.",
+       "quote": "Long-term effects can vary depending on how much and how often MDMA is consumed. Regular use may eventually contribute to: reduced immune function (regular colds and flu); depression; needing to use more to get the same effect; memory and concentration problems; liver problems.",
        "sha": "9d88dbb512435bf5"
       }
      ],
@@ -578,6 +560,13 @@
      "part": "how3",
      "text": "Long-term use, particularly with dose escalation, can lead to dependence on the drug.",
      "rests_on": [
+      {
+       "label": "DA",
+       "ref": "meyer_2013",
+       "where": "Introduction",
+       "quote": "The present review offers a critical perspective on the current status of MDMA with particular emphasis on the abovementioned controversies.",
+       "sha": "52d5614ccf16b18e"
+      },
       {
        "label": "F1",
        "ref": "meyer_2013",
@@ -592,73 +581,27 @@
   },
   {
    "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "It can be, for MDMA itself: MDMA can be addictive, the body can become tolerant so people need more to feel the same effects, and long-term use can lead to dependence. The items do not cover 6-APB or other MDMA-like drugs.",
+     "text": "It can be addictive, for people who use MDMA: using too much can lead to tolerance, and dependence can occur with long-term use, particularly with dose escalation.",
      "rests_on": [
       {
-       "label": "F3",
+       "label": "F5",
        "ref": "healthcanada_ecstasy",
        "where": "Substance use disorders and withdrawal",
        "quote": "MDMA can be addictive. If you use too much your body may become tolerant of the drug. This means you need to take more and more of it to feel the same effects.",
        "sha": "eca62c0231c7a122"
       },
       {
-       "label": "F1",
-       "ref": "meyer_2013",
-       "where": "Summary and conclusion",
-       "quote": "Moreover, long-term use, particularly with dose escalation, can lead to dependence on the drug.",
-       "sha": "ee1340b8da49a4c9"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The tolerance passage limits this to using too much; the sentence omits that condition."
-    },
-    {
-     "part": "but",
-     "text": "The only study item is a review of MDMA, and it ties dependence to long-term use, particularly with dose escalation. It says nothing about occasional use or about 6-APB.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "meyer_2013",
-       "where": "Summary and conclusion",
-       "quote": "Moreover, long-term use, particularly with dose escalation, can lead to dependence on the drug.",
-       "sha": "ee1340b8da49a4c9"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage does not establish that this is the only study item, and it does mention a few MDMA doses, so it is not accurate to say it says nothing about occasional use."
-    },
-    {
-     "part": "how2",
-     "text": "People who regularly use MDMA may become dependent and feel they need it for work, study, socialising or getting through the day, and may need more to get the same effect.",
-     "rests_on": [
-      {
-       "label": "F4",
+       "label": "F6",
        "ref": "adf_mdma",
        "where": "Long-term effects / Dependence",
        "quote": "People who regularly use MDMA may become dependent. They may feel they need to use MDMA to go about usual activities like working, studying and socialising, or just to get through the day.",
        "sha": "56ab3d23c04657e3"
       },
       {
-       "label": "F5",
-       "ref": "adf_mdma",
-       "where": "Long-term effects",
-       "quote": "Regular use may eventually contribute to: reduced immune function (regular colds and flu); depression; needing to use more to get the same effect; memory and concentration problems; liver problems.",
-       "sha": "9d88dbb512435bf5"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "Long-term use of MDMA, particularly with dose escalation, can lead to dependence on the drug.",
-     "rests_on": [
-      {
        "label": "F1",
        "ref": "meyer_2013",
        "where": "Summary and conclusion",
@@ -667,91 +610,179 @@
       }
      ],
      "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "It can be, for MDMA itself: MDMA can be addictive, and using too much can make the body tolerant, so more is needed for the same effects. The items do not cover 6-APB or other MDMA-like drugs.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "healthcanada_ecstasy",
-       "where": "Substance use disorders and withdrawal",
-       "quote": "MDMA can be addictive. If you use too much your body may become tolerant of the drug. This means you need to take more and more of it to feel the same effects.",
-       "sha": "eca62c0231c7a122"
-      },
-      {
-       "label": "F1",
-       "ref": "meyer_2013",
-       "where": "Summary and conclusion",
-       "quote": "Moreover, long-term use, particularly with dose escalation, can lead to dependence on the drug.",
-       "sha": "ee1340b8da49a4c9"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages support the claims about MDMA itself, but do not say that the items do not cover 6-APB or other MDMA-like drugs."
     },
     {
      "part": "but",
-     "text": "The dependence warning is for long-term use, particularly with dose escalation, so it says little about occasional use.",
+     "text": "MDMA has a low abuse liability compared to other amphetamines, for people who use it.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "meyer_2013",
-       "where": "Summary and conclusion",
-       "quote": "Moreover, long-term use, particularly with dose escalation, can lead to dependence on the drug.",
-       "sha": "ee1340b8da49a4c9"
+       "label": "F2",
+       "ref": "pomrenze_2022",
+       "where": "The Interplay of Drug Use and Social Behavior › Interactions of Social and Reward Circuits",
+       "quote": "This has led to the hypothesis that most amphetamines have high abuse liability while MDMA maintains a low abuse liability due to differential effects on DA and 5-HT.",
+       "sha": "7d8688aaf40f95ca"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“abuse”)"
     },
     {
      "part": "how1",
-     "text": "MDMA can be addictive, and if people use too much, the body can become tolerant, needing more to feel the same effects.",
+     "text": "MDMA can be addictive, and using too much can lead to tolerance.",
      "rests_on": [
       {
-       "label": "F3",
+       "label": "F5",
        "ref": "healthcanada_ecstasy",
        "where": "Substance use disorders and withdrawal",
        "quote": "MDMA can be addictive. If you use too much your body may become tolerant of the drug. This means you need to take more and more of it to feel the same effects.",
        "sha": "eca62c0231c7a122"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
     },
     {
      "part": "how2",
-     "text": "People who regularly use MDMA may become dependent and feel they need it for work, study, socialising, or to get through the day. Regular use may also lead to needing more to get the same effect.",
+     "text": "People who regularly use MDMA may become dependent and need to use it to go about usual activities.",
      "rests_on": [
       {
-       "label": "F4",
+       "label": "F6",
        "ref": "adf_mdma",
        "where": "Long-term effects / Dependence",
        "quote": "People who regularly use MDMA may become dependent. They may feel they need to use MDMA to go about usual activities like working, studying and socialising, or just to get through the day.",
        "sha": "56ab3d23c04657e3"
       },
       {
-       "label": "F5",
+       "label": "F7",
        "ref": "adf_mdma",
        "where": "Long-term effects",
-       "quote": "Regular use may eventually contribute to: reduced immune function (regular colds and flu); depression; needing to use more to get the same effect; memory and concentration problems; liver problems.",
+       "quote": "Long-term effects can vary depending on how much and how often MDMA is consumed. Regular use may eventually contribute to: reduced immune function (regular colds and flu); depression; needing to use more to get the same effect; memory and concentration problems; liver problems.",
        "sha": "9d88dbb512435bf5"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says regular use may eventually contribute to needing more for the same effect; “may lead to” is stronger than “may eventually contribute to.”"
+     "ok": true
     },
     {
      "part": "how3",
-     "text": "Long-term use, particularly with dose escalation, can lead to dependence on the drug.",
+     "text": "Long-term use, particularly with dose escalation, can lead to dependence on the drug, in humans and animal models.",
      "rests_on": [
+      {
+       "label": "DA",
+       "ref": "meyer_2013",
+       "where": "Introduction",
+       "quote": "The present review offers a critical perspective on the current status of MDMA with particular emphasis on the abovementioned controversies.",
+       "sha": "52d5614ccf16b18e"
+      },
+      {
+       "label": "F1",
+       "ref": "meyer_2013",
+       "where": "Summary and conclusion",
+       "quote": "Moreover, long-term use, particularly with dose escalation, can lead to dependence on the drug.",
+       "sha": "ee1340b8da49a4c9"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "It can be addictive, for MDMA itself: using too much can lead to tolerance, and people who regularly use it may become dependent.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "healthcanada_ecstasy",
+       "where": "Substance use disorders and withdrawal",
+       "quote": "MDMA can be addictive. If you use too much your body may become tolerant of the drug. This means you need to take more and more of it to feel the same effects.",
+       "sha": "eca62c0231c7a122"
+      },
+      {
+       "label": "F6",
+       "ref": "adf_mdma",
+       "where": "Long-term effects / Dependence",
+       "quote": "People who regularly use MDMA may become dependent. They may feel they need to use MDMA to go about usual activities like working, studying and socialising, or just to get through the day.",
+       "sha": "56ab3d23c04657e3"
+      },
+      {
+       "label": "F1",
+       "ref": "meyer_2013",
+       "where": "Summary and conclusion",
+       "quote": "Moreover, long-term use, particularly with dose escalation, can lead to dependence on the drug.",
+       "sha": "ee1340b8da49a4c9"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "MDMA has a low abuse liability compared to other amphetamines, especially for people who use it.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "pomrenze_2022",
+       "where": "The Interplay of Drug Use and Social Behavior › Interactions of Social and Reward Circuits",
+       "quote": "This has led to the hypothesis that most amphetamines have high abuse liability while MDMA maintains a low abuse liability due to differential effects on DA and 5-HT.",
+       "sha": "7d8688aaf40f95ca"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“abuse”)"
+    },
+    {
+     "part": "how1",
+     "text": "MDMA can be addictive, and using too much can lead to tolerance.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "healthcanada_ecstasy",
+       "where": "Substance use disorders and withdrawal",
+       "quote": "MDMA can be addictive. If you use too much your body may become tolerant of the drug. This means you need to take more and more of it to feel the same effects.",
+       "sha": "eca62c0231c7a122"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+    },
+    {
+     "part": "how2",
+     "text": "People who regularly use MDMA may become dependent and feel they need to use it to go about usual activities.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "adf_mdma",
+       "where": "Long-term effects / Dependence",
+       "quote": "People who regularly use MDMA may become dependent. They may feel they need to use MDMA to go about usual activities like working, studying and socialising, or just to get through the day.",
+       "sha": "56ab3d23c04657e3"
+      },
+      {
+       "label": "F7",
+       "ref": "adf_mdma",
+       "where": "Long-term effects",
+       "quote": "Long-term effects can vary depending on how much and how often MDMA is consumed. Regular use may eventually contribute to: reduced immune function (regular colds and flu); depression; needing to use more to get the same effect; memory and concentration problems; liver problems.",
+       "sha": "9d88dbb512435bf5"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Long-term use, particularly with dose escalation, can lead to dependence on the drug in humans and animal models.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "meyer_2013",
+       "where": "Introduction",
+       "quote": "The present review offers a critical perspective on the current status of MDMA with particular emphasis on the abovementioned controversies.",
+       "sha": "52d5614ccf16b18e"
+      },
       {
        "label": "F1",
        "ref": "meyer_2013",
@@ -765,66 +796,6 @@
    ]
   }
  ],
- "dropped": [
-  {
-   "try": 2,
-   "part": "how1",
-   "text": "MDMA can be addictive and can cause the body to become tolerant, so people need more to feel the same effects.",
-   "rests_on": [
-    {
-     "label": "F3",
-     "ref": "healthcanada_ecstasy",
-     "where": "Substance use disorders and withdrawal",
-     "quote": "MDMA can be addictive. If you use too much your body may become tolerant of the drug. This means you need to take more and more of it to feel the same effects.",
-     "sha": "eca62c0231c7a122"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 11 words of the short answer (“become tolerant so people need more to feel the”): each line of How adds something the"
-  },
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "People who regularly use MDMA may become dependent and feel they need it for work, study, socialising, or to get through the day. Regular use may also lead to needing more to get the same effect.",
-   "rests_on": [
-    {
-     "label": "F4",
-     "ref": "adf_mdma",
-     "where": "Long-term effects / Dependence",
-     "quote": "People who regularly use MDMA may become dependent. They may feel they need to use MDMA to go about usual activities like working, studying and socialising, or just to get through the day.",
-     "sha": "56ab3d23c04657e3"
-    },
-    {
-     "label": "F5",
-     "ref": "adf_mdma",
-     "where": "Long-term effects",
-     "quote": "Regular use may eventually contribute to: reduced immune function (regular colds and flu); depression; needing to use more to get the same effect; memory and concentration problems; liver problems.",
-     "sha": "9d88dbb512435bf5"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The passage says regular use may eventually contribute to needing more for the same effect; “may lead to” is stronger than “may eventually contribute to.”"
-  }
- ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.3652,
-   "but": 0.1105,
-   "how1": 0.8704,
-   "how2": 0.7457,
-   "how3": 0.9763
-  },
-  "scores_quotes_alone": {
-   "short": 0.2077,
-   "but": 0.0131,
-   "how1": 0.8854,
-   "how2": 0.8554,
-   "how3": 0.9588
-  }
- },
  "place": {
   "home": "new:MDA-like drugs (MDEA, MDAI, benzofurans)",
   "also": [],
