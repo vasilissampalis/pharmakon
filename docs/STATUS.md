@@ -798,3 +798,8 @@ page states the same in public terms. The project's history is in the GitHub rep
   lower-cased (Glasgow, the Meth Project, the Controlled Substances Act, Native Americans, the survey's name), pages (Kim 2021), and an "online first" year
   shown for 30 old papers that Crossref dates online years AFTER they were printed (`build_references.py` now records only an earlier one). Round
   `pdf-2026-12-03d`: 16 more he saved up to number 121 of the list, references made; the PDFs wait for his computer to be reachable.
+
+## 7 December 2026: v65 batch h02 (site 2.36.16)
+- hart.tsv rest from rank 164: 9 papers staged (7 of ranks 175-185 not in his folder; johnson_2008 a copy of Liechti 2017). Writer 981 (MDMA therapy, LSD in healthy people, modern LSD research) stopped by an automatic filter: never retried.
+- Published: new cl_ghb_what_it_does, cl_opi_painkillers_to_heroin, cl_opi_three_waves; revised cl_ket_bladder (Chu 2008), cl_dc_after_positive (Peiper 2019).
+- Measure: Opus writers (effort high), Sonnet checkers (effort medium): about 229k agent tokens per published answer, writer 981's spend included (1.14M agent tokens, 5 answers); checker 984: 14 of 43 anchors corrected, re-check 7 of 7 confirmed.

@@ -1,6 +1,6 @@
 {
  "_note": "Lean pipeline of decision 65 (docs/HANDOFF-2026-12-04.md). One batch per chat. Written at every step so a chat stopped by a usage limit resumes here. 'next' is the step to do; each batch lists its myths, papers, agents, state and tokens.",
- "next": "h02",
+ "next": "h03",
  "steps": [
   {
    "id": "build",
@@ -1717,7 +1717,7 @@
   },
   {
    "id": "h02",
-   "state": "running",
+   "state": "published",
    "started": "2026-12-07",
    "what": "rest of hart.tsv, batch 2, from rank 164; writers on the session's model (effort high), checkers Sonnet (effort medium)",
    "myths": [
@@ -1794,19 +1794,40 @@
     "writer 983 done (d226880): patch cl_dc_after_positive (+6 Peiper 2019; Greensboro NC, not Rhode Island; table OR 0.33 over the abstract's 70%), new cl_opi_painkillers_to_heroin (11, Compton 2016, second-hand), cl_opi_three_waves (8, Ciccarone 2019, commentary); anchors clean (25)",
     "writer 982 done (042a9b9): patch cl_ket_bladder (+8 Chu 2008, case series, no comparison group; abstract 'all 47' vs Results 'most': Results used), new cl_ghb_what_it_does (10, Busardo & Jones 2015, review, no amounts); anchors clean (18)",
     "checker 984 (Sonnet, effort medium; writers 982, 983: 43 anchors, 5 answers, 18 cards) launched; packets built in worktree /home/claude/pk-packets with patches w982, w983 applied there only",
-    "checker 984 (Sonnet): 43 anchors: 29 confirmed, 14 corrected (packet edges, hedge 'suggest' restored, Peiper Table 2 counts not in packet, writer's own assessments out); lines 2 ok 3 fix; rate 4 ok 1 fix; cards 14 ok 4 fix, 5 weak removed; no 'confirmed' with a note past the packet; patches w982, w983 applied for good, verdicts applied (c984_applied.json); fix passes 982, 983 sent"
+    "checker 984 (Sonnet): 43 anchors: 29 confirmed, 14 corrected (packet edges, hedge 'suggest' restored, Peiper Table 2 counts not in packet, writer's own assessments out); lines 2 ok 3 fix; rate 4 ok 1 fix; cards 14 ok 4 fix, 5 weak removed; no 'confirmed' with a note past the packet; patches w982, w983 applied for good, verdicts applied (c984_applied.json); fix passes 982, 983 sent",
+    "fix pass 982 done (2ef4cd4): cl_ket_bladder 0.8.0 (hedges restored; Discussion's 30 in 100 marked as the Discussion's, new anchor 30), cl_ghb_what_it_does 0.2.0 (writer's assessments out; anchors 10-12 for facts past the packets); no disagreement",
+    "fix pass 983 done (d9f2113): cl_dc_after_positive 0.9.0 ('no one reported it', no denominator; anchor 25 group counts), cl_opi_painkillers_to_heroin 0.2.0 ('suggest' kept; anchor 11), cl_opi_three_waves 0.1.2 (anchor 8); no disagreement",
+    "editor: sample 1 of 5 (cl_opi_three_waves): every number and date found at its pages (h02/editor.md)",
+    "re-check c985 (Sonnet, whole pages): 7 anchors confirmed; lines 2 ok 3 fix (self-report as fact, an absence said too broadly); rate 5 ok; cards 12 ok 3 fix, 2 weak; applied",
+    "5 study cards merged; 3 new answers merged; v65_publish placed all 5; snapshot; validator 0 hard; build, build_public, worker tests (296) passed; site 2.36.16, deploy request deploy-h02"
    ],
    "tokens": {
     "writer_981": 198867,
-    "writer_983": 231772,
-    "writer_982": 276992,
-    "checker_984": 224613
-   }
+    "writer_983": 256125,
+    "writer_982": 316837,
+    "checker_984": 224613,
+    "checker_985": 147212,
+    "per_answer": 228730,
+    "note": "agent totals incl. fix passes; 5 answers published (3 new, 2 revised); writer 981's 198867 spent with nothing written (filter); the editor's share not counted"
+   },
+   "published": {
+    "site": "2.36.16",
+    "claims": [
+     "cl_ghb_what_it_does",
+     "cl_opi_painkillers_to_heroin",
+     "cl_opi_three_waves"
+    ],
+    "revised": [
+     "cl_ket_bladder",
+     "cl_dc_after_positive"
+    ]
+   },
+   "done": "2026-12-07"
   },
   {
    "id": "hart-rest",
    "state": "next",
-   "what": "the rest of hart.tsv by rank. h01 done (the model trial; result: writers on the session's model at effort high, checkers Sonnet at effort medium, as before). h02 running; next after it h03: hart.tsv rest from rank 164 on (164 MDMA-assisted therapy, 165-166 LSD, 167 psychedelic session safety, 168 ketamine bladder, 169 test strips, 171 painkillers to heroin, 173 three waves...), recomputed as in h01 (rows not in Start here, WTF, claims or cards; skip filter-stopped and held papers listed in h01).",
+   "what": "the rest of hart.tsv by rank. h01, h02 done. Next h03: hart.tsv rest from rank 188 on (188 nicotine focus, 189 kratom poison centres, 191 legal weed road deaths, 192 cocaine heart, 194 poppers eyes, 195-198 cannabis ...), recomputed as in h01 (rows not in Start here, WTF, claims or cards). In h02 many files of ranks 175-185 were NOT in his folder (garakani_2016, johnson_2011, kennedyhendricks_2017, heilig_2021, volkow_2016, nutt_2013, rucker_2018): device_stage_files stops a whole call at the first missing file, so list each folder first (device_list_dir) and stage only what is there; ask him once at the batch's end for the missing ones.",
    "first_in_h02": "Skip hart_2000b and every paper whose earlier reading or check an automatic filter stopped (search the claim's changelog and editor notes for 'stopped' before staging). Re-stage schlag_2022 and dos-santos_2017 only if he says he re-saved them (check title and SHA-256 against litjens_2014). A checker's 'confirmed' with a note that part of extracted lies past the packet is set to not-found and re-checked on whole pages."
   }
  ],
