@@ -24,3 +24,11 @@ comedown with other stimulants; only its introduction cites the earlier survey's
 second-hand. The abstract lists insomnia as acute; Table 1 has it as an after-effect. 29 of 98 printed as 29.5%.
 
 Slim cards: sc_binswanger_2007, sc_dragone_2019, sc_winstock_2011. No retractions or corrections seen.
+
+## Fix pass after checker 1026
+
+- Not-found, kept (page pictures at 150 dpi confirm): binswanger_2007 p. 163, Table 3: row "Overdose*", columns overall / within 2 weeks / more than 2 weeks: 103, 181 (149–219) / 27, 1840 (1213–2677) / 76, 137 (109–171); row "All causes" 405, 729 (661–803) in the last column; Other opioids 13, Alcohol 20, Antidepressants (tricyclic or tetracyclic) 13 in the overall column. dragone_2019 PDF p. 17, Table 5, row β̂: rape −2.88** (0.92), robbery −2.25* (0.83), property −112.12* (41.55), burglary −25.46* (10.44), theft −88.50* (33.44); row N: 95 in every column.
+- cl_gen_release_deaths: no text follows from the corrections (the lines changes need none), so no patch_v65_w1022b.
+- Dragone: ordinary drinking now "marginally significant" in statement and magnitude; police-effort and legal-seller suggestions back as a NEW anchor (PDF p. 20); "not studied" and "did not test" reworded to "cannot separate".
+- Winstock: piperazine sentence no longer says nobody reported them; plain opens with the new question.
+- Cards: cocaine and synthetic-cathinones each get one replacement card.
