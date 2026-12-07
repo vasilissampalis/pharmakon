@@ -1,10 +1,21 @@
 # Project status and work queue
 
-Updated 2026-12-07 (site 2.36.15, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
+Updated 2026-12-07 (site 2.36.19, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
 page states the same in public terms. The project's history is in the GitHub repository vasilissampalis/pharmakon (METHODS §11).
 
 ## Where things stand
 
+- **7 December 2026, 20:42 to about 23:00 (Athens), published: site 2.36.19, lean-pipeline batch h05 (the rest of the myth list, batch 5;
+  ranks 204-219 of the papers he saved on 7 December), 10 new myth answers and 5 answers revised.** New: the case for long-term ecstasy harm as
+  one review makes it (`cl_mdma_long_term_harm_case`), what psychedelics do in the brain (`cl_xc_how_they_work`), traditional kratom use
+  (`cl_kra_traditional_use`), smokeless tobacco and cancer by product and region (`cl_nic_smokeless_cancer`, no comparison with smoking), the
+  2006 evidence on harm reduction (`cl_gen_harm_reduction_evidence`), how US news framed opioid painkiller misuse (`cl_opi_news_framing`), the
+  Harts' essay on who the opioid crisis story was told about (`cl_opi_crisis_story_who`, attributed), psilocybin for distress with cancer
+  (`cl_psi_cancer_distress`), LSD therapy for anxiety in serious illness (`cl_lsd_anxiety_illness`), smoked cannabis for HIV nerve pain
+  (`cl_can_nerve_pain_trial`). Revised: `cl_mdma_neurotoxicity_contested` (Parrott 2013), `cl_n2o_nerve_damage` (Winstock 2020),
+  `cl_ghb_drink_spiking` (Nemeth 2010), `cl_psi_smoking` (Johnson 2017), `cl_mdma_ptsd_efficacy` (Mithoefer 2011). All agents: 2,555,663 tokens
+  for 15 answers, about 170,000 an answer (h04: about 144,000); the Nichols review (90 pages) alone took one writer 356,000. v65_prep took a
+  correction notice at the back for a cover page twice (Mithoefer 2011, Nichols 2016): the texts were renamed by hand.
 - **7 December 2026, 13:52 to about 16:30 (Athens), published: site 2.36.15, lean-pipeline batch h01 (the rest of the myth list, batch 1;
   the model trial of decision 55), 6 new myth answers and 3 answers revised.** New: the 1970s PCP horror stories (`cl_pcp_horror_stories`),
   how common PCP was in the panic (`cl_pcp_how_common_1970s`), methadone and buprenorphine as "swapping one addiction for another"
