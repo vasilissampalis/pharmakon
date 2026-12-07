@@ -2,10 +2,8 @@
 
 ## Myth 1: new `cl_xc_real_harms` (substance psilocybin, as the other `cl_xc_` answers; section 14)
 16 anchors, pp. 258–268, Schlag et al. (2022). A narrative review with no stated search, so `draft`, every figure marked
-second-hand and the review's verdicts marked as its view. Unsupported in its view: addiction, neurotoxicity. Real and
-common: fear during the drug's action. Real but rare: dangerous behaviour, prolonged psychosis, suicide, HPPD, poisoning
-deaths; short-lived blood-pressure rises; ayahuasca with SSRIs. Leans on, does not repeat, the dependence, flashback and
-chromosome answers. Authors' ties to Drug Science and psychedelic-medicine companies stated (p. 268). No doses given.
+second-hand and the review's verdicts marked as its view. Leans on, does not repeat, the
+dependence, flashback and chromosome answers. Authors' industry ties stated (p. 268).
 
 Paper against itself: Durante et al. sample 641 in the text (p. 267), 614 in Table 4 (p. 266), both stated. "Refuted and
 retracted" for the chromosome studies (p. 264) cites no retraction; only "refuted" used. "Zeifmann" for Zeifman (p. 263).
