@@ -19,38 +19,35 @@
  "made": {
   "on": "2026-12-07",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
-   "writer": "openrouter:anthropic/claude-haiku-5.5",
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "gemini:gemma-4-31b-it",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "writer_2": "groq:qwen/qwen3.8-27b"
+   "planner": "groq:openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:openai/gpt-oss-120b"
   },
-  "run": "47733337829",
+  "run": "47735165828",
   "read_by": {
    "gemini-3.5-flash-lite": 2,
-   "gpt-oss-20b": 1,
-   "llama-4-scout-17b-16e-instruct": 1
+   "gemini-3.1-flash-lite": 2
   },
-  "read_seconds": 17,
+  "read_seconds": 30,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
-  "neurons": 107.1,
-  "seconds": 55
+  "neurons": 679.2,
+  "seconds": 53
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "no draft passed: broken at try 3: short: a word a 14-year-old would not know (“antagonist”): say it in everyday words, or explain it in brackets right after it; short: its source says “research indicates”: keep the source's own hedge (that research suggests it), not as a thing known; how4: its source says “research indicates”: keep the source's own hedge (that research suggests it), not as a thing known",
  "gates": {
-  "read": "8 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "9 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how2: it repeats 8 words of the short answer (“effects such as pain relief and slowed breathing”): each line of How adds something the short answer does not already say)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.54, but 0.09, how1 0.61",
-  "check": "short: NOT accepted: The passages do not describe opioid receptors as “docking points opioids act on.”; but: accepted; how1: accepted"
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes. Naloxone blocks opioid receptors, the docking points opioids act on, so it reverses opioid effects such as pain relief and slowed breathing. For serious breathing or circulation problems from fentanyl overdose, an o”: The passages do not describe opioid receptors as “docking p",
+  "rules": "broken at try 3: short: a word a 14-year-old would not know (“antagonist”): say it in everyday words, or explain it in brackets right after it; short: its source says “research indicates”: keep the source's own hedge (that research suggests it), not as a thing known; how4: its source says “research indicates”: keep the source's own hedge (that research suggests it), not as a thing known"
  },
  "sources": [
   {
@@ -129,10 +126,10 @@
      "second_hand": ""
     },
     {
-     "passage": 21,
-     "where": "Recent advances in overdose treatments and technologies › Nalmefene",
-     "quote": "One study directly compared naloxone and nalmefene (1, 2, 4, or 8 μg/kg of either drug) reversal of fentanyl (IV infusion to obtain 1.5 ng/mL plasma concentration) and reported both antagonists were equipotent at reversing opioid-induced respiratory depression",
-     "text": "One study directly compared naloxone and nalmefene reversal of fentanyl and reported both antagonists were equipotent at reversing opioid-induced respiratory depression.",
+     "passage": 27,
+     "where": "Summary and conclusions",
+     "quote": "Clinical studies have demonstrated that naloxone is a safe and efficacious treatment for opioid overdose reversal.",
+     "text": "Clinical studies have demonstrated that naloxone is a safe and efficacious treatment for opioid overdose reversal.",
      "id": "F3",
      "second_hand": ""
     }
@@ -232,25 +229,41 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "Naloxone, an opioid receptor antagonist, has been established as a key intervention for reversing opioid overdoses and saving lives.",
-    "text": "Review article on naloxone dosing for synthetic opioid overdoses"
+    "quote": "This article examines the challenges of both under‐dosing and over‐antagonism in naloxone administration, emphasizing the importance of a tailored approach to overdose management.",
+    "text": "A review article examining naloxone dosing strategies for opioid overdoses."
    },
    "findings": [
+    {
+     "passage": 35,
+     "where": "INTRODUCTION › The role of the pharmaceutical industry",
+     "quote": "existing research indicates that even with the increasing prevalence of fentanyl‐related overdoses, standard naloxone doses continue to demonstrate effectiveness in numerous situations.",
+     "text": "Standard naloxone doses continue to demonstrate effectiveness in numerous situations involving fentanyl-related overdoses.",
+     "id": "F4",
+     "second_hand": "Whereas existing research indicates that even with the increasing prevalence of fentanyl-related overdoses, standard naloxone doses continue to demonstrate effectiveness in numerou"
+    },
+    {
+     "passage": 15,
+     "where": "INTRODUCTION › Not enough is not enough",
+     "quote": "the study showed that many patients, even in suspected fentanyl overdoses, responded effectively to lower doses.",
+     "text": "Many patients, even in suspected fentanyl overdoses, responded effectively to lower doses.",
+     "id": "F5",
+     "second_hand": ""
+    },
     {
      "passage": 17,
      "where": "INTRODUCTION › Not enough is not enough",
      "quote": "83% of 64 participants who either witnessed or experienced an opioid overdose reported that two or more doses of naloxone (usually intranasal 2 mg/ml) were required before the individual showed a response to a suspected fentanyl overdose.",
-     "text": "Most fentanyl overdoses require two or more naloxone doses to achieve reversal.",
-     "id": "F4",
+     "text": "In one study, 83% of 64 participants who witnessed or experienced an opioid overdose reported that two or more doses of naloxone were required before the individual showed a response to a suspected fentanyl overdose.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 15,
+     "passage": 14,
      "where": "INTRODUCTION › Not enough is not enough",
-     "quote": "there were no significant differences in naloxone doses required to reverse fentanyl versus non‑fentanyl opioid overdoses.",
-     "text": "The study does not show that fentanyl overdoses consistently require higher naloxone doses than other opioids.",
+     "quote": "while these models are increasingly sophisticated, they remain theoretical and may not fully reflect the complexities of real‐world clinical scenarios.",
+     "text": "Theoretical models predicting naloxone dose requirements may not fully reflect the complexities of real-world clinical scenarios.",
      "id": "L2",
      "second_hand": ""
     }
@@ -312,28 +325,29 @@
      "passage": 42,
      "where": "Overdosage",
      "quote": "For clinically significant respiratory or circulatory depression secondary to fentanyl overdose, administer an opioid overdose reversal agent such as naloxone of nalmefene.",
-     "text": "For clinically significant respiratory or circulatory depression secondary to fentanyl overdose, an opioid overdose reversal agent such as naloxone should be administered.",
-     "id": "F5",
+     "text": "For clinically significant respiratory or circulatory depression caused by a fentanyl overdose, an opioid overdose reversal agent such as naloxone or nalmefene should be administered.",
+     "id": "F7",
      "second_hand": ""
     },
+    {
+     "passage": 16,
+     "where": "Warnings and precautions",
+     "quote": "Management of respiratory depression may include close observation, supportive measures, and use of opioid overdose reversal agents (e.g., naloxone, nalmefene), depending on the patient’s clinical status",
+     "text": "The management of respiratory depression may involve the use of opioid overdose reversal agents like naloxone or nalmefene, depending on the clinical status of the patient.",
+     "id": "F8",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
     {
      "passage": 42,
      "where": "Overdosage",
      "quote": "Because the duration of opioid reversal is expected to be less than the duration of action of fentanyl in Fentanyl Citrate Injection, carefully monitor the patient until spontaneous respiration is reliably re-established.",
-     "text": "Because the duration of opioid reversal is expected to be less than the duration of action of fentanyl in Fentanyl Citrate Injection, the patient must be carefully monitored until spontaneous respiration is reliably re-established.",
-     "id": "F6",
-     "second_hand": ""
-    },
-    {
-     "passage": 42,
-     "where": "Overdosage",
-     "quote": "If the response to an opioid overdose reversal agent is suboptimal or only brief in nature, administer additional reversal agent as directed by the product’s prescribing information.",
-     "text": "If the response to an opioid overdose reversal agent is suboptimal or only brief in nature, additional reversal agent should be administered as directed by the product's prescribing information.",
-     "id": "F7",
+     "text": "The duration of the reversal agent is expected to be shorter than the duration of the fentanyl, requiring careful monitoring until the patient is breathing reliably on their own.",
+     "id": "L3",
      "second_hand": ""
     }
    ],
-   "limits": [],
    "tag": "C"
   },
   {
@@ -389,8 +403,8 @@
      "passage": 11,
      "where": "Overdose / Naloxone",
      "quote": "Naloxone (also known as Nyxoid®/Narcan®) temporarily reverses the effects of opioid overdose (including fentanyl).",
-     "text": "Naloxone temporarily reverses the effects of fentanyl overdose.",
-     "id": "F8",
+     "text": "Naloxone, also known as Nyxoid or Narcan, temporarily reverses the effects of opioid overdose, including fentanyl.",
+     "id": "F9",
      "second_hand": ""
     }
    ],
@@ -400,7 +414,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "duration of reversal and need for repeat dosing",
+ "missing": "optimal dosing for different fentanyl analogs",
  "wanted": [
   {
    "doi": "10.1097/mop.0000000000001249",
@@ -425,7 +439,16 @@
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-12-07",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "Treatment of opioid overdose: current approaches and recent advances",
@@ -440,29 +463,17 @@
    "read": "full",
    "kind": "review",
    "at": "10.1111/add.70060",
-   "kept": 1,
+   "kept": 3,
    "thrown": [
     {
      "kind": "finding",
-     "text": "Naloxone can reverse fentanyl overdoses, with a median intravenous dose of 0.8 mg (IQR 0.4–1.38 mg).",
-     "quote": "the median total naloxone dose administered intravenously by emergency medical services (EMS) for suspected fentanyl overdose before hospital arrival was 0.8 mg (interquartile range [IQR] = 0.4–1.38 m",
-     "why": "it holds an amount or a time between uses"
-    },
-    {
-     "kind": "finding",
-     "text": "Some fentanyl overdoses may need up to 8 mg of naloxone to reverse.",
+     "text": "Multiple studies have documented cases where several standard doses of naloxone were required to reverse synthetic opioid overdoses, with some needing up to 8 mg or more.",
      "quote": "Multiple studies have documented cases where several standard doses of naloxone were required to reverse synthetic opioid overdoses, with some needing up to 8 mg or more.",
      "why": "it holds an amount or a time between uses"
     },
     {
-     "kind": "finding",
-     "text": "Standard naloxone doses may be inadequate for reversing fentanyl overdoses.",
-     "quote": "The rise of highly potent synthetic opioids has prompted a re‑evaluation of traditional naloxone dosing regimens.",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
      "kind": "limit",
-     "text": "The small sample size limits the generalizability of the findings on naloxone dosing for fentanyl overdoses.",
+     "text": "The study comparing naloxone boluses for novel potent opioid and fentanyl overdoses had a very small sample size.",
      "quote": "the sample size of this study was very small (with n = 9 in the NPO group and n = 11 in the fentanyl group).",
      "why": "the sentence is not carried by its quote and passage"
     }
@@ -473,7 +484,7 @@
    "read": "page",
    "kind": "official",
    "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=58dcd3f7-e3d8-4929-a186-8f680a51ff11",
-   "kept": 3,
+   "kept": 2,
    "thrown": []
   },
   {
@@ -487,163 +498,56 @@
  ],
  "plan": {
   "short": [
-   "F5",
-   "F1"
+   "F9",
+   "F7",
+   "F1",
+   "F4"
   ],
   "direct": "Yes",
   "but": [
-   "F8"
+   "L3"
   ],
   "how": [
    [
-    "F5",
-    "F6"
+    "F7",
+    "F8"
+   ],
+   [
+    "F9"
    ],
    [
     "DA",
-    "F1"
+    "F1",
+    "F2",
+    "F3"
+   ],
+   [
+    "DB",
+    "F4",
+    "F5",
+    "F6"
    ]
   ],
-  "unanswered": "duration of reversal and need for repeat dosing"
- },
- "dropped": [
-  {
-   "try": 1,
-   "part": "how2",
-   "text": "Naloxone blocks opioid receptors, the docking points on brain and body cells that opioids act on, and so reverses effects such as pain relief and slowed breathing.",
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "britch_2022",
-     "where": "Abstract",
-     "quote": "This narrative review provides a brief overview of naloxone, including its history and pharmacology, and the evidence regarding naloxone efficacy against fentanyl and fentanyl analogs.",
-     "sha": "0c2cb270991702b3"
-    },
-    {
-     "label": "F1",
-     "ref": "britch_2022",
-     "where": "Naloxone › History and pharmacology",
-     "quote": "Naloxone is a semisynthetic, lipophilic, competitive, non-selective opioid receptor antagonist that reverses and blocks opioid-induced effects (e.g., analgesia, respiratory depression).",
-     "sha": "e1ad9c739d7dea76"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it repeats 8 words of the short answer (“effects such as pain relief and slowed breathing”): each line of How adds something the short answer does not already say"
-  },
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "A review describes naloxone as a medicine that blocks opioid receptors, the docking points opioids bind to on brain cells, and reverses effects such as pain relief and slowed breathing.",
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "britch_2022",
-     "where": "Abstract",
-     "quote": "This narrative review provides a brief overview of naloxone, including its history and pharmacology, and the evidence regarding naloxone efficacy against fentanyl and fentanyl analogs.",
-     "sha": "0c2cb270991702b3"
-    },
-    {
-     "label": "F1",
-     "ref": "britch_2022",
-     "where": "Naloxone › History and pharmacology",
-     "quote": "Naloxone is a semisynthetic, lipophilic, competitive, non-selective opioid receptor antagonist that reverses and blocks opioid-induced effects (e.g., analgesia, respiratory depression).",
-     "sha": "e1ad9c739d7dea76"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it repeats 8 words of the short answer (“effects such as pain relief and slowed breathing”): each line of How adds something the short answer does not already say"
-  }
- ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.5366,
-   "but": 0.0907,
-   "how1": 0.6142
-  },
-  "scores_quotes_alone": {
-   "short": 0.7119,
-   "but": 0.2244,
-   "how1": 0.6475
-  }
+  "unanswered": "optimal dosing for different fentanyl analogs"
  },
  "tries": [
   {
    "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes. Naloxone reverses opioid effects such as pain relief and slowed breathing. It is the kind of drug used for serious breathing or circulation slowing caused by fentanyl overdose.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "label_fentanyl",
-       "where": "Overdosage",
-       "quote": "For clinically significant respiratory or circulatory depression secondary to fentanyl overdose, administer an opioid overdose reversal agent such as naloxone of nalmefene.",
-       "sha": "cde5038fdc0b9cef"
-      },
-      {
-       "label": "F1",
-       "ref": "britch_2022",
-       "where": "Naloxone › History and pharmacology",
-       "quote": "Naloxone is a semisynthetic, lipophilic, competitive, non-selective opioid receptor antagonist that reverses and blocks opioid-induced effects (e.g., analgesia, respiratory depression).",
-       "sha": "e1ad9c739d7dea76"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "The reversal is only temporary, so its effect can wear off.",
-     "rests_on": [
-      {
-       "label": "F8",
-       "ref": "adf_fentanyl",
-       "where": "Overdose / Naloxone",
-       "quote": "Naloxone (also known as Nyxoid®/Narcan®) temporarily reverses the effects of opioid overdose (including fentanyl).",
-       "sha": "d877c90cc52b2cc7"
-      }
-     ],
-     "ok": false,
-     "by": "our own checker",
-     "said": "our own checker does not find it in the words it rests on (0.03): say only what those words say, in their own measure"
-    },
-    {
-     "part": "how1",
-     "text": "Official guidance for fentanyl injection says the reversal lasts less time than fentanyl's action, so the patient must be watched closely until breathing is reliably back on its own.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "label_fentanyl",
-       "where": "Overdosage",
-       "quote": "For clinically significant respiratory or circulatory depression secondary to fentanyl overdose, administer an opioid overdose reversal agent such as naloxone of nalmefene.",
-       "sha": "cde5038fdc0b9cef"
-      },
-      {
-       "label": "F6",
-       "ref": "label_fentanyl",
-       "where": "Overdosage",
-       "quote": "Because the duration of opioid reversal is expected to be less than the duration of action of fentanyl in Fentanyl Citrate Injection, carefully monitor the patient until spontaneous respiration is reliably re-established.",
-       "sha": "cde5038fdc0b9cef"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 2,
    "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Yes. Naloxone reverses fentanyl's effects. It is a medicine that blocks opioid receptors, the docking points on brain and body cells that fentanyl acts on. It is given for dangerous slowed breathing or blood flow caused by a fentanyl overdose.",
+     "text": "Yes. Naloxone reverses fentanyl effects. Naloxone is an opioid receptor antagonist that reverses opioid-induced effects. Standard naloxone doses are effective in fentanyl-related overdoses.",
      "rests_on": [
       {
-       "label": "F5",
+       "label": "F9",
+       "ref": "adf_fentanyl",
+       "where": "Overdose / Naloxone",
+       "quote": "Naloxone (also known as Nyxoid®/Narcan®) temporarily reverses the effects of opioid overdose (including fentanyl).",
+       "sha": "d877c90cc52b2cc7"
+      },
+      {
+       "label": "F7",
        "ref": "label_fentanyl",
        "where": "Overdosage",
        "quote": "For clinically significant respiratory or circulatory depression secondary to fentanyl overdose, administer an opioid overdose reversal agent such as naloxone of nalmefene.",
@@ -655,50 +559,71 @@
        "where": "Naloxone › History and pharmacology",
        "quote": "Naloxone is a semisynthetic, lipophilic, competitive, non-selective opioid receptor antagonist that reverses and blocks opioid-induced effects (e.g., analgesia, respiratory depression).",
        "sha": "e1ad9c739d7dea76"
+      },
+      {
+       "label": "F4",
+       "ref": "gonzalezutrilla_2025",
+       "where": "INTRODUCTION › The role of the pharmaceutical industry",
+       "quote": "existing research indicates that even with the increasing prevalence of fentanyl‐related overdoses, standard naloxone doses continue to demonstrate effectiveness in numerous situations.",
+       "sha": "a0f13ddc8fec2655"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a word a 14-year-old would not know (“antagonist”): say it in everyday words, or explain it in brackets right after it; its source says “research indicates”: keep the source's own hedge (that research suggests it), not as a thing known"
+    },
+    {
+     "part": "but",
+     "text": "The reversal may be shorter than the duration of fentanyl, requiring careful monitoring.",
+     "rests_on": [
+      {
+       "label": "L3",
+       "ref": "label_fentanyl",
+       "where": "Overdosage",
+       "quote": "Because the duration of opioid reversal is expected to be less than the duration of action of fentanyl in Fentanyl Citrate Injection, carefully monitor the patient until spontaneous respiration is reliably re-established.",
+       "sha": "cde5038fdc0b9cef"
       }
      ],
      "ok": true
     },
     {
-     "part": "but",
-     "text": "The reversal is only temporary, and the source does not say how long it lasts.",
-     "rests_on": [
-      {
-       "label": "F8",
-       "ref": "adf_fentanyl",
-       "where": "Overdose / Naloxone",
-       "quote": "Naloxone (also known as Nyxoid®/Narcan®) temporarily reverses the effects of opioid overdose (including fentanyl).",
-       "sha": "d877c90cc52b2cc7"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
-    },
-    {
      "part": "how1",
-     "text": "For slowed breathing or blood flow from a fentanyl overdose, naloxone is given. The patient must be watched until breathing is reliably back on its own, because the reversal is expected to last less time than fentanyl's effects.",
+     "text": "For clinically significant respiratory or circulatory depression caused by fentanyl overdose, naloxone should be administered.",
      "rests_on": [
       {
-       "label": "F5",
+       "label": "F7",
        "ref": "label_fentanyl",
        "where": "Overdosage",
        "quote": "For clinically significant respiratory or circulatory depression secondary to fentanyl overdose, administer an opioid overdose reversal agent such as naloxone of nalmefene.",
        "sha": "cde5038fdc0b9cef"
       },
       {
-       "label": "F6",
+       "label": "F8",
        "ref": "label_fentanyl",
-       "where": "Overdosage",
-       "quote": "Because the duration of opioid reversal is expected to be less than the duration of action of fentanyl in Fentanyl Citrate Injection, carefully monitor the patient until spontaneous respiration is reliably re-established.",
-       "sha": "cde5038fdc0b9cef"
+       "where": "Warnings and precautions",
+       "quote": "Management of respiratory depression may include close observation, supportive measures, and use of opioid overdose reversal agents (e.g., naloxone, nalmefene), depending on the patient’s clinical status",
+       "sha": "832c4ea5eeba6913"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "In a narrative review, naloxone was described as a partly lab-made, fat-soluble drug that blocks opioid receptors and reverses pain relief and slowed breathing caused by opioids.",
+     "text": "Naloxone temporarily reverses the effects of opioid overdose, including fentanyl.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "adf_fentanyl",
+       "where": "Overdose / Naloxone",
+       "quote": "Naloxone (also known as Nyxoid®/Narcan®) temporarily reverses the effects of opioid overdose (including fentanyl).",
+       "sha": "d877c90cc52b2cc7"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "In patients administered fentanyl anesthesia during surgery, naloxone reversed respiratory depression.",
      "rests_on": [
       {
        "label": "DA",
@@ -713,22 +638,80 @@
        "where": "Naloxone › History and pharmacology",
        "quote": "Naloxone is a semisynthetic, lipophilic, competitive, non-selective opioid receptor antagonist that reverses and blocks opioid-induced effects (e.g., analgesia, respiratory depression).",
        "sha": "e1ad9c739d7dea76"
+      },
+      {
+       "label": "F2",
+       "ref": "britch_2022",
+       "where": "Naloxone › Efficacy against fentanyl and fentanyl analogs",
+       "quote": "Studies in patients administered fentanyl anesthesia during surgery have reported that naloxone reversed respiratory depression (Takahashi et al.; Tigerstedt).",
+       "sha": "4cfb5c8467adf2f8"
+      },
+      {
+       "label": "F3",
+       "ref": "britch_2022",
+       "where": "Summary and conclusions",
+       "quote": "Clinical studies have demonstrated that naloxone is a safe and efficacious treatment for opioid overdose reversal.",
+       "sha": "a19b8e4f9887be2a"
       }
      ],
      "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "Many patients, even in suspected fentanyl overdoses, responded effectively to lower doses of naloxone.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "gonzalezutrilla_2025",
+       "where": "Abstract",
+       "quote": "This article examines the challenges of both under‐dosing and over‐antagonism in naloxone administration, emphasizing the importance of a tailored approach to overdose management.",
+       "sha": "219d4fbc4277049f"
+      },
+      {
+       "label": "F4",
+       "ref": "gonzalezutrilla_2025",
+       "where": "INTRODUCTION › The role of the pharmaceutical industry",
+       "quote": "existing research indicates that even with the increasing prevalence of fentanyl‐related overdoses, standard naloxone doses continue to demonstrate effectiveness in numerous situations.",
+       "sha": "a0f13ddc8fec2655"
+      },
+      {
+       "label": "F5",
+       "ref": "gonzalezutrilla_2025",
+       "where": "INTRODUCTION › Not enough is not enough",
+       "quote": "the study showed that many patients, even in suspected fentanyl overdoses, responded effectively to lower doses.",
+       "sha": "cbcce2eb6831c5a4"
+      },
+      {
+       "label": "F6",
+       "ref": "gonzalezutrilla_2025",
+       "where": "INTRODUCTION › Not enough is not enough",
+       "quote": "83% of 64 participants who either witnessed or experienced an opioid overdose reported that two or more doses of naloxone (usually intranasal 2 mg/ml) were required before the individual showed a response to a suspected fentanyl overdose.",
+       "sha": "af0820691f90f96b"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: its source says “research indicates”: keep the source's own hedge (that research suggests it), not as a thing known"
     }
    ]
   },
   {
-   "try": 3,
-   "why": "the last draft: no answer",
+   "try": 2,
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Yes. Naloxone blocks opioid receptors, the docking points opioids act on, so it reverses opioid effects such as pain relief and slowed breathing. For serious breathing or circulation problems from fentanyl overdose, an opioid overdose reversal agent such as naloxone should be given.",
+     "text": "Yes. Naloxone reverses fentanyl effects. Naloxone is an opioid receptor antagonist [a substance that blocks a brain cell's opioid receptor] that reverses opioid-induced effects.",
      "rests_on": [
       {
-       "label": "F5",
+       "label": "F9",
+       "ref": "adf_fentanyl",
+       "where": "Overdose / Naloxone",
+       "quote": "Naloxone (also known as Nyxoid®/Narcan®) temporarily reverses the effects of opioid overdose (including fentanyl).",
+       "sha": "d877c90cc52b2cc7"
+      },
+      {
+       "label": "F7",
        "ref": "label_fentanyl",
        "where": "Overdosage",
        "quote": "For clinically significant respiratory or circulatory depression secondary to fentanyl overdose, administer an opioid overdose reversal agent such as naloxone of nalmefene.",
@@ -740,18 +723,60 @@
        "where": "Naloxone › History and pharmacology",
        "quote": "Naloxone is a semisynthetic, lipophilic, competitive, non-selective opioid receptor antagonist that reverses and blocks opioid-induced effects (e.g., analgesia, respiratory depression).",
        "sha": "e1ad9c739d7dea76"
+      },
+      {
+       "label": "F4",
+       "ref": "gonzalezutrilla_2025",
+       "where": "INTRODUCTION › The role of the pharmaceutical industry",
+       "quote": "existing research indicates that even with the increasing prevalence of fentanyl‐related overdoses, standard naloxone doses continue to demonstrate effectiveness in numerous situations.",
+       "sha": "a0f13ddc8fec2655"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not describe opioid receptors as “docking points opioids act on.”"
+     "by": "a rule",
+     "said": "a rule: a word a 14-year-old would not know (“antagonist”): say it in everyday words, or explain it in brackets right after it; its source says “research indicates”: keep the source's own hedge (that research suggests it), not as a thing known"
     },
     {
      "part": "but",
-     "text": "Naloxone reverses fentanyl overdose effects only temporarily, not for good.",
+     "text": "The reversal may be shorter than fentanyl's effects, requiring careful monitoring.",
      "rests_on": [
       {
+       "label": "L3",
+       "ref": "label_fentanyl",
+       "where": "Overdosage",
+       "quote": "Because the duration of opioid reversal is expected to be less than the duration of action of fentanyl in Fentanyl Citrate Injection, carefully monitor the patient until spontaneous respiration is reliably re-established.",
+       "sha": "cde5038fdc0b9cef"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "For clinically significant respiratory or circulatory depression from fentanyl overdose, naloxone should be administered.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "label_fentanyl",
+       "where": "Overdosage",
+       "quote": "For clinically significant respiratory or circulatory depression secondary to fentanyl overdose, administer an opioid overdose reversal agent such as naloxone of nalmefene.",
+       "sha": "cde5038fdc0b9cef"
+      },
+      {
        "label": "F8",
+       "ref": "label_fentanyl",
+       "where": "Warnings and precautions",
+       "quote": "Management of respiratory depression may include close observation, supportive measures, and use of opioid overdose reversal agents (e.g., naloxone, nalmefene), depending on the patient’s clinical status",
+       "sha": "832c4ea5eeba6913"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Naloxone temporarily reverses the effects of opioid overdose, including fentanyl.",
+     "rests_on": [
+      {
+       "label": "F9",
        "ref": "adf_fentanyl",
        "where": "Overdose / Naloxone",
        "quote": "Naloxone (also known as Nyxoid®/Narcan®) temporarily reverses the effects of opioid overdose (including fentanyl).",
@@ -761,18 +786,126 @@
      "ok": true
     },
     {
-     "part": "how1",
-     "text": "The fentanyl injection label says the reversal is expected to last less time than fentanyl's effects, so a person must be watched until normal breathing returns on its own.",
+     "part": "how3",
+     "text": "In patients administered fentanyl anesthesia during surgery, naloxone reversed respiratory depression.",
      "rests_on": [
       {
+       "label": "DA",
+       "ref": "britch_2022",
+       "where": "Abstract",
+       "quote": "This narrative review provides a brief overview of naloxone, including its history and pharmacology, and the evidence regarding naloxone efficacy against fentanyl and fentanyl analogs.",
+       "sha": "0c2cb270991702b3"
+      },
+      {
+       "label": "F1",
+       "ref": "britch_2022",
+       "where": "Naloxone › History and pharmacology",
+       "quote": "Naloxone is a semisynthetic, lipophilic, competitive, non-selective opioid receptor antagonist that reverses and blocks opioid-induced effects (e.g., analgesia, respiratory depression).",
+       "sha": "e1ad9c739d7dea76"
+      },
+      {
+       "label": "F2",
+       "ref": "britch_2022",
+       "where": "Naloxone › Efficacy against fentanyl and fentanyl analogs",
+       "quote": "Studies in patients administered fentanyl anesthesia during surgery have reported that naloxone reversed respiratory depression (Takahashi et al.; Tigerstedt).",
+       "sha": "4cfb5c8467adf2f8"
+      },
+      {
+       "label": "F3",
+       "ref": "britch_2022",
+       "where": "Summary and conclusions",
+       "quote": "Clinical studies have demonstrated that naloxone is a safe and efficacious treatment for opioid overdose reversal.",
+       "sha": "a19b8e4f9887be2a"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "Earlier work found standard naloxone doses continue to demonstrate effectiveness in numerous situations involving fentanyl-related overdoses.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "gonzalezutrilla_2025",
+       "where": "Abstract",
+       "quote": "This article examines the challenges of both under‐dosing and over‐antagonism in naloxone administration, emphasizing the importance of a tailored approach to overdose management.",
+       "sha": "219d4fbc4277049f"
+      },
+      {
+       "label": "F4",
+       "ref": "gonzalezutrilla_2025",
+       "where": "INTRODUCTION › The role of the pharmaceutical industry",
+       "quote": "existing research indicates that even with the increasing prevalence of fentanyl‐related overdoses, standard naloxone doses continue to demonstrate effectiveness in numerous situations.",
+       "sha": "a0f13ddc8fec2655"
+      },
+      {
        "label": "F5",
+       "ref": "gonzalezutrilla_2025",
+       "where": "INTRODUCTION › Not enough is not enough",
+       "quote": "the study showed that many patients, even in suspected fentanyl overdoses, responded effectively to lower doses.",
+       "sha": "cbcce2eb6831c5a4"
+      },
+      {
+       "label": "F6",
+       "ref": "gonzalezutrilla_2025",
+       "where": "INTRODUCTION › Not enough is not enough",
+       "quote": "83% of 64 participants who either witnessed or experienced an opioid overdose reported that two or more doses of naloxone (usually intranasal 2 mg/ml) were required before the individual showed a response to a suspected fentanyl overdose.",
+       "sha": "af0820691f90f96b"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: its source says “research indicates”: keep the source's own hedge (that research suggests it), not as a thing known"
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. Naloxone reverses fentanyl effects. Naloxone is an opioid receptor antagonist [a medicine that blocks the effects of opioids] that reverses opioid-induced effects.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "adf_fentanyl",
+       "where": "Overdose / Naloxone",
+       "quote": "Naloxone (also known as Nyxoid®/Narcan®) temporarily reverses the effects of opioid overdose (including fentanyl).",
+       "sha": "d877c90cc52b2cc7"
+      },
+      {
+       "label": "F7",
        "ref": "label_fentanyl",
        "where": "Overdosage",
        "quote": "For clinically significant respiratory or circulatory depression secondary to fentanyl overdose, administer an opioid overdose reversal agent such as naloxone of nalmefene.",
        "sha": "cde5038fdc0b9cef"
       },
       {
-       "label": "F6",
+       "label": "F1",
+       "ref": "britch_2022",
+       "where": "Naloxone › History and pharmacology",
+       "quote": "Naloxone is a semisynthetic, lipophilic, competitive, non-selective opioid receptor antagonist that reverses and blocks opioid-induced effects (e.g., analgesia, respiratory depression).",
+       "sha": "e1ad9c739d7dea76"
+      },
+      {
+       "label": "F4",
+       "ref": "gonzalezutrilla_2025",
+       "where": "INTRODUCTION › The role of the pharmaceutical industry",
+       "quote": "existing research indicates that even with the increasing prevalence of fentanyl‐related overdoses, standard naloxone doses continue to demonstrate effectiveness in numerous situations.",
+       "sha": "a0f13ddc8fec2655"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a word a 14-year-old would not know (“antagonist”): say it in everyday words, or explain it in brackets right after it; its source says “research indicates”: keep the source's own hedge (that research suggests it), not as a thing known"
+    },
+    {
+     "part": "but",
+     "text": "The reversal may be shorter than the fentanyl effect, requiring careful monitoring.",
+     "rests_on": [
+      {
+       "label": "L3",
        "ref": "label_fentanyl",
        "where": "Overdosage",
        "quote": "Because the duration of opioid reversal is expected to be less than the duration of action of fentanyl in Fentanyl Citrate Injection, carefully monitor the patient until spontaneous respiration is reliably re-established.",
@@ -780,6 +913,113 @@
       }
      ],
      "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "For clinically significant respiratory or circulatory depression caused by fentanyl overdose, naloxone should be administered.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "label_fentanyl",
+       "where": "Overdosage",
+       "quote": "For clinically significant respiratory or circulatory depression secondary to fentanyl overdose, administer an opioid overdose reversal agent such as naloxone of nalmefene.",
+       "sha": "cde5038fdc0b9cef"
+      },
+      {
+       "label": "F8",
+       "ref": "label_fentanyl",
+       "where": "Warnings and precautions",
+       "quote": "Management of respiratory depression may include close observation, supportive measures, and use of opioid overdose reversal agents (e.g., naloxone, nalmefene), depending on the patient’s clinical status",
+       "sha": "832c4ea5eeba6913"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Naloxone temporarily reverses the effects of opioid overdose, including fentanyl.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "adf_fentanyl",
+       "where": "Overdose / Naloxone",
+       "quote": "Naloxone (also known as Nyxoid®/Narcan®) temporarily reverses the effects of opioid overdose (including fentanyl).",
+       "sha": "d877c90cc52b2cc7"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "In patients administered fentanyl anesthesia during surgery, naloxone reversed respiratory depression.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "britch_2022",
+       "where": "Abstract",
+       "quote": "This narrative review provides a brief overview of naloxone, including its history and pharmacology, and the evidence regarding naloxone efficacy against fentanyl and fentanyl analogs.",
+       "sha": "0c2cb270991702b3"
+      },
+      {
+       "label": "F1",
+       "ref": "britch_2022",
+       "where": "Naloxone › History and pharmacology",
+       "quote": "Naloxone is a semisynthetic, lipophilic, competitive, non-selective opioid receptor antagonist that reverses and blocks opioid-induced effects (e.g., analgesia, respiratory depression).",
+       "sha": "e1ad9c739d7dea76"
+      },
+      {
+       "label": "F2",
+       "ref": "britch_2022",
+       "where": "Naloxone › Efficacy against fentanyl and fentanyl analogs",
+       "quote": "Studies in patients administered fentanyl anesthesia during surgery have reported that naloxone reversed respiratory depression (Takahashi et al.; Tigerstedt).",
+       "sha": "4cfb5c8467adf2f8"
+      },
+      {
+       "label": "F3",
+       "ref": "britch_2022",
+       "where": "Summary and conclusions",
+       "quote": "Clinical studies have demonstrated that naloxone is a safe and efficacious treatment for opioid overdose reversal.",
+       "sha": "a19b8e4f9887be2a"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "Earlier work found standard naloxone doses continue to demonstrate effectiveness in numerous situations involving fentanyl-related overdoses.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "gonzalezutrilla_2025",
+       "where": "Abstract",
+       "quote": "This article examines the challenges of both under‐dosing and over‐antagonism in naloxone administration, emphasizing the importance of a tailored approach to overdose management.",
+       "sha": "219d4fbc4277049f"
+      },
+      {
+       "label": "F4",
+       "ref": "gonzalezutrilla_2025",
+       "where": "INTRODUCTION › The role of the pharmaceutical industry",
+       "quote": "existing research indicates that even with the increasing prevalence of fentanyl‐related overdoses, standard naloxone doses continue to demonstrate effectiveness in numerous situations.",
+       "sha": "a0f13ddc8fec2655"
+      },
+      {
+       "label": "F5",
+       "ref": "gonzalezutrilla_2025",
+       "where": "INTRODUCTION › Not enough is not enough",
+       "quote": "the study showed that many patients, even in suspected fentanyl overdoses, responded effectively to lower doses.",
+       "sha": "cbcce2eb6831c5a4"
+      },
+      {
+       "label": "F6",
+       "ref": "gonzalezutrilla_2025",
+       "where": "INTRODUCTION › Not enough is not enough",
+       "quote": "83% of 64 participants who either witnessed or experienced an opioid overdose reported that two or more doses of naloxone (usually intranasal 2 mg/ml) were required before the individual showed a response to a suspected fentanyl overdose.",
+       "sha": "af0820691f90f96b"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: its source says “research indicates”: keep the source's own hedge (that research suggests it), not as a thing known"
     }
    ]
   }
