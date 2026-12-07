@@ -7,7 +7,8 @@ for each named claim whose anchors are all checked by a second reader,
   `topic` and `myth_section` keys are not copied);
 - its myth-or-fact cards go onto every page they are keyed by (already checked in the same pass, so straight onto the site,
   with v; a card with the same statement for the same claim is replaced);
-- it is placed in data/site/questions.json on its first page under `topic` (made if missing), in people's words (`q`);
+- it is placed in data/site/questions.json on EVERY page of its `pages` under `topic` (made if missing), in people's words (`q`);
+  where it already stands on a page, its wording there becomes `q`;
 - it joins the page "Drug myths, tested" (data/site/pages.json, "myths") in the section `myth_section`.
 A claim with an anchor still waiting is skipped and listed.
 """
@@ -48,19 +49,24 @@ for w in writers:
                 if j is None: lst.append(card)
                 else: lst[j] = card
                 n_tf += 1
+        # on EVERY page the answer bears on (his words of 7 December 2026, 22:17: "everything must be there ... in whichever page of the
+        # website that information is relevant"), not only the first; a question already placed gets the answer's current wording
         home = e["pages"][0]; topic = e.get("topic") or "Myths and facts"
-        groups = Q.setdefault(home, [])
-        if not any(it[0] == cid for g in groups for it in g["items"]):
-            g = next((g for g in groups if g.get("topic") == topic), None)
-            if not g: g = {"topic": topic, "items": []}; groups.append(g)
-            g["items"].append([cid, e["q"]])
+        for page in e["pages"]:
+            groups = Q.setdefault(page, [])
+            had = [it for g in groups for it in g["items"] if it[0] == cid]
+            for it in had: it[1] = e["q"]
+            if not had:
+                g = next((g for g in groups if g.get("topic") == topic), None)
+                if not g: g = {"topic": topic, "items": []}; groups.append(g)
+                g["items"].append([cid, e["q"]])
         sec = e.get("myth_section")
         if sec:   # pages.json keeps one section per line: that line is edited in place, the rest of the file untouched
             ln = next((i for i, x in enumerate(PT) if f'"id": "{sec}"' in x), None)
             if ln is None: print("!! no myths section", sec, "for", cid)
             elif f'"{cid}"' not in PT[ln]:
                 PT[ln] = re.sub(r'("ids": \[[^\]]*)\]', lambda m: m.group(1) + f', "{cid}"]', PT[ln], count=1)
-        done.append(f"{cid} v{c['version']}: lines, {n_tf} cards, {home} / {topic}, myths {sec or '-'}")
+        done.append(f"{cid} v{c['version']}: lines, {n_tf} cards, {'+'.join(e['pages'])} / {topic}, myths {sec or '-'}")
 print("\n".join(done) or "nothing published")
 if not dry and done:
     sj.save(S)

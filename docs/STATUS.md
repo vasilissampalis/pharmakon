@@ -1,10 +1,17 @@
 # Project status and work queue
 
-Updated 2026-12-07 (site 2.36.20, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
+Updated 2026-12-07 (site 2.36.21, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
 page states the same in public terms. The project's history is in the GitHub repository vasilissampalis/pharmakon (METHODS §11).
 
 ## Where things stand
 
+- **7 December 2026, about 22:40 (Athens), published: site 2.36.21, every answer on every page it bears on.** His words (22:17): "they should
+  not only appear on myth or fact questions or pharmakon insight but the actual site too. everything must be there ... in whichever page of the
+  website that information is relevant". Until now `v65_publish.py` put a question on the first page of its lines' `pages` only (the myth-or-fact
+  cards already went on every page). Now it places it on every page named, and `scripts/editor/place_everywhere.py` backfilled the site: 114
+  questions added on the other pages their lines name (heroin 14, prescription opioids 13, fentanyl 11, alcohol 10, ...); h06's answers got more
+  pages (AA also on general; rewards also on cocaine; midlife deaths also on prescription opioids and alcohol; drug-death drivers also on
+  prescription opioids). Nothing removed, no answer's text changed.
 - **7 December 2026, 21:40 to about 23:45 (Athens), published: site 2.36.20, lean-pipeline batch h06 (the rest of the myth list, batch 6;
   ranks 220-238 of the papers he saved on 7 December), 11 new myth answers and 3 answers revised.** New: AA and 12-step programmes
   (`cl_alc_aa_evidence`, Cochrane 2020), rewards for staying off drugs (`cl_gen_contingency_management`), self-medication as one clinician's theory
