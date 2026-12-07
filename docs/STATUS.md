@@ -1,10 +1,25 @@
 # Project status and work queue
 
-Updated 2026-12-06 (site 2.36.14, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
+Updated 2026-12-07 (site 2.36.15, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
 page states the same in public terms. The project's history is in the GitHub repository vasilissampalis/pharmakon (METHODS §11).
 
 ## Where things stand
 
+- **7 December 2026, 13:52 to about 16:30 (Athens), published: site 2.36.15, lean-pipeline batch h01 (the rest of the myth list, batch 1;
+  the model trial of decision 55), 6 new myth answers and 3 answers revised.** New: the 1970s PCP horror stories (`cl_pcp_horror_stories`),
+  how common PCP was in the panic (`cl_pcp_how_common_1970s`), methadone and buprenorphine as "swapping one addiction for another"
+  (`cl_opi_maintenance_works`), how addictive kratom is (`cl_kra_addictive`), the case against a kratom ban as its authors make it (`cl_kra_ban`),
+  Spice against cannabis (`cl_scb_vs_cannabis`). Revised: `cl_xc_flashbacks` (Litjens 2014, HPPD), `cl_alc_sleep_onset` and `cl_alc_sleep_rem`
+  (Ebrahim 2013). Held: the four answers of writers 971 and 973 (toxicity margins, smoked cannabis against THC pills, prescribed heroin trials,
+  "treatable" and stigma): their checker was stopped by an automatic filter, never retried; the cocaethylene patch (Hart 2000: its check was
+  stopped by a filter on 12 November) and the Shahab 2017 patch of a section 7 vaping answer (waits for him). Mis-saved again: Schlag 2022 (his
+  file is Davis 2021) and dos Santos 2017 (byte-identical to Litjens 2014).
+  **The trial (decision 55): Sonnet writers, Opus checkers.** Sonnet writers used as many tokens as Opus writers had (273,000 to 326,000 each
+  against 283,000 to 320,000 in w01) for about the same output (2 to 4 answers each). First-pass corrections by the Opus checkers: 21 of 121 anchors
+  (w01, Sonnet checkers on Opus writers: 42 of 144), but checker 978 confirmed 10 anchors only in part (the editor set them back: a confirmation
+  with an unchecked part is not one), so not fewer real corrections. All agents: 2,340,671 tokens for 9 published answers, about 260,000 an answer
+  (w01: about 129,000 by the same count; the filter stop of checker 977 and the held patches cost this batch 4 to 6 answers). Decision: back to
+  Opus writers and Sonnet checkers for the next batches (more published answers per token, no fewer corrections).
 - **6 December 2026, 21:36 to about 23:30 (Athens), published: site 2.36.14, lean-pipeline batch w01 (his WTF list, batch 1), 16 new myth
   answers and 3 answers revised.** New: psychedelics and crime (`cl_psy_crime`), psychedelics and partner violence (`cl_psy_partner_violence`),
   LSD for alcoholism (`cl_lsd_alcoholism`), weed and driving skills (`cl_can_driving_skills`), couples who smoke weed (`cl_can_couples_violence`),
