@@ -1,0 +1,11 @@
+# Writer 1022, batch h06 (rest of the myth list, batch 6; 7 December 2026): your task
+
+Read `data/verification/v65/ROLE-writer.md` first: it is your whole rulebook. Then `data/verification/v65/h06/_common.md` (paths, files,
+hand-over; N = 1022 there). Then this file. Date to write: 2026-12-07.
+
+## Myth 1: "Is leaving prison a deadly time for people who use drugs?"
+- Paper: Binswanger et al. 2007 (`binswanger_2007`; NEJM, death after release from prison in Washington State). The site has `cl_gen_release_deaths` (a later review across eight countries; read it). PATCH `cl_gen_release_deaths` with this cohort (the first two weeks against the rest of follow-up, overdose as the leading cause, relative to other residents, as the paper gives it), or NEW if the patch would not fit: your call, said in your report. `myth_section`: `m-opioids`.
+## Myth 2: "Did legal weed raise crime?"
+- Paper: Dragone et al. 2019 (`dragone_2019`; Journal of Economic Behavior & Organization, crime and the legalization of recreational marijuana; accepted manuscript, PDF pages). The site has `cl_can_border_crime`, `cl_can_legal_police_clearance` (read; do not repeat). NEW `cl_can_legal_crime_washington` (or a patch of `cl_can_border_crime` if it fits better: your call): which places (Washington and Oregon border counties), years, which crimes changed and by how much, as the paper's tables give it; the method (a comparison across a state border) and its limits as the authors say; reported crimes, not all crime. `myth_section`: `m-cannabis`.
+## Myth 3: "What is mephedrone (meow meow) like, and how risky?"
+- Paper: Winstock et al. 2011 (`winstock_2011`; Addiction, mephedrone: use, subjective effects and health risks, an online survey). The site has `cl_cath_deaths_news_mephedrone`, `cl_cath_deaths_mephedrone_confirmed`, `cl_cath_bath_salts_zombie` (read; do not repeat). NEW `cl_cath_mephedrone_effects`: who answered (self-selected readers of a dance-music magazine, UK, year), how people rated its high and comedown against other stimulants, the unwanted effects they reported and how often, signs of compulsive use, as the survey counts them; every finding as self-report, attributed. Never routes compared for strength, amounts or timing. `myth_section`: `m-stimulants`.

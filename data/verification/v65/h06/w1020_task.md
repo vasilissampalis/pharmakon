@@ -1,0 +1,11 @@
+# Writer 1020, batch h06 (rest of the myth list, batch 6; 7 December 2026): your task
+
+Read `data/verification/v65/ROLE-writer.md` first: it is your whole rulebook. Then `data/verification/v65/h06/_common.md` (paths, files,
+hand-over; N = 1020 there). Then this file. Date to write: 2026-12-07.
+
+## Myth 1: "Do people use drugs to self-medicate?"
+- Paper: Khantzian 1997 (`khantzian_1997`; Harvard Review of Psychiatry, the self-medication hypothesis reconsidered). First establish what kind of paper it is: a clinician's theory paper built on clinical observation is an attributed view, never a fact; any figure it gives is second-hand. NEW `cl_gen_self_medication`: what the hypothesis says (in the author's words, attributed), what it rests on (clinical cases, as he says), what he says it does and does not claim, and that this paper does not test it. `myth_section`: `m-addiction`.
+## Myth 2: "Does a hard childhood raise the risk of drug use?"
+- Paper: Dube et al. 2003 (`dube_2003`; Pediatrics, the Adverse Childhood Experiences study and illicit drug use; PDF pages). The site has `cl_gen_early_drug_use`, `cl_gen_genes_family` (read; do not repeat). NEW `cl_gen_hard_childhood`: who was studied (an adult HMO sample, recalled childhood), the graded link between the number of adverse experiences and early use, any use, problem use and injecting, as the tables give it; that it is an association from recall, what share of drug use the authors attribute and how (an estimate, said so); and plainly that most people with hard childhoods do not develop drug problems only if the paper's figures show it. `myth_section`: `m-addiction`.
+## Myth 3: "Do people drink less when they use weed?"
+- Paper: Subbaraman 2016 (`subbaraman_2016`; Substance Use & Misuse, review of substitution and complementarity of alcohol and cannabis). The site has `cl_coc_alcohol_cannabis_couse`, `cl_mix_cannabis_alcohol_driving`, `cl_can_medical_laws_overdoses` (read; do not repeat). NEW `cl_can_alcohol_substitution`: how many studies found substitution, complementarity, both or neither, by kind of study (lab, survey, policy/economics), as the review counts them; why results differ as it says; what it concludes, attributed; that it is a narrative review if it says so. `myth_section`: `m-cannabis`.

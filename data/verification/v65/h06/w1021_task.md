@@ -1,0 +1,11 @@
+# Writer 1021, batch h06 (rest of the myth list, batch 6; 7 December 2026): your task
+
+Read `data/verification/v65/ROLE-writer.md` first: it is your whole rulebook. Then `data/verification/v65/h06/_common.md` (paths, files,
+hand-over; N = 1021 there). Then this file. Date to write: 2026-12-07.
+
+## Myth 1: "What are 'deaths of despair'?"
+- Paper: Case & Deaton 2015 (`case_2015`; PNAS, rising midlife morbidity and mortality among white non-Hispanic Americans). The site has `cl_opi_crisis_causes`, `cl_opi_three_waves`, `cl_opi_crisis_story_who` (read; do not repeat). NEW `cl_gen_deaths_of_despair`: who (US white non-Hispanic adults aged 45-54, 1999-2013, and the comparison groups and countries), what rose (all-cause deaths and which causes: drug and alcohol poisonings, suicide, liver disease), by how much as the paper gives it; that the phrase "deaths of despair" is NOT in this 2015 paper unless it is (check; say who coined it only if a source you read says so); that the paper describes trends and does not test causes. `myth_section`: `m-opioids`.
+## Myth 2: "Do hard times raise opioid deaths?"
+- Paper: Hollingsworth, Ruhm & Simon 2017 (`hollingsworth_2017`; Journal of Health Economics; accepted manuscript, PDF pages). NEW `cl_opi_unemployment_deaths`: what a 1-point rise in a county's or state's unemployment rate went with (opioid deaths, emergency visits), as the paper's tables give it, the years and places, the method (an association within places over time), and the authors' own limits. `myth_section`: `m-opioids`.
+## Myth 3: "What drove the rise in drug deaths?"
+- Paper: Ruhm 2019 (`ruhm_2019`; Journal of Health Economics, drivers of the fatal drug epidemic; accepted manuscript, 98 PDF pages: read the abstract, introduction, conclusion and the results you cite). NEW `cl_gen_drug_deaths_drivers`: how much of the rise in US county drug death rates 1999-2015 the paper attributes to economic conditions versus the drug environment (supply, prices, availability of opioids), as its own figures give it; that this is a model with the author's limits; how it sits with Case & Deaton's account, only as Ruhm himself says. Writer of both: keep each paper's figures apart, never pooled. `myth_section`: `m-opioids`.
