@@ -1,0 +1,13 @@
+# Writer 1003, batch h04 (rest of the myth list, batch 4; 7 December 2026): your task
+
+Read `data/verification/v65/ROLE-writer.md` first: it is your whole rulebook. Then `data/verification/v65/h04/_common.md` (paths, files,
+hand-over; N = 1003 there). Then this file. Date to write: 2026-12-07.
+
+## Myth 1: "Did legal weed raise road deaths?"
+- Paper: Aydelotte et al. 2017 (`aydelotte_2017`; American Journal of Public Health, crash fatality rates after recreational legalization in Washington and Colorado, synthetic controls). The site has `cl_can_legal_road_deaths` (Hansen 2020; read it). PATCH it with what Aydelotte adds (its comparison, its figures, its confidence limits as printed, its limits), keeping the two studies' findings side by side. The answer's verdict moves only if the papers move it. `myth_section`: `m-policy`.
+## Myth 2: "How many people who use weed have a problem with it?"
+- Paper: Hasin et al. 2015 (`hasin_2015`; JAMA Psychiatry, NESARC 2001-2002 vs 2012-2013, prevalence of marijuana use disorder). The site has `cl_can_dependence_how_many` and `cl_can_dependence_frequency_onset` (read them). PATCH `cl_can_dependence_how_many` with Hasin's figures: past-year use, past-year use disorder in all adults and among people who used in the past year, and the change between the surveys; DSM-IV criteria as the paper states (abuse or dependence: name which, a lower bar than dependence alone). Say plainly that most people who use do not meet the criteria, and that a large minority do, as the numbers show. `myth_section`: `m-addiction`.
+## Myth 3: "Has weed use risen, and has problem use with it?"
+- Paper: Compton et al. 2016 (`compton_2016b`; Lancet Psychiatry, NSDUH 2002 to 2014). Read the patched `cl_can_dependence_how_many` (your Myth 2) and `cl_can_potency_trends`, `cl_can_legal_teens`. NEW `cl_can_use_trends_us`: how adult use and daily or near-daily use changed, and how use disorder changed among all adults and among people who use (Compton's finding may differ from Hasin's: give both as each paper reports, and the reasons each paper itself gives for the difference; do not resolve it yourself). `myth_section`: `m-cannabis`.
+## Myth 4: "Is weed bad for your heart?"
+- Paper: Jeffers et al. 2024 (`jeffers_2024`; Journal of the American Heart Association, BRFSS cross-sectional survey, cannabis use and heart attack, stroke, coronary heart disease). The site has `cl_can_heart_vascular` (second-hand only; read it). NEW `cl_can_heart_survey`: the associations with daily and non-daily use, adjusted for tobacco, including in people who never smoked tobacco or used e-cigarettes, with the paper's own figures; cross-sectional, self-reported, timing unknown: say so. `myth_section`: `m-cannabis`.

@@ -1,0 +1,11 @@
+# Writer 1002, batch h04 (rest of the myth list, batch 4; 7 December 2026): your task
+
+Read `data/verification/v65/ROLE-writer.md` first: it is your whole rulebook. Then `data/verification/v65/h04/_common.md` (paths, files,
+hand-over; N = 1002 there). Then this file. Date to write: 2026-12-07.
+
+## Myth 1: "What does cocaine do to the heart?"
+- Paper: Schwartz, Rezkalla & Kloner 2010 (`schwartz_2010`; Circulation, review of cocaine's cardiovascular effects; PDF page numbers are used, see prep.json). The site has `cl_coc_chest_pain_mi`, `cl_coc_beta_blockers`, `cl_coc_mortality`, `cl_mix_cocaine_alcohol`, `cl_coc_first_weeks` (read them; do not repeat). NEW `cl_coc_heart`: the ways cocaine acts on the heart and vessels as the review gives them (and with what evidence: human studies, animal work, case reports, each marked), and the main heart problems linked to it. A narrative review: figures from it are second-hand; grade and limits say so. Treatment in hospital only as the review states it, no self-care advice beyond calling for help. `myth_section`: `m-stimulants`.
+## Myth 2: "What is cocaine cut with, and does it matter?"
+- Paper: Lee et al. 2012 (`lee_2012`; Mayo Clinic Proceedings, complications of levamisole-contaminated cocaine). The site has `cl_coc_levamisole` (read it: it rests on two narrative reviews). PATCH it with what Lee et al. add (how common levamisole in seized cocaine was, as the paper gives it and from whom; the complications; the cases), every point marked as their own cases or second-hand. If Lee 2012 adds nothing the answer lacks, say so in your report and make no patch. `myth_section`: `m-stimulants`.
+## Myth 3: "Can poppers damage your eyes?"
+- Paper: Davies et al. 2017 (`davies_2017`; BMJ Open Ophthalmology, global online survey of visual symptoms in people who use poppers). The site has `cl_pop_eye_damage` and `cl_pop_eye_stopping` (read them: case reports). NEW `cl_pop_eye_symptoms_survey` (or a patch to `cl_pop_eye_damage` if that fits better: your call, said in your report): how many reported visual symptoms, how symptoms went with how often or which products, self-report and self-selection named as such; no "safe" from a low share. `myth_section`: `m-stories`.
