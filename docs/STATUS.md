@@ -1,10 +1,21 @@
 # Project status and work queue
 
-Updated 2026-12-07 (site 2.36.21, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
+Updated 2026-12-08 (site 2.36.22, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
 page states the same in public terms. The project's history is in the GitHub repository vasilissampalis/pharmakon (METHODS §11).
 
 ## Where things stand
 
+- **8 December 2026, 00:00 to about 02:00 (Athens), published: site 2.36.22, lean-pipeline batch h07 (the rest of the myth list, batch 7;
+  ranks 241-263 of the papers he saved on 7 December), 7 new myth answers and 7 revised.** New: what causes a hangover, as one review sees it
+  (`cl_alc_hangover_causes`), alcohol with energy drinks (`cl_alc_energy_drinks`), women's and men's blood alcohol after the same drink
+  (`cl_alc_women_men_blood_levels`, Frezza 1990, a scanned PDF read by OCR and its tables on the page pictures), alcohol as stimulant and
+  sedative in heavy and light drinkers (`cl_alc_stimulant_sedative`), benzodiazepine overdose and alprazolam (`cl_benzo_overdose`), why the
+  body's own GHB does not make GHB safe (`cl_ghb_natural_safety`), GHB withdrawal (`cl_ghb_withdrawal`). Revised: light drinking and cancer
+  (Bagnardi 2013), heavy drinking days and the heart (Roerecke 2010 first-hand), alcohol withdrawal and cold turkey (Mayo-Smith 1997, seizures in
+  placebo groups), stopping benzos (Lader 2014), fake Xanax (Manchester 2018), benzos and dementia (three more studies), and NAC for hangover
+  (Podobnik 2024; section 7, held for his approval). Writers Opus 5.5 (effort high), checkers Sonnet (effort medium): 2,569,077 agent tokens for
+  14 answers, about 183,500 an answer. A checker judged one patched answer's old statement (its packet was built before the patch was applied):
+  those verdicts were set aside and the answer re-checked. Progress: `data/verification/v65/progress.json`, h07.
 - **7 December 2026, about 22:40 (Athens), published: site 2.36.21, every answer on every page it bears on.** His words (22:17): "they should
   not only appear on myth or fact questions or pharmakon insight but the actual site too. everything must be there ... in whichever page of the
   website that information is relevant". Until now `v65_publish.py` put a question on the first page of its lines' `pages` only (the myth-or-fact

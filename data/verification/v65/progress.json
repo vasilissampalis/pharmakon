@@ -1,6 +1,6 @@
 {
  "_note": "Lean pipeline of decision 65 (docs/HANDOFF-2026-12-04.md). One batch per chat. Written at every step so a chat stopped by a usage limit resumes here. 'next' is the step to do; each batch lists its myths, papers, agents, state and tokens.",
- "next": "h07",
+ "next": "h08",
  "steps": [
   {
    "id": "build",
@@ -2504,7 +2504,7 @@
   },
   {
    "id": "h07",
-   "state": "running",
+   "state": "published",
    "started": "2026-12-07",
    "what": "rest of hart.tsv, batch 7: the next 14 myths (ranks 241-263) of the 168 papers he saved on 7 December; writers on the session's model (effort high), checkers Sonnet (effort medium)",
    "myths": [
@@ -2636,7 +2636,52 @@
     "writer 1033 done (757f5ec): new cl_benzo_overdose (10, Isbister 2004, Buckley 1995 (Table II read on the picture: middle-dot decimals), Jann 2014 second-hand; one Newcastle unit, same-team), patch cl_benzo_designer 0.3.0 (+2, Manchester 2018, second-hand, no counts); anchors clean (12); Jann vs Isbister on coma: the paper wins; one arithmetic cell stopped by an automatic filter, not retried, nothing from it used; patch applied; checker 1040 launched (Sonnet, effort medium)",
     "re-check c1038 (whole pages, 25 anchors of 1030-1032): 23 confirmed (Mayo-Smith Table 2 confirmed on the checker's own page render: 17/196), 2 corrected (Podobnik: 'medical students' and the 12-symptom detail outside packets; the editor found 'medical students' on PDF p. 2 but narrowed the statement to 'students' by patch, editor patch patch_v65_h07_editor_nac.json); lines 6 ok 3 fix; rate 9 ok; cards 16 ok 6 fix, 3 weak removed (the Slovenian NAC card now judged on the patched statement; both benzo-stopping cards on the benzodiazepines page)",
     "checker 1040 (writer 1033: 12 anchors): 9 confirmed, 3 corrected (source details, a hedge restored, Jann's 'cites' sentence); lines 1 ok 1 fix; rate 2 fix; cards 2 ok 5 fix, 1 reject, 1 weak; applied; fix pass 1033 sent (one source's silence stated as 'nobody has counted')",
-    "editor's sample: cl_alc_women_men_blood_levels (Tables 3 and 4 on the page picture, p. 98: every figure matches; 42/49/23/59/12% recomputed), cl_alc_stimulant_sedative (n 104/86, d 0.47/0.46/0.53/0.53/0.36 at PDF p. 5, r = +0.06 at p. 9, criteria at p. 2): stand"
+    "editor's sample: cl_alc_women_men_blood_levels (Tables 3 and 4 on the page picture, p. 98: every figure matches; 42/49/23/59/12% recomputed), cl_alc_stimulant_sedative (n 104/86, d 0.47/0.46/0.53/0.53/0.36 at PDF p. 5, r = +0.06 at p. 9, criteria at p. 2): stand",
+    "fix pass 1033 done (5c84a62): patch w1033b (cl_benzo_designer 0.3.2: 'no study says' made 'this section does not say'); cl_benzo_overdose 0.1.2 (Jann's three registry figures credited separately; Buckley temazepam hedged); 2 designer cards added",
+    "fix pass 1034 done (0f32f4f): patch w1034b (cl_benzo_dementia 0.4.1: +6 anchors; age-adjusted 1.59 removed); GHB answers 0.1.2 (Schep p. 462 split; withdrawal timing for the woman only)",
+    "re-check c1041 (whole pages; 11 anchors of 1033-1034, tables of Tapiainen and Friesen read on rendered pages): 10 confirmed, 1 corrected (Manchester p. 53 is the reference list only); the editor took the two finds' sources out of cl_benzo_designer's statement and plain line (editor patches); lines 3 ok 2 fix; rate 5 ok; cards 12 ok 2 fix, 2 weak removed",
+    "editor's sample, third: cl_benzo_overdose (Isbister Tables 1 and 2 at p. 91, columns checked): stands",
+    "merged 18 study cards by id and 7 new answers; v65_publish placed all 14 (cl_alc_nac_hangover is section 7, not in the senior gate: its revision stays off the page until he approves); snapshot; validator 0 hard; build (Insight index on GitHub), build_public, worker tests (296) passed; site 2.36.22, deploy request deploy-h07"
+   ],
+   "tokens": {
+    "writer_1030": 244637,
+    "writer_1031": 246196,
+    "writer_1032": 254347,
+    "writer_1033": 259405,
+    "writer_1034": 351258,
+    "checker_1035": 131492,
+    "checker_1036": 173486,
+    "checker_1037": 154778,
+    "checker_1038": 206237,
+    "checker_1039": 225498,
+    "checker_1040": 157035,
+    "checker_1041": 164708,
+    "note": "agent totals incl. fix passes (2569077); 14 answers published (7 new, 7 revised); about 183505 an answer; the editor share not counted"
+   },
+   "published": {
+    "site": "2.36.22",
+    "claims": [
+     "cl_alc_hangover_causes",
+     "cl_alc_energy_drinks",
+     "cl_alc_women_men_blood_levels",
+     "cl_alc_stimulant_sedative",
+     "cl_benzo_overdose",
+     "cl_ghb_natural_safety",
+     "cl_ghb_withdrawal"
+    ],
+    "revised": [
+     "cl_alc_nac_hangover (held: section 7)",
+     "cl_alc_cancer_light",
+     "cl_alc_heart_heavy_days",
+     "cl_alc_withdrawal_delirium",
+     "cl_benzo_stopping_suddenly",
+     "cl_benzo_designer",
+     "cl_benzo_dementia"
+    ]
+   },
+   "editor_notes": [
+    "build a checker's packets only after the writer's patch is applied: c1035 judged a patched answer's old statement",
+    "git stash -u while writers work is unsafe: never stash; commit named files only"
    ]
   }
  ],
@@ -2669,7 +2714,8 @@
  "for_him": [
   "s05 writer 945: its answers 'Do students who take Adderall get better grades?' and 'Does microdosing LSD really work?' were written, but an automatic filter stopped its save; held, not published, his call",
   "h04: approve (or not) the section 7 answer 'Do dark spirits give worse hangovers?' (cl_alc_dark_spirits_hangover, bourbon vs vodka, Rohsenow 2010); checked, held until he approves",
-  "h04: 3 papers of the 168 are not in his folder: Caffeine/temple_2017_fpsyt_2017_00080.pdf (10.3389/fpsyt.2017.00080), DMT-Ayahuasca/gmezsousa_2021_JCP_0000000000001343.pdf (10.1097/JCP.0000000000001343), Kratom/singh_2014_j_drugalcdep_2014_03_017.pdf (10.1016/j.drugalcdep.2014.03.017)"
+  "h04: 3 papers of the 168 are not in his folder: Caffeine/temple_2017_fpsyt_2017_00080.pdf (10.3389/fpsyt.2017.00080), DMT-Ayahuasca/gmezsousa_2021_JCP_0000000000001343.pdf (10.1097/JCP.0000000000001343), Kratom/singh_2014_j_drugalcdep_2014_03_017.pdf (10.1016/j.drugalcdep.2014.03.017)",
+  "h07: approve (or not) the revised section 7 answer 'Does NAC prevent a hangover?' (cl_alc_nac_hangover 0.4.1: a second trial, Podobnik 2024, also found no effect); checked, held until he approves"
  ],
  "paper_file_names": "When asking him for a paper, always give the folder and the exact file name, ready to copy (his standing rule, 6 December 2026). Folder: the folder column of papers-2026-12-03/hart.tsv. File name: the reference id (as the Crossref records' \"id\" gives it, punctuation dropped: scott-ham_2005 -> scottham_2005) + '_' + the DOI's last path segment with every non-alphanumeric turned into '_' + '.pdf'. So 10.1016/j.neubiorev.2016.02.003 -> roberts_2016_j_neubiorev_2016_02_003.pdf; 10.1093/brain/awh046 -> moszczynska_2004_awh046.pdf. It goes in PDFs/<folder>/."
 }
