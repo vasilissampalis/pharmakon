@@ -1,9 +1,15 @@
 # Project status and work queue
 
-Updated 2026-12-08 (site 2.36.29, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
+Updated 2026-12-08 (site 2.36.30, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
 page states the same in public terms. The project's history is in the GitHub repository vasilissampalis/pharmakon (METHODS §11).
 
 ## Where things stand
+
+- **8 December 2026, 20:26 to about 21:30 (Athens), published: site 2.36.30 (h11b).** His standing approval of section 7 ("always
+  approve don't wait for me never", 20:26; `senior-gate.json`, `_standing`; CLAUDE.md): every checked section 7 version is recorded as
+  approved at publishing, never held for him; `cl_can_smoked_cancer` 0.8.0 approved. Simmons 2022 (re-saved) in `cl_can_driving_skills`
+  0.2.2 and `cl_mix_cannabis_alcohol_driving` 0.3.1 (writer 1079, checker 1080; the restored ref-55 anchor checked by the editor at the
+  page). The Black 2019 correction read: the appendix only; `cl_can_mental_health_treatment` 0.3.3 says so.
 
 - **8 December 2026, 14:26 to about 16:30 (Athens), published: site 2.36.29, lean-pipeline batch h11 (the rest of the myth
   list, batch 11; ranks 361-393: ketamine, DXM, nitrous oxide, cannabis), 8 new myth answers and 4 revised.** New: is ketamine addictive
