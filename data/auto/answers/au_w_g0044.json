@@ -15,36 +15,41 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-06",
+  "on": "2026-12-08",
   "models": {
-   "reader": "gemini:gemini-3.1-flash-lite",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "gemini:gemini-3.5-flash-lite",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.1-flash-lite",
-   "team": "team Z",
-   "reader_2": "gemini:gemini-3.1-flash-lite",
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "openrouter:openai/gpt-6-luna",
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
    "reader_3": "openrouter:openai/gpt-oss-120b",
-   "also1_else": "gemini:gemma-4-31b-it",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "47680542930",
-  "read_seconds": 36,
+  "run": "47957031567",
+  "read_by": {
+   "gemini-3.1-flash-lite": 2,
+   "gpt-oss-20b": 1
+  },
+  "read_seconds": 11,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 1
   },
   "neurons": 0.0,
-  "seconds": 311
+  "seconds": 147
  },
  "status": "none",
- "why": "no draft passed: the form was wrong: no JSON",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
   "read": "9 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9909) try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8934)"
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.08, but 0.78, how1 0.60, how2 0.84, how3 0.92, how4 0.75",
+  "check": "short: NOT accepted: The stroke finding is about opium dependence, not opium generally; the overdose passage is about mixing opioids, not specifically opium. The appearance claim is supported.; but: accepted; how1: accepted; how2: NOT accepted: The passage says mixing opioids with depressants can greatly increase overdose risk; it does not specifically say this about opium.; how3: accepted; how4: accepted"
  },
  "sources": [
   {
@@ -73,10 +78,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-06",
+     "verified_on": "2026-12-08",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-06"
+      "checked_on": "2026-12-08"
      }
     },
     "volume": "13",
@@ -98,30 +103,30 @@
     "passage": 2,
     "where": "Abstract",
     "quote": "I conducted a systematic search based on Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) guidelines to evaluate the association between opium dependence and stroke.",
-    "text": "A systematic review and meta-analysis of studies on opium dependence and stroke in Iran."
+    "text": "Systematic review and meta‑analysis of opium dependence and stroke"
    },
    "findings": [
     {
      "passage": 21,
      "where": "Results › Discussion",
-     "quote": "This study indicated that not only opium dependence almost doubles the odds of being diagnosed with a stroke but also it leads to a higher hazard of mortality due to stroke.",
-     "text": "Opium dependence almost doubles the odds of being diagnosed with a stroke and leads to a higher hazard of mortality due to stroke.",
+     "quote": "not only opium dependence almost doubles the odds of being diagnosed with a stroke",
+     "text": "Opium dependence almost doubles the odds of being diagnosed with a stroke.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 5,
-     "where": "Introduction",
-     "quote": "Golestan Cohort Study (GCS), a prospective study focusing on the effects of opium conducted in northern Iran, estimated that ever-use of opium results in an 86% higher hazard of all-cause mortality.",
-     "text": "In the Golestan Cohort Study, ever-use of opium resulted in an 86% higher hazard of all-cause mortality.",
+     "passage": 19,
+     "where": "Results › Study characteristics › Qualitative findings",
+     "quote": "opium use increases the hazard of mortality due to stroke",
+     "text": "Opium use increases the hazard of mortality due to stroke.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 23,
+     "passage": 27,
      "where": "Results › Discussion",
-     "quote": "Moreover, the Asiabanha et al. study demonstrated that opium imposes brain cell damage by inducing apoptosis, which may prone the brain to cerebrovascular incidents.",
-     "text": "Opium imposes brain cell damage by inducing apoptosis, which may prone the brain to cerebrovascular incidents.",
+     "quote": "opium consumption leads to strongly increased risks of death due to a stroke",
+     "text": "Opium consumption leads to strongly increased risks of death due to a stroke.",
      "id": "F3",
      "second_hand": ""
     }
@@ -130,8 +135,8 @@
     {
      "passage": 21,
      "where": "Results › Discussion",
-     "quote": "It should be clarified that this study and included records are all focused on the cerebrovascular effects of opium abuse, rather than the effects of prescribed opium, as a component of a medical treatment plan.",
-     "text": "The findings are focused on the cerebrovascular effects of opium use rather than the effects of opium prescribed as part of a medical treatment plan.",
+     "quote": "this study and included records are all focused on the cerebrovascular effects of opium abuse, rather than the effects of prescribed opium",
+     "text": "The review focused only on the cerebrovascular effects of opium abuse, not on prescribed opium use.",
      "id": "L1",
      "second_hand": ""
     }
@@ -168,10 +173,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-06",
+     "verified_on": "2026-12-08",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-06"
+      "checked_on": "2026-12-08"
      }
     },
     "volume": "7",
@@ -259,14 +264,14 @@
       [
        2026,
        12,
-       6
+       8
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-06"
+     "verified_on": "2026-12-08"
     }
    },
    "title": "Opium",
@@ -294,7 +299,7 @@
      "passage": 6,
      "where": "Effects of opium",
      "quote": "Opium can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of the drug (varies from batch to batch); the environment (where the drug is taken).",
-     "text": "The effects of opium vary between people based on their size, weight, health, tolerance, the amount taken, the strength of the specific batch, other drugs taken, and the environment.",
+     "text": "The effects of opium vary between people based on their size, weight, health, tolerance, the amount taken, the strength of the specific batch, other drugs used, and the environment.",
      "id": "F8",
      "second_hand": ""
     },
@@ -309,10 +314,10 @@
    ],
    "limits": [
     {
-     "passage": 6,
-     "where": "Effects of opium",
-     "quote": "the strength of the drug (varies from batch to batch)",
-     "text": "The strength of opium is not consistent and varies between different batches.",
+     "passage": 9,
+     "where": "Effects of opium / Impact of mood and environment",
+     "quote": "The ideal setting to take opium will vary based on the individual and drug they’re using.",
+     "text": "There is no single ideal environment for using opium, as it depends on the individual and the specific drug.",
      "id": "L3",
      "second_hand": ""
     }
@@ -322,7 +327,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "addiction potential and broader health effects",
  "wanted": [
   {
    "doi": "10.1038/nrcardio.2013.159",
@@ -379,6 +384,14 @@
    "why": "passed every reader that could be asked, but a further reader of its team could not be (gemini-3.6-flash): it is worked on again by itself when that reader can be asked",
    "short": "Opium is a sticky dark-brown gum with a strong odour. It can almost double the odds of being diagnosed with a stroke, and mixing it with depressant drugs like alcohol or benzodiazepines can greatly increase the risk of an overdose.",
    "complete": true
+  },
+  {
+   "on": "2026-12-06",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: the form was wrong: no JSON",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -391,8 +404,8 @@
    "thrown": [
     {
      "kind": "finding",
-     "text": "Opium consumption worsens glucose metabolism in patients with or without diabetes and results in a significant disturbance in lipid profile, which may provoke stroke.",
-     "quote": "Opium consumption worsens glucose metabolism in patients both with diabetes and non-diabetes, and it results in a significant disturbance in lipid profile, which in turn may provoke stroke.",
+     "text": "Opium dependence leads to a higher hazard of mortality due to stroke.",
+     "quote": "it also leads to a higher hazard of mortality due to stroke",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
@@ -416,13 +429,13 @@
  ],
  "plan": {
   "short": [
-   "F7",
+   "F6",
    "F1",
    "F9"
   ],
   "direct": "",
   "but": [
-   "F8"
+   "L2"
   ],
   "how": [
    [
@@ -432,19 +445,406 @@
    [
     "DB",
     "F6",
-    "F5",
-    "F4"
+    "F5"
    ],
    [
     "DA",
-    "F1",
-    "F2",
-    "F3"
+    "F1"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "addiction potential and broader health effects"
  },
- "soft": "the writer's reply was not in the form asked for",
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.084,
+   "but": 0.7767,
+   "how1": 0.6026,
+   "how2": 0.8446,
+   "how3": 0.915,
+   "how4": 0.7509
+  },
+  "scores_quotes_alone": {
+   "short": 0.5447,
+   "but": 0.8132,
+   "how1": 0.6648,
+   "how2": 0.6785,
+   "how3": 0.6129,
+   "how4": 0.4638
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Opium is a sticky dark-brown gum that can be made into liquid or powder. It almost doubles the odds of stroke, and mixing it with alcohol greatly increases overdose risk.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "najafipour_2016",
+       "where": "The origin and ingredients of opium and their pharmacology",
+       "quote": "Primary opium is a milky latex extracted by scoring unripe capsules of opium poppy plant (Papaver somniferum). After being exposed to air, it turns into a dark brown and solidified substance",
+       "sha": "1f19fe21ba5ca02d"
+      },
+      {
+       "label": "F1",
+       "ref": "mardi_2022",
+       "where": "Results › Discussion",
+       "quote": "not only opium dependence almost doubles the odds of being diagnosed with a stroke",
+       "sha": "94c0817b0070bafa"
+      },
+      {
+       "label": "F9",
+       "ref": "adf_opium",
+       "where": "Reducing harm",
+       "quote": "mixing opioids with depressant drugs such as alcohol or benzodiazepines can greatly increase the risk of overdose",
+       "sha": "212e2d70ba7e47dd"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages do not say opium is a sticky gum or can be made into liquid or powder. The stroke finding concerns opium dependence, not opium generally, and the alcohol warning concerns mixing opioids with alcohol."
+    },
+    {
+     "part": "but",
+     "text": "Age, sex, nutrition, physical activity, underlying diseases, and use of other substances like alcohol or tobacco may alter the effects of opium in humans.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "najafipour_2016",
+       "where": "Introduction",
+       "quote": "Some of these variables that may alter the effect of opium in human include, sex and age range of subjects, nutritional factors, psycho-social conditions, physical activity level, concomitant use of other substances such as alcohol, cigarette, tobacco, and underlying diseases.",
+       "sha": "c5351bff39596c59"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (Sentence 1 directly addresses what opium is like and its risks. Sentence 2 concerns factors that may alter opium's effects in the context of a review about blood glucose, lipids, and blood pressure; it does not limit the stroke or overdose )"
+    },
+    {
+     "part": "how1",
+     "text": "Opium is a sticky dark-brown gum with a strong odour, though it can also be manufactured as a liquid or powder.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "adf_opium",
+       "where": "What is opium? / What does it look like?",
+       "quote": "Opium is a sticky dark-brown gum with a strong odour. It can also be manufactured into a liquid or powder.",
+       "sha": "d51629bb91c2f60d"
+      },
+      {
+       "label": "F9",
+       "ref": "adf_opium",
+       "where": "Reducing harm",
+       "quote": "mixing opioids with depressant drugs such as alcohol or benzodiazepines can greatly increase the risk of overdose",
+       "sha": "212e2d70ba7e47dd"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Opium is a milky latex from unripe poppy capsules that turns dark brown and solid when exposed to air. Smoking it acts fast and intense, while eating it acts slowly and lasts longer.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "najafipour_2016",
+       "where": "Abstract",
+       "quote": "The results of available studies on both humans and animals searched in different search engines up to mid-2016 were integrated (78 articles).",
+       "sha": "6a42e80603522b74"
+      },
+      {
+       "label": "F6",
+       "ref": "najafipour_2016",
+       "where": "The origin and ingredients of opium and their pharmacology",
+       "quote": "Primary opium is a milky latex extracted by scoring unripe capsules of opium poppy plant (Papaver somniferum). After being exposed to air, it turns into a dark brown and solidified substance",
+       "sha": "1f19fe21ba5ca02d"
+      },
+      {
+       "label": "F5",
+       "ref": "najafipour_2016",
+       "where": "The origin and ingredients of opium and their pharmacology",
+       "quote": "Furthermore, morphine is slowly absorbed into the bloodstream in the small intestine, thus the action of oral opium consumption starts after a delay, and the duration of this action is long. On the contrary, after smoking opium, the onset of action is fast and intense, and the duration of the action is shorter",
+       "sha": "97070277859ea6e6"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "In a review of studies, opium dependence almost doubles the odds of being diagnosed with a stroke.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "mardi_2022",
+       "where": "Abstract",
+       "quote": "I conducted a systematic search based on Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) guidelines to evaluate the association between opium dependence and stroke.",
+       "sha": "ce0fbd875650399d"
+      },
+      {
+       "label": "F1",
+       "ref": "mardi_2022",
+       "where": "Results › Discussion",
+       "quote": "not only opium dependence almost doubles the odds of being diagnosed with a stroke",
+       "sha": "94c0817b0070bafa"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Opium is a dark brown gum. Dependence on it almost doubles the odds of a stroke, and mixing it with alcohol greatly increases overdose risk.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "najafipour_2016",
+       "where": "The origin and ingredients of opium and their pharmacology",
+       "quote": "Primary opium is a milky latex extracted by scoring unripe capsules of opium poppy plant (Papaver somniferum). After being exposed to air, it turns into a dark brown and solidified substance",
+       "sha": "1f19fe21ba5ca02d"
+      },
+      {
+       "label": "F1",
+       "ref": "mardi_2022",
+       "where": "Results › Discussion",
+       "quote": "not only opium dependence almost doubles the odds of being diagnosed with a stroke",
+       "sha": "94c0817b0070bafa"
+      },
+      {
+       "label": "F9",
+       "ref": "adf_opium",
+       "where": "Reducing harm",
+       "quote": "mixing opioids with depressant drugs such as alcohol or benzodiazepines can greatly increase the risk of overdose",
+       "sha": "212e2d70ba7e47dd"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages say opium turns into a dark-brown, solidified substance after exposure to air; they do not say it is a gum."
+    },
+    {
+     "part": "but",
+     "text": "Age, sex, health, and use of other substances like alcohol or tobacco may alter how opium affects a person.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "najafipour_2016",
+       "where": "Introduction",
+       "quote": "Some of these variables that may alter the effect of opium in human include, sex and age range of subjects, nutritional factors, psycho-social conditions, physical activity level, concomitant use of other substances such as alcohol, cigarette, tobacco, and underlying diseases.",
+       "sha": "c5351bff39596c59"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "Opium is a sticky dark-brown gum with a strong odour, though it can also be made into a liquid or powder.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "adf_opium",
+       "where": "What is opium? / What does it look like?",
+       "quote": "Opium is a sticky dark-brown gum with a strong odour. It can also be manufactured into a liquid or powder.",
+       "sha": "d51629bb91c2f60d"
+      },
+      {
+       "label": "F9",
+       "ref": "adf_opium",
+       "where": "Reducing harm",
+       "quote": "mixing opioids with depressant drugs such as alcohol or benzodiazepines can greatly increase the risk of overdose",
+       "sha": "212e2d70ba7e47dd"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Opium is a milky latex from unripe poppy capsules that turns dark brown and solid when exposed to air.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "najafipour_2016",
+       "where": "Abstract",
+       "quote": "The results of available studies on both humans and animals searched in different search engines up to mid-2016 were integrated (78 articles).",
+       "sha": "6a42e80603522b74"
+      },
+      {
+       "label": "F6",
+       "ref": "najafipour_2016",
+       "where": "The origin and ingredients of opium and their pharmacology",
+       "quote": "Primary opium is a milky latex extracted by scoring unripe capsules of opium poppy plant (Papaver somniferum). After being exposed to air, it turns into a dark brown and solidified substance",
+       "sha": "1f19fe21ba5ca02d"
+      },
+      {
+       "label": "F5",
+       "ref": "najafipour_2016",
+       "where": "The origin and ingredients of opium and their pharmacology",
+       "quote": "Furthermore, morphine is slowly absorbed into the bloodstream in the small intestine, thus the action of oral opium consumption starts after a delay, and the duration of this action is long. On the contrary, after smoking opium, the onset of action is fast and intense, and the duration of the action is shorter",
+       "sha": "97070277859ea6e6"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "In a review of studies, opium dependence was linked to almost double the odds of being diagnosed with a stroke.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "mardi_2022",
+       "where": "Abstract",
+       "quote": "I conducted a systematic search based on Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) guidelines to evaluate the association between opium dependence and stroke.",
+       "sha": "ce0fbd875650399d"
+      },
+      {
+       "label": "F1",
+       "ref": "mardi_2022",
+       "where": "Results › Discussion",
+       "quote": "not only opium dependence almost doubles the odds of being diagnosed with a stroke",
+       "sha": "94c0817b0070bafa"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Opium is a dark brown solid that almost doubles the odds of stroke. Mixing it with alcohol or benzodiazepines greatly increases the risk of overdose.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "najafipour_2016",
+       "where": "The origin and ingredients of opium and their pharmacology",
+       "quote": "Primary opium is a milky latex extracted by scoring unripe capsules of opium poppy plant (Papaver somniferum). After being exposed to air, it turns into a dark brown and solidified substance",
+       "sha": "1f19fe21ba5ca02d"
+      },
+      {
+       "label": "F1",
+       "ref": "mardi_2022",
+       "where": "Results › Discussion",
+       "quote": "not only opium dependence almost doubles the odds of being diagnosed with a stroke",
+       "sha": "94c0817b0070bafa"
+      },
+      {
+       "label": "F9",
+       "ref": "adf_opium",
+       "where": "Reducing harm",
+       "quote": "mixing opioids with depressant drugs such as alcohol or benzodiazepines can greatly increase the risk of overdose",
+       "sha": "212e2d70ba7e47dd"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The stroke finding is about opium dependence, not opium generally; the overdose passage is about mixing opioids, not specifically opium. The appearance claim is supported."
+    },
+    {
+     "part": "but",
+     "text": "Age, sex, nutrition, physical activity, underlying diseases, and use of other substances like alcohol or tobacco may alter the effects of opium.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "najafipour_2016",
+       "where": "Introduction",
+       "quote": "Some of these variables that may alter the effect of opium in human include, sex and age range of subjects, nutritional factors, psycho-social conditions, physical activity level, concomitant use of other substances such as alcohol, cigarette, tobacco, and underlying diseases.",
+       "sha": "c5351bff39596c59"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "Opium is a sticky dark-brown gum with a strong odour, though it can also be made into a liquid or powder.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "adf_opium",
+       "where": "What is opium? / What does it look like?",
+       "quote": "Opium is a sticky dark-brown gum with a strong odour. It can also be manufactured into a liquid or powder.",
+       "sha": "d51629bb91c2f60d"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Mixing opium with depressant drugs like alcohol or benzodiazepines significantly increases the risk of an overdose.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "adf_opium",
+       "where": "Reducing harm",
+       "quote": "mixing opioids with depressant drugs such as alcohol or benzodiazepines can greatly increase the risk of overdose",
+       "sha": "212e2d70ba7e47dd"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says mixing opioids with depressants can greatly increase overdose risk; it does not specifically say this about opium."
+    },
+    {
+     "part": "how3",
+     "text": "Opium is a milky latex from unripe poppy capsules that turns into a dark brown, solidified substance when exposed to air.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "najafipour_2016",
+       "where": "The origin and ingredients of opium and their pharmacology",
+       "quote": "Primary opium is a milky latex extracted by scoring unripe capsules of opium poppy plant (Papaver somniferum). After being exposed to air, it turns into a dark brown and solidified substance",
+       "sha": "1f19fe21ba5ca02d"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "Oral opium has a delayed onset and long duration, while smoking opium has a fast, intense onset and shorter duration.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "najafipour_2016",
+       "where": "The origin and ingredients of opium and their pharmacology",
+       "quote": "Furthermore, morphine is slowly absorbed into the bloodstream in the small intestine, thus the action of oral opium consumption starts after a delay, and the duration of this action is long. On the contrary, after smoking opium, the onset of action is fast and intense, and the duration of the action is shorter",
+       "sha": "97070277859ea6e6"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "Mixing opium with depressant drugs like alcohol or benzodiazepines significantly increases the risk of an overdose.",
+   "rests_on": [
+    {
+     "label": "F9",
+     "ref": "adf_opium",
+     "where": "Reducing harm",
+     "quote": "mixing opioids with depressant drugs such as alcohol or benzodiazepines can greatly increase the risk of overdose",
+     "sha": "212e2d70ba7e47dd"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage says mixing opioids with depressants can greatly increase overdose risk; it does not specifically say this about opium."
+  }
+ ],
  "place": {
   "home": "new:Opium",
   "also": [],
