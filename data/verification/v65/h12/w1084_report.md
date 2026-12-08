@@ -11,3 +11,10 @@ New answer `cl_bup_street_use_reasons` (section 10, describes, very low, draft),
 - Neither 2009/2021 paper says in plain words that methadone or buprenorphine causes physical dependence. The answer keeps the 2014 review's statement, now labelled "the 2014 review", and adds Mattick 2009's description of methadone as an opioid that stands in for heroin and prevents withdrawal.
 
 Slim cards: lofwall_2014, santo_2021, mattick_2009.
+
+## Fix pass (checker 1087)
+- Restored, as new anchors (ai-located, whole pages): `cl_opi_treatment_mortality`:19 (Santo PDF p. 10, coroners' attribution of liver deaths, used by the hepatitis sentence) and :20 (PDF p. 12, studies largely limited to people ever treated; "nearly all" made "largely limited").
+- Magnitude: cohort counts for unintentional opioid and suicide rows removed.
+- `cl_opi_maintenance_works` plain: 7 trials for retention, 6 for heroin tests (RR 0.66 is urine or hair only; no sentence tied it to retention); crime and deaths "looked lower"; no "not a swap" verdict; the 31 buprenorphine trials named as a review.
+- `cl_bup_street_use_reasons` plain: "buy" made "use".
+- Lines, rates and cards: all of checker 1087's fixes were already in w1084_simple.json; no disagreements.
