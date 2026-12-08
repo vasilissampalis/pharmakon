@@ -16,3 +16,18 @@
 Slim cards: sc_vergara_2021, sc_galli_2011, sc_wang_2021b, sc_kaczor_2024, sc_ray_2022. All pass check_card.
 
 Anchor check: 27 anchors, 0 to fix. Patch dry run clean. The new claim is schema-valid.
+
+## Fix pass (checker 1086)
+
+Restored anchors, all ai-located and cited on whole pages:
+- `cl_can_chs_features_course` [26]–[29]: Galli PDF p. 3, twice (THC against vomiting and the dronabinol trial; CBD and CBG in animal studies). Wang PDF p. 7 (too few cannabis-coded visits to analyse) and PDF p. 6 (Medicaid trend, commercially insured results).
+- `cl_can_strain_labels` [18]: Vergara PDF p. 9 (traits inherited independently).
+- `cl_can_delta8` [12]–[21]: Kaczor pp. 33 and 35 (lab method and pilot), pp. 33–34 (brands), p. 35 (Fig. 3), p. 36 (the vape with no delta-8), pp. 31–32 (case reports in children), p. 36 (candy-like products), p. 36 (natural occurrence and synthesis). Ray PDF pp. 2 and 9 (products and certificates), PDF pp. 6–7 (sample 4's peaks), PDF p. 8 (peaks of unknown origin and the authors' three causes).
+
+Other changes:
+- Delta-8 plain line narrowed to what the corrected anchors carry: 9 certificates, all but one far off.
+- "Enough to intoxicate" is now the authors' "potentially intoxicating".
+- Kaczor's caveat on extracting vape oil is added.
+- Strain-labels plain line now says the chemistry was measured in 100 plants.
+
+The checker's line, card and reject fixes were already in w1081_simple.json; I kept them as given. No disagreements.
