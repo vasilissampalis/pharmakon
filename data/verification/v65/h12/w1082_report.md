@@ -30,3 +30,37 @@ Tait's abstract "at least 26 deaths" matches its text (22 USA, maximum 27, plus 
 **Checks:** patch dry-run clean; new claim valid against the schema; all four cards pass `check_card.py`;
 `v65_anchorcheck.py` on both files: 21 anchors, 0 to fix. Lines carry two myth-or-fact cards per page (four for the
 Spice answer, which stands on two pages).
+
+## Fix pass after checker 1088 (8 December 2026)
+
+All 12 corrections followed through the statements, plain lines, lines and cards; nothing now says more than the
+corrected anchors. Changes: the paediatric 15% is seizures of any kind, not generalized tonic-clonic (statement and
+card `sc_tait_2016`); Darke's smoking sentence now gives both what the discussion says for all 55 cases and the 17
+cases with a brand name recorded at the scene (statement, card `sc_darke_2020`); the plain line says the number of
+people exposed is unknown, not that nobody knows how many people use these drugs (same change made to `but` and
+`rate`); the airborne-fentanyl sentence keeps the authors' hedges, "where any is present ... would be expected to be a
+dust" (statement, plain, card `sc_lynch_2018`); the codeine answer keeps the authors' hedges, the medicines "may have"
+further reduced clearance and the glucuronide build-up is "likely" from the fall in kidney function (statement, plain,
+lines). Cards: the two removed from the cannabis page replaced with two new ones (Spice's effects against cannabis;
+THC and alcohol in the Australian deaths), and the removed fentanyl card replaced with one on opioids not being
+exhaled, so every page has two.
+
+**Anchors restored (all new, ai-located):** `cl_scb_vs_cannabis` 50 (tait_2016 p. 10, clinical implications and
+long-term outcomes), 51 (darke_2020 p. 372, Table 2 All-cases column, re-anchored from the page rendered at 150 dpi in
+place of the not-found anchor 48), 52 (darke_2020 p. 372, discussion: all cases smoked, no population-use data), 53
+(darke_2020 p. 373, the four caveats); `cl_fent_touch` 25 (lynch_2018 p. 157, authors, affiliations, publisher, the
+patch formulation, and the "small studies" wording), 26 (lynch_2018 pp. 158-159, why production data do not predict
+prehospital risk, and that no published data on first responder safety exist);
+`cl_opi_codeine_ultrarapid` 5 (gasche_2004 p. 2828, naloxone response, complete recovery two days later, and the
+timing of the dextromethorphan test).
+
+**Disagreements:** two, both small. (1) The instruction to say "smoked" only for the 17 branded cases: Darke's
+discussion (p. 372, read on the rendered page) states plainly that in all cases the drug had been smoked, with no
+evidence of liquid or powder forms; the answer now gives both, with the new anchor 52 behind it. (2) The instruction to
+write "jumping from a building" rather than "a fall": the corrected anchor is right about the paper, but the answer
+carries no method of self-harm, as the task requires, and says only that some deaths were attributed indirectly, among
+them injuries including self-injury. Anchor 48 is left in place (nothing may be deleted); anchor 51 supersedes it and
+the editor may drop it.
+
+**Checks:** patch dry-run clean, applied; `v65_anchorcheck.py --all` on the claim file and patch b: 12 anchors, 0 to
+fix; all four cards pass `check_card.py`; the new claim is valid against the schema.
