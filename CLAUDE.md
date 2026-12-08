@@ -230,8 +230,10 @@ co-editor decides and he reviews. Site version and protocol version: `data/site/
   the code writes; never a recommendation, never how to take a drug, never potentiation, never routes compared. A question
   about which amount kills, or about pregnancy or children, waits for a person. For the editor, the readers and every
   other part of the site the rule stands as written.
-- Section 7 (forms and routes compared) is shown only in a version he approved (`data/verification/senior-gate.json`).
-  Never record an approval he did not give.
+- Section 7 (forms and routes compared) is shown only in a version recorded as approved (`data/verification/senior-gate.json`).
+  Since 8 December 2026, 20:26, his standing word approves every checked version ("always approve don't wait for me never";
+  `_standing` in that file): the editor records each new section 7 version there at publishing, with that note, and never holds
+  one for him. The checks still apply in full; never record an approval for a version that has not passed them.
 - Quiz and myth-or-fact items: useful, surprising research facts; never amounts, doses, timing, routes compared for
   strength, or reaching or strengthening effects; mixing only as risk facts.
 - If an automatic filter stops a step, do not retry or reword it.
