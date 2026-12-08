@@ -14,3 +14,11 @@ Hall & Lynskey 2020 and Assanangkornchai et al. 2023, both narrative reviews: se
 - Thailand named in the introduction only, no data; said so.
 
 No patches (patch file `[]`). No automatic filter stopped anything.
+
+## Fix pass (checker 1075)
+Applied: "judged responsible", never "caused", through `cl_can_driving_crash_risk` statement, plain, reasoning, short line and card 2; the 5.65–7.10 / 0.90–1.23 ranges worded as printed (no from–to reading, editors' change figures removed) in `cl_can_legal_more_use` plain and magnitude; the limits sentence now names each review's own words on the short time.
+
+### Restored
+- `cl_can_legal_more_use`, new anchor hall_2020 p. 182 (Health effects ..., 1st paragraph): "about five years ago" in Washington State and Colorado, "probably too short a period to judge the full effects". The checker cut it as not in the packet, but the page carries it; the limits sentence uses it.
+
+No disagreements.
