@@ -1,6 +1,6 @@
 # Writer 1052, batch h09: report
 
-**cl_amph_adhd_heart (new, 14 anchors).** Cooper 2011 (US cohort, 1.2 million aged 2 to 24): serious events rare (3.1 per 100,000 person-years), current use HR 0.75 (0.31–1.85), doubling not ruled out. Zhang 2024 (Swedish nested case-control, people with ADHD): odds of a cardiovascular diagnosis rise with cumulative use over 3 years then level (1.27 for 3–5 years, 1.23 over 5), driven by hypertension and arterial disease; no significant rise for ischaemic heart disease, stroke, arrhythmia. The two agree on heart attack and stroke. Dose analysis left out (amounts).
+**cl_amph_adhd_heart (new, 14 anchors).** Cooper 2011 (US cohort, 1.2 million aged 2 to 24): serious events rare (3.1 per 100,000 person-years), current use HR 0.75 (0.31–1.85), doubling not ruled out. Zhang 2024 (Swedish nested case-control, people with ADHD): odds of a cardiovascular diagnosis rise with cumulative use over 3 years then level (1.27 for 3–5 years, 1.23 over 5), driven by hypertension and arterial disease; no significant rise for ischaemic heart disease, stroke, arrhythmia. Dose analysis left out (amounts).
 
 **cl_meth_psychosis_association (patch, minor, 6 anchors).** Nie 2019: 352 of 495 detained people (71.1%) reported a symptom on a broad definition (a score of 4 on any of 18 BPRS items); recalled patterns; more heavy-use periods went with lower odds, against the frequency evidence. No comparison with people who do not use; rating unchanged.
 
