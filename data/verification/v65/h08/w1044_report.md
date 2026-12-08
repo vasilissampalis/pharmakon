@@ -13,3 +13,8 @@
 - Soneji and Waziry are online-first PDFs, cited by PDF page.
 
 Papers adding nothing: none. No retraction or correction notice seen.
+
+## Fix pass (checker 1046), 8 December 2026
+All corrections followed through; statement, plain, grade and lines needed no further change. Restored, for a whole-page re-check (both anchors new, ai-located):
+- cl_nic_vaping_gateway, soneji_2017 PDF p. 8, Strengths and Limitations: loss to follow-up above 20% in 6 studies, e-cigarette type unknown, all US, no follow-up to regular smoking.
+- cl_nic_shisha, akl_2010 p. 851, Discussion 3rd paragraph (left column): only one study used a standardized exposure measurement tool.
