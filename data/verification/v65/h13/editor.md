@@ -12,3 +12,7 @@
   nuisance 2.5 (-30.1 to 50.3); Table 3 (PDF p. 7) -21.4, -11.1, -70.2, -74.5 (-87.0 to -50.0), -59.7, -15.9 (-25.1 to -5.6), -33.4 (-53.0 to -5.5), -16.6;
   index felonies 6.7 to 8.1 and 4.4 to 5.2 (PDF p. 4). The writer's note stands: the Discussion's "decreases in crime reports" are 911 calls in the wider
   areas, not recorded crime; the answer says so by its figures.
+- cl_gen_dare (Ennett 1994 patch): Figure 1 (p. 1397, page picture) knowledge .42, social skills .19, police .13, attitudes .11, self-esteem .06, drug use .06
+  with an interval through zero; alcohol .06 (.00 to .12), tobacco .08 (.02 to .14), marijuana -.01 (-.09 to .07) (text, p. 1397); Figure 2 (p. 1398, page
+  picture) non-interactive / interactive: knowledge 0.16 / 0.53, attitudes 0.06 / 0.33, social skills 0.08 / 0.76 (.75 in the text), drug use 0.08 / 0.18:
+  all stand.
