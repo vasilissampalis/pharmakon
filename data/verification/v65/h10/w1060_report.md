@@ -6,7 +6,7 @@ stands beside the NSDUH analyses, not pooled: lifetime use 9.32%; every disorder
 after it, nothing for depressive, manic, anxiety or eating disorders or PTSD, but personality disorders 2.10
 (1.81–2.44), other substance use disorders and a past suicide attempt 1.49 (1.21–1.85). Disagreement: the abstract
 lists PTSD 1.86 under hallucinogen *use*; Table 5 (PDF p. 36) gives it for use *disorder* (0.92, 0.74–1.15 for use).
-The table wins. Psychosis was not measured; the abstract's survey dates differ from the Methods'.
+The table wins. Psychosis was not measured.
 
 **Myth 2.** Patch to `cl_lsd_stays_in_body` (0.1.4, minor), four anchors from Dolder et al. (2017): 24 adults at 100 µg
 and the same 16 at 200 µg remeasured; modelled peaks 1.3 and 3.1 ng/mL at 1.4 and 1.5 h, half-life 2.6 h at both,
