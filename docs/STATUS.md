@@ -13,7 +13,7 @@ page states the same in public terms. The project's history is in the GitHub rep
   and their outcomes (Levengood 2021); drug harm rankings (Bonomo 2019, with its corrigendum); naloxone and risk-taking, and naloxone programmes
   (Seal 2005). Five are section 7 versions, recorded under his standing approval. Writers 1098-1100 (Opus 5.5), checkers 1101-1104 (Sonnet), the
   editor's sample of 2 (every figure stands). Page numbering mended: murray_2009 (no cover page), levengood_2021 (the in-press PDF, pp. 1-12).
-  Deploy of commit ae554fa: validator 0 hard, 296 worker checks, smoke. About 2.5 million agent tokens for 10 revised answers. Next (h15): a new
+  Deploy of commit ae554fa: validator 0 hard, 296 worker checks, smoke. About 2.26 million agent tokens for 10 revised answers. Next (h15): a new
   round of myth papers.
 - **8 December 2026, 20:46 to about 23:00 (Athens), published: site 2.36.31, lean-pipeline batch h12 (the rest of the myth list,
   batch 12; ranks 394-422: cannabis, synthetic cannabinoids, fentanyl, prescription opioids, methadone and buprenorphine, kratom), 6 new
