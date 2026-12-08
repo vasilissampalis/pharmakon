@@ -14,3 +14,9 @@
 
 ## Rest
 Every paper carried anchors; four slim cards written (none existed). 28 anchors, 0 to fix; schema valid; dry-run clean; no filter stopped a step; no retraction notice. Editor: cl_mdma_hyponatremia is not on the myths page today and its lines carry m-stimulants — drop that key to keep it off.
+
+## Fix pass after checker 1057 (2026-12-08)
+Corrections followed through statement, plain, magnitude, grade, lines, rate and cards: Meredith's authors co-wrote five of the nine studies; the drug-using severity figures are Striley and Cottler's (personal communication), only the treatment-seeker ones the review's; Atila's 3 mmol/L fall is at 180 minutes and the dip below 135 within 360; "fell by itself" and "none as low as the case series" dropped (the trials used 135, the series 130); the plain text no longer says the water-holding hormone itself did not rise, since only copeptin was measured there and Henry 1998 measured vasopressin rising; non-significant results are no longer "the same" or "no change", and the oxytocin null is given its measurement caveat. Two rejected myth-or-fact cards replaced by two the lines carry.
+
+Restored as new anchors, nothing else rests on them: cl_mdma_water[6] atila_2024 PDF pp. 10–11 (text: V2 receptor and two amino acids, dose imbalance, no urinalysis); cl_mdma_empathy new anchors hysek_2012 p. 297 Figure 2 (page rendered as a picture, bar values not in the text layer), hysek_2012 p. 298 Table 1 (text layer, checked against the picture), kuypers_2017 pp. 592–593 (sex, study and dose on implicit empathy), kuypers_2017 p. 594 Table 2 (text layer, checked against the picture). Patch data/claims/_incoming/patch_v65_w1050b.json dry-run clean and applied; 22 anchors re-checked, 0 to fix.
+
