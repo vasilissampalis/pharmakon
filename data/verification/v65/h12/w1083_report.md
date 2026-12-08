@@ -15,3 +15,10 @@
 
 ## Cards
 Slim cards written: sc_bohnert_2011, sc_krebs_2018, sc_busse_2018 (check_card clean). No supplements read (Busse and Krebs eTables).
+
+## Fix pass after checker 1086 (2026-12-08)
+- Applied as given (by the editor in 18a4d90): 7 corrected anchors, the short/how lines of both answers, the rate of the pain answer, two cards; the amount-comparison card rejected.
+- Anchors restored, ai-located, for re-check on whole pages: `cl_opi_long_term_pain_relief`:16 (Krebs PDF pp. 2-3: pharmacist delivery, opioid steps, non-opioid step 1), :17 (Busse PDF p. 3: definition of the minimally important difference), :18 (Busse PDF p. 9: Discussion on anticonvulsants and the 1-to-6-month restriction).
+- Text changes: `cl_opi_prescribed_overdose` statement adds the authors' note that misclassified suicides are uncommon; its plain line no longer says "accidental" (undetermined intent included). New card in place of the rejected one: close to half the deaths came with no current prescription (43.5%, PDF p. 4; possible reasons, PDF p. 6), no amounts.
+- Not restored: the Krebs Table 1 note (36 women per group against the text's 32); the answer does not need it. It stays in the card's reporting_issues.
+- Disagreements: none.
