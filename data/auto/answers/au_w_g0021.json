@@ -15,38 +15,42 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-01",
+  "on": "2026-12-08",
   "models": {
    "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
    "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "checker": "groq:openai/gpt-oss-120b",
+   "checker": "@cf/openai/gpt-oss-120b",
    "planner": "groq:openai/gpt-oss-120b",
    "team": "team B",
    "reader_2": "groq:openai/gpt-oss-20b",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "46546131251",
+  "run": "47969187839",
   "read_by": {
-   "llama-4-scout-17b-16e-instruct": 5,
-   "gpt-oss-20b": 1
+   "gemini-3.5-flash-lite": 3,
+   "llama-4-scout-17b-16e-instruct": 2
   },
-  "read_seconds": 59,
+  "read_seconds": 100,
   "from": {
    "papers": 2,
-   "summaries": 2,
-   "official": 2
+   "summaries": 0,
+   "official": 1
   },
-  "neurons": 785.3,
-  "seconds": 81
+  "neurons": 1162.8,
+  "seconds": 184
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 2: a second reader did not accept but (The passage limits the claim to zolpidem used as recommended (10 mg/day for <1 month) or longer; the sentence omits this condition, making a broader statement.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "about overdose or an emergency: written, but it does not meet the stricter bar for such an answer (no further reader read it): no answer yet",
  "gates": {
-  "read": "12 findings kept from 6 sources (2 papers read in full, 2 official pages, 2 papers read in summary); 6 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 2 official page(s), 2 paper(s) read in summary only",
-  "rules": "broken at try 3: how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how1: it repeats 12 words of the short answer (“stopping zolpidem suddenly can cause withdrawal symptoms like feeling”): each line of How adds something the short answer does not already say; how2: an amount of a drug (“300 mg”)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.72, but 0.96, how1 0.82, how2 0.98",
-  "check": "not accepted at try 2: a second reader did not accept but (The passage limits the claim to zolpidem used as recommended (10 mg/day for <1 month) or longer; the sentence omits this condition, making a broader statement.). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
+  "time": "3 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
+  "read": "10 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 1 case report(s) (which do not count), 1 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.11, but 0.62, how2 0.72, how3 0.98",
+  "check": "every sentence kept was accepted by the second reader (@cf/openai/gpt-oss-120b); it also found that the short answer answers the question and that the But is about that answer",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out)",
+  "but": "the writer's But was not accepted (The passages note that delirium reports are relatively rare, but they do not state that the frequency may be underreported.): the code wrote the But itself, from what this answer rests on",
+  "checked": "set beside the checked claims of the same page: nothing against them",
+  "stakes": "about overdose or an emergency: the stricter bar for such an answer: NOT met: no further reader read it"
  },
  "sources": [
   {
@@ -87,10 +91,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-01",
+     "verified_on": "2026-12-08",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-01"
+      "checked_on": "2026-12-08"
      }
     },
     "volume": "22",
@@ -110,33 +114,33 @@
     "This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors."
    ],
    "design": {
-    "passage": 2,
+    "passage": 1,
     "where": "Abstract",
-    "quote": "Analyzing the adverse drug reactions databases of each Z-drug, descriptive analyses have been performed on cases and proportional reporting ratios (PRRs) computed.",
-    "text": "analysis of adverse drug reactions"
+    "quote": "We aimed here at assessing these issues analyzing datasets of adverse drug reactions provided by the European Medicines Agency through the EudraVigilance system.",
+    "text": "an analysis of adverse drug reactions databases from the European Medicines Agency through the EudraVigilance system regarding zaleplon, zolpidem, and zopiclone"
    },
    "findings": [
     {
-     "passage": 16,
-     "where": "Results › Zolpidem ADRs",
-     "quote": "suicidal behavior-related ADRs was reported for zolpidem, including “intentional self-injury” (102/23 420: 0.5%), “suicidal behavior” (44/23 420: 0.2%), and “suicide attempt” (3101/23 420: 13.2%).",
-     "text": "People who use zolpidem may experience suicidal behavior, including intentional self-injury, suicidal behavior, and suicide attempts.",
+     "passage": 18,
+     "where": "Results › Analysis of the PRR Values",
+     "quote": "compared with zopiclone, zolpidem was more involved in both misuse/abuse and withdrawal issues",
+     "text": "Compared with zopiclone, zolpidem was more involved in both misuse/abuse and withdrawal issues.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 17,
-     "where": "Results › Zopiclone ADRs",
-     "quote": "suicidal behavior-related ADRs was reported, including “intentional self-injury” (111/9283:1.2%), “suicidal behavior” (43/9283: 0.5%), and “suicide attempt” (2526/9283: 27.2%).",
-     "text": "People who use zopiclone may experience suicidal behavior, including intentional self-injury, suicidal behavior, and suicide attempts.",
+     "passage": 20,
+     "where": "Discussion",
+     "quote": "the first group may include patients with psychiatric comorbidities, who were originally started with these molecules for insomnia but who developed tolerance and withdrawal phenomena, therefore requiring increasing dosages overtime",
+     "text": "One subset of individuals experiencing tolerance and withdrawal phenomena may include patients with psychiatric comorbidities originally started with these molecules for insomnia.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 17,
-     "where": "Results › Zopiclone ADRs",
-     "quote": "a range of recreational drugs was identified (e.g., cannabis in 12 cases, cocaine in 6 cases, methamphetamines in 1 case)",
-     "text": "People who use zopiclone may use other recreational drugs, such as cannabis, cocaine, and methamphetamines.",
+     "passage": 19,
+     "where": "Discussion",
+     "quote": "The analyses of the EV databases confirmed the diversion potential and the possibility of abuse, misuse, dependence, and withdrawal issues related to all Z-drugs (zaleplon, zopiclone, and zolpidem)",
+     "text": "Analyses confirmed the possibility of withdrawal issues related to all Z-drugs including zaleplon, zopiclone, and zolpidem.",
      "id": "F3",
      "second_hand": ""
     }
@@ -145,8 +149,8 @@
     {
      "passage": 19,
      "where": "Discussion",
-     "quote": "data may represent only a gross underestimate of the Z-drug misuse issues’ real prevalence.",
-     "text": "The data may not accurately represent the true prevalence of Z-drug misuse issues.",
+     "quote": "Indeed, current data may represent only a gross underestimate of the Z-drug misuse issues’ real prevalence.",
+     "text": "Current data may represent only a gross underestimate of the real prevalence of Z-drug misuse issues.",
      "id": "L1",
      "second_hand": ""
     }
@@ -156,101 +160,88 @@
   {
    "read": "full",
    "ref": {
-    "id": "pollmann_2015",
+    "id": "awasthi_2023",
     "type": "article-journal",
-    "title": "Deprescribing benzodiazepines and z-drugs in community-dwelling adults: A scoping review",
+    "title": "Abrupt withdrawal from chronic high-dose zolpidem use: A case report of resulting delirium",
     "author": [
      {
-      "family": "Pollmann",
-      "given": "André S."
+      "family": "Awasthi",
+      "given": "Harshal"
      },
      {
-      "family": "Murphy",
-      "given": "Andrea L."
-     },
-     {
-      "family": "Bergman",
-      "given": "Joel C."
-     },
-     {
-      "family": "Gardner",
-      "given": "David M."
+      "family": "Vohra",
+      "given": "Abhimanyu"
      }
     ],
-    "container-title": "BMC Pharmacology and Toxicology",
+    "container-title": "Cureus",
     "issued": {
      "date-parts": [
       [
-       2015
+       2023
       ]
      ]
     },
-    "DOI": "10.1186/s40360-015-0019-8",
+    "DOI": "10.7759/cureus.49025",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-01",
+     "verified_on": "2026-12-08",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-01"
+      "checked_on": "2026-12-08"
      }
     },
-    "volume": "16",
-    "issue": "1",
-    "number": "19",
-    "PMCID": "PMC4491204"
+    "PMCID": "PMC10658757"
    },
-   "doi": "10.1186/s40360-015-0019-8",
-   "pmcid": "PMC4491204",
-   "title": "Deprescribing benzodiazepines and Z-drugs in community-dwelling adults: a scoping review",
-   "year": 2015,
-   "journal": "BMC pharmacology & toxicology",
-   "kind": "other",
+   "doi": "10.7759/cureus.49025",
+   "pmcid": "PMC10658757",
+   "title": "Abrupt Withdrawal From Chronic High-Dose Zolpidem Use: A Case Report of Resulting Delirium",
+   "year": 2023,
+   "journal": "Cureus",
+   "kind": "case",
    "people": true,
-   "near": 0.714,
-   "money": [
-    "Melissa Helwig, Information Services Librarian, W.K. Kellogg Health Sciences Library, Dalhousie University, assisted with the literature search strategy. Chad Purcell, Luiza Radu, Scott Haslam, Melanie McIvor, and Heather Phelan, from the College of Pharmacy, Dalhousie University assisted with the parts of the research process. The Drug Evaluation Alliance of Nova Scotia (DEANS) provided funding support for this publication through Dr. Andrea Murphy. The views represented in this publication are those of the authors and not the funder."
-   ],
+   "near": 0.738,
+   "money": [],
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "We conducted a scoping review to map and characterize the literature and determine opportunities for future research regarding deprescribing strategies for long-term benzodiazepine and Z-drug (zopiclone, zolpidem, and zaleplon) use in community-dwelling adults.",
-    "text": "scoping review of deprescribing strategies for benzodiazepines and Z-drugs"
+    "quote": "We report the case of a male in his twenties who was prescribed 10 mg of zolpidem daily for sleep disturbances.",
+    "text": "case report"
    },
    "findings": [
     {
-     "passage": 24,
-     "where": "Results › Deprescribing strategies › Gradual dose reduction",
-     "quote": "The time frame over which GDR was conducted ranged from one to more than 16 weeks with the most common (n = 11) being four weeks (median 6 weeks, interquartile range 4–8 weeks).",
-     "text": "The time frame for gradual dose reduction of benzodiazepines and Z-drugs ranged from one to more than 16 weeks.",
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "One day after his medication supply was depleted, he presented to the emergency department with symptoms indicative of acute delirium.",
+     "text": "Withdrawal from zolpidem can cause acute delirium.",
      "id": "F4",
      "second_hand": ""
     },
     {
-     "passage": 32,
+     "passage": 15,
      "where": "Discussion",
-     "quote": "Furthermore, with rising use of Z-drugs and other psychotropics for insomnia (e.g., quetiapine) we need to understand whether strategies that work for benzodiazepines are in fact those that work for discontinuing other types of hypnotics.",
-     "text": "It is unclear if strategies for discontinuing benzodiazepines work for discontinuing Z-drugs.",
+     "quote": "Numerous studies underscore the manifestation of severe withdrawal symptoms including seizures after abrupt zolpidem cessation.",
+     "text": "Abrupt zolpidem cessation can cause severe withdrawal symptoms, including seizures.",
      "id": "F5",
      "second_hand": ""
     },
     {
-     "passage": 36,
+     "passage": 19,
      "where": "Conclusions",
-     "quote": "Long-term and inappropriate use of benzodiazepines and Z-drugs remains a problem in community dwelling adults.",
-     "text": "Long-term and inappropriate use of benzodiazepines and Z-drugs remains a problem.",
+     "quote": "Abrupt cessation of zolpidem, particularly at higher doses, demands vigilance for potential withdrawal symptoms, similar to those observed with the discontinuation of benzodiazepines.",
+     "text": "Higher doses of zolpidem may have more severe withdrawal symptoms.",
      "id": "F6",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 36,
-     "where": "Conclusions",
-     "quote": "More research regarding the impact of deprescribing strategies on patient-centered outcomes in real-word settings is required.",
-     "text": "More research is needed on the impact of deprescribing strategies on patient-centered outcomes.",
+     "passage": 16,
+     "where": "Discussion",
+     "quote": "While documented instances of delirium resulting from zolpidem withdrawal exist, they are relatively rare in the literature.",
+     "text": "The frequency of delirium due to zolpidem withdrawal may be underreported.",
      "id": "L2",
      "second_hand": ""
     }
@@ -283,14 +274,14 @@
       [
        2026,
        12,
-       1
+       8
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-01"
+     "verified_on": "2026-12-08"
     }
    },
    "title": "Zolpidem",
@@ -309,234 +300,169 @@
     {
      "passage": 6,
      "where": "How to take zolpidem / How to stop taking zolpidem",
-     "quote": "Do not stop taking zolpidem suddenly. It can sometimes cause withdrawal symptoms such as feeling agitated or anxious.",
-     "text": "Stopping zolpidem suddenly can cause withdrawal symptoms such as feeling agitated or anxious.",
+     "quote": "It can sometimes cause withdrawal symptoms such as feeling agitated or anxious.",
+     "text": "Withdrawal from zolpidem can sometimes cause symptoms such as feeling agitated or anxious.",
      "id": "F7",
      "second_hand": ""
     }
    ],
    "limits": [],
    "tag": "C"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "govuk_10-pharmacological-interventions",
-    "type": "webpage",
-    "title": "10. Pharmacological interventions",
-    "author": [
-     {
-      "literal": "Department of Health and Social Care"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      [
-       2023,
-       3
-      ]
-     ]
-    },
-    "URL": "https://www.gov.uk/guidance/clinical-guidelines-for-alcohol-treatment/10-pharmacological-interventions",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       12,
-       1
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-01"
-    },
-    "publisher": "GOV.UK"
-   },
-   "title": "10. Pharmacological interventions",
-   "year": 2023,
-   "kind": "official",
-   "people": true,
-   "near": 0.637,
-   "name": "UK Government",
-   "short": "Department of Health and Social Care",
-   "tier": 1,
-   "address": "https://www.gov.uk/guidance/clinical-guidelines-for-alcohol-treatment/10-pharmacological-interventions",
-   "money": [],
-   "label": false,
-   "design": null,
-   "findings": [
-    {
-     "passage": 78,
-     "where": "10.5 Pharmacological interventions for preventing relapse and promoting abstinence / 10.5.5 Drugs that should not be used for relapse prevention / Benzodiazepines and z-drugs",
-     "quote": "You should not start prescribing benzodiazepines or z-drugs (sleeping tablets with effects similar to benzodiazepines, such as zopiclone or zolpidem) or continue them after managing withdrawal, with the goal of relapse prevention or promoting abstinence from alcohol.",
-     "text": "Benzodiazepines or z-drugs, such as zopiclone or zolpidem, should not be prescribed for relapse prevention or promoting abstinence from alcohol.",
-     "id": "F8",
-     "second_hand": ""
-    },
-    {
-     "passage": 92,
-     "where": "10.6 Pharmacological interventions for specific groups of people / 10.6.1 Pharmacological treatments for people using alcohol and other drugs or medications / Co-occurring alcohol and benzodiazepine dependence",
-     "quote": "Concurrent use of a prescribed benzodiazepine or z-drug (such as zopiclone or zolpidem) is common in patients with alcohol dependence.",
-     "text": "Concurrent use of a prescribed benzodiazepine or z-drug, such as zopiclone or zolpidem, is common in patients with alcohol dependence.",
-     "id": "F9",
-     "second_hand": ""
-    },
-    {
-     "passage": 93,
-     "where": "10.6 Pharmacological interventions for specific groups of people / 10.6.1 Pharmacological treatments for people using alcohol and other drugs or medications / Co-occurring alcohol and benzodiazepine dependence",
-     "quote": "Concurrent withdrawal from alcohol and benzodiazepines will take longer than withdrawal from alcohol alone, so you should plan inpatient admissions for 2 to 3 weeks or longer, depending on the severity of co-occurring benzodiazepine dependence.",
-     "text": "Concurrent withdrawal from alcohol and benzodiazepines will take longer than withdrawal from alcohol alone, for 2 to 3 weeks or longer.",
-     "id": "F10",
-     "second_hand": ""
-    }
-   ],
-   "limits": [
-    {
-     "passage": 92,
-     "where": "10.6 Pharmacological interventions for specific groups of people / 10.6.1 Pharmacological treatments for people using alcohol and other drugs or medications / Co-occurring alcohol and benzodiazepine dependence",
-     "quote": "If you need to plan concurrent withdrawal from both alcohol and benzodiazepines, you should consider managing the person in an inpatient setting.",
-     "text": "Managing withdrawal from both alcohol and benzodiazepines in an outpatient setting may not be suitable.",
-     "id": "L3",
-     "second_hand": ""
-    }
-   ],
-   "tag": "D"
-  },
-  {
-   "read": "summary",
-   "ref": {
-    "id": "barbosaeyler_2023",
-    "type": "article-journal",
-    "title": "Zolpidem dependence and withdrawal. a case report of generalized seizures",
-    "author": [
-     {
-      "family": "Barbosa Eyler",
-      "given": "Gonzalo Emmanuel"
-     },
-     {
-      "family": "Utria Castro",
-      "given": "Jhoan Vidal"
-     }
-    ],
-    "container-title": "Revista Colombiana de Psiquiatría (English ed.)",
-    "issued": {
-     "date-parts": [
-      [
-       2023
-      ]
-     ]
-    },
-    "DOI": "10.1016/j.rcpeng.2021.06.013",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-01",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-12-01"
-     }
-    },
-    "volume": "52",
-    "issue": "3",
-    "page": "265-267"
-   },
-   "doi": "10.1016/j.rcpeng.2021.06.013",
-   "title": "Zolpidem dependence and withdrawal. A case report of generalized seizures",
-   "year": 2023,
-   "journal": "Revista Colombiana de psiquiatria",
-   "kind": "review",
-   "people": true,
-   "near": 0.744,
-   "money": [],
-   "design": {
-    "passage": 1,
-    "where": "Summary",
-    "quote": "A report of a case of generalized tonic-clonic seizures due to withdrawal at a dose of 300 mg per day of zolpidem is presented",
-    "text": "case report"
-   },
-   "findings": [
-    {
-     "passage": 1,
-     "where": "Summary",
-     "quote": "there are significant reports of cases of dependence and withdrawal from zolpidem",
-     "text": "there are significant reports of cases of dependence and withdrawal from zolpidem",
-     "id": "F11",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "E"
-  },
-  {
-   "read": "summary",
-   "ref": {
-    "id": "holm_2000",
-    "type": "article-journal",
-    "title": "Zolpidem: An update of its pharmacology, therapeutic efficacy and tolerability in the treatment of insomnia",
-    "author": [
-     {
-      "family": "Holm",
-      "given": "Kristin J."
-     },
-     {
-      "family": "Goa",
-      "given": "Karen L."
-     }
-    ],
-    "container-title": "Drugs",
-    "issued": {
-     "date-parts": [
-      [
-       2000
-      ]
-     ]
-    },
-    "DOI": "10.2165/00003495-200059040-00014",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-01",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-12-01"
-     }
-    },
-    "volume": "59",
-    "issue": "4",
-    "page": "865-889"
-   },
-   "doi": "10.2165/00003495-200059040-00014",
-   "title": "Zolpidem: an update of its pharmacology, therapeutic efficacy and tolerability in the treatment of insomnia",
-   "year": 2000,
-   "journal": "Drugs",
-   "kind": "review",
-   "people": true,
-   "near": 0.7,
-   "money": [],
-   "design": null,
-   "findings": [
-    {
-     "passage": 1,
-     "where": "Summary",
-     "quote": "little evidence of tolerance to the hypnotic effects of zolpidem, or rebound insomnia or withdrawal symptoms after discontinuation of the drug",
-     "text": "There is little evidence that discontinuing zolpidem causes withdrawal symptoms.",
-     "id": "F12",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "F"
   }
  ],
- "parts": [],
+ "parts": [
+  {
+   "part": "short",
+   "text": "Withdrawal from zolpidem can cause acute delirium, seizures, and symptoms like feeling agitated or anxious. Zolpidem has more withdrawal issues than zopiclone.",
+   "uses": [
+    "F5",
+    "F4",
+    "F7",
+    "F1"
+   ],
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "awasthi_2023",
+     "where": "Discussion",
+     "quote": "Numerous studies underscore the manifestation of severe withdrawal symptoms including seizures after abrupt zolpidem cessation.",
+     "sha": "b2c14c464bc76646"
+    },
+    {
+     "label": "F4",
+     "ref": "awasthi_2023",
+     "where": "Abstract",
+     "quote": "One day after his medication supply was depleted, he presented to the emergency department with symptoms indicative of acute delirium.",
+     "sha": "f15820c06b4c0586"
+    },
+    {
+     "label": "F7",
+     "ref": "nhs_zolpidem",
+     "where": "How to take zolpidem / How to stop taking zolpidem",
+     "quote": "It can sometimes cause withdrawal symptoms such as feeling agitated or anxious.",
+     "sha": "c65eaeff02324ce2"
+    },
+    {
+     "label": "F1",
+     "ref": "schifano_2019",
+     "where": "Results › Analysis of the PRR Values",
+     "quote": "compared with zopiclone, zolpidem was more involved in both misuse/abuse and withdrawal issues",
+     "sha": "294b1647ed46cb04"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "This rests on 1 case report, 1 other paper and 1 official page.",
+   "uses": [
+    "DA",
+    "DB",
+    "F7"
+   ],
+   "fixed": true,
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "schifano_2019",
+     "where": "Abstract",
+     "quote": "We aimed here at assessing these issues analyzing datasets of adverse drug reactions provided by the European Medicines Agency through the EudraVigilance system.",
+     "sha": "57d4941b79ab88c2"
+    },
+    {
+     "label": "DB",
+     "ref": "awasthi_2023",
+     "where": "Abstract",
+     "quote": "We report the case of a male in his twenties who was prescribed 10 mg of zolpidem daily for sleep disturbances.",
+     "sha": "f15820c06b4c0586"
+    },
+    {
+     "label": "F7",
+     "ref": "nhs_zolpidem",
+     "where": "How to take zolpidem / How to stop taking zolpidem",
+     "quote": "It can sometimes cause withdrawal symptoms such as feeling agitated or anxious.",
+     "sha": "c65eaeff02324ce2"
+    }
+   ]
+  },
+  {
+   "part": "how2",
+   "text": "Analyses of adverse drug reactions confirmed the possibility of withdrawal issues related to zolpidem and zopiclone.",
+   "uses": [
+    "DA",
+    "F1",
+    "F3"
+   ],
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "schifano_2019",
+     "where": "Abstract",
+     "quote": "We aimed here at assessing these issues analyzing datasets of adverse drug reactions provided by the European Medicines Agency through the EudraVigilance system.",
+     "sha": "57d4941b79ab88c2"
+    },
+    {
+     "label": "F1",
+     "ref": "schifano_2019",
+     "where": "Results › Analysis of the PRR Values",
+     "quote": "compared with zopiclone, zolpidem was more involved in both misuse/abuse and withdrawal issues",
+     "sha": "294b1647ed46cb04"
+    },
+    {
+     "label": "F3",
+     "ref": "schifano_2019",
+     "where": "Discussion",
+     "quote": "The analyses of the EV databases confirmed the diversion potential and the possibility of abuse, misuse, dependence, and withdrawal issues related to all Z-drugs (zaleplon, zopiclone, and zolpidem)",
+     "sha": "b9860dd4d9cecf09"
+    }
+   ],
+   "quote": "We aimed here at assessing these issues analyzing datasets of adverse drug reactions provided",
+   "quote_ref": "schifano_2019"
+  },
+  {
+   "part": "how3",
+   "text": "Abrupt zolpidem cessation can cause severe withdrawal symptoms, including seizures, particularly at higher doses.",
+   "uses": [
+    "DB",
+    "F4",
+    "F5",
+    "F6"
+   ],
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "awasthi_2023",
+     "where": "Abstract",
+     "quote": "We report the case of a male in his twenties who was prescribed 10 mg of zolpidem daily for sleep disturbances.",
+     "sha": "f15820c06b4c0586"
+    },
+    {
+     "label": "F4",
+     "ref": "awasthi_2023",
+     "where": "Abstract",
+     "quote": "One day after his medication supply was depleted, he presented to the emergency department with symptoms indicative of acute delirium.",
+     "sha": "f15820c06b4c0586"
+    },
+    {
+     "label": "F5",
+     "ref": "awasthi_2023",
+     "where": "Discussion",
+     "quote": "Numerous studies underscore the manifestation of severe withdrawal symptoms including seizures after abrupt zolpidem cessation.",
+     "sha": "b2c14c464bc76646"
+    },
+    {
+     "label": "F6",
+     "ref": "awasthi_2023",
+     "where": "Conclusions",
+     "quote": "Abrupt cessation of zolpidem, particularly at higher doses, demands vigilance for potential withdrawal symptoms, similar to those observed with the discontinuation of benzodiazepines.",
+     "sha": "e67fc2cb3385671a"
+    }
+   ],
+   "quote": "Numerous studies underscore the manifestation of severe withdrawal symptoms including seizures after abrupt zolpidem cessation",
+   "quote_ref": "awasthi_2023"
+  }
+ ],
  "complete": false,
- "missing": "other symptoms",
+ "missing": "a paper that stands nearer the question could not be read",
  "wanted": [
   {
    "doi": "10.1016/j.rcpeng.2021.06.013",
@@ -569,6 +495,14 @@
    "why": "no source that can be read gave a finding for this question (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-01",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept but (The passage limits the claim to zolpidem used as recommended (10 mg/day for <1 month) or longer; the sentence omits this condition, making a broader statement.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -581,8 +515,8 @@
    "thrown": [
     {
      "kind": "finding",
-     "text": "People who use zolpidem may use other recreational drugs, such as alcohol, cocaine, amphetamines, and cannabis.",
-     "quote": "A range of recreational drugs was identified, specifically alcohol (174 cases), cocaine (30 cases), amphetamines (21 cases), and cannabis (13 cases).",
+     "text": "Compared with zaleplon, zopiclone and zolpidem presented higher dependence and withdrawal, but slightly lower misuse/abuse and withdrawal, proportional reporting ratio values.",
+     "quote": "Compared with zaleplon, zopiclone and zolpidem presented higher dependence and withdrawal, but slightly lower misuse/abuse and withdrawal, PRR values.",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
@@ -592,13 +526,21 @@
    "read": "full",
    "kind": "other",
    "at": "10.1186/s40360-015-0019-8",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Abrupt Withdrawal From Chronic High-Dose Zolpidem Use: A Case Report of Resulting Delirium",
+   "read": "full",
+   "kind": "case",
+   "at": "10.7759/cureus.49025",
    "kept": 3,
    "thrown": [
     {
-     "kind": "finding",
-     "text": "Details of the taper regimen were not reported in 20 studies.",
-     "quote": "Twenty studies employing GDR did not report the time frame of their taper regimen.",
-     "why": "a number of the sentence is not in its quote"
+     "kind": "limit",
+     "text": "The patient's long-term outcome is not fully known due to lack of further evaluations.",
+     "quote": "During the four-week outpatient clinic follow-up, the patient reported abstinence from zolpidem and exhibited a normal mental status. While he continued experiencing intermittent sleep disturbances, h",
+     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   },
@@ -608,20 +550,7 @@
    "kind": "official",
    "at": "https://www.nhs.uk/medicines/zolpidem/",
    "kept": 1,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "The page does not provide information on the specifics of the withdrawal symptoms or the duration of the withdrawal process.",
-     "quote": "Your doctor will gradually reduce your dose so that you can stop taking it safely.",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "The page does not provide information on the likelihood or severity of addiction to zolpidem.",
-     "quote": "It's possible to become addicted to zolpidem.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "10. Pharmacological interventions",
@@ -629,137 +558,229 @@
    "kind": "official",
    "at": "https://www.gov.uk/guidance/clinical-guidelines-for-alcohol-treatment/10-pharmacological-interventions",
    "kept": 3,
-   "thrown": []
-  },
-  {
-   "title": "Zolpidem dependence and withdrawal. A case report of generalized seizures",
-   "read": "summary",
-   "kind": "review",
-   "at": "10.1016/j.rcpeng.2021.06.013",
-   "kept": 1,
    "thrown": [
     {
-     "kind": "finding",
-     "text": "a case of generalized tonic-clonic seizures due to withdrawal from 300 mg per day of zolpidem occurred",
-     "quote": "A report of a case of generalized tonic-clonic seizures due to withdrawal at a dose of 300 mg per day of zolpidem is presented",
-     "why": "it holds an amount or a time between uses"
-    }
-   ]
-  },
-  {
-   "title": "Zolpidem: an update of its pharmacology, therapeutic efficacy and tolerability in the treatment of insomnia",
-   "read": "summary",
-   "kind": "review",
-   "at": "10.2165/00003495-200059040-00014",
-   "kept": 1,
-   "thrown": [
+     "kind": "limit",
+     "text": "The passages do not provide direct information on withdrawal from zolpidem or zopiclone.",
+     "quote": "You should not start prescribing benzodiazepines or z-drugs ... with the goal of relapse prevention or promoting abstinence from alcohol.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
     {
-     "kind": "text",
-     "text": "Review article summarising pharmacology and clinical data on zolpidem",
-     "quote": "Zolpidem is an imidazopyridine agent that is indicated for the short term",
+     "kind": "limit",
+     "text": "Specific guidance for outpatient settings for withdrawal from z-drugs is not provided.",
+     "quote": "If you need to plan concurrent withdrawal from both alcohol and benzodiazepines, you should consider managing the person in an inpatient setting.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
+  },
+  {
+   "title": "",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.1016/j.rcpeng.2021.06.013",
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
+  },
+  {
+   "title": "",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.2165/00003495-200059040-00014",
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
+  },
+  {
+   "title": "",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.1046/j.1360-0443.2003.00491.x",
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   }
  ],
  "plan": {
   "short": [
+   "F5",
+   "F4",
    "F7",
-   "F11"
+   "F1"
   ],
   "direct": "",
   "but": [
-   "F12"
+   "L2"
   ],
   "how": [
    [
     "F7"
    ],
    [
-    "DE",
-    "F11"
+    "DA",
+    "F1",
+    "F3"
+   ],
+   [
+    "DB",
+    "F4",
+    "F5",
+    "F6"
    ]
   ],
-  "unanswered": "other symptoms"
+  "unanswered": "duration of withdrawal symptoms"
+ },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.1101,
+   "but": 0.6194,
+   "how2": 0.7184,
+   "how3": 0.9814
+  },
+  "scores_quotes_alone": {
+   "short": 0.4771,
+   "but": 0.1755,
+   "how2": 0.7068,
+   "how3": 0.9765
+  }
  },
  "tries": [
   {
    "try": 1,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Stopping zolpidem suddenly can cause withdrawal symptoms like feeling agitated or anxious. There are significant reports of dependence and withdrawal from zolpidem.",
+     "text": "Withdrawal from zolpidem or zopiclone can cause symptoms like agitation, anxiety, delirium, and seizures. Zolpidem has more withdrawal issues than zopiclone.",
      "rests_on": [
+      {
+       "label": "F5",
+       "ref": "awasthi_2023",
+       "where": "Discussion",
+       "quote": "Numerous studies underscore the manifestation of severe withdrawal symptoms including seizures after abrupt zolpidem cessation.",
+       "sha": "b2c14c464bc76646"
+      },
+      {
+       "label": "F4",
+       "ref": "awasthi_2023",
+       "where": "Abstract",
+       "quote": "One day after his medication supply was depleted, he presented to the emergency department with symptoms indicative of acute delirium.",
+       "sha": "f15820c06b4c0586"
+      },
       {
        "label": "F7",
        "ref": "nhs_zolpidem",
        "where": "How to take zolpidem / How to stop taking zolpidem",
-       "quote": "Do not stop taking zolpidem suddenly. It can sometimes cause withdrawal symptoms such as feeling agitated or anxious.",
+       "quote": "It can sometimes cause withdrawal symptoms such as feeling agitated or anxious.",
        "sha": "c65eaeff02324ce2"
       },
       {
-       "label": "F11",
-       "ref": "barbosaeyler_2023",
-       "where": "Summary",
-       "quote": "there are significant reports of cases of dependence and withdrawal from zolpidem",
-       "sha": "9bba0998ec6cdf56"
+       "label": "F1",
+       "ref": "schifano_2019",
+       "where": "Results › Analysis of the PRR Values",
+       "quote": "compared with zopiclone, zolpidem was more involved in both misuse/abuse and withdrawal issues",
+       "sha": "294b1647ed46cb04"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not provide evidence that zopiclone withdrawal can cause agitation, anxiety, delirium, or seizures; it only addresses zolpidem. Therefore the claim about zopiclone symptoms is unsupported."
     },
     {
      "part": "but",
-     "text": "Little evidence shows discontinuing zolpidem causes withdrawal symptoms.",
+     "text": "The frequency of delirium due to zolpidem withdrawal may be underreported.",
      "rests_on": [
       {
-       "label": "F12",
-       "ref": "holm_2000",
-       "where": "Summary",
-       "quote": "little evidence of tolerance to the hypnotic effects of zolpidem, or rebound insomnia or withdrawal symptoms after discontinuation of the drug",
-       "sha": "00f8fe1f3b176e65"
+       "label": "L2",
+       "ref": "awasthi_2023",
+       "where": "Discussion",
+       "quote": "While documented instances of delirium resulting from zolpidem withdrawal exist, they are relatively rare in the literature.",
+       "sha": "0d09ca42d7743c5d"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages state delirium cases are rare in the literature but do not say the frequency is underreported; the speculation is not present in the source."
     },
     {
      "part": "how1",
-     "text": "Stopping zolpidem suddenly can cause withdrawal symptoms like feeling agitated or anxious.",
+     "text": "Withdrawal from zolpidem can sometimes cause symptoms such as feeling agitated or anxious.",
      "rests_on": [
       {
        "label": "F7",
        "ref": "nhs_zolpidem",
        "where": "How to take zolpidem / How to stop taking zolpidem",
-       "quote": "Do not stop taking zolpidem suddenly. It can sometimes cause withdrawal symptoms such as feeling agitated or anxious.",
+       "quote": "It can sometimes cause withdrawal symptoms such as feeling agitated or anxious.",
        "sha": "c65eaeff02324ce2"
       }
      ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 12 words of the short answer (“stopping zolpidem suddenly can cause withdrawal symptoms like feeling”): each line of "
+     "ok": true
     },
     {
      "part": "how2",
-     "text": "A case of generalized seizures was reported due to withdrawal from 300 mg per day of zolpidem.",
+     "text": "Analyses of European Medicines Agency databases confirmed the possibility of withdrawal issues related to zolpidem and zopiclone.",
      "rests_on": [
       {
-       "label": "DE",
-       "ref": "barbosaeyler_2023",
-       "where": "Summary",
-       "quote": "A report of a case of generalized tonic-clonic seizures due to withdrawal at a dose of 300 mg per day of zolpidem is presented",
-       "sha": "9bba0998ec6cdf56"
+       "label": "DA",
+       "ref": "schifano_2019",
+       "where": "Abstract",
+       "quote": "We aimed here at assessing these issues analyzing datasets of adverse drug reactions provided by the European Medicines Agency through the EudraVigilance system.",
+       "sha": "57d4941b79ab88c2"
       },
       {
-       "label": "F11",
-       "ref": "barbosaeyler_2023",
-       "where": "Summary",
-       "quote": "there are significant reports of cases of dependence and withdrawal from zolpidem",
-       "sha": "9bba0998ec6cdf56"
+       "label": "F1",
+       "ref": "schifano_2019",
+       "where": "Results › Analysis of the PRR Values",
+       "quote": "compared with zopiclone, zolpidem was more involved in both misuse/abuse and withdrawal issues",
+       "sha": "294b1647ed46cb04"
+      },
+      {
+       "label": "F3",
+       "ref": "schifano_2019",
+       "where": "Discussion",
+       "quote": "The analyses of the EV databases confirmed the diversion potential and the possibility of abuse, misuse, dependence, and withdrawal issues related to all Z-drugs (zaleplon, zopiclone, and zolpidem)",
+       "sha": "b9860dd4d9cecf09"
       }
      ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: an amount of a drug (“300 mg”)"
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Abrupt zolpidem cessation can cause severe withdrawal symptoms, including seizures, particularly at higher doses.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "awasthi_2023",
+       "where": "Abstract",
+       "quote": "We report the case of a male in his twenties who was prescribed 10 mg of zolpidem daily for sleep disturbances.",
+       "sha": "f15820c06b4c0586"
+      },
+      {
+       "label": "F4",
+       "ref": "awasthi_2023",
+       "where": "Abstract",
+       "quote": "One day after his medication supply was depleted, he presented to the emergency department with symptoms indicative of acute delirium.",
+       "sha": "f15820c06b4c0586"
+      },
+      {
+       "label": "F5",
+       "ref": "awasthi_2023",
+       "where": "Discussion",
+       "quote": "Numerous studies underscore the manifestation of severe withdrawal symptoms including seizures after abrupt zolpidem cessation.",
+       "sha": "b2c14c464bc76646"
+      },
+      {
+       "label": "F6",
+       "ref": "awasthi_2023",
+       "where": "Conclusions",
+       "quote": "Abrupt cessation of zolpidem, particularly at higher doses, demands vigilance for potential withdrawal symptoms, similar to those observed with the discontinuation of benzodiazepines.",
+       "sha": "e67fc2cb3385671a"
+      }
+     ],
+     "ok": true
     }
    ]
   },
@@ -769,50 +790,66 @@
    "parts": [
     {
      "part": "short",
-     "text": "Stopping zolpidem suddenly can cause withdrawal symptoms like feeling agitated or anxious. There are significant reports of cases of dependence and withdrawal from zolpidem.",
+     "text": "Withdrawal from zolpidem can cause delirium, seizures, agitation, and anxiety, and is more common than with zopiclone.",
      "rests_on": [
+      {
+       "label": "F5",
+       "ref": "awasthi_2023",
+       "where": "Discussion",
+       "quote": "Numerous studies underscore the manifestation of severe withdrawal symptoms including seizures after abrupt zolpidem cessation.",
+       "sha": "b2c14c464bc76646"
+      },
+      {
+       "label": "F4",
+       "ref": "awasthi_2023",
+       "where": "Abstract",
+       "quote": "One day after his medication supply was depleted, he presented to the emergency department with symptoms indicative of acute delirium.",
+       "sha": "f15820c06b4c0586"
+      },
       {
        "label": "F7",
        "ref": "nhs_zolpidem",
        "where": "How to take zolpidem / How to stop taking zolpidem",
-       "quote": "Do not stop taking zolpidem suddenly. It can sometimes cause withdrawal symptoms such as feeling agitated or anxious.",
+       "quote": "It can sometimes cause withdrawal symptoms such as feeling agitated or anxious.",
        "sha": "c65eaeff02324ce2"
       },
       {
-       "label": "F11",
-       "ref": "barbosaeyler_2023",
-       "where": "Summary",
-       "quote": "there are significant reports of cases of dependence and withdrawal from zolpidem",
-       "sha": "9bba0998ec6cdf56"
+       "label": "F1",
+       "ref": "schifano_2019",
+       "where": "Results › Analysis of the PRR Values",
+       "quote": "compared with zopiclone, zolpidem was more involved in both misuse/abuse and withdrawal issues",
+       "sha": "294b1647ed46cb04"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.01): say only what those words say, in their own measure"
     },
     {
      "part": "but",
-     "text": "Little evidence shows withdrawal symptoms after discontinuing zolpidem.",
+     "text": "The frequency of delirium due to zolpidem withdrawal may be underreported.",
      "rests_on": [
       {
-       "label": "F12",
-       "ref": "holm_2000",
-       "where": "Summary",
-       "quote": "little evidence of tolerance to the hypnotic effects of zolpidem, or rebound insomnia or withdrawal symptoms after discontinuation of the drug",
-       "sha": "00f8fe1f3b176e65"
+       "label": "L2",
+       "ref": "awasthi_2023",
+       "where": "Discussion",
+       "quote": "While documented instances of delirium resulting from zolpidem withdrawal exist, they are relatively rare in the literature.",
+       "sha": "0d09ca42d7743c5d"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage limits the claim to zolpidem used as recommended (10 mg/day for <1 month) or longer; the sentence omits this condition, making a broader statement."
+     "said": "the passages do not state that the frequency may be underreported"
     },
     {
      "part": "how1",
-     "text": "In people stopping zolpidem, withdrawal symptoms can include feeling agitated or anxious.",
+     "text": "Withdrawal from zolpidem can sometimes cause symptoms such as feeling agitated or anxious.",
      "rests_on": [
       {
        "label": "F7",
        "ref": "nhs_zolpidem",
        "where": "How to take zolpidem / How to stop taking zolpidem",
-       "quote": "Do not stop taking zolpidem suddenly. It can sometimes cause withdrawal symptoms such as feeling agitated or anxious.",
+       "quote": "It can sometimes cause withdrawal symptoms such as feeling agitated or anxious.",
        "sha": "c65eaeff02324ce2"
       }
      ],
@@ -820,124 +857,108 @@
     },
     {
      "part": "how2",
-     "text": "A case report showed generalized seizures due to zolpidem withdrawal.",
+     "text": "Analyses of European Medicines Agency databases confirmed the possibility of withdrawal issues related to zolpidem and zopiclone.",
      "rests_on": [
       {
-       "label": "DE",
-       "ref": "barbosaeyler_2023",
-       "where": "Summary",
-       "quote": "A report of a case of generalized tonic-clonic seizures due to withdrawal at a dose of 300 mg per day of zolpidem is presented",
-       "sha": "9bba0998ec6cdf56"
+       "label": "DA",
+       "ref": "schifano_2019",
+       "where": "Abstract",
+       "quote": "We aimed here at assessing these issues analyzing datasets of adverse drug reactions provided by the European Medicines Agency through the EudraVigilance system.",
+       "sha": "57d4941b79ab88c2"
       },
       {
-       "label": "F11",
-       "ref": "barbosaeyler_2023",
-       "where": "Summary",
-       "quote": "there are significant reports of cases of dependence and withdrawal from zolpidem",
-       "sha": "9bba0998ec6cdf56"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Stopping zolpidem suddenly can cause withdrawal symptoms like feeling agitated or anxious. There are significant reports of cases of dependence and withdrawal from zolpidem.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "nhs_zolpidem",
-       "where": "How to take zolpidem / How to stop taking zolpidem",
-       "quote": "Do not stop taking zolpidem suddenly. It can sometimes cause withdrawal symptoms such as feeling agitated or anxious.",
-       "sha": "c65eaeff02324ce2"
+       "label": "F1",
+       "ref": "schifano_2019",
+       "where": "Results › Analysis of the PRR Values",
+       "quote": "compared with zopiclone, zolpidem was more involved in both misuse/abuse and withdrawal issues",
+       "sha": "294b1647ed46cb04"
       },
       {
-       "label": "F11",
-       "ref": "barbosaeyler_2023",
-       "where": "Summary",
-       "quote": "there are significant reports of cases of dependence and withdrawal from zolpidem",
-       "sha": "9bba0998ec6cdf56"
+       "label": "F3",
+       "ref": "schifano_2019",
+       "where": "Discussion",
+       "quote": "The analyses of the EV databases confirmed the diversion potential and the possibility of abuse, misuse, dependence, and withdrawal issues related to all Z-drugs (zaleplon, zopiclone, and zolpidem)",
+       "sha": "b9860dd4d9cecf09"
       }
      ],
      "ok": true
     },
     {
-     "part": "but",
-     "text": "There is little evidence that discontinuing zolpidem causes withdrawal symptoms.",
+     "part": "how3",
+     "text": "Abrupt zolpidem cessation can cause severe withdrawal symptoms, including seizures, particularly at higher doses.",
      "rests_on": [
       {
-       "label": "F12",
-       "ref": "holm_2000",
-       "where": "Summary",
-       "quote": "little evidence of tolerance to the hypnotic effects of zolpidem, or rebound insomnia or withdrawal symptoms after discontinuation of the drug",
-       "sha": "00f8fe1f3b176e65"
+       "label": "DB",
+       "ref": "awasthi_2023",
+       "where": "Abstract",
+       "quote": "We report the case of a male in his twenties who was prescribed 10 mg of zolpidem daily for sleep disturbances.",
+       "sha": "f15820c06b4c0586"
+      },
+      {
+       "label": "F4",
+       "ref": "awasthi_2023",
+       "where": "Abstract",
+       "quote": "One day after his medication supply was depleted, he presented to the emergency department with symptoms indicative of acute delirium.",
+       "sha": "f15820c06b4c0586"
+      },
+      {
+       "label": "F5",
+       "ref": "awasthi_2023",
+       "where": "Discussion",
+       "quote": "Numerous studies underscore the manifestation of severe withdrawal symptoms including seizures after abrupt zolpidem cessation.",
+       "sha": "b2c14c464bc76646"
+      },
+      {
+       "label": "F6",
+       "ref": "awasthi_2023",
+       "where": "Conclusions",
+       "quote": "Abrupt cessation of zolpidem, particularly at higher doses, demands vigilance for potential withdrawal symptoms, similar to those observed with the discontinuation of benzodiazepines.",
+       "sha": "e67fc2cb3385671a"
       }
      ],
      "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Stopping zolpidem suddenly can cause withdrawal symptoms like feeling agitated or anxious.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "nhs_zolpidem",
-       "where": "How to take zolpidem / How to stop taking zolpidem",
-       "quote": "Do not stop taking zolpidem suddenly. It can sometimes cause withdrawal symptoms such as feeling agitated or anxious.",
-       "sha": "c65eaeff02324ce2"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 12 words of the short answer (“stopping zolpidem suddenly can cause withdrawal symptoms like feeling”): each line of "
-    },
-    {
-     "part": "how2",
-     "text": "A case report presents a case of generalized seizures due to withdrawal from 300 mg per day of zolpidem.",
-     "rests_on": [
-      {
-       "label": "DE",
-       "ref": "barbosaeyler_2023",
-       "where": "Summary",
-       "quote": "A report of a case of generalized tonic-clonic seizures due to withdrawal at a dose of 300 mg per day of zolpidem is presented",
-       "sha": "9bba0998ec6cdf56"
-      },
-      {
-       "label": "F11",
-       "ref": "barbosaeyler_2023",
-       "where": "Summary",
-       "quote": "there are significant reports of cases of dependence and withdrawal from zolpidem",
-       "sha": "9bba0998ec6cdf56"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: an amount of a drug (“300 mg”)"
     }
    ]
   }
  ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.7159,
-   "but": 0.9601,
-   "how1": 0.8241,
-   "how2": 0.9801
+ "dropped": [
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "Withdrawal from zolpidem can sometimes cause symptoms such as feeling agitated or anxious.",
+   "rests_on": [
+    {
+     "label": "F7",
+     "ref": "nhs_zolpidem",
+     "where": "How to take zolpidem / How to stop taking zolpidem",
+     "quote": "It can sometimes cause withdrawal symptoms such as feeling agitated or anxious.",
+     "sha": "c65eaeff02324ce2"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
   },
-  "scores_quotes_alone": {
-   "short": 0.3707,
-   "but": 0.8042,
-   "how1": 0.7273,
-   "how2": 0.9589
+  {
+   "try": 3,
+   "part": "but",
+   "text": "The frequency of delirium due to zolpidem withdrawal may be underreported.",
+   "rests_on": [
+    {
+     "label": "L2",
+     "ref": "awasthi_2023",
+     "where": "Discussion",
+     "quote": "While documented instances of delirium resulting from zolpidem withdrawal exist, they are relatively rare in the literature.",
+     "sha": "0d09ca42d7743c5d"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passages note that delirium reports are relatively rare, but they do not state that the frequency may be underreported."
   }
+ ],
+ "stakes": "overdose or an emergency",
+ "with_checked": {
+  "differs": [],
+  "same": []
  },
  "place": {
   "home": "new:Z-drugs (zolpidem, zopiclone)",
