@@ -17,10 +17,10 @@ disagreeing. Correction followed through: the claim said none of its sources tes
 injures the lung; that now points to the animal work, labelled animal.
 
 **Myth 3 - new `cl_nic_light_cigarettes` (section 9).** No claim covered filter ventilation. Song et al. (2017) is a
-weight-of-evidence review, so the answer stays draft, calls its figures second-hand and does not adopt the authors'
-causal step; they write that the evidence is not sufficient for causality.
+weight-of-evidence review, so the answer stays draft, calls its figures second-hand and does not adopt its authors'
+causal step: they write the evidence is not sufficient for causality. Cited by PDF page; its SEER figure (32 400 excess
+cases) sits on PDF p. 13, not p. 12, so that anchor moved.
 
-**For the editor.** Song cited by PDF page; its SEER figure (32 400 excess cases, 2008-2012) sits on PDF p. 13, not
-p. 12, so the anchor moved. Cards: `sc_villanti_2026`, `sc_song_2017`, `sc_pray_2020`, `sc_feldman_2021`. Anchor check
-21 anchors, 0 to fix (three fixed first: a ratio printed only in Table 3 on p. 639, "81 382" spaced, the SEER page).
-No paper added nothing; no filter stopped a step.
+Cards: `sc_villanti_2026`, `sc_song_2017`, `sc_pray_2020`, `sc_feldman_2021`. Anchor check 21 anchors, 0 to fix (three
+fixed first: a ratio printed only in Table 3 on p. 639, "81 382" spaced, the SEER page). No paper added nothing; no
+filter stopped a step.
