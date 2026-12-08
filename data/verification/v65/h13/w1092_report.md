@@ -20,3 +20,13 @@
 **Page numbering.** The van Amsterdam PDF is the online-first version, printed as pages 1–6. Anchors use the issue pages 655–660, page for page.
 
 Every paper was used.
+
+## Fix pass (checker 1095), patch_v65_w1092b.json
+Restored (evidence_set, back to ai-located, from the page and page pictures):
+- cl_gen_dare 8: Table 3, drug use in 5 of 8 studies.
+- cl_gen_dare 11: the Figure 2 non-interactive labels.
+- cl_gen_harm_ranking 40: Figure 2 bar readings, including harm to users.
+- cl_gen_harm_ranking 41: p. 660 statements of no conflicts and no funding.
+- cl_sal_like_weed_addictive 5: the review's list of human studies.
+
+Followed through: the "may" hedges, species as each page states, "varied only the weights" reworded, and the "no study anywhere in the review" claims replaced. The "checked_by" field on restored anchors still names 1095; it cannot be deleted by patch.
