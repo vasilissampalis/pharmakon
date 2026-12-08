@@ -1,9 +1,21 @@
 # Project status and work queue
 
-Updated 2026-12-08 (site 2.36.30, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
+Updated 2026-12-08 (site 2.36.31, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
 page states the same in public terms. The project's history is in the GitHub repository vasilissampalis/pharmakon (METHODS §11).
 
 ## Where things stand
+
+- **8 December 2026, 20:46 to about 23:00 (Athens), published: site 2.36.31, lean-pipeline batch h12 (the rest of the myth list,
+  batch 12; ranks 394-422: cannabis, synthetic cannabinoids, fentanyl, prescription opioids, methadone and buprenorphine, kratom), 6 new
+  myth answers and 7 revised.** New: delta-8 THC (`cl_can_delta8`, Kaczor 2024, Ray 2022: product tests), codeine and fast metabolisers
+  (`cl_opi_codeine_ultrarapid`, Gasche 2004: one case), overdose on prescribed opioids (`cl_opi_prescribed_overdose`, Bohnert 2011: rare,
+  higher with the highest prescribed bands; bands named without amounts), opioids for long-term pain (`cl_opi_long_term_pain_relief`, Krebs
+  2018, Busse 2018), street buprenorphine (`cl_bup_street_use_reasons`, Lofwall 2014, second-hand), detox without medication
+  (`cl_opi_detox_vs_medication_deaths`, Larochelle 2018, Ravndal 2010). Revised: strain labels (Vergara 2021), hyperemesis (Galli 2011, Wang
+  2021b), Spice (Tait 2016, Darke 2020), touching fentanyl (Lynch 2018), deaths in treatment (Santo 2021), maintenance (Mattick 2009),
+  kratom dependence (Singh 2014, Weiss 2021). Galli 2011's Crossref names corrected from its first page (documented override).
+- **Measure (h12).** Opus writers (effort high), Sonnet checkers (effort medium), no step stopped by a filter: about 2,540,000 agent tokens
+  (writers' totals at their last pass plus six checkers) for 13 answers, about 195,000 an answer.
 
 - **8 December 2026, 20:26 to about 21:30 (Athens), published: site 2.36.30 (h11b).** His standing approval of section 7 ("always
   approve don't wait for me never", 20:26; `senior-gate.json`, `_standing`; CLAUDE.md): every checked section 7 version is recorded as
