@@ -22,3 +22,11 @@ Abstract against pages: no disagreement found in any of the four papers.
 
 For the editor: the five-deaths overlap; status `single-study` chosen for each answer (each part rests on one paper).
 Nothing was stopped by an automatic filter.
+
+## Fix pass (checker 1075), 2026-12-08
+
+- `cl_dxm_addictive`: the statement, the plain text, the short line and "how" points 1 and 2 now give the dependence criteria, the tolerance and the withdrawal as her own account ("by her own account", "she said", "described"); "subjectively worse during the first 3 days" added.
+- `cl_dxm_otc_safe`: "major" now reads "major (life-threatening or disabling)" in the plain text, the short line, "how" point 3 and the false card, matching the corrected card 3. The checker's "Not risk-free." is kept. The statement had nothing that rested on the trimmed Logan anchors (the three states come from the abstract anchor; nothing said "could not be diagnosed").
+- `cl_ket_addictive`: no corrections, nothing changed.
+- Restored: none.
+- Disagreements: none. For the editor: after card 3 was removed, `cl_dxm_addictive` has one myth-or-fact card on `dxm`, not two; I left that to your call.
