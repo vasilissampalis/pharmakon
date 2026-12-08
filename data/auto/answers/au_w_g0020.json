@@ -17,34 +17,41 @@
   "benzodiazepines"
  ],
  "made": {
-  "on": "2026-12-01",
+  "on": "2026-12-08",
   "models": {
    "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
    "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "checker": "groq:openai/gpt-oss-120b",
+   "checker": "@cf/openai/gpt-oss-120b",
    "planner": "groq:openai/gpt-oss-120b",
    "team": "team B",
    "reader_2": "groq:openai/gpt-oss-20b",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "46546131251",
-  "read_seconds": 29,
+  "run": "47967711080",
+  "read_by": {
+   "llama-4-scout-17b-16e-instruct": 4,
+   "gemini-3.1-flash-lite": 3,
+   "gemini-3.5-flash-lite": 2
+  },
+  "read_seconds": 54,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 1
   },
-  "neurons": 798.3,
-  "seconds": 104
+  "neurons": 991.6,
+  "seconds": 121
  },
- "status": "none",
- "why": "the second reader did not accept the answer",
+ "status": "published",
+ "why": "passed every gate",
  "gates": {
-  "read": "6 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 7 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.36, but 0.98, how1 0.79",
-  "check": "short: NOT accepted: the word it opens with (“Yes”) is not the answer the passages bear out: The question asks for how long benzodiazepines stay in the body and whether a drug test can detect them, which is not a yes‑no question; therefore opening with “Yes” is; but: accepted; how1: accepted",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how2: it repeats 11 words of the short answer (“benzodiazepines can be detected in dried blood stains after”): each line of How adds something the short answer does not already say)"
+  "read": "5 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 6 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes, benzodiazepines can be detected in dried blood stains after 96 hours and their effects last around 1-4 hours.”: the word it opens with (“Yes”) is not the answer the passages bear out: The question asks for how long benzodiazepines stay in the body and whether a drug test can d",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.87, but 0.06, how1 0.96, how2 0.98, how3 0.90",
+  "check": "every sentence kept was accepted by the second reader (@cf/openai/gpt-oss-120b); it also found that the short answer answers the question and that the But is about that answer",
+  "rules": "nothing against it",
+  "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
   {
@@ -81,10 +88,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-01",
+     "verified_on": "2026-12-08",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-01"
+      "checked_on": "2026-12-08"
      }
     },
     "PMCID": "PMC11056802"
@@ -105,17 +112,9 @@
     {
      "passage": 1,
      "where": "Abstract",
-     "quote": "Each type of benzodiazepine has a favored use.",
-     "text": "Benzodiazepines have different uses based on their type.",
+     "quote": "short-acting BZDs typically have a half-life ranging from one to 12 hours, e.g., oxazepam; intermediate-acting BZDs have an average elimination half-life of 12 to 40 hours, e.g., alprazolam; and long-acting BZDs have an average elimination half-life of more than 40 hours, e.g., diazepam.",
+     "text": "Short-acting benzodiazepines typically have a half-life of one to 12 hours, intermediate-acting benzodiazepines have an average elimination half-life of 12 to 40 hours, and long-acting benzodiazepines have an average elimination half-life of more than 40 hours.",
      "id": "F1",
-     "second_hand": ""
-    },
-    {
-     "passage": 14,
-     "where": "Review",
-     "quote": "You will not feel the effects for around a minute or two.",
-     "text": "The effects of flumazenil, a benzodiazepine antagonist, start in about a minute or two.",
-     "id": "F2",
      "second_hand": ""
     }
    ],
@@ -176,10 +175,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-01",
+     "verified_on": "2026-12-08",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-01"
+      "checked_on": "2026-12-08"
      }
     },
     "volume": "17",
@@ -196,42 +195,33 @@
    "people": true,
    "near": 0.547,
    "money": [
-    "The authors declare no conflict of interest.",
     "This research and APC costs were funded by the FUNDACIÓN SÉNECA, 20847/PI/18 and the Ministerio de Ciencia e Innovación, FEDER-PID2020-113081."
    ],
    "design": null,
    "findings": [
     {
-     "passage": 9,
+     "passage": 8,
      "where": "2. Results",
      "quote": "the benzodiazepines contained in dried blood stains found on a cotton fabric can be detected after 96 h",
-     "text": "Benzodiazepines can be detected in dried blood stains after 96 hours.",
-     "id": "F3",
+     "text": "benzodiazepines can be detected in dried blood stains on cotton fabric after 96 hours",
+     "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 10,
+     "passage": 9,
      "where": "2. Results",
      "quote": "linear calibration curves for all the benzodiazepines analyzed by the dried blood stain test arose determination coefficients (R2) results over 0.99",
-     "text": "The study found linear calibration curves for benzodiazepines with R2 values over 0.99.",
-     "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 27,
-     "where": "5. Conclusions",
-     "quote": "Drug identification in DBS-MS is not affected by natural processes of metabolism and elimination in vivo or degradation and putrefaction in case of death",
-     "text": "The dried blood stain test is not affected by natural processes of metabolism and elimination.",
-     "id": "F5",
+     "text": "the method shows good linearity for detecting benzodiazepines in dried blood stains",
+     "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 27,
+     "passage": 26,
      "where": "5. Conclusions",
      "quote": "Further research is necessary to improve the method and to adequate it to quantify the concentration of the benzodiazepines",
-     "text": "The method needs further research to quantify benzodiazepine concentrations.",
+     "text": "the method needs further research to quantify benzodiazepine concentrations",
      "id": "L1",
      "second_hand": ""
     }
@@ -241,73 +231,187 @@
   {
    "read": "page",
    "ref": {
-    "id": "frank_benzodiazepines",
+    "id": "adf_benzodiazepines",
     "type": "webpage",
-    "title": "Benzodiazepines and derivatives",
+    "title": "Benzodiazepines",
     "author": [
      {
-      "literal": "FRANK"
+      "literal": "Alcohol and Drug Foundation"
      }
     ],
     "issued": {
      "date-parts": [
-      []
+      [
+       2025,
+       3,
+       6
+      ]
      ]
     },
-    "URL": "https://www.talktofrank.com/drug/benzodiazepines",
+    "URL": "https://adf.org.au/drug-facts/benzodiazepines/",
     "accessed": {
      "date-parts": [
       [
        2026,
        12,
-       1
+       8
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-01"
+     "verified_on": "2026-12-08"
     }
    },
-   "title": "Benzodiazepines and derivatives",
-   "year": null,
+   "title": "Benzodiazepines",
+   "year": 2025,
    "kind": "official",
    "people": true,
-   "near": 0.602,
-   "name": "FRANK",
-   "short": "FRANK",
-   "tier": 1,
-   "address": "https://www.talktofrank.com/drug/benzodiazepines",
+   "near": 0.66,
+   "name": "Alcohol and Drug Foundation",
+   "short": "Australia's Alcohol and Drug Foundation",
+   "tier": 2,
+   "address": "https://adf.org.au/drug-facts/benzodiazepines/",
    "money": [],
    "label": false,
    "design": null,
    "findings": [
     {
-     "passage": 2,
-     "where": "Quick info / How long the effects last",
-     "quote": "Around 1-4 hours depending on type of benzo taken.",
-     "text": "Benzodiazepines' effects last around 1-4 hours depending on the type taken.",
-     "id": "F6",
+     "passage": 7,
+     "where": "Effects of benzodiazepines / Onset and duration of effects",
+     "quote": "Benzodiazepines stay in your system for many hours after you’ve stopped feeling the effects, meaning if you re-dose, your risk of overdose is increased.",
+     "text": "Benzodiazepines remain in the system for many hours after the effects are no longer felt.",
+     "id": "F4",
      "second_hand": ""
-    }
-   ],
-   "limits": [
+    },
     {
-     "passage": 9,
-     "where": "Mixing benzodiazepines and derivatives with other drugs / What are benzodiazepines and derivatives cut with?",
-     "quote": "You cannot normally be sure of the purity unless you have been prescribed the drug.",
-     "text": "The purity of street benzos cannot normally be determined unless prescribed by a doctor.",
-     "id": "L2",
+     "passage": 7,
+     "where": "Effects of benzodiazepines / Onset and duration of effects",
+     "quote": "Generally, it takes 4-5 half-life durations for a drug to have mostly left your body and no longer have any effects.",
+     "text": "It generally takes 4-5 half-life durations for a drug to mostly leave the body and stop having effects.",
+     "id": "F5",
      "second_hand": ""
     }
    ],
+   "limits": [],
    "tag": "C"
   }
  ],
- "parts": [],
- "complete": false,
- "missing": "exact elimination half‑life",
+ "parts": [
+  {
+   "part": "short",
+   "text": "Benzodiazepines stay in the body for many hours, generally 4-5 half-life durations, and can be detected in dried blood stains after 96 hours.",
+   "uses": [
+    "F5",
+    "F2"
+   ],
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "adf_benzodiazepines",
+     "where": "Effects of benzodiazepines / Onset and duration of effects",
+     "quote": "Generally, it takes 4-5 half-life durations for a drug to have mostly left your body and no longer have any effects.",
+     "sha": "0db777afa9522122"
+    },
+    {
+     "label": "F2",
+     "ref": "fernndezlpez_2024",
+     "where": "2. Results",
+     "quote": "the benzodiazepines contained in dried blood stains found on a cotton fabric can be detected after 96 h",
+     "sha": "a13cb370fa0dcba9"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "But this comes from a review and a single study.",
+   "uses": [
+    "F1",
+    "F2"
+   ],
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "dessai_2024",
+     "where": "Abstract",
+     "quote": "short-acting BZDs typically have a half-life ranging from one to 12 hours, e.g., oxazepam; intermediate-acting BZDs have an average elimination half-life of 12 to 40 hours, e.g., alprazolam; and long-acting BZDs have an average elimination half-life of more than 40 hours, e.g., diazepam.",
+     "sha": "341b325990c6061a"
+    },
+    {
+     "label": "F2",
+     "ref": "fernndezlpez_2024",
+     "where": "2. Results",
+     "quote": "the benzodiazepines contained in dried blood stains found on a cotton fabric can be detected after 96 h",
+     "sha": "a13cb370fa0dcba9"
+    }
+   ]
+  },
+  {
+   "part": "how1",
+   "text": "It takes 4-5 half-life durations for benzodiazepines to mostly leave the body.",
+   "uses": [
+    "F5"
+   ],
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "adf_benzodiazepines",
+     "where": "Effects of benzodiazepines / Onset and duration of effects",
+     "quote": "Generally, it takes 4-5 half-life durations for a drug to have mostly left your body and no longer have any effects.",
+     "sha": "0db777afa9522122"
+    }
+   ],
+   "quote": "Generally, it takes 4-5 half-life durations for a drug to have mostly left your body",
+   "quote_ref": "adf_benzodiazepines"
+  },
+  {
+   "part": "how2",
+   "text": "Benzodiazepines remain in the system for many hours after the effects are no longer felt.",
+   "uses": [
+    "F4"
+   ],
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "adf_benzodiazepines",
+     "where": "Effects of benzodiazepines / Onset and duration of effects",
+     "quote": "Benzodiazepines stay in your system for many hours after you’ve stopped feeling the effects, meaning if you re-dose, your risk of overdose is increased.",
+     "sha": "0db777afa9522122"
+    }
+   ],
+   "quote": "Benzodiazepines stay in your system for many hours after you've stopped feeling the effects",
+   "quote_ref": "adf_benzodiazepines"
+  },
+  {
+   "part": "how3",
+   "text": "Benzodiazepines can be detected in dried blood stains on cotton fabric after 96 hours, but the method needs further research.",
+   "uses": [
+    "F2",
+    "L1"
+   ],
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "fernndezlpez_2024",
+     "where": "2. Results",
+     "quote": "the benzodiazepines contained in dried blood stains found on a cotton fabric can be detected after 96 h",
+     "sha": "a13cb370fa0dcba9"
+    },
+    {
+     "label": "L1",
+     "ref": "fernndezlpez_2024",
+     "where": "5. Conclusions",
+     "quote": "Further research is necessary to improve the method and to adequate it to quantify the concentration of the benzodiazepines",
+     "sha": "297cbcc762200073"
+    }
+   ],
+   "quote": "dried blood stains found on a cotton fabric can be detected after 96 h",
+   "quote_ref": "fernndezlpez_2024"
+  }
+ ],
+ "complete": true,
+ "missing": "",
  "wanted": [
   {
    "doi": "10.2165/00003088-198916060-00002",
@@ -348,6 +452,14 @@
    "why": "no draft passed: the form was wrong: no JSON",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-01",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -356,31 +468,13 @@
    "read": "full",
    "kind": "review",
    "at": "10.7759/cureus.57260",
-   "kept": 2,
+   "kept": 1,
    "thrown": [
     {
      "kind": "text",
-     "text": "A review of pharmacology, clinical efficacy, and safety profiles of remimazolam",
+     "text": "a review of the pharmacology, clinical efficacy, and safety profiles of remimazolam",
      "quote": "The Rise of Remimazolam: A Review of Pharmacology, Clinical Efficacy, and Safety Profiles (2024), Cureus.",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "finding",
-     "text": "Benzodiazepines have elimination half-lives ranging from 1 to over 40 hours.",
-     "quote": "Based on their elimination half-life, short-acting BZDs typically have a half-life ranging from one to 12 hours, e.g., oxazepam; intermediate-acting BZDs have an average elimination half-life of 12 to",
-     "why": "a number of the sentence is not in its quote"
-    },
-    {
-     "kind": "limit",
-     "text": "The study was done with healthy volunteers undergoing colonoscopy.",
-     "quote": "In a phase Ib dose-ranging experiment with healthy volunteers, remimazolam besylate was first used for colonoscopy for the first time.",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "The study looked at specific doses and time frames for effects to appear.",
-     "quote": "It will take at least one to three minutes after ingestion before the effects of 0.075 mg/kg become apparent.",
-     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   },
@@ -393,8 +487,14 @@
    "thrown": [
     {
      "kind": "text",
-     "text": "systematic review of literature on benzodiazepines in aquatic environments",
+     "text": "a systematic review of literature on the occurrence and distribution of benzodiazepines in aquatic environments",
      "quote": "To synthesise global evidence on the occurrence and distribution of benzodiazepines and their metabolites across the urban water cycle.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "Variations in how studies are designed, reported, and timed make it difficult to compare results across different regions.",
+     "quote": "differences in sampling design, reporting conventions (e.g., treatment of < LOD values), and temporal coverage complicate direct comparisons across studies and regions.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -404,7 +504,7 @@
    "read": "full",
    "kind": "other",
    "at": "10.3390/ph17060799",
-   "kept": 3,
+   "kept": 2,
    "thrown": [
     {
      "kind": "text",
@@ -414,8 +514,8 @@
     },
     {
      "kind": "finding",
-     "text": "The study detected benzodiazepines in dried blood stains on cotton fabric.",
-     "quote": "Our results showed that each benzodiazepine that we planned to analyze in this research was detected",
+     "text": "benzodiazepines can be detected in dried blood stains on cotton fabric",
+     "quote": "each benzodiazepine that we planned to analyze in this research was detected",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -425,15 +525,22 @@
    "read": "page",
    "kind": "official",
    "at": "https://adf.org.au/drug-facts/benzodiazepines/",
-   "kept": 0,
-   "thrown": []
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "The duration of benzodiazepines in the body varies based on the specific drug taken and the method of administration.",
+     "quote": "How fast a drug takes effect and how long it lasts can vary depending on which benzodiazepine you take and how it's taken - for example, whether it's swallowed or injected.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Benzodiazepines and derivatives",
    "read": "page",
    "kind": "official",
    "at": "https://www.talktofrank.com/drug/benzodiazepines",
-   "kept": 1,
+   "kept": 0,
    "thrown": []
   },
   {
@@ -471,37 +578,43 @@
  ],
  "plan": {
   "short": [
-   "F6",
-   "F3"
+   "F5",
+   "F2"
   ],
-  "direct": "Yes",
-  "but": [
-   "L1"
-  ],
+  "direct": "",
+  "but": [],
   "how": [
    [
-    "F6"
+    "F5",
+    "F4"
    ],
    [
-    "F3",
-    "F5"
+    "F1"
+   ],
+   [
+    "F2",
+    "L1"
    ]
   ],
-  "unanswered": "exact elimination half‑life"
+  "unanswered": "exact half‑life differences for Xanax vs Valium and detection windows in urine or hair tests"
  },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.3646,
-   "but": 0.9758,
-   "how1": 0.7937
+   "short": 0.8678,
+   "but": 0.0608,
+   "how1": 0.964,
+   "how2": 0.9798,
+   "how3": 0.8968
   },
   "scores_quotes_alone": {
-   "short": 0.4066,
-   "but": 0.9194,
-   "how1": 0.7953
+   "short": 0.2721,
+   "but": 0.0126,
+   "how1": 0.7715,
+   "how2": 0.9006,
+   "how3": 0.5156
   }
  },
  "tries": [
@@ -511,170 +624,87 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, benzodiazepines can be detected, their effects last 1-4 hours.",
+     "text": "Benzodiazepines stay in the body for many hours, generally taking 4-5 half-life durations to mostly leave, and can be detected in dried blood stains after 96 hours.",
      "rests_on": [
       {
-       "label": "F6",
-       "ref": "frank_benzodiazepines",
-       "where": "Quick info / How long the effects last",
-       "quote": "Around 1-4 hours depending on type of benzo taken.",
-       "sha": "0757fdab1fd7fbe3"
+       "label": "F5",
+       "ref": "adf_benzodiazepines",
+       "where": "Effects of benzodiazepines / Onset and duration of effects",
+       "quote": "Generally, it takes 4-5 half-life durations for a drug to have mostly left your body and no longer have any effects.",
+       "sha": "0db777afa9522122"
       },
       {
-       "label": "F3",
+       "label": "F2",
        "ref": "fernndezlpez_2024",
        "where": "2. Results",
        "quote": "the benzodiazepines contained in dried blood stains found on a cotton fabric can be detected after 96 h",
        "sha": "a13cb370fa0dcba9"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The opening word “Yes” does not address the two‑part question about how long benzodiazepines remain in the body and whether a drug test can detect them; it is not a fai"
+     "ok": true
     },
     {
      "part": "but",
-     "text": "The method needs further research to quantify concentrations.",
+     "text": "But this comes from a review and a single study.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "fernndezlpez_2024",
-       "where": "5. Conclusions",
-       "quote": "Further research is necessary to improve the method and to adequate it to quantify the concentration of the benzodiazepines",
-       "sha": "297cbcc762200073"
+       "label": "F1",
+       "ref": "dessai_2024",
+       "where": "Abstract",
+       "quote": "short-acting BZDs typically have a half-life ranging from one to 12 hours, e.g., oxazepam; intermediate-acting BZDs have an average elimination half-life of 12 to 40 hours, e.g., alprazolam; and long-acting BZDs have an average elimination half-life of more than 40 hours, e.g., diazepam.",
+       "sha": "341b325990c6061a"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it is about something else than the short answer (The opening word “Yes” does not address the two‑part question about how long benzodiazepines remain in the body and whether a drug test can detect them; it is not a fair answer. Sentence 1 only mentions the duration of pharmacological effec)"
+     "said": "the passages do not state that the claim comes from a review and a single study"
     },
     {
      "part": "how1",
-     "text": "Benzodiazepines' effects last around 1-4 hours depending on the type taken.",
+     "text": "It takes 4-5 half-life durations for benzodiazepines to mostly leave the body and stop having effects, and they remain in the system for many hours after the effects are no longer felt.",
      "rests_on": [
       {
-       "label": "F6",
-       "ref": "frank_benzodiazepines",
-       "where": "Quick info / How long the effects last",
-       "quote": "Around 1-4 hours depending on type of benzo taken.",
-       "sha": "0757fdab1fd7fbe3"
+       "label": "F5",
+       "ref": "adf_benzodiazepines",
+       "where": "Effects of benzodiazepines / Onset and duration of effects",
+       "quote": "Generally, it takes 4-5 half-life durations for a drug to have mostly left your body and no longer have any effects.",
+       "sha": "0db777afa9522122"
+      },
+      {
+       "label": "F4",
+       "ref": "adf_benzodiazepines",
+       "where": "Effects of benzodiazepines / Onset and duration of effects",
+       "quote": "Benzodiazepines stay in your system for many hours after you’ve stopped feeling the effects, meaning if you re-dose, your risk of overdose is increased.",
+       "sha": "0db777afa9522122"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "Benzodiazepines can be detected in dried blood stains after 96 hours, unaffected by metabolism.",
+     "text": "Short-acting benzodiazepines have a half-life of one to 12 hours, intermediate-acting have an average elimination half-life of 12 to 40 hours, and long-acting have an average elimination half-life of more than 40 hours.",
      "rests_on": [
       {
-       "label": "F3",
-       "ref": "fernndezlpez_2024",
-       "where": "2. Results",
-       "quote": "the benzodiazepines contained in dried blood stains found on a cotton fabric can be detected after 96 h",
-       "sha": "a13cb370fa0dcba9"
-      },
-      {
-       "label": "F5",
-       "ref": "fernndezlpez_2024",
-       "where": "5. Conclusions",
-       "quote": "Drug identification in DBS-MS is not affected by natural processes of metabolism and elimination in vivo or degradation and putrefaction in case of death",
-       "sha": "297cbcc762200073"
+       "label": "F1",
+       "ref": "dessai_2024",
+       "where": "Abstract",
+       "quote": "short-acting BZDs typically have a half-life ranging from one to 12 hours, e.g., oxazepam; intermediate-acting BZDs have an average elimination half-life of 12 to 40 hours, e.g., alprazolam; and long-acting BZDs have an average elimination half-life of more than 40 hours, e.g., diazepam.",
+       "sha": "341b325990c6061a"
       }
      ],
      "ok": true
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Benzodiazepines' effects last around 1-4 hours, and they can be detected in dried blood stains after 96 hours.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "frank_benzodiazepines",
-       "where": "Quick info / How long the effects last",
-       "quote": "Around 1-4 hours depending on type of benzo taken.",
-       "sha": "0757fdab1fd7fbe3"
-      },
-      {
-       "label": "F3",
-       "ref": "fernndezlpez_2024",
-       "where": "2. Results",
-       "quote": "the benzodiazepines contained in dried blood stains found on a cotton fabric can be detected after 96 h",
-       "sha": "a13cb370fa0dcba9"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it does not answer the question itself"
     },
     {
-     "part": "but",
-     "text": "The method needs further research to quantify benzodiazepine concentrations.",
+     "part": "how3",
+     "text": "Benzodiazepines can be detected in dried blood stains on cotton fabric after 96 hours, but the method needs further research to quantify benzodiazepine concentrations.",
      "rests_on": [
       {
-       "label": "L1",
-       "ref": "fernndezlpez_2024",
-       "where": "5. Conclusions",
-       "quote": "Further research is necessary to improve the method and to adequate it to quantify the concentration of the benzodiazepines",
-       "sha": "297cbcc762200073"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer"
-    },
-    {
-     "part": "how1",
-     "text": "Benzodiazepines' effects last around 1-4 hours depending on the type taken.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "frank_benzodiazepines",
-       "where": "Quick info / How long the effects last",
-       "quote": "Around 1-4 hours depending on type of benzo taken.",
-       "sha": "0757fdab1fd7fbe3"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes, benzodiazepines can be detected in dried blood stains after 96 hours and their effects last around 1-4 hours.",
-     "rests_on": [
-      {
-       "label": "F3",
+       "label": "F2",
        "ref": "fernndezlpez_2024",
        "where": "2. Results",
        "quote": "the benzodiazepines contained in dried blood stains found on a cotton fabric can be detected after 96 h",
        "sha": "a13cb370fa0dcba9"
       },
-      {
-       "label": "F6",
-       "ref": "frank_benzodiazepines",
-       "where": "Quick info / How long the effects last",
-       "quote": "Around 1-4 hours depending on type of benzo taken.",
-       "sha": "0757fdab1fd7fbe3"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The question asks for how long benzodiazepines stay in the body and whether a drug test can detect them, which is not a yes‑no question; therefore opening with “Yes” is"
-    },
-    {
-     "part": "but",
-     "text": "The method needs further research to quantify benzodiazepine concentrations.",
-     "rests_on": [
       {
        "label": "L1",
        "ref": "fernndezlpez_2024",
@@ -684,72 +714,14 @@
       }
      ],
      "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Benzodiazepines' effects last around 1-4 hours depending on the type taken.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "frank_benzodiazepines",
-       "where": "Quick info / How long the effects last",
-       "quote": "Around 1-4 hours depending on type of benzo taken.",
-       "sha": "0757fdab1fd7fbe3"
-      }
-     ],
-     "ok": true
     }
    ]
   }
  ],
- "dropped": [
-  {
-   "try": 2,
-   "part": "how2",
-   "text": "Benzodiazepines can be detected in dried blood stains after 96 hours, and this detection is not affected by metabolism and elimination.",
-   "rests_on": [
-    {
-     "label": "F3",
-     "ref": "fernndezlpez_2024",
-     "where": "2. Results",
-     "quote": "the benzodiazepines contained in dried blood stains found on a cotton fabric can be detected after 96 h",
-     "sha": "a13cb370fa0dcba9"
-    },
-    {
-     "label": "F5",
-     "ref": "fernndezlpez_2024",
-     "where": "5. Conclusions",
-     "quote": "Drug identification in DBS-MS is not affected by natural processes of metabolism and elimination in vivo or degradation and putrefaction in case of death",
-     "sha": "297cbcc762200073"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it repeats 10 words of the short answer (“can be detected in dried blood stains after 96”): each line of How adds something the short answer does not already say"
-  },
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "Benzodiazepines can be detected in dried blood stains after 96 hours, unaffected by metabolism and elimination.",
-   "rests_on": [
-    {
-     "label": "F3",
-     "ref": "fernndezlpez_2024",
-     "where": "2. Results",
-     "quote": "the benzodiazepines contained in dried blood stains found on a cotton fabric can be detected after 96 h",
-     "sha": "a13cb370fa0dcba9"
-    },
-    {
-     "label": "F5",
-     "ref": "fernndezlpez_2024",
-     "where": "5. Conclusions",
-     "quote": "Drug identification in DBS-MS is not affected by natural processes of metabolism and elimination in vivo or degradation and putrefaction in case of death",
-     "sha": "297cbcc762200073"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it repeats 11 words of the short answer (“benzodiazepines can be detected in dried blood stains after”): each line of How adds something the short answer does not already say"
-  }
- ],
+ "with_checked": {
+  "differs": [],
+  "same": []
+ },
  "place": {
   "home": "benzodiazepines",
   "also": [],
