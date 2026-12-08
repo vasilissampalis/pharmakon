@@ -22,3 +22,22 @@ now replicated-same-team.
 **Cards:** first-pass cards for all four papers; none existed before. **Editor:** the myth 1 lines keep `mescaline`
 in `pages` (the task named lsd and psilocybin; the answer already stands there). Anchor check 19/0; dry-run, schema and
 cards clean. No filter stopped a step.
+
+## Fix pass, checker 1068 (8 December 2026)
+
+Corrections followed through into statement, plain, magnitude, limits, grade notes, lines and cards
+(`patch_v65_w1060b.json`, applied; claims now 0.6.2, 0.3.1, 0.2.1). Dolder's cardiovascular equilibration half-lives
+checked at Table 2 (p. 1226): 13 to 53 min across doses, 13 to 34 min at 200 µg only — now in the magnitude. "No urine
+sample" corrected: LSD was measured in plasma only, urine being used for drug and pregnancy screening. The earlier
+report's year, which is not on the cited pages, is gone.
+
+**Restored (table, page picture):** Hinkle Table 1 outpatient psychotic-disorder and HPPD cells (1 of 97 on LSD, 1 of
+618 on psilocybin early, 1 of 118 delayed; HPPD 0 in every cell with data) from PDF p. 6 at 200 dpi; Strassman Table 1
+questionnaire rows (psychosis 0.8–1.8/1000, suicide attempts 0–1.2/1000, psychosis 9/1000, suicide 0.7/1000) from
+p. 583 at 600 dpi. Also restored from the text: Shalit's abstract attributing the PTSD odds ratio to hallucinogen use
+(PDF p. 3) and its authors' view that personality traits probably predate use (PDF p. 19).
+
+**Not restored:** the fraction of previously ill people in Strassman's 9/1000 row — at 600 dpi the glyph is illegible,
+so the claim, lines and card now say only that a share was described as previously ill. "No databases or search rules
+described" is kept as the editors' reading of the pages read. Three removed cards replaced, so each answer again has
+two per page.
