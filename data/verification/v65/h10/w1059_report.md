@@ -5,10 +5,10 @@ New answer `cl_mph_modafinil_enhancement` (methylphenidate, section 5), not a pa
 covers single doses in rested adults and cannot hold Repantis's modafinil arm, sleep deprivation, repeated doses or
 self-monitoring. Anchors all `repantis_2010`. Card `sc_repantis_2010`.
 
-Pages against abstract: the abstract reports an improvement of memory for methylphenidate; the Discussion
-(pp. 203-204) finds no consistent evidence of enhancement and calls the evidence insufficient either way. Both stand
-together. The abstract says modafinil improves attention in rested people; the Results (p. 203) give one significant
-figure, plus a negative wakefulness effect the Discussion declares invalid as it came from one trial.
+Pages against abstract: the abstract reports improved memory for methylphenidate; the Discussion (pp. 203-204) finds
+no consistent evidence of enhancement and calls the evidence insufficient either way. Both stand together. For
+modafinil's attention in rested people the Results (p. 203) give one significant figure, plus a negative wakefulness
+effect the Discussion declares invalid as it came from one trial.
 
 ## Myth 2: "Can ecstasy kill you by overheating?"
 Patch to `cl_mdma_overheating` (`hall_2006b` pp. 678-681, `parrott_2006` pp. 150, 157). Both narrative reviews, every
