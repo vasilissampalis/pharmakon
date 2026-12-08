@@ -1,9 +1,25 @@
 # Project status and work queue
 
-Updated 2026-12-08 (site 2.36.27, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
+Updated 2026-12-08 (site 2.36.28, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
 page states the same in public terms. The project's history is in the GitHub repository vasilissampalis/pharmakon (METHODS §11).
 
 ## Where things stand
+
+- **8 December 2026, 12:53 to about 17:00 (Athens), published: site 2.36.28, lean-pipeline batch h10 (the rest of the myth
+  list, batch 10; rank 294 and ranks 327-357: study drugs, MDMA, LSD, ayahuasca, 5-MeO-DMT, peyote, 2C-B), 6 new myth answers and 4
+  revised.** New: modafinil and methylphenidate in healthy people (`cl_mph_modafinil_enhancement`, Repantis 2010: the abstract's memory
+  gain set against its own Discussion's "insufficient either way"), does LSD make people go crazy (`cl_lsd_psychosis`, Hinkle 2024: no
+  serious event in healthy volunteers and no sustained psychosis without earlier psychotic illness, in supervised research only;
+  Strassman 1984 second-hand), 5-MeO-DMT against DMT (`cl_5meo_vs_dmt`, Ermakova 2022, Reckweg 2022, second-hand), 2C-B against
+  psilocybin (`cl_2cb_vs_psilocybin`, Mallaroni 2023 crossover), ayahuasca's harms (`cl_aya_risks`, Gomez-Sousa 2021: 7 of 40
+  first-time drinkers with distressing reactions; White 2024 second-hand), ayahuasca and addiction (`cl_aya_addiction`, Nunes 2016: no
+  controlled trial). Revised: MDMA and overheating (Hall & Henry 2006, Parrott 2006), psychedelics and mental health (Shalit 2019),
+  LSD staying in the body (Dolder 2017), peyote and the mind (Bergman 1971, Carstairs 2010).
+- **Measure (h10).** Opus writers (effort high), Sonnet checkers (effort medium): 2,631,900 agent tokens for 10 answers, about
+  263,000 an answer, of which 421,391 went to two writers stopped by an automatic filter (about 221,000 an answer without them).
+  Held, never retried: the NBOMe-sold-as-acid and mescaline/LSD/psilocybin myths (Lawn 2014, Suzuki 2015, Ivory 2022, Ley 2023) and
+  "Is it safe to drink ayahuasca while taking antidepressants?" (Callaway 1998, Pullen 2025).
+- **Waiting on him (h10).** Nothing: Repantis 2010 is now the right file.
 
 - **8 December 2026, 11:53 to about 12:45 (Athens), published: site 2.36.27, lean-pipeline batch h09 (the rest of the myth
   list, batch 9; ranks 294-325: ADHD medicines, methamphetamine, methylphenidate, mephedrone, MDMA, plus "Is caffeine
