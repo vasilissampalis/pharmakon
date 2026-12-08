@@ -1,0 +1,11 @@
+# Writer 1042, batch h08 (rest of the myth list, batch 8; 8 December 2026): your task
+
+Read `data/verification/v65/ROLE-writer.md` first: it is your whole rulebook. Then `data/verification/v65/h08/_common.md` (paths, files,
+hand-over; N = 1042 there). Then this file. Date to write: 2026-12-08. Every answer's lines list in `pages` every drug page it bears on (v65_publish places the question on each).
+
+## Myth 1: "Does coffee stunt your growth or weaken your bones?"
+- Paper: Heaney 2002 (`heaney_2002`; Food and Chemical Toxicology, effects of caffeine on bone and the calcium economy; a review). Search claims for "bone" and "caffeine" first. NEW `cl_caf_bones_growth` unless one exists: what the paper says about caffeine and calcium loss, bone density and fractures, in whom, and how big; what it says (or does not say) about growth in children: never turn its silence into a statement about all research. Review: figures second-hand, say so. `myth_section`: `m-everyday`; pages: caffeine.
+## Myth 2: "Is coffee bad for your health?"
+- Paper: Grosso et al. 2017 (`grosso_2017`; Annual Review of Nutrition, umbrella review of coffee, caffeine and health outcomes). The site has `cl_caf_coffee_health` (Poole 2017 umbrella review; read it, do not repeat). PATCH it with what Grosso adds or where it differs: outcomes with the strongest evidence, the harms it names (for example pregnancy, fractures in women, if the paper gives them), how it graded evidence; association, not cause, exactly as the paper says. `myth_section`: `m-everyday`.
+## Myth 3: "Can caffeine kill you?"
+- Papers: Jones 2017 (`jones_2017`; Journal of Analytical Toxicology, review of caffeine-related fatalities) and Temple et al. 2017 (`temple_2017`; Frontiers in Psychiatry, the safety of ingested caffeine). Check claims for "caffeine" and "death" first. NEW `cl_caf_deaths`: whether deaths happen (how many cases, over what years, who: age, other conditions, the form taken, e.g. tablets or powder against drinks, as the papers give it), and how rare they are against how many people use caffeine, as the papers put it. NEVER an amount that harms or kills, blood levels included: state the forms and circumstances only. `myth_section`: `m-everyday`; pages: caffeine.

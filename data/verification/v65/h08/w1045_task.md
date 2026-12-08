@@ -1,0 +1,13 @@
+# Writer 1045, batch h08 (rest of the myth list, batch 8; 8 December 2026): your task
+
+Read `data/verification/v65/ROLE-writer.md` first: it is your whole rulebook. Then `data/verification/v65/h08/_common.md` (paths, files,
+hand-over; N = 1045 there). Then this file. Date to write: 2026-12-08. Every answer's lines list in `pages` every drug page it bears on (v65_publish places the question on each).
+
+## Myth 1: "Is it too late to quit smoking after decades?"
+- Paper: Jha 2020 (`jha_2020`; eLife, "The hazards of smoking and the benefits of cessation", a review; 47 PDF pages: read only what the myth needs). The site has `cl_nic_smoking_health` (Jha 2013, US Surgeon General 2014; read it). PATCH it, or NEW `cl_nic_quit_late` if the existing answer cannot hold it: years of life regained by quitting at different ages as the review gives them, who was studied (which cohorts, which countries), and that these are second-hand figures from cohorts. `myth_section`: `m-everyday`; pages: nicotine.
+## Myth 2: "Can a healthy young person have a heart attack from cocaine?"
+- Paper: Mittleman et al. 1999 (`mittleman_1999`; Circulation, triggering of myocardial infarction by cocaine; a case-crossover study). The site has `cl_coc_heart` (Schwartz 2010, a narrative review) and `cl_coc_chest_pain_mi` (read both). PATCH `cl_coc_heart` with Mittleman's first-hand finding: how much the risk rose in the hour after use, against what, in whom (how many of the heart-attack patients had used cocaine, their age and other risks as given), and the limits (self-report, few exposed cases). `myth_section`: `m-stimulants`; pages: cocaine.
+## Myth 3: "Does snorting cocaine destroy your nose?"
+- Paper: Trimarchi et al. 2014 (`trimarchi_2014`; Rhinology, cocaine-induced midline destructive lesions). The site has `cl_coc_nose_damage` (Trimarchi 2001, Nitro 2022, Saibene 2025; read it). PATCH it with what the 2014 paper adds (how many patients, what damage, levamisole or autoimmune findings as given), only what is new; state that these are people who came to clinics with lesions, so they do not tell how common it is among everyone who snorts. Note any overlap of patients with Trimarchi 2001 (same team). `myth_section`: `m-stimulants`.
+## Myth 4: "Can you overdose on cocaine?"
+- Paper: Kaye & Darke 2004 (`kaye_2004`; Addiction, non-fatal cocaine overdose among injecting and non-injecting cocaine users in Sydney). The site has `cl_coc_mortality` (read it; do not repeat). NEW `cl_coc_overdose`: how many in the sample said they had ever had a cocaine overdose, what they described (symptoms as reported), what was linked with it, who was studied; self-report stated as such; never amounts. `myth_section`: `m-stimulants`; pages: cocaine.
