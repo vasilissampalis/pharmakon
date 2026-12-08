@@ -12,3 +12,12 @@ Disagreements: McClellan's highlights (PDF p. 24) give 20% and 13% where its res
 - winograd_2020b numbering: the PDF is the online-first version, printed 1-7. Pages were cited as 245-251 per prep.json (p. 245 = printed 1). Renumber if wanted.
 - Seal 2005 (jurban/jti053) was not staged, so it was not used.
 - Levengood 2021 was mis-saved and not used.
+
+## Fix pass after checker 1094 (2026-12-08)
+- Restored anchors, in `patch_v65_w1093b.json` and reopened for a new check:
+  - `cl_opi_naloxone_risk_compensation` anchor **13**: the two kinds of law and the critics' reasoning (PDF p. 5), with the locate inside the definitions passage.
+  - Anchor **18**: the use measure does not rule out more use by people already using (PDF p. 13). The locate now sits on those words.
+  - Anchor **20**: Figure 4, with its footnote from the text layer. The plotted estimates and the axis were read on the page picture and are labelled as the editors' reading, because the image has no text the packet can hold.
+- No anchors were restored for `cl_opi_supervised_injection_crime`: all its new anchors were confirmed.
+- Anchors 22 (affiliations) and 29 (Winograd limits) keep the checker's trimmed text. The answer does not use the dropped parts (the survey-runner note, the conflict statement, the grant number), so no sentence changed.
+- The checker's line fixes are already applied in `w1093_simple.json`: both upper bounds in how[1], and the naloxone short now reads "Not so far, but the evidence is thin". These fixes match the statement and plain, which already give both bounds and say the evidence is insufficient.
