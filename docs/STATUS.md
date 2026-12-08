@@ -1,10 +1,19 @@
 # Project status and work queue
 
-Updated 2026-12-08 (site 2.36.22, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
+Updated 2026-12-08 (site 2.36.25, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
 page states the same in public terms. The project's history is in the GitHub repository vasilissampalis/pharmakon (METHODS §11).
 
 ## Where things stand
 
+- **8 December 2026, 10:50 to about 13:00 (Athens), published: site 2.36.25, lean-pipeline batch h08 (the rest of the myth list, batch 8;
+  ranks 266-293: caffeine, nicotine, cocaine), 7 new myth answers and 5 revised.** New: coffee and bones (`cl_caf_bones_growth`, Heaney 2002),
+  caffeine deaths (`cl_caf_deaths`, Jones 2017: 51 published deaths, all after tablets or powder; Temple 2017), light cigarettes
+  (`cl_nic_light_cigarettes`, Song 2017), vaping and later smoking in young people (`cl_nic_vaping_gateway`, contested: Soneji 2017, O'Brien 2021,
+  Sun 2022), shisha (`cl_nic_shisha`, Akl 2010, Waziry 2016), quitting late (`cl_nic_quit_late`, Jha 2020), cocaine overdose (`cl_coc_overdose`,
+  Kaye 2004). Revised: coffee and health (Grosso 2017), beliefs that nicotine causes cancer (Villanti 2026), EVALI (Pray 2020, Feldman 2021;
+  section 7, held for his approval), cocaine and heart attacks (Mittleman 1999), cocaine and the nose (Trimarchi 2014). Not read: meredith_2013
+  (his file is a copy of Grosso 2017; "Is caffeine addictive?" waits), lindson_2025 (superseded by pub11, cited). Writers Opus 5.5 (effort high),
+  checkers Sonnet (effort medium): 1,949,600 agent tokens for 12 answers, about 162,500 an answer. Progress: `data/verification/v65/progress.json`, h08.
 - **8 December 2026, 00:00 to about 02:00 (Athens), published: site 2.36.22, lean-pipeline batch h07 (the rest of the myth list, batch 7;
   ranks 241-263 of the papers he saved on 7 December), 7 new myth answers and 7 revised.** New: what causes a hangover, as one review sees it
   (`cl_alc_hangover_causes`), alcohol with energy drinks (`cl_alc_energy_drinks`), women's and men's blood alcohol after the same drink
