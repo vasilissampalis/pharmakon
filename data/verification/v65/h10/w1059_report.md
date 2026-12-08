@@ -23,5 +23,5 @@ and the site gives no such guidance; Parrott's survey of 205 volunteers (p. 158)
 overheating. No retraction or correction notice appears on any page read. No filter stopped a step.
 
 ## Checks
-`v65_anchorcheck.py`: 14 anchors, 0 to fix on the first run. Claim valid against the schema; patch dry-run clean;
-three cards pass `check_card.py`.
+`v65_anchorcheck.py`: 14 anchors, 0 to fix on the first run. Claim schema-valid, patch dry-run clean, three cards
+pass `check_card.py`.
