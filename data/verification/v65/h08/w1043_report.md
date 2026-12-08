@@ -20,3 +20,24 @@ causal step: they write the evidence is not sufficient for causality. Its SEER f
 
 Cards: `sc_villanti_2026`, `sc_song_2017`, `sc_pray_2020`, `sc_feldman_2021`. Anchor check: 21 anchors, 0 to fix. No
 paper added nothing; no filter stopped a step.
+
+## Fix pass after checker 1048 (8 December 2026)
+
+Every verdict applied and followed through statement, plain, magnitude, grade reasoning, lines and cards. Live answers
+changed only by `data/claims/_incoming/patch_v65_w1043b.json` (applied): `cl_nic_cancer` 0.4.1 to 0.5.0 (the 116
+respondents, 45.3%, are now "counted as incorrect", not "agreed"), `cl_can_evali` 0.5.0 to 0.6.0 (the review's
+searches, not "no study", wherever silence was stated as a fact about all research). `cl_nic_light_cigarettes` 0.1.0
+to 0.1.1 in `_incoming`: references 6 and 11, the figure caption on burning, "two" cigarettes dropped, the
+inhalation-depth sentence and the ultralights latency removed from the anchors whose packets did not carry them, and
+the same silence-as-fact wording corrected in statement, plain, magnitude and grade notes. Cards 2 and 4 stay removed;
+two new ones replace them (gum and cancer counts; the breadth of the case definition), so each answer has two. Card 6's
+correction is echoed in the `short` and `how` lines, which no longer say exposure "did not fall".
+
+**restored** (for a whole-page re-check):
+- `cl_can_evali`, Pray et al. (2020), p. 239, "However, no patients reported exclusive": no patient in the Wisconsin
+  clusters reported using nicotine products only. New anchor in the patch file.
+- `cl_nic_light_cigarettes`, Song et al. (2017), PDF pp. 9 and 12, "direct assessment of filter ventilation on risk has
+  not been done": that direct assessment has not been done and is not feasible, and that the risk of the most
+  ventilated "ultralights" cannot be assessed at this time. New anchor in the claim.
+
+Anchor check after the fixes: 12 anchors, 0 to fix.
