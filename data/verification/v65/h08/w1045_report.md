@@ -21,3 +21,23 @@
 - Responses at overdoses people had seen (giving other drugs, CPR) were left out as emergency guidance, which is the senior author's.
 
 No paper added nothing. No automatic filter stopped a step. No retraction notice on any page read.
+
+## Fix pass after checker 1047 (2026-12-08)
+All corrections are carried through. The changes to cocaine.json are in `patch_v65_w1045b.json`, now applied.
+- **cl_nic_quit_late:**
+  - The 97% is gone. In its place stands Box 1's "nearly all" (anchor 0).
+  - The figure for 60 is now named as the author's own calculation.
+  - The paper says "after five years", and the wording now matches it.
+- **cl_coc_heart:**
+  - The figure reading is out.
+  - The question now reads "Can cocaine trigger a heart attack?"
+  - One card was removed and replaced with a new one: "rests on just 9 heart attacks".
+- **cl_coc_overdose:**
+  - The plain text and the How lines no longer compare overdose rates by route.
+  - "About 6 in 10" replaces "two in three" for the 64%.
+- **cl_coc_nose_damage:** the remark on repair results is out of the statement.
+
+**Restored (please re-check against the whole page):**
+- cl_coc_heart, p. 2739, Discussion, 5th to 7th paragraphs: "No data were collected on the method of cocaine exposure". Covers route, self-report, survival and recall limits.
+- cl_nic_quit_late, PDF p. 36, Competing interests and Funding: "The funders had no role in study design, data collection and interpretation".
+- cl_coc_overdose, p. 1321, Acknowledgements: "This study was funded by the Australian Government Department of Health and Ageing".
