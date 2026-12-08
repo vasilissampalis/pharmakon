@@ -1,9 +1,26 @@
 # Project status and work queue
 
-Updated 2026-12-08 (site 2.36.28, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
+Updated 2026-12-08 (site 2.36.29, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
 page states the same in public terms. The project's history is in the GitHub repository vasilissampalis/pharmakon (METHODS §11).
 
 ## Where things stand
+
+- **8 December 2026, 14:26 to about 16:30 (Athens), published: site 2.36.29, lean-pipeline batch h11 (the rest of the myth
+  list, batch 11; ranks 361-393: ketamine, DXM, nitrous oxide, cannabis), 8 new myth answers and 4 revised.** New: is ketamine addictive
+  (`cl_ket_addictive`, Liu 2016: human evidence thin, animal findings labelled), is DXM addictive (`cl_dxm_addictive`, Miller 2005: one
+  person's case), is cough syrup safe to trip on (`cl_dxm_otc_safe`, Wilson 2011 poison centres: 48 in 100 cases with a known outcome
+  moderate or major; Logan 2009: five deaths after bulk powder bought online, not syrup), laughing gas and the dentist
+  (`cl_n2o_dentist_vs_recreational`, Tshagharyan 2025, Chiew 2022: nerve damage after heavy repeated use; no medical-use group), can
+  laughing gas kill (`cl_n2o_deaths`, Wagner 1992, Chiew 2022 coroners' data), cannabis for anxiety and depression
+  (`cl_can_mental_health_treatment`, Black 2019: THC medicines no better than placebo for depression), driving high
+  (`cl_can_driving_crash_risk`, Brubacher 2019: THC not detectably linked to being judged responsible, underpowered; alcohol 0.08%+ six
+  times the odds), legalisation and use (`cl_can_legal_more_use`, Hall & Lynskey 2020, Assanangkornchai 2023, second-hand). Revised: cancer
+  (Ghasemiesfe 2019; section 7: the new version waits for his approval), psychosis (Kuepper 2011), motivation (Lac & Luk 2018), chronic
+  pain (Wang 2021).
+- **Measure (h11).** Opus writers (effort high), Sonnet checkers (effort medium), no writer stopped by a filter: 2,040,845 agent tokens for
+  12 answers, about 170,070 an answer.
+- **Waiting on him (h11).** Re-save Simmons 2022 (his file is a copy of Wang 2021); the 2020 correction to Black 2019; his approval of the
+  revised cannabis-and-cancer answer (section 7). Skipped, never retried: the PCP-and-violence myth (writer 858's filter stop).
 
 - **8 December 2026, 12:53 to about 17:00 (Athens), published: site 2.36.28, lean-pipeline batch h10 (the rest of the myth
   list, batch 10; rank 294 and ranks 327-357: study drugs, MDMA, LSD, ayahuasca, 5-MeO-DMT, peyote, 2C-B), 6 new myth answers and 4
