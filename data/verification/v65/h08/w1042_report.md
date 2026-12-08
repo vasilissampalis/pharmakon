@@ -15,3 +15,17 @@
 None. Temple's poison-centre and pregnancy passages were not used because they are outside the death question.
 
 No filter stopped any step. No retraction or correction notice appears on any paper's pages.
+
+## Fix pass after checker 1046 (2026-12-08)
+All corrections were carried through the statements, plain text and lines. Changes:
+- Coffee: Grosso's "convincing" grade is now explained as needing trial evidence. The 4–5 cups comparison and the conflicts note were removed.
+- Deaths: the cause of death is reworded to "heart and circulation events". "Rare" is attributed to Temple. The co-ingested drugs' "added to the harm" was dropped.
+- Bones: the plain text now gives the low-calcium condition.
+- Two cards were added, one each for bones and deaths.
+
+Restored (whole-page re-check please):
+- cl_caf_coffee_health, new anchor grosso_2017 PDF p. 13 (Table 3 and the paragraph under it): the grades, the caffeine probable rows and the absence of a "convincing" row.
+- cl_caf_deaths, new anchor jones_2017 pp. 167, 170 (abstract and Co-ingested drugs): other drugs found mostly at therapeutic levels; the author's judgment on drinks alone; caffeine the only drug in 5 of 20 Swedish deaths.
+
+Disagreement for the editor: the checker's coffee `rate` line says the review authors rated the evidence "low or very low". That fits Poole (GRADE), but Grosso used probable/possible grades (PDF pp. 4, 13). A suggested fix: "Poole's authors rated...".
+- The bones `short` line was changed from "Growth was not studied." to "This review did not look at growth." The old wording turned one source's silence into a claim about all research (role sheet, error 1).
