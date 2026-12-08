@@ -23,3 +23,21 @@ p. 427 extracts "2.46" as "2 .46"; the anchor notes it. Bergman extracts poorly 
 image too and its one p. 696 anchor matches "near"; Carstairs Table 1, read at 150 dpi, agrees with the text. No
 retraction notice seen. Anchor check: 30 anchors, 0 to fix; patch dry-run and schema
 clean.
+
+## Fix pass after checker 1067 (8 December 2026)
+
+Every correction followed through statement, plain, magnitude, limits, grade notes, lines, cards and study cards; no
+number or direction of mine changed except one error of my own, corrected: 26 of 31 male is 84 in 100, not 26 in 100.
+Company descriptions the conflict pages do not carry are gone; "no study has compared" is now what Ermakova reports;
+the California count is exposures to peyote or mescaline alone, followed to a known outcome. A second card was added
+for dmt-ayahuasca, which the rejected card left with one (two per answer per page now).
+
+**Restored anchors** (cut from the packets, each standing on the page; all for the whole-page re-check, no tables):
+`cl_5meo_vs_dmt` reckweg_2022 p. 130, MAO-A and CYP2D6 to bufotenine; reckweg_2022 p. 130, the 5-HT2A emphasis for
+most psychedelics. `cl_2cb_vs_psilocybin` mallaroni_2023 p. 424, participants; mallaroni_2023 p. 424, design,
+register and the bitter-lemon drink; mallaroni_2023 p. 430, the authors' note that the empathy tasks ran at the tail
+end of effects (printed p. 430, not 429). `cl_mesc_peyote_long_term` bergman_1971 p. 697, case descriptions;
+carstairs_2010 p. 350, inclusion and exclusion criteria; carstairs_2010 p. 352, the first limitations including
+voluntary reporting.
+
+Patches `patch_v65_w1063b.json` and `patch_v65_w1063c.json` applied. Anchor check clean on all three answers.
