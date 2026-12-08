@@ -17,36 +17,42 @@
   "psilocybin"
  ],
  "made": {
-  "on": "2026-11-30",
+  "on": "2026-12-08",
   "models": {
-   "reader": "gemini:gemini-3.1-flash-lite",
-   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "checker": "openrouter:openai/gpt-6-luna",
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "groq:openai/gpt-oss-120b",
    "planner": "groq:openai/gpt-oss-120b",
-   "team": "team B",
-   "reader_2": "groq:openai/gpt-oss-20b",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "46331449642",
-  "read_seconds": 52,
+  "run": "47963379963",
+  "read_by": {
+   "gemini-3.5-flash-lite": 2,
+   "gpt-oss-20b": 1,
+   "gemini-3.1-flash-lite": 1
+  },
+  "read_seconds": 64,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
-  "neurons": 413.7,
-  "seconds": 109
+  "neurons": 0.0,
+  "seconds": 192
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "no draft passed: broken at try 3: but: it says “lead to”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out",
  "gates": {
-  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gemini-3.1-flash-lite read from there",
-  "read": "9 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "10 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how2: a word a 14-year-old would not know (“serotonergic”): say it in everyday words, or explain it in brackets right after it)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.53, but 0.98, how1 0.87, how3 0.84, how4 0.95",
-  "check": "short: NOT accepted: The passages do not establish that receptor activation causes both hallucinations and altered consciousness. The only passage saying psilocybin is converted to psilocin is from the Alcohol and Drug Foundation, which does not meet the editor; but: NOT accepted: The passage specifies gaps in establishing the mechanistic relationship between single doses and long-term beneficial or therapeutic effects; the sentence broadens this to long-term effects generally.; how1: accepted; how3: NOT accepted: The wording is supported by the passage, but its source is the Alcohol and Drug Foundation, which does not meet the editor's requirement to use a peer-reviewed paper or an official body's page.; how4: NOT accepted: The passage says individuals using magic mushrooms experience these effects; it does not state that psilocybin and psilocin themselves cause them."
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Magic mushrooms work by activating the brain's serotonin 2A receptor, causing hallucinations and altered consciousness. Psilocybin is converted to psilocin, which has psychoactive properties.”: The passages do not establish that receptor activation causes both hallucinations and al",
+  "rules": "broken at try 3: but: it says “lead to”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
  },
  "sources": [
   {
@@ -111,10 +117,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
+     "verified_on": "2026-12-08",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-08"
      }
     },
     "volume": "14",
@@ -137,40 +143,31 @@
    "design": null,
    "findings": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "Psilocybin, commonly known as “magic mushrooms”, works at the serotonin receptor, 5-HT2A.",
-     "text": "Psilocybin works at the 5-HT2A serotonin receptor.",
+     "passage": 17,
+     "where": "3. Alternative Medications",
+     "quote": "These chemical compounds have been known to act on the serotonergic 5-HT2A receptors. They play a role in learning, memory, hallucinations, and neurocognitive disorders. These activate many pathways which release oxytocin and acetylcholine.",
+     "text": "These chemical compounds act on serotonergic 5-HT2A receptors, playing a role in learning, memory, hallucinations, and neurocognitive disorders while activating pathways that release oxytocin and acetylcholine.",
      "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 17,
      "where": "3. Alternative Medications",
-     "quote": "These chemical compounds have been known to act on the serotonergic 5-HT2A receptors. They play a role in learning, memory, hallucinations, and neurocognitive disorders. These activate many pathways which release oxytocin and acetylcholine.",
-     "text": "Psilocybin acts on serotonergic 5-HT2A receptors and activates pathways that release oxytocin and acetylcholine.",
+     "quote": "Further investigation carried out by Ly et al. found that the neuronal remodeling is seen in these drugs through the activation of the 5-HT2A, mTOR, and TrkB (tropomyosin receptor kinase B) receptors.",
+     "text": "Neuronal remodeling is seen with these drugs through the activation of 5-HT2A, mTOR, and TrkB receptors.",
      "id": "F2",
-     "second_hand": ""
+     "second_hand": "Further investigation carried out by Ly et al found that the neuronal remodeling is seen in these drugs through the activation of the 5-HT2A, mTOR, and TrkB (tropomyosin receptor k"
     },
     {
      "passage": 23,
      "where": "4. Mechanisms of Action",
      "quote": "In analyzing fMRI studies involving psilocybin, Carhart-Harris et al. proposed that they “disintegrate” brain networks and increase the connectivity established within networks.",
-     "text": "Psilocybin disintegrates brain networks and increases connectivity within networks.",
+     "text": "Psilocybin disintegrates brain networks and increases connectivity established within networks.",
      "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "However, the studies that have looked at alternative plant-based medications such as THC, CBD, and psilocybin have been small in terms of their sample size and may not consider the demographic or genetic differences in the population",
-     "text": "Studies on psilocybin have small sample sizes and may not account for demographic or genetic differences.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "A"
   },
   {
@@ -199,10 +196,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-30",
+     "verified_on": "2026-12-08",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-30"
+      "checked_on": "2026-12-08"
      },
      "online_first_year": 2022
     },
@@ -226,31 +223,31 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "This review focuses on these stunning effects and summarizes our current knowledge on which behavioral, biochemical, neuroimaging, and electrophysiological data support that the intriguing effects of psychedelics on the human brain and mind are based on neural plasticity.",
-    "text": "a review of research on the effects of classical psychedelics on the human brain and mind"
+    "quote": "The serotonergic classical psychedelics include compounds that primarily activate the brain’s serotonin 2 A receptor (5-HT2AR), such as LSD, psilocybin, and DMT (ayahuasca).",
+    "text": "Review of human and animal studies on classical psychedelics"
    },
    "findings": [
     {
      "passage": 14,
      "where": "Molecular, structural and functional neuroplasticity: Neuroimaging studies › Positron emission tomography (PET)",
-     "quote": "There is little doubt, however, that stimulation of the neocortical 5-HT2AR is a requirement for the psychedelic experience to occur.",
-     "text": "Stimulation of the neocortical 5-HT2AR is required for the psychedelic experience to occur.",
+     "quote": "Blocking 5-HT2A/5-HT2C receptors with the 5-HT2AR antagonist ketanserin abolishes virtually all of the subjective effects of subsequently given psilocybin, LSD, and DMT in humans",
+     "text": "In humans, blocking 5-HT2A/5-HT2C receptors with ketanserin eliminates the subjective effects of psilocybin, LSD, and DMT.",
      "id": "F4",
      "second_hand": ""
     },
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "The serotonergic classical psychedelics include compounds that primarily activate the brain’s serotonin 2 A receptor (5-HT2AR), such as LSD, psilocybin, and DMT (ayahuasca).",
-     "text": "Classical psychedelics like psilocybin primarily activate the brain's serotonin 2 A receptor.",
+     "passage": 14,
+     "where": "Molecular, structural and functional neuroplasticity: Neuroimaging studies › Positron emission tomography (PET)",
+     "quote": "there is a tight correlation between plasma psilocin, cerebral 5-HT2AR occupancy as measured with PET, and the perceived intensity of the psychedelic experience",
+     "text": "In humans, plasma psilocin levels, cerebral 5-HT2AR occupancy, and perceived intensity of the psychedelic experience are tightly correlated.",
      "id": "F5",
      "second_hand": ""
     },
     {
-     "passage": 9,
-     "where": "Introduction",
-     "quote": "The findings point to psychedelics inducing molecular and cellular adaptations related to neuroplasticity and these are suggested to occur in parallel to and potentially underly the clinical effects of psychedelics.",
-     "text": "Psychedelics induce molecular and cellular adaptations related to neuroplasticity that may underlie their clinical effects.",
+     "passage": 14,
+     "where": "Molecular, structural and functional neuroplasticity: Neuroimaging studies › Positron emission tomography (PET)",
+     "quote": "There is little doubt, however, that stimulation of the neocortical 5-HT2AR is a requirement for the psychedelic experience to occur",
+     "text": "In humans, stimulation of neocortical 5-HT2AR is required for the psychedelic experience.",
      "id": "F6",
      "second_hand": ""
     }
@@ -259,9 +256,9 @@
     {
      "passage": 23,
      "where": "Summary and suggested future research",
-     "quote": "As should be clear from the present review, there are substantial knowledge gaps to cover before one can confidently establish the mechanistic relationship between exposure to single doses of classical psychedelic drugs and long-term beneficial/therapeutic effects",
-     "text": "There are significant knowledge gaps regarding the mechanistic relationship between single doses of psychedelics and their long-term therapeutic effects.",
-     "id": "L2",
+     "quote": "there are substantial knowledge gaps to cover before one can confidently establish the mechanistic relationship between exposure to single doses of classical psychedelic drugs and long-term beneficial/therapeutic effects in both healthy humans and in patients with psychiatric disorders",
+     "text": "The mechanistic relationship between single psychedelic doses and long-term effects remains uncertain due to substantial knowledge gaps.",
+     "id": "L1",
      "second_hand": ""
     }
    ],
@@ -292,15 +289,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       30
+       12,
+       8
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-30"
+     "verified_on": "2026-12-08"
     },
     "publisher": "Government of Canada"
    },
@@ -321,7 +318,7 @@
      "passage": 4,
      "where": "About magic mushrooms",
      "quote": "Psilocybin and psilocin are hallucinogens that produce effects similar to LSD. Individuals using magic mushrooms experience hallucinations and an altered state of consciousness.",
-     "text": "Psilocybin and psilocin are hallucinogens that cause individuals to experience hallucinations and an altered state of consciousness.",
+     "text": "Psilocybin and psilocin are hallucinogens that cause people who use magic mushrooms to experience hallucinations and an altered state of consciousness.",
      "id": "F7",
      "second_hand": ""
     },
@@ -362,15 +359,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       30
+       12,
+       8
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-30"
+     "verified_on": "2026-12-08"
     }
    },
    "title": "Psilocybin (magic mushrooms)",
@@ -390,8 +387,16 @@
      "passage": 1,
      "where": "What are magic mushrooms?",
      "quote": "When magic mushrooms are taken, the psilocybin is converted in the body to psilocin, which is the chemical with psychoactive properties.",
-     "text": "When magic mushrooms are consumed, the body converts psilocybin into psilocin, which is the chemical that has psychoactive properties.",
+     "text": "When magic mushrooms are taken, the psilocybin is converted in the body to psilocin, which is the chemical with psychoactive properties.",
      "id": "F9",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "What are magic mushrooms?",
+     "quote": "Psilocybin is a psychedelic, which means it can affect all the senses, impacting a person’s thinking, sense of time and emotions.",
+     "text": "Psilocybin is a psychedelic, which means it can affect all the senses, impacting a person's thinking, sense of time and emotions.",
+     "id": "F10",
      "second_hand": ""
     }
    ],
@@ -401,7 +406,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "specific long‑term neural circuit changes",
+ "missing": "exact downstream signaling pathways",
  "wanted": [
   {
    "doi": "10.1097/mjt.0000000000001724",
@@ -458,6 +463,14 @@
    "why": "passed every gate",
    "short": "Psilocin sits into 5-HT2A receptors in the brain. This activates them, which can change mood, imagination, and perception.",
    "complete": true
+  },
+  {
+   "on": "2026-11-30",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -470,9 +483,21 @@
    "thrown": [
     {
      "kind": "text",
-     "text": "a narrative review of clinical evidence regarding alternative pain treatments",
-     "quote": "Alternative Options for Complex, Recurrent Pain States Using Cannabinoids, Psilocybin, and Ketamine: A Narrative Review of Clinical Evidence (2022), Neurology international.",
+     "text": "a narrative review of clinical evidence evaluating alternative options for complex, recurrent pain states",
+     "quote": "Alternative Options for Complex, Recurrent Pain States Using Cannabinoids, Psilocybin, and Ketamine: A Narrative Review of Clinical Evidence (2022)",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "However, the studies that have looked at alternative plant-based medications such as THC, CBD, and psilocybin have been small in terms of their sample size and may not consider the demographic or gene",
+     "why": "no sentence"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "At present, it is unclear whether the effects reported in these studies translate to the general population or even are significant.",
+     "why": "no sentence"
     }
    ]
   },
@@ -482,7 +507,14 @@
    "kind": "review",
    "at": "10.1038/s41386-022-01361-x",
    "kept": 3,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "Current evidence is limited by the lack of large-scale, placebo-controlled trials with long-term follow-up.",
+     "quote": "there is a need for large-scale, placebo-controlled randomized trials of personality, cognition, and other long-term effects with several assessments over at least 12 months",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Psilocybin and psilocin (Magic mushrooms)",
@@ -497,201 +529,48 @@
    "read": "page",
    "kind": "official",
    "at": "https://adf.org.au/drug-facts/psilocybin/",
-   "kept": 1,
+   "kept": 2,
    "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "F5",
-   "F2",
    "F9",
-   "F7"
+   "F1"
   ],
   "direct": "",
   "but": [
-   "L2"
+   "L1"
   ],
   "how": [
    [
-    "DB",
-    "F5",
-    "F4"
+    "F9",
+    "F10"
+   ],
+   [
+    "F7",
+    "F8"
    ],
    [
     "F1",
     "F2"
    ],
    [
-    "F9"
-   ],
-   [
-    "F7"
+    "F5",
+    "F6"
    ]
   ],
-  "unanswered": "specific long‑term neural circuit changes"
- },
- "dropped": [
-  {
-   "try": 1,
-   "part": "how2",
-   "text": "Psilocybin works at the 5-HT2A serotonin receptor, acting on serotonergic receptors and releasing oxytocin and acetylcholine.",
-   "rests_on": [
-    {
-     "label": "F1",
-     "ref": "edinoff_2022",
-     "where": "Abstract",
-     "quote": "Psilocybin, commonly known as “magic mushrooms”, works at the serotonin receptor, 5-HT2A.",
-     "sha": "1a69f98b2351415f"
-    },
-    {
-     "label": "F2",
-     "ref": "edinoff_2022",
-     "where": "3. Alternative Medications",
-     "quote": "These chemical compounds have been known to act on the serotonergic 5-HT2A receptors. They play a role in learning, memory, hallucinations, and neurocognitive disorders. These activate many pathways which release oxytocin and acetylcholine.",
-     "sha": "45ac62803417b734"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: a word a 14-year-old would not know (“serotonergic”): say it in everyday words, or explain it in brackets right after it"
-  },
-  {
-   "try": 1,
-   "part": "how4",
-   "text": "Psilocybin and psilocin cause hallucinations and an altered state of consciousness.",
-   "rests_on": [
-    {
-     "label": "F7",
-     "ref": "healthcanada_magic-mushrooms",
-     "where": "About magic mushrooms",
-     "quote": "Psilocybin and psilocin are hallucinogens that produce effects similar to LSD. Individuals using magic mushrooms experience hallucinations and an altered state of consciousness.",
-     "sha": "d5be171b1b92f320"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
-  },
-  {
-   "try": 2,
-   "part": "how2",
-   "text": "Psilocybin acts on serotonergic 5-HT2A receptors and activates pathways that release oxytocin and acetylcholine.",
-   "rests_on": [
-    {
-     "label": "F1",
-     "ref": "edinoff_2022",
-     "where": "Abstract",
-     "quote": "Psilocybin, commonly known as “magic mushrooms”, works at the serotonin receptor, 5-HT2A.",
-     "sha": "1a69f98b2351415f"
-    },
-    {
-     "label": "F2",
-     "ref": "edinoff_2022",
-     "where": "3. Alternative Medications",
-     "quote": "These chemical compounds have been known to act on the serotonergic 5-HT2A receptors. They play a role in learning, memory, hallucinations, and neurocognitive disorders. These activate many pathways which release oxytocin and acetylcholine.",
-     "sha": "45ac62803417b734"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: a word a 14-year-old would not know (“serotonergic”): say it in everyday words, or explain it in brackets right after it"
-  },
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "Psilocybin works at the 5-HT2A serotonin receptor and acts on serotonergic 5-HT2A receptors, activating pathways that release oxytocin and acetylcholine.",
-   "rests_on": [
-    {
-     "label": "F1",
-     "ref": "edinoff_2022",
-     "where": "Abstract",
-     "quote": "Psilocybin, commonly known as “magic mushrooms”, works at the serotonin receptor, 5-HT2A.",
-     "sha": "1a69f98b2351415f"
-    },
-    {
-     "label": "F2",
-     "ref": "edinoff_2022",
-     "where": "3. Alternative Medications",
-     "quote": "These chemical compounds have been known to act on the serotonergic 5-HT2A receptors. They play a role in learning, memory, hallucinations, and neurocognitive disorders. These activate many pathways which release oxytocin and acetylcholine.",
-     "sha": "45ac62803417b734"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: a word a 14-year-old would not know (“serotonergic”): say it in everyday words, or explain it in brackets right after it"
-  },
-  {
-   "try": 3,
-   "part": "how3",
-   "text": "When magic mushrooms are consumed, the body converts psilocybin into psilocin, which has psychoactive properties.",
-   "rests_on": [
-    {
-     "label": "F9",
-     "ref": "adf_psilocybin",
-     "where": "What are magic mushrooms?",
-     "quote": "When magic mushrooms are taken, the psilocybin is converted in the body to psilocin, which is the chemical with psychoactive properties.",
-     "sha": "c5ac975ed3cd3663"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The wording is supported by the passage, but its source is the Alcohol and Drug Foundation, which does not meet the editor's requirement to use a peer-reviewed paper or an official body's page."
-  },
-  {
-   "try": 3,
-   "part": "how4",
-   "text": "Psilocybin and psilocin cause individuals to experience hallucinations and an altered state of consciousness.",
-   "rests_on": [
-    {
-     "label": "F7",
-     "ref": "healthcanada_magic-mushrooms",
-     "where": "About magic mushrooms",
-     "quote": "Psilocybin and psilocin are hallucinogens that produce effects similar to LSD. Individuals using magic mushrooms experience hallucinations and an altered state of consciousness.",
-     "sha": "d5be171b1b92f320"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The passage says individuals using magic mushrooms experience these effects; it does not state that psilocybin and psilocin themselves cause them."
-  }
- ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.5284,
-   "but": 0.9775,
-   "how1": 0.8683,
-   "how3": 0.84,
-   "how4": 0.9512
-  },
-  "scores_quotes_alone": {
-   "short": 0.8934,
-   "but": 0.9544,
-   "how1": 0.7254,
-   "how3": 0.8049,
-   "how4": 0.8064
-  }
+  "unanswered": "exact downstream signaling pathways"
  },
  "tries": [
   {
    "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Magic mushrooms work by activating the brain's serotonin 2A receptor, causing hallucinations and an altered state of consciousness. They release oxytocin and acetylcholine.",
+     "text": "Psilocybin turns into psilocin in the body. This chemical acts on brain serotonin 5-HT2A receptors, which are involved in learning, memory, and hallucinations.",
      "rests_on": [
-      {
-       "label": "F5",
-       "ref": "knudsen_2023",
-       "where": "Abstract",
-       "quote": "The serotonergic classical psychedelics include compounds that primarily activate the brain’s serotonin 2 A receptor (5-HT2AR), such as LSD, psilocybin, and DMT (ayahuasca).",
-       "sha": "faf856b69236f4c3"
-      },
-      {
-       "label": "F2",
-       "ref": "edinoff_2022",
-       "where": "3. Alternative Medications",
-       "quote": "These chemical compounds have been known to act on the serotonergic 5-HT2A receptors. They play a role in learning, memory, hallucinations, and neurocognitive disorders. These activate many pathways which release oxytocin and acetylcholine.",
-       "sha": "45ac62803417b734"
-      },
       {
        "label": "F9",
        "ref": "adf_psilocybin",
@@ -699,95 +578,186 @@
        "quote": "When magic mushrooms are taken, the psilocybin is converted in the body to psilocin, which is the chemical with psychoactive properties.",
        "sha": "c5ac975ed3cd3663"
       },
+      {
+       "label": "F1",
+       "ref": "edinoff_2022",
+       "where": "3. Alternative Medications",
+       "quote": "These chemical compounds have been known to act on the serotonergic 5-HT2A receptors. They play a role in learning, memory, hallucinations, and neurocognitive disorders. These activate many pathways which release oxytocin and acetylcholine.",
+       "sha": "45ac62803417b734"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "It is not known how single doses lead to long-term beneficial or therapeutic effects in healthy people or patients.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "knudsen_2023",
+       "where": "Summary and suggested future research",
+       "quote": "there are substantial knowledge gaps to cover before one can confidently establish the mechanistic relationship between exposure to single doses of classical psychedelic drugs and long-term beneficial/therapeutic effects in both healthy humans and in patients with psychiatric disorders",
+       "sha": "ad7fffd5cadf779b"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it says “lead to”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
+    },
+    {
+     "part": "how1",
+     "text": "Psilocybin is converted to psilocin, the active chemical that can affect all senses, thinking, time, and emotions.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "adf_psilocybin",
+       "where": "What are magic mushrooms?",
+       "quote": "When magic mushrooms are taken, the psilocybin is converted in the body to psilocin, which is the chemical with psychoactive properties.",
+       "sha": "c5ac975ed3cd3663"
+      },
+      {
+       "label": "F10",
+       "ref": "adf_psilocybin",
+       "where": "What are magic mushrooms?",
+       "quote": "Psilocybin is a psychedelic, which means it can affect all the senses, impacting a person’s thinking, sense of time and emotions.",
+       "sha": "c5ac975ed3cd3663"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "People who use magic mushrooms experience hallucinations, distorted reality, mixed senses, and altered time.",
+     "rests_on": [
       {
        "label": "F7",
        "ref": "healthcanada_magic-mushrooms",
        "where": "About magic mushrooms",
        "quote": "Psilocybin and psilocin are hallucinogens that produce effects similar to LSD. Individuals using magic mushrooms experience hallucinations and an altered state of consciousness.",
        "sha": "d5be171b1b92f320"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not establish that activating the receptor causes hallucinations or an altered state. Also, the claim that the compounds release oxytocin and acetylcholine repeats a loose claim about drugs in general that the editor’s note "
-    },
-    {
-     "part": "but",
-     "text": "There are knowledge gaps about the relationship between single doses and long-term effects.",
-     "rests_on": [
-      {
-       "label": "L2",
-       "ref": "knudsen_2023",
-       "where": "Summary and suggested future research",
-       "quote": "As should be clear from the present review, there are substantial knowledge gaps to cover before one can confidently establish the mechanistic relationship between exposure to single doses of classical psychedelic drugs and long-term beneficial/therapeutic effects",
-       "sha": "ad7fffd5cadf779b"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage specifies long-term beneficial or therapeutic effects; the sentence broadens this to long-term effects generally."
-    },
-    {
-     "part": "how1",
-     "text": "Classical psychedelics like psilocybin activate the brain's serotonin 2A receptor, found in a review of research on human brain and mind effects.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "knudsen_2023",
-       "where": "Abstract",
-       "quote": "This review focuses on these stunning effects and summarizes our current knowledge on which behavioral, biochemical, neuroimaging, and electrophysiological data support that the intriguing effects of psychedelics on the human brain and mind are based on neural plasticity.",
-       "sha": "faf856b69236f4c3"
       },
       {
-       "label": "F5",
-       "ref": "knudsen_2023",
-       "where": "Abstract",
-       "quote": "The serotonergic classical psychedelics include compounds that primarily activate the brain’s serotonin 2 A receptor (5-HT2AR), such as LSD, psilocybin, and DMT (ayahuasca).",
-       "sha": "faf856b69236f4c3"
-      },
-      {
-       "label": "F4",
-       "ref": "knudsen_2023",
-       "where": "Molecular, structural and functional neuroplasticity: Neuroimaging studies › Positron emission tomography (PET)",
-       "quote": "There is little doubt, however, that stimulation of the neocortical 5-HT2AR is a requirement for the psychedelic experience to occur.",
-       "sha": "bf1a256d1be599b2"
+       "label": "F8",
+       "ref": "healthcanada_magic-mushrooms",
+       "where": "Short-term effects of magic mushrooms / Mental effects",
+       "quote": "Magic mushrooms can also cause hallucinations and affect people by: distorting their sense of reality (they see and hear things that are not there); mixing up their senses (they believe they can see music or hear colours); altering their sense of time",
+       "sha": "2af6d21700e6c1d2"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "The body converts psilocybin into psilocin, which has psychoactive properties.",
+     "text": "These compounds activate 5-HT2A receptors, releasing oxytocin and acetylcholine. Earlier work found this activation also causes brain cell remodeling.",
      "rests_on": [
       {
-       "label": "F9",
-       "ref": "adf_psilocybin",
-       "where": "What are magic mushrooms?",
-       "quote": "When magic mushrooms are taken, the psilocybin is converted in the body to psilocin, which is the chemical with psychoactive properties.",
-       "sha": "c5ac975ed3cd3663"
+       "label": "F1",
+       "ref": "edinoff_2022",
+       "where": "3. Alternative Medications",
+       "quote": "These chemical compounds have been known to act on the serotonergic 5-HT2A receptors. They play a role in learning, memory, hallucinations, and neurocognitive disorders. These activate many pathways which release oxytocin and acetylcholine.",
+       "sha": "45ac62803417b734"
+      },
+      {
+       "label": "F2",
+       "ref": "edinoff_2022",
+       "where": "3. Alternative Medications",
+       "quote": "Further investigation carried out by Ly et al. found that the neuronal remodeling is seen in these drugs through the activation of the 5-HT2A, mTOR, and TrkB (tropomyosin receptor kinase B) receptors.",
+       "sha": "45ac62803417b734"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "Although the passage states this, it is from the Alcohol and Drug Foundation, which is neither a peer-reviewed paper nor an official body under the editor’s instruction."
+     "by": "a rule",
+     "said": "a rule: it says “causes”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
+    },
+    {
+     "part": "how4",
+     "text": "In humans, higher psilocin levels and more 5-HT2A receptor activity match a stronger psychedelic experience.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "knudsen_2023",
+       "where": "Molecular, structural and functional neuroplasticity: Neuroimaging studies › Positron emission tomography (PET)",
+       "quote": "there is a tight correlation between plasma psilocin, cerebral 5-HT2AR occupancy as measured with PET, and the perceived intensity of the psychedelic experience",
+       "sha": "bf1a256d1be599b2"
+      },
+      {
+       "label": "F6",
+       "ref": "knudsen_2023",
+       "where": "Molecular, structural and functional neuroplasticity: Neuroimaging studies › Positron emission tomography (PET)",
+       "quote": "There is little doubt, however, that stimulation of the neocortical 5-HT2AR is a requirement for the psychedelic experience to occur",
+       "sha": "bf1a256d1be599b2"
+      }
+     ],
+     "ok": true
     }
    ]
   },
   {
    "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Magic mushrooms work by activating the brain's serotonin 2 A receptor, causing hallucinations and an altered state of consciousness. They are converted into psilocin, which has psychoactive properties.",
+     "text": "Psilocybin turns into psilocin in the body. This chemical acts on brain receptors linked to learning, memory, and hallucinations.",
      "rests_on": [
       {
-       "label": "F5",
-       "ref": "knudsen_2023",
-       "where": "Abstract",
-       "quote": "The serotonergic classical psychedelics include compounds that primarily activate the brain’s serotonin 2 A receptor (5-HT2AR), such as LSD, psilocybin, and DMT (ayahuasca).",
-       "sha": "faf856b69236f4c3"
+       "label": "F9",
+       "ref": "adf_psilocybin",
+       "where": "What are magic mushrooms?",
+       "quote": "When magic mushrooms are taken, the psilocybin is converted in the body to psilocin, which is the chemical with psychoactive properties.",
+       "sha": "c5ac975ed3cd3663"
       },
+      {
+       "label": "F1",
+       "ref": "edinoff_2022",
+       "where": "3. Alternative Medications",
+       "quote": "These chemical compounds have been known to act on the serotonergic 5-HT2A receptors. They play a role in learning, memory, hallucinations, and neurocognitive disorders. These activate many pathways which release oxytocin and acetylcholine.",
+       "sha": "45ac62803417b734"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "It is not known how single doses lead to long-term beneficial or therapeutic effects in healthy people or patients.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "knudsen_2023",
+       "where": "Summary and suggested future research",
+       "quote": "there are substantial knowledge gaps to cover before one can confidently establish the mechanistic relationship between exposure to single doses of classical psychedelic drugs and long-term beneficial/therapeutic effects in both healthy humans and in patients with psychiatric disorders",
+       "sha": "ad7fffd5cadf779b"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it says “lead to”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
+    },
+    {
+     "part": "how1",
+     "text": "Psilocybin is converted to psilocin, which can affect all senses, thinking, sense of time, and emotions.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "adf_psilocybin",
+       "where": "What are magic mushrooms?",
+       "quote": "When magic mushrooms are taken, the psilocybin is converted in the body to psilocin, which is the chemical with psychoactive properties.",
+       "sha": "c5ac975ed3cd3663"
+      },
+      {
+       "label": "F10",
+       "ref": "adf_psilocybin",
+       "where": "What are magic mushrooms?",
+       "quote": "Psilocybin is a psychedelic, which means it can affect all the senses, impacting a person’s thinking, sense of time and emotions.",
+       "sha": "c5ac975ed3cd3663"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "People who use magic mushrooms experience hallucinations, distorted reality, mixed senses, and altered time.",
+     "rests_on": [
       {
        "label": "F7",
        "ref": "healthcanada_magic-mushrooms",
@@ -796,118 +766,68 @@
        "sha": "d5be171b1b92f320"
       },
       {
-       "label": "F9",
-       "ref": "adf_psilocybin",
-       "where": "What are magic mushrooms?",
-       "quote": "When magic mushrooms are taken, the psilocybin is converted in the body to psilocin, which is the chemical with psychoactive properties.",
-       "sha": "c5ac975ed3cd3663"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not say that receptor activation causes the hallucinations and altered consciousness. The conversion passage says psilocybin—not mushrooms—is converted to psilocin, and it is from a source that does not meet the editor’s sou"
-    },
-    {
-     "part": "but",
-     "text": "There are significant knowledge gaps regarding the relationship between single doses and long-term effects.",
-     "rests_on": [
-      {
-       "label": "L2",
-       "ref": "knudsen_2023",
-       "where": "Summary and suggested future research",
-       "quote": "As should be clear from the present review, there are substantial knowledge gaps to cover before one can confidently establish the mechanistic relationship between exposure to single doses of classical psychedelic drugs and long-term beneficial/therapeutic effects",
-       "sha": "ad7fffd5cadf779b"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage identifies knowledge gaps about establishing the mechanistic relationship between single doses and long-term beneficial or therapeutic effects; the sentence broadens this to long-term effects generally."
-    },
-    {
-     "part": "how1",
-     "text": "Classical psychedelics like psilocybin primarily activate the brain's serotonin 2 A receptor, as found in a review of research on human brain and mind effects.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "knudsen_2023",
-       "where": "Abstract",
-       "quote": "This review focuses on these stunning effects and summarizes our current knowledge on which behavioral, biochemical, neuroimaging, and electrophysiological data support that the intriguing effects of psychedelics on the human brain and mind are based on neural plasticity.",
-       "sha": "faf856b69236f4c3"
-      },
-      {
-       "label": "F5",
-       "ref": "knudsen_2023",
-       "where": "Abstract",
-       "quote": "The serotonergic classical psychedelics include compounds that primarily activate the brain’s serotonin 2 A receptor (5-HT2AR), such as LSD, psilocybin, and DMT (ayahuasca).",
-       "sha": "faf856b69236f4c3"
-      },
-      {
-       "label": "F4",
-       "ref": "knudsen_2023",
-       "where": "Molecular, structural and functional neuroplasticity: Neuroimaging studies › Positron emission tomography (PET)",
-       "quote": "There is little doubt, however, that stimulation of the neocortical 5-HT2AR is a requirement for the psychedelic experience to occur.",
-       "sha": "bf1a256d1be599b2"
+       "label": "F8",
+       "ref": "healthcanada_magic-mushrooms",
+       "where": "Short-term effects of magic mushrooms / Mental effects",
+       "quote": "Magic mushrooms can also cause hallucinations and affect people by: distorting their sense of reality (they see and hear things that are not there); mixing up their senses (they believe they can see music or hear colours); altering their sense of time",
+       "sha": "2af6d21700e6c1d2"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "When magic mushrooms are consumed, the body converts psilocybin into psilocin, which has psychoactive properties.",
+     "text": "These compounds act on 5-HT2A receptors, playing a role in learning, memory, and hallucinations.",
      "rests_on": [
       {
-       "label": "F9",
-       "ref": "adf_psilocybin",
-       "where": "What are magic mushrooms?",
-       "quote": "When magic mushrooms are taken, the psilocybin is converted in the body to psilocin, which is the chemical with psychoactive properties.",
-       "sha": "c5ac975ed3cd3663"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "Although the passage states this, its source does not meet the editor’s requirement for a peer-reviewed paper or an official body’s page."
-    },
-    {
-     "part": "how4",
-     "text": "Psilocybin and psilocin cause individuals to experience hallucinations and an altered state of consciousness.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "healthcanada_magic-mushrooms",
-       "where": "About magic mushrooms",
-       "quote": "Psilocybin and psilocin are hallucinogens that produce effects similar to LSD. Individuals using magic mushrooms experience hallucinations and an altered state of consciousness.",
-       "sha": "d5be171b1b92f320"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says people using magic mushrooms experience these effects; it does not say that psilocybin and psilocin themselves cause individuals to experience them."
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Magic mushrooms work by activating the brain's serotonin 2A receptor, causing hallucinations and altered consciousness. Psilocybin is converted to psilocin, which has psychoactive properties.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "knudsen_2023",
-       "where": "Abstract",
-       "quote": "The serotonergic classical psychedelics include compounds that primarily activate the brain’s serotonin 2 A receptor (5-HT2AR), such as LSD, psilocybin, and DMT (ayahuasca).",
-       "sha": "faf856b69236f4c3"
-      },
-      {
-       "label": "F2",
+       "label": "F1",
        "ref": "edinoff_2022",
        "where": "3. Alternative Medications",
        "quote": "These chemical compounds have been known to act on the serotonergic 5-HT2A receptors. They play a role in learning, memory, hallucinations, and neurocognitive disorders. These activate many pathways which release oxytocin and acetylcholine.",
        "sha": "45ac62803417b734"
       },
       {
+       "label": "F2",
+       "ref": "edinoff_2022",
+       "where": "3. Alternative Medications",
+       "quote": "Further investigation carried out by Ly et al. found that the neuronal remodeling is seen in these drugs through the activation of the 5-HT2A, mTOR, and TrkB (tropomyosin receptor kinase B) receptors.",
+       "sha": "45ac62803417b734"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "In humans, brain scan results show psilocin levels match the intensity of the psychedelic experience.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "knudsen_2023",
+       "where": "Molecular, structural and functional neuroplasticity: Neuroimaging studies › Positron emission tomography (PET)",
+       "quote": "there is a tight correlation between plasma psilocin, cerebral 5-HT2AR occupancy as measured with PET, and the perceived intensity of the psychedelic experience",
+       "sha": "bf1a256d1be599b2"
+      },
+      {
+       "label": "F6",
+       "ref": "knudsen_2023",
+       "where": "Molecular, structural and functional neuroplasticity: Neuroimaging studies › Positron emission tomography (PET)",
+       "quote": "There is little doubt, however, that stimulation of the neocortical 5-HT2AR is a requirement for the psychedelic experience to occur",
+       "sha": "bf1a256d1be599b2"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Psilocybin turns into psilocin in the body. This chemical acts on brain receptors linked to learning, memory, and hallucinations.",
+     "rests_on": [
+      {
        "label": "F9",
        "ref": "adf_psilocybin",
        "where": "What are magic mushrooms?",
@@ -915,92 +835,107 @@
        "sha": "c5ac975ed3cd3663"
       },
       {
+       "label": "F1",
+       "ref": "edinoff_2022",
+       "where": "3. Alternative Medications",
+       "quote": "These chemical compounds have been known to act on the serotonergic 5-HT2A receptors. They play a role in learning, memory, hallucinations, and neurocognitive disorders. These activate many pathways which release oxytocin and acetylcholine.",
+       "sha": "45ac62803417b734"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "It is not known how single doses lead to long-term beneficial or therapeutic effects in healthy people or patients.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "knudsen_2023",
+       "where": "Summary and suggested future research",
+       "quote": "there are substantial knowledge gaps to cover before one can confidently establish the mechanistic relationship between exposure to single doses of classical psychedelic drugs and long-term beneficial/therapeutic effects in both healthy humans and in patients with psychiatric disorders",
+       "sha": "ad7fffd5cadf779b"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it says “lead to”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
+    },
+    {
+     "part": "how1",
+     "text": "Psilocybin is converted to psilocin, the active chemical that affects all senses, thinking, time, and emotions.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "adf_psilocybin",
+       "where": "What are magic mushrooms?",
+       "quote": "When magic mushrooms are taken, the psilocybin is converted in the body to psilocin, which is the chemical with psychoactive properties.",
+       "sha": "c5ac975ed3cd3663"
+      },
+      {
+       "label": "F10",
+       "ref": "adf_psilocybin",
+       "where": "What are magic mushrooms?",
+       "quote": "Psilocybin is a psychedelic, which means it can affect all the senses, impacting a person’s thinking, sense of time and emotions.",
+       "sha": "c5ac975ed3cd3663"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "People who use magic mushrooms experience hallucinations, distorted reality, mixed senses, and altered time.",
+     "rests_on": [
+      {
        "label": "F7",
        "ref": "healthcanada_magic-mushrooms",
        "where": "About magic mushrooms",
        "quote": "Psilocybin and psilocin are hallucinogens that produce effects similar to LSD. Individuals using magic mushrooms experience hallucinations and an altered state of consciousness.",
        "sha": "d5be171b1b92f320"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not establish that receptor activation causes both hallucinations and altered consciousness. The only passage saying psilocybin is converted to psilocin is from the Alcohol and Drug Foundation, which does not meet the editor"
-    },
-    {
-     "part": "but",
-     "text": "There are significant knowledge gaps regarding the relationship between single doses and long-term effects.",
-     "rests_on": [
-      {
-       "label": "L2",
-       "ref": "knudsen_2023",
-       "where": "Summary and suggested future research",
-       "quote": "As should be clear from the present review, there are substantial knowledge gaps to cover before one can confidently establish the mechanistic relationship between exposure to single doses of classical psychedelic drugs and long-term beneficial/therapeutic effects",
-       "sha": "ad7fffd5cadf779b"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage specifies gaps in establishing the mechanistic relationship between single doses and long-term beneficial or therapeutic effects; the sentence broadens this to long-term effects generally."
-    },
-    {
-     "part": "how1",
-     "text": "Classical psychedelics like psilocybin activate the brain's serotonin 2A receptor, found in a review of research on human brain and mind effects.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "knudsen_2023",
-       "where": "Abstract",
-       "quote": "This review focuses on these stunning effects and summarizes our current knowledge on which behavioral, biochemical, neuroimaging, and electrophysiological data support that the intriguing effects of psychedelics on the human brain and mind are based on neural plasticity.",
-       "sha": "faf856b69236f4c3"
       },
       {
-       "label": "F5",
-       "ref": "knudsen_2023",
-       "where": "Abstract",
-       "quote": "The serotonergic classical psychedelics include compounds that primarily activate the brain’s serotonin 2 A receptor (5-HT2AR), such as LSD, psilocybin, and DMT (ayahuasca).",
-       "sha": "faf856b69236f4c3"
-      },
-      {
-       "label": "F4",
-       "ref": "knudsen_2023",
-       "where": "Molecular, structural and functional neuroplasticity: Neuroimaging studies › Positron emission tomography (PET)",
-       "quote": "There is little doubt, however, that stimulation of the neocortical 5-HT2AR is a requirement for the psychedelic experience to occur.",
-       "sha": "bf1a256d1be599b2"
+       "label": "F8",
+       "ref": "healthcanada_magic-mushrooms",
+       "where": "Short-term effects of magic mushrooms / Mental effects",
+       "quote": "Magic mushrooms can also cause hallucinations and affect people by: distorting their sense of reality (they see and hear things that are not there); mixing up their senses (they believe they can see music or hear colours); altering their sense of time",
+       "sha": "2af6d21700e6c1d2"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "When magic mushrooms are consumed, the body converts psilocybin into psilocin, which has psychoactive properties.",
+     "text": "These compounds act on 5-HT2A receptors, playing a role in learning, memory, and hallucinations.",
      "rests_on": [
       {
-       "label": "F9",
-       "ref": "adf_psilocybin",
-       "where": "What are magic mushrooms?",
-       "quote": "When magic mushrooms are taken, the psilocybin is converted in the body to psilocin, which is the chemical with psychoactive properties.",
-       "sha": "c5ac975ed3cd3663"
+       "label": "F1",
+       "ref": "edinoff_2022",
+       "where": "3. Alternative Medications",
+       "quote": "These chemical compounds have been known to act on the serotonergic 5-HT2A receptors. They play a role in learning, memory, hallucinations, and neurocognitive disorders. These activate many pathways which release oxytocin and acetylcholine.",
+       "sha": "45ac62803417b734"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The wording is supported by the passage, but its source is the Alcohol and Drug Foundation, which does not meet the editor's requirement to use a peer-reviewed paper or an official body's page."
+     "ok": true
     },
     {
      "part": "how4",
-     "text": "Psilocybin and psilocin cause individuals to experience hallucinations and an altered state of consciousness.",
+     "text": "In humans, brain scan data shows psilocin levels match how strongly people feel the psychedelic experience.",
      "rests_on": [
       {
-       "label": "F7",
-       "ref": "healthcanada_magic-mushrooms",
-       "where": "About magic mushrooms",
-       "quote": "Psilocybin and psilocin are hallucinogens that produce effects similar to LSD. Individuals using magic mushrooms experience hallucinations and an altered state of consciousness.",
-       "sha": "d5be171b1b92f320"
+       "label": "F5",
+       "ref": "knudsen_2023",
+       "where": "Molecular, structural and functional neuroplasticity: Neuroimaging studies › Positron emission tomography (PET)",
+       "quote": "there is a tight correlation between plasma psilocin, cerebral 5-HT2AR occupancy as measured with PET, and the perceived intensity of the psychedelic experience",
+       "sha": "bf1a256d1be599b2"
+      },
+      {
+       "label": "F6",
+       "ref": "knudsen_2023",
+       "where": "Molecular, structural and functional neuroplasticity: Neuroimaging studies › Positron emission tomography (PET)",
+       "quote": "There is little doubt, however, that stimulation of the neocortical 5-HT2AR is a requirement for the psychedelic experience to occur",
+       "sha": "bf1a256d1be599b2"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says individuals using magic mushrooms experience these effects; it does not state that psilocybin and psilocin themselves cause them."
+     "ok": true
     }
    ]
   }
