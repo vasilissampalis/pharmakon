@@ -26,3 +26,23 @@ Disagreements inside the paper:
 are small (β −.08 and −.09). The figure of about a quarter point is the editors' reading of Figure 1, which is not in the text layer.
 
 No automatic filter stopped any step. Every paper was used.
+
+## Fix pass after check c1077 (2026-12-08): `patch_v65_w1072b.json`
+
+**Changed**
+- Motivation: the Figure 1 quarter point is taken out of the statement, plain, magnitude and debate box, so it is no longer re-anchored anywhere.
+- Cancer plain: "most were young" is replaced by "follow-up may have been too short".
+- Causation plain: "symptoms did not lead people to start" becomes "did not predict who started".
+- The checker's lines, rate and myth-or-fact cards were already applied in `w1072_simple.json`; I checked that no line still carries a cut fact.
+
+**Restored** (the cuts were "not in the packet", not wrong; these go to the whole-page re-check):
+- ghasemiesfe_2019, PDF p. 8, Figure 3 weights (Daling 2009 60.9%). Checked on the page picture. The statement and grade reasoning use it.
+- ghasemiesfe_2019, PDF pp. 6–7, Table 2 last rows (penile cancer to breast cancer, all insufficient). Checked on the page pictures. The statement names brain and breast cancer.
+- ghasemiesfe_2019, PDF p. 10, rest of the Limitations paragraph (pooled estimates "a rough approximation"). The statement says this.
+- kuepper_2011, PDF p. 6, Methodological issues (family history not available; broad outcome). The statement and debate box say both.
+- kuepper_2011, PDF p. 7, funding and competing interests. The statement says both.
+- lac_2018, p. 124, funding and conflicts. The statement says both.
+
+**Not restored:** the Figure 2 P values (.09 heterogeneity, .20 overall). The claim text does not use them; they stay only in the card's reporting issues.
+
+**Disagreements:** none.
