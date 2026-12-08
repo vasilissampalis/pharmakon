@@ -5,6 +5,9 @@ co-editor decides and he reviews. Site version and protocol version: `data/site/
 
 ## Save everything, at once
 
+- Never wait for his approval (his words, 8 December 2026, 10:41: "never wait for my fucking approval just do the work and tell me to move on to
+  the next conversation ... i want you to work automatically"). Do the whole batch, publish it, and end the chat by telling him to move on to the
+  next conversation, with the exact text to paste there. Never ask him a question in the middle of the work.
 - This repository on GitHub (`vasilissampalis/pharmakon`, branch `main`) is the only safe copy. The cloud workspace can
   be reset at any time, and on 13 November 2026 a reset wiped the earlier working copy (see `docs/STATUS.md`).
 - Commit and push after every step that changes files: `git add -A && git commit -m "..." && git push -q origin main`.
