@@ -15,40 +15,172 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-01",
+  "on": "2026-12-08",
   "models": {
-   "reader": "groq:openai/gpt-oss-20b",
-   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "checker": "@cf/openai/gpt-oss-120b",
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "groq:openai/gpt-oss-120b",
    "planner": "groq:openai/gpt-oss-120b",
-   "team": "team B",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
    "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "46656546092",
+  "run": "47960156118",
   "read_by": {
-   "gemini-3.5-flash-lite": 2,
-   "gpt-oss-20b": 1
+   "gemini-3.5-flash-lite": 6,
+   "gpt-oss-20b": 2,
+   "gemini-3.1-flash-lite": 2
   },
   "read_seconds": 100,
   "from": {
-   "papers": 0,
+   "papers": 1,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 100
+  "seconds": 164
  },
  "status": "none",
- "why": "no source that can be read gave a finding for this question (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (a further reader (gemini-3.5-flash-lite) did not accept it: The passages state that atomoxetine is a non-stimulant and is recommended for ADHD with comorbid CUD, but they do not state that it is a medicine for ADHD in the general sense or explicitly define it as a non-stimulant medicine for ADHD.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
   "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "read": "3 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "rules": "broken at try 3: how1: a word a 14-year-old would not know (“comorbid”): say it in everyday words, or explain it in brackets right after it; how2: words that are not person-first (“abuse”)",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 2 of 4",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.33, but 0.90, how1 0.16, how2 0.75",
+  "check": "not accepted at try 2: a second reader did not accept short (a further reader (gemini-3.5-flash-lite) did not accept it: The passages state that atomoxetine is a non-stimulant and is recommended for ADHD with comorbid CUD, but they do not state that it is a medicine for ADHD in the general sense or explicitly define it as a non-stimulant medicine for ADHD.). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
  },
- "sources": [],
+ "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "barbuti_2023",
+    "type": "article-journal",
+    "title": "Challenges of treating ADHD with comorbid substance use disorder: Considerations for the clinician",
+    "author": [
+     {
+      "family": "Barbuti",
+      "given": "Margherita"
+     },
+     {
+      "family": "Maiello",
+      "given": "Marco"
+     },
+     {
+      "family": "Spera",
+      "given": "Vincenza"
+     },
+     {
+      "family": "Pallucchini",
+      "given": "Alessandro"
+     },
+     {
+      "family": "Brancati",
+      "given": "Giulio"
+     },
+     {
+      "family": "Maremmani",
+      "given": "Angelo"
+     },
+     {
+      "family": "Perugi",
+      "given": "Giulio"
+     },
+     {
+      "family": "Maremmani",
+      "given": "Icro"
+     }
+    ],
+    "container-title": "Journal of Clinical Medicine",
+    "issued": {
+     "date-parts": [
+      [
+       2023
+      ]
+     ]
+    },
+    "DOI": "10.3390/jcm12093096",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-08",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-08"
+     }
+    },
+    "volume": "12",
+    "issue": "9",
+    "number": "3096",
+    "PMCID": "PMC10179386"
+   },
+   "doi": "10.3390/jcm12093096",
+   "pmcid": "PMC10179386",
+   "title": "Challenges of Treating ADHD with Comorbid Substance Use Disorder: Considerations for the Clinician",
+   "year": 2023,
+   "journal": "Journal of clinical medicine",
+   "kind": "review",
+   "people": true,
+   "near": 0.653,
+   "money": [
+    "G.P. acted as a consultant to Lundbeck, Angelini, FB-Health; he received a scholarship/research support from Lundbeck and Angelini and he is a member of the speaker/advisory board of Sanofi-Aventis, Lundbeck, FB-Health, Angelini (unrelated to the present work). I.M. participated as speaker or in advisory boards for Indivior, Molteni, Camurus, Lundbeck, CT Sanremo, Gerot-Lannach, Recordati (unrelated to the present work). Other authors have no affiliation or financial interest in any organization that may constitute a conflict of interest.",
+    "This research received no external funding."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Adults with attention deficit/hyperactivity disorder (ADHD) often present psychiatric comorbidities and, in particular, substance use disorder (SUD).",
+    "text": "Review article on ADHD treatment in patients with comorbid substance use disorder"
+   },
+   "findings": [
+    {
+     "passage": 18,
+     "where": "3. ADHD with Comorbid Stimulant/Cocaine Use Disorder",
+     "quote": "Atomoxetine is often recommended for ADHD with comorbid CUD; however, its efficacy in reducing addictive behavior has yet to be demonstrated.",
+     "text": "Atomoxetine is often recommended for ADHD with comorbid cocaine or amphetamine use disorder, but its efficacy in reducing addictive behavior has not been demonstrated.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 39,
+     "where": "8. Conclusions",
+     "quote": "For those with active SUD and/or high risk of abuse, non-stimulants, such as atomoxetine and bupropion, should be considered.",
+     "text": "In patients with active substance use disorder or high risk of abuse, non‑stimulants like atomoxetine should be considered.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 35,
+     "where": "7. Long-Term Outcomes of Drug Treatment in ADHD Subjects with Comorbid SUD",
+     "quote": "the use of long‑lasting stimulant treatments for ADHD symptoms, even at high doses in ADHD‑SUD individuals, seems to have a limited long‑term efficacy and still a potential risk of misuse and addiction.",
+     "text": "Long‑lasting stimulant treatments for ADHD symptoms, even at high doses in ADHD‑SUD individuals, have limited long‑term efficacy and still pose a potential risk of misuse and addiction.",
+     "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 22,
+     "where": "4. ADHD with Comorbid Alcohol Use Disorder",
+     "quote": "but it did not have an impact on the relapse into heavy drinking.",
+     "text": "Atomoxetine did not impact relapse into heavy drinking in the studied sample.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
+   "tag": "A"
+  }
+ ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "specific side‑effect risks",
  "wanted": [
   {
    "doi": "10.1001/jama.279.14.1100",
@@ -105,6 +237,14 @@
    "why": "no draft passed: broken at try 3: short: words that are not person-first (“misuse”)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-01",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -121,8 +261,15 @@
    "read": "full",
    "kind": "review",
    "at": "10.3390/jcm12093096",
-   "kept": 0,
-   "thrown": []
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The efficacy of atomoxetine in reducing addictive behavior has not yet been demonstrated.",
+     "quote": "However, its efficacy in reducing addictive behavior has yet to be demonstrated.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "Efficiency of Different Supplements in Alleviating Symptoms of ADHD with or Without the Use of Stimulants: A Systematic Review",
@@ -130,14 +277,7 @@
    "kind": "review",
    "at": "10.3390/nu17091482",
    "kept": 0,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "A systematic review of studies on humans of all ages and genders investigating supplements for ADHD symptoms.",
-     "quote": "International databases (PubMed/MEDLINE and Scopus) were searched for English-language RCTs, open-label studies, and cross-sectional studies.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Amphetamine-type stimulants in young adults with ADHD: effects on sleep, circadian rhythms, and neuropsychiatric outcomes",
@@ -145,11 +285,355 @@
    "kind": "review",
    "at": "10.3389/fphar.2026.1891825",
    "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Central nervous system stimulants in recreational and medical use",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1017/s1092852925100357",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Challenges in amphetamine medication availability for individuals with ADHD: a narrative review of the current state of evidence",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3389/fpsyt.2025.1624590",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Cannabis and Other Substance Misuse: Implications and Regulations",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3390/toxics11090756",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Central Stimulants in a Stressed Brain: Evidence Synthesis of Benefits, Burnout Risk, and Clinical Safeguards in ADHD",
+   "read": "full",
+   "kind": "review",
+   "at": "10.2147/ndt.s567670",
+   "kept": 0,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "narrative evidence synthesis reviewing primary studies spanning children, adolescents, and adults",
+     "quote": "Narrative evidence synthesis with systematic searches of MEDLINE/PubMed, Embase and PsycINFO (2010–March 2025). Dual screening and data extraction; risk of bias (RoB 2/ROBINS-I) and GRADE certainty by",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
+  },
+  {
+   "title": "Methylphenidate abuse and misuse in patients affected with a psychiatric disorder and a substance use disorder: a systematic review",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3389/fpsyt.2024.1508732",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Overlapping and differential neuropharmacological mechanisms of stimulants and nonstimulants for attention-deficit/hyperactivity disorder: a comparative neuroimaging analysis",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1017/s003329172400285x",
+   "kept": 0,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "a comparative neuroimaging analysis of psychostimulants and nonstimulants for ADHD",
+     "quote": "After a systematic literature search and database construction, the imputed maps of separate and pooled neuropharmacological mechanisms were meta-analyzed by Seed-based d Mapping toolbox",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
+  },
+  {
+   "title": "Multidimensional Family Therapy (MDFT) for Young People in Treatment for Non-opioid Drug Abuse: An Updated Systematic Review",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1177/18911803261488804",
+   "kept": 0,
    "thrown": [],
    "fault": "it was not read: the time this run has for reading was over"
   }
  ],
- "soft": "a source could not be fetched",
+ "plan": {
+  "short": [
+   "F1",
+   "F2"
+  ],
+  "direct": "No",
+  "but": [
+   "L1"
+  ],
+  "how": [
+   [
+    "F1",
+    "F2"
+   ]
+  ],
+  "unanswered": "specific side‑effect risks"
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "No. Atomoxetine is a non-stimulant medicine often recommended for people with ADHD and a substance use disorder, but it has not been shown to reduce addictive behavior.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "barbuti_2023",
+       "where": "3. ADHD with Comorbid Stimulant/Cocaine Use Disorder",
+       "quote": "Atomoxetine is often recommended for ADHD with comorbid CUD; however, its efficacy in reducing addictive behavior has yet to be demonstrated.",
+       "sha": "7873ac930f4918de"
+      },
+      {
+       "label": "F2",
+       "ref": "barbuti_2023",
+       "where": "8. Conclusions",
+       "quote": "For those with active SUD and/or high risk of abuse, non-stimulants, such as atomoxetine and bupropion, should be considered.",
+       "sha": "7d864871e852a8e3"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "In the studied group, atomoxetine did not impact relapse into heavy drinking.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "barbuti_2023",
+       "where": "4. ADHD with Comorbid Alcohol Use Disorder",
+       "quote": "but it did not have an impact on the relapse into heavy drinking.",
+       "sha": "31324e1771270d3b"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "Atomoxetine is often recommended for ADHD with comorbid cocaine or amphetamine use disorder, but its efficacy in reducing addictive behavior has not been demonstrated.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "barbuti_2023",
+       "where": "3. ADHD with Comorbid Stimulant/Cocaine Use Disorder",
+       "quote": "Atomoxetine is often recommended for ADHD with comorbid CUD; however, its efficacy in reducing addictive behavior has yet to be demonstrated.",
+       "sha": "7873ac930f4918de"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a word a 14-year-old would not know (“comorbid”): say it in everyday words, or explain it in brackets right after it"
+    },
+    {
+     "part": "how2",
+     "text": "For people with active substance use disorder or high risk of abuse, non-stimulants like atomoxetine should be considered.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "barbuti_2023",
+       "where": "8. Conclusions",
+       "quote": "For those with active SUD and/or high risk of abuse, non-stimulants, such as atomoxetine and bupropion, should be considered.",
+       "sha": "7d864871e852a8e3"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“abuse”)"
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "No. Atomoxetine is a non-stimulant medicine for ADHD. It is often recommended for people who also have a substance use disorder.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "barbuti_2023",
+       "where": "3. ADHD with Comorbid Stimulant/Cocaine Use Disorder",
+       "quote": "Atomoxetine is often recommended for ADHD with comorbid CUD; however, its efficacy in reducing addictive behavior has yet to be demonstrated.",
+       "sha": "7873ac930f4918de"
+      },
+      {
+       "label": "F2",
+       "ref": "barbuti_2023",
+       "where": "8. Conclusions",
+       "quote": "For those with active SUD and/or high risk of abuse, non-stimulants, such as atomoxetine and bupropion, should be considered.",
+       "sha": "7d864871e852a8e3"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passages state that atomoxetine is a non-stimulant and is recommended for ADHD with comorbid CUD, but they do not state that it is a medicine for ADHD in the general sense or explicitly define it as a non-stimulant medicine for ADHD."
+    },
+    {
+     "part": "but",
+     "text": "In the studied group, atomoxetine did not stop people from going back to heavy drinking.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "barbuti_2023",
+       "where": "4. ADHD with Comorbid Alcohol Use Disorder",
+       "quote": "but it did not have an impact on the relapse into heavy drinking.",
+       "sha": "31324e1771270d3b"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "Atomoxetine is often recommended for ADHD in people who also have a cocaine or amphetamine use disorder.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "barbuti_2023",
+       "where": "3. ADHD with Comorbid Stimulant/Cocaine Use Disorder",
+       "quote": "Atomoxetine is often recommended for ADHD with comorbid CUD; however, its efficacy in reducing addictive behavior has yet to be demonstrated.",
+       "sha": "7873ac930f4918de"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages say atomoxetine is often recommended for ADHD with comorbid cocaine use disorder (CUD) but do not state it is recommended for amphetamine use disorder."
+    },
+    {
+     "part": "how2",
+     "text": "For people with an active substance use disorder or a high risk of using drugs, non-stimulants like atomoxetine should be considered.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "barbuti_2023",
+       "where": "8. Conclusions",
+       "quote": "For those with active SUD and/or high risk of abuse, non-stimulants, such as atomoxetine and bupropion, should be considered.",
+       "sha": "7d864871e852a8e3"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "No. Atomoxetine is a non-stimulant often recommended for ADHD with cocaine or amphetamine use disorder, but it has not been shown to reduce addictive behavior.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "barbuti_2023",
+       "where": "3. ADHD with Comorbid Stimulant/Cocaine Use Disorder",
+       "quote": "Atomoxetine is often recommended for ADHD with comorbid CUD; however, its efficacy in reducing addictive behavior has yet to be demonstrated.",
+       "sha": "7873ac930f4918de"
+      },
+      {
+       "label": "F2",
+       "ref": "barbuti_2023",
+       "where": "8. Conclusions",
+       "quote": "For those with active SUD and/or high risk of abuse, non-stimulants, such as atomoxetine and bupropion, should be considered.",
+       "sha": "7d864871e852a8e3"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "In the studied sample, atomoxetine did not impact relapse into heavy drinking.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "barbuti_2023",
+       "where": "4. ADHD with Comorbid Alcohol Use Disorder",
+       "quote": "but it did not have an impact on the relapse into heavy drinking.",
+       "sha": "31324e1771270d3b"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "Atomoxetine is often recommended for ADHD with comorbid cocaine or amphetamine use disorder, but its efficacy in reducing addictive behavior has not been demonstrated.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "barbuti_2023",
+       "where": "3. ADHD with Comorbid Stimulant/Cocaine Use Disorder",
+       "quote": "Atomoxetine is often recommended for ADHD with comorbid CUD; however, its efficacy in reducing addictive behavior has yet to be demonstrated.",
+       "sha": "7873ac930f4918de"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a word a 14-year-old would not know (“comorbid”): say it in everyday words, or explain it in brackets right after it"
+    },
+    {
+     "part": "how2",
+     "text": "For people with active substance use disorder or high risk of abuse, non-stimulants like atomoxetine should be considered.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "barbuti_2023",
+       "where": "8. Conclusions",
+       "quote": "For those with active SUD and/or high risk of abuse, non-stimulants, such as atomoxetine and bupropion, should be considered.",
+       "sha": "7d864871e852a8e3"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“abuse”)"
+    }
+   ]
+  }
+ ],
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    false,
+    "The passages state that atomoxetine is a non-stimulant and is recommended for ADHD with comorbid CUD, but they do not state that it is a medicine for ADHD in the general sense or explicitly define it as a non-stimulant medicine for ADHD."
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    false,
+    "The passage mentions atomoxetine is recommended for ADHD with comorbid CUD (cocaine use disorder), but it does not mention amphetamine use disorder in connection with atomoxetine being recommended."
+   ],
+   "how2": [
+    true,
+    ""
+   ]
+  }
+ },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.3295,
+   "but": 0.8996,
+   "how1": 0.161,
+   "how2": 0.7527
+  },
+  "scores_quotes_alone": {
+   "short": 0.2759,
+   "but": 0.4449,
+   "how1": 0.2172,
+   "how2": 0.7522
+  }
+ },
  "place": {
   "home": "new:Medicines for ADHD that are not stimulants",
   "also": [],
