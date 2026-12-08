@@ -1,9 +1,30 @@
 # Project status and work queue
 
-Updated 2026-12-08 (site 2.36.25, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
+Updated 2026-12-08 (site 2.36.27, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
 page states the same in public terms. The project's history is in the GitHub repository vasilissampalis/pharmakon (METHODS §11).
 
 ## Where things stand
+
+- **8 December 2026, 11:53 to about 12:45 (Athens), published: site 2.36.27, lean-pipeline batch h09 (the rest of the myth
+  list, batch 9; ranks 294-325: ADHD medicines, methamphetamine, methylphenidate, mephedrone, MDMA, plus "Is caffeine
+  addictive?"), 8 new myth answers and 4 revised.** New: caffeine dependence (`cl_caf_addictive`, Meredith 2013: 9 in 100 or
+  fewer of 162 US adults against 79 in 100 of people who sought treatment for it), water and MDMA (`cl_mdma_water`, Atila
+  2024: 30 of 96 healthy volunteers below 135 mmol/L, the fall tracking oxytocin and not the vasopressin marker), Ritalin and
+  growth (`cl_mph_growth`, Swanson 2017: about 2.55 cm shorter as adults with consistent or on-and-off use, which the authors
+  say may not be caused by the medicine), psychosis reports for ADHD medicines (`cl_amph_psychosis_reports`, Hamard 2024,
+  VigiBase: reports cannot give how often it happens), ADHD stimulants and the heart (`cl_amph_adhd_heart`, Cooper 2011 and
+  Zhang 2024), rewards for staying off meth (`cl_meth_contingency_management`, Brown 2020), meth-related deaths in Australia
+  (`cl_meth_deaths_australia`, Kaye 2008: the paper makes no comparison with prescribed medicines, and the answer says so),
+  mephedrone against MDMA (`cl_cath_mephedrone_vs_mdma`, Papaseit 2016 crossover; Wood 2012 second-hand). Revised: low blood
+  sodium after MDMA, MDMA and empathy, ADHD medicines and later drug problems, meth and psychosis.
+- **Measure (h09).** Opus writers (effort high), Sonnet checkers (effort medium): 2,210,826 agent tokens for 12 answers, about
+  184,200 an answer. Checkers 1054 to 1057 corrected 31 of 98 anchors; the whole-page re-check 1058, given five table pages as
+  pictures, corrected 8 of 21 restored anchors and caught one wrong direction (Papaseit: two visual-analogue peaks are not
+  significant). Learned, for the next batches: a checker's text packet cannot show a table, a page's silence, or a key printed
+  on the next page, so table anchors go to the re-check with a page picture (`pdftoppm -r 150`); and `merge_cards.py` is run
+  with the batch's card ids only (a bare run swept in 113 cards of other rounds, reverted before any commit).
+- **Waiting on him (h09).** `PDFs/Amphetamine/repantis_2010_j_phrs_2010_04_002.pdf` is mis-saved: it is byte-identical to
+  Temple 2017 (SHA-256 69adadd3...). "Do study drugs make healthy people smarter?" waits for the right file.
 
 - **8 December 2026, 10:50 to about 13:00 (Athens), published: site 2.36.25, lean-pipeline batch h08 (the rest of the myth list, batch 8;
   ranks 266-293: caffeine, nicotine, cocaine), 7 new myth answers and 5 revised.** New: coffee and bones (`cl_caf_bones_growth`, Heaney 2002),
