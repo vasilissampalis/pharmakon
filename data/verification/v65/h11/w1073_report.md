@@ -12,3 +12,19 @@ Wang 2021 adds: 32 trials and 5,174 adults; the pain change against the 1 cm min
 - The PDF is the full published version, not an accepted manuscript.
 
 Slim cards: `sc_black_2019`, `sc_wang_2021`. No automatic filter stopped any step.
+
+## Fix pass (checker 1077)
+Applied every correction in c1077_applied.json and carried each one through the statement, plain, population, magnitude, grade notes and lines. `cl_can_mental_health_treatment` is now 0.3.0. For `cl_can_med_chronic_pain`, patch_v65_w1073b.json (expects 0.6.0) restates diarrhoea as the authors give it, with its interval, and puts the hedge on physical functioning back into the plain text.
+
+### Restored (all in `cl_can_mental_health_treatment`, ai-located, for a whole-page re-check with page pictures)
+- [3] p. 1003, Table 2, depression rows: replaces the not-found Table 2 anchor; read on the 150 dpi picture.
+- [4] p. 1003, Table 2, anxiety rows: same reason.
+- [10] p. 1006, Table 4, THC adverse-event rows (any, serious): replaces the not-found Table 4 anchor; picture read.
+- [11] p. 1006, Table 4, THC withdrawal rows: same reason.
+- [12] p. 1006, Table 4, CBD rows: same reason.
+- [15] pp. 1002–1003, ADHD and Tourette results: dropped from corrected anchor [7]; the statement uses them.
+- [16] p. 1005, numbers needed to harm (7 and 14), serious adverse events, CBD and cannabis harms: dropped from corrected anchor [8]; the statement uses them.
+- [17] p. 1007, plant products most used in the USA; secondary-condition setting: dropped from corrected anchor [9]; the limits use them.
+
+### Disagreement
+- Pain `rate`: "none tested smoked cannabis" contradicts the 2015 review's smoked-THC trial (Whiting, Figure 2), which is in this answer. Changed to "the larger review tested no smoked cannabis".
