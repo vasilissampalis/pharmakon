@@ -1,0 +1,12 @@
+# Writer 1063, batch h10 (rest of the myth list, batch 10; 8 December 2026): your task
+
+Read `data/verification/v65/ROLE-writer.md` first: it is your whole rulebook. Then `data/verification/v65/h10/_common.md` (paths, files,
+hand-over; N = 1063 there). Then this file. Date to write: 2026-12-08. Every answer's lines list in `pages` every drug page it bears on (v65_publish places the question on each).
+For each myth, first search `data/claims/*.json` for answers on the same thing (ids, statements): patch, never repeat.
+
+## Myth 1: "Is 5-MeO-DMT just DMT by another name?"
+- Papers: Ermakova et al. 2022 (`ermakova_2022`; Journal of Psychopharmacology, narrative synthesis of research with 5-MeO-DMT) and Reckweg et al. 2022 (`reckweg_2022`; Journal of Neurochemistry, clinical pharmacology and potential therapeutic uses of 5-MeO-DMT). The site has `cl_5meo_who_uses`, `cl_5meo_toad_licking`: read them. NEW `cl_5meo_vs_dmt`: how the two differ (chemistry, receptors, how long effects last, what people report, risks as reported), second-hand where these reviews cite others. `myth_section`: `m-psychedelics`; pages: 5-meo-dmt, dmt-ayahuasca.
+## Myth 2: "Does peyote use damage the mind?"
+- Papers: Bergman 1971 (`bergman_1971`; American Journal of Psychiatry, Navajo peyote use: its apparent safety) and Carstairs & Cantrell 2010 (`carstairs_2010`; Clinical Toxicology, 12 years of peyote and mescaline exposures in a statewide poison centre database). The site has `cl_mesc_peyote_long_term` (Halpern 2005): read it. PATCH it with what these add (Bergman: how many people, what bad reactions were found and how the author estimated them; Carstairs: how many exposures, outcomes, in whom), each with its limits (an old observational report; poison centre calls are not a count of all use). `myth_section`: `m-psychedelics`; pages: mescaline.
+## Myth 3: "Is 2C-B a mix of MDMA and LSD?"
+- Paper: Mallaroni et al. 2023 (`mallaroni_2023`; Clinical Pharmacology & Therapeutics, randomized comparison of 2C-B with psilocybin and placebo on experience, mood and cognition). The site has `cl_2cb_effects`: read it. PATCH it, or NEW `cl_2cb_vs_psilocybin` if it holds something the present answer cannot: how 2C-B compared with psilocybin and placebo (experience, mood, thinking, how long), in whom, and what that says about the "MDMA plus LSD" story (the paper compared with psilocybin, not MDMA or LSD: say so). Doses only as study conditions. `myth_section`: `m-psychedelics`; pages: 2c-x.
