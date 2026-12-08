@@ -1,10 +1,20 @@
 # Project status and work queue
 
-Updated 2026-12-08 (site 2.36.31, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
+Updated 2026-12-08 (site 2.36.33, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
 page states the same in public terms. The project's history is in the GitHub repository vasilissampalis/pharmakon (METHODS §11).
 
 ## Where things stand
 
+- **8 December 2026, 23:26 to about 23:58 (Athens), published: site 2.36.33, lean-pipeline batch h14 (the end of the myth list).** The 48 rows
+  of `hart.tsv` no answer cited were sorted (`data/verification/v65/progress.json`, h14 `sorted_48`): most were stopped earlier by automatic
+  filters (never retried) or are already cited under another id; moss_2018 is the same position statement as moss_2017. Ten answers revised
+  from 8 papers: smoked cannabis and lung cancer (Hashibe 2006) and the lungs (Tashkin 2013); vapes for stopping smoking (Hajek 2019), vaping
+  exposure (Shahab 2017), nicotine or the smoke (Murray 2009: 3,220 is the report's count, the paper analysed 3,320); supervised sites and crime,
+  and their outcomes (Levengood 2021); drug harm rankings (Bonomo 2019, with its corrigendum); naloxone and risk-taking, and naloxone programmes
+  (Seal 2005). Five are section 7 versions, recorded under his standing approval. Writers 1098-1100 (Opus 5.5), checkers 1101-1104 (Sonnet), the
+  editor's sample of 2 (every figure stands). Page numbering mended: murray_2009 (no cover page), levengood_2021 (the in-press PDF, pp. 1-12).
+  Deploy of commit ae554fa: validator 0 hard, 296 worker checks, smoke. About 2.5 million agent tokens for 10 revised answers. Next (h15): a new
+  round of myth papers.
 - **8 December 2026, 20:46 to about 23:00 (Athens), published: site 2.36.31, lean-pipeline batch h12 (the rest of the myth list,
   batch 12; ranks 394-422: cannabis, synthetic cannabinoids, fentanyl, prescription opioids, methadone and buprenorphine, kratom), 6 new
   myth answers and 7 revised.** New: delta-8 THC (`cl_can_delta8`, Kaczor 2024, Ray 2022: product tests), codeine and fast metabolisers
