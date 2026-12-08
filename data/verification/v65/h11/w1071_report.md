@@ -19,3 +19,19 @@ Wagner's five deaths may overlap with Garakani's 29 in `cl_n2o_harms_beyond_nerv
 - Cards `sc_tshagharyan_2025`, `sc_chiew_2022`, `sc_wagner_1992`: check_card, 0 failing.
 - Anchor check: 30 anchors, 0 to fix. Schema: valid.
 - No patch file. No automatic filter stopped any step.
+
+## Fix pass after checker 1076 (2026-12-08)
+- Dentists answer: dropped the name of the paper Chiew cites from the statement. Now version 0.2.1.
+- Deaths answer:
+  - "About 3 a year" now covers only the self-harm and unintentional deaths.
+  - Dropped the US report's "not stated" remarks (the years, how the cases were gathered, funding).
+  - Editor's ruling applied: I took out the laboratory test, the bag and mask details, the gas sources, the cartridges and the balloons from every field: statement, plain text, magnitude, lines, anchors and `sc_wagner_1992`.
+  - Removed the test's anchor. Trimmed anchors 7 and 8 and gave them new locating words, so they are back to ai-located for a re-check.
+  - Now version 0.3.0.
+
+### Restored (new anchors, ai-located, for a whole-page re-check)
+- `tshagharyan_2025`, PDF p. 3, Fig. 1: the cases per year, read on the page picture. The statement uses them.
+- `chiew_2022`, PDF p. 7, Discussion, 3rd paragraph: the authors' suggestion about people born in China (heavy use, or a genetic, metabolic or nutritional predisposition). It is in the statement's limits, and the checker's packet cut it off.
+
+### Disagreements
+None.
