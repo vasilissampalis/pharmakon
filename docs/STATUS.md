@@ -1,10 +1,19 @@
 # Project status and work queue
 
-Updated 2026-12-08 (site 2.36.33, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
+Updated 2026-12-09 (site 2.36.33, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
 page states the same in public terms. The project's history is in the GitHub repository vasilissampalis/pharmakon (METHODS §11).
 
 ## Where things stand
 
+- **9 December 2026, 18:19 to about 18:50 (Athens), published: his papers page, tab "New myths" (lean-pipeline step h15, the next round of
+  myth papers).** 40 questions: 36 myths people ask that the site does not answer yet (each checked against every answer's question and
+  statement; ranked by the demand themes, `data/verification/demand-themes.md`, and the listed questions, `data/site/wanted.json`) and 4 patches
+  the h14 notes asked for (Zhang 2015, Myer & Belisle 2018, the Bonomo corrigendum, Zaami 2018 on bath salts). 59 papers, each found in PubMed
+  by its DOI (all but Myer & Belisle, asked for by name), none cited by any answer; Crossref's records made on GitHub's machines (two DOIs the
+  editor had wrong corrected from PubMed; Zaami 2018 has no Crossref record, its reference from PubMed 29364498). Most surprising first: drinking
+  on antibiotics, hangovers and age, heroin overdose and time to help, weed and creativity, weed in sport, drug tests at work, fentanyl nobody
+  knew was there. Table `data/verification/papers-2026-12-09/myths.tsv`; builder `scripts/editor/todo_papers_1209.py`; page source
+  `scripts/editor/todo/pharmakon-papers-to-save.html`. No agent run. Next (h16): the first batch of the new round once he has saved its papers.
 - **8 December 2026, 23:26 to about 23:58 (Athens), published: site 2.36.33, lean-pipeline batch h14 (the end of the myth list).** The 48 rows
   of `hart.tsv` no answer cited were sorted (`data/verification/v65/progress.json`, h14 `sorted_48`): most were stopped earlier by automatic
   filters (never retried) or are already cited under another id; moss_2018 is the same position statement as moss_2017. Ten answers revised
