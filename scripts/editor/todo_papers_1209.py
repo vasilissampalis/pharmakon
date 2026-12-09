@@ -1,0 +1,53 @@
+"""todo_papers_1209.py: the next round of myth papers for the senior author's papers page (batch h15, 9 December 2026; decision 63, Carl Hart's
+view). The editor's table (data/verification/papers-2026-12-09/myths.tsv: order on the page, most surprising first; DOI; folder; the myth as a question in
+our wording; the start of the title; demand theme; new or the answer it patches) with Crossref's records (data/auto/papers/crossref-*.json, made on GitHub's
+machines by scripts/auto/papers.py lookup). A row is shown only where Crossref has the DOI AND its title starts as the table says (a DOI that belongs to
+another paper is not shown), and never where the encyclopedia already cites the DOI. The rows join the page's list as group H with "m" (the new tab's
+order) and k numbered after the first round's.
+    python3 -I scripts/editor/todo_papers_1209.py OLD_PAPERS_JSON OUT_PAPERS_JSON      (writes the round's own rows to data/verification/papers-2026-12-09/papers.json)"""
+import glob, html, json, pathlib, re, sys, unicodedata
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+TSV = ROOT / "data/verification/papers-2026-12-09/myths.tsv"
+SUBS = {s.get("folder") for s in json.load(open(ROOT / "data/site/substances.json", encoding="utf-8")) if s.get("folder")}
+flat = lambda s: re.sub(r"\s+", " ", re.sub(r"[‐-―−]", "-", unicodedata.normalize("NFKC", str(s or "")).replace("“", '"').replace("”", '"').replace("’", "'").replace("‘", "'"))).strip().lower()
+tags = lambda x: re.sub(r"<[^>]+>", "", html.unescape(re.sub(r"<[^>]+>", "", x or "")))
+bare = lambda x: re.sub(r"[^a-z0-9]+", "", flat(html.unescape(tags(x))))
+
+
+def main(argv):
+    if len(argv) < 2: sys.exit(__doc__)
+    res = {}
+    for f in sorted(glob.glob(str(ROOT / "data/auto/papers/crossref-*.json"))):
+        for r in json.load(open(f, encoding="utf-8")).get("results") or []:
+            if r.get("doi") and r.get("ok"): res[r["doi"].lower()] = r
+    site = {x["DOI"].lower() for f in glob.glob(str(ROOT / "data/references/*.json")) for x in (lambda y: y if isinstance(y, list) else [y])(json.load(open(f, encoding="utf-8")))
+            if isinstance(x, dict) and x.get("DOI")}
+    old = json.load(open(argv[0], encoding="utf-8"))
+    k0 = max([x.get("k") or 0 for x in old if x.get("g") == "H"] or [0])
+    rows, waiting = [], []
+    for line in open(TSV, encoding="utf-8"):
+        if not line.strip() or line.startswith("#"): continue
+        m, doi, folder, q, t, theme, kind = line.rstrip("\n").split("\t")
+        r = res.get(doi.lower())
+        title = flat(((r or {}).get("crossref") or {}).get("title") or "")
+        if doi.lower() in site: waiting.append(f"{m} {doi}: the encyclopedia cites it already"); continue
+        if not r or not bare(title).startswith(bare(t)): waiting.append(f"{m} {doi}: " + ("no Crossref record yet" if not r else "Crossref's title is another paper's: " + title[:80])); continue
+        if r.get("retraction"): waiting.append(f"{m} {doi}: Crossref marks it retracted"); continue
+        file = re.sub(r"[^A-Za-z0-9]+", "_", f"{r['id']}_{doi.split('/')[-1]}")[:80] + ".pdf"
+        apa = re.sub(r"\s+", " ", html.unescape(tags(r["apa"]))).strip()
+        row = {"g": "H", "k": k0 + int(m), "m": int(m), "dir": folder, "doi": doi, "apa": apa, "file": file, "n": 1, "q": [q], "theme": None if theme == "-" else int(theme),
+               "kind": kind}
+        if folder not in SUBS and folder != "General": row["new"] = 1
+        if r.get("updates"): row["updates"] = r["updates"]
+        rows.append(row)
+    rows.sort(key=lambda x: x["m"])
+    json.dump(rows, open(ROOT / "data/verification/papers-2026-12-09/papers.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    out = [x for x in old if x.get("doi", "").lower() not in {y["doi"].lower() for y in rows}] + [{k: v for k, v in x.items() if k not in ("theme", "kind", "updates")} for x in rows]
+    json.dump(out, open(argv[1], "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print(f"round 1209: {len(rows)} papers for {len({x['q'][0] for x in rows})} questions shown (k {k0 + 1} on); waiting: {len(waiting)}")
+    for w in waiting: print("  waiting:", w)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
