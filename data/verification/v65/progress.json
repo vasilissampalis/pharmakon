@@ -1,6 +1,6 @@
 {
  "_note": "Lean pipeline of decision 65 (docs/HANDOFF-2026-12-04.md). One batch per chat. Written at every step so a chat stopped by a usage limit resumes here. 'next' is the step to do; each batch lists its myths, papers, agents, state and tokens.",
- "next": "h15",
+ "next": "h16",
  "steps": [
   {
    "id": "build",
@@ -1533,10 +1533,11 @@
   },
   {
    "id": "wtf",
-   "state": "next",
+   "state": "done",
    "what": "wtf.txt in order. w01 done (17 of 18 papers; Hansen 2020 waits for the right file).",
    "first_in_w01": "Stage wtf.txt in order (18 papers). Also add parrott_1999 if he has re-saved the whole file (check its page count: the paper is pp. 817-820), and Taylor 2014's correction (bmj.g2216) if saved, to check cl_nic_quitting_mental_health's figures.",
-   "first_in_w02": "Only Hansen 2020 is left of wtf.txt: if he has re-saved it (Cannabis/hansen_2020_ecin_12751.pdf; check its first page is Hansen, not Makin), add it to the first batch of hart-rest as 'Did legal weed cause more road deaths?' (new cl_can_legal_road_deaths)."
+   "first_in_w02": "Only Hansen 2020 is left of wtf.txt: if he has re-saved it (Cannabis/hansen_2020_ecin_12751.pdf; check its first page is Hansen, not Makin), add it to the first batch of hart-rest as 'Did legal weed cause more road deaths?' (new cl_can_legal_road_deaths).",
+   "note_h15": "closed in h15: hart.tsv and wtf.txt are finished (h14 'sorted_48'; Hansen 2020 is cited)"
   },
   {
    "id": "h01",
@@ -1827,7 +1828,7 @@
   },
   {
    "id": "hart-rest",
-   "state": "next",
+   "state": "done",
    "what": "the rest of hart.tsv by rank. h01, h02, h03, h04, h05 done. Next h04: ONLY 174 rows of the rest have no file in his folder (checked 7 Dec: of 180 unused rows only 6 had files, 5 of them already used). Before staging, list his PDFs folder (device_list_dir recursive; parse the saved JSON) and take only rows whose file is there and not yet cited (search claims by ref id, not DOI). If too few files are there, ask him to save the next papers (the papers page's All myth papers tab, from rank 186) and give him the list.",
    "first_in_h02": "Skip hart_2000b and every paper whose earlier reading or check an automatic filter stopped (search the claim's changelog and editor notes for 'stopped' before staging). Re-stage schlag_2022 and dos-santos_2017 only if he says he re-saved them (check title and SHA-256 against litjens_2014). A checker's 'confirmed' with a note that part of extracted lies past the packet is set to not-found and re-checked on whole pages.",
    "first_in_h04": "He was given a page of the 168 papers not on his laptop (artifact 3b487d2b-ac78-4237-b458-ca9d41f756e7, 7 Dec; list in data/verification/v65/to-save-2026-12-07.tsv). When he says he saved some: list his PDFs folder, take rows of that file whose file is now there, stage, title-check, then the usual run.",
@@ -1835,7 +1836,8 @@
    "first_in_h06": "Continue the 168 saved papers (to-save-2026-12-07.tsv) by rank after h05 (ranks 204-219 done): start at rank 220 'Do people drink less when they use weed?' (subbaraman_2016); next 'Do rewards for staying off drugs work?', 'Is AA the only way...', self-medication, hard childhood, deaths of despair, hard times and opioid deaths, drug deaths rise, leaving prison, legal weed and crime, 2C-B, mephedrone, alcohol out of the body faster, nightcap (about 14 myths). Check each myth for existing answers (patch, not new); refs_from_saved.py before v65_prep.py; after prep, look at the last page of any paper with a 'cover1' (it may be a correction at the back). Merge cards BY ID only. temple_2017, gmezsousa_2021, singh_2014: check his folder when their myths come up. He said 'never ask me': lists and decisions only.",
    "first_in_h07": "Continue the 168 saved papers (to-save-2026-12-07.tsv) by rank after h06 (ranks 220-238 done): start at rank 241 'Do hangover cures work?' (podobnik_2024); next 'Is a hangover just dehydration?' (prat_2009), little alcohol and cancer (bagnardi_2013), stopping heavy drinking cold turkey (mayosmith_1997), alcohol depressant or pep (king_2011), women and men and alcohol (frezza_1990), energy drinks with alcohol (mcketin_2015), weekend drinking (roerecke_2010), benzo overdose (buckley_1995, isbister_2004, jann_2014), stopping benzos (lader_2014), benzos and dementia (billiotidegage_2012, tapiainen_2018, friesen_2025), street 'Xanax bars' (manchester_2018) (about 14 myths). Check each myth for existing answers (hangover ones: cl_alc_water_hangover, cl_alc_hangover_*; patch, not new); refs_from_saved.py before v65_prep.py; merge cards BY ID only; temple_2017, gmezsousa_2021, singh_2014: check his folder when their myths come up. 'never ask me': lists and decisions only. Writers: `pages` must list every drug page the answer bears on (v65_publish places the question on each).",
    "first_in_h08": "Continue the 168 saved papers (to-save-2026-12-07.tsv) by rank after h07 (ranks 241-263 done; 246 and 248 were done earlier, 259-260 too): start at rank 264 'Does coffee dehydrate you?'; then caffeine (bones and growth, heaney_2002 ...), nicotine (villanti_2026 ...). Check each myth for existing answers; refs_from_saved.py before v65_prep.py; a duplicate record it makes (same Crossref DOI as a held one) is removed and the held id used; a scanned PDF gets OCR page texts; temple_2017 (rank 270): check his folder.",
-   "first_in_h09": "Continue the 168 saved papers (to-save-2026-12-07.tsv) by rank after h08 (ranks 264-293 done or skipped): start at rank 294 'Do study drugs make healthy people smarter?' (repantis_2010); then Adderall and psychosis (hamard_2024), ADHD stimulants and the heart (cooper_2011, zhang_2024), meth psychosis, meth addiction untreatable, meth vs diet pills, Ritalin psychosis, Ritalin and growth, Ritalin and later drug problems, mephedrone (ranks 301-312), MDMA and water (319) (about 12 myths). List his PDFs folders first (Amphetamine, Methamphetamine, Methylphenidate, Synthetic-cathinones, MDMA) and stage only files that are there. He re-saved meredith_2013 on 8 December 11:49 (Caffeine/meredith_2013_jcr_2013_0016.pdf, now 384,858 bytes): stage it, title-check it (first page Meredith, not Grosso), and put 'Is caffeine addictive?' first in h09 (check cl_caf_withdrawal_* and juliano_2004 first: patch, not new). Check each myth for existing answers; refs_from_saved.py before v65_prep.py; remove a duplicate record it makes (same DOI as a held one); build packets only after patches are applied; merge cards BY ID only."
+   "first_in_h09": "Continue the 168 saved papers (to-save-2026-12-07.tsv) by rank after h08 (ranks 264-293 done or skipped): start at rank 294 'Do study drugs make healthy people smarter?' (repantis_2010); then Adderall and psychosis (hamard_2024), ADHD stimulants and the heart (cooper_2011, zhang_2024), meth psychosis, meth addiction untreatable, meth vs diet pills, Ritalin psychosis, Ritalin and growth, Ritalin and later drug problems, mephedrone (ranks 301-312), MDMA and water (319) (about 12 myths). List his PDFs folders first (Amphetamine, Methamphetamine, Methylphenidate, Synthetic-cathinones, MDMA) and stage only files that are there. He re-saved meredith_2013 on 8 December 11:49 (Caffeine/meredith_2013_jcr_2013_0016.pdf, now 384,858 bytes): stage it, title-check it (first page Meredith, not Grosso), and put 'Is caffeine addictive?' first in h09 (check cl_caf_withdrawal_* and juliano_2004 first: patch, not new). Check each myth for existing answers; refs_from_saved.py before v65_prep.py; remove a duplicate record it makes (same DOI as a held one); build packets only after patches are applied; merge cards BY ID only.",
+   "note_h15": "closed in h15: hart.tsv and wtf.txt are finished (h14 'sorted_48'; Hansen 2020 is cited)"
   },
   {
    "id": "h03",
@@ -3791,13 +3793,29 @@
   },
   {
    "id": "h15",
-   "state": "running",
+   "state": "done",
    "what": "the myth list is done: the next round of myth papers",
    "first_in_h15": "hart.tsv is finished: every row is cited, sorted in h14 'sorted_48' (stopped by automatic filters, never retried; or left with a reason), except 10.26355/eurrev_201801_14129 (bath salts; not on the papers page, no APA record: find its Crossref record first). Next: a new round of myth papers in Carl Hart's view (decision 63), as papers-2026-12-03 was made: (1) the myths people ask that the site does not yet answer, from data/site/demand.json, data/site/wanted.json and the myths page's sections, ranked by demand; (2) for each, the peer-reviewed papers that test it (PubMed and PubMed Central only), never one the site already cites; (3) Crossref records (scripts/auto/papers.py on GitHub's machines) and a new papers page tab for him (APA 7, folder, file name, Copy DOI and Copy file name buttons), most surprising first. Also for that list: Zhang et al. 2015 (10.1002/ijc.29036, the pooled lung cancer analysis cl_can_smoked_cancer relays second-hand; whether it includes the Los Angeles data is open), Myer & Belisle 2018 (10.1177/0022042617727513, relayed second-hand by Levengood in cl_opi_supervised_injection_crime), and the Bonomo corrigendum's own Crossref record (10.1177/0269881119877724, so its corrected figure can be anchored). Publish the papers page; the batches resume once he has saved them.",
    "started": "2026-12-09",
    "log": [
-    "myth list: 40 questions (36 new myths the site does not answer yet, checked against every answer's question and statement; 4 patches the h14 notes asked for), 59 papers, each found in PubMed (by DOI; Myer & Belisle 2018 is not in PubMed and was asked for by name) and cited by no answer: data/verification/papers-2026-12-09/myths.tsv; Crossref lookup requested (data/auto/requests/papers-myths-1209.json)"
-   ]
+    "myth list: 40 questions (36 new myths the site does not answer yet, checked against every answer's question and statement; 4 patches the h14 notes asked for), 59 papers, each found in PubMed (by DOI; Myer & Belisle 2018 is not in PubMed and was asked for by name) and cited by no answer: data/verification/papers-2026-12-09/myths.tsv; Crossref lookup requested (data/auto/requests/papers-myths-1209.json)",
+    "Crossref (papers.yml lookup, crossref-myths-1209.json): 57 of 59 answered; two DOIs the editor had wrong were corrected from PubMed's records (D'Souza 2016: 10.1016/j.bpsc.2015.09.008; Ehrenpreis 2014: 10.1007/s13181-013-0379-7; crossref-myths-1209b.json); Zaami 2018 (the bath salts update, 10.26355/eurrev_201801_14129) has no Crossref record: its reference from PubMed 29364498 (papers-2026-12-09/pubmed-only.json); every title checked against the table's title start (scripts/editor/todo_papers_1209.py): 59 of 59 shown, none cited by any answer, none retracted; the Bonomo corrigendum's own record is there (10.1177/0269881119877724, 'Corrigendum to the Australian drug harms ranking study')",
+    "his papers page (artifact VYq1dXnSuU7qQWQ8DDpcVF, version 1796834646-c5e2): a first tab 'New myths' (59 papers, most surprising first), the first round's three tabs kept; page source scripts/editor/todo/pharmakon-papers-to-save.html; its data: the round's rows (data/verification/papers-2026-12-09/papers.json, key 'm') joined to the first round's group H",
+    "no agent run in this batch (the editor alone: PubMed by DOI, Crossref on GitHub's machines)"
+   ],
+   "done": "2026-12-09",
+   "published": {
+    "papers_page": "https://claude.ai/artifact/VYq1dXnSuU7qQWQ8DDpcVF",
+    "version": "1796834646-c5e2",
+    "papers": 59,
+    "questions": 40
+   }
+  },
+  {
+   "id": "h16",
+   "state": "next",
+   "what": "the new round of myth papers (papers-2026-12-09/myths.tsv), batch 1",
+   "first_in_h16": "He was given the papers page's tab 'New myths' (9 December: 59 papers, 40 questions, data/verification/papers-2026-12-09/myths.tsv in the page's order, rows with folder and file name in papers-2026-12-09/papers.json). Start by listing his folders for the round (device_list_dir on /home/vilalius/DrugEncyclopedia/PDFs/<folder> for each folder of the round: Alcohol, Heroin, Cannabis, General, Fentanyl-and-analogues, Anabolic-steroids, Nicotine, Psilocybin, LSD, Kratom, Ibogaine, Phenibut, Tianeptine, Amanita-muscaria, Nutmeg, Ergine, Caffeine, Synthetic-cathinones; a missing new folder means none saved there) and take, in myths.tsv order, the myths whose papers are all there, about 12 myths (about 25 papers); stage them first, title-check them, then tell him he can close the laptop. refs_from_saved.py before v65_prep.py (Zaami 2018 has no Crossref record: its reference record from PubMed 29364498 as a documented override, papers-2026-12-09/pubmed-only.json). Then the usual run (writers on the session's model, effort high; checkers Sonnet, effort medium; whole-page re-check of restored anchors; editor's one-in-five sample; v65_publish; one deploy). Kinds: rows 1-55 are new myth answers (each also a question on the myths page, data/site/pages.json 'myths', in the section it fits; a drug with no page of its own stands on the myths page and its nearest page); rows 56-59 are patches: Zhang 2015 to cl_can_smoked_cancer (section 7: record its new version under his standing approval; say whether the pooled analysis includes the Los Angeles data), Myer & Belisle 2018 to cl_opi_supervised_injection_crime (read first-hand what Levengood relays), the Bonomo corrigendum to cl_gen_harm_ranking (anchor the corrected figure; anchor 49 was narrowed for want of it), Zaami 2018 to cl_cath_bath_salts_zombie. Care: 'Is it dangerous to take mushrooms while on antidepressants?' and 'Can you drink alcohol while taking antibiotics?' are mixing questions (risk facts only); 'Is weed being laced with fentanyl?' rests on two single case reports (say so; a third paper on it, Ashraf et al. 2024, was retracted and is not on the list). Papers not in his folder go in one list at the end of the batch (folder and file name each), never a question in the middle."
   }
  ],
  "skipped_papers": [

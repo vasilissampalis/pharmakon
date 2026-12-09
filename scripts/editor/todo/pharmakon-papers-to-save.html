@@ -1,12 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pharmakon papers to save</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A to-do list of research papers to download and save, one card per paper with its APA reference, the question it answers, the folder to save it in and two copy buttons (DOI and file name). Tabs switch between the newest round and earlier rounds; ticks mark what is saved. Like a reading list or a checklist of journal articles.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Overpass:wght@600;800&display=swap">
 <style>
-/* Layout: one column; a short head with what the list is, three groups to switch between, then one row a paper: tick, reference, the question it is for, two buttons */
+/* Layout: one column; a short head with what the list is, groups to switch between (the newest round first), then one row a paper: tick, reference, the question it is for, two buttons */
 :root {
   --bg: #f2f5f1; --surface: #ffffff; --surface-2: #e7ece6; --fg: #101813; --muted: #535f58; --line: #d3dad2;
   --accent: #0a6a5b; --accent-ink: #ffffff; --accent-soft: #d2e9e3; --accent-soft-ink: #084a40; --ok: #246b40; --ok-soft: #dbeee2;
   --font-display: "Overpass", "Arial Narrow", Arial, sans-serif; --font-body: "Atkinson Hyperlegible", Verdana, "Segoe UI", Arial, sans-serif;
+  color-scheme: light; box-sizing: border-box;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0d1311; --surface: #151d1a; --surface-2: #1d2824; --fg: #e5ede8; --muted: #9aa9a1; --line: #27332e;
@@ -14,14 +20,17 @@
 :root[data-theme="dark"] {
   --bg: #0d1311; --surface: #151d1a; --surface-2: #1d2824; --fg: #e5ede8; --muted: #9aa9a1; --line: #27332e;
   --accent: #58c9b3; --accent-ink: #06231d; --accent-soft: #143a33; --accent-soft-ink: #a8e6d8; --ok: #7fd09b; --ok-soft: #173424; color-scheme: dark }
-body { background: var(--bg); color: var(--fg); font: 16px/1.5 var(--font-body); padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+*, *::before, *::after { box-sizing: inherit; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 var(--font-body); padding-top: max(28px, env(safe-area-inset-top, 0px)); padding-bottom: max(64px, env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
 h1 { font: 800 1.7rem/1.15 var(--font-display); margin: 0; text-wrap: balance; }
 .lead { margin: 0; color: var(--muted); max-width: 65ch; }
 .lead b { color: var(--fg); }
 .note { margin: 0; padding: 12px 14px; background: var(--surface-2); border-radius: 8px; font-size: 0.95rem; max-width: 70ch; }
+.note p { margin: 0 0 8px; } .note p:last-child { margin: 0; }
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-.tab { font: 600 0.95rem var(--font-display); padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); cursor: pointer; }
+.tab { font: 600 0.95rem var(--font-display); padding: 9px 14px; min-height: 44px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); cursor: pointer; }
 .tab[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .tab .c { font-variant-numeric: tabular-nums; opacity: 0.8; margin-left: 6px; }
 .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; color: var(--muted); font-size: 0.92rem; }
@@ -35,22 +44,29 @@ li input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--ok); 
 .dir { margin: 0; grid-column: 2; font-size: 0.92rem; }
 .dir code { font: 600 0.92rem var(--font-body); background: var(--surface-2); padding: 2px 6px; border-radius: 5px; overflow-wrap: anywhere; user-select: all; }
 .dir .new { color: var(--accent); font-weight: 700; margin-left: 6px; }
-li.fh { display: block; background: none; border: 0; padding: 14px 2px 0; font: 800 1.05rem var(--font-display); }
-li.fh span { font: 400 0.9rem var(--font-body); color: var(--muted); margin-left: 8px; }
 .btns { grid-column: 2; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-.btns button { font: 600 0.9rem var(--font-display); padding: 8px 12px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-soft-ink); cursor: pointer; }
+.btns button { font: 600 0.9rem var(--font-display); padding: 8px 12px; min-height: 44px; border-radius: 8px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent-soft-ink); cursor: pointer; }
 .btns button.ok { background: var(--ok); color: var(--surface); border-color: var(--ok); }
 button:focus-visible, .tab:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.more { align-self: center; font: 600 0.95rem var(--font-display); padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.more { align-self: center; font: 600 0.95rem var(--font-display); padding: 10px 18px; min-height: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
 .state { color: var(--muted); margin: 0; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
+</head>
+<body>
 <div class="wrap">
   <h1>Papers to save</h1>
   <p class="lead">Papers for the site, most important first. <b id="sum">Loading the list…</b></p>
-  <p class="note">Every paper here is for the myth list: research in Carl Hart's critical, evidence-first view, each on a drug myth people believe, in order. Save each PDF into the folder shown on its row, inside <b>DrugEncyclopedia/PDFs/</b>, under the file name its button copies. A folder marked <b>new</b> does not exist yet: create it with exactly that name. References are APA 7, made from Crossref's records.</p>
+  <div class="note">
+    <p><b>New myths</b> (9 December) is the next round: papers on 40 myths people ask about that the site does not answer yet, most surprising first. Save these next.</p>
+    <p><b>Start here</b>, <b>WTF list</b> and <b>All myth papers</b> are the first round (3 to 5 December), which you have saved.</p>
+    <p>Every paper here is for the myth list: research in Carl Hart's critical, evidence-first view, each on a drug myth people believe. Save each PDF into the folder shown on its row, inside <b>DrugEncyclopedia/PDFs/</b>, under the file name its button copies. A folder marked <b>new folder</b> does not exist yet: create it with exactly that name. References are APA 7, made from Crossref's records (one, Zaami et al., 2018, from PubMed's record: Crossref has none).</p>
+  </div>
   <div class="tabs" role="group" aria-label="Which papers to show">
-    <button class="tab" type="button" data-g="H" aria-pressed="true">Myths, Carl Hart's view<span class="c" id="cH"></span></button>
-
+    <button class="tab" type="button" data-g="M" aria-pressed="true">New myths<span class="c" id="cM"></span></button>
+    <button class="tab" type="button" data-g="S" aria-pressed="false">Start here<span class="c" id="cS"></span></button>
+    <button class="tab" type="button" data-g="W" aria-pressed="false">WTF list<span class="c" id="cW"></span></button>
+    <button class="tab" type="button" data-g="H" aria-pressed="false">All myth papers<span class="c" id="cH"></span></button>
   </div>
   <div class="bar"><span id="left"></span><label><input type="checkbox" id="hide"> Hide the ones I saved</label></div>
   <p class="state" id="state" role="status">Loading…</p>
@@ -58,46 +74,53 @@ button:focus-visible, .tab:focus-visible, input:focus-visible { outline: 3px sol
   <button class="more" type="button" id="more" hidden>Show 50 more</button>
 </div>
 <script>
-(function () {
-  var KEY = "pk-papers-saved-1203", rows = [], group = "H", shown = 50, saved = {};
+{
+  const KEY = "pk-papers-saved-1203", ORDER = { M: "m", S: "s", W: "w" };   // (the key stays: ticks made on the first round still load)
+  let rows = [], group = "M", shown = 50, saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
-  var $ = function (id) { return document.getElementById(id); }, list = $("list"), hide = $("hide");
-  function keep() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* the ticks then last only while the page is open */ } }
-  function copy(text, btn, label) {
-    var done = function () { btn.textContent = "Copied"; btn.classList.add("ok"); setTimeout(function () { btn.textContent = label; btn.classList.remove("ok"); }, 1400); };
-    var fallback = function () { var t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (e) { btn.textContent = text; } t.remove(); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
-  }
-  function draw() {
-    var done = function (r) { return !!(r.have || saved[r.doi]); };
-    var all = rows.filter(function (r) { return r.g === group; }), todo = all.filter(function (r) { return !done(r); }), view = (hide.checked ? todo : all);
+  const $ = function (id) { return document.getElementById(id); }, list = $("list"), hide = $("hide");
+  const keep = function () { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* the ticks then last only while the page is open */ } };
+  const copy = function (text, btn, label) {
+    const done = function () { btn.textContent = "Copied"; btn.classList.add("ok"); setTimeout(function () { btn.textContent = label; btn.classList.remove("ok"); }, 1400); };
+    const fallback = function () { const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } catch (e) { btn.textContent = text; } t.remove(); };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback(); } catch (e) { fallback(); }
+  };
+  const inGroup = function (g) {
+    const key = ORDER[g], seen = {};
+    if (!key) return rows.filter(function (r) { return r.g === g; });
+    return rows.filter(function (r) { return r[key]; }).sort(function (a, b) { return a[key] - b[key]; }).filter(function (r) { if (seen[r.doi]) return false; seen[r.doi] = 1; return true; });
+  };
+  const draw = function () {
+    const isDone = function (r) { return !!(r.have || saved[r.doi]); }, key = ORDER[group];
+    const all = inGroup(group), todo = all.filter(function (r) { return !isDone(r); }), view = hide.checked ? todo : all;
     $("left").textContent = todo.length + " of " + all.length + " still to save in this group";
     list.textContent = "";
-    var inDir = {}, last = null; view.forEach(function (r) { inDir[r.dir] = (inDir[r.dir] || 0) + 1; });
     view.slice(0, shown).forEach(function (r) {
-      if (group !== "H" && r.dir !== last) { last = r.dir; var h = document.createElement("li"); h.className = "fh"; h.textContent = "Folder: " + r.dir; var c = document.createElement("span"); c.textContent = inDir[r.dir] + (inDir[r.dir] === 1 ? " paper" : " papers") + (r["new"] ? " · new folder" : ""); h.appendChild(c); list.appendChild(h); }
-      var li = document.createElement("li"); if (done(r)) li.className = "done";
-      var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = done(r); cb.disabled = !!r.have; cb.setAttribute("aria-label", "Saved: " + r.file);
+      const li = document.createElement("li"); if (isDone(r)) li.className = "done";
+      const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = isDone(r); cb.disabled = !!r.have; cb.setAttribute("aria-label", "Saved: " + r.file);
       cb.addEventListener("change", function () { if (cb.checked) saved[r.doi] = 1; else delete saved[r.doi]; keep(); draw(); });
-      var apa = document.createElement("p"); apa.className = "apa"; apa.textContent = (r.k ? r.k + ". " : "") + r.apa;
-      var f = document.createElement("p"); f.className = "for"; f.textContent = "For: " + r.q.join(" · ") + (r.n > r.q.length ? " (and " + (r.n - r.q.length) + " more)" : "");
-      var dir = document.createElement("p"); dir.className = "dir"; dir.appendChild(document.createTextNode("Save in: ")); var code = document.createElement("code"); code.textContent = "DrugEncyclopedia/PDFs/" + r.dir + "/"; dir.appendChild(code);
-      if (r["new"] && !r.have) { var nw = document.createElement("span"); nw.className = "new"; nw.textContent = "new folder"; dir.appendChild(nw); }
-      if (r.have) { var hv = document.createElement("span"); hv.className = "new"; hv.textContent = "already in your folder"; dir.appendChild(hv); }
-      var b = document.createElement("div"); b.className = "btns";
-      [["Copy DOI", "https://doi.org/" + r.doi], ["Copy file name", r.file]].forEach(function (x) { var bt = document.createElement("button"); bt.type = "button"; bt.textContent = x[0]; bt.addEventListener("click", function () { copy(x[1], bt, x[0]); }); b.appendChild(bt); });
+      const apa = document.createElement("p"); apa.className = "apa"; const num = key ? r[key] : r.k; apa.textContent = (num ? num + ". " : "") + r.apa;
+      const f = document.createElement("p"); f.className = "for"; f.textContent = "For: " + r.q.join(" · ") + (r.n > r.q.length ? " (and " + (r.n - r.q.length) + " more)" : "");
+      const dir = document.createElement("p"); dir.className = "dir"; dir.appendChild(document.createTextNode("Save in: ")); const code = document.createElement("code"); code.textContent = "DrugEncyclopedia/PDFs/" + r.dir + "/"; dir.appendChild(code);
+      if (r["new"] && !r.have) { const nw = document.createElement("span"); nw.className = "new"; nw.textContent = "new folder"; dir.appendChild(nw); }
+      if (r.have) { const hv = document.createElement("span"); hv.className = "new"; hv.textContent = "already in your folder"; dir.appendChild(hv); }
+      const b = document.createElement("div"); b.className = "btns";
+      [["Copy DOI", "https://doi.org/" + r.doi], ["Copy file name", r.file]].forEach(function (x) { const bt = document.createElement("button"); bt.type = "button"; bt.textContent = x[0]; bt.addEventListener("click", function () { copy(x[1], bt, x[0]); }); b.appendChild(bt); });
       li.appendChild(cb); li.appendChild(apa); li.appendChild(f); li.appendChild(dir); li.appendChild(b); list.appendChild(li);
     });
     $("more").hidden = view.length <= shown; $("more").textContent = "Show 50 more (" + (view.length - shown) + " left)";
     $("state").hidden = view.length > 0; $("state").textContent = all.length ? "Every paper in this group is ticked as saved." : "No paper in this group.";
-  }
+  };
   document.querySelectorAll(".tab").forEach(function (t) { t.addEventListener("click", function () { group = t.dataset.g; shown = 50; document.querySelectorAll(".tab").forEach(function (x) { x.setAttribute("aria-pressed", String(x === t)); }); draw(); }); });
   hide.addEventListener("change", draw); $("more").addEventListener("click", function () { shown += 50; draw(); });
   fetch("papers.json").then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then(function (d) {
-    rows = d; var n = function (g) { return rows.filter(function (r) { return r.g === g; }).length; };
-    rows = rows.filter(function (r) { return r.g === "H"; });   // (his decision of 21:13: every paper is for the myth list)
-    $("cH").textContent = n("H");
-    $("sum").textContent = n("H") + " papers on drug myths, none the encyclopedia already holds (3 December 2026)."; draw();
+    rows = (Array.isArray(d) ? d : []).filter(function (r) { return r && r.g === "H"; });   // (his decision of 3 December, 21:13: every paper is for the myth list)
+    ["M", "S", "W", "H"].forEach(function (g) { $("c" + g).textContent = inGroup(g).length; });
+    const fresh = inGroup("M").length;
+    $("sum").textContent = fresh + " new papers on drug myths to save (9 December 2026), none the encyclopedia holds yet.";
+    draw();
   }).catch(function () { $("state").hidden = false; $("state").textContent = "The list could not be loaded. Reload the page to try again."; $("sum").textContent = ""; });
-})();
+}
 </script>
+</body>
+</html>

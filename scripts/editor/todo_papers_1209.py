@@ -23,6 +23,11 @@ def main(argv):
             if r.get("doi") and r.get("ok"): res[r["doi"].lower()] = r
     site = {x["DOI"].lower() for f in glob.glob(str(ROOT / "data/references/*.json")) for x in (lambda y: y if isinstance(y, list) else [y])(json.load(open(f, encoding="utf-8")))
             if isinstance(x, dict) and x.get("DOI")}
+    # a DOI Crossref does not know: its reference from PubMed's record, with the source named (pubmed-only.json)
+    try: pmo = {k.lower(): v for k, v in json.load(open(TSV.parent / "pubmed-only.json", encoding="utf-8")).items() if not k.startswith("_")}
+    except (OSError, ValueError): pmo = {}
+    for d, v in pmo.items():
+        if d not in res: res[d] = {"doi": d, "ok": True, "id": v["id"], "apa": v["apa"], "crossref": {"title": v["title"]}, "pubmed_only": v["source"]}
     old = json.load(open(argv[0], encoding="utf-8"))
     k0 = max([x.get("k") or 0 for x in old if x.get("g") == "H"] or [0])
     rows, waiting = [], []
