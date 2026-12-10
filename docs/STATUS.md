@@ -15,7 +15,7 @@ page states the same in public terms. The project's history is in the GitHub rep
   Writers 1114-1116 (Opus 5.5), checkers 1118-1120 and the whole-page re-check 1121 (Sonnet), the editor's sample of 2 (every figure stands).
   Writer 1117's three myths (ibogaine, kratom colours, weed shops and crime) were stopped by an automatic filter: held, never retried. Cluster
   headaches waits for Schindler 2022 (not in his folder). noller_2018 is cited by its own in-press pages. Earlier the same day, h16 published
-  site 2.36.34 (12 answers). About 3.2 million agent tokens for 9 answers. Next (h18): rows 44-55 of the round.
+  site 2.36.34 (12 answers). Deploy of commit 15bb090: validator 0 hard, 296 worker checks, smoke. About 2.8 million agent tokens for 9 answers. Next (h18): rows 44-55 of the round.
 - **9 December 2026, 18:19 to about 18:50 (Athens), published: his papers page, tab "New myths" (lean-pipeline step h15, the next round of
   myth papers).** 40 questions: 36 myths people ask that the site does not answer yet (each checked against every answer's question and
   statement; ranked by the demand themes, `data/verification/demand-themes.md`, and the listed questions, `data/site/wanted.json`) and 4 patches
