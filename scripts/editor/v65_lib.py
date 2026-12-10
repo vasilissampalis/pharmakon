@@ -27,12 +27,13 @@ def basis():
     return {k: v for k, v in json.load(open(f, encoding="utf-8")).items() if not k.startswith("_")} if f.exists() else {}
 
 
-ROUNDS = ("papers-2026-12-03", "papers-2026-12-09")   # the papers pages' rounds; a later round joins here
+ROUNDS = ("papers-2026-12-03", "papers-2026-12-09", "papers-2026-12-10", "papers-2026-12-10b")   # the papers pages' rounds; a later round joins here
 
 
 def papers_by_doi():
     P = []
-    for f in ROUNDS: P += json.load(open(ROOT / f"data/verification/{f}/papers.json", encoding="utf-8"))
+    for f in ROUNDS:
+        if (ROOT / f"data/verification/{f}/papers.json").exists(): P += json.load(open(ROOT / f"data/verification/{f}/papers.json", encoding="utf-8"))
     return {p["doi"].lower(): p for p in P}
 
 
