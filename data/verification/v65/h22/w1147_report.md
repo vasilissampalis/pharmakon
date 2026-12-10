@@ -23,3 +23,9 @@
 ## Checks
 Anchor check: 13 anchors, 0 to fix. Claims valid against the schema (patched claim also checked after a simulated apply). Patch dry-run clean. Cards pass
 `check_card.py`. Build script kept: `data/verification/v65/h22/w1147_build.py`.
+
+## Fix pass after checker 1150 (2026-12-10)
+- All of checker 1150's corrections, line fixes and rate fixes are kept as the checker wrote them. Two new anchors in `patch_v65_w1147b.json` keep the facts the packets left out, on the pages where they appear: PDF p. 2 (double-blind; 2 EDs of Montefiore Medical Center) and PDF p. 3 (identical capsules, pharmacist masking). Recreational narcotic use is now marked as reported by patients.
+- The authors' "alternative to opioids" conclusion was not in the claim text; nothing was removed for it.
+- `cl_opi_oxycontin_reformulation`: the statement already gave the 153 as the denominator; no text change.
+- Cards: one new card added on `prescription-opioids` for each answer (extra pain medicine, not significantly different; OxyContin kept being misused, some got past the barrier), so each answer again has two cards on every page in its `pages`.
