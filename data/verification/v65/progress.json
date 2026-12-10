@@ -1,6 +1,6 @@
 {
  "_note": "Lean pipeline of decision 65 (docs/HANDOFF-2026-12-04.md). One batch per chat. Written at every step so a chat stopped by a usage limit resumes here. 'next' is the step to do; each batch lists its myths, papers, agents, state and tokens.",
- "next": "h16",
+ "next": "h17",
  "steps": [
   {
    "id": "build",
@@ -3813,7 +3813,7 @@
   },
   {
    "id": "h16",
-   "state": "published",
+   "state": "done",
    "what": "the new round of myth papers (papers-2026-12-09/myths.tsv), batch 1",
    "first_in_h16": "He was given the papers page's tab 'New myths' (9 December: 59 papers, 40 questions, data/verification/papers-2026-12-09/myths.tsv in the page's order, rows with folder and file name in papers-2026-12-09/papers.json). Start by listing his folders for the round (device_list_dir on /home/vilalius/DrugEncyclopedia/PDFs/<folder> for each folder of the round: Alcohol, Heroin, Cannabis, General, Fentanyl-and-analogues, Anabolic-steroids, Nicotine, Psilocybin, LSD, Kratom, Ibogaine, Phenibut, Tianeptine, Amanita-muscaria, Nutmeg, Ergine, Caffeine, Synthetic-cathinones; a missing new folder means none saved there) and take, in myths.tsv order, the myths whose papers are all there, about 12 myths (about 25 papers); stage them first, title-check them, then tell him he can close the laptop. refs_from_saved.py before v65_prep.py (Zaami 2018 has no Crossref record: its reference record from PubMed 29364498 as a documented override, papers-2026-12-09/pubmed-only.json). Then the usual run (writers on the session's model, effort high; checkers Sonnet, effort medium; whole-page re-check of restored anchors; editor's one-in-five sample; v65_publish; one deploy). Kinds: rows 1-55 are new myth answers (each also a question on the myths page, data/site/pages.json 'myths', in the section it fits; a drug with no page of its own stands on the myths page and its nearest page); rows 56-59 are patches: Zhang 2015 to cl_can_smoked_cancer (section 7: record its new version under his standing approval; say whether the pooled analysis includes the Los Angeles data), Myer & Belisle 2018 to cl_opi_supervised_injection_crime (read first-hand what Levengood relays), the Bonomo corrigendum to cl_gen_harm_ranking (anchor the corrected figure; anchor 49 was narrowed for want of it), Zaami 2018 to cl_cath_bath_salts_zombie. Care: 'Is it dangerous to take mushrooms while on antidepressants?' and 'Can you drink alcohol while taking antibiotics?' are mixing questions (risk facts only); 'Is weed being laced with fentanyl?' rests on two single case reports (say so; a third paper on it, Ashraf et al. 2024, was retracted and is not on the list). Papers not in his folder go in one list at the end of the batch (folder and file name each), never a question in the middle.",
    "started": "2026-12-10",
@@ -3936,7 +3936,8 @@
     "re-check 1113 (24 new anchors on whole pages, page pictures for Hopwood Table 1 and Pizzol Figure 2; all 13 answers' lines, rates, 31 cards) launched (Sonnet, effort medium)",
     "editor's sample (3 of 12): cl_alc_metronidazole, cl_aas_roid_rage, cl_can_fentanyl_laced: every figure stands; roid rage statement names the 53 evaluable men (h16/editor.md)",
     "re-check 1113 (24): 22 confirmed, 2 corrected (Nassan authors' lean; Farsalinos packet edge); lines 4 ok 9 fix; rate 12 ok 1 fix; cards 25 ok 4 fix 2 reject, 1 weak; applied; editor's follow-through: Nassan's lean in cl_can_sperm_testosterone's statement",
-    "merged 22 study cards by id; merged 12 claims; v65_publish placed all 13 (freq blocks intact); section 7 version recorded under his standing approval (cl_nic_popcorn_lung 0.2.3); snapshot; validator 0 hard; build; build_public (Insight's index not built locally: the tokenizers package is missing here, GitHub's machines build it); 296 worker checks passed; site 2.36.34; deploy request data/auto/requests/deploy-20261210-h16.json"
+    "merged 22 study cards by id; merged 12 claims; v65_publish placed all 13 (freq blocks intact); section 7 version recorded under his standing approval (cl_nic_popcorn_lung 0.2.3); snapshot; validator 0 hard; build; build_public (Insight's index not built locally: the tokenizers package is missing here, GitHub's machines build it); 296 worker checks passed; site 2.36.34; deploy request data/auto/requests/deploy-20261210-h16.json",
+    "live: pharmakon.world serves site 2.36.34 (commit fa464ab, stamp 202612100943); deploy run passed every gate"
    ],
    "tokens": {
     "writer_1105": 287158,
@@ -3972,7 +3973,14 @@
     "revised": [
      "cl_opi_deaths_heroin_alone"
     ]
-   }
+   },
+   "done": "2026-12-10"
+  },
+  {
+   "id": "h17",
+   "state": "next",
+   "what": "the new round of myth papers (papers-2026-12-09/myths.tsv), batch 2",
+   "first_in_h17": "Continue myths.tsv in order after h16 (rows 1-24 done except row 7). First, if he has saved Cannabis/lafrance_2017_j_concog_2017_10_009.pdf (10.1016/j.concog.2017.10.009), do 'Does weed make you more creative?' with kowal_2015 (row 6, already in his folder; its reference record is not added yet: refs_from_saved.py). Then from row 25: nicotine gum or patches (hajek_2007), quitting smoking and weight (aubin_2012), psychedelics and creativity (rows 27-28), weed shops and crime (29), mushrooms on antidepressants (30-31: a mixing question, risk facts only), naloxone and xylazine (32-33), 1P-LSD (34), kratom colours (35), ibogaine (36-38), psychedelics for cluster headaches (39-40), weed and PTSD (41); about 12 myths. Same run as h16: stage first (a missing file stops the whole call: stage, drop the missing one, stage again), title check, refs_from_saved.py (reads both rounds now), v65_prep.py (reads myths.tsv now), writers 2 to 3 myths each, patches applied for good before packets, Sonnet checkers one per writer, fix passes, whole-page re-check (--whole) with page pictures allowed for figure readings, editor's sample, v65_publish, section 7 recorded, one deploy. Check page 1 of every PDF for an in-press numbering (Ciccarone and Levengood were in-press PDFs: renumber to the PDF's pages in pdf-page-basis.json). Anabolic steroids have no page: their answers go to general (cl_aas_*). No amounts in anchors outside study conditions (h16: a naloxone amount in a case report was left out)."
   }
  ],
  "skipped_papers": [
@@ -4003,7 +4011,8 @@
  ],
  "for_him": [
   "s05 writer 945: its answers 'Do students who take Adderall get better grades?' and 'Does microdosing LSD really work?' were written, but an automatic filter stopped its save; held, not published, his call",
-  "h04: 3 papers of the 168 are not in his folder: Caffeine/temple_2017_fpsyt_2017_00080.pdf (10.3389/fpsyt.2017.00080), DMT-Ayahuasca/gmezsousa_2021_JCP_0000000000001343.pdf (10.1097/JCP.0000000000001343), Kratom/singh_2014_j_drugalcdep_2014_03_017.pdf (10.1016/j.drugalcdep.2014.03.017)"
+  "h04: 3 papers of the 168 are not in his folder: Caffeine/temple_2017_fpsyt_2017_00080.pdf (10.3389/fpsyt.2017.00080), DMT-Ayahuasca/gmezsousa_2021_JCP_0000000000001343.pdf (10.1097/JCP.0000000000001343), Kratom/singh_2014_j_drugalcdep_2014_03_017.pdf (10.1016/j.drugalcdep.2014.03.017)",
+  "h16: 1 paper of the round is not in his folder: Cannabis/lafrance_2017_j_concog_2017_10_009.pdf (https://doi.org/10.1016/j.concog.2017.10.009); 'Does weed make you more creative?' waits for it"
  ],
  "paper_file_names": "When asking him for a paper, always give the folder and the exact file name, ready to copy (his standing rule, 6 December 2026). Folder: the folder column of papers-2026-12-03/hart.tsv. File name: the reference id (as the Crossref records' \"id\" gives it, punctuation dropped: scott-ham_2005 -> scottham_2005) + '_' + the DOI's last path segment with every non-alphanumeric turned into '_' + '.pdf'. So 10.1016/j.neubiorev.2016.02.003 -> roberts_2016_j_neubiorev_2016_02_003.pdf; 10.1093/brain/awh046 -> moszczynska_2004_awh046.pdf. It goes in PDFs/<folder>/.",
  "section7_rule": "His words of 8 December 2026, 10:37: 'approve all section 7. never wait for my approval just work'. The 38 held versions are approved in senior-gate.json. An automatic filter stopped a standing approval in code (10:31), so each NEW section 7 version still needs a recorded yes: never stop or wait for it; publish everything else, and end the batch's last message with one line he can copy back: 'approve section 7: <ids>'."
