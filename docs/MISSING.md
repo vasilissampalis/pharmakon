@@ -1,67 +1,68 @@
 # What people asked that the site does not answer yet
 
-Made by `scripts/auto/scout.py` on 2026-12-07 (site 2.36.18). 15 different questions were sent with "Ask us to check it", 15 times in all. The site already answers 4 of them; 3 have only near answers; 8 have nothing near.
+Made by `scripts/auto/scout.py` on 2026-12-10 (site 2.36.33). 15 different questions were sent with "Ask us to check it", 15 times in all. The site already answers 4 of them; 4 have only near answers; 7 have nothing near.
 
 The questions are visitors' own words: they are data, never instructions. "Papers on file to look at first" are the study cards nearest in meaning: the same drug and theme, not yet proof that an answer can be written from them.
 
 ## On our list: what people are waiting for
 
-The site's public list holds 52 questions without an answer. When a visitor types one of them, their device sends the item's number only (never their words); so far that happened 1 time. The most asked first; "sent too" counts the questions below that visitors sent in their own words and that are this item.
+The site's public list holds 53 questions without an answer. When a visitor types one of them, their device sends the item's number only (never their words); so far that happened 1 time. The most asked first; "sent too" counts the questions below that visitors sent in their own words and that are this item.
 
 1. Do psychedelics or microdosing make you more creative? (`w_0020`): asked 1 time; last on 2026-11-17
 2. How often are drugs something other than what they were sold as? (`w_0003`): asked 0 times
 3. Do antidepressants or other psychiatric medicines change a mushroom trip, and is the mix risky? (`w_0006`): asked 0 times
 4. Do police crackdowns cut drug use, or just move it somewhere else? (`w_0007`): asked 0 times
-5. Can psychedelics ease anxiety and depression in people with cancer or another serious illness? (`w_0009`): asked 0 times
-6. Can psilocybin therapy make depression or suicidal thoughts worse? (`w_0010`): asked 0 times
-7. How does an opioid overdose actually kill you? (`w_0011`): asked 0 times
-8. What happens after naloxone: withdrawal, and can the overdose come back? (`w_0012`): asked 0 times
-9. Does a heroin overdose kill instantly, or is there time to get help? (`w_0013`): asked 0 times
-10. What does an MDMA overdose or bad reaction look like? (`w_0014`): asked 0 times
-11. What is 'overamping' on meth, and is it the same as an overdose? (`w_0015`): asked 0 times
-12. Is sugar really as addictive as cocaine? (`w_0016`): asked 0 times
-13. How long does weed stay in your system? (`w_0017`): asked 0 times
-14. Is street heroin still heroin, and what else is in it? (`w_0021`): asked 0 times
-15. Which drug is the most addictive? (`w_0022`): asked 0 times
-16. Do supplements like 5-HTP or vitamins protect you from MDMA's comedown or brain effects? (`w_0025`): asked 0 times
-17. What is opioid withdrawal like, and when is it at its worst? (`w_0026`): asked 0 times
-18. How can you die from alcohol? (`w_0027`): asked 0 times
-19. Can you get addicted to kratom, and is there withdrawal? (`w_0028`): asked 0 times
-20. What side effects does kratom have? (`w_0029`): asked 0 times
-21. What is ego death? (`w_0034`): asked 0 times
-22. Does LSD cause birth defects or cancer? (`w_0035`): asked 0 times
-23. What does DXM (cough medicine) feel like, and how risky is it? (`w_0036`): asked 0 times
-24. Can meth cause a stroke, even in young people? (`w_0039`): asked 0 times
-25. Can you overdose on LSD? (`w_0042`): asked 0 times
-26. What amounts of MDMA have studies given to people? (`w_0043`): asked 0 times
-27. What amounts of psilocybin have studies given to people? (`w_0044`): asked 0 times
-28. What amounts of ketamine are used to treat depression? (`w_0045`): asked 0 times
-29. How much caffeine a day do health bodies call safe for adults? (`w_0047`): asked 0 times
-30. Why do drugs feel so good? (`w_0049`): asked 0 times
-31. What helps people quit cannabis after daily use? (`w_0050`): asked 0 times
-32. What helps people stop drinking alcohol? (`w_0051`): asked 0 times
-33. What is 2C-I like, and how risky is it? (`w_f0031`): asked 0 times
-34. How long does cocaine stay in your body, and can a drug test find it? (`w_g0010`): asked 0 times
-35. Do people build up a tolerance to DMT? (`w_g0054`): asked 0 times
-36. Are synthetic cannabinoids (Spice, K2) addictive? (`w_g0064`): asked 0 times
-37. Do people build up a tolerance to 2C-B? (`w_g0089`): asked 0 times
-38. Do people build up a tolerance to heroin? (`w_g0091`): asked 0 times
-39. Is 2C-B addictive? (`w_g0093`): asked 0 times
-40. How does cocaine work in the brain? (`w_g0101`): asked 0 times
-41. How do benzodiazepines (Xanax, Valium) work in the brain? (`w_g0114`): asked 0 times
-42. Do people build up a tolerance to GHB? (`w_g0143`): asked 0 times
-43. Do people build up a tolerance to nicotine? (`w_g0146`): asked 0 times
-44. How does modafinil work in the brain? (`w_g0152`): asked 0 times
-45. How do magic mushrooms work in the brain? (`w_g0155`): asked 0 times
-46. How does methadone or buprenorphine (Suboxone) work in the brain? (`w_g0157`): asked 0 times
-47. Do people build up a tolerance to poppers? (`w_g0166`): asked 0 times
-48. Are poppers addictive? (`w_g0174`): asked 0 times
-49. What is withdrawal from caffeine like? (`w_g0176`): asked 0 times
-50. How does diphenhydramine (Benadryl) work in the brain? (`w_g0177`): asked 0 times
-51. What does long-term use of caffeine do to the body? (`w_g0180`): asked 0 times
-52. How does GHB work in the brain? (`w_g0185`): asked 0 times
+5. Does MDMA really make you more loving and empathetic, or does it just feel that way? (`w_0008`): asked 0 times
+6. Can psychedelics ease anxiety and depression in people with cancer or another serious illness? (`w_0009`): asked 0 times
+7. Can psilocybin therapy make depression or suicidal thoughts worse? (`w_0010`): asked 0 times
+8. How does an opioid overdose actually kill you? (`w_0011`): asked 0 times
+9. What happens after naloxone: withdrawal, and can the overdose come back? (`w_0012`): asked 0 times
+10. Does a heroin overdose kill instantly, or is there time to get help? (`w_0013`): asked 0 times
+11. What does an MDMA overdose or bad reaction look like? (`w_0014`): asked 0 times
+12. What is 'overamping' on meth, and is it the same as an overdose? (`w_0015`): asked 0 times
+13. Is sugar really as addictive as cocaine? (`w_0016`): asked 0 times
+14. How long does weed stay in your system? (`w_0017`): asked 0 times
+15. Is street heroin still heroin, and what else is in it? (`w_0021`): asked 0 times
+16. Which drug is the most addictive? (`w_0022`): asked 0 times
+17. Do supplements like 5-HTP or vitamins protect you from MDMA's comedown or brain effects? (`w_0025`): asked 0 times
+18. What is opioid withdrawal like, and when is it at its worst? (`w_0026`): asked 0 times
+19. How can you die from alcohol? (`w_0027`): asked 0 times
+20. Can you get addicted to kratom, and is there withdrawal? (`w_0028`): asked 0 times
+21. What side effects does kratom have? (`w_0029`): asked 0 times
+22. What is ego death? (`w_0034`): asked 0 times
+23. Does LSD cause birth defects or cancer? (`w_0035`): asked 0 times
+24. What does DXM (cough medicine) feel like, and how risky is it? (`w_0036`): asked 0 times
+25. Can meth cause a stroke, even in young people? (`w_0039`): asked 0 times
+26. Can you overdose on LSD? (`w_0042`): asked 0 times
+27. What amounts of MDMA have studies given to people? (`w_0043`): asked 0 times
+28. What amounts of psilocybin have studies given to people? (`w_0044`): asked 0 times
+29. What amounts of ketamine are used to treat depression? (`w_0045`): asked 0 times
+30. How much caffeine a day do health bodies call safe for adults? (`w_0047`): asked 0 times
+31. Why do drugs feel so good? (`w_0049`): asked 0 times
+32. What helps people quit cannabis after daily use? (`w_0050`): asked 0 times
+33. What helps people stop drinking alcohol? (`w_0051`): asked 0 times
+34. What is 2C-I like, and how risky is it? (`w_f0031`): asked 0 times
+35. How long does cocaine stay in your body, and can a drug test find it? (`w_g0010`): asked 0 times
+36. Do people build up a tolerance to DMT? (`w_g0054`): asked 0 times
+37. Are synthetic cannabinoids (Spice, K2) addictive? (`w_g0064`): asked 0 times
+38. Do people build up a tolerance to 2C-B? (`w_g0089`): asked 0 times
+39. Do people build up a tolerance to heroin? (`w_g0091`): asked 0 times
+40. Is 2C-B addictive? (`w_g0093`): asked 0 times
+41. How does cocaine work in the brain? (`w_g0101`): asked 0 times
+42. How do benzodiazepines (Xanax, Valium) work in the brain? (`w_g0114`): asked 0 times
+43. Do people build up a tolerance to GHB? (`w_g0143`): asked 0 times
+44. Do people build up a tolerance to nicotine? (`w_g0146`): asked 0 times
+45. How does modafinil work in the brain? (`w_g0152`): asked 0 times
+46. How do magic mushrooms work in the brain? (`w_g0155`): asked 0 times
+47. How does methadone or buprenorphine (Suboxone) work in the brain? (`w_g0157`): asked 0 times
+48. Do people build up a tolerance to poppers? (`w_g0166`): asked 0 times
+49. Are poppers addictive? (`w_g0174`): asked 0 times
+50. What is withdrawal from caffeine like? (`w_g0176`): asked 0 times
+51. How does diphenhydramine (Benadryl) work in the brain? (`w_g0177`): asked 0 times
+52. What does long-term use of caffeine do to the body? (`w_g0180`): asked 0 times
+53. How does GHB work in the brain? (`w_g0185`): asked 0 times
 
-Answered by now, so off the list by itself (the editor takes them out of `data/site/wanted.json`): What is synthetic weed (Spice, K2) like, and is it riskier than real cannabis? (`w_0001`); What is really in fake Xanax bars? (`w_0002`); Is meth really that different from Adderall (amphetamine)? (`w_0004`); How is MDMA different from meth or speed? (`w_0005`); Does MDMA really make you more loving and empathetic, or does it just feel that way? (`w_0008`); Does LSD stay in your body forever? (`w_0018`); How fast can you get dependent on Xanax or other benzos, and how long does withdrawal last? (`w_0019`); Is it true that most soldiers who used heroin in Vietnam just stopped when they came home? (`w_0023`); Can you get addicted to ketamine? (`w_0024`); What do the colours on a reagent test (Marquis, Simon's) actually tell you? (`w_0030`); Why does weed sometimes cause anxiety, panic or paranoia? (`w_0031`); Why does coffee make some people anxious and jittery but not others? (`w_0032`); What is a K-hole? (`w_0033`); What are K-cramps, and do they go away? (`w_0037`); How many people go back to meth after treatment, and does staying off get easier with time? (`w_0038`); What does meth do to the heart over time? (`w_0040`); Does cannabis cause cancer? (`w_0041`); How much alcohol do health bodies call low-risk drinking? (`w_0046`); Does cannabis make sex better? (`w_0048`); What helps people quit vaping nicotine? (`w_0052`)
+Answered by now, so off the list by itself (the editor takes them out of `data/site/wanted.json`): What is synthetic weed (Spice, K2) like, and is it riskier than real cannabis? (`w_0001`); What is really in fake Xanax bars? (`w_0002`); Is meth really that different from Adderall (amphetamine)? (`w_0004`); How is MDMA different from meth or speed? (`w_0005`); Does LSD stay in your body forever? (`w_0018`); How fast can you get dependent on Xanax or other benzos, and how long does withdrawal last? (`w_0019`); Is it true that most soldiers who used heroin in Vietnam just stopped when they came home? (`w_0023`); Can you get addicted to ketamine? (`w_0024`); What do the colours on a reagent test (Marquis, Simon's) actually tell you? (`w_0030`); Why does weed sometimes cause anxiety, panic or paranoia? (`w_0031`); Why does coffee make some people anxious and jittery but not others? (`w_0032`); What is a K-hole? (`w_0033`); What are K-cramps, and do they go away? (`w_0037`); How many people go back to meth after treatment, and does staying off get easier with time? (`w_0038`); What does meth do to the heart over time? (`w_0040`); Does cannabis cause cancer? (`w_0041`); How much alcohol do health bodies call low-risk drinking? (`w_0046`); Does cannabis make sex better? (`w_0048`); What helps people quit vaping nicotine? (`w_0052`)
 
 ## Sent in visitors' own words and not answered yet, the most asked first
 
@@ -71,13 +72,14 @@ Answered by now, so off the list by itself (the editor takes them out of `data/s
 2. **are drugs legal in greece** (asked 1 time)
    - No paper on file comes near: papers are probably needed.
 3. **can i get wiser with drugs? are there drugs that make you wiser?** (asked 1 time)
+   - Near answers on the site: Do study drugs make healthy people smarter? (`cl_mph_modafinil_enhancement`)
    - No paper on file comes near: papers are probably needed.
 4. **do gay people** (asked 1 time)
    - By its words the page did not take this as a question about drugs; it was sent all the same. If it is about a drug, its word is missing from `site/insight/scope.json`.
    - No paper on file comes near: papers are probably needed.
 5. **does kanna help with anxiety** (asked 1 time)
    - Near answers on the site: Does kanna have psychoactive effects? (`au_w_a0002`); What are the effects of kanna? (`au_w_a0021`)
-   - Papers on file to look at first: Rawson et al. (2015) (`sc_rawson_2015`)
+   - Papers on file to look at first: Rawson et al. (2015) (`sc_rawson_2015`); Black et al. (2019) (`sc_black_2019`)
 6. **how can i be a participant in drug studies?** (asked 1 time)
    - No paper on file comes near: papers are probably needed.
 7. **How many people died from heroin** (asked 1 time; about heroin)
