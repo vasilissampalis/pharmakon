@@ -89,6 +89,7 @@ for d, e in papers.items():
     shift, note = 0, ""          # PDF page i is printed page first + i - 1 - shift (shift 1: a cover page before the article)
     if rid in B:
         if first == 0: first, shift = 1, 1
+        if B[rid].get("basis") == "pdf": first, note = None, "pdf-page-basis.json: cite the PDF page (" + B[rid].get("note", "")[:80] + ")"
     elif first is not None:
         m = re.match(r"(\d+)\s*[-\u2013]\s*(\d+)", str(r.get("page", "")))
         span = (int(m.group(2)) - int(m.group(1)) + 1) if m else None
