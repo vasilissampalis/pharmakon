@@ -28,7 +28,8 @@ def arg_list(flag):
 
 R = L.refs(); B = L.basis(); P = L.papers_by_doi()
 by_doi = {str(r.get("DOI", "")).lower(): rid for rid, r in R.items() if r.get("DOI")}
-hart = [l.rstrip("\n").split("\t") for l in open(L.ROOT / "data/verification/papers-2026-12-03/hart.tsv", encoding="utf-8") if l.strip() and not l.startswith("#")]
+hart = [l.rstrip("\n").split("\t") for f in ("papers-2026-12-03/hart.tsv", "papers-2026-12-09/myths.tsv")
+        for l in open(L.ROOT / "data/verification" / f, encoding="utf-8") if l.strip() and not l.startswith("#")]   # both: doi in column 2, question in column 4
 qnorm = lambda q: re.sub(r"[\"'“”‘’]", "", q).strip().lower()
 
 myths = {}   # question -> [doi]
