@@ -15,7 +15,7 @@ page states the same in public terms. The project's history is in the GitHub rep
   Moss 2019), nutmeg (`cl_nutmeg_legal_high`, Ehrenpreis 2014) and Hawaiian baby woodrose seeds (`cl_lsa_legal_lsd`, Paulke 2015: morning glory
   seeds not analysed, no amounts). Writers 1122-1125 (Opus 5.5), checkers 1126-1129 and the whole-page re-check 1130 (Sonnet), the editor's
   sample of 2 (every figure stands). moss_2019 is cited by its own Online First pages 1-5 (a download cover first). No filter stopped any step.
-  About 2.9 million agent tokens for 12 answers (h17: 3.2 million for 9). Next (h19): rows 56-59 (patches), then the held rows as the progress file says.
+  Live (stamp 202612101414, every gate passed). About 2.9 million agent tokens for 12 answers (h17: 3.2 million for 9). Next (h19): rows 56-59 (patches), then the held rows as the progress file says.
 - **10 December 2026, about 14:25 to 17:00 (Athens), published: site 2.36.35, lean-pipeline batch h17 (the new round of myth papers,
   batch 2), 9 new myth answers.** Weed and creativity (`cl_can_creativity`, Kowal 2015, LaFrance & Cuttler 2017), psychedelics and creativity
   (`cl_xc_creativity`, Mason 2021, Wießner 2022: its Results text contradicts its own figure on convergent thinking, said so), 1P-LSD becoming LSD
