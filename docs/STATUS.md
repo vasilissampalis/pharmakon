@@ -18,7 +18,7 @@ page states the same in public terms. The project's history is in the GitHub rep
   folder and right; Eze 2016 is the article-in-press version, cited by PDF page (`pdf-page-basis.json` basis "pdf", honoured by v65_prep).
   Writers 1146-1149 (Opus 5.5), checkers 1150-1153 and the whole-page re-check 1154 (Sonnet), the editor's sample of 2 (every figure stands).
   Packets for patched answers built in a copy (`scripts/editor/v65_mkpk.sh`). No filter stopped any step. About 1.73 million agent tokens for 9
-  answers (h21: about 1.9 million for 9). Next (h23): the 13 myths of "More surprises" (papers-2026-12-10b), first batch.
+  answers (h21: about 1.9 million for 9). Live (stamp 202612101910, every gate passed). Next (h23): the 13 myths of "More surprises" (papers-2026-12-10b), first batch.
 - **10 December 2026, about 16:20 to 17:00 (Athens), published: site 2.36.37, lean-pipeline batch h19 (the new round of myth papers,
   batch 4), 4 revised myth answers (patches).** Smoking weed and lung cancer (`cl_can_smoked_cancer` 0.12.3, section 7, recorded under his standing
   approval): the pooled analysis (Zhang 2015) now read first-hand, OR 0.96 (0.66-1.38) for habitual use; its six studies include the Los Angeles study
