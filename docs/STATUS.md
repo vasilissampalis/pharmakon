@@ -1,10 +1,21 @@
 # Project status and work queue
 
-Updated 2026-12-09 (site 2.36.33, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
+Updated 2026-12-10 (site 2.36.35, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
 page states the same in public terms. The project's history is in the GitHub repository vasilissampalis/pharmakon (METHODS §11).
 
 ## Where things stand
 
+- **10 December 2026, about 14:25 to 17:00 (Athens), published: site 2.36.35, lean-pipeline batch h17 (the new round of myth papers,
+  batch 2), 9 new myth answers.** Weed and creativity (`cl_can_creativity`, Kowal 2015, LaFrance & Cuttler 2017), psychedelics and creativity
+  (`cl_xc_creativity`, Mason 2021, Wießner 2022: its Results text contradicts its own figure on convergent thinking, said so), 1P-LSD becoming LSD
+  (`cl_lsd_1p_lsd`, Grumann 2020), long-term use of nicotine replacement (`cl_nic_nrt_long_term_use`, Hajek 2007: use measured, not dependence),
+  weight after quitting smoking (`cl_nic_quit_weight`, Aubin 2012), recovery while still drinking (`cl_alc_recovery_drinking`, Dawson 2005,
+  Witkiewitz 2019), mushrooms on antidepressants (`cl_mix_psilocybin_antidepressants`, Becker 2022, Malcolm 2022: risk facts only), naloxone with
+  xylazine (`cl_fent_xylazine_naloxone`, Love 2023, Perrone 2024) and smoked cannabis for PTSD (`cl_can_ptsd_smoked_trial`, Bonn-Miller 2021).
+  Writers 1114-1116 (Opus 5.5), checkers 1118-1120 and the whole-page re-check 1121 (Sonnet), the editor's sample of 2 (every figure stands).
+  Writer 1117's three myths (ibogaine, kratom colours, weed shops and crime) were stopped by an automatic filter: held, never retried. Cluster
+  headaches waits for Schindler 2022 (not in his folder). noller_2018 is cited by its own in-press pages. Earlier the same day, h16 published
+  site 2.36.34 (12 answers). About 3.2 million agent tokens for 9 answers. Next (h18): rows 44-55 of the round.
 - **9 December 2026, 18:19 to about 18:50 (Athens), published: his papers page, tab "New myths" (lean-pipeline step h15, the next round of
   myth papers).** 40 questions: 36 myths people ask that the site does not answer yet (each checked against every answer's question and
   statement; ranked by the demand themes, `data/verification/demand-themes.md`, and the listed questions, `data/site/wanted.json`) and 4 patches
