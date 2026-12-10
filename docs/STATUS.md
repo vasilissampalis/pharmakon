@@ -5,6 +5,17 @@ page states the same in public terms. The project's history is in the GitHub rep
 
 ## Where things stand
 
+- **10 December 2026, about 16:20 to 17:00 (Athens), published: site 2.36.37, lean-pipeline batch h19 (the new round of myth papers,
+  batch 4), 4 revised myth answers (patches).** Smoking weed and lung cancer (`cl_can_smoked_cancer` 0.12.3, section 7, recorded under his standing
+  approval): the pooled analysis (Zhang 2015) now read first-hand, OR 0.96 (0.66-1.38) for habitual use; its six studies include the Los Angeles study
+  the answer also cites (Hashibe 2006), so the grade says they are not independent. Bath salts and cannibals (`cl_cath_bath_salts_zombie` 0.6.1):
+  Zaami 2018, 20 reports of deaths, no cannibalism or attack on another person in any. Supervised consumption sites and crime
+  (`cl_opi_supervised_injection_crime` 0.6.1): Myer & Belisle 2018 first-hand (weekly police records, Vancouver 2002-04: about 42 fewer crimes a week
+  in the site's district, no change citywide; no comparison city, no drug crime), which corrects what the 2021 review relayed ("with comparison",
+  "persistent"). Alcohol vs heroin (`cl_gen_harm_ranking` 0.14.2): the corrigendum's corrected figure (AUD 13 billion tangible plus 6.8 billion, second-hand).
+  Zaami 2018 has no Crossref record: its reference from PubMed 29364498, documented in the record. Checkers 1133, 1134 (Sonnet), one fix pass,
+  whole-page re-check 1136 (an editor's re-check was withdrawn: the validator counts only a second reader's), editor's sample 1 of 4 (one word fixed).
+  About 1.06 million agent tokens for 4 patches. myths.tsv and hart.tsv are now finished: next (h20) is a new round of myth papers, as in h15.
 - **10 December 2026, about 15:46 to 18:00 (Athens), published: site 2.36.36, lean-pipeline batch h18 (the new round of myth papers,
   batch 3), 12 new myth answers.** Psilocybin for migraine and cluster headache (`cl_psi_headache`, Schindler 2021, 2022: the migraine study gave
   placebo first to everyone, not randomized), pleasure after quitting (`cl_gen_anhedonia_recovery`, Garfield 2014, second-hand from the review),
