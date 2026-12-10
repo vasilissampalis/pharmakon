@@ -59,11 +59,13 @@ button:focus-visible, .tab:focus-visible, input:focus-visible { outline: 3px sol
   <p class="lead">Papers for the site, most important first. <b id="sum">Loading the list…</b></p>
   <div class="note">
     <p><b>New myths</b> (10 December, remade the same evening) is the next round, surprises only: 27 papers on 18 things people believe about drugs that the research turns upside down, most surprising first. The first list of that evening is gone; save these.</p>
+    <p><b>More surprises</b> (10 December, later that evening) is a second list of the same kind: 18 papers on 13 more myths, in a tab of its own so the list you are saving does not change. Save it after New myths.</p>
     <p><b>Myths, 9 December</b> is the second round, and <b>Start here</b>, <b>WTF list</b> and <b>All myth papers</b> the first (3 to 5 December): you have saved them all.</p>
     <p>Every paper here is for the myth list: research in Carl Hart's critical, evidence-first view, each on a drug myth people believe. Save each PDF into the folder shown on its row, inside <b>DrugEncyclopedia/PDFs/</b>, under the file name its button copies. A folder marked <b>new folder</b> does not exist yet: create it with exactly that name. References are APA 7, made from Crossref's records (one, Zaami et al., 2018, from PubMed's record: Crossref has none).</p>
   </div>
   <div class="tabs" role="group" aria-label="Which papers to show">
     <button class="tab" type="button" data-g="N" aria-pressed="true">New myths<span class="c" id="cN"></span></button>
+    <button class="tab" type="button" data-g="P" aria-pressed="false">More surprises<span class="c" id="cP"></span></button>
     <button class="tab" type="button" data-g="M" aria-pressed="false">Myths, 9 December<span class="c" id="cM"></span></button>
     <button class="tab" type="button" data-g="S" aria-pressed="false">Start here<span class="c" id="cS"></span></button>
     <button class="tab" type="button" data-g="W" aria-pressed="false">WTF list<span class="c" id="cW"></span></button>
@@ -76,7 +78,7 @@ button:focus-visible, .tab:focus-visible, input:focus-visible { outline: 3px sol
 </div>
 <script>
 {
-  const KEY = "pk-papers-saved-1203", ORDER = { N: "r", M: "m", S: "s", W: "w" };   // (the key stays: ticks made on the first round still load)
+  const KEY = "pk-papers-saved-1203", ORDER = { N: "r", P: "p", M: "m", S: "s", W: "w" };   // (the key stays: ticks made on the first round still load)
   let rows = [], group = "N", shown = 50, saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
   const $ = function (id) { return document.getElementById(id); }, list = $("list"), hide = $("hide");
@@ -116,8 +118,8 @@ button:focus-visible, .tab:focus-visible, input:focus-visible { outline: 3px sol
   hide.addEventListener("change", draw); $("more").addEventListener("click", function () { shown += 50; draw(); });
   fetch("papers.json").then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then(function (d) {
     rows = (Array.isArray(d) ? d : []).filter(function (r) { return r && r.g === "H"; });   // (his decision of 3 December, 21:13: every paper is for the myth list)
-    ["N", "M", "S", "W", "H"].forEach(function (g) { $("c" + g).textContent = inGroup(g).length; });
-    const fresh = inGroup("N").length;
+    ["N", "P", "M", "S", "W", "H"].forEach(function (g) { $("c" + g).textContent = inGroup(g).length; });
+    const fresh = inGroup("N").length + inGroup("P").length;
     $("sum").textContent = fresh + " new papers on drug myths to save (10 December 2026), none the encyclopedia holds yet.";
     draw();
   }).catch(function () { $("state").hidden = false; $("state").textContent = "The list could not be loaded. Reload the page to try again."; $("sum").textContent = ""; });
