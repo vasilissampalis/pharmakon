@@ -7,3 +7,8 @@
   (under 5 years) to 6.9% (20 years or more); p. 288, 20 or more symptoms 41.6% abstaining and 10.3% low risk, 3-9 symptoms 9.4% and 24.3%; p. 291,
   30.5% with lifetime dependence and the brewery declaration. Witkiewitz et al. (2019) PDF p. 9, 29.4 / 11.3 / 59.3% and the "unhappy with life"
   exception; PDF pp. 9-10, profiles 15.8 / 16.1 / 16.9 / 51.2%, 48.9% and 26.9% abstinent, consequence scores 32.5 against 15.7. Every figure stands.
+- `cl_fent_xylazine_naloxone` (after writer 1116's fix pass): Perrone et al. (2024) p. 21, "will not reverse the effect of xylazine", "almost always
+  combined with an opioid", naloxone "highly effective" at restoring breathing; Love et al. (2023) p. 175, fentanyl 98.9% and 93.5%; p. 176, any
+  naloxone 77.8% and 84.4%, repeat 43.3% and 41.5%; p. 177 (Table 2), CPR 4.4% and 14.3% (P = 0.013), coma 26.7% and 37.7%, adjusted ORs 0.30
+  (0.10-0.92) and 0.52 (0.29-0.94), discharge 65.6% and 63.6%, ICU 12.2% and 16.9%, total naloxone P = 0.448 (the amounts themselves kept out). Every
+  figure stands. One card's "89 of 90" was an unmarked calculation from 98.9%: the editor wrote "almost all ... (99 in 100)".
