@@ -1,10 +1,24 @@
 # Project status and work queue
 
-Updated 2026-12-10 (site 2.36.36, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
+Updated 2026-12-10 (site 2.37.1, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
 page states the same in public terms. The project's history is in the GitHub repository vasilissampalis/pharmakon (METHODS §11).
 
 ## Where things stand
 
+- **10 December 2026, about 20:45 to 21:15 (Athens), published: site 2.37.1, lean-pipeline batch h22 (the third round of myth papers, surprises
+  only, batch 2), 9 myth answers (7 new, 2 revised).** Psychedelics and opioid problems (`cl_psi_opioid_problems`, Pisano 2017, Jones 2022: lower
+  odds, psilocybin only in the later survey), LSD or mushrooms and physical health (`cl_psi_physical_health_markers`, Simonsson 2021 a/b), ecstasy
+  and the body (`cl_mdma_physical_health_survey`, Jones 2022b; obesity as relative risk; the brain not measured), painkillers in the emergency
+  room (`cl_opi_long_term_pain_relief` 0.4, Chang 2017 JAMA: ibuprofen with paracetamol about as good as three opioid combinations at 2 hours),
+  OxyContin's reformulation and heroin (`cl_opi_oxycontin_reformulation`, Cicero 2015, self-report of 153 people), medical cannabis laws and opioid
+  prescriptions (`cl_can_medical_laws_opioid_prescriptions`, Bradford 2018: the any-law figure follows Table 1, P = .06, not the abstract), legal
+  weed and road deaths (`cl_can_legal_road_deaths` 0.8, Santaella-Tenorio 2017: medical laws, kept apart from recreational), childhood IQ and
+  later drug use (`cl_gen_iq_childhood`, White 2012 a/b), and children exposed to meth before birth (`cl_meth_prenatal_children`, Eze 2016,
+  Smith 2015 second-hand: specific differences stated as plainly as the reassurances). The four files missing or mis-saved in h21 were in his
+  folder and right; Eze 2016 is the article-in-press version, cited by PDF page (`pdf-page-basis.json` basis "pdf", honoured by v65_prep).
+  Writers 1146-1149 (Opus 5.5), checkers 1150-1153 and the whole-page re-check 1154 (Sonnet), the editor's sample of 2 (every figure stands).
+  Packets for patched answers built in a copy (`scripts/editor/v65_mkpk.sh`). No filter stopped any step. About 1.73 million agent tokens for 9
+  answers (h21: about 1.9 million for 9). Next (h23): the 13 myths of "More surprises" (papers-2026-12-10b), first batch.
 - **10 December 2026, about 16:20 to 17:00 (Athens), published: site 2.36.37, lean-pipeline batch h19 (the new round of myth papers,
   batch 4), 4 revised myth answers (patches).** Smoking weed and lung cancer (`cl_can_smoked_cancer` 0.12.3, section 7, recorded under his standing
   approval): the pooled analysis (Zhang 2015) now read first-hand, OR 0.96 (0.66-1.38) for habitual use; its six studies include the Los Angeles study

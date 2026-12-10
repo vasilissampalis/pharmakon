@@ -1,6 +1,6 @@
 {
  "_note": "Lean pipeline of decision 65 (docs/HANDOFF-2026-12-04.md). One batch per chat. Written at every step so a chat stopped by a usage limit resumes here. 'next' is the step to do; each batch lists its myths, papers, agents, state and tokens.",
- "next": "h22",
+ "next": "h23",
  "steps": [
   {
    "id": "build",
@@ -4526,7 +4526,7 @@
   },
   {
    "id": "h22",
-   "state": "running",
+   "state": "done",
    "what": "the third round of myth papers (surprises only), batch 2: the rest of 'New myths' (papers-2026-12-10)",
    "first_in_h22": "Stage first (a missing file stops the whole call): the 8 PDFs of h22/prep.json that were already staged in h21 must be staged again in a new chat (the cloud copies do not last), plus whatever he has re-saved. Ask nothing: check his folders. Myths: 'Are opioids the strongest painkillers?' (patch cl_opi_long_term_pain_relief with chang_2017b, JAMA, emergency pain), 'Did legal weed cause more road deaths?' (patch cl_can_legal_road_deaths with santaella-tenorio_2017), 'Did the crackdown on OxyContin push people to heroin?' (cicero_2015), 'Are meth babies damaged for life?' (smith_2015: a 35-page author manuscript, cited by PDF page; eze_2016: page 1 starts mid-text of another article, check covers), 'Did legal medical weed cut painkiller prescriptions?' (bradford_2018); and, only if he has saved them by then: 'Do people who take psychedelics end up hooked on opioids?' (pisano_2017 + jones_2022 Sci Rep 10.1038/s41598-022-08085-4: his file Psychedelics/jones_2022_s41598_022_08085_4.pdf held the MDMA paper on 10 December; title-check it again by reading page 1, the 5/6 words passed falsely), 'Is it the dumb kids who grow up to take drugs?' (white_2012 JECH + General/white_2012_j_annepidem_2012_06_001.pdf, missing on 10 December), 'Are people who have taken LSD or mushrooms less healthy?' (simonsson_2021 Sci Rep + Psychedelics/simonsson_2021_0269881121996863.pdf, missing), 'Does ecstasy wreck your body in the long run?' (MDMA/jones_2022_02698811221127318.pdf, missing: the same paper sat under the Psychedelics name). A myth whose second paper is still missing goes ahead with the papers there are only if one paper carries it; otherwise it waits. Then the 13 myths of 'More surprises' (papers-2026-12-10b) in h23 and h24. Same run as h21: refs_from_saved.py (now reads the 10 December rounds), v65_prep.py (reads both new myths.tsv files), page 1 of every PDF read (the title check can pass a wrong paper that shares title words), writers 2 to 3 myths each, Sonnet checkers (check their anchor_index matches the task's: checker 1143 counted across claims), fix passes, whole-page re-check, editor's sample one in five, v65_publish, one deploy. Commit only named paths while writers work.",
    "started": "2026-12-10",
@@ -4625,8 +4625,37 @@
     "checker 1152 (writer 1146; 30): 25 confirmed, 4 corrected (tables unreadable in packets; control list, conflicts), 1 not-found (Simonsson 2021 Table 2); lines 3 fix (obesity = relative risk, not odds; 'three least reported criteria' unsupported); rate 3 ok; cards 13 ok 5 fix, 1 weak; applied; fix pass 1146 sent",
     "editor's sample 1: cl_can_medical_laws_opioid_prescriptions, every figure stands (h22/editor.md)",
     "fix pass 1146 (2187f0d, ab72130): Jones 2022 Table 2 rows and Simonsson 2021 Table 2 re-anchored from page pictures; Jones 2022b Table 1, control list and conflicts re-anchored; obesity = relative risk throughout; +1 LSD card; 5 new anchors for the whole-page re-check",
-    "checker 1153 (writer 1149; 27): 22 confirmed, 3 corrected, 2 not-found (White 2012b Table 2, Eze Table III: unreadable in packets); lines IQ ok, meth fix (overreach: 'small' beside d = 0.73, 'explained' causal, acting out at 5 only, grasping); rate 2 ok; cards 5 ok 3 fix, 1 weak; applied; fix pass 1149 sent"
-   ]
+    "checker 1153 (writer 1149; 27): 22 confirmed, 3 corrected, 2 not-found (White 2012b Table 2, Eze Table III: unreadable in packets); lines IQ ok, meth fix (overreach: 'small' beside d = 0.73, 'explained' causal, acting out at 5 only, grasping); rate 2 ok; cards 5 ok 3 fix, 1 weak; applied; fix pass 1149 sent",
+    "re-check 1154 (Sonnet, whole pages; 13 anchors, 9 answers' lines, 9 rates, 38 cards): 10 confirmed, 3 corrected (wording only); lines 6 ok 3 fix (opioid combinations; OxyContin denominators; meth 'birth defects' and 'accounted for'); rates 9 ok; cards 37 ok 1 fix, 2 weak removed (mdma and prescription-opioids pages keep one card for those answers); applied",
+    "merged 13 study cards and 7 new claims (2 patches already in); raw claim ids in statements and two grade reasonings made readable cross-references; v65_publish placed all 9 (lines, 36 cards, pages, myths page); no section 7 version; snapshot; validator 0 hard; build; build_public; 300 worker checks; site 2.37.1; deploy request data/auto/requests/deploy-20261210-h22.json",
+    "tokens: writers 1146-1149 about 0.95M with fix passes; checkers 1150-1154 about 0.78M; about 192k per published answer (9 answers)"
+   ],
+   "done": "2026-12-10",
+   "published": {
+    "site": "2.37.1",
+    "claims": [
+     "cl_psi_opioid_problems",
+     "cl_psi_physical_health_markers",
+     "cl_mdma_physical_health_survey",
+     "cl_opi_long_term_pain_relief",
+     "cl_opi_oxycontin_reformulation",
+     "cl_can_medical_laws_opioid_prescriptions",
+     "cl_can_legal_road_deaths",
+     "cl_gen_iq_childhood",
+     "cl_meth_prenatal_children"
+    ]
+   },
+   "tokens": {
+    "writers_1146_1149": 951648,
+    "checkers_1150_1154": 776059,
+    "per_answer": 191967
+   }
+  },
+  {
+   "id": "h23",
+   "state": "next",
+   "what": "the third round of myth papers (surprises only), batch 3: the tab 'More surprises' (papers-2026-12-10b, 13 myths), first batch",
+   "first_in_h23": "Check his folders first (device_list_dir on /home/vilalius/DrugEncyclopedia/PDFs/<folder> for the folders in papers-2026-12-10b/papers.json: Alcohol, Nitrous-oxide, Cocaine, Amphetamine, Nicotine, Ketamine, Psilocybin, MDMA and others); write nothing for a paper not saved. Stage first (a missing file stops the whole call), then send him the one line that he can close the laptop. refs_from_saved.py for every saved paper, v65_prep.py with each row's question of papers-2026-12-10b/myths.tsv, page 1 of every PDF read. History papers (Freudenmann 2006, Sneader 1998, Rasmussen 2008, Morelli 2021) are historical articles: dates and documents stated as they give them; the ketamine and suicidal thoughts answer keeps the research framing, no amounts, with the site's support line; the animal papers (Hockings 2015, Campbell 2022) are about chimpanzees and spider monkeys, never a human fact. Writers 2 to 3 myths each (session model, effort high), Sonnet checkers one per writer (packets with scripts/editor/v65_mkpk.sh when a writer patches; tell checkers to keep the task's anchor_index), fix passes (changes to an already-applied patch go in a new patch file the editor applies), whole-page re-check, editor's sample one in five, v65_publish, one deploy. About 13 myths: probably h23 and h24."
   }
  ],
  "skipped_papers": [
