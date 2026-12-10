@@ -21,3 +21,20 @@ anywhere, only "above the body's own levels". Table 4's pooled rate (5 of 109, 1
 three other trials were not read.
 
 No filter stopped any step. No paper of mine added nothing.
+
+## Fix pass after checker 1111 (10 December 2026)
+
+All verdicts applied. Four new anchors replace detail the corrections cut, each re-read on its page
+(`data/claims/_incoming/patch_v65_w1107b.json`, dry-run clean, applied): Kennedy p. 827 (the maximal-exercise study's
+sample, printed on the page before the result); Hirvonen p. 647 (density cannot be told from affinity; residual THC
+occupancy as a possible confound); Pope PDF p. 1 (the mania scale result, P = .002) and PDF p. 7 (Table 4's total row:
+5 of 109, 95% CI 1.4% to 10.4%, now labelled second-hand in statement, magnitude and card).
+
+Followed through: the CB1 answer no longer says the difference is gone anywhere (statement, plain and grade reasoning now
+say no statistically detectable difference in the men rescanned, with the hippocampus not reversing and the second study's
+within-person rises only trends); the sport answer's plain line no longer implies the review covers all the research, and
+the asthma study's participant count is dropped; the steroids answer drops "irritable" and "less than people buy".
+The Pope card's replication timeline no longer carries years that are not printed in Table 4.
+
+One wording follow-through with no anchor (the grade reasoning of the CB1 answer) was applied as a separate patch that is
+not kept in the repository; it stands in that claim's changelog (version 0.3.1).
