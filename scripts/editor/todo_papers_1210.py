@@ -8,6 +8,10 @@ order) and k numbered after the first round's.
 import glob, html, json, pathlib, re, sys, unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts/auto")); import papers  # noqa: E402  (papers.reference, papers.apa: the same APA 7 maker as the lookup)
+OVR = {k.lower(): v for k, v in json.load(open(ROOT / "data/access/metadata-overrides.json", encoding="utf-8")).items() if isinstance(v, dict)}
+try: HIS = {l.strip() for l in open(ROOT / "data/verification/papers-2026-12-10/folders.txt", encoding="utf-8") if l.strip() and not l.startswith("#")}
+except OSError: HIS = set()
 TSV = ROOT / "data/verification/papers-2026-12-10/myths.tsv"
 SUBS = {s.get("folder") for s in json.load(open(ROOT / "data/site/substances.json", encoding="utf-8")) if s.get("folder")}
 flat = lambda s: re.sub(r"\s+", " ", re.sub(r"[‐-―−]", "-", unicodedata.normalize("NFKC", str(s or "")).replace("“", '"').replace("”", '"').replace("’", "'").replace("‘", "'"))).strip().lower()
@@ -35,16 +39,22 @@ def main(argv):
         if not line.strip() or line.startswith("#"): continue
         m, doi, folder, q, t, theme, kind = line.rstrip("\n").split("\t")
         r = res.get(doi.lower())
+        ov = OVR.get(doi.lower())
+        if r and ov and r.get("crossref"):
+            # (h20) a documented override (data/access/metadata-overrides.json, with its source) corrects Crossref's record before the APA reference is made
+            cr = dict(r["crossref"]); cr.update({k: v for k, v in ov.items() if k in ("title", "sub", "au", "pg", "vol", "iss", "ct", "number")})
+            rec = papers.reference(doi, cr); r = dict(r, crossref=cr, apa=papers.apa(rec) if rec else r.get("apa"))
         title = flat(((r or {}).get("crossref") or {}).get("title") or "")
+        full = flat(title + " " + (((r or {}).get("crossref") or {}).get("sub") or ""))
         if doi.lower() in site: waiting.append(f"{m} {doi}: the encyclopedia cites it already"); continue
-        if not r or not bare(title).startswith(bare(t)): waiting.append(f"{m} {doi}: " + ("no Crossref record yet" if not r else "Crossref's title is another paper's: " + title[:80])); continue
+        if not r or not (bare(title).startswith(bare(t)) or bare(full).startswith(bare(t))): waiting.append(f"{m} {doi}: " + ("no Crossref record yet" if not r else "Crossref's title is another paper's: " + title[:80])); continue
         # only a retraction or an expression of concern keeps a paper off (h20: "corrected" is a correction, shown with its own row, as Slaunwhite 2024 and 10.1136/bmj.q615)
         if str(r.get("retraction") or "") in ("retracted", "concern"): waiting.append(f"{m} {doi}: Crossref marks it retracted"); continue
         file = re.sub(r"[^A-Za-z0-9]+", "_", f"{r['id']}_{doi.split('/')[-1]}")[:80] + ".pdf"
         apa = re.sub(r"\s+", " ", html.unescape(tags(r["apa"]))).strip()
         row = {"g": "H", "k": k0 + int(m), "r": int(m), "dir": folder, "doi": doi, "apa": apa, "file": file, "n": 1, "q": [q], "theme": None if theme == "-" else int(theme),
                "kind": kind}
-        if folder not in SUBS and folder != "General": row["new"] = 1
+        if folder not in (HIS or SUBS) and folder != "General": row["new"] = 1
         if r.get("updates"): row["updates"] = r["updates"]
         rows.append(row)
     rows.sort(key=lambda x: x["r"])

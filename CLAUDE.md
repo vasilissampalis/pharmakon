@@ -26,6 +26,7 @@ co-editor decides and he reviews. Site version and protocol version: `data/site/
   and only tab of his papers page), never one the site already holds; each myth becomes a question in people's words and a myth-or-fact card, on every page it bears on, and stands on the page "Drug myths, tested" (`#myths`; add every new myth
   answer to its list, `data/site/pages.json`, "myths"; decision 64). The evidence rules do not change.
 
+- Surprises only (his words, 10 December 2026, 19:01 and 19:09: "i want only papers with the 'omg wtf i thought drugs were bad my world is changed now'"; "i want only surprises from now on the site has to be interesting and edgy"; `docs/AUTOMATION.md`, decision 66). Every myth asked of him and every new answer is a common belief about drugs or the people who use them that the data turn upside down, never a fact a reader would guess (not "housing first", not "driving on methadone"). Read each paper's abstract for the direction of its finding before listing it; lead every answer and card with the surprise; the evidence rules do not change.
 - Prioritize what people actually want to learn, not what we think they want: questions come from real sources (Reddit
   pages and forums he pastes, search questions, the site's own visitors), ranked by how much people ask them
   (`data/verification/questions-*/`, scores in `data/site/demand.json`). Safety facts go inside the answers people ask for.
