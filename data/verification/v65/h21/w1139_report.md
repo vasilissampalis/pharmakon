@@ -26,3 +26,14 @@ Where the pages disagree with each other:
 None. All four papers were used.
 
 No automatic filter stopped any step.
+
+## Fix pass after checker 1142 (2026-12-10)
+- Every applied correction is followed through.
+- The Table 4 anchor now points at the table rows themselves (read from the layout text). It needs a whole-page re-check.
+- Five new anchors were added on pages the packets did not hold:
+  - Lichtenstein p. 2007: which drugs were used, and what counts as a treatment period.
+  - Lichtenstein p. 2011: the SSRI comparison.
+  - Chang PDF p. 6: two anchors, one for the measurement limits and one for the funding and disclosures.
+  - Chang PDF p. 1: the authors' names, showing the three studies come from one research group.
+- Removed: the 2025 authors' explanation that the smaller effect comes from the study design, and the word "measured" for the weighting.
+- cl_can_mml_suicide: the alcohol explanation is now worded as one the authors "suggest", and it rests on the Discussion only. A second myth-or-fact card was added for cannabis, and one more for amphetamine.
