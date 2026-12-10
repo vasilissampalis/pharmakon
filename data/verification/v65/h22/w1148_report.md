@@ -14,3 +14,8 @@ Adds Santaella-Tenorio et al. 2017 (7 anchors, pp. 337–342; slim card `sc_sant
 - For the editor: relation left "does-not-detectably-change" (worded for "more road deaths"; recreational verdict unchanged). The medical-law result is reported as an association beside it, and the reasoning says why. Status and certainty are unchanged. If the editor prefers, medical laws could become their own answer.
 
 Lines: full lines for both answers, plus 2 new cards each (cannabis; prescription-opioids for myth 1).
+
+## Fix pass after checker 1151
+- Road answer: new patch `patch_v65_w1148b.json` (dry-run clean, for the editor to apply). Relation is now "is-associated-with". "Did not test" is now "which the study cannot confirm". Plain's 25-to-44 sentence follows the checker's how line. A new anchor on Table 2's printed rows (p. 341, page picture checked) restores the 19 states, the 2/7/7/3 summary, Rhode Island and Connecticut, and the state-level limitation.
+- New answer: the opening question of plain now matches the checker's question line (0.1.2).
+- Cards: the checker's line fixes are kept. One new card each replaces the two removed (cannabis: road deaths after medical laws; prescription-opioids: home growing), so each page has two per answer.
