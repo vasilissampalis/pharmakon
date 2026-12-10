@@ -11,6 +11,6 @@ Where the task lead or a paper disagrees with the pages:
 - Pidd: Wickizer 2004 is counted "mixed" (p. 156) but listed among moderate studies that found a reduction (p. 158); "Five of the eight" moderate studies, but six are named (p. 158); "Seven" time-series studies, but eight are named (p. 157). The answer gives the 8/8/1 and 11/3/3 counts only.
 - Ciccarone PDF is the in-press version numbered 1–10; it is cited as pp. 146–155 by position (as prep.json does).
 - Hopwood Table 1 leaves fentanyl blank, not "negative", at visits 8–10 (the text says negative).
-- Le: lavage red cells 106,500 (text) against 105.500 (Table 1); serum "normal range 0.63-2.0 mg/mL" (wrong units, p. 5). The title says "caused by fentanyl-laced marijuana", but the marijuana was never tested. Springfield's state is not printed.
+- Le: lavage red cells 106,500 (text) against 105.500 (Table 1); serum "normal range 0.63-2.0 mg/mL" (wrong units, p. 5). The title's causal claim outruns the data: the marijuana was never tested.
 
 No paper added nothing. No automatic filter stopped a step.
