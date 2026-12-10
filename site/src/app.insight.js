@@ -1263,11 +1263,13 @@ function insUnfinText(res) {
   const one = res.groups.length === 1 && res.groups[0].length === 1 ? res.groups[0][0] : null;
   return ["Go on.", "Finish your question" + (one ? " about " + pageWord(one) : "") + " and we will look."];
 }
-function insRowHtml(x, best) {
-  if (isAuto(x.id)) return autoRowHtml(x, best);
+// (2.37; the senior author, 10 December 2026: "It can…" under a closest answer told the reader nothing) full: the whole short answer, not its first clause:
+// in the list of the closest answers we have, where the reader has no best match and must see at once which one answers
+function insRowHtml(x, best, full) {
+  if (isAuto(x.id)) return autoRowHtml(x, best, full);
   const c = claimById[x.id], sp = SIMPLE.claims[x.id], w = mfWhere(x.page);
   return '<a class="sr-ans sr-fit-a' + (best ? " sr-best" : "") + '" href="' + esc(answerAddr(x.id, x.page)) + '" data-insight="' + esc(x.id) + '" data-page="' + esc(x.page) + '"><span class="k">' + esc(w.name) + '</span><span class="t">' + esc(insQ(x.id, x.page)) +
-    '</span><span class="a">' + (best ? cueNum(esc(sp.short)) : esc(glanceClause(sp.short))) + '</span><span class="m">' + meterHtml(c.grade.certainty, true) + "</span></a>";
+    '</span><span class="a">' + (best ? cueNum(esc(sp.short)) : esc(full ? sp.short : glanceClause(sp.short))) + '</span><span class="m">' + meterHtml(c.grade.certainty, true) + "</span></a>";
 }
 /* ---------- When the site does not have the answer, and when it only thinks it has (site 2.22, 18 November 2026) ----------
    The senior author, 22:15 Athens, with two pictures. Of a question whether one sex uses more than the other, shown a part of the Big questions page as if it were the answer:
@@ -1348,7 +1350,7 @@ function insFitHtml(res) {
   const ways = res.routes.filter(r => r.way), figs = ways.filter(r => r.kind === "figure"), look = ways.filter(r => r.kind !== "figure"), open = insOpen(res);
   const best = res.best.length ? '<p class="sr-fit-h">Best match</p>' + res.best.map(x => insRowHtml(x, true)).join("") : "";
   const none = insNoneHtml(res, false);
-  const related = res.related.length ? '<p class="sr-fit-h"' + (open ? ' data-at="near" data-n="' + res.related.length + '"' : "") + ">" + (res.note === "unfinished" || res.note === "said" ? "You may mean" : open ? "Closest answers we have" : "Related") + "</p>" + res.related.map(x => insRowHtml(x, false)).join("") : "";
+  const related = res.related.length ? '<p class="sr-fit-h"' + (open ? ' data-at="near" data-n="' + res.related.length + '"' : "") + ">" + (res.note === "unfinished" || res.note === "said" ? "You may mean" : open ? "Closest answers we have" : "Related") + "</p>" + res.related.map(x => insRowHtml(x, false, open)).join("") : "";
   return '<div class="sr-fit" data-q="' + esc(res.q) + '">' + insReadHtml(res, "sr-read") + routes + best + insExitHtml(res, false) + none + (open ? '<p class="ins-jump" hidden></p>' : "") + insWaysHtml("Figures we do have", figs, open ? "figs" : "") + related +
     (open || res.unsure ? '<div class="ins-slot" data-slot="found"></div><div class="ins-slot" data-slot="official"></div>' : "") + insWaysHtml("A place to look", look) +
     '<button type="button" class="sr-fit-h sr-words" hidden aria-expanded="false">More results</button></div>';
@@ -1459,8 +1461,9 @@ function insightAfterSearch(raw) {
       // under a line that says what they are.
       const waited = Date.now() - (INS.t0 || Date.now()), slow = waited >= INS_SLOW, rows = [...box.querySelectorAll(":scope > a")].filter(a => !/^#(?:s-[a-z0-9-]+|emergency)$/.test(a.getAttribute("href") || ""));
       box.querySelectorAll(":scope > .sr-ask, :scope > .none").forEach(e => e.remove());
-      if (!slow) rows.forEach(a => { a.hidden = true; });
-      box.insertAdjacentHTML("afterbegin", '<p class="sr-get sr-wait" role="status">' + (INS.byHand ? "Downloading, once: about " + insMB() + " MB…" : slow ? "Still getting ready: the first time, Insight downloads about " + insMB() + " MB." + (rows.length ? " Until then, matches by words alone:" : "") : "One moment: Insight is getting ready to read your question…") + "</p>");
+      // (2.37; the senior author, 10 December 2026: "can you cut the 44 MB loading and the search engine work immediately?") the rows the word search found
+      // are shown at once, under the line that says what they are, and are replaced the moment Insight has read the question: nobody waits before a blank box
+      box.insertAdjacentHTML("afterbegin", '<p class="sr-get sr-wait" role="status">' + (INS.byHand ? "Downloading, once: about " + insMB() + " MB…" : (rows.length ? "Matches by words, while Insight gets ready to read your question" : "Insight is getting ready to read your question") + (slow ? " (the first time it downloads about " + insMB() + " MB, once)" : "") + (rows.length ? ":" : "…")) + "</p>");
       clearTimeout(INS.slowT);
       if (!slow) INS.slowT = setTimeout(() => { const s = document.getElementById("search"); if (INS.state === "loading" && s && !box.hidden && insClean(s.value) === q0) runSearch(s.value); }, INS_SLOW - waited + 60);
       return;
@@ -3142,13 +3145,15 @@ function autoAnsHtml(id, q, pre) {
   const a = AUTO[id];
   // (2.33) a big question put together from its parts: its card's line is its first part's short answer, under that part's heading
   const lead = Array.isArray(a.secs) && a.secs.length ? '<span class="auto-ph auto-ph-in">' + esc(a.secs[0].h) + "</span>" : "";
-  return '<details class="ask ask-auto' + (wasSeen(id) ? " seen" : "") + '" id="' + (pre || "ask-") + id + '" data-cid="' + id + '"><summary><span class="ask-h"><span class="ask-q">' + esc(q || a.q) + '</span><span class="ask-s">' + lead + esc(a.short) + '</span><span class="ask-m auto-m">Drafted automatically</span></span>' +
+  return '<details class="ask ask-auto' + (wasSeen(id) ? " seen" : "") + '" id="' + (pre || "ask-") + id + '" data-cid="' + id + '"><summary><span class="ask-h"><span class="ask-q">' + esc(q || a.q) + '</span><span class="ask-s">' + lead + esc(a.short) + "</span></span>" +
     '<span class="ask-seen" title="You have read this">' + icon("check") + '</span><span class="ask-i" aria-hidden="true"></span></summary><div class="ask-a">' + autoBodyHtml(id, true) + "</div></details>";   // (the short answer is the card's own, as on a checked card)
 }
-function autoRowHtml(x, best) {
+// (2.37, his words of 10 December 2026: "can we cut 'drafted automatically'?") no label on a row or on a card's closed line: the one line the law asks for
+// ("Drafted automatically from …", autoBodyHtml) stands inside the answer itself, where its text is read
+function autoRowHtml(x, best, full) {
   const a = AUTO[x.id], w = mfWhere(a.page);
   return '<a class="sr-ans sr-fit-a sr-auto' + (best ? " sr-best" : "") + '" href="#auto/q-' + esc(x.id) + '" data-insight="' + esc(x.id) + '" data-page="' + esc(a.page) + '"><span class="k">' + esc(w.name) + '</span><span class="t">' + esc(a.q) +
-    '</span><span class="a">' + esc(best ? a.short : glanceClause(a.short)) + '</span><span class="m auto-m">Drafted automatically</span></a>';
+    '</span><span class="a">' + esc(best || full ? a.short : glanceClause(a.short)) + "</span></a>";
 }
 // a list of such answers as links that open each over the page (a drug's page, and the page that lists them all)
 function autoListHtml(ids, withPage) {

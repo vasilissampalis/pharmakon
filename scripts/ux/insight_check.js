@@ -658,13 +658,14 @@ const judged = f => 1 / (1 + Math.exp(-(f.reduce((z, x, i) => z + JUDGE.w[i] * (
       shown: [...b.querySelectorAll(":scope > a.sr-ans")].filter(a => !a.hidden).length, all: b.querySelectorAll(":scope > a.sr-ans").length, ask: !!b.querySelector(".sr-ask, .none") }; });
     await p.fill("#search", "ketamine"); await p.waitForTimeout(300);
     const name = await p.evaluate(() => { const b = document.getElementById("search-results"); return { line: !!b.querySelector(".sr-wait"), rows: [...b.querySelectorAll(":scope > a")].filter(a => !a.hidden).length }; });
-    ok("1280, a whole question while Insight is getting ready: one calm line first and no row found by a word in common; a drug's name alone keeps its rows", wait.state === "loading" && wait.line === "One moment: Insight is getting ready to read your question…" && wait.first && wait.shown === 0 && wait.all > 0 && !wait.ask && !name.line && name.rows > 0, JSON.stringify(wait) + " " + JSON.stringify(name));
+    // (2.37; the senior author, 10 December 2026: "the search engine work immediately") the rows the word search found are shown at once, under the line that says what they are
+    ok("1280, a whole question while Insight is getting ready: one line first, and the rows found by a word in common shown at once under it as matches by words; a drug's name alone keeps its rows", wait.state === "loading" && /^Matches by words, while Insight gets ready to read your question/.test(wait.line) && wait.first && wait.shown === wait.all && wait.all > 0 && !wait.ask && !name.line && name.rows > 0, JSON.stringify(wait) + " " + JSON.stringify(name));
     await p.fill("#search", REAL[2][0]); await p.waitForTimeout(300);
     await p.press("#search", "Enter"); await p.waitForTimeout(500);
     const mid = await p.evaluate(() => ({ state: pkInsight.state(), sheet: !!document.querySelector("#evsheet.open"), hash: location.hash, line: (document.querySelector("#search-results .sr-get") || {}).textContent || "" }));
     release(); await p.waitForSelector("#evsheet.open .ins", { timeout: 120000 }).catch(() => {});
     const done = await p.evaluate(() => ({ title: (document.getElementById("ev-title") || {}).textContent || "", q: (document.querySelector("#evsheet .ins-l-q") || {}).textContent || "" }));
-    ok("1280, Enter before Insight is ready: the page stays, a quiet line says it is getting ready, and the sheet opens once ready", mid.state === "loading" && !mid.sheet && mid.hash === "#home" && /getting ready/.test(mid.line) && done.title === "How long does ketamine stay in your blood" && done.q === "How long does ketamine stay in the blood?", JSON.stringify(mid) + " then " + JSON.stringify(done));
+    ok("1280, Enter before Insight is ready: the page stays, a quiet line says it is getting ready, and the sheet opens once ready", mid.state === "loading" && !mid.sheet && mid.hash === "#home" && /gets? ready|getting ready/.test(mid.line) && done.title === "How long does ketamine stay in your blood" && done.q === "How long does ketamine stay in the blood?", JSON.stringify(mid) + " then " + JSON.stringify(done));
     await ctx.close(); }
   // a second visit, in a browser with a profile of its own as people have (a test context keeps no disk cache): the files
   // come back from the browser's cache, revalidated (304), and nothing is downloaded again
