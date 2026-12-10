@@ -11,3 +11,5 @@ Disagreements found inside the papers:
 - Dawson: Table 4 is titled "Prior-to-past-year status" but shows past-year status.
 
 Every paper was used; tables checked as pictures.
+
+Fix pass (checker 1119): Aubin table anchor kept; every number re-read at 150 dpi; the editor's whole-page re-check will read it. New Witkiewitz anchor (PDF p. 7) for the low-risk definition. "About as well" removed from plain, lines and card. Two replacement myth-or-fact cards for the nicotine page.
