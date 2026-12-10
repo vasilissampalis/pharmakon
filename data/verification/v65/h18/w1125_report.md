@@ -26,3 +26,9 @@ seed counts and the authors' earlier ratio (about 0.3-6% of 2011 samples). "Not 
 (editors' reading). Effects, mechanism and legality are cited by the authors, marked second-hand. Morning glory not analysed: said.
 
 No paper added nothing.
+
+**Fix pass after checker 1129 (2026-12-10).** Moss anchors kept on the article's own pages as the editor renumbered them,
+written as "p. N" strings (the renumbering left bare numbers, which the claim schema refuses). Panther cap stomach upset now
+8 of the 9 symptomatic (7 of 8 symptomatic foragers) in statement and magnitude. LSA statement and plain line: "considered"
+the main active ingredient, other alkaloids tentative, LSD "not among the compounds the paper lists". The removed lsd card is
+replaced by one on the cited case-report effects. No new anchors; anchor check clean (24/24, --all), schema valid.
