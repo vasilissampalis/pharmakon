@@ -13,3 +13,8 @@ Adds a review of deaths: search, 96 screened and 20 included, causes given, othe
 - Status (single study) left for the editor.
 
 Papers adding nothing: none.
+
+## Fix pass after checker 1134 (patch_v65_w1131b.json)
+- cl_can_smoked_cancer: the cut clauses the answer needs are restored as new anchors on their own pages: the abstract's conclusion (heavy-use harm cannot be excluded; PDF p. 2), and the 2-year exclusion plus misclassified cigarette use (PDF p. 10). The limits sentence no longer names plant material; it now rests on the committee's wording and the corrected anchor. The Swedish-cohort clause was not used in the answer and is not restored.
+- cl_cath_bath_salts_zombie: the Gainesville correction touches no sentence of the answer (ethylone is only named in the list of compounds); nothing to change.
+- Lines: the checker's two fixes are already in w1131_simple.json; nothing else in the lines or cards depended on the cut clauses beyond what the new anchors carry.
