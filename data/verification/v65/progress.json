@@ -1,6 +1,6 @@
 {
  "_note": "Lean pipeline of decision 65 (docs/HANDOFF-2026-12-04.md). One batch per chat. Written at every step so a chat stopped by a usage limit resumes here. 'next' is the step to do; each batch lists its myths, papers, agents, state and tokens.",
- "next": "h19",
+ "next": "h20",
  "steps": [
   {
    "id": "build",
@@ -4309,7 +4309,7 @@
   },
   {
    "id": "h19",
-   "state": "published",
+   "state": "done",
    "what": "the new round of myth papers (papers-2026-12-09/myths.tsv), batch 4",
    "first_in_h19": "Rows 56-59 of myths.tsv, four patches to existing answers: Zhang 2015 (10.1002/ijc.29036, Cannabis/zhang_2015_ijc_29036.pdf) to cl_can_smoked_cancer; Myer & Belisle 2018 (10.1177/0022042617727513, General/myer_2018_0022042617727513.pdf) to cl_opi_supervised_injection_crime; the Bonomo corrigendum (10.1177/0269881119877724, General/anon_2019_0269881119877724.pdf) to cl_gen_harm_ranking; Zaami 2018 (10.26355/eurrev_201801_14129, Synthetic-cathinones/zaami_2018_eurrev_201801_14129.pdf) to cl_cath_bath_salts_zombie. Then the rest of myths.tsv after row 59 if any, else the rest of hart.tsv by its rank; never the rows held by a filter (35, 29, 36-38: h17 writer 1117). Same run as h18: stage first (a missing file stops the whole call), title check, refs_from_saved.py, v65_prep.py (--questions with each row's question), writers 2 to 3 myths each (patches: claim_patch.py format, dry-run clean), Sonnet checkers one per writer, fix passes, whole-page re-check (--whole) with page pictures, editor's sample one in five, v65_publish, one deploy. Check page 1 of every PDF: an Online First PDF may have a download cover before its own page 1 (moss_2019 in h18: first_page 0 in pdf-page-basis.json, never first_page 1 for a cover). Commit only named paths while writers work (never git add -A then). After a re-check that merges or cuts how points, align how_src.",
    "started": "2026-12-10",
@@ -4359,7 +4359,8 @@
     "checker 1134 (Sonnet; 18 anchors, 2 answers, 4 cards): 14 confirmed, 4 corrected (Zhang 8-10: clauses not in the packets cut; Zaami 16: ethylone measured in 7, not quantified 1, not detectable 1); lines 2 fix (25 studies all cancers, 8 lung; bath salts 'No cannibalism is described in three reviews'); rate 2 ok; cards 4 ok; applied",
     "fix pass 1131 (3f9de70; patch w1131b applied): +2 anchors cl_can_smoked_cancer 50 (abstract conclusion, PDF p. 2), 51 (2-year exclusion, misclassification, PDF p. 10); bath salts unchanged",
     "editor's re-check 1135 of anchors 50-51 withdrawn: the validator refuses an editor's check as a second reader's (METHODS 5.5); re-check 1136 (Sonnet, whole pages): 2 confirmed; applied",
-    "cards sc_myer_2018, sc_zhang_2015, sc_zaami_2018 merged; v65_publish placed all 4 (lines, cards, pages, myths page); section 7 cl_can_smoked_cancer 0.12.3 recorded (standing approval); snapshot; validator 0 hard (2 ai-located are older, cl_gen_gabapentinoids); build; build_public (Insight index built on GitHub); 296 worker checks; site 2.36.37; deploy request deploy-20261210-h19"
+    "cards sc_myer_2018, sc_zhang_2015, sc_zaami_2018 merged; v65_publish placed all 4 (lines, cards, pages, myths page); section 7 cl_can_smoked_cancer 0.12.3 recorded (standing approval); snapshot; validator 0 hard (2 ai-located are older, cl_gen_gabapentinoids); build; build_public (Insight index built on GitHub); 296 worker checks; site 2.36.37; deploy request deploy-20261210-h19",
+    "live: pharmakon.world serves site 2.36.37 (stamp 202612101439); deploy run passed every gate (validator 0 hard, 296 worker checks, smoke)"
    ],
    "tokens": {
     "writer_1132": 198188,
@@ -4377,7 +4378,14 @@
      "cl_opi_supervised_injection_crime",
      "cl_gen_harm_ranking"
     ]
-   }
+   },
+   "done": "2026-12-10"
+  },
+  {
+   "id": "h20",
+   "state": "next",
+   "what": "a new round of myth papers (myths.tsv and hart.tsv are both finished)",
+   "first_in_h20": "Every row of papers-2026-12-03/hart.tsv and papers-2026-12-09/myths.tsv is now cited or held (held by a filter, never retried: myths.tsv rows 29, 35, 36-38, h17 writer 1117; hart.tsv as sorted in h14 'sorted_48'). Make the next round as h15 made papers-2026-12-09 (read h15 in this file and scripts/editor/todo_papers_1209.py): (1) the myths people ask that the site does not yet answer, from data/site/demand.json, data/site/wanted.json and the myths page's sections, ranked by demand, checked against every answer's question and statement; (2) for each, the peer-reviewed papers that test it (PubMed and PubMed Central only), never one the site already cites, retractions checked; (3) Crossref records (scripts/auto/papers.py on GitHub's machines; a DOI Crossref does not know gets its record from PubMed, documented as for zaami_2018); (4) a new tab on his papers page (artifact VYq1dXnSuU7qQWQ8DDpcVF; APA 7, folder, file name, Copy DOI and Copy file name buttons, most surprising first) and the rows in data/verification/papers-2026-12-10/ (or the day's date). Publish the papers page and tell him to save them; the batches resume once he has. Also open from h19 (writer 1131's notes, not anchored): Zhang 2015 Figure 1 shows the Los Angeles study holds 147 of 225 habitual cases; Ghasemiesfe's New Zealand study (79 cases) is probably the pooled one (78)."
   }
  ],
  "skipped_papers": [

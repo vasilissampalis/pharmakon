@@ -15,7 +15,7 @@ page states the same in public terms. The project's history is in the GitHub rep
   "persistent"). Alcohol vs heroin (`cl_gen_harm_ranking` 0.14.2): the corrigendum's corrected figure (AUD 13 billion tangible plus 6.8 billion, second-hand).
   Zaami 2018 has no Crossref record: its reference from PubMed 29364498, documented in the record. Checkers 1133, 1134 (Sonnet), one fix pass,
   whole-page re-check 1136 (an editor's re-check was withdrawn: the validator counts only a second reader's), editor's sample 1 of 4 (one word fixed).
-  About 1.06 million agent tokens for 4 patches. myths.tsv and hart.tsv are now finished: next (h20) is a new round of myth papers, as in h15.
+  Live (stamp 202612101439, every gate passed). About 1.06 million agent tokens for 4 patches. myths.tsv and hart.tsv are now finished: next (h20) is a new round of myth papers, as in h15.
 - **10 December 2026, about 15:46 to 18:00 (Athens), published: site 2.36.36, lean-pipeline batch h18 (the new round of myth papers,
   batch 3), 12 new myth answers.** Psilocybin for migraine and cluster headache (`cl_psi_headache`, Schindler 2021, 2022: the migraine study gave
   placebo first to everyone, not randomized), pleasure after quitting (`cl_gen_anhedonia_recovery`, Garfield 2014, second-hand from the review),
