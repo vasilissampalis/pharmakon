@@ -1117,7 +1117,11 @@ export const AN_CHECKED = { on: false };   // (its exam, instant-ans-0009, 1 Dec
 // 22:54. It can only spare a call where no official page passage was chosen and no summary holds a key word: such a call gave nothing in every exam read.)
 export const AN_SPARE = { on: true };
 // (2.34.1) the generation of the gates and of what the server asks of the models: changed with every change of either, so that the edge's kept answers follow
-export const AN_GEN = "2.34.3";
+export const AN_GEN = "2.37";   // (2.37) studies in people and papers found by one key word read too: what was kept under the old sources is not given again
+// (2.37, decision 67; on from 10 December 2026 at the senior author's word, "please make it instant": its exam, instant-ans-0014, is read in the next chat) a single
+// study in people, and a paper found by one key word alone where fewer than two on the question hold a summary, are read for the answer at once; two papers in
+// people are enough to write from. Off: the sources of 2.34.3 (reviews and trials on the question, under an official page or a review).
+export const AN_STUDIES = { on: true };
 const AN_CHECKED_MEM = new WeakMap();
 async function anCheckedData(env, url) {
   const A = env && env.ASSETS; if (!A || typeof A.fetch !== "function") return null;
@@ -1471,13 +1475,24 @@ async function answer(request, url, env, ctx) {
   // thirty seconds and never got a paper ("papers not back")
   // (2.33.2) of the last twenty years only: in the exam of the one more try, a review of 1996 said tramadol's "potential for abuse or addiction seemed minimal", which
   // is no longer what is known; the page would have shown it as a fact of today
-  for (const p of ((found && found.papers) || []).filter(p => p.ab && !p.n && (p.kind === "Review of studies" || p.kind === "Review" || p.kind === "Trial") && (+p.y || 0) >= new Date().getUTCFullYear() - 20).slice(0, 3)) {
+  /* (2.37, decision 67; the senior author, 10 December 2026, 20:26: "we have to make it work almost as fast as google but work in the way the site's answers
+     are answered ... please make it instant") Until now only a review's or a trial's summary was read here, and a paper found by one key word alone (n) never:
+     a question about a drug no official body writes about (kanna and sleep: two trials in healthy adults report better sleep, no review says a word of it)
+     got "nothing could be written" 39 times of 39 from 1 to 10 December. Now a single study in people is read too (AN_STUDIES; never one in animals or cells
+     alone, never a case report), and a paper found by one key word alone is read where fewer than two papers on the question hold a summary: its sentences
+     that hold a key word stand first. Every sentence still passes every gate and the second reader; the rules of what may be written do not change. */
+  const studiesOn = AN_STUDIES.on || env.AN_STUDIES === "1", year = new Date().getUTCFullYear();
+  const pool = ((found && found.papers) || []).filter(p => p.ab && (p.kind === "Review of studies" || p.kind === "Review" || p.kind === "Trial" || (studiesOn && p.kind === "Study" && IA_PEOPLE.test(p.ab) && !(IA_ANIMAL.test(p.ab) && !IA_SURE.test(p.ab)))) && (+p.y || 0) >= year - 20);
+  const onQ = pool.filter(p => !p.n), nearQ = studiesOn && onQ.length < 2 ? pool.filter(p => p.n) : [];
+  for (const p of onQ.concat(nearQ).slice(0, studiesOn ? 4 : 3)) {
     // (2.34.2) a summary's sentences that hold every key word of the question come first (findFocus: hits), then its last ones (what was found, what it means):
     // the last three alone often said nothing of the question ("visual hallucinations" in a review of ketamine)
-    const parts = iaParts(p.ab), end = (r.find.def ? parts.slice(0, 2) : parts.slice(Math.max(0, parts.length - 3))).map(x => x.s), own = r.find.def ? [] : (Array.isArray(p.hits) ? p.hits.slice(0, 3) : []);
+    const parts = iaParts(p.ab), end = (r.find.def ? parts.slice(0, 2) : parts.slice(Math.max(0, parts.length - 3))).map(x => x.s); let own = r.find.def ? [] : (Array.isArray(p.hits) ? p.hits.slice(0, 3) : []);
+    // (2.37) a paper found by one key word alone has no sentence with every key word: its sentences that hold one of them, from the summary's second half, stand first
+    if (!own.length && p.n && stems.length) own = parts.slice(Math.floor(parts.length / 2)).map(x => x.s).filter(x => { const ws = anWords(String(x).toLowerCase()); return stems.some(st => anHas(ws, st)); }).slice(0, 2);
     const tail = own.concat(end.filter(x => !own.some(h => anFlat(h) === anFlat(x)))).join(" "); if (anWords(tail).length < 12) continue;   // (what a drug is stands at the start of a summary; what was found, at its end)
     const ri = refs.push({ k: "paper", a: p.a, y: p.y, t: p.t, j: p.j, doi: p.doi, pmid: p.pmid, kind: p.kind }) - 1;
-    cands.push({ ri, head: ("the summary of a " + (p.y ? p.y + " " : "") + (p.kind === "Trial" ? "trial" : "review")) + ": " + String(p.t).slice(0, 110), text: tail.slice(0, 900), s: score(p.t, tail) }); }
+    cands.push({ ri, head: ("the summary of a " + (p.y ? p.y + " " : "") + (p.kind === "Trial" ? "trial" : p.kind === "Study" ? "study in people" : "review")) + ": " + String(p.t).slice(0, 110), text: tail.slice(0, 900), s: score(p.t, tail) }); }
   cands.sort((a, b) => b.s - a.s); const use = cands.slice(0, AN.PASSAGES);
   say("sources: " + pages.filter(Boolean).length + " official page(s) of " + r.off.length + " asked for, " + ((found && found.papers) || []).length + " paper(s); " + use.length + " passage(s) chosen, in " + (Date.now() - began) + " ms");
   // the papers were not back in time (no reply, or searches still out and no paper among the passages): the page may ask again a little later (the search is kept by then)
@@ -1498,7 +1513,10 @@ async function answer(request, url, env, ctx) {
   const can = !stems.length || use.some(x => refs[x.ri].k === "page" || (refs[x.ri].k === "checked" && r.c.includes(refs[x.ri].id)) || holds(x));
   say("key words: " + (stems.length ? use.filter(holds).length + " of " + use.length + " passage(s) hold one" : "none in the question") + (can ? "" : "; no passage can answer"));
   if (use.length && !can && (AN_SPARE.on || env.AN_SPARE === "1")) { say("no model asked: no passage holds a key word of the question"); return fin(Object.assign({ ok: true, none: "no source holds it" }, more, trial ? { notes } : {})); }
-  if (!use.length || !use.some(x => refs[x.ri].k === "page" || refs[x.ri].k === "checked" || /^Review/.test(refs[x.ri].kind || ""))) return fin(Object.assign({ ok: true, none: "sources" }, more, trial ? { notes } : {}));
+  // (2.37, decision 67) enough to write from: an official page, a checked answer or a review among the passages, as before; or, with AN_STUDIES, two papers in
+  // people (the lane's own bar: "two of: a study in people, a review read in summary")
+  const papersIn = use.filter(x => refs[x.ri].k === "paper").length;
+  if (!use.length || !(use.some(x => refs[x.ri].k === "page" || refs[x.ri].k === "checked" || /^Review/.test(refs[x.ri].kind || "")) || (studiesOn && papersIn >= 2))) return fin(Object.assign({ ok: true, none: "sources" }, more, trial ? { notes } : {}));
   // 2. the writer, 3. the second reader, of another family. (2.33.2, decision 58; the senior author, 1 December 2026, 19:31: "generating answers in a matter of a
   // few seconds is very important too") Where the first sentence fell (by code, or by the reader, or it did not answer the question), the writer is asked ONCE more,
   // told which sentences fell and why, while the answer is still within REPAIR_BY. Every sentence of the second answer goes through every gate and the reader again:

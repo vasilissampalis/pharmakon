@@ -545,6 +545,22 @@ ok("readQuestion keeps Greek", readQuestion({ q: "είναι ασφαλές το
     ok("spare: where no passage holds a key word of the question and none is a checked answer the page sent, no model is asked and nothing is spent", models() === 0 && (x.j.none === "no source holds it" || x.j.none === "sources") && !x.j.a, JSON.stringify(x.j).slice(0, 300));
     asked.length = 0; x = await post(Object.assign(env(), { ASSETS: ckFiles, AN_CHECKED: "1", AN_SPARE: "1" }), Object.assign({}, QC, { q: "does weed make you sneeze", words: ["sneeze|sneezing"], c: ["cl_can_sleep_lab"] }));
     ok("spare: a checked answer the page found nearest in meaning may answer: the model is asked", models() >= 1, JSON.stringify(x.j).slice(0, 300));
+    // (2.37, decision 67) studies in people as sources: two trials or studies in people, no review and no official page, are enough to write from; one alone is not
+    const two = kinds => JSON.stringify({ resultList: { result: kinds.map((k, i) => ({ title: "Sceletium tortuosum (Zembrin) in healthy adults: " + k, authorString: "Nell H, Siebert M.", journalTitle: "J Altern Complement Med", pubYear: String(2013 + i), doi: "10.1000/kanna." + i, pmid: String(900 + i), source: "MED", pubType: k + "; journal article", isOpenAccess: "N",
+      abstractText: "We randomized 37 healthy adults to Zembrin or placebo for three months. Adverse events were mild. Unsolicited positive effects on well-being were noted in diaries by some participants, including improved coping with stress and sleep. Both doses were well tolerated." })) } });
+    const stud = list => async (u, o) => (/europepmc/.test(String(u)) ? new Response(list, { status: 200, headers: { "content-type": "application/json" } }) : FETCH(u, o));
+    const QK = { q: "can kanna disturb sleep", names: ["kanna"], also: ["sceletium tortuosum"], words: ["disturb|disturbed|disrupt", "sleep|insomnia"], off: [] };
+    const wo0 = writerOut, co0 = checkerOut;
+    writerOut = { sentences: [{ text: "Some healthy adults reported improved coping with stress and sleep.", p: 1, quote: "including improved coping with stress and sleep" }], complete: false }; checkerOut = { v: [{ i: 1, ok: true }], answers: true };
+    asked.length = 0; x = await post(Object.assign(env(), { FETCH: stud(two(["randomized controlled trial", "research-article"])) }), QK);
+    ok("studies: (2.37) two papers in people (a trial and a study), no review and no official page: the models are asked and the answer is given, each paper named as a trial or a study in people",
+      !!x.j.a && models() >= 2 && x.j.a.refs.length === 1 && x.j.a.refs[0].k === "paper" && (x.j.notes || []).some(n => /2 passage\(s\) chosen/.test(n)), JSON.stringify(x.j).slice(0, 500));
+    asked.length = 0; x = await post(Object.assign(env(), { FETCH: stud(two(["research-article"])) }), QK);
+    ok("studies: one study in people alone is not enough to write from: no model is asked", !x.j.a && x.j.none === "sources" && models() === 0, JSON.stringify(x.j).slice(0, 300));
+    asked.length = 0; x = await post(Object.assign(env(), { FETCH: stud(two(["research-article", "research-article"]).replace(/37 healthy adults/g, "40 rats").replace(/participants/g, "animals")) }), QK);
+    ok("studies: a study in animals alone is never a source", !x.j.a && models() === 0, JSON.stringify(x.j).slice(0, 300));
+    ok("studies: on (decision 67)", W.AN_STUDIES.on === true);
+    writerOut = wo0; checkerOut = co0;
     asked.length = 0; x = await post(Object.assign(env(), { ASSETS: ckFiles, AN_CHECKED: "1", AN_SPARE: "1" }), QC);
     ok("spare: a passage that holds a key word may answer: the model is asked", models() >= 1 && !!x.j.a, JSON.stringify(x.j).slice(0, 300));
     ok("spare: on on the site (decision 59)", W.AN_SPARE.on === true);
