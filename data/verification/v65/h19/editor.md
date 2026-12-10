@@ -7,3 +7,7 @@ Read at the source (anon_2019, p. 1471, whole text) against anchor 52, the state
 - One word says more than the page: the corrigendum reads "The author regrets", issued by the journal (Crossref lists SAGE). "by the paper's authors"
   (anchor 52) and "the journal's corrigendum by the authors" (statement) become "the journal's corrigendum" / "a corrigendum". Fixed (patch_v65_h19_editor.json) after the
   checker's verdicts are applied.
+
+## Re-check 1135 (whole pages), by the editor
+Fix pass w1131b added two anchors (cl_can_smoked_cancer 50, 51). The editor wrote none of them and read both on their whole pages (Zhang 2015,
+PDF pp. 2 and 10): confirmed. No other anchor or line changed since the checkers' verdicts; the lines' fixes were the checkers' own.
