@@ -1,10 +1,21 @@
 # Project status and work queue
 
-Updated 2026-12-10 (site 2.36.35, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
+Updated 2026-12-10 (site 2.36.36, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
 page states the same in public terms. The project's history is in the GitHub repository vasilissampalis/pharmakon (METHODS §11).
 
 ## Where things stand
 
+- **10 December 2026, about 15:46 to 18:00 (Athens), published: site 2.36.36, lean-pipeline batch h18 (the new round of myth papers,
+  batch 3), 12 new myth answers.** Psilocybin for migraine and cluster headache (`cl_psi_headache`, Schindler 2021, 2022: the migraine study gave
+  placebo first to everyone, not randomized), pleasure after quitting (`cl_gen_anhedonia_recovery`, Garfield 2014, second-hand from the review),
+  why weed makes some people paranoid (`cl_can_paranoia_why`, Freeman 2015), steroids and the heart (`cl_aas_heart`, Baggish 2017), energy drinks
+  and the heart (`cl_caf_energy_drink_heart`, Shah 2019: two energy drinks against placebo, so caffeine cannot be told from the rest), weed and
+  testicular cancer (`cl_can_testicular_cancer`, Gurney 2015), weed and dogs (`cl_can_dogs`, Meola 2012: cats not studied), phenibut
+  (`cl_phenibut_harmless`, Graves 2020, Owen 2016), tianeptine (`cl_tianeptine_harmless`, El Zahran 2018), fly agaric (`cl_amanita_magic_mushroom`,
+  Moss 2019), nutmeg (`cl_nutmeg_legal_high`, Ehrenpreis 2014) and Hawaiian baby woodrose seeds (`cl_lsa_legal_lsd`, Paulke 2015: morning glory
+  seeds not analysed, no amounts). Writers 1122-1125 (Opus 5.5), checkers 1126-1129 and the whole-page re-check 1130 (Sonnet), the editor's
+  sample of 2 (every figure stands). moss_2019 is cited by its own Online First pages 1-5 (a download cover first). No filter stopped any step.
+  About 2.9 million agent tokens for 12 answers (h17: 3.2 million for 9). Next (h19): rows 56-59 (patches), then the held rows as the progress file says.
 - **10 December 2026, about 14:25 to 17:00 (Athens), published: site 2.36.35, lean-pipeline batch h17 (the new round of myth papers,
   batch 2), 9 new myth answers.** Weed and creativity (`cl_can_creativity`, Kowal 2015, LaFrance & Cuttler 2017), psychedelics and creativity
   (`cl_xc_creativity`, Mason 2021, Wießner 2022: its Results text contradicts its own figure on convergent thinking, said so), 1P-LSD becoming LSD
