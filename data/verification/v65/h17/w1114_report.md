@@ -35,3 +35,25 @@ Also noted on the card: the accepted manuscript carries no funding, competing-in
 affiliated with the company that supplied the 1P-LSD.
 
 No paper in my task added nothing; all five are anchored. No automatic filter stopped a step.
+
+## Fix pass after checker 1118 (2026-12-10)
+
+All 13 corrected anchors kept as the checker wrote them. Eight new anchors for facts their packets did not carry but that
+stand on the page, so the editor's whole-page re-check can read them: Kowal p. 1128 (procedure, two blinded raters, the sex
+difference χ²(2, N = 54) = 7.875, p = 0.019), p. 1132 Conclusion (the one quotation moved here from the Limitations anchor,
+which no longer carries it) and p. 1132 Conflict of interest; LaFrance p. 74 (student sample, self-report, intoxicated
+moments, the "spurious correlation" conclusion); Mason PDF p. 4 (baseline-change scores and the mixed-model analysis);
+Wießner p. 348 (title and abstract: decreased convergent thinking) and p. 353 (Figure 1's caption, with the bar heights
+marked as the editors' reading of the page at 150 dpi, since they are not in the text); Grumann PDF p. 13 (the rest of the
+Conclusions: cannot reliably distinguish oral intake, the controlled-substance remark, effects comparable, the absence of
+bad drug effects as a consequence of the setting). Still one quotation per answer.
+
+Followed through: p = 0.033 reassigned to relative elaboration in cl_xc_creativity's statement and magnitude (elaboration
+fell in three tasks, relative elaboration in a fourth); the imaging sentence cut back to what Mason's authors state; "every
+30 minutes" removed from cl_lsd_1p_lsd's statement; the setting explanation given with the authors' hedge; the statement now
+names the pages on both sides of Wießner's contradiction. Versions 0.2.1 with changelog lines.
+
+Lines: how_src extended to the five points the checker's new `how` lists for cl_xc_creativity and cl_lsd_1p_lsd. Note for
+the editor: those two `how` lists now hold five points, against the role sheet's two to four; kept as applied. Card 6
+(rejected) replaced on the lsd page so cl_xc_creativity again has two cards there: "On LSD, people in a trial came up with
+fewer ideas than on a dummy" — false, fluency did not change. No disagreement with any verdict.
