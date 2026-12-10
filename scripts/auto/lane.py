@@ -86,7 +86,7 @@ MODELS = {"reader": "@cf/meta/llama-4-scout-17b-16e-instruct", "writer": "@cf/me
 LINES_FILE = ROOT / "data" / "auto" / "lane" / "lines.json"
 FOUND_OFFICIAL = ROOT / "data" / "auto" / "official" / "found"
 TRIAL = ROOT / "data" / "auto" / "trial"                                # (17 November 2026) questions that are not on the site's list, written to try the lane on what it has never seen: never shown, never placed
-LANE = 19               # the lane's own number: an answer written by an older lane is not shown (data/auto/lane/policy.json) and is written again
+LANE = 20               # (20 since 10 December 2026, decision 67: studies in people behind a paywall are read in summary, so a question that found too few sources is tried again) the lane's own number: an answer written by an older lane is not shown (data/auto/lane/policy.json) and is written again
 # Lane 19 (18 November 2026). The senior author, 13:34 Athens, of the questions he had sent: "this is a bug. and also the questions should be automatically
 # answered no 'Written. A person has to check it first' --- this should happen for every pending question not only the ones on the list"; "can the answers
 # get ... answered by themselves? ... one day or two is too ... much"; 13:36: "our ai becoming perfect is our first priority ... our site's answers have to be
