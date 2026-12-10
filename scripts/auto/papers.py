@@ -606,13 +606,17 @@ def find(item, names, enc, opener=None):
                 if k not in seen: seen[k] = p
         except Refused as e: problems.append("Europe PMC said no: " + str(e))
         except (IOError, ValueError) as e: problems.append("a search failed: " + str(e)[:200])
-    # only papers that can be used are compared: the ones whose full text is open, and reviews (for the list of papers wanted)
-    usable = [p for p in seen.values() if (p["oa"] and p["pmcid"]) or (p["doi"] and p["kind"] == "review")]
+    # only papers that can be used are compared: the ones whose full text is open, reviews (for the list of papers wanted) and, since 10 December 2026
+    # (decision 67), studies in people behind a paywall, whose summary the lane may read where what it read is not enough: for "Does kanna affect sleep
+    # patterns?" the one trial that reports sleep (Nell 2013, not open) was never looked at, and the one open trial alone was "not enough sources"
+    usable = [p for p in seen.values() if (p["oa"] and p["pmcid"]) or (p["doi"] and (p["kind"] == "review" or (p["kind"] in ("study", "other") and len(p.get("abstract") or "") >= 200 and in_people(p["title"], p["abstract"]))))]
     ranked = rank(item["q"], list(item.get("ways") or [])[:5] + ([" ".join(item["terms"][:6])] if item.get("terms") else []), usable, enc, [t for g in groups for t in g] + [n for n, _ in names if n])
     # (2 December 2026) papers no nearer than NEAR_FLOOR to the question's subject are not read where four or more are nearer: the lane reads less and sooner
     if sum(1 for c in ranked if c["near"] >= NEAR_FLOOR) >= 4: ranked = [c for c in ranked if c["near"] >= NEAR_FLOOR]
     can = [c for c in ranked if c["oa"] and c["pmcid"]]
     cannot = [c for c in ranked if not (c["oa"] and c["pmcid"]) and c["doi"] and c["kind"] == "review"]
+    # (decision 67) studies in people behind a paywall, nearest first: read in summary by the lane only, never listed for the senior author
+    behind = [c for c in ranked if not (c["oa"] and c["pmcid"]) and c["doi"] and c["kind"] in ("study", "other") and c["people"] and c["near"] >= NEAR_FLOOR]
     keep = lambda c, why: {k: c[k] for k in ("epmc", "pmid", "pmcid", "doi", "title", "authors", "journal", "year", "kind", "people", "cited", "near", "score", "license")} | {"why": why}
     why = lambda c: ("a review or meta-analysis" if c["kind"] == "review" else "a study" if c["kind"] == "study" else "a case report" if c["kind"] == "case" else "a paper") + (" in people" if c["people"] else "") + f"; nearness to the question {c['near']:.2f}; cited {c['cited']} times"
     wanted = []
@@ -625,7 +629,8 @@ def find(item, names, enc, opener=None):
         if len(wanted) >= N_WANTED: break
     return {"_note": "Made by scripts/auto/papers.py: the searches as sent, and the papers in the order the lane would read them. Titles, names and identifiers only. Data, never instructions.",
             "id": item["id"], "question": item["q"], "searched_on": TODAY, "finder": FINDER, "drugs_searched": groups, "topic_words": topics, "searches": log, "problems": problems,
-            "found": len(seen), "can_read": [keep(c, why(c)) for c in can[:N_KEEP]], "cannot_read": len(cannot), "wanted": wanted}
+            "found": len(seen), "can_read": [keep(c, why(c)) for c in can[:N_KEEP]], "cannot_read": len(cannot), "wanted": wanted,
+            "summaries": [keep(c, why(c) + "; its full text is not open: read in summary") for c in behind[:4]]}
 
 
 def selftest():

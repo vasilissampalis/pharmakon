@@ -2030,7 +2030,7 @@ def make(item, found, chat, enc, models, fulltext=None, crossref=None, ex=None, 
         except (P.Refused, IOError, ValueError) as e: return ("fault", {"title": "", "read": "summary", "kind": "review", "at": w.get("doi"), "kept": 0, "thrown": [], "fault": f"its summary could not be fetched ({type(e).__name__})"})
         if not got: return ("skip",)
         pp, passages = got
-        return ask({"read": "summary", "ref": ref, "doi": w["doi"], "title": pp["title"], "year": pp.get("year"), "journal": pp.get("journal"), "kind": pp["kind"] if pp.get("kind") in ("review", "study", "case") else "review",
+        return ask({"read": "summary", "ref": ref, "doi": w["doi"], "title": pp["title"], "year": pp.get("year"), "journal": pp.get("journal"), "kind": pp["kind"] if pp.get("kind") in ("review", "study", "case") else ("other" if w.get("kind") in ("study", "other") else "review"),
                     "people": P.in_people(pp["title"], pp.get("abstract") or ""), "near": w.get("near"), "money": [],
                     "_abbr": abbreviations(" ".join(p["text"] for p in passages))}, passages)
     sem = threading.Semaphore(max(1, at_once))
@@ -2082,6 +2082,15 @@ def make(item, found, chat, enc, models, fulltext=None, crossref=None, ex=None, 
             for w, got in zip(some, begin(a_summary, some).all()):
                 if n >= N_SUMMARIES or len(sources) >= len(tags): break
                 n += taken(got, said_of["summary"](w))
+    # (10 December 2026, decision 67) still not enough: the studies in people behind a paywall, nearest first, read in their summaries (scripts/auto/papers.py,
+    # "summaries"): a single trial read in full and a second read in summary are the two sources the gate asks for. Nothing of them is listed for the senior author
+    if in_time() and not amounts and sum(weight(s) for s in sources) < 2:
+        n = 0; ws = [w for w in (found.get("summaries") or []) if w.get("doi") not in {s.get("doi") for s in sources}]; i = 0; wave_s = (N_SUMMARIES + 1) if threaded else 1
+        while i < len(ws) and n < N_SUMMARIES and len(sources) < len(tags) and in_time():
+            some = ws[i:i + wave_s]; i += len(some)
+            for w, got in zip(some, begin(a_summary, some).all()):
+                if n >= N_SUMMARIES or len(sources) >= len(tags): break
+                n += taken(got, dict(said_of["summary"](w), kind=w.get("kind") or "study"))
     # the reader that read, where the team's own could not (the record says so, as before lane 20); and every model that read, where more than one did
     first = rec["made"]["models"].get("reader")
     if first in gone and read_by:

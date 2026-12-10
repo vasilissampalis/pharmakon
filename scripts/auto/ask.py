@@ -48,11 +48,14 @@ LITTLE = set("what whats when where which while with without would could should 
              "about into than then also just very much many more most some such only over under after before being been were will shall might must cant dont wont isnt "
              "people person someone anyone something thing things really actually ever still even know want need tell like does make makes made can the and for are was "
              "you yourself myself how why who whom whose its it's get gets getting got".split())
+# (10 December 2026, decision 67; the senior author, of "Does kanna have psychoactive effects?" listed beside "What are the effects of kanna?": "shouldn't these be
+# merged into the same answer?") a word that only says that the thing is a drug tells nothing of the question's subject: "psychoactive effects" of a drug are its effects
+DRUGISH = set("psychoactive psychotropic substance substances drug drugs chemical chemicals compound compounds".split())
 def content(text, drug_words=frozenset()):
     """The words a question is about: of four letters or more, not a little word, not a drug's name; each without its plain ending."""
     out = set()
     for w in re.findall(r"[a-z]+", str(text or "").lower()):
-        if len(w) < 4 or w in LITTLE or w in drug_words: continue
+        if len(w) < 4 or w in LITTLE or w in DRUGISH or w in drug_words: continue
         out.add(re.sub(r"(?:ies|es|s|ing|ed|ly)$", "", w) if len(w) > 5 else w)
     return out
 def covers(question, texts, drug_words=frozenset(), part=2 / 3):
@@ -328,6 +331,7 @@ def selftest():
     dw = frozenset(["cannabis", "weed", "marijuana"])
     assert not covers("can weed cause you permanent brain damaeg?", W67, dw) and not covers("does weed damage your brain permanently", W67, dw) and covers("how does weed affect your brain", W67, dw) and covers("what does weed do to the brain??", W67, dw)
     assert covers("is kratom addictive", ["Is kratom addictive?"], frozenset(["kratom"])) and not covers("can weed cause anxiety", ["Does cannabis help with anxiety?", "can weed help anxiety"], dw)
+    assert covers("does kanna have psychoactive effects", ["What are the effects of kanna?", "what does kanna do"], frozenset(["kanna"])) and not covers("does kanna have side effects", ["What are the effects of kanna?"], frozenset(["kanna"]))   # (decision 67)
     print("ask selftest: ok (a visitor's question becomes OUR wording on the system's list; the visitor's words are kept nowhere; a wording in the first person, with a number or a sign, "
           "about another drug or about nothing the site answers is refused; a question already listed is counted there; getting, making and hiding drugs and cheating a test are not listed; nothing is asked twice; "
           "a broad question is listed with its parts, how it feels first)")
