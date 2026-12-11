@@ -1,10 +1,27 @@
 # Project status and work queue
 
-Updated 2026-12-10 (site 2.37.1, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
+Updated 2026-12-11 (site 2.37.2, protocol 0.7.3; the newest entry is first below; older entries below as they were). The working record of what is done, what is waiting and on what. The site's About
 page states the same in public terms. The project's history is in the GitHub repository vasilissampalis/pharmakon (METHODS §11).
 
 ## Where things stand
 
+- **11 December 2026, about 08:00 to 10:30 (Athens), published: site 2.37.2, lean-pipeline batch h23 (the third round of myth papers, 'More
+  surprises', all 13 myths in one batch), 13 new myth answers.** Ecstasy was not made as a diet pill (`cl_mdma_origin_merck`, Freudenmann 2006:
+  Merck's archive, 1912, an intermediate on a route to a clotting agent), heroin was sold by Bayer for coughs (`cl_her_bayer_cough`, Sneader 1998),
+  doctors, drug firms and armies spread amphetamine first (`cl_amph_first_epidemic`, Rasmussen 2008, Morelli 2021), smokers and Parkinson's
+  (`cl_nic_parkinson`, Hernán 2002: a link, never a reason to smoke; strict-reading certainty stated), nicotine tested as a medicine
+  (`cl_nic_medicine_trials`, Pullan 1994, a scan read by OCR and page pictures; Newhouse 2012), cocaine still used in sinus surgery
+  (`cl_coc_surgery`, Reid 2019), ketamine and suicidal thoughts within a day (`cl_ket_suicidal_thoughts_fast`, Wilkinson 2018; the site's help line
+  shows under it) and ketamine and drinking (`cl_ket_alcohol_abstinence`, Grabski 2022: more alcohol-free days, relapse no different; the authors'
+  royalties and company funding stated), laughing gas and depression (`cl_n2o_depression_trials`, Nagele 2015, Myles 2025: "Maybe"; the main
+  three-week result missed significance), psilocybin, nature and politics (`cl_psi_nature_politics`, Lyons 2018), getting drunk without drinking
+  (`cl_alc_auto_brewery`, Malik 2019, one case), chimpanzees and spider monkeys and alcohol (`cl_alc_primates_drink`, Hockings 2015, Campbell 2022:
+  'on purpose' not tested) and cannabis and exercise (`cl_can_exercise_couch`, YorkWilliams 2019: no comparison with people who don't use it).
+  17 papers (Nagele 2021 not in his folder; Reid 2019 saved as Cocaine/reid2019.pdf, right paper). Writers 1155-1159 (Opus 5.5), checkers 1160-1164
+  and the whole-page re-check 1165 with page pictures (Sonnet), the editor's sample of 3 (Grabski 2022, Reid 2019, Freudenmann 2006: every figure
+  stands; Reid's funding statement found on PDF p. 7). v65_apply now writes back only the lines files a checker changed (it rewrote every writer's
+  file, a race with a fix pass). About 2.35 million agent tokens for 13 answers, about 181k per answer (h22: about 192k). No filter stopped any
+  step. Deploy requested (`data/auto/requests/deploy-20261211-h23.json`). Next (h24): a new round of surprise myth papers.
 - **10 December 2026, about 20:45 to 21:15 (Athens), published: site 2.37.1, lean-pipeline batch h22 (the third round of myth papers, surprises
   only, batch 2), 9 myth answers (7 new, 2 revised).** Psychedelics and opioid problems (`cl_psi_opioid_problems`, Pisano 2017, Jones 2022: lower
   odds, psilocybin only in the later survey), LSD or mushrooms and physical health (`cl_psi_physical_health_markers`, Simonsson 2021 a/b), ecstasy

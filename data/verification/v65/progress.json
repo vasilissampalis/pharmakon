@@ -1,6 +1,6 @@
 {
  "_note": "Lean pipeline of decision 65 (docs/HANDOFF-2026-12-04.md). One batch per chat. Written at every step so a chat stopped by a usage limit resumes here. 'next' is the step to do; each batch lists its myths, papers, agents, state and tokens.",
- "next": "h23",
+ "next": "h24",
  "steps": [
   {
    "id": "build",
@@ -4654,8 +4654,8 @@
   },
   {
    "id": "h23",
-   "state": "in progress",
-   "what": "the third round of myth papers (surprises only), batch 3: the tab 'More surprises' (papers-2026-12-10b, 13 myths), first batch",
+   "state": "published",
+   "what": "the third round of myth papers (surprises only): the tab 'More surprises' (papers-2026-12-10b), all 13 myths in this one batch",
    "first_in_h23": "Check his folders first (device_list_dir on /home/vilalius/DrugEncyclopedia/PDFs/<folder> for the folders in papers-2026-12-10b/papers.json: Alcohol, Nitrous-oxide, Cocaine, Amphetamine, Nicotine, Ketamine, Psilocybin, MDMA and others); write nothing for a paper not saved. Stage first (a missing file stops the whole call), then send him the one line that he can close the laptop. refs_from_saved.py for every saved paper, v65_prep.py with each row's question of papers-2026-12-10b/myths.tsv, page 1 of every PDF read. History papers (Freudenmann 2006, Sneader 1998, Rasmussen 2008, Morelli 2021) are historical articles: dates and documents stated as they give them; the ketamine and suicidal thoughts answer keeps the research framing, no amounts, with the site's support line; the animal papers (Hockings 2015, Campbell 2022) are about chimpanzees and spider monkeys, never a human fact. Writers 2 to 3 myths each (session model, effort high), Sonnet checkers one per writer (packets with scripts/editor/v65_mkpk.sh when a writer patches; tell checkers to keep the task's anchor_index), fix passes (changes to an already-applied patch go in a new patch file the editor applies), whole-page re-check, editor's sample one in five, v65_publish, one deploy. About 13 myths: probably h23 and h24.",
    "started": "2026-12-11",
    "myths": [
@@ -4819,25 +4819,42 @@
     "fix pass 1155 (7b2d703): prescription sales fell 60% after Schedule II in mid-1971 through statement, magnitude and plain; new anchors amph [20] p. 974 (abstract), [21] p. 980; new mdma card. 258k tokens (resumed)",
     "fix pass 1159 (e427217): Malik's test timing now rests on Table 1 ([11]); Campbell's readings and the editors' means re-anchored on Table 2 ([12]), authors and refs ([13]), the study's three questions ([14]), Hockings on the hypothesis ([15]); new alcohol card. 267k tokens (resumed)",
     "fix pass 1156 (3f03346): Hernan's Table 1 read whole: 16 of 48 studies adjusted only for age and sex (not 'most'); Pullan differences signed; Reid self-funded, no competing interests (the editor's sample); new anchors parkinson [10], medicine [10]-[14], cocaine [9]-[11]; new nicotine card. 282k tokens (resumed)",
-    "whole-page re-check 1165 launched (Sonnet, medium; 31 anchors with whole pages and 8 page pictures, 13 answers' lines and rates, 32 cards)"
+    "whole-page re-check 1165 launched (Sonnet, medium; 31 anchors with whole pages and 8 page pictures, 13 answers' lines and rates, 32 cards)",
+    "re-check 1165 (Sonnet, whole pages and 8 page pictures; 31 anchors, 13 answers' lines and rates, 32 cards): 29 confirmed, 2 corrected (Grabski: two authors with Awakn research funding; Campbell affiliations); lines 5 ok 8 fix (laughing gas short now 'Maybe'; 'rarely diagnosed', not 'rare'; no control share for the 55 in 100; the UK line; the 12-week window); rates 13 ok; cards 25 ok, 5 fix, 2 weak removed, 2 rejected as duplicates of the ketamine page's (kept by the editor: they stand on the alcohol page). 241k tokens. Applied, with the editor's follow-through in statements and plain paragraphs",
+    "merged 17 cards and 13 new claims; raw claim ids made readable cross-references; v65_publish placed all 13 (lines, 30 cards, pages, myths page); snapshot; validator 0 hard; strict-reading certainty stated for cl_nic_parkinson; cl_mdma_origin_merck says it rests on one historical article; sc_hernan_2002 AMSTAR item 13 'no' (yes or no only); sc_lyons_2018 design prospective-cohort (ROBINS-I); build, build_public, 300 worker checks passed; site 2.37.2; deploy request data/auto/requests/deploy-20261211-h23.json; no section 7 version",
+    "tokens: writers 1155-1159 about 1.30M with fix passes (a resumed agent's count is cumulative: 243k to 282k each); checkers 1160-1165 about 1.05M; about 181k per published answer (13 answers; h22 about 192k)"
    ],
    "tokens": {
-    "w1157": 224912,
-    "w1158": 229866,
-    "w1155": 249584,
-    "w1156": 256953,
-    "w1159": 245720,
-    "c1160": 152278,
-    "c1161": 154954,
-    "w1157_fix": 242967,
-    "c1162": 160113,
-    "c1163": 178081,
-    "c1164": 163090,
-    "w1158_fix": 253782,
-    "w1155_fix": 257501,
-    "w1159_fix": 266769,
-    "w1156_fix": 282232
-   }
+    "writers_1155_1159_with_fixes": 1303251,
+    "checkers_1160_1165": 1049290,
+    "per_answer": 180965,
+    "note": "resumed agents report cumulative counts: w1155 257501, w1156 282232, w1157 242967, w1158 253782, w1159 266769; c1160 152278, c1161 154954, c1162 160113, c1163 178081, c1164 163090, c1165 240774"
+   },
+   "published": {
+    "site": "2.37.2",
+    "claims": [
+     "cl_mdma_origin_merck",
+     "cl_her_bayer_cough",
+     "cl_amph_first_epidemic",
+     "cl_nic_parkinson",
+     "cl_nic_medicine_trials",
+     "cl_coc_surgery",
+     "cl_ket_suicidal_thoughts_fast",
+     "cl_ket_alcohol_abstinence",
+     "cl_n2o_depression_trials",
+     "cl_psi_nature_politics",
+     "cl_alc_auto_brewery",
+     "cl_alc_primates_drink",
+     "cl_can_exercise_couch"
+    ]
+   },
+   "done": "2026-12-11"
+  },
+  {
+   "id": "h24",
+   "state": "next",
+   "what": "a new round of surprise myth papers (every row of papers-2026-12-10 and papers-2026-12-10b is now cited or waiting for a file he has not saved)",
+   "first_in_h24": "Make the next round as h20 made papers-2026-12-10 and its remake (read h20 in this file, scripts/editor/todo_papers_1210.py and todo_papers_1210b.py): surprises only (decision 66: a common belief about drugs or the people who use them that the data turn upside down, never a fact a reader would guess; each paper's abstract read for the direction of its finding), from what people ask (data/site/demand.json, data/site/wanted.json, the myths page's sections), checked against every answer's question and statement; peer-reviewed papers in PubMed or PubMed Central only, never one the site already cites, retractions and corrections checked; Crossref records (scripts/auto/papers.py; a DOI Crossref does not know gets its record from PubMed, documented as for zaami_2018); a new first tab on his papers page (artifact VYq1dXnSuU7qQWQ8DDpcVF; APA 7, folder, file name, Copy DOI and Copy file name buttons, most surprising first) and the rows in data/verification/papers-2026-12-11/ (or the day's date). Publish the papers page and tell him to save them; the writing batches resume once he has. Also waiting, needing no new paper: answers the site can write from papers it already holds (h20: coffee and heart flutters, marcus_2023 and kim_2021; MDMA against meth, bedi_2010), if they are surprises; and Nagele et al. 2021 (Science Translational Medicine, 10.1126/scitranslmed.abe1376) as a patch to cl_n2o_depression_trials once he saves Nitrous-oxide/nagele_2021_scitranslmed_abe1376.pdf."
   }
  ],
  "skipped_papers": [
@@ -4869,11 +4886,9 @@
  ],
  "for_him": [
   "s05 writer 945: its answers 'Do students who take Adderall get better grades?' and 'Does microdosing LSD really work?' were written, but an automatic filter stopped its save; held, not published, his call",
-  "h04: 3 papers of the 168 are not in his folder: Caffeine/temple_2017_fpsyt_2017_00080.pdf (10.3389/fpsyt.2017.00080), DMT-Ayahuasca/gmezsousa_2021_JCP_0000000000001343.pdf (10.1097/JCP.0000000000001343), Kratom/singh_2014_j_drugalcdep_2014_03_017.pdf (10.1016/j.drugalcdep.2014.03.017)",
-  "h16: 1 paper of the round is not in his folder: Cannabis/lafrance_2017_j_concog_2017_10_009.pdf (https://doi.org/10.1016/j.concog.2017.10.009); 'Does weed make you more creative?' waits for it",
-  "h17: 1 paper of the round is not in his folder: Psilocybin/schindler_2022_head_14420.pdf (https://doi.org/10.1111/head.14420); 'Can psychedelics stop cluster headaches or migraines?' waits for it",
-  "h21: 3 papers of the tab 'New myths' are not in his folder and 1 is mis-saved: White, Gale & Batty 2012 (10.1016/j.annepidem.2012.06.001) as General/white_2012_j_annepidem_2012_06_001.pdf; Simonsson et al. 2021 (10.1177/0269881121996863) as Psychedelics/simonsson_2021_0269881121996863.pdf; Jones et al. 2022 MDMA (10.1177/02698811221127318) as MDMA/jones_2022_02698811221127318.pdf; and Jones et al. 2022 Sci Rep (10.1038/s41598-022-08085-4) saved again over Psychedelics/jones_2022_s41598_022_08085_4.pdf (that file holds the MDMA paper)"
+  "h23: 1 paper of 'More surprises' is not in his folder: Nagele et al. 2021, A phase 2 trial of inhaled nitrous oxide for treatment-resistant major depression (https://doi.org/10.1126/scitranslmed.abe1376), as Nitrous-oxide/nagele_2021_scitranslmed_abe1376.pdf; the laughing gas answer went live with the two other trials and gets it as a patch once saved"
  ],
  "paper_file_names": "When asking him for a paper, always give the folder and the exact file name, ready to copy (his standing rule, 6 December 2026). Folder: the folder column of papers-2026-12-03/hart.tsv. File name: the reference id (as the Crossref records' \"id\" gives it, punctuation dropped: scott-ham_2005 -> scottham_2005) + '_' + the DOI's last path segment with every non-alphanumeric turned into '_' + '.pdf'. So 10.1016/j.neubiorev.2016.02.003 -> roberts_2016_j_neubiorev_2016_02_003.pdf; 10.1093/brain/awh046 -> moszczynska_2004_awh046.pdf. It goes in PDFs/<folder>/.",
- "section7_rule": "His words of 8 December 2026, 10:37: 'approve all section 7. never wait for my approval just work'. The 38 held versions are approved in senior-gate.json. An automatic filter stopped a standing approval in code (10:31), so each NEW section 7 version still needs a recorded yes: never stop or wait for it; publish everything else, and end the batch's last message with one line he can copy back: 'approve section 7: <ids>'."
+ "section7_rule": "His words of 8 December 2026, 10:37: 'approve all section 7. never wait for my approval just work'. The 38 held versions are approved in senior-gate.json. An automatic filter stopped a standing approval in code (10:31), so each NEW section 7 version still needs a recorded yes: never stop or wait for it; publish everything else, and end the batch's last message with one line he can copy back: 'approve section 7: <ids>'.",
+ "for_him_cleared_2026_12_11": "the h04, h16, h17 and h21 missing or mis-saved files are all in his folder now and were used (temple_2017, gomez-sousa_2021, singh_2014, lafrance_2017, schindler_2022, white_2012b, simonsson_2021b, jones_2022b, jones_2022)"
 }
