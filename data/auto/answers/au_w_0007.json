@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_0007",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_0007",
  "question": "Do police crackdowns cut drug use, or just move it somewhere else?",
@@ -15,44 +15,44 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-08",
+  "on": "2026-12-11",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
+   "reader": "gemini:gemini-3.1-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "checker": "gemini:gemini-3.5-flash-lite",
+   "planner": "gemini:gemma-4-31b-it",
+   "also1": "gemini:gemini-3.6-flash",
+   "team": "team L",
+   "reader_2": "groq:openai/gpt-oss-20b",
    "reader_3": "openrouter:openai/gpt-oss-120b",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "47955574571",
+  "run": "48745686986",
   "read_by": {
-   "gemini-3.5-flash-lite": 4,
-   "gemini-3.1-flash-lite": 2,
+   "gemini-3.1-flash-lite": 4,
    "gpt-oss-20b": 1
   },
-  "read_seconds": 17,
+  "read_seconds": 100,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 172
+  "seconds": 312
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (a further reader (gemini-3.6-flash) did not accept it: The sentence turns findings from local studies in Nigeria and specific study participants in Georgia into general facts, and uses stronger wording ('forced', 'pushed') than the passages ('prompted', 'reported adapting variety of strategies'); but (a further reader (gemini-3.6-flash) did not accept it: The sentence turns what the authors of one analysis were unable to assess ('we were unable to assess') into a general statement that it is universally unknown.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
+  "time": "2 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
+  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “No. In Georgia, heavy street drug testing did not cut use. In Nigeria, criminalization did not reduce use but caused social harms.”: the checker gave no clear verdict | the But “Drug trends also shift due to political, economic, and cultural forces, not just enforcement.”: the chec",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how4: it copies 17 words of its source in a row (“also prompted people who use drugs to adopt …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.91, but 0.02, how1 0.99, how2 0.99, how3 0.96",
-  "check": "short: NOT accepted: The passage says the measures produced no measurable reduction in use; “did not cut use” is stronger than that. Keep the source’s measure: in Georgia, mass street drug testing brought no measurable fall in use.; but: NOT accepted: The passage describes four country case examples, but does not say they are reviews rather than experiments or make a claim about experiments proving enforcement caused a lack of change. It is also about a different subject from the Georgia; how1: accepted; how2: accepted; how3: NOT accepted: This is the review’s Nigeria example. Identify it as that example rather than presenting it without the Nigeria and review context."
+  "rules": "broken at try 3: but: words that are not person-first (“users”)",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.6-flash accepted 0 of 3",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.10, but 0.15, how1 0.03",
+  "check": "not accepted at try 2: a second reader did not accept short (a further reader (gemini-3.6-flash) did not accept it: The sentence turns findings from local studies in Nigeria and specific study participants in Georgia into general facts, and uses stronger wording ('forced', 'pushed') than the passages ('prompted', 'reported adapting variety of strategies'); but (a further reader (gemini-3.6-flash) did not accept it: The sentence turns what the authors of one analysis were unable to assess ('we were unable to assess') into a general statement that it is universally unknown.). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
  },
  "sources": [
   {
@@ -93,10 +93,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-08",
+     "verified_on": "2026-12-11",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-08"
+      "checked_on": "2026-12-11"
      }
     },
     "volume": "11",
@@ -113,29 +113,34 @@
    "people": true,
    "near": 0.604,
    "money": [],
-   "design": null,
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "The aim of the current review is to describe the drug-related law enforcement response in Georgia and its impact on illicit drug consumption and drug-related harm.",
+    "text": "a policy case study reviewing drug-related law enforcement and its impact in Georgia"
+   },
    "findings": [
     {
      "passage": 32,
      "where": "Discussion › Legal and ethical aspects of massive street drug testing",
-     "quote": "Punitive measures, including massive street drug testing, that have no analogue in developed countries did not result in any measurable reduction in drug use in Georgia.",
-     "text": "Punitive measures, including massive street drug testing, did not reduce drug use in Georgia.",
+     "quote": "Punishment did result in a change in user behaviour – study participants reported adapting variety of strategies to avoid being identified by police (injecting alone, injecting and staying at home, avoiding traveling by taxi and so on).",
+     "text": "Punishment caused people who use drugs to change their behavior by adopting strategies to avoid police detection, such as injecting alone or staying at home.",
      "id": "F1",
-     "second_hand": ""
-    },
-    {
-     "passage": 32,
-     "where": "Discussion › Legal and ethical aspects of massive street drug testing",
-     "quote": "Our earlier report showed that 89 % of individuals punished for drug use (as per positive drug test) returned to drugs immediately after the punishment, and 11 % did so within few months following the penalty.",
-     "text": "89 % of people who were punished for drug use returned to drugs immediately after the punishment, and 11 % returned within a few months.",
-     "id": "F2",
      "second_hand": ""
     },
     {
      "passage": 21,
      "where": "Discussion",
-     "quote": "In most cases these shifts were associated with the introduction and use of new toxic preparations and subsequent harm to the physical and mental health of individuals.",
-     "text": "Shifts in drug markets were associated with the introduction of new toxic preparations and subsequent harm to users' physical and mental health.",
+     "quote": "Reactive in its nature, the simplistic, repressive response heavily relied on consumer sanctions and stimulated shifts in drug markets and users behavior.",
+     "text": "The repressive response to drugs relied on consumer sanctions and stimulated shifts in drug markets and the behavior of people who use drugs.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 26,
+     "where": "Discussion › Drivers behind changes in patterns of drug consumption",
+     "quote": "Among others, these changes were driven by both consumers’ attempts to substitute the traditional drug of their choice and to make drug use less visible, so that risk of arrest would be reduced.",
+     "text": "Changes in drug use patterns were driven by attempts by people who use drugs to substitute their traditional drug and make their use less visible to reduce the risk of arrest.",
      "id": "F3",
      "second_hand": ""
     }
@@ -144,8 +149,8 @@
     {
      "passage": 34,
      "where": "Discussion › Limitations › Literature review",
-     "quote": "However, shifts in drug trends are obviously not only a function of enforcement. Drug markets are responsive to different political, socio‑economic and cultural forces.",
-     "text": "The study could not assess how political, socio‑economic, and cultural forces influence drug trends beyond enforcement.",
+     "quote": "due to lack or complete absence of data, we were unable to assess the effect of drug enforcement measures on initiation of drug use by new users.",
+     "text": "The researchers could not assess how drug enforcement measures affect the initiation of drug use by new users due to a lack of data.",
      "id": "L1",
      "second_hand": ""
     }
@@ -194,10 +199,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-08",
+     "verified_on": "2026-12-11",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-08"
+      "checked_on": "2026-12-11"
      }
     },
     "volume": "54",
@@ -221,14 +226,14 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "This article provides four case examples, Ukraine, Philippines, Nigeria and Peru, where there is movement to develop addiction public health infrastructure.",
-    "text": "four country case examples where there is movement to develop addiction public health infrastructure"
+    "text": "Case study article on four countries’ shift to a public health approach"
    },
    "findings": [
     {
      "passage": 38,
      "where": "Country case examples › Nigeria",
      "quote": "Local studies have shown that criminalization has not reduced substance use, rather it has produced social harms including stigma, large proportions of the population with criminal records, disruption of relationships, loss of employment and housing and drug-related violence.",
-     "text": "Local studies have shown that criminalization has not reduced substance use, rather it has produced social harms including stigma, large proportions of the population with criminal records, disruption of relationships, loss of employment and housing and drug-related violence.",
+     "text": "Criminalization has not reduced substance use and has produced social harms such as stigma, criminal records, disrupted relationships, loss of employment and housing, and drug-related violence.",
      "id": "F4",
      "second_hand": "Local studies have shown that criminalization has not reduced substance use, rather it has produced social harms including stigma, large proportions of the population with criminal"
     },
@@ -236,8 +241,16 @@
      "passage": 38,
      "where": "Country case examples › Nigeria",
      "quote": "It has also prompted people who use drugs to adopt more dangerous practices such as using in riskier settings where social controls are weak and substances are more likely to be adulterated.",
-     "text": "It has also prompted people who use drugs to adopt more dangerous practices such as using in riskier settings where social controls are weak and substances are more likely to be adulterated.",
+     "text": "Criminalization has prompted people who use drugs to adopt more dangerous practices, such as using in riskier settings where social controls are weak and substances are more likely to be adulterated.",
      "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 50,
+     "where": "Discussion",
+     "quote": "Addressing drug use via attempting to reduce the supply through a law enforcement approach has proven costly and less effective than hoped, both within the United States and internationally, yet it remains the dominant strategy in most of the world.",
+     "text": "Law enforcement approaches to reduce supply have proven costly and less effective than hoped, both in the United States and internationally.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
@@ -247,7 +260,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "specific locations where use shifts",
+ "missing": "whether crackdowns affect the initiation of drug use by new users",
  "wanted": [
   {
    "doi": "10.1016/j.drugpo.2009.12.001",
@@ -273,14 +286,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-23",
-   "lane": 19,
-   "status": "waiting",
-   "why": "passed every reader that could be asked, but a further reader of its team could not be (gemini-3.5-flash-lite, gemini-3.6-flash): it is worked on again by itself when that reader can be asked",
-   "short": "No. Punitive measures like street drug testing did not cut drug use in Georgia. There is a lack of evidence for any positive results in reducing problem drug use.",
-   "complete": false
-  },
   {
    "on": "2026-11-24",
    "lane": 19,
@@ -320,6 +325,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-08",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -329,21 +342,14 @@
    "kind": "review",
    "at": "10.1186/s13011-016-0049-2",
    "kept": 3,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "critical review of supply‑reduction interventions and associated changes in patterns of illicit drug use in Georgia",
-     "quote": "Since early 2000, intensive policing, wide scale street drug testing, and actions aimed at limiting the availability of specific drugs have been implemented in Georgia.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "The global movement towards a public health approach to substance use disorders",
    "read": "full",
    "kind": "review",
    "at": "10.1080/07853890.2022.2079150",
-   "kept": 2,
+   "kept": 3,
    "thrown": []
   },
   {
@@ -376,7 +382,8 @@
    "kind": "official",
    "at": "https://www2.hse.ie/living-well/alcohol/health/how-alcohol-can-affect-everyday-life/mixing-alcohol-with-medicines-or-drugs/",
    "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   },
   {
    "title": "Advice for families of people who use drugs",
@@ -384,281 +391,44 @@
    "kind": "official",
    "at": "https://www.nhs.uk/live-well/addiction-support/advice-for-the-families-of-drug-users/",
    "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   }
  ],
  "plan": {
   "short": [
-   "F1",
-   "F3"
+   "F4",
+   "F5",
+   "F1"
   ],
   "direct": "No",
-  "but": [],
+  "but": [
+   "L1"
+  ],
   "how": [
    [
-    "F1",
-    "F3"
+    "DB",
+    "F4",
+    "F5",
+    "F6"
    ],
    [
-    "F4",
-    "F5"
+    "DA",
+    "F1",
+    "F2",
+    "F3"
    ]
   ],
-  "unanswered": "specific locations where use shifts"
- },
- "dropped": [
-  {
-   "try": 1,
-   "part": "how2",
-   "text": "In Georgia, shifts in drug markets were associated with the introduction of new toxic preparations and harm to users' health.",
-   "rests_on": [
-    {
-     "label": "F3",
-     "ref": "otiashvili_2016",
-     "where": "Discussion",
-     "quote": "In most cases these shifts were associated with the introduction and use of new toxic preparations and subsequent harm to the physical and mental health of individuals.",
-     "sha": "4b2faf1b0049aa54"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: words that are not person-first (“users”)"
-  },
-  {
-   "try": 1,
-   "part": "how3",
-   "text": "Local studies have shown that criminalization has not reduced substance use, rather it has produced social harms including stigma and loss of employment.",
-   "rests_on": [
-    {
-     "label": "F4",
-     "ref": "johnson_2022",
-     "where": "Country case examples › Nigeria",
-     "quote": "Local studies have shown that criminalization has not reduced substance use, rather it has produced social harms including stigma, large proportions of the population with criminal records, disruption of relationships, loss of employment and housing and drug-related violence.",
-     "sha": "acb7c9695eddac5a"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it copies 19 words of its source in a row (“local studies have shown that criminalization has not …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
-  },
-  {
-   "try": 1,
-   "part": "how4",
-   "text": "Criminalization has also prompted people who use drugs to adopt more dangerous practices, such as using in riskier settings where substances are more likely to be adulterated.",
-   "rests_on": [
-    {
-     "label": "F5",
-     "ref": "johnson_2022",
-     "where": "Country case examples › Nigeria",
-     "quote": "It has also prompted people who use drugs to adopt more dangerous practices such as using in riskier settings where social controls are weak and substances are more likely to be adulterated.",
-     "sha": "acb7c9695eddac5a"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it copies 19 words of its source in a row (“has also prompted people who use drugs to …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
-  },
-  {
-   "try": 2,
-   "part": "how2",
-   "text": "In Georgia, shifts in drug markets were linked to the introduction of new toxic preparations and harm to users' physical and mental health.",
-   "rests_on": [
-    {
-     "label": "F3",
-     "ref": "otiashvili_2016",
-     "where": "Discussion",
-     "quote": "In most cases these shifts were associated with the introduction and use of new toxic preparations and subsequent harm to the physical and mental health of individuals.",
-     "sha": "4b2faf1b0049aa54"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: words that are not person-first (“users”)"
-  },
-  {
-   "try": 2,
-   "part": "how4",
-   "text": "Criminalization has also prompted people who use drugs to adopt more dangerous practices, such as using in riskier settings where substances are more likely to be adulterated.",
-   "rests_on": [
-    {
-     "label": "F5",
-     "ref": "johnson_2022",
-     "where": "Country case examples › Nigeria",
-     "quote": "It has also prompted people who use drugs to adopt more dangerous practices such as using in riskier settings where social controls are weak and substances are more likely to be adulterated.",
-     "sha": "acb7c9695eddac5a"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it copies 19 words of its source in a row (“has also prompted people who use drugs to …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
-  },
-  {
-   "try": 3,
-   "part": "how4",
-   "text": "Criminalization also prompted people who use drugs to adopt more dangerous practices, such as using in riskier settings.",
-   "rests_on": [
-    {
-     "label": "F5",
-     "ref": "johnson_2022",
-     "where": "Country case examples › Nigeria",
-     "quote": "It has also prompted people who use drugs to adopt more dangerous practices such as using in riskier settings where social controls are weak and substances are more likely to be adulterated.",
-     "sha": "acb7c9695eddac5a"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it copies 17 words of its source in a row (“also prompted people who use drugs to adopt …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
-  },
-  {
-   "try": 3,
-   "part": "how3",
-   "text": "Local studies found criminalization did not reduce substance use but produced social harms like stigma, criminal records, and violence.",
-   "rests_on": [
-    {
-     "label": "F4",
-     "ref": "johnson_2022",
-     "where": "Country case examples › Nigeria",
-     "quote": "Local studies have shown that criminalization has not reduced substance use, rather it has produced social harms including stigma, large proportions of the population with criminal records, disruption of relationships, loss of employment and housing and drug-related violence.",
-     "sha": "acb7c9695eddac5a"
-    }
-   ],
-   "by": "the second reader",
-   "said": "This is the review’s Nigeria example. Identify it as that example rather than presenting it without the Nigeria and review context."
-  }
- ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.9118,
-   "but": 0.0204,
-   "how1": 0.9853,
-   "how2": 0.9873,
-   "how3": 0.9645
-  },
-  "scores_quotes_alone": {
-   "short": 0.9091,
-   "but": 0.0067,
-   "how1": 0.9545,
-   "how2": 0.8817,
-   "how3": 0.839
-  }
+  "unanswered": "whether crackdowns affect the initiation of drug use by new users"
  },
  "tries": [
   {
    "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "No. In Georgia, heavy street drug testing did not cut use. In Nigeria, criminalization did not reduce use but caused social harms.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "otiashvili_2016",
-       "where": "Discussion › Legal and ethical aspects of massive street drug testing",
-       "quote": "Punitive measures, including massive street drug testing, that have no analogue in developed countries did not result in any measurable reduction in drug use in Georgia.",
-       "sha": "4e02cfef7a5c19a5"
-      },
-      {
-       "label": "F4",
-       "ref": "johnson_2022",
-       "where": "Country case examples › Nigeria",
-       "quote": "Local studies have shown that criminalization has not reduced substance use, rather it has produced social harms including stigma, large proportions of the population with criminal records, disruption of relationships, loss of employment and housing and drug-related violence.",
-       "sha": "acb7c9695eddac5a"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "It overstates the Georgia finding by saying use did not fall, rather than that there was no measurable reduction, and presents Nigeria's local-studies finding without that qualification. It also does not say which half of the question it ad"
-    },
-    {
-     "part": "but",
-     "text": "These are reviews, not direct experiments, so they cannot prove enforcement caused the lack of change.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "johnson_2022",
-       "where": "Abstract",
-       "quote": "This article provides four case examples, Ukraine, Philippines, Nigeria and Peru, where there is movement to develop addiction public health infrastructure.",
-       "sha": "33c14dc313296827"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not establish that these sources are all reviews or that they cannot prove enforcement caused the lack of change; the Georgia source is a policy case study."
-    },
-    {
-     "part": "how1",
-     "text": "In Georgia, punitive measures like massive street drug testing did not result in any measurable reduction in drug use.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "otiashvili_2016",
-       "where": "Discussion › Legal and ethical aspects of massive street drug testing",
-       "quote": "Punitive measures, including massive street drug testing, that have no analogue in developed countries did not result in any measurable reduction in drug use in Georgia.",
-       "sha": "4e02cfef7a5c19a5"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "No. In Georgia, heavy street drug testing did not cause a measurable drop in drug use. Instead, drug markets shifted, bringing new toxic mixtures that harmed people's health.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "otiashvili_2016",
-       "where": "Discussion › Legal and ethical aspects of massive street drug testing",
-       "quote": "Punitive measures, including massive street drug testing, that have no analogue in developed countries did not result in any measurable reduction in drug use in Georgia.",
-       "sha": "4e02cfef7a5c19a5"
-      },
-      {
-       "label": "F3",
-       "ref": "otiashvili_2016",
-       "where": "Discussion",
-       "quote": "In most cases these shifts were associated with the introduction and use of new toxic preparations and subsequent harm to the physical and mental health of individuals.",
-       "sha": "4b2faf1b0049aa54"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says that, in most cases, market and behavior shifts were associated with new toxic preparations and subsequent harm. The sentence presents the mixtures and harm as caused by the shifts and drops the passage’s qualifier."
-    },
-    {
-     "part": "but",
-     "text": "These are reviews and case studies, not experiments that prove enforcement caused the lack of change.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "johnson_2022",
-       "where": "Abstract",
-       "quote": "This article provides four case examples, Ukraine, Philippines, Nigeria and Peru, where there is movement to develop addiction public health infrastructure.",
-       "sha": "33c14dc313296827"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage describes four country examples of developing public-health infrastructure; it does not say these are reviews or case studies of enforcement effects, or that experiments have not proved enforcement caused a lack of change."
-    },
-    {
-     "part": "how1",
-     "text": "In Georgia, punitive measures like massive street drug testing did not result in any measurable reduction in drug use.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "otiashvili_2016",
-       "where": "Discussion › Legal and ethical aspects of massive street drug testing",
-       "quote": "Punitive measures, including massive street drug testing, that have no analogue in developed countries did not result in any measurable reduction in drug use in Georgia.",
-       "sha": "4e02cfef7a5c19a5"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "Earlier work found that criminalization has not reduced substance use, but produced social harms like stigma, criminal records, and loss of housing.",
+     "text": "No. Criminalization has not reduced substance use. Instead, it pushed people to hide their use and adopt more dangerous practices.",
      "rests_on": [
       {
        "label": "F4",
@@ -666,44 +436,43 @@
        "where": "Country case examples › Nigeria",
        "quote": "Local studies have shown that criminalization has not reduced substance use, rather it has produced social harms including stigma, large proportions of the population with criminal records, disruption of relationships, loss of employment and housing and drug-related violence.",
        "sha": "acb7c9695eddac5a"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage attributes this finding to local studies in the review’s Nigeria example. The sentence presents it without that setting, making the finding broader than the passage supports; the Nigeria example should be identified as the revie"
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "No. In Georgia, heavy street drug testing did not cut use. Market shifts were associated with new toxic preparations and harm.",
-     "rests_on": [
+      },
+      {
+       "label": "F5",
+       "ref": "johnson_2022",
+       "where": "Country case examples › Nigeria",
+       "quote": "It has also prompted people who use drugs to adopt more dangerous practices such as using in riskier settings where social controls are weak and substances are more likely to be adulterated.",
+       "sha": "acb7c9695eddac5a"
+      },
       {
        "label": "F1",
        "ref": "otiashvili_2016",
        "where": "Discussion › Legal and ethical aspects of massive street drug testing",
-       "quote": "Punitive measures, including massive street drug testing, that have no analogue in developed countries did not result in any measurable reduction in drug use in Georgia.",
+       "quote": "Punishment did result in a change in user behaviour – study participants reported adapting variety of strategies to avoid being identified by police (injecting alone, injecting and staying at home, avoiding traveling by taxi and so on).",
        "sha": "4e02cfef7a5c19a5"
-      },
-      {
-       "label": "F3",
-       "ref": "otiashvili_2016",
-       "where": "Discussion",
-       "quote": "In most cases these shifts were associated with the introduction and use of new toxic preparations and subsequent harm to the physical and mental health of individuals.",
-       "sha": "4b2faf1b0049aa54"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says the measures produced no measurable reduction in use; “did not cut use” is stronger than that. Keep the source’s measure: in Georgia, mass street drug testing brought no measurable fall in use."
+     "ok": true
     },
     {
      "part": "but",
-     "text": "These are reviews and case studies, not experiments that prove enforcement caused the lack of change.",
+     "text": "It is not known how enforcement affects new users starting drugs, because data on this group is missing.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "otiashvili_2016",
+       "where": "Discussion › Limitations › Literature review",
+       "quote": "due to lack or complete absence of data, we were unable to assess the effect of drug enforcement measures on initiation of drug use by new users.",
+       "sha": "90843c7939499ef7"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“users”)"
+    },
+    {
+     "part": "how1",
+     "text": "In four countries, criminalization did not cut use but caused stigma, job loss, and violence. Supply-focused policing was costly and less effective than hoped.",
      "rests_on": [
       {
        "label": "DB",
@@ -711,43 +480,75 @@
        "where": "Abstract",
        "quote": "This article provides four case examples, Ukraine, Philippines, Nigeria and Peru, where there is movement to develop addiction public health infrastructure.",
        "sha": "33c14dc313296827"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage describes four country case examples, but does not say they are reviews rather than experiments or make a claim about experiments proving enforcement caused a lack of change. It is also about a different subject from the Georgia"
-    },
-    {
-     "part": "how1",
-     "text": "In Georgia, punitive measures like massive street drug testing did not result in any measurable reduction in drug use.",
-     "rests_on": [
+      },
       {
-       "label": "F1",
-       "ref": "otiashvili_2016",
-       "where": "Discussion › Legal and ethical aspects of massive street drug testing",
-       "quote": "Punitive measures, including massive street drug testing, that have no analogue in developed countries did not result in any measurable reduction in drug use in Georgia.",
-       "sha": "4e02cfef7a5c19a5"
+       "label": "F4",
+       "ref": "johnson_2022",
+       "where": "Country case examples › Nigeria",
+       "quote": "Local studies have shown that criminalization has not reduced substance use, rather it has produced social harms including stigma, large proportions of the population with criminal records, disruption of relationships, loss of employment and housing and drug-related violence.",
+       "sha": "acb7c9695eddac5a"
+      },
+      {
+       "label": "F5",
+       "ref": "johnson_2022",
+       "where": "Country case examples › Nigeria",
+       "quote": "It has also prompted people who use drugs to adopt more dangerous practices such as using in riskier settings where social controls are weak and substances are more likely to be adulterated.",
+       "sha": "acb7c9695eddac5a"
+      },
+      {
+       "label": "F6",
+       "ref": "johnson_2022",
+       "where": "Discussion",
+       "quote": "Addressing drug use via attempting to reduce the supply through a law enforcement approach has proven costly and less effective than hoped, both within the United States and internationally, yet it remains the dominant strategy in most of the world.",
+       "sha": "2132b26651ecb970"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "In most cases, shifts in drug markets were associated with the introduction of new toxic preparations and harm to health.",
+     "text": "In Georgia, punishment made people hide their use by injecting alone or staying home. This shifted drug markets and use patterns to avoid arrest.",
      "rests_on": [
+      {
+       "label": "DA",
+       "ref": "otiashvili_2016",
+       "where": "Abstract",
+       "quote": "The aim of the current review is to describe the drug-related law enforcement response in Georgia and its impact on illicit drug consumption and drug-related harm.",
+       "sha": "9f0e76ed956208ee"
+      },
+      {
+       "label": "F1",
+       "ref": "otiashvili_2016",
+       "where": "Discussion › Legal and ethical aspects of massive street drug testing",
+       "quote": "Punishment did result in a change in user behaviour – study participants reported adapting variety of strategies to avoid being identified by police (injecting alone, injecting and staying at home, avoiding traveling by taxi and so on).",
+       "sha": "4e02cfef7a5c19a5"
+      },
+      {
+       "label": "F2",
+       "ref": "otiashvili_2016",
+       "where": "Discussion",
+       "quote": "Reactive in its nature, the simplistic, repressive response heavily relied on consumer sanctions and stimulated shifts in drug markets and users behavior.",
+       "sha": "4b2faf1b0049aa54"
+      },
       {
        "label": "F3",
        "ref": "otiashvili_2016",
-       "where": "Discussion",
-       "quote": "In most cases these shifts were associated with the introduction and use of new toxic preparations and subsequent harm to the physical and mental health of individuals.",
-       "sha": "4b2faf1b0049aa54"
+       "where": "Discussion › Drivers behind changes in patterns of drug consumption",
+       "quote": "Among others, these changes were driven by both consumers’ attempts to substitute the traditional drug of their choice and to make drug use less visible, so that risk of arrest would be reduced.",
+       "sha": "1e9aec672ceac5dd"
       }
      ],
      "ok": true
-    },
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
     {
-     "part": "how3",
-     "text": "Local studies found criminalization did not reduce substance use but produced social harms like stigma, criminal records, and violence.",
+     "part": "short",
+     "text": "No. Criminalization has not reduced substance use. Instead, it pushed people who use drugs into riskier settings and forced them to hide their use to avoid arrest.",
      "rests_on": [
       {
        "label": "F4",
@@ -755,15 +556,244 @@
        "where": "Country case examples › Nigeria",
        "quote": "Local studies have shown that criminalization has not reduced substance use, rather it has produced social harms including stigma, large proportions of the population with criminal records, disruption of relationships, loss of employment and housing and drug-related violence.",
        "sha": "acb7c9695eddac5a"
+      },
+      {
+       "label": "F5",
+       "ref": "johnson_2022",
+       "where": "Country case examples › Nigeria",
+       "quote": "It has also prompted people who use drugs to adopt more dangerous practices such as using in riskier settings where social controls are weak and substances are more likely to be adulterated.",
+       "sha": "acb7c9695eddac5a"
+      },
+      {
+       "label": "F1",
+       "ref": "otiashvili_2016",
+       "where": "Discussion › Legal and ethical aspects of massive street drug testing",
+       "quote": "Punishment did result in a change in user behaviour – study participants reported adapting variety of strategies to avoid being identified by police (injecting alone, injecting and staying at home, avoiding traveling by taxi and so on).",
+       "sha": "4e02cfef7a5c19a5"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The sentence turns findings from local studies in Nigeria and specific study participants in Georgia into general facts, and uses stronger wording ('forced', 'pushed') than the passages ('prompted', 'reported adapting variety of strategies'"
+    },
+    {
+     "part": "but",
+     "text": "It is not known if these crackdowns stop new people from starting to use drugs, because there is no data on that effect.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "otiashvili_2016",
+       "where": "Discussion › Limitations › Literature review",
+       "quote": "due to lack or complete absence of data, we were unable to assess the effect of drug enforcement measures on initiation of drug use by new users.",
+       "sha": "90843c7939499ef7"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The sentence turns what the authors of one analysis were unable to assess ('we were unable to assess') into a general statement that it is universally unknown."
+    },
+    {
+     "part": "how1",
+     "text": "In four countries, local studies found criminalization did not cut use but caused stigma, job loss, and violence. Supply-focused policing was costly and less effective than hoped.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "johnson_2022",
+       "where": "Abstract",
+       "quote": "This article provides four case examples, Ukraine, Philippines, Nigeria and Peru, where there is movement to develop addiction public health infrastructure.",
+       "sha": "33c14dc313296827"
+      },
+      {
+       "label": "F4",
+       "ref": "johnson_2022",
+       "where": "Country case examples › Nigeria",
+       "quote": "Local studies have shown that criminalization has not reduced substance use, rather it has produced social harms including stigma, large proportions of the population with criminal records, disruption of relationships, loss of employment and housing and drug-related violence.",
+       "sha": "acb7c9695eddac5a"
+      },
+      {
+       "label": "F6",
+       "ref": "johnson_2022",
+       "where": "Discussion",
+       "quote": "Addressing drug use via attempting to reduce the supply through a law enforcement approach has proven costly and less effective than hoped, both within the United States and internationally, yet it remains the dominant strategy in most of the world.",
+       "sha": "2132b26651ecb970"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "This is the review’s Nigeria example. Identify it as that example rather than presenting it without the Nigeria and review context."
+     "said": "The sentence combines information from different parts (four countries mentioned in one section, but the specific findings about criminalization causing stigma, job loss, and violence are only from Nigeria, and supply-focused policing being"
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "No. Criminalization has not reduced substance use. It prompted people who use drugs to adopt more dangerous practices and change behavior to avoid police.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "johnson_2022",
+       "where": "Country case examples › Nigeria",
+       "quote": "Local studies have shown that criminalization has not reduced substance use, rather it has produced social harms including stigma, large proportions of the population with criminal records, disruption of relationships, loss of employment and housing and drug-related violence.",
+       "sha": "acb7c9695eddac5a"
+      },
+      {
+       "label": "F5",
+       "ref": "johnson_2022",
+       "where": "Country case examples › Nigeria",
+       "quote": "It has also prompted people who use drugs to adopt more dangerous practices such as using in riskier settings where social controls are weak and substances are more likely to be adulterated.",
+       "sha": "acb7c9695eddac5a"
+      },
+      {
+       "label": "F1",
+       "ref": "otiashvili_2016",
+       "where": "Discussion › Legal and ethical aspects of massive street drug testing",
+       "quote": "Punishment did result in a change in user behaviour – study participants reported adapting variety of strategies to avoid being identified by police (injecting alone, injecting and staying at home, avoiding traveling by taxi and so on).",
+       "sha": "4e02cfef7a5c19a5"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "The effect on new users starting drugs could not be assessed due to a lack of data.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "otiashvili_2016",
+       "where": "Discussion › Limitations › Literature review",
+       "quote": "due to lack or complete absence of data, we were unable to assess the effect of drug enforcement measures on initiation of drug use by new users.",
+       "sha": "90843c7939499ef7"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“users”)"
+    },
+    {
+     "part": "how1",
+     "text": "In four countries, criminalization produced social harms like stigma and violence, while supply-focused law enforcement proved costly and less effective than hoped.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "johnson_2022",
+       "where": "Abstract",
+       "quote": "This article provides four case examples, Ukraine, Philippines, Nigeria and Peru, where there is movement to develop addiction public health infrastructure.",
+       "sha": "33c14dc313296827"
+      },
+      {
+       "label": "F4",
+       "ref": "johnson_2022",
+       "where": "Country case examples › Nigeria",
+       "quote": "Local studies have shown that criminalization has not reduced substance use, rather it has produced social harms including stigma, large proportions of the population with criminal records, disruption of relationships, loss of employment and housing and drug-related violence.",
+       "sha": "acb7c9695eddac5a"
+      },
+      {
+       "label": "F6",
+       "ref": "johnson_2022",
+       "where": "Discussion",
+       "quote": "Addressing drug use via attempting to reduce the supply through a law enforcement approach has proven costly and less effective than hoped, both within the United States and internationally, yet it remains the dominant strategy in most of the world.",
+       "sha": "2132b26651ecb970"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "In Georgia, people who use drugs reported adapting strategies like injecting alone to avoid detection, and drug markets shifted in response to sanctions.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "otiashvili_2016",
+       "where": "Abstract",
+       "quote": "The aim of the current review is to describe the drug-related law enforcement response in Georgia and its impact on illicit drug consumption and drug-related harm.",
+       "sha": "9f0e76ed956208ee"
+      },
+      {
+       "label": "F1",
+       "ref": "otiashvili_2016",
+       "where": "Discussion › Legal and ethical aspects of massive street drug testing",
+       "quote": "Punishment did result in a change in user behaviour – study participants reported adapting variety of strategies to avoid being identified by police (injecting alone, injecting and staying at home, avoiding traveling by taxi and so on).",
+       "sha": "4e02cfef7a5c19a5"
+      },
+      {
+       "label": "F2",
+       "ref": "otiashvili_2016",
+       "where": "Discussion",
+       "quote": "Reactive in its nature, the simplistic, repressive response heavily relied on consumer sanctions and stimulated shifts in drug markets and users behavior.",
+       "sha": "4b2faf1b0049aa54"
+      }
+     ],
+     "ok": true
     }
    ]
   }
  ],
+ "dropped": [
+  {
+   "try": 2,
+   "part": "how2",
+   "text": "In Georgia, people who use drugs changed habits to avoid police, such as injecting alone or staying home. This repressive approach shifted drug markets and user behavior.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "otiashvili_2016",
+     "where": "Abstract",
+     "quote": "The aim of the current review is to describe the drug-related law enforcement response in Georgia and its impact on illicit drug consumption and drug-related harm.",
+     "sha": "9f0e76ed956208ee"
+    },
+    {
+     "label": "F1",
+     "ref": "otiashvili_2016",
+     "where": "Discussion › Legal and ethical aspects of massive street drug testing",
+     "quote": "Punishment did result in a change in user behaviour – study participants reported adapting variety of strategies to avoid being identified by police (injecting alone, injecting and staying at home, avoiding traveling by taxi and so on).",
+     "sha": "4e02cfef7a5c19a5"
+    },
+    {
+     "label": "F2",
+     "ref": "otiashvili_2016",
+     "where": "Discussion",
+     "quote": "Reactive in its nature, the simplistic, repressive response heavily relied on consumer sanctions and stimulated shifts in drug markets and users behavior.",
+     "sha": "4b2faf1b0049aa54"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: words that are not person-first (“user”)"
+  }
+ ],
+ "panel": {
+  "gemini:gemini-3.6-flash": {
+   "short": [
+    false,
+    "The sentence turns findings from local studies in Nigeria and specific study participants in Georgia into general facts, and uses stronger wording ('forced', 'pushed') than the passages ('prompted', 'reported adapting variety of strategies'"
+   ],
+   "but": [
+    false,
+    "The sentence turns what the authors of one analysis were unable to assess ('we were unable to assess') into a general statement that it is universally unknown."
+   ],
+   "how1": [
+    false,
+    "The passages mention local studies showing criminalization did not reduce use and caused stigma, job loss, and violence only for Nigeria, not for all four countries mentioned in the review. It also fails to attribute claims to the specific "
+   ]
+  }
+ },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.1042,
+   "but": 0.154,
+   "how1": 0.0274
+  },
+  "scores_quotes_alone": {
+   "short": 0.2758,
+   "but": 0.2594,
+   "how1": 0.8374
+  }
+ },
  "place": {
   "home": "facts",
   "also": [],
