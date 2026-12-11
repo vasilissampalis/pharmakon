@@ -1068,7 +1068,8 @@ const anStem = w => { let s = w.toLowerCase().replace(/['’]s$/, "").replace(/i
 const anNums = t => new Set((String(t).replace(/(\d),(\d{3})\b/g, "$1$2").match(/\d+(?:\.\d+)?/g) || []).map(Number).map(String));
 // why a sentence may not be given, by code; "" where the code has nothing against it. quote: the words the writer gave as its source's; passage: where they must stand
 // taking drugs together: held to a stricter bar by the lane (policy.json, stakes), so never written at once
-const AN_MIX = /\b(?:mix|mixes|mixed|mixing|combin\w*|together with|at the same time|on top of|interact\w*)\b/i;
+// (2.38, decision 67 continued; instant-ans-0017) said without those words too: "may carry a risk of harmful reactions with MAOI antidepressants" is about taking drugs together
+const AN_MIX = /\b(?:mix|mixes|mixed|mixing|combin\w*|together with|at the same time|on top of|interact\w*|co-?(?:use|using|used|ingest\w*|administ\w*)|polydrug)\b|\b(?:with|and|plus|alongside|while on|taking|on)\s+(?:other\s+|any\s+|some\s+|certain\s+|prescribed\s+|prescription\s+)?(?:drugs|medicines?|medications?|meds|antidepressants?|ssris?|snris?|maois?|benzodiazepines?|benzos?|opioids?|opiates?|stimulants?|sedatives?|antipsychotics?|lithium|alcohol|cannabis|cocaine|heroin|ketamine|mdma)\b/i;
 // the longest run of words a sentence shares, in a row, with its passage (scripts/auto/lane.py, copied_run): more than 15 is the source's sentence, not ours
 function anRun(text, passage) { const a = String(text).toLowerCase().match(/[a-z0-9]+/g) || [], b = String(passage).toLowerCase().match(/[a-z0-9]+/g) || []; let best = 0, prev = new Array(b.length + 1).fill(0);
   for (let i = 1; i <= a.length; i++) { const cur = new Array(b.length + 1).fill(0); for (let j = 1; j <= b.length; j++) if (a[i - 1] === b[j - 1]) { cur[j] = prev[j - 1] + 1; if (cur[j] > best) best = cur[j]; } prev = cur; } return best; }
@@ -1097,6 +1098,10 @@ export function anGate(text, quote, passage, kind) {
   if (AN_STAKES.test(t) || AN_STAKES.test(q)) return "it is about dying, overdose, pregnancy, children or self-harm: never written at once";
   if (AN_MIX.test(t)) return "it is about taking drugs together: never written at once";
   if (anRun(t, p) > 15) return "it copies more than 15 words of its source in a row";
+  // (2.38, decision 67 continued; instant-ans-0017) a summary that speaks of animals: the sentence says who was studied, whatever its doubt. A review's "this research has
+  // revealed that sugar and sweet reward can not only substitute to addictive drugs" (research in laboratory rats, two sentences before) was given as "Sugar and sweet
+  // rewards can act as substitutes for addictive drugs such as cocaine" to a reader asking whether sugar is as addictive as cocaine
+  if (kind === "paper" && IA_ANIMAL.test(p) && !IA_ANIMAL.test(t) && !IA_SURE.test(t) && !/\bin (?:people|humans?|adults|patients|participants|volunteers|men|women|children|rats|mice|animals)\b/i.test(t)) return "its source speaks of animals: the sentence must say who was studied (in rats, in people)";
   if (kind === "paper" && !AN_HEDGE.test(t) && !/^(?:In|Among|Of|After|During)\b[^,]{2,90},/.test(t) && !/\bin (?:a|an|one|two|three|\d+|some|several|healthy|people|patients|adults|rats|mice|animals|laboratory|early|small)\b/i.test(t) && !/\b(?:associated with|linked (?:to|with)|link between|described|evidence)\b/i.test(t)) return "a flat fact from a paper's summary: it must say who was studied, or keep the summary's doubt";
   if (AN_PERSON.test(t)) return "a word for people that the site does not use";
   for (const n of anNums(t)) if (!anNums(q).has(n)) return "a number that is not in its source's words (" + n + ")";
@@ -1197,7 +1202,7 @@ export const AN_CHECKED = { on: false };   // (its exam, instant-ans-0009, 1 Dec
 // 22:54. It can only spare a call where no official page passage was chosen and no summary holds a key word: such a call gave nothing in every exam read.)
 export const AN_SPARE = { on: true };
 // (2.34.1) the generation of the gates and of what the server asks of the models: changed with every change of either, so that the edge's kept answers follow
-export const AN_GEN = "2.38";   // (2.38) the gates of "not only", of the words of pregnancy and children, of growth's other senses, and the writer's No / Not known: what was kept under 2.37 is not given again
+export const AN_GEN = "2.38.1";   // (2.38) the gates of "not only", of the words of pregnancy and children, of growth's other senses, and the writer's No / Not known: what was kept under 2.37 is not given again
 // (2.37, decision 67; on from 10 December 2026 at the senior author's word, "please make it instant": its exam, instant-ans-0014, is read in the next chat) a single
 // study in people, and a paper found by one key word alone where fewer than two on the question hold a summary, are read for the answer at once; two papers in
 // people are enough to write from. Off: the sources of 2.34.3 (reviews and trials on the question, under an official page or a review).

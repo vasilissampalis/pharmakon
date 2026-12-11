@@ -5,6 +5,13 @@ page states the same in public terms. The project's history is in the GitHub rep
 
 ## Where things stand
 
+- **11 December 2026, 08:44 to about 10:40 (Athens), published: site 2.38.0 (by the lane's own publishing, 07:26 and 07:40 UTC) and 2.38.1 (decision 67,
+  continued; `docs/AUTOMATION.md`).** Europe PMC answered 503 to every search all morning, so no question got papers and no short answer at once could be written.
+  PubMed's own index (E-utilities) now stands in only where Europe PMC says no, cannot be reached or has not answered by 1.9 s, read into Europe PMC's shape so that
+  every rule reads it unchanged, kept an hour, named in the Privacy and Methods texts and counted (`pm`). The exam of the answer at once sat twice on the 32 questions
+  of 0015 with kanna first (`instant-ans-0016`, 9 answered; `instant-ans-0017`, 12), every sentence read: kanna and sleep is answered from Nell 2013; six rules
+  mended with tests (`worker_test` 316): "not only" is no not, pregnancy and children in every word, growth's other senses, the writer's No / Not known, animals in the
+  source need who was studied, drugs together said without the words. METHODS 0.7.4. December's pot for tests: $0.96 of $2 left.
 - **11 December 2026, about 08:00 to 10:30 (Athens), published: site 2.37.2, lean-pipeline batch h23 (the third round of myth papers, 'More
   surprises', all 13 myths in one batch), 13 new myth answers.** Ecstasy was not made as a diet pill (`cl_mdma_origin_merck`, Freudenmann 2006:
   Merck's archive, 1912, an intermediate on a route to a clotting agent), heroin was sold by Bayer for coughs (`cl_her_bayer_cough`, Sneader 1998),
