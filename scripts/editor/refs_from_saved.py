@@ -35,7 +35,7 @@ def site_id(lk):
 
 def main(argv):
     dry = "--dry" in argv; want = [a for a in argv if not a.startswith("--")]
-    rows = {r["dir"] + "/" + r["file"]: r for f in (PAPERS, PAPERS.parents[1] / "papers-2026-12-09" / "papers.json", PAPERS.parents[1] / "papers-2026-12-10" / "papers.json", PAPERS.parents[1] / "papers-2026-12-10b" / "papers.json") if f.exists()
+    rows = {r["dir"] + "/" + r["file"]: r for f in (PAPERS, PAPERS.parents[1] / "papers-2026-12-09" / "papers.json", PAPERS.parents[1] / "papers-2026-12-10" / "papers.json", PAPERS.parents[1] / "papers-2026-12-10b" / "papers.json", PAPERS.parents[1] / "papers-2026-12-11" / "papers.json") if f.exists()
             for r in json.load(open(f, encoding="utf-8"))}
     look = {}
     for f in sorted(glob.glob(str(ROOT / "data" / "auto" / "papers" / "crossref-*.json"))):
