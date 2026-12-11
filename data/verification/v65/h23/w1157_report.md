@@ -11,3 +11,6 @@ Rests on Grabski et al. (2022), phase 2 randomized trial, read from the PDF (pp.
 - Several authors receive royalties for KARE therapy licensed to Awakn Life Sciences (p. 161): stated.
 
 No paper added nothing. No automatic filter stopped any step.
+
+## Fix pass after checker 1160 (2026-12-11)
+All corrections applied as given. New anchors: cl_ket_suicidal_thoughts_fast [10] p. 157 (midazolam blinding), [11] p. 157 (disclosures); cl_ket_alcohol_abstinence [9] p. 156 (statistical analysis), [10] p. 160 (Table 2 from the page picture; anchor [5] left not-found), [11] p. 159 (Figure 3, editors' reading), [12] p. 161 (conclusion, MRC grant, KARE/Awakn royalties). Questions reworded (no "within hours"); the alcohol answer now says everyone had already stopped drinking at the start; "2 in 3 in every group" replaced by 62 to 78 in 100.
