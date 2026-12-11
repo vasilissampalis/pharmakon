@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_a0041",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_a0041",
  "question": "Are drugs or poison put in Halloween candy by strangers?",
@@ -15,7 +15,7 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-07",
+  "on": "2026-12-11",
   "models": {
    "reader": "gemini:gemini-3.5-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
@@ -29,30 +29,98 @@
    "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
    "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "47733337829",
+  "run": "48703338381",
   "read_by": {
    "gemini-3.1-flash-lite": 3,
    "gemini-3.5-flash-lite": 3,
    "gpt-oss-20b": 1
   },
-  "read_seconds": 10,
+  "read_seconds": 15,
   "from": {
    "papers": 0,
    "summaries": 0,
-   "official": 0
+   "official": 1
   },
   "neurons": 0.0,
-  "seconds": 10
+  "seconds": 79
  },
  "status": "none",
- "why": "no source that can be read gave a finding for this question",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The passage says illegal cannabis edibles may mimic child-appealing candy, snacks or other foods. It does not say strangers put drugs or poison in Halloween candy.); but (our own checker does not find it in the words it rests on (0.01): say only what those words say, in their own measure). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "read": "1 findings kept from 1 sources (0 papers read in full, 1 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Not shown. The findings do not mention strangers putting drugs or poison in Halloween candy. They describe some cannabis edibles packaged to look like popular candy, and child cannabis poisonings that rose in some states”: The passage says child poisonings increased since adult can",
+  "rules": "broken at try 3: how1: it copies 25 words of its source in a row (“illegal cannabis edibles may come in non child …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.58, but 0.01, how1 0.78",
+  "check": "not accepted at try 2: a second reader did not accept short (The passage says illegal cannabis edibles may mimic child-appealing candy, snacks or other foods. It does not say strangers put drugs or poison in Halloween candy.); but (our own checker does not find it in the words it rests on (0.01): say only what those words say, in their own measure). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
  },
- "sources": [],
+ "sources": [
+  {
+   "read": "page",
+   "ref": {
+    "id": "healthcanada_poisonings-children",
+    "type": "webpage",
+    "title": "Cannabis poisonings in children",
+    "author": [
+     {
+      "literal": "Health Canada"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2024,
+       7,
+       8
+      ]
+     ]
+    },
+    "URL": "https://www.canada.ca/en/health-canada/services/drugs-medication/cannabis/health-effects/poisonings-children.html",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       11
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-11"
+    },
+    "publisher": "Government of Canada"
+   },
+   "title": "Cannabis poisonings in children",
+   "year": 2024,
+   "kind": "official",
+   "people": true,
+   "near": 0.485,
+   "name": "Health Canada",
+   "short": "Health Canada",
+   "tier": 1,
+   "address": "https://www.canada.ca/en/health-canada/services/drugs-medication/cannabis/health-effects/poisonings-children.html",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 5,
+     "where": "Prevention / Choose legal cannabis",
+     "quote": "Illegal cannabis edibles may come in non-child-resistant packaging that mimics popular brands of candies, snacks or other food products that appeal to children.",
+     "text": "Illegal cannabis edibles may be packaged to look like popular candies, snacks, or food products that appeal to children.",
+     "id": "F1",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "A"
+  }
+ ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "who puts them, frequency of incidents",
  "wanted": [],
  "person": null,
  "history": [
@@ -62,6 +130,22 @@
    "status": "none",
    "why": "the second reader did not accept the answer",
    "short": "",
+   "complete": false
+  },
+  {
+   "on": "2026-12-07",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question",
+   "short": "",
+   "complete": false
+  },
+  {
+   "on": "2026-12-11",
+   "lane": 20,
+   "status": "none",
+   "why": "about overdose or an emergency: written, but it does not meet the stricter bar for such an answer (no further reader read it; the question asks about a danger, and the answer opens with “Not”): no answer yet",
+   "short": "Not shown. The items do not mention strangers putting drugs or poison in Halloween candy. They say some cannabis edibles are packaged to look like popular candy that children find appealing.",
    "complete": false
   }
  ],
@@ -95,7 +179,7 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.canada.ca/en/health-canada/services/drugs-medication/cannabis/health-effects/poisonings-children.html",
-   "kept": 0,
+   "kept": 1,
    "thrown": []
   },
   {
@@ -123,6 +207,188 @@
    "thrown": []
   }
  ],
+ "plan": {
+  "short": [
+   "F1"
+  ],
+  "direct": "It can",
+  "but": [],
+  "how": [
+   [
+    "F1"
+   ]
+  ],
+  "unanswered": "who puts them, frequency of incidents"
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "It can happen. Illegal cannabis edibles may be packaged to look like popular candies that appeal to children.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "healthcanada_poisonings-children",
+       "where": "Prevention / Choose legal cannabis",
+       "quote": "Illegal cannabis edibles may come in non-child-resistant packaging that mimics popular brands of candies, snacks or other food products that appeal to children.",
+       "sha": "95fe62e0d984bd40"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "This is a government information page, not a study of specific incidents.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "healthcanada_poisonings-children",
+       "where": "Prevention / Choose legal cannabis",
+       "quote": "Illegal cannabis edibles may come in non-child-resistant packaging that mimics popular brands of candies, snacks or other food products that appeal to children.",
+       "sha": "95fe62e0d984bd40"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "Illegal cannabis edibles may come in non-child-resistant packaging that mimics popular brands of candies, snacks, or other food products.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "healthcanada_poisonings-children",
+       "where": "Prevention / Choose legal cannabis",
+       "quote": "Illegal cannabis edibles may come in non-child-resistant packaging that mimics popular brands of candies, snacks or other food products that appeal to children.",
+       "sha": "95fe62e0d984bd40"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it copies 21 words of its source in a row (“illegal cannabis edibles may come in non child …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "It can happen. Illegal cannabis treats may be wrapped to look like popular candy that kids like.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "healthcanada_poisonings-children",
+       "where": "Prevention / Choose legal cannabis",
+       "quote": "Illegal cannabis edibles may come in non-child-resistant packaging that mimics popular brands of candies, snacks or other food products that appeal to children.",
+       "sha": "95fe62e0d984bd40"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says illegal cannabis edibles may mimic child-appealing candy, snacks or other foods. It does not say strangers put drugs or poison in Halloween candy."
+    },
+    {
+     "part": "but",
+     "text": "This is a government safety page, not a study of what actually happens on Halloween.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "healthcanada_poisonings-children",
+       "where": "Prevention / Choose legal cannabis",
+       "quote": "Illegal cannabis edibles may come in non-child-resistant packaging that mimics popular brands of candies, snacks or other food products that appeal to children.",
+       "sha": "95fe62e0d984bd40"
+      }
+     ],
+     "ok": false,
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.01): say only what those words say, in their own measure"
+    },
+    {
+     "part": "how1",
+     "text": "Illegal cannabis treats may be packaged to look like popular candy or snacks that appeal to children.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "healthcanada_poisonings-children",
+       "where": "Prevention / Choose legal cannabis",
+       "quote": "Illegal cannabis edibles may come in non-child-resistant packaging that mimics popular brands of candies, snacks or other food products that appeal to children.",
+       "sha": "95fe62e0d984bd40"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "It can happen that illegal cannabis edibles are packaged to look like popular candies, snacks, or food products that appeal to children.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "healthcanada_poisonings-children",
+       "where": "Prevention / Choose legal cannabis",
+       "quote": "Illegal cannabis edibles may come in non-child-resistant packaging that mimics popular brands of candies, snacks or other food products that appeal to children.",
+       "sha": "95fe62e0d984bd40"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "This is a government information page, not a study of specific incidents.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "healthcanada_poisonings-children",
+       "where": "Prevention / Choose legal cannabis",
+       "quote": "Illegal cannabis edibles may come in non-child-resistant packaging that mimics popular brands of candies, snacks or other food products that appeal to children.",
+       "sha": "95fe62e0d984bd40"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "Illegal cannabis edibles may come in non-child-resistant packaging that mimics popular brands of candies, snacks or other food products that appeal to children.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "healthcanada_poisonings-children",
+       "where": "Prevention / Choose legal cannabis",
+       "quote": "Illegal cannabis edibles may come in non-child-resistant packaging that mimics popular brands of candies, snacks or other food products that appeal to children.",
+       "sha": "95fe62e0d984bd40"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it copies 25 words of its source in a row (“illegal cannabis edibles may come in non child …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+    }
+   ]
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.5846,
+   "but": 0.008,
+   "how1": 0.7767
+  },
+  "scores_quotes_alone": {
+   "short": 0.8677,
+   "but": 0.0065,
+   "how1": 0.9411
+  }
+ },
  "place": {
   "home": "facts",
   "also": [],
