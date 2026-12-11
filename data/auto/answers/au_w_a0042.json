@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_a0042",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_a0042",
  "question": "Is addiction a brain disease?",
@@ -15,42 +15,46 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-07",
+  "on": "2026-12-11",
   "models": {
-   "reader": "openrouter:openai/gpt-oss-120b",
+   "reader": "gemini:gemini-3.1-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "openrouter:openai/gpt-oss-120b",
-   "team": "team R",
-   "reader_2": "gemini:gemma-4-31b-it",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "writer_2": "groq:qwen/qwen3.8-27b",
-   "writer_first": "openrouter:anthropic/claude-haiku-5.5"
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemini-3.5-flash-lite"
   },
-  "run": "47733337829",
+  "run": "48717868925",
   "read_by": {
-   "llama-4-scout-17b-16e-instruct": 2,
-   "gemini-3.5-flash-lite": 1,
-   "gpt-oss-20b": 1
+   "gemini-3.1-flash-lite": 3,
+   "gpt-oss-20b": 1,
+   "gemini-3.5-flash-lite": 1
   },
-  "read_seconds": 23,
+  "read_seconds": 24,
   "from": {
-   "papers": 1,
+   "papers": 2,
    "summaries": 0,
-   "official": 2
+   "official": 1
   },
-  "neurons": 107.9,
-  "seconds": 61
+  "neurons": 0.0,
+  "seconds": 115
  },
  "status": "published",
  "why": "passed every gate",
  "gates": {
-  "read": "11 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
-  "rules": "broken at try 1: short: too long (73 words); but: too long (41 words); written again, then nothing against it",
-  "writer": "try 2: no JSON (how the reply ended: length; reasoned 1944 characters, wrote 850) claude-haiku-5.5 gave no answer in the form asked for: qwen3.8-27b wrote from there.",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.62, but 0.10, how1 0.09, how2 0.98, how3 0.77",
-  "check": "every sentence kept was accepted by the second reader (openrouter:openai/gpt-6-luna); it also found that the short answer answers the question and that the But is about that answer",
+  "reader": "gemini-3.5-flash-lite could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
+  "read": "5 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "rules": "broken at try 2: but: a vague phrase (“Different substances”): name what the items name (they say: second heterogeneity across neuroplasticity measures complicates direct cross-study), or leave the line out; how3: it copies 16 words of its source in a row (“alcohol has a toxic effect on the central …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most; written again, then nothing against it",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.69, but 0.72, how1 0.09, how2 0.96, how3 0.91",
+  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash; 1 How-do-we-know line(s) dropped; it also found that the short answer answers the question and that the But is about that answer",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 4 of 5; gemini-3.6-flash accepted 4 of 5",
   "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
@@ -88,10 +92,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-07",
+     "verified_on": "2026-12-11",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-07"
+      "checked_on": "2026-12-11"
      }
     },
     "volume": "19",
@@ -111,34 +115,26 @@
     "AcknowledgmentsThe authors thank the Peruvian Union University for providing access to Scopus, Web of Science, PubMed, and ScienceDirect, which made this systematic review possible. We also acknowledge the contributions of colleagues from the Faculty of Health Sciences and the Research Directorate for their guidance during the methodological validation process. Special appreciation is extended to the reviewers of the preliminary draft for their insightful comments that strengthened the conceptual and analytical clarity of the manuscript. The authors acknowledge institutional support from the Peruvian Union University for providing access to scientific databases and digital research infrastructure."
    ],
    "design": {
-    "passage": 2,
+    "passage": 1,
     "where": "Abstract",
-    "quote": "This systematic review was conducted in accordance with PRISMA 2020 guidelines and integrated 57 studies published between 2020 and 2025 to analyze neuroplastic mechanisms involved in vulnerability to substance use disorder and brain recovery following chronic substance exposure.",
-    "text": "a systematic review integrating 57 studies published between 2020 and 2025 to analyze neuroplastic mechanisms"
+    "quote": "Substance use disorder (SUD) is a complex neurobiological disorder characterized by the consolidation of maladaptive neuroplasticity affecting dopaminergic, glutamatergic, and neurotrophic systems, as well as cortical and subcortical networks critical for executive control, emotional regulation, and associative learning.",
+    "text": "Systematic review of neuroplasticity in substance use disorder"
    },
    "findings": [
     {
      "passage": 1,
      "where": "Abstract",
      "quote": "Substance use disorder (SUD) is a complex neurobiological disorder characterized by the consolidation of maladaptive neuroplasticity affecting dopaminergic, glutamatergic, and neurotrophic systems, as well as cortical and subcortical networks critical for executive control, emotional regulation, and associative learning.",
-     "text": "Substance use disorder is a complex neurobiological disorder characterized by the consolidation of maladaptive neuroplasticity affecting dopaminergic, glutamatergic, and neurotrophic systems, alongside cortical and subcortical networks critical for executive control, emotional regulation, and associative learning.",
+     "text": "Substance use disorder is a complex neurobiological disorder driven by maladaptive neuroplasticity in dopaminergic, glutamatergic, and neurotrophic systems and in cortical and subcortical networks that control executive function, emotion, and learning.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 30,
-     "where": "Discussion",
-     "quote": "In line with contemporary neuroscience models of addiction, the reviewed evidence confirms that repeated substance exposure induces profound alterations in synaptic and molecular plasticity systems, reinforcing maladaptive adaptations that disrupt associative learning, increase reactivity to drug-related cues, impair emotional regulation, and weaken executive control",
-     "text": "Repeated substance exposure induces profound alterations in synaptic and molecular plasticity systems, reinforcing maladaptive adaptations that disrupt associative learning, increase reactivity to drug-related cues, impair emotional regulation, and weaken executive control.",
+     "passage": 27,
+     "where": "Results › Resource identification initiative",
+     "quote": "Interventions targeting these molecular regulators reduced compulsive-like behaviors and promoted restoration of molecular homeostasis, particularly in opioid-related models. Additional evidence indicates that antioxidant compounds, including green tea–derived substances, increase BDNF expression and attenuate neuroinflammatory responses, thereby supporting improved synaptic plasticity during withdrawal.",
+     "text": "Targeting molecular regulators can reduce compulsive behaviors and restore homeostasis in opioid models, while antioxidants like green tea compounds raise BDNF and lessen neuroinflammation to improve synaptic plasticity during withdrawal.",
      "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 38,
-     "where": "Conclusion",
-     "quote": "The studies analyzed confirmed that substance use disorder induced profound molecular, synaptic, and circuit reorganization, characterized by disrupted glutamatergic homeostasis, dopaminergic dysregulation, reduced BDNF/TrkB signaling, and sustained epigenetic modifications that perpetuated compulsiveness, negative affect, and vulnerability to relapse.",
-     "text": "Substance use disorder induces profound molecular, synaptic, and circuit reorganization, characterized by disrupted glutamatergic homeostasis, dopaminergic dysregulation, reduced BDNF/TrkB signaling, and sustained epigenetic modifications that perpetuate compulsiveness, negative affect, and vulnerability to relapse.",
-     "id": "F3",
      "second_hand": ""
     }
    ],
@@ -146,8 +142,8 @@
     {
      "passage": 36,
      "where": "Discussion",
-     "quote": "First, many neurobiological interventions have been tested primarily in animal models or small clinical samples, limiting external validity and clinical generalizability.",
-     "text": "Many neurobiological interventions have been tested primarily in animal models or small clinical samples, which limits external validity and clinical generalizability.",
+     "quote": "Second, heterogeneity across substances, designs, and neuroplasticity measures complicates direct cross-study comparisons and restricts the formulation of unified mechanistic conclusions.",
+     "text": "Heterogeneity across substances, study designs, and neuroplasticity measures makes direct comparisons difficult and limits the ability to form unified mechanistic conclusions.",
      "id": "L1",
      "second_hand": ""
     }
@@ -155,90 +151,97 @@
    "tag": "A"
   },
   {
-   "read": "page",
+   "read": "full",
    "ref": {
-    "id": "cdc_brain-health",
-    "type": "webpage",
-    "title": "Cannabis and Brain Health",
+    "id": "li_2026",
+    "type": "article-journal",
+    "title": "Substance use disorder and cognitive impairment",
     "author": [
      {
-      "literal": "Centers for Disease Control and Prevention"
+      "family": "Li",
+      "given": "Wei"
+     },
+     {
+      "family": "Chamoun",
+      "given": "Isaiah"
+     },
+     {
+      "family": "Ghaiye",
+      "given": "Suruchi"
+     },
+     {
+      "family": "Ha",
+      "given": "Vy"
+     },
+     {
+      "family": "Billings",
+      "given": "Rebecca"
      }
     ],
+    "container-title": "Life",
     "issued": {
      "date-parts": [
       [
-       2025,
-       7,
-       24
+       2026
       ]
      ]
     },
-    "URL": "https://www.cdc.gov/cannabis/health-effects/brain-health.html",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       12,
-       7
-      ]
-     ]
-    },
+    "DOI": "10.3390/life16091443",
     "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-07"
-    }
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-11",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-11"
+     }
+    },
+    "volume": "16",
+    "issue": "9",
+    "number": "1443",
+    "PMCID": "PMC13608821"
    },
-   "title": "Cannabis and Brain Health",
-   "year": 2025,
-   "kind": "official",
+   "doi": "10.3390/life16091443",
+   "pmcid": "PMC13608821",
+   "title": "Substance Use Disorder and Cognitive Impairment",
+   "year": 2026,
+   "journal": "Life (Basel, Switzerland)",
+   "kind": "review",
    "people": true,
-   "near": 0.583,
-   "name": "Centers for Disease Control and Prevention",
-   "short": "the US Centers for Disease Control and Prevention",
-   "tier": 1,
-   "address": "https://www.cdc.gov/cannabis/health-effects/brain-health.html",
-   "money": [],
-   "label": false,
-   "design": null,
+   "near": 0.63,
+   "money": [
+    "The authors declare no conflicts of interest.",
+    "This work is supported by the Health Resources and Services Administration (HRSA) of the U.S. Department of Health and Human Services (HHS) as part of an award totaling $1,492,465 with 0% financed with non-governmental sources. The contents are those of the author(s) and do not necessarily represent the official views of, nor an endorsement, by HRSA, HHS, or the U.S. Government. For more information, please visit (accessed on 20 August 2026). Funding number: D57HP40200."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Data from 20 original research studies were extracted to analyze how SUD is associated with cognitive functions.",
+    "text": "A review of 20 original research studies analyzing how substance use disorder is associated with cognitive functions."
+   },
    "findings": [
     {
-     "passage": 3,
-     "where": "Short and long-term effects of cannabis use on the brain / What are the long-term effects of cannabis use on the brain?",
-     "quote": "Using cannabis before age 18 may affect how the brain builds connections for functions like attention, memory, and learning.",
-     "text": "Using cannabis before age 18 may affect brain development in areas like attention, memory, and learning.",
-     "id": "F7",
-     "second_hand": ""
-    },
-    {
-     "passage": 3,
-     "where": "Short and long-term effects of cannabis use on the brain / What are the long-term effects of cannabis use on the brain?",
-     "quote": "Cannabis's effects on attention, memory, and learning may last a long time or even be permanent,11 but more research is needed to fully understand these effects.",
-     "text": "The effects of cannabis on attention, memory, and learning may last a long time or even be permanent.",
-     "id": "F8",
-     "second_hand": ""
-    },
-    {
-     "passage": 7,
-     "where": "Factors that determine impact",
-     "quote": "Long-term effects of marijuana use on the brain.",
-     "text": "There are long-term effects of marijuana use on the brain.",
-     "id": "F9",
+     "passage": 20,
+     "where": "4. Discussion",
+     "quote": "Long-term substance use can cause the brain’s microglia and astrocytes to mount an immunological defense. This neuroinflammation can cause damage to the brain and progress into widespread neural dysfunction.",
+     "text": "Long-term substance use can cause the brain's microglia and astrocytes to mount an immunological defense, which can lead to brain damage and widespread neural dysfunction.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 4,
-     "where": "Factors that determine impact",
-     "quote": "Long-term impacts on the brain may also be caused by something other than cannabis, such as genetics, the home environment, or other unknown factors.",
-     "text": "Long-term impacts on the brain may be caused by factors other than cannabis.",
-     "id": "L3",
+     "passage": 23,
+     "where": "4. Discussion",
+     "quote": "Third, confounders such as age, attained level of education, psychiatric comorbidities, traumatic brain injury, depression, and medication use may bring bias to observed associations between SUD and cognition.",
+     "text": "Factors such as age, education, psychiatric conditions, brain injury, depression, and medication use may bias the observed associations between substance use disorder and cognition.",
+     "id": "L2",
      "second_hand": ""
     }
    ],
-   "tag": "C"
+   "tag": "B"
   },
   {
    "read": "page",
@@ -262,14 +265,14 @@
       [
        2026,
        12,
-       7
+       11
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-07"
+     "verified_on": "2026-12-11"
     },
     "publisher": "Better Health Channel",
     "notes": "The page says when it was last reviewed (2023), which APA 7 does not take as a date of publication."
@@ -290,28 +293,28 @@
     {
      "passage": 1,
      "where": "Summary",
-     "quote": "Alcohol related brain impairment (ARBI) is more likely in people who drink heavily over a long period of time, but excessive binge drinkers are also at risk after a few years.",
-     "text": "ARBI is more likely in people who drink heavily over a long period of time, and also in excessive binge drinkers after a few years.",
-     "id": "F10",
+     "quote": "Alcohol has a toxic effect on the central nervous system and can cause significant brain impairment.",
+     "text": "Alcohol has a toxic effect on the central nervous system and can cause significant brain impairment.",
+     "id": "F4",
      "second_hand": ""
     },
     {
      "passage": 1,
      "where": "Summary",
-     "quote": "The symptoms depend on which part of the brain has been damaged, but can include problems with new learning and memory, thinking abilities, particularly executive functioning, and physical coordination.",
-     "text": "Symptoms of ARBI can include problems with new learning and memory, thinking abilities, particularly executive functioning, and physical coordination.",
-     "id": "F11",
+     "quote": "Alcohol related brain impairment (ARBI) is more likely in people who drink heavily over a long period of time, but excessive binge drinkers are also at risk after a few years.",
+     "text": "Alcohol related brain impairment is more likely in people who drink heavily over a long period of time, but excessive binge drinkers are also at risk after a few years.",
+     "id": "F5",
      "second_hand": ""
     }
    ],
    "limits": [],
-   "tag": "D"
+   "tag": "C"
   }
  ],
  "parts": [
   {
    "part": "short",
-   "text": "Yes. Substance use disorder changes brain wiring, affecting control, emotion, and learning.",
+   "text": "Yes. Substance use disorder changes how the brain works, affecting control, emotion, and learning. Long-term use can also trigger brain inflammation and damage.",
    "uses": [
     "F1",
     "F3"
@@ -326,113 +329,71 @@
     },
     {
      "label": "F3",
-     "ref": "estradamedina_2026",
-     "where": "Conclusion",
-     "quote": "The studies analyzed confirmed that substance use disorder induced profound molecular, synaptic, and circuit reorganization, characterized by disrupted glutamatergic homeostasis, dopaminergic dysregulation, reduced BDNF/TrkB signaling, and sustained epigenetic modifications that perpetuated compulsiveness, negative affect, and vulnerability to relapse.",
-     "sha": "85367ac9d3e11b5f"
+     "ref": "li_2026",
+     "where": "4. Discussion",
+     "quote": "Long-term substance use can cause the brain’s microglia and astrocytes to mount an immunological defense. This neuroinflammation can cause damage to the brain and progress into widespread neural dysfunction.",
+     "sha": "25188ad14abc8e24"
     }
    ]
   },
   {
    "part": "but",
-   "text": "This is a review of studies, not a direct test on people.",
+   "text": "Different drugs and study methods make it hard to compare results or form one clear explanation for how the brain changes.",
    "uses": [
-    "DA"
+    "L1"
    ],
    "rests_on": [
     {
-     "label": "DA",
+     "label": "L1",
      "ref": "estradamedina_2026",
-     "where": "Abstract",
-     "quote": "This systematic review was conducted in accordance with PRISMA 2020 guidelines and integrated 57 studies published between 2020 and 2025 to analyze neuroplastic mechanisms involved in vulnerability to substance use disorder and brain recovery following chronic substance exposure.",
-     "sha": "b674aeb68b3b0fe4"
+     "where": "Discussion",
+     "quote": "Second, heterogeneity across substances, designs, and neuroplasticity measures complicates direct cross-study comparisons and restricts the formulation of unified mechanistic conclusions.",
+     "sha": "b6af5b99b3b72922"
     }
    ]
   },
   {
-   "part": "how1",
-   "text": "Across 57 studies, drug use rewired brain circuits for control and emotion.",
+   "part": "how2",
+   "text": "Long-term use can make brain cells launch an immune response, which may lead to widespread brain dysfunction.",
    "uses": [
-    "DA",
-    "F1",
+    "DB",
     "F3"
    ],
    "rests_on": [
     {
-     "label": "DA",
-     "ref": "estradamedina_2026",
+     "label": "DB",
+     "ref": "li_2026",
      "where": "Abstract",
-     "quote": "This systematic review was conducted in accordance with PRISMA 2020 guidelines and integrated 57 studies published between 2020 and 2025 to analyze neuroplastic mechanisms involved in vulnerability to substance use disorder and brain recovery following chronic substance exposure.",
-     "sha": "b674aeb68b3b0fe4"
-    },
-    {
-     "label": "F1",
-     "ref": "estradamedina_2026",
-     "where": "Abstract",
-     "quote": "Substance use disorder (SUD) is a complex neurobiological disorder characterized by the consolidation of maladaptive neuroplasticity affecting dopaminergic, glutamatergic, and neurotrophic systems, as well as cortical and subcortical networks critical for executive control, emotional regulation, and associative learning.",
-     "sha": "2daa4e2e25bc12cb"
+     "quote": "Data from 20 original research studies were extracted to analyze how SUD is associated with cognitive functions.",
+     "sha": "1c3640a4e16539ca"
     },
     {
      "label": "F3",
-     "ref": "estradamedina_2026",
-     "where": "Conclusion",
-     "quote": "The studies analyzed confirmed that substance use disorder induced profound molecular, synaptic, and circuit reorganization, characterized by disrupted glutamatergic homeostasis, dopaminergic dysregulation, reduced BDNF/TrkB signaling, and sustained epigenetic modifications that perpetuated compulsiveness, negative affect, and vulnerability to relapse.",
-     "sha": "85367ac9d3e11b5f"
+     "ref": "li_2026",
+     "where": "4. Discussion",
+     "quote": "Long-term substance use can cause the brain’s microglia and astrocytes to mount an immunological defense. This neuroinflammation can cause damage to the brain and progress into widespread neural dysfunction.",
+     "sha": "25188ad14abc8e24"
     }
    ],
-   "quote": "well as cortical and subcortical networks critical for executive control, emotional regulation, and associative learning",
-   "quote_ref": "estradamedina_2026"
-  },
-  {
-   "part": "how2",
-   "text": "Using cannabis before 18 may affect how the brain builds connections for attention and memory.",
-   "uses": [
-    "F7",
-    "F9"
-   ],
-   "rests_on": [
-    {
-     "label": "F7",
-     "ref": "cdc_brain-health",
-     "where": "Short and long-term effects of cannabis use on the brain / What are the long-term effects of cannabis use on the brain?",
-     "quote": "Using cannabis before age 18 may affect how the brain builds connections for functions like attention, memory, and learning.",
-     "sha": "91dcd847a64e8e36"
-    },
-    {
-     "label": "F9",
-     "ref": "cdc_brain-health",
-     "where": "Factors that determine impact",
-     "quote": "Long-term effects of marijuana use on the brain.",
-     "sha": "3df19658f296aa8e"
-    }
-   ],
-   "quote": "Using cannabis before age 18 may affect how the brain builds connections for functions",
-   "quote_ref": "cdc_brain-health"
+   "quote": "This neuroinflammation can cause damage to the brain and progress into widespread neural dysfunction",
+   "quote_ref": "li_2026"
   },
   {
    "part": "how3",
-   "text": "Heavy drinking over time can damage the brain, causing memory and thinking problems.",
+   "text": "Alcohol can harm the central nervous system and cause significant brain impairment.",
    "uses": [
-    "F10",
-    "F11"
+    "F4"
    ],
    "rests_on": [
     {
-     "label": "F10",
+     "label": "F4",
      "ref": "betterhealth_alcohol-related-brain-impairment",
      "where": "Summary",
-     "quote": "Alcohol related brain impairment (ARBI) is more likely in people who drink heavily over a long period of time, but excessive binge drinkers are also at risk after a few years.",
-     "sha": "7425d0fdb74300e7"
-    },
-    {
-     "label": "F11",
-     "ref": "betterhealth_alcohol-related-brain-impairment",
-     "where": "Summary",
-     "quote": "The symptoms depend on which part of the brain has been damaged, but can include problems with new learning and memory, thinking abilities, particularly executive functioning, and physical coordination.",
+     "quote": "Alcohol has a toxic effect on the central nervous system and can cause significant brain impairment.",
      "sha": "7425d0fdb74300e7"
     }
    ],
-   "quote": "(ARBI) is more likely in people who drink heavily over a long period of time",
+   "quote": "toxic effect on the central nervous system and can cause significant brain impairment",
    "quote_ref": "betterhealth_alcohol-related-brain-impairment"
   }
  ],
@@ -462,22 +423,44 @@
   }
  ],
  "person": null,
- "history": [],
+ "history": [
+  {
+   "on": "2026-12-07",
+   "lane": 19,
+   "status": "published",
+   "why": "passed every gate",
+   "short": "Yes. Substance use disorder changes brain wiring, affecting control, emotion, and learning.",
+   "complete": false
+  }
+ ],
  "looked": [
   {
    "title": "Neuroplasticity and recovery of the brain affected by substance use disorder: multilevel mechanisms and new therapeutic strategies (2020-2025)",
    "read": "full",
    "kind": "review",
    "at": "10.3389/fnmol.2026.1760387",
-   "kept": 3,
-   "thrown": []
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Repeated substance exposure causes profound changes in synaptic and molecular plasticity that disrupt learning, heighten cue reactivity, impair emotion regulation, and weaken executive control.",
+     "quote": "The findings of this systematic review enable a more precise and integrative understanding of the neurobiological mechanisms governing both vulnerability to SUD and the potential for recovery in the S",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "finding",
+     "text": "Cocaine, nicotine, opioids, and methamphetamine exposure leads to reduced cortical and subcortical volumes, impaired inhibitory control, and hypofrontality in reward networks during use and early with",
+     "quote": "Exposure to cocaine, nicotine, opioids, and methamphetamine elicits characteristic patterns of structural and functional reorganization. Structural neuroimaging studies reported reductions in cortical",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "Substance Use Disorder and Cognitive Impairment",
    "read": "full",
    "kind": "review",
    "at": "10.3390/life16091443",
-   "kept": 3,
+   "kept": 1,
    "thrown": []
   },
   {
@@ -485,8 +468,15 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.cdc.gov/cannabis/health-effects/brain-health.html",
-   "kept": 3,
-   "thrown": []
+   "kept": 0,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "More research is needed to fully understand the effects of cannabis on attention, memory, and learning.",
+     "quote": "Cannabis's effects on attention, memory, and learning may last a long time or even be permanent, but more research is needed to fully understand these effects.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "Alcohol related brain impairment",
@@ -494,6 +484,14 @@
    "kind": "official",
    "at": "https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/alcohol-related-brain-impairment",
    "kept": 2,
+   "thrown": []
+  },
+  {
+   "title": "Cannabis use, effects and risks",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.canada.ca/en/health-canada/services/drugs-medication/cannabis/health-effects.html",
+   "kept": 0,
    "thrown": []
   }
  ],
@@ -503,139 +501,63 @@
    "F3"
   ],
   "direct": "Yes",
-  "but": [],
+  "but": [
+   "L1"
+  ],
   "how": [
    [
     "DA",
-    "F1",
+    "F1"
+   ],
+   [
+    "DB",
     "F3"
    ],
    [
-    "F7",
-    "F9"
-   ],
-   [
-    "F10",
-    "F11"
+    "F4"
    ]
   ],
-  "unanswered": "non‑substance addictions"
+  "unanswered": "behavioral (non‑substance) addictions"
  },
- "tries": [
+ "dropped": [
   {
    "try": 1,
-   "why": "a rule was broken: written again",
-   "parts": [
+   "part": "how3",
+   "text": "Alcohol has a toxic effect on the central nervous system and can cause significant brain impairment.",
+   "rests_on": [
     {
-     "part": "short",
-     "text": "Yes, according to one 2026 review, addiction is a brain disease in the sense that it changes how the brain works. The review found that substance use disorder is a complex brain disorder that reshapes the brain's chemical messengers, including dopamine (a chemical linked to reward), glutamate (a main signal carrier), and BDNF (a protein that helps brain cells grow and connect), along with the brain networks used for self-control, emotions, and learning.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "estradamedina_2026",
-       "where": "Abstract",
-       "quote": "Substance use disorder (SUD) is a complex neurobiological disorder characterized by the consolidation of maladaptive neuroplasticity affecting dopaminergic, glutamatergic, and neurotrophic systems, as well as cortical and subcortical networks critical for executive control, emotional regulation, and associative learning.",
-       "sha": "2daa4e2e25bc12cb"
-      },
-      {
-       "label": "F3",
-       "ref": "estradamedina_2026",
-       "where": "Conclusion",
-       "quote": "The studies analyzed confirmed that substance use disorder induced profound molecular, synaptic, and circuit reorganization, characterized by disrupted glutamatergic homeostasis, dopaminergic dysregulation, reduced BDNF/TrkB signaling, and sustained epigenetic modifications that perpetuated compulsiveness, negative affect, and vulnerability to relapse.",
-       "sha": "85367ac9d3e11b5f"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: too long (73 words)"
-    },
-    {
-     "part": "but",
-     "text": "This is one review of 57 studies from 2020 to 2025, so it sums up earlier research rather than testing the idea in new people, and it does not show that the brain changes cause addiction rather than follow from it.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "estradamedina_2026",
-       "where": "Abstract",
-       "quote": "This systematic review was conducted in accordance with PRISMA 2020 guidelines and integrated 57 studies published between 2020 and 2025 to analyze neuroplastic mechanisms involved in vulnerability to substance use disorder and brain recovery following chronic substance exposure.",
-       "sha": "b674aeb68b3b0fe4"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: too long (41 words)"
-    },
-    {
-     "part": "how1",
-     "text": "A review of 57 studies from 2020 to 2025 found that substance use disorder changes the brain's chemical messengers and brain networks, and that this can keep compulsive use and relapse going.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "estradamedina_2026",
-       "where": "Abstract",
-       "quote": "This systematic review was conducted in accordance with PRISMA 2020 guidelines and integrated 57 studies published between 2020 and 2025 to analyze neuroplastic mechanisms involved in vulnerability to substance use disorder and brain recovery following chronic substance exposure.",
-       "sha": "b674aeb68b3b0fe4"
-      },
-      {
-       "label": "F1",
-       "ref": "estradamedina_2026",
-       "where": "Abstract",
-       "quote": "Substance use disorder (SUD) is a complex neurobiological disorder characterized by the consolidation of maladaptive neuroplasticity affecting dopaminergic, glutamatergic, and neurotrophic systems, as well as cortical and subcortical networks critical for executive control, emotional regulation, and associative learning.",
-       "sha": "2daa4e2e25bc12cb"
-      },
-      {
-       "label": "F3",
-       "ref": "estradamedina_2026",
-       "where": "Conclusion",
-       "quote": "The studies analyzed confirmed that substance use disorder induced profound molecular, synaptic, and circuit reorganization, characterized by disrupted glutamatergic homeostasis, dopaminergic dysregulation, reduced BDNF/TrkB signaling, and sustained epigenetic modifications that perpetuated compulsiveness, negative affect, and vulnerability to relapse.",
-       "sha": "85367ac9d3e11b5f"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "The CDC page says that using cannabis before age 18 may affect how the brain builds connections for attention, memory, and learning, and that there are long-term effects of marijuana use on the brain.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "cdc_brain-health",
-       "where": "Short and long-term effects of cannabis use on the brain / What are the long-term effects of cannabis use on the brain?",
-       "quote": "Using cannabis before age 18 may affect how the brain builds connections for functions like attention, memory, and learning.",
-       "sha": "91dcd847a64e8e36"
-      },
-      {
-       "label": "F9",
-       "ref": "cdc_brain-health",
-       "where": "Factors that determine impact",
-       "quote": "Long-term effects of marijuana use on the brain.",
-       "sha": "3df19658f296aa8e"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "The Victoria page says alcohol related brain impairment is more likely in people who drink heavily over a long period, and its symptoms can include problems with new learning and memory, thinking skills, and physical coordination.",
-     "rests_on": [
-      {
-       "label": "F10",
-       "ref": "betterhealth_alcohol-related-brain-impairment",
-       "where": "Summary",
-       "quote": "Alcohol related brain impairment (ARBI) is more likely in people who drink heavily over a long period of time, but excessive binge drinkers are also at risk after a few years.",
-       "sha": "7425d0fdb74300e7"
-      },
-      {
-       "label": "F11",
-       "ref": "betterhealth_alcohol-related-brain-impairment",
-       "where": "Summary",
-       "quote": "The symptoms depend on which part of the brain has been damaged, but can include problems with new learning and memory, thinking abilities, particularly executive functioning, and physical coordination.",
-       "sha": "7425d0fdb74300e7"
-      }
-     ],
-     "ok": true
+     "label": "F4",
+     "ref": "betterhealth_alcohol-related-brain-impairment",
+     "where": "Summary",
+     "quote": "Alcohol has a toxic effect on the central nervous system and can cause significant brain impairment.",
+     "sha": "7425d0fdb74300e7"
     }
-   ]
+   ],
+   "by": "a rule",
+   "said": "a rule: it copies 16 words of its source in a row (“alcohol has a toxic effect on the central …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+  },
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "Substance use disorder involves lasting changes in brain systems that handle reward, stress, and thinking.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "estradamedina_2026",
+     "where": "Abstract",
+     "quote": "Substance use disorder (SUD) is a complex neurobiological disorder characterized by the consolidation of maladaptive neuroplasticity affecting dopaminergic, glutamatergic, and neurotrophic systems, as well as cortical and subcortical networks critical for executive control, emotional regulation, and associative learning.",
+     "sha": "2daa4e2e25bc12cb"
+    },
+    {
+     "label": "F1",
+     "ref": "estradamedina_2026",
+     "where": "Abstract",
+     "quote": "Substance use disorder (SUD) is a complex neurobiological disorder characterized by the consolidation of maladaptive neuroplasticity affecting dopaminergic, glutamatergic, and neurotrophic systems, as well as cortical and subcortical networks critical for executive control, emotional regulation, and associative learning.",
+     "sha": "2daa4e2e25bc12cb"
+    }
+   ],
+   "by": "the second reader",
+   "said": "passage does not mention stress systems"
   }
  ],
  "panel_gap": [],
@@ -643,18 +565,242 @@
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.6173,
-   "but": 0.1037,
-   "how1": 0.0926,
-   "how2": 0.9783,
-   "how3": 0.7688
+   "short": 0.686,
+   "but": 0.7169,
+   "how1": 0.0889,
+   "how2": 0.9625,
+   "how3": 0.9117
   },
   "scores_quotes_alone": {
-   "short": 0.6777,
-   "but": 0.0814,
-   "how1": 0.5155,
-   "how2": 0.7021,
-   "how3": 0.7492
+   "short": 0.5,
+   "but": 0.4419,
+   "how1": 0.146,
+   "how2": 0.8221,
+   "how3": 0.8923
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. Substance use disorder is a brain condition where long-term use changes how the brain controls thinking, emotion, and learning.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "estradamedina_2026",
+       "where": "Abstract",
+       "quote": "Substance use disorder (SUD) is a complex neurobiological disorder characterized by the consolidation of maladaptive neuroplasticity affecting dopaminergic, glutamatergic, and neurotrophic systems, as well as cortical and subcortical networks critical for executive control, emotional regulation, and associative learning.",
+       "sha": "2daa4e2e25bc12cb"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Passage does not mention long-term use"
+    },
+    {
+     "part": "but",
+     "text": "Different drugs and study methods make it hard to draw one clear conclusion about how the brain changes.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "estradamedina_2026",
+       "where": "Discussion",
+       "quote": "Second, heterogeneity across substances, designs, and neuroplasticity measures complicates direct cross-study comparisons and restricts the formulation of unified mechanistic conclusions.",
+       "sha": "b6af5b99b3b72922"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (The opening word \"Yes\" correctly reflects the passages that describe SUD as a neurobiological disorder, so it fairly answers the question. Sentence 2, however, addresses methodological heterogeneity and does not serve as a limitation on the)"
+    },
+    {
+     "part": "how1",
+     "text": "Substance use disorder involves lasting changes in brain systems that handle reward, stress, and control.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "estradamedina_2026",
+       "where": "Abstract",
+       "quote": "Substance use disorder (SUD) is a complex neurobiological disorder characterized by the consolidation of maladaptive neuroplasticity affecting dopaminergic, glutamatergic, and neurotrophic systems, as well as cortical and subcortical networks critical for executive control, emotional regulation, and associative learning.",
+       "sha": "2daa4e2e25bc12cb"
+      },
+      {
+       "label": "F1",
+       "ref": "estradamedina_2026",
+       "where": "Abstract",
+       "quote": "Substance use disorder (SUD) is a complex neurobiological disorder characterized by the consolidation of maladaptive neuroplasticity affecting dopaminergic, glutamatergic, and neurotrophic systems, as well as cortical and subcortical networks critical for executive control, emotional regulation, and associative learning.",
+       "sha": "2daa4e2e25bc12cb"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Passage does not mention reward and stress systems"
+    },
+    {
+     "part": "how2",
+     "text": "Long-term use can trigger an immune response in the brain that leads to damage and widespread dysfunction.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "li_2026",
+       "where": "Abstract",
+       "quote": "Data from 20 original research studies were extracted to analyze how SUD is associated with cognitive functions.",
+       "sha": "1c3640a4e16539ca"
+      },
+      {
+       "label": "F3",
+       "ref": "li_2026",
+       "where": "4. Discussion",
+       "quote": "Long-term substance use can cause the brain’s microglia and astrocytes to mount an immunological defense. This neuroinflammation can cause damage to the brain and progress into widespread neural dysfunction.",
+       "sha": "25188ad14abc8e24"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. Substance use disorder is a neurobiological disorder driven by changes in brain systems that control emotion, learning, and control.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "estradamedina_2026",
+       "where": "Abstract",
+       "quote": "Substance use disorder (SUD) is a complex neurobiological disorder characterized by the consolidation of maladaptive neuroplasticity affecting dopaminergic, glutamatergic, and neurotrophic systems, as well as cortical and subcortical networks critical for executive control, emotional regulation, and associative learning.",
+       "sha": "2daa4e2e25bc12cb"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "Different substances and study designs make it hard to form unified conclusions about how these brain changes work.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "estradamedina_2026",
+       "where": "Discussion",
+       "quote": "Second, heterogeneity across substances, designs, and neuroplasticity measures complicates direct cross-study comparisons and restricts the formulation of unified mechanistic conclusions.",
+       "sha": "b6af5b99b3b72922"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a vague phrase (“Different substances”): name what the items name (they say: second heterogeneity across neuroplasticity measures complicates direct cross-study), or leave the line out"
+    },
+    {
+     "part": "how1",
+     "text": "Substance use disorder involves maladaptive changes in brain networks that handle executive function, emotion, and learning.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "estradamedina_2026",
+       "where": "Abstract",
+       "quote": "Substance use disorder (SUD) is a complex neurobiological disorder characterized by the consolidation of maladaptive neuroplasticity affecting dopaminergic, glutamatergic, and neurotrophic systems, as well as cortical and subcortical networks critical for executive control, emotional regulation, and associative learning.",
+       "sha": "2daa4e2e25bc12cb"
+      },
+      {
+       "label": "F1",
+       "ref": "estradamedina_2026",
+       "where": "Abstract",
+       "quote": "Substance use disorder (SUD) is a complex neurobiological disorder characterized by the consolidation of maladaptive neuroplasticity affecting dopaminergic, glutamatergic, and neurotrophic systems, as well as cortical and subcortical networks critical for executive control, emotional regulation, and associative learning.",
+       "sha": "2daa4e2e25bc12cb"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Long-term substance use can trigger an immune response in the brain that leads to damage and widespread neural dysfunction.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "li_2026",
+       "where": "Abstract",
+       "quote": "Data from 20 original research studies were extracted to analyze how SUD is associated with cognitive functions.",
+       "sha": "1c3640a4e16539ca"
+      },
+      {
+       "label": "F3",
+       "ref": "li_2026",
+       "where": "4. Discussion",
+       "quote": "Long-term substance use can cause the brain’s microglia and astrocytes to mount an immunological defense. This neuroinflammation can cause damage to the brain and progress into widespread neural dysfunction.",
+       "sha": "25188ad14abc8e24"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Alcohol has a toxic effect on the central nervous system and can cause significant brain impairment.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "betterhealth_alcohol-related-brain-impairment",
+       "where": "Summary",
+       "quote": "Alcohol has a toxic effect on the central nervous system and can cause significant brain impairment.",
+       "sha": "7425d0fdb74300e7"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it copies 16 words of its source in a row (“alcohol has a toxic effect on the central …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+    }
+   ]
+  }
+ ],
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    true,
+    ""
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    false,
+    "The passages do not mention reward or stress systems, but rather dopaminergic, glutamatergic, and neurotrophic systems, as well as cortical and subcortical networks critical for executive control, emotional regulation, and associative learn"
+   ],
+   "how2": [
+    true,
+    ""
+   ],
+   "how3": [
+    true,
+    ""
+   ]
+  },
+  "gemini:gemini-3.6-flash": {
+   "short": [
+    true,
+    ""
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    false,
+    "The passages state that substance use disorder affects networks critical for executive control, emotional regulation, and associative learning, rather than brain systems handling reward, stress, and thinking."
+   ],
+   "how2": [
+    true,
+    ""
+   ],
+   "how3": [
+    true,
+    ""
+   ]
   }
  },
  "with_checked": {
