@@ -28,7 +28,11 @@
    POST /api/find {names, words, def} -> {"ok": true, "papers": [...], "more": 1 when a search was still out}  (site 2.16, 17 November 2026; the senior author: "answers take
                                too long to get responses and people are used to get responses instantly ... our ai should be able to
                                find answers almost instantly"). Published research on a drug, looked up at once in Europe PMC, the
-                               open index of medical research (https://europepmc.org; its public search service, no key), and, since
+                               open index of medical research (https://europepmc.org; its public search service, no key) and, only
+                               where Europe PMC says no, cannot be reached or has not answered in two seconds (site 2.38, 11 December
+                               2026), in PubMed's own search service (https://pubmed.ncbi.nlm.nih.gov; E-utilities, run by the US
+                               National Library of Medicine; PubMed only, so the same peer-reviewed papers), which is sent the same
+                               names and words and nothing else; and, since
                                site 2.20, for each paper at most 15 of its own words on the question, cut from the end of its summary
                                by fixed rules: no model reads or writes anything. What arrives: the names of a drug (up to 6) and
                                plain key words (up to 6), chosen on the reader's device; never the reader's sentence. What goes out to
@@ -137,6 +141,57 @@ export function readQuestion(body) {
    What goes out to Europe PMC: those names and words, from this server (the reader's address is not passed on). Nothing is kept or logged
    here; Cloudflare keeps Europe PMC's reply for a day so that the same search is not asked twice. */
 const EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest/search";
+/* (2.38, 11 December 2026; docs/AUTOMATION.md, decision 67, continued) The second index: PubMed's own search service (E-utilities, run by the US National
+   Library of Medicine: esearch for the papers' numbers, efetch for their records; PubMed only, so the same peer-reviewed papers Europe PMC holds as MED, never
+   a preprint). Asked ONLY where Europe PMC says no, cannot be reached, or has not answered by FIND_PM (on 11 December 2026 Europe PMC answered 503 to every
+   search all morning, and every question got "0 papers"). The same names and key words go there, from this server, and nothing else; a key of the senior
+   author's (env.NCBI_API_KEY, his to make at NCBI; without one the service allows three calls a second from one address, and the calls are spaced by PM.gap)
+   is sent only where he has given it. What comes back is read into the very shape Europe PMC's records have (pmRecords), so that every rule below reads it
+   unchanged, and is kept under the Europe PMC search it stood in for (PM.keep: an hour, so that Europe PMC's own order comes back soon after it does). */
+export const PM = { es: "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi", ef: "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi", gap: 340, gapKey: 110, keep: 3600, tail: "&tool=pharmakon&email=contact%40pharmakon.world" };
+let pmAt = 0;   // when the next call to PubMed may go (this server's own pace, PM.gap between calls: the service refuses a fourth call in a second from one address)
+const pmTurn = (signal, gap) => { const now = Date.now(), at = Math.max(now, pmAt); pmAt = at + (gap || PM.gap); return at > now ? new Promise((res, rej) => { const t = setTimeout(res, at - now); if (signal) signal.addEventListener("abort", () => { clearTimeout(t); rej(new Error("aborted")); }, { once: true }); }) : Promise.resolve(); };
+// Europe PMC's search words, said in PubMed's (findQueries writes the former): the drug in the title, the key words in the title or the summary, English, the
+// kinds of paper, no retraction; what PubMed or PubMed Central holds goes without saying there. A query with a word of Europe PMC's this does not know is not asked
+export function pmQuery(q) {
+  const t = String(q || "").replace(/\bTITLE:"([^"]+)"/g, '"$1"[Title]').replace(/\bABSTRACT:"([^"]+)"/g, '"$1"[Title/Abstract]').replace(/\bPUB_TYPE:"([^"]+)"/g, '"$1"[Publication Type]')
+    .replace(/\bLANG:eng\b/g, "english[Language]").replace(/\s*AND\s*\(SRC:MED OR SRC:PMC\)/g, "").replace(/\s+/g, " ").trim();
+  return /\b(?:TITLE|ABSTRACT|PUB_TYPE|LANG|SRC|AUTH|JOURNAL|PUB_YEAR):/.test(t) || !t ? "" : t;
+}
+// PubMed's records (efetch, XML), read into Europe PMC's shape: title, authorString, journalTitle, pubYear, doi, pmid, isOpenAccess (a copy in PubMed Central),
+// source MED, pubTypeList, abstractText (a labelled summary's labels as Europe PMC writes them, <h4>, which iaParts reads). A paper's own list of references
+// carries numbers of its own: it is taken off first. Nothing else of a record is read
+export function pmRecords(xml) {
+  const out = [], tag = (s, n) => { const m = String(s).match(new RegExp("<" + n + "(?:\\s[^>]*)?>([\\s\\S]*?)</" + n + ">")); return m ? m[1] : ""; }, text = s => clean(unEnt(String(s).replace(/<[^>]+>/g, " ")));
+  for (const a of String(xml || "").split("<PubmedArticle>").slice(1, 41)) {
+    const art = a.split("</PubmedArticle>")[0].replace(/<ReferenceList>[\s\S]*?<\/ReferenceList>/g, ""), cit = tag(art, "MedlineCitation"), ids = tag(art, "ArticleIdList");
+    const pmid = text(tag(cit, "PMID")) || ((ids.match(/<ArticleId IdType="pubmed">\s*(\d{1,9})\s*</) || [])[1] || ""), doi = text((ids.match(/<ArticleId IdType="doi">\s*([^<]+?)\s*</) || [])[1] || "");
+    const jn = tag(art, "Journal"), pd = tag(art, "PubDate"), year = s => (String(s).match(/\b(?:19|20)\d\d\b/) || [])[0] || "";
+    const authors = []; for (const au of (tag(art, "AuthorList").match(/<Author(?:\s[^>]*)?>[\s\S]*?<\/Author>/g) || [])) { const ln = text(tag(au, "LastName")), ini = text(tag(au, "Initials")), col = text(tag(au, "CollectiveName")); if (ln) authors.push(ln + (ini ? " " + ini : "")); else if (col) authors.push(col); }
+    const abs = (tag(art, "Abstract").match(/<AbstractText(?:\s[^>]*)?>[\s\S]*?<\/AbstractText>/g) || []).map(x => { const l = (x.match(/^<AbstractText[^>]*\sLabel="([^"]*)"/) || [])[1] || ""; return (l ? "<h4>" + text(l) + "</h4> " : "") + x.replace(/^<AbstractText[^>]*>/, "").replace(/<\/AbstractText>$/, ""); }).join(" ");
+    if (!pmid && !doi) continue;
+    out.push({ title: text(tag(art, "ArticleTitle")), authorString: authors.slice(0, 12).join(", ") + (authors.length ? "." : ""), journalTitle: text(tag(jn, "ISOAbbreviation") || tag(jn, "Title")), pubYear: year(tag(pd, "Year")) || year(tag(pd, "MedlineDate")) || year(tag(tag(art, "ArticleDate"), "Year")),
+      pmid, doi, isOpenAccess: /<ArticleId IdType="pmc">/.test(ids) ? "Y" : "N", source: "MED", pubTypeList: { pubType: (art.match(/<PublicationType(?:\s[^>]*)?>[^<]+<\/PublicationType>/g) || []).map(text) }, abstractText: abs });
+  }
+  return out;
+}
+// one search of PubMed, in Europe PMC's shape, as text (kept) and read: { text } or null where PubMed said no or could not be reached. order: Europe PMC's
+// (the most cited: PubMed has no such order, and its own best match stands in; the newest: by date of publication)
+async function pmSearch(env, get, q, order, size, signal) {
+  const term = pmQuery(q); if (!term) return null;
+  const key = String((env && env.NCBI_API_KEY) || "").trim(), tail = PM.tail + (key ? "&api_key=" + encodeURIComponent(key) : ""), ua = "pharmakon.world (contact@pharmakon.world)";
+  const body = "db=pubmed&retmode=json&retmax=" + (Math.min(20, +size || 6)) + "&sort=" + (/P_PDATE/.test(String(order || "")) ? "pub_date" : "relevance") + "&term=" + encodeURIComponent(term) + tail;
+  // each call in its turn (with his key the service allows ten calls a second); a call the service refuses for its pace (429) is made once more after a second
+  const call = async (url, accept) => { await pmTurn(signal, key ? PM.gapKey : PM.gap); let r = await get(url, { headers: { accept, "user-agent": ua }, signal });
+    if (r && r.status === 429) { await new Promise((res, rej) => { const t = setTimeout(res, 1100); if (signal) signal.addEventListener("abort", () => { clearTimeout(t); rej(new Error("aborted")); }, { once: true }); }); await pmTurn(signal, key ? PM.gapKey : PM.gap); r = await get(url, { headers: { accept, "user-agent": ua }, signal }); }
+    return r && r.ok ? r : null; };
+  const r1 = await call(PM.es + "?" + body, "application/json"); if (!r1) return null;
+  let ids = []; try { ids = ((((await r1.json()) || {}).esearchresult || {}).idlist || []).map(x => String(x)).filter(x => /^\d{1,9}$/.test(x)).slice(0, 20); } catch (e) { return null; }
+  if (!ids.length) return { text: JSON.stringify({ via: "pubmed", resultList: { result: [] } }) };
+  const r2 = await call(PM.ef + "?db=pubmed&retmode=xml&id=" + ids.join(",") + tail, "application/xml"); if (!r2) return null;
+  const by = new Map(pmRecords(await r2.text()).map(x => [x.pmid, x]));
+  return { text: JSON.stringify({ via: "pubmed", resultList: { result: ids.map(i => by.get(i)).filter(Boolean) } }) };
+}
 export const FIND_HELD = /\b(pregnan\w*|breast-?feed\w*|child|children|kids?|bab(y|ies)|infants?|teen\w*|minors?|suicid\w*|kill\w*|die[sd]?|dying|deaths?|dead|deadly|mortalit\w*|overdos\w*|lethal|fatal\w*|dos(e|es|age|ing)|mg|milligrams?|grams?|micrograms?)\b/i;
 // never looked up: suicide, self-harm, amounts. Looked up and listed by title only: pregnancy and children (2.21); dying and overdose (2.22: FIND_DEATH)
 export const FIND_NEVER = /\b(suicid\w*|self-?harm\w*|lethal|ld50|dos(e|es|age|ing)|mg|mcg|milligrams?|grams?|micrograms?)\b/i;
@@ -532,6 +587,9 @@ const FIND_A = [600, 1300], FIND_B = [900, 1700], FIND_GRACE = 300, FIND_SOON = 
 // (2.21.1) a search is left to finish for FIND_KILL ms behind the reply (Cloudflare lets a request work for 30 seconds after its reply); FIND_OUT: the end of the
 // address under which the cache holds the note that a search is out; FIND_STILL: what such a search gives a later request that waited for it in vain
 const FIND_KILL = 28000, FIND_OUT = "&out=1", FIND_STILL = { still: true };
+// (2.38, decision 67) after how long without a word from Europe PMC PubMed's own index is asked as one more asking (before the list goes out at FIND_LAST, and
+// before the short answer at once stops waiting for papers at AN.SRC_MS: its answer takes about a second, two calls spaced by PM.gap)
+export const FIND_PM = 1900;
 async function findPapers(env, r, most, ctx, stop) {
   const get = env.FETCH || fetch, began = Date.now(), left = () => FIND_ALL - (Date.now() - began);
   // (2.32.1) stop: where the short answer at once goes on to its writer, every search still out is stopped. Cloudflare lets one request hold six connections
@@ -556,22 +614,29 @@ async function findPapers(env, r, most, ctx, stop) {
   // noted: a search of the question's first round (the one the page's earlier request has certainly begun): only for those is the note that a search is out
   // written and read (Cloudflare counts every call to its cache with the requests: 50 in all for one request on the free plan)
   const start = (q, sort, size, again, live, noted) => {
-    const s = { done: !q, v: q ? null : [], ms: null, again: 0, won: null, own: null, kept: 0, p: null, wait: false, failed: false };
+    const s = { done: !q, v: q ? null : [], ms: null, again: 0, won: null, own: null, kept: 0, p: null, wait: false, failed: false, pm: 0, pmAsked: false, no: false };
     if (!q) { s.p = Promise.resolve(s.v); return s; }
     const t0 = Date.now(), ctl = new AbortController(), tries = [], marks = [], qq = "query=" + encodeURIComponent(q);
     if (stop) { if (stop.aborted) ctl.abort(); else stop.addEventListener("abort", () => ctl.abort(), { once: true }); }
     const read = text => { const d = JSON.parse(text); return ((d && d.resultList && d.resultList.result) || []).map(x => { const p = findPaper(x); return p ? Object.assign(p, { ab: String((x && x.abstractText) || "") }) : null; }).filter(Boolean); };
-    const once = async (order, k) => { const tail = "&pageSize=" + size + (order ? "&sort=" + order : ""), key = EPMC + "?" + qq + "&format=json&resultType=core" + tail, t1 = Date.now();
+    // (2.38, decision 67) PubMed's own index stands in where Europe PMC says no or cannot be reached (within an asking), or has not answered by FIND_PM
+    // (an asking of its own, below): its list is kept an hour under this very search, so that the page's next asking and the next reader find it
+    const pmOnce = async (k, t1) => { if (s.pmAsked) return null; s.pmAsked = true; const pm = await pmSearch(env, get, q, sort, size, ctl.signal); if (!pm) return null; s.pm = 1;   // (once a search: a later asking of Europe PMC that fails too does not ask PubMed again)
+      if (cache) { const put = Promise.resolve().then(() => cache.put(EPMC + "?" + qq + "&format=json&resultType=core&pageSize=" + size + (sort ? "&sort=" + sort : ""), new Response(pm.text, { headers: { "content-type": "application/json", "cache-control": "public, max-age=" + PM.keep } }))).catch(() => {}); if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(put); }
+      return { list: read(pm.text), k, own: Date.now() - t1 }; };
+    const once = async (order, k, plain) => { const tail = "&pageSize=" + size + (order ? "&sort=" + order : ""), key = EPMC + "?" + qq + "&format=json&resultType=core" + tail, t1 = Date.now();
       /* (also before a later asking: the first may have come in meanwhile, in this request or in the page's one before) */
-      if (cache) { let hit = null; try { hit = await cache.match(key); } catch (e) { hit = null; } if (hit) { const list = read(await hit.text()); s.kept = 1; return { list, k, own: Date.now() - t1 }; }
+      if (cache && !plain) { let hit = null; try { hit = await cache.match(key); } catch (e) { hit = null; } if (hit) { const list = read(await hit.text()); s.kept = 1; return { list, k, own: Date.now() - t1 }; }
         if (k === 0 && noted) { const mark = key + FIND_OUT; let out = null; try { out = await cache.match(mark); } catch (e) { out = null; }
           if (out) { s.wait = true;   // (2.21.1) this very search is out already (asked by this page a moment ago): not asked again, awaited where its reply will be kept
             for (let n = 0; n < 8 && live.on && Date.now() - began < FIND_ALL; n++) { await new Promise(d => setTimeout(d, 400)); try { hit = await cache.match(key); } catch (e) { hit = null; }
               if (hit) { const list = read(await hit.text()); s.kept = 1; return { list, k, own: Date.now() - t1 }; } }
             return FIND_STILL; }
           const note = Promise.resolve().then(() => cache.put(mark, new Response("1", { headers: { "cache-control": "public, max-age=30" } }))).catch(() => {}); marks.push([mark, note]); if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(note); } }
-      const res = await get(k === 0 ? key : EPMC + "?" + (k === 1 ? "format=json&" + qq + "&resultType=core" : "resultType=core&format=json&" + qq) + tail, { headers: { accept: "application/json", "user-agent": "pharmakon.world (contact@pharmakon.world)" }, signal: ctl.signal });
-      if (!res.ok) return order ? once("", k) : null;   // (should the service not take the order asked for, it is asked once more without it)
+      const at = (k === 0 ? key : EPMC + "?" + (k === 1 ? "format=json&" + qq + "&resultType=core" : "resultType=core&format=json&" + qq) + tail).replace(plain ? /&sort=[^&]*/ : /$^/, "");
+      let res = null; try { res = await get(at, { headers: { accept: "application/json", "user-agent": "pharmakon.world (contact@pharmakon.world)" }, signal: ctl.signal }); } catch (e) { if (ctl.signal.aborted) throw e; res = null; }   // (not reached: as a "no")
+      if (res && !res.ok && res.status < 500 && order && !plain) return once(order, k, true);   // (should the service not take the order asked for, it is asked once more without it; not when the service itself is down)
+      if (!res || !res.ok) { s.no = true; return pmOnce(k, t1); }   // (2.38) Europe PMC said no or could not be reached: PubMed's own index answers this asking, or nothing does (no: Europe PMC is not asked again for it)
       const text = await res.text(), list = read(text);
       if (cache) { const put = Promise.resolve().then(() => cache.put(key, new Response(text, { headers: { "content-type": "application/json", "cache-control": "public, max-age=86400" } }))).catch(() => {}); if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(put); }
       return { list, k, own: Date.now() - t1 };
@@ -584,7 +649,11 @@ async function findPapers(env, r, most, ctx, stop) {
         if (v === FIND_STILL) { if (!fin) { fin = true; later.forEach(t => clearTimeout(t)); done(null); } return; }   // still out, asked by an earlier request: not done, not refused (the reply says more)
         if (v === null) refused = true; if (fin || (v === null && open > 0)) return; end(v); };
       open++; run(0).then(got);
-      (again || []).forEach((ms, k) => later.push(setTimeout(() => { if (fin || !live.on || s.wait || stopped()) return; if (refused) { if (open === 0) end(null); return; } open++; s.again++; run(k + 1).then(got); }, ms)));
+      (again || []).forEach((ms, k) => later.push(setTimeout(() => { if (fin || !live.on || s.wait || stopped()) return; if (refused || s.no) { if (open === 0) end(null); return; } open++; s.again++; run(k + 1).then(got); }, ms)));
+      // (2.38, decision 67) Europe PMC has not answered by FIND_PM (it hangs for two to ten seconds about one request in three, and for hours some days): PubMed's own index
+      // is asked as one more asking, and whichever reply comes first counts, as between Europe PMC's own askings. Not where an earlier request has this search out, nor
+      // once the list has gone out: the askings that are out finish behind the reply and are kept
+      later.push(setTimeout(() => { if (fin || !live.on || s.wait || stopped() || refused || s.pmAsked) return; open++; const p = pmOnce(3, Date.now()).catch(() => null); tries.push(p); p.then(got); }, FIND_PM));   // (again counts Europe PMC's own re-askings; pm says PubMed answered)
     });
     // (behind the reply: every asking is left to finish)
     const after = s.p.then(() => Promise.all(tries)).then(vs => Promise.all(marks.map(([m, put]) => (s.failed && cache && typeof cache.delete === "function" ? put.then(() => cache.delete(m)).catch(() => {}) : null))).then(() => vs));   // (a search that FAILED must not leave its note behind: the next request may ask it again at once. One that came back is kept, and its note is never read again; it goes by itself)
@@ -595,7 +664,7 @@ async function findPapers(env, r, most, ctx, stop) {
   const seen = new Set(), out = [], add = list => { for (const p of list) { if (!p) continue; const k = p.doi || p.pmid; if (!seen.has(k)) { seen.add(k); out.push(p); } } };
   const all = r.names.concat(r.also || []), stems = r.groups.map(iaGroupStems);
   const onTopic = p => stems.every(st => { const lt = iaFlat(st.other ? iaFlat(p.t).replace(st.other, " ") : p.t).split(/[^a-z0-9-]+/); return st.some(s => iaHasIn(s, lt)); });   // (2.34.3: a phrase as words in a row; a key word's other senses do not count)
-  let more = false, down = false, ms = null, again = 0, won = [], own = [], kept = 0;
+  let more = false, down = false, ms = null, again = 0, won = [], own = [], kept = 0, pm = 0;   // (2.38) pm: how many searches PubMed's own index answered in Europe PMC's place
   /* Three searches are asked together: the most cited papers with the drug in their title that hold the key words (in the title, or as a review); the
      newest papers with drug and key words in the title; and, as what is there when those two are slow or find little, the papers that hold the drug and
      the key words anywhere, in Europe PMC's own order. Of the most cited, those with the key words in their very title come first.
@@ -615,7 +684,7 @@ async function findPapers(env, r, most, ctx, stop) {
     if (!G.done || !T.done) more = true;
     if (G.failed || T.failed) down = true;
     if (!ms) { ms = [G.ms, T.ms, null]; won = [G.won, T.won, null]; own = [G.own, T.own, null]; }
-    kept += G.kept + T.kept; };
+    kept += G.kept + T.kept; pm += (G.pm || 0) + (T.pm || 0); };
   const near = list => list.map(p => p ? Object.assign({}, p, { near: 1 }) : p);
   const focusOf = new Map(), tierOf = p => { const k = p.doi || p.pmid; if (!focusOf.has(k)) focusOf.set(k, findFocus(p, stems)); return focusOf.get(k).tier; };
   const round = async (names, noted) => { const Q = findQueries(names, r.groups), live = { on: true };
@@ -641,11 +710,11 @@ async function findPapers(env, r, most, ctx, stop) {
     if (!A.done || (!r.groups.length && !C.done) || (out.length < 3 && (!C.done || !W.done))) more = true;   // (2.28.20) no key word: the reviews are worth asking again for
     if (A.failed || (out.length < 3 && (C.failed || W.failed))) down = true;
     if (!ms) { ms = [A, C, W].map(s => s.ms); won = [A, C, W].map(s => s.won); own = [A, C, W].map(s => s.own); }
-    again += A.again + C.again + W.again; kept += A.kept + C.kept + W.kept; };
+    again += A.again + C.again + W.again; kept += A.kept + C.kept + W.kept; pm += (A.pm || 0) + (C.pm || 0) + (W.pm || 0); };
   // one wider search, where the three found too little
   const one = async (q, sort, size) => { if (!q || left() < 600) return []; const live = { on: true }, s = start(q, sort, size, FIND_B, live); let t = null;
-    await Promise.race([s.p, new Promise(d => { t = setTimeout(d, Math.max(300, Math.min(FIND_LAST, left()))); })]); clearTimeout(t); live.on = false; if (!s.done) more = true; if (s.failed) down = true; again += s.again; kept += s.kept; return got(s); };
-  if (r.gen) { await roundGen(r.names); const papers = out.slice(0, most).map(p => ({ t: p.t, a: p.a, j: p.j, y: p.y, doi: p.doi, pmid: p.pmid, oa: p.oa, kind: p.kind })); return { papers, more, down, ms: ms || [], again, won, own, kept }; }
+    await Promise.race([s.p, new Promise(d => { t = setTimeout(d, Math.max(300, Math.min(FIND_LAST, left()))); })]); clearTimeout(t); live.on = false; if (!s.done) more = true; if (s.failed) down = true; again += s.again; kept += s.kept; pm += s.pm || 0; return got(s); };
+  if (r.gen) { await roundGen(r.names); const papers = out.slice(0, most).map(p => ({ t: p.t, a: p.a, j: p.j, y: p.y, doi: p.doi, pmid: p.pmid, oa: p.oa, kind: p.kind })); return { papers, more, down, ms: ms || [], again, won, own, kept, pm }; }
   await round(r.names, true);
   // wider, only where the searches are back and found too little (a search that is still out is not "too little": the page asks again)
   if (!more && out.length < 3 && all.length > r.names.length && left() > 600) await round(all);   // (the name the reader wrote found too little: with what its page is called)
@@ -673,7 +742,7 @@ async function findPapers(env, r, most, ctx, stop) {
     const o = { t: p.t, a: p.a, j: p.j, y: p.y, doi: p.doi, pmid: p.pmid, oa: p.oa, kind: p.kind }; if (p.near) o.n = 1; if (pick) { o.q = pick.q; if (pick.an) o.an = pick.an; } if (r.ab) { o.ab = p.ab; const f = focusOf.get(p.doi || p.pmid); if (f && f.hits.length) o.hits = f.hits.slice(0, 3); } return o; });   // (2.30) ab: the summary itself, only for this server's own use (answer, below): never given to a page; (2.34.2) hits: its sentences that hold every key word, for the same use
   // (2.34.3) what the model said: its money and time for the counts; in a trial, each paper's verdict too (ids only)
   const jo = judged ? Object.assign({ usd: judged.usd, ms: judged.ms, asked: judged.asked }, judged.err ? { err: judged.err } : {}, env.TRIAL && judged.v ? { v: [...judged.v].map(([id, on]) => [id, on === true ? 1 : on === false ? 0 : null]) } : {}) : null;
-  return Object.assign({ papers, more, down, ms: ms || [], again, won, own, kept }, jo ? { judge: jo } : {});
+  return Object.assign({ papers, more, down, ms: ms || [], again, won, own, kept, pm }, jo ? { judge: jo } : {});
 }
 /* (2.34.3, decision 60; the senior author, 2 December 2026, 13:38: "should we connect our ai tokens to the 'Published research on this, found just now' so that
    everything is relevant?", and 14:10: "do whatever is perfect") A model reads, for the list the page shows, whether each paper is ABOUT the question: the drug
@@ -732,7 +801,8 @@ async function find(request, url, env, ctx) {
   const judge = (FIND_JUDGE.on || env.FIND_JUDGE === "1") && r.groups.length > 0 && !r.gen && !r.noq && !r.def;
   try { const f = await findPapers(env, judge ? Object.assign({}, r, { judge: true }) : r, 6, ctx);
     if (f.judge && f.judge.asked && !env.TRIAL) anCount(env, ctx, { judge: 1, usd: f.judge.usd || 0 });   // (its money and how often: the server's day counts)
-    return json(Object.assign({ ok: true, papers: f.papers }, f.more ? { more: 1 } : {}, f.down ? { down: 1 } : {}, r.noq ? { titles: 1 } : {}, { ms: f.ms, again: f.again, won: f.won, own: f.own, kept: f.kept }, f.judge && env.TRIAL ? { judge: f.judge } : {})); }
+    if (f.pm && !env.TRIAL) anCount(env, ctx, { pm: f.pm, only: 1 });   // (2.38) how many searches PubMed answered in Europe PMC's place: a number in the day counts
+    return json(Object.assign({ ok: true, papers: f.papers }, f.more ? { more: 1 } : {}, f.down ? { down: 1 } : {}, r.noq ? { titles: 1 } : {}, { ms: f.ms, again: f.again, won: f.won, own: f.own, kept: f.kept }, f.pm ? { pm: f.pm } : {}, f.judge && env.TRIAL ? { judge: f.judge } : {})); }
   catch (e) { return json({ ok: false, error: "search" }, 502); }
 }
 /* (site 2.21, 18 November 2026; the senior author, 13:34 Athens: "can the answers get ... answered by themselves? and can they get answered almost instantly?
@@ -1155,6 +1225,8 @@ async function anCount(env, ctx, o) {
   const go = (async () => {
     const k = "am:" + new Date().toISOString().slice(0, 10), m = (await env.QUESTIONS.get(k, "json")) || {};
     if ((m.asked || 0) + (m.held || 0) + (m.judged || 0) >= AN_COUNT_MAX) return;
+    if (o.pm > 0) m.pm = (m.pm || 0) + Math.round(o.pm);   // (2.38, decision 67) searches PubMed's own index answered in Europe PMC's place
+    if (o.only) { await env.QUESTIONS.put(k, JSON.stringify(m), { expirationTtl: AN_COUNT_S }); return; }
     if (o.judge) { m.judged = (m.judged || 0) + 1; if (o.usd > 0) m.jusd = Math.round(((m.jusd || 0) + o.usd) * 1e6) / 1e6; }   // (2.34.3) the papers list read by a model: how often, and its money
     else if (o.held) m.held = (m.held || 0) + 1;
     else {
@@ -1412,8 +1484,8 @@ async function answer(request, url, env, ctx) {
   const hk = cache && !trial ? AN_KEPT + await keyOf("an|" + AN_GEN + "|" + (env.AN_WRITER || AN.writer) + "|" + (env.AN_CHECKER || AN.checker) + "|" + r.q.toLowerCase() + "|" + r.find.names.join(",") + "|" + r.off.join(",") + (kind ? "|parts" : "") + (ckOn ? "|checked|" + r.c.join(",") : "")) : "";
   const keep = async (o, seconds) => { if (hk && seconds) { try { const w = later(cache.put(hk, new Response(JSON.stringify(o), { headers: { "content-type": "application/json", "cache-control": "max-age=" + seconds } }))); if (w) await w; } catch (e) { /* not kept: written anew next time */ } } return json(o); };
   // (2.32) every reply from here on is counted (anCount): given or not, why not, how long it took, what it cost
-  let spent = 0, pgc = null;   // pgc: (2.34.4) the official pages of this asking: asked for, there, still being read
-  const fin = async (o, seconds) => { await count(Object.assign({ a: !!o.a, kept: !!o.kept, none: o.none, ms: Date.now() - began, usd: spent }, pgc ? { pg: pgc } : {}));
+  let spent = 0, pgc = null, pmN = 0;   // pgc: (2.34.4) the official pages of this asking: asked for, there, still being read; pmN: (2.38) searches PubMed answered in Europe PMC's place
+  const fin = async (o, seconds) => { await count(Object.assign({ a: !!o.a, kept: !!o.kept, none: o.none, ms: Date.now() - began, usd: spent }, pgc ? { pg: pgc } : {}, pmN ? { pm: pmN } : {}));
     if (check && pgc) o = Object.assign({}, o, { pg: pgc, ms: Date.now() - began }); return seconds && !fresh ? keep(o, seconds) : json(o); };
   const held = await anHeld(env, url); if (!held) return fin(Object.assign({ ok: true, none: "hold list" }, trial ? { why: "the editor's list of held answers could not be read" } : {}));
   // (a kept answer the editor has since held is not given; that nothing was given because the editor held an answer stands only while that answer is still held)
@@ -1469,7 +1541,7 @@ async function answer(request, url, env, ctx) {
   } else if (ckOn) say("checked answers: the site's file could not be read");
   // the papers: waited for until SRC_MS, or only until SOON_MS where the official pages already hold three passages near the question
   const wait = Math.max(0, (cands.filter(x => x.s >= 3).length >= 3 ? AN.SOON_MS : AN.SRC_MS) - (Date.now() - began));
-  const found = await Promise.race([papersP, new Promise(res => setTimeout(() => res(null), wait))]);
+  const found = await Promise.race([papersP, new Promise(res => setTimeout(() => res(null), wait))]); pmN = (found && found.pm) || 0;
   // (2.34.3) what is still out at Europe PMC is stopped only where the writer is asked (below): where no model is asked now, the searches finish behind the reply
   // and are kept, so that the page's next asking finds them. Stopped at once, they never finished: in instant-ans-0012 three questions were asked three times over
   // thirty seconds and never got a paper ("papers not back")
@@ -1527,7 +1599,10 @@ async function answer(request, url, env, ctx) {
   const attempt = async (fix, wcap, ccap) => {
     const w = await anAsk(env, env.AN_WRITER || AN.writer, AN_WRITER, "QUESTION: " + r.q + (kind ? "\n" + anFacetAsk(kind, broad.names) : "") + (fix ? "\n\nYOUR LAST ANSWER WAS NOT GIVEN. " + fix : "") + "\n\nPASSAGES:\n" + shown, 2200, wcap || AN.WRITE_MS);
     usd += w.usd || 0; spent = usd; wms += w.ms || 0; if (w.error) return { none: "writer", error: w.error, ms: w.ms };
-    const all = (Array.isArray(w.out.sentences) ? w.out.sentences : []).slice(0, 5).map(s => ({ text: anPlain(clean(s && s.text)), p: (parseInt(s && s.p, 10) || 0) - 1, quote: clean(s && s.quote), f: kind && AN_FACETS.order.includes(String(s && s.f)) ? String(s.f) : "" })).filter(s => s.text && use[s.p]);
+    const raw = (Array.isArray(w.out.sentences) ? w.out.sentences : []).slice(0, 5).map(s => ({ text: anPlain(clean(s && s.text)), p: (parseInt(s && s.p, 10) || 0) - 1, quote: clean(s && s.quote), f: kind && AN_FACETS.order.includes(String(s && s.f)) ? String(s.f) : "" }));
+    // (2.38, decision 67) a sentence that names no passage given is no answer; it was lost without a word until now ("nothing written" with nothing refused): it is written down
+    const all = raw.filter(s => { if (s.text && use[s.p]) return true; if (s.text) dropped.push({ text: s.text, why: "it rests on no passage given (p " + (s.p + 1) + " of " + use.length + ")", by: "code" }); return false; });
+    if (!all.length) say("the writer wrote " + raw.length + " sentence(s)" + (raw.length ? "" : "; its reply held: " + Object.keys(w.out).slice(0, 6).join(", ") + (w.out.complete === false ? " (complete: false)" : "")));
     // a sentence about the passages themselves ("the passages do not say whether ...") is no answer: it is left out before anything else, and the next sentence leads
     const kept = [], fell = [], drafts = all.filter(s => { if (!AN_META.test(s.text)) return true; dropped.push({ text: s.text, why: "it speaks of the passages, not of the drug", by: "code" }); return false; }).slice(0, 4);
     for (const s of drafts) { const why = anGate(s.text, s.quote, use[s.p].text, refs[use[s.p].ri].k) || (kept.length && anAgain(s.text, kept.map(k => k.text)) ? "it says again what a sentence before it says" : ""); if (why) { dropped.push({ text: s.text, why, by: "code" }); fell.push([s.text, why]); } else kept.push(s); }

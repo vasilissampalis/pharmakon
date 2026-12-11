@@ -22,7 +22,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
-import worker, { iaParts, iaPick, readFind, iaNearStems, nameForms, AN, anAsk, AN_CHECKER } from "../../site/worker/_worker.js";
+import worker, { iaParts, iaPick, readFind, iaNearStems, nameForms, AN, anAsk, AN_CHECKER, pmRecords } from "../../site/worker/_worker.js";
 
 const [dir, outDir, usageFile] = process.argv.slice(2);
 // (2.32) the site's own files, as the server reads them: only the editor's list of held answers (data/quick-held.json, which site/build.js makes from
@@ -46,6 +46,12 @@ console.log("instant trial: " + files.length + " request(s); a model takes part 
 const summaries = new Map(), replies = new Map(); let asked = [];
 const viaNet = async (u, o) => { const t0 = Date.now(), url = String(u), mine = asked, second = !/search\?query=/.test(url), q = decodeURIComponent((url.split(/[?&]query=/)[1] || "").split("&")[0]).slice(0, 700), sort = (url.match(/&sort=([A-Z_]+)/) || [])[1] || "";
   let r = null, text = "";
+  // (2.38, decision 67) a call to PubMed's own index (asked only where Europe PMC says no or is slow): written down as such, with its summaries kept in memory for the editor's reading of why a paper got no words
+  if (/eutils\.ncbi\.nlm\.nih\.gov/.test(url)) { const what = /esearch/.test(url) ? "esearch" : "efetch", term = decodeURIComponent((url.split(/[?&]term=/)[1] || "").split("&")[0]).slice(0, 700);
+    try { r = await fetch(u, o); text = await r.text(); } catch (e) { mine.push({ pubmed: what, q: term, failed: String(e && e.name), ms: Date.now() - t0 }); throw e; }
+    if (what === "efetch") for (const x of pmRecords(text)) { if (x.doi) summaries.set("doi:" + x.doi, x.abstractText); if (x.pmid) summaries.set("pmid:" + x.pmid, x.abstractText); }
+    mine.push({ pubmed: what, q: term, status: r.status, ms: Date.now() - t0, kb: Math.round(text.length / 1024) });
+    return new Response(text, { status: r.status, headers: { "content-type": what === "esearch" ? "application/json" : "application/xml" } }); }
   try { r = await fetch(u, o); text = await r.text(); } catch (e) { mine.push(Object.assign({ q, sort, failed: String(e && e.name), ms: Date.now() - t0 }, second ? { second: true } : {})); throw e; }
   let list = []; try { list = ((JSON.parse(text).resultList || {}).result) || []; } catch (e) { list = []; }
   for (const x of list) { const ab = String(x.abstractText || ""); if (x.doi) summaries.set("doi:" + x.doi, ab); if (x.pmid) summaries.set("pmid:" + x.pmid, ab); }
