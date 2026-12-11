@@ -17,35 +17,41 @@
  "made": {
   "on": "2026-12-11",
   "models": {
-   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader": "gemini:gemma-4-31b-it",
    "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
    "checker": "@cf/openai/gpt-oss-120b",
-   "planner": "groq:openai/gpt-oss-120b",
-   "team": "team B",
-   "reader_2": "groq:openai/gpt-oss-20b",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
+   "planner": "gemini:gemma-4-31b-it",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team K",
+   "reader_2": "gemini:gemini-3.5-flash-lite",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "writer_first": "gemini:gemma-4-26b-a4b-it"
   },
-  "run": "48722424232",
+  "run": "48724198271",
   "read_by": {
-   "gemini-3.5-flash-lite": 2,
-   "gemini-3.1-flash-lite": 2
+   "gemini-3.1-flash-lite": 3,
+   "gpt-oss-20b": 1
   },
-  "read_seconds": 16,
+  "read_seconds": 22,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
-  "neurons": 571.8,
-  "seconds": 70
+  "neurons": 123.0,
+  "seconds": 350
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "no draft passed: broken at try 3: short: the question sets two things side by side (harmine and harmaline): the short answer names both, and says plainly whether they are the same and how they differ",
  "gates": {
-  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 8 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.84, but 0.99, how1 0.98",
-  "check": "short: NOT accepted: The passage does not state that harmine and harmaline feel different nor describe harmine's effects; it only lists harmaline's toxic symptoms.; but: NOT accepted: it is about something else than the short answer (Sentence 1 attempts to answer the question about how the two alkaloids feel different, but the passage does not provide information on harmine's effects or a comparison, so it is unsupported. Sentence 2 correctly reflects the passage's stat); how1: accepted"
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Harmaline and harmine can feel different, with harmaline inducing tremor, convulsion, and hallucinations at high doses.”: The passage does not state that harmine and harmaline feel different nor describe harmine's effects; it only lists harmaline's toxic symptoms. | the But “The sp",
+  "rules": "broken at try 3: short: the question sets two things side by side (harmine and harmaline): the short answer names both, and says plainly whether they are the same and how they differ",
+  "writer": "try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9262) gemma-4-26b-a4b-it gave no answer in the form asked for: llama-3.3-70b-instruct-fp8-fast wrote from there."
  },
  "sources": [
   {
@@ -279,7 +285,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "harmine's subjective effects",
+ "missing": "",
  "wanted": [],
  "person": null,
  "history": [
@@ -314,6 +320,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-11",
+   "lane": 20,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "facet": {
@@ -327,7 +341,38 @@
    "kind": "review",
    "at": "10.4103/0973-7847.120524",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "In laboratory studies, harmine relaxes blood vessels more strongly than harmaline, which in turn relaxes more strongly than harmalol.",
+     "quote": "One study on the cardiovascular effects of harmine, harmaline and harmalol indicated that these three alkaloids have vasorelaxant effects with rank order of relaxation potency of harmine >harmaline >h",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "finding",
+     "text": "In laboratory studies, harmine and harmaline increase nitric oxide release from endothelial cells, contributing to their vasorelaxant activity.",
+     "quote": "In case of the first two alkaloids this vasorelaxant activity was not only attributed to their interaction with the alpha 1-adrenergic receptors in vascular smooth muscles but also more importantly to",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "finding",
+     "text": "In anesthetized dogs, harmine, harmaline and harmalol decrease heart rate through ionotropic effects.",
+     "quote": "In one study it was shown that three P. harmala isolated alkaloids (Harmine, Harmaline and Harmalol) have ionotropic effect and also decrease heart rate in normal anesthetized dogs.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "finding",
+     "text": "In anesthetized dogs, the bradycardia caused by harmine, harmaline and harmalol is not mediated by vagal or muscarinic pathways.",
+     "quote": "Since neither vagotomy nor atropinization affected the harmala-induced bradycardia it became evident that the decrease in heart rate was not due to a negative chronotropic effect of the alkaloids.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The hypotensive and bradycardic effects of harman have only been demonstrated in anesthetized rats, not in other species or in conscious animals.",
+     "quote": "In another in vivo study, harman dose-dependently produced transient hypotension and long-lasting bradycardia in anesthetized rats.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Toxicokinetics and Toxicodynamics of Ayahuasca Alkaloids N,N-Dimethyltryptamine (DMT), Harmine, Harmaline and Tetrahydroharmine: Clinical and Forensic Impact",
@@ -343,7 +388,14 @@
    "kind": "other",
    "at": "10.3389/fphar.2025.1703727",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The results from COVID-19 patients do not directly validate the findings from the laboratory study on SH-SY5Y cells.",
+     "quote": "The inclusion of IL-6 results from COVID-19 patients serves to highlight the clinical relevance of this cytokine in disease severity but should not be interpreted as direct validation of the in vitro ",
+     "why": "a number of the sentence is not in its quote"
+    }
+   ]
   },
   {
    "title": "Dynamic Changes of Endogenic or Exogenic β-Carboline Alkaloid Harmine in Different Mammals and Human in vivo at Developmental and Physiological States",
@@ -367,76 +419,31 @@
    ]
   }
  ],
- "plan": {
-  "short": [
-   "F1"
-  ],
-  "direct": "",
-  "but": [
-   "L1"
-  ],
-  "how": [
-   [
-    "F1"
-   ]
-  ],
-  "unanswered": "harmine's subjective effects"
- },
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.8442,
-   "but": 0.9888,
-   "how1": 0.9817
-  },
-  "scores_quotes_alone": {
-   "short": 0.6026,
-   "but": 0.988,
-   "how1": 0.9447
-  }
- },
+ "plan": "the planner gave no plan that could be used: the writer chose the items itself",
  "tries": [
   {
    "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Harmaline and harmine feel different, with harmaline inducing tremor, convulsion, and hallucinations at high doses.",
+     "text": "It is not known how harmine and harmaline feel different, as no studies in people compared their psychological effects.",
      "rests_on": [
       {
-       "label": "F1",
+       "label": "DA",
        "ref": "britodacosta_2020",
-       "where": "10. Toxicological Effects",
-       "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine, inducing tremor, convulsion, respiratory paralysis, hypothermia, CNS depression, visual trouble, delirium, loss of coordination, paralysis, and sometimes hallucinations, when consumed in high doses.",
-       "sha": "6bdf06ebc38e9fcb"
+       "where": "Abstract",
+       "quote": "Herein, the toxicokinetics and toxicodynamics of the psychoactive DMT and harmala alkaloids harmine, harmaline and tetrahydroharmine, are comprehensively covered, particularly emphasizing the psychological, physiological, and toxic effects deriving from their concomitant intake.",
+       "sha": "b381384127e8a55a"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The claim that harmine feels different is not stated in the passage; only harmaline's effects are described."
+     "by": "a rule",
+     "said": "a rule: it rests only on what kind of source that is (DA): a line of How, like the short answer, gives what a source FOUND, so it rests on a finding (an F item) of that source"
     },
     {
      "part": "but",
-     "text": "The specific role of harmine is not yet known.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "britodacosta_2020",
-       "where": "12. Potential Therapeutic Benefits",
-       "quote": "In spite of its specific role in the overall medicinal properties of ayahuasca being still unknown, harmine also appears to exert pharmacological properties that might be translated into new clinical drugs.",
-       "sha": "45003136d6d669d4"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer"
-    },
-    {
-     "part": "how1",
-     "text": "Harmaline induces symptoms like tremor, convulsion, and hallucinations at high doses.",
+     "text": "The provided information only describes the toxic effects of harmaline in high doses and does not describe what harmine feels like.",
      "rests_on": [
       {
        "label": "F1",
@@ -447,16 +454,10 @@
       }
      ],
      "ok": true
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
+    },
     {
-     "part": "short",
-     "text": "Harmaline can induce hallucinations, tremor, and convulsion, but harmine's effects are not described.",
+     "part": "how1",
+     "text": "In high doses, harmaline can cause hallucinations, delirium, visual trouble, tremors, convulsions, and loss of coordination.",
      "rests_on": [
       {
        "label": "F1",
@@ -464,36 +465,20 @@
        "where": "10. Toxicological Effects",
        "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine, inducing tremor, convulsion, respiratory paralysis, hypothermia, CNS depression, visual trouble, delirium, loss of coordination, paralysis, and sometimes hallucinations, when consumed in high doses.",
        "sha": "6bdf06ebc38e9fcb"
-      }
-     ],
-     "ok": false,
-     "by": "our own checker",
-     "said": "our own checker does not find it in the words it rests on (0.05): say only what those words say, in their own measure"
-    },
-    {
-     "part": "but",
-     "text": "The specific role of harmine is not yet known.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "britodacosta_2020",
-       "where": "12. Potential Therapeutic Benefits",
-       "quote": "In spite of its specific role in the overall medicinal properties of ayahuasca being still unknown, harmine also appears to exert pharmacological properties that might be translated into new clinical drugs.",
-       "sha": "45003136d6d669d4"
       }
      ],
      "ok": true
     },
     {
-     "part": "how1",
-     "text": "Harmaline induces symptoms like tremor, convulsion, and hallucinations in high doses.",
+     "part": "how2",
+     "text": "In rats, harmaline was found in the brain, but it is not known if harmine can cross the blood-brain barrier.",
      "rests_on": [
       {
-       "label": "F1",
+       "label": "F2",
        "ref": "britodacosta_2020",
-       "where": "10. Toxicological Effects",
-       "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine, inducing tremor, convulsion, respiratory paralysis, hypothermia, CNS depression, visual trouble, delirium, loss of coordination, paralysis, and sometimes hallucinations, when consumed in high doses.",
-       "sha": "6bdf06ebc38e9fcb"
+       "where": "7. Pharmacokinetics › 7.2. Distribution",
+       "quote": "Only harmaline could be found in the brain, at a maximum concentration of approximately 0.05 mg/kg, suggesting an ability to cross the BBB.",
+       "sha": "c3f8b818523fc35b"
       }
      ],
      "ok": true
@@ -502,11 +487,11 @@
   },
   {
    "try": 3,
-   "why": "the last draft: no answer",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Harmaline and harmine can feel different, with harmaline inducing tremor, convulsion, and hallucinations at high doses.",
+     "text": "Harmaline can induce tremor, convulsion, and hallucinations at high doses.",
      "rests_on": [
       {
        "label": "F1",
@@ -517,12 +502,12 @@
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passage does not state that harmine and harmaline feel different nor describe harmine's effects; it only lists harmaline's toxic symptoms."
+     "by": "a rule",
+     "said": "a rule: the question sets two things side by side (harmine and harmaline): the short answer names both, and says plainly whether they are the same and how they differ"
     },
     {
      "part": "but",
-     "text": "The specific role of harmine is not yet known.",
+     "text": "No comparison of harmine's effects is found.",
      "rests_on": [
       {
        "label": "L1",
@@ -532,20 +517,32 @@
        "sha": "45003136d6d669d4"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 attempts to answer the question about how the two alkaloids feel different, but the passage does not provide information on harmine's effects or a comparison, so it is unsupported. Sentence 2 correctly reflects the passage's stat)"
+     "ok": true
     },
     {
      "part": "how1",
-     "text": "Harmaline can induce symptoms such as tremor, convulsion, respiratory paralysis, and hallucinations when consumed in high doses.",
+     "text": "In rats, harmaline was found in the brain, suggesting it crosses the blood-brain barrier.",
      "rests_on": [
       {
-       "label": "F1",
+       "label": "F2",
        "ref": "britodacosta_2020",
-       "where": "10. Toxicological Effects",
-       "quote": "Harmaline, which constitutes 3% of the seeds and is present in low amounts in ayahuasca, is two times more toxic than harmine, inducing tremor, convulsion, respiratory paralysis, hypothermia, CNS depression, visual trouble, delirium, loss of coordination, paralysis, and sometimes hallucinations, when consumed in high doses.",
-       "sha": "6bdf06ebc38e9fcb"
+       "where": "7. Pharmacokinetics › 7.2. Distribution",
+       "quote": "Only harmaline could be found in the brain, at a maximum concentration of approximately 0.05 mg/kg, suggesting an ability to cross the BBB.",
+       "sha": "c3f8b818523fc35b"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Harmaline concentrations were lower than harmine in most plasma of rats, mice, and humans.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "cao_2022",
+       "where": "Discussion",
+       "quote": "The concentrations of harmaline and harmane were lower than that of harmine in most plasma of rats, mice, and human. Harmaline could turn to harmine in vivo with the presence of heme peroxidase",
+       "sha": "221954e136d3d3eb"
       }
      ],
      "ok": true
