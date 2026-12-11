@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_a0033",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_a0033",
  "question": "What is the effect of two drinks on blood alcohol concentration?",
@@ -17,21 +17,23 @@
   "alcohol"
  ],
  "made": {
-  "on": "2026-12-02",
+  "on": "2026-12-11",
   "models": {
-   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "reader": "openrouter:openai/gpt-oss-120b",
+   "writer": "openrouter:anthropic/claude-haiku-5.5",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "groq:openai/gpt-oss-120b",
-   "team": "team B",
-   "reader_2": "groq:openai/gpt-oss-20b",
-   "reader_3": "openrouter:openai/gpt-oss-120b"
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "gemini:gemma-4-31b-it",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "groq:qwen/qwen3.8-27b"
   },
-  "run": "46775787880",
+  "run": "48705684241",
   "read_by": {
-   "gemini-3.5-flash-lite": 5,
-   "gemini-3.1-flash-lite": 4,
-   "llama-4-scout-17b-16e-instruct": 4
+   "gemini-3.1-flash-lite": 6,
+   "llama-4-scout-17b-16e-instruct": 3,
+   "gpt-oss-20b": 2,
+   "gpt-oss-120b": 1
   },
   "read_seconds": 64,
   "from": {
@@ -39,106 +41,48 @@
    "summaries": 0,
    "official": 0
   },
-  "neurons": 709.1,
-  "seconds": 102
+  "neurons": 323.3,
+  "seconds": 94
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (our own checker does not find it in the words it rests on (0.04): say only what those words say, in their own measure); but (it is about something else than the short answer (Sentence 1 directly says the sources do not give the effect of two drinks on blood alcohol concentration. Sentence 2 concerns confounding in observational studies of drinking categories and cognitive health, not that dose-specific blood-alc)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "read": "2 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 7 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Two drinks affect blood alcohol concentration, which depends on body water and weight.”: The passages do not state the effect of exactly two drinks on blood alcohol concentration; they discuss how BAC relates to body water and weight. | the But “Heavy drinking accelerates blood alc",
-  "rules": "1 How-do-we-know line(s) say only what the short answer says: kept in the record, never shown",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.94, but 0.38, how1 0.96",
-  "check": "short: NOT accepted: it does not answer the question itself (Sentence 1 states a sex difference after the same amount of alcohol, but does not directly say what two drinks do to blood alcohol concentration. Sentence 2 describes the study of glycemic control in Japanese individuals with type 2 diabete); but: NOT accepted: it is about something else than the short answer (Sentence 1 states a sex difference after the same amount of alcohol, but does not directly say what two drinks do to blood alcohol concentration. Sentence 2 describes the study of glycemic control in Japanese individuals with type 2 diabete); how1: accepted"
+  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "rules": "broken at try 3: short: words that are not person-first (“drinkers”); how2: words that are not person-first (“drinkers”)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.04, but 0.26, how2 0.14",
+  "check": "not accepted at try 2: a second reader did not accept short (our own checker does not find it in the words it rests on (0.04): say only what those words say, in their own measure); but (it is about something else than the short answer (Sentence 1 directly says the sources do not give the effect of two drinks on blood alcohol concentration. Sentence 2 concerns confounding in observational studies of drinking categories and cognitive health, not that dose-specific blood-alc)). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
  },
  "sources": [
   {
    "read": "full",
    "ref": {
-    "id": "arecco_2026",
+    "id": "pechkovsky_2026",
     "type": "article-journal",
-    "title": "Association between alcohol consumption and breast cancer incidence and prognosis: A systematic review and meta-analysis",
+    "title": "Alcohol consumption: From biochemistry to behavior, health, and beyond",
     "author": [
      {
-      "family": "Arecco",
-      "given": "Luca"
+      "family": "Pechkovsky",
+      "given": "Evgeny"
      },
      {
-      "family": "Cacilhas",
-      "given": "Pedro M."
+      "family": "Kershengoltz",
+      "given": "Boris"
      },
      {
-      "family": "Bobato Lara Gismondi",
-      "given": "Camila"
+      "family": "Vlassov",
+      "given": "Valentin V."
      },
      {
-      "family": "Bruzzone",
-      "given": "Marco"
+      "family": "Vlassov",
+      "given": "Vasiliy"
      },
      {
-      "family": "Gentile",
-      "given": "Gabriella"
-     },
-     {
-      "family": "Gerosa",
-      "given": "Riccardo"
-     },
-     {
-      "family": "Blondeaux",
-      "given": "Eva"
-     },
-     {
-      "family": "Agostinetto",
-      "given": "Elisa"
-     },
-     {
-      "family": "Dauccia",
-      "given": "Chiara"
-     },
-     {
-      "family": "Lobo-Martins",
-      "given": "Soraia"
-     },
-     {
-      "family": "Grochot",
-      "given": "Rafael"
-     },
-     {
-      "family": "Saini",
-      "given": "Kamal S."
-     },
-     {
-      "family": "Azim",
-      "given": "Hatem A.",
-      "suffix": "Jr."
-     },
-     {
-      "family": "Debiasi",
-      "given": "Marcio"
-     },
-     {
-      "family": "De Caluwé",
-      "given": "Alex"
-     },
-     {
-      "family": "Buisseret",
-      "given": "Laurence"
-     },
-     {
-      "family": "Del Mastro",
-      "given": "Lucia"
-     },
-     {
-      "family": "Lambertini",
-      "given": "Matteo"
-     },
-     {
-      "family": "de Azambuja",
-      "given": "Evandro"
+      "family": "Turchinovich",
+      "given": "Andrey"
      }
     ],
-    "container-title": "The Breast",
+    "container-title": "Frontiers in Toxicology",
     "issued": {
      "date-parts": [
       [
@@ -146,56 +90,71 @@
       ]
      ]
     },
-    "DOI": "10.1016/j.breast.2026.104719",
+    "DOI": "10.3389/ftox.2026.1876876",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-02",
+     "verified_on": "2026-12-11",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-02"
+      "checked_on": "2026-12-11"
      }
     },
-    "volume": "86",
-    "number": "104719",
-    "PMCID": "PMC12925132"
+    "volume": "8",
+    "number": "1876876",
+    "PMCID": "PMC13654620"
    },
-   "doi": "10.1016/j.breast.2026.104719",
-   "pmcid": "PMC12925132",
-   "title": "Association between alcohol consumption and breast cancer incidence and prognosis: A systematic review and meta-analysis",
+   "doi": "10.3389/ftox.2026.1876876",
+   "pmcid": "PMC13654620",
+   "title": "Alcohol consumption: from biochemistry to behavior, health, and beyond",
    "year": 2026,
-   "journal": "Breast (Edinburgh, Scotland)",
+   "journal": "Frontiers in toxicology",
    "kind": "review",
    "people": true,
-   "near": 0.583,
+   "near": 0.65,
    "money": [
-    "This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.",
-    "The authors declare the following financial interests/personal relationships which may be considered as potential competing interests: Luca Arecco reports travel grants from AstraZeneca and institutional research funding from Gilead Sciences. Eva Blondeaux reports speaker fees from Eli Lilly and research grants from Gilead Sciences.Elisa Agostinetto reports advisory role and/or honoraria from Eli Lilly, AstraZeneca, Bayer, Abscint, Gilead, Novartis; research grant to her institution from Gilead BeLux; meeting/travel grants from Novartis, Roche, Eli Lilly, Daiichi Sankyo, AstraZeneca, Abscint, Menarini, Gilead (all outside the submitted work). Soraia Lobo-Martins reports honoraria and/or advisory board fees from Roche, Novartis, Pfizer, Bristol Myers Squibb (BMS), AstraZeneca, MSD, and Gilead Sciences; conference support from Roche, Novartis, Daiichi Sankyo, AstraZeneca, BMS, Pierre Fabre, MSD, Lilly, Pfizer, Sanofi, Amgen, and Gilead Sciences; and fellowship participation in research funded institutionally by AstraZeneca, Novartis, and F. Hoffmann-La Roche Ltd at Institut Jules Bordet. Riccardo Gerosa Meeting/travel grants from Novartis and Daiichi Sankyo. Kamal S. Saini reports consulting fees from the European Commission and stock/ownership interests in Fortrea Inc. and Quantum Health Analytics (UK) Ltd, all outside the submitted work. Hatem A. Azim Jr. reports speaker fees from AstraZeneca and Roche and consultancy for PEP Therapy and Linkinvax. Marcio Debiasi reports speaker and/or consultancy fees from Roche, Lilly, Novartis, AstraZeneca, and Daiichi Sankyo; conference support from Roche, Gilead, Lilly, AstraZeneca, and Daiichi Sankyo; and an institutional research grant from MSD. Alex De Caluwé reports an institutional grant from AstraZeneca. Laurence Buisseret reports research funding to her institution from AstraZeneca, travel grants from Gilead, AstraZeneca, and Roche, and advisory roles for Domain Therapeutics, iTeos Therapeutics, AstraZeneca, and Roche. Lucia Del Mastro reports research grants from Eli Lilly, Novartis, Roche, Daiichi Sankyo, Seagen, AstraZeneca, Gilead, and Pierre Fabre; consulting fees from Eli Lilly, Gilead, and Daiichi Sankyo; speaker honoraria from multiple companies including Roche, Novartis, Pfizer, Eli Lilly, AstraZeneca, MSD, Seagen, Gilead, Pierre Fabre, Eisai, Exact Sciences, Ipsen, GSK, and Agendia-Stemline; travel grants from Roche, Pfizer, Eisai, Daiichi Sankyo, and AstraZeneca; and advisory roles for Novartis, Roche, Eli Lilly, Pfizer, Daiichi Sankyo, Exact Sciences, Gilead, Pierre Fabre, Eisai, AstraZeneca, Agendia, GSK, and Seagen. Matteo Lambertini reports advisory roles for Roche, Lilly, Novartis, AstraZeneca, Pfizer, Seagen, Gilead, MSD, Pierre Fabre, Exact Sciences, Menarini, and Nordic Pharma; speaker honoraria from Roche, Lilly, Novartis, Pfizer, Sandoz, Libbs, Daiichi Sankyo, Takeda, Knight, Ipsen, AstraZeneca, and Menarini; travel grants from Gilead, Roche, and Daiichi Sankyo; research funding to his institution from Gilead; and non-financial interests as a member of the National Council of the Italian Association of Medical Oncology. Evandro de Azambuja reports honoraria and/or advisory board participation from Roche/GNE, Novartis, Seagen, Zodiac, Libbs, Pierre Fabre, Lilly, AstraZeneca, MSD, and Gilead Sciences; travel grants from AstraZeneca and Gilead; institutional research grants from Roche/GNE, AstraZeneca, GSK/Novartis, Gilead Sciences, and Seagen/Pfizer; and non-financial roles as ESMO Director of Membership (2023–2025) and BSMO President (2023–2026). All remaining authors declare no competing interests. If there are other authors, they declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper."
+    "The author(s) declared that financial support was not received for this work and/or its publication."
    ],
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "This meta-analysis aimed to explore the association between alcohol consumption on both BC incidence and outcomes.",
-    "text": "A systematic review and meta-analysis of studies on women with a history of alcohol consumption"
+    "quote": "In this review we consolidate 3 decades of biochemical, clinical, and epidemiological evidence into an integrated picture of alcohol’s effects on the liver, brain, and other organ systems",
+    "text": "A review of biochemical, clinical, and epidemiological evidence regarding alcohol metabolism and its health consequences."
    },
    "findings": [
     {
-     "passage": 24,
-     "where": "Results › Association between alcohol consumption and BC incidence (cohort 1)",
-     "quote": "Alcohol consumption was associated with a statistically significant increased risk of BC incidence compared to no alcohol consumption (RR 1.17, 95% CI 1.09–1.26; p < 0.001).",
-     "text": "Alcohol consumption is associated with a statistically significant increased risk of breast cancer incidence compared to no alcohol consumption.",
+     "passage": 37,
+     "where": "Alcohol and cognitive health",
+     "quote": "Categories such as “one or two drinks per day” implicitly assume broadly comparable biological exposure, although the same reported intake may produce substantially different acetaldehyde kinetics and oxidative burdens",
+     "text": "The same reported intake of one or two drinks can produce substantially different acetaldehyde kinetics and oxidative burdens depending on individual biological variation.",
      "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 26,
+     "where": "Biochemical pathways and cellular consequences of alcohol metabolism › Sex differences",
+     "quote": "After equivalent doses, women generally reach higher peak blood alcohol concentrations (BACs) than men, primarily because of (i) lower gastric ADH activity and consequently reduced first-pass metabolism",
+     "text": "Women generally reach higher peak blood alcohol concentrations than men after equivalent doses due to lower gastric ADH activity and reduced first-pass metabolism.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 27,
+     "where": "Biochemical pathways and cellular consequences of alcohol metabolism › Age",
+     "quote": "The combined effect is higher peak BACs and prolonged exposure at any given intake, with greater central-nervous-system sensitivity, slower recovery from acute intoxication, and increased risk of hepatic and other organ injury in older drinkers",
+     "text": "Older drinkers experience higher peak blood alcohol concentrations and prolonged exposure at any given intake compared to younger individuals.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
      "passage": 34,
-     "where": "Discussion",
-     "quote": "Generally, light drinking is defined as consuming up to 10–12 g of pure alcohol per day (approximately equivalent to one standard drink), moderate intake ranges from 12 to 24 g per day, and heavy drinking exceeds 24–30 g daily.",
-     "text": "The categorization of alcohol consumption into light, moderate, and heavy consumption is not fully standardized.",
+     "where": "Alcohol and cognitive health",
+     "quote": "observational designs cannot disentangle alcohol’s direct effects from differences between individuals who self-select into different drinking categories.",
+     "text": "Observational study designs cannot separate the direct effects of alcohol from differences between individuals who choose different drinking habits.",
      "id": "L1",
      "second_hand": ""
     }
@@ -205,91 +164,94 @@
   {
    "read": "full",
    "ref": {
-    "id": "ohkuma_2025",
+    "id": "groschner_2026",
     "type": "article-journal",
-    "title": "Alcohol consumption, alcohol-metabolizing enzyme genotypes, and glycemic control in type 2 diabetes: Sex-specific findings from the fukuoka diabetes registry",
+    "title": "Alcohol and hypertension—a fresh look on the mechanistic aspects of a fatal epidemiologic relationship",
     "author": [
      {
-      "family": "Ohkuma",
-      "given": "Toshiaki"
+      "family": "Groschner",
+      "given": "Klaus"
      },
      {
-      "family": "Iwase",
-      "given": "Masanori"
-     },
-     {
-      "family": "Oshiro",
-      "given": "Ayaka"
-     },
-     {
-      "family": "Higashi",
-      "given": "Taiki"
-     },
-     {
-      "family": "Kitazono",
-      "given": "Takanari"
+      "family": "Wakabayashi",
+      "given": "Ichiro"
      }
     ],
-    "container-title": "Journal of Diabetes Investigation",
+    "container-title": "Biomolecules",
     "issued": {
      "date-parts": [
       [
-       2025
+       2026
       ]
      ]
     },
-    "DOI": "10.1111/jdi.70122",
+    "DOI": "10.3390/biom16091269",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-02",
+     "verified_on": "2026-12-11",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-02"
+      "checked_on": "2026-12-11"
      }
     },
     "volume": "16",
-    "issue": "10",
-    "page": "1941-1949",
-    "PMCID": "PMC12489336"
+    "issue": "9",
+    "number": "1269",
+    "PMCID": "PMC13604747"
    },
-   "doi": "10.1111/jdi.70122",
-   "pmcid": "PMC12489336",
-   "title": "Alcohol consumption, alcohol-metabolizing enzyme genotypes, and glycemic control in type 2 diabetes: Sex-specific findings from the Fukuoka Diabetes Registry",
-   "year": 2025,
-   "journal": "Journal of diabetes investigation",
-   "kind": "study",
+   "doi": "10.3390/biom16091269",
+   "pmcid": "PMC13604747",
+   "title": "Alcohol and Hypertension-A Fresh Look on the Mechanistic Aspects of a Fatal Epidemiologic Relationship",
+   "year": 2026,
+   "journal": "Biomolecules",
+   "kind": "review",
    "people": true,
-   "near": 0.644,
+   "near": 0.606,
    "money": [
-    "The authors declare that they have no competing interests.",
-    "Approval of the research protocol: The Kyushu University institutional review board.",
-    "Informed consent: Written informed consent was obtained from all the participants."
+    "The authors declare no conflicts of interest.",
+    "This research was funded by the Japan Society for the Promotion of Science (Grant-in-Aid for Scientific Research, No. 25K13516 to I.W.) and by the Austrian Science funds (PAT9543223 to K.G.)."
    ],
    "design": {
-    "passage": 2,
+    "passage": 1,
     "where": "Abstract",
-    "quote": "In total, 4,923 Japanese individuals with type 2 diabetes were included. Participants were classified based on alcohol drinking status, alcohol consumption amount (<20, 20–39, or ≥40 g/day), and ADH1B (rs1229984) and ALDH2 (rs671) genotype",
-    "text": "A cross-sectional study of 4,923 Japanese individuals with type 2 diabetes."
+    "quote": "Arterial hypertension is a key trigger for all major, life-threatening cardiovascular events such as arrhythmia, stroke, cardiac infarction and heart failure.",
+    "text": "a research paper on alcohol-induced hypertension"
    },
    "findings": [
     {
-     "passage": 19,
-     "where": "DISCUSSION",
-     "quote": "The lower first‐pass metabolism of alcohol and smaller volume of distribution in women than men result in higher blood alcohol concentrations after consuming the same amount of alcohol.",
-     "text": "Women have higher blood alcohol concentrations than men after consuming the same amount of alcohol due to lower first-pass metabolism and a smaller volume of distribution.",
-     "id": "F2",
+     "passage": 3,
+     "where": "1. Epidemiology of Alcohol-Induced Hypertension",
+     "quote": "Habitual alcohol consumption diversely affects cardiovascular health depending on amount of alcohol.",
+     "text": "The amount of alcohol consumed affects cardiovascular health.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 4,
+     "where": "1. Epidemiology of Alcohol-Induced Hypertension",
+     "quote": "In the previous studies of meta-analysis, a highly consistent, dose-dependent positive association has been shown between alcohol consumption and incident hypertension in men.",
+     "text": "There is a dose-dependent positive association between alcohol consumption and incident hypertension in men.",
+     "id": "F5",
+     "second_hand": "In the previous studies of meta-analysis, a highly consistent, dose-dependent positive association has been shown between alcohol consumption and incident hypertension in men."
+    },
+    {
+     "passage": 7,
+     "where": "2. Regulatory Pathways and Cell Types Involved in Alcohol-Induced Hypertension",
+     "quote": "Like many other physiological parameters which are affected by alcohol consumption, BP is modulated in a complex and multimodal manner.",
+     "text": "Blood pressure is modulated in a complex and multimodal manner by alcohol consumption.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 19,
-     "where": "DISCUSSION",
-     "quote": "The reason for the inconsistencies with the previous findings was unclear, but it may be due to sex differences in alcohol pharmacokinetics.",
-     "text": "The reason for inconsistencies with previous findings regarding alcohol and glycemic levels is unclear.",
+     "passage": 20,
+     "where": "5. Conclusions",
+     "quote": "Limitations: There are certain limitations of this narrative review on the mechanism of alcohol-induced hypertension focusing on membrane lipids and ion channels of vascular smooth muscle.",
+     "text": "This review has limitations, focusing on membrane lipids and ion channels of vascular smooth muscle.",
      "id": "L2",
      "second_hand": ""
     }
@@ -299,7 +261,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "exact BAC increase for two drinks",
+ "missing": "exact quantitative BAC after two drinks",
  "wanted": [
   {
    "doi": "10.1080/02791072.2026.2661581",
@@ -364,6 +326,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-02",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -380,7 +350,7 @@
    "read": "full",
    "kind": "review",
    "at": "10.3389/ftox.2026.1876876",
-   "kept": 0,
+   "kept": 3,
    "thrown": []
   },
   {
@@ -388,15 +358,8 @@
    "read": "full",
    "kind": "review",
    "at": "10.1016/j.breast.2026.104719",
-   "kept": 1,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "The risk of breast cancer incidence increases proportionally with levels of alcohol consumption.",
-     "quote": "The risk of BC incidence increased proportionally according to the levels of alcohol consumption: light alcohol consumption versus no consumption: RR 1.13 (95% CI 1.05–1.23; p = 0.002)​, intermediate ",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
+   "kept": 0,
+   "thrown": []
   },
   {
    "title": "Assessing alcohol consumption in an era of direct alcohol markers",
@@ -407,32 +370,20 @@
    "thrown": [
     {
      "kind": "finding",
-     "text": "In 12 people, one drink (19-45g alcohol) did not produce detectable levels of PEth.",
-     "quote": "In one study by Stöth et al. of 12 individuals (6 men and 6 women), consumption of a single alcoholic drink (19–45 g alcohol) designed to reach a BAC of 0.5 g/kg did not produce detectable levels of P",
-     "why": "it holds an amount or a time between uses"
-    },
-    {
-     "kind": "finding",
-     "text": "In 9 people, one drink (34-72g alcohol) resulted in PEth levels of 35-120 ng/ml.",
-     "quote": "another study of nine volunteers (4 men and 5 women) found that one drink containing 34–72 g of alcohol (targeting a BAC of 1 g/kg) resulted in PEth levels ranging from 35–120 ng/ml.",
-     "why": "a number of the sentence is not in its quote"
-    },
-    {
-     "kind": "finding",
-     "text": "In 21 people, two glasses of wine (32g alcohol) daily for 2 weeks resulted in mean PEth levels of 37 ng/ml.",
-     "quote": "Walther et al. assigned 21 individuals to either one glass of wine daily (i.e. 16 g of alcohol) or two glasses of wine daily (i.e. 32 g). After 2 weeks, mean PEth levels were 17 ng/ml (range 7–30 ng/m",
-     "why": "it holds an amount or a time between uses"
-    },
-    {
-     "kind": "finding",
-     "text": "In 62 people, self-reported consumption of two units per day did not exceed a PEth value of 70 ng/ml.",
+     "text": "Two drinks per day rarely produce PEth levels above 70 ng/ml, indicating a relatively low blood alcohol concentration.",
      "quote": "On average, those with self-reported alcohol consumption equivalent to two units per day did not exceed a PEth value of 70 ng/ml.",
-     "why": "a number of the sentence is not in its quote"
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "finding",
+     "text": "Two glasses per day rarely result in PEth levels greater than 70 ng/ml, suggesting modest peak blood alcohol concentration.",
+     "quote": "reported consumption of “two glasses per day” rarely results in PEth levels >70 ng/ml.",
+     "why": "the sentence is not carried by its quote and passage"
     },
     {
      "kind": "limit",
-     "text": "The studies had different proportions of female participants, which may have influenced results.",
-     "quote": "The study by Kechagias et al. included a higher proportion of female participants compared with the study by Walther et al. (approximately 70% vs. 50%).",
+     "text": "The finding is based on self‑reported alcohol intake rather than measured consumption.",
+     "quote": "On average, those with self-reported alcohol consumption equivalent to two units per day did not exceed a PEth value of 70 ng/ml.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -442,21 +393,13 @@
    "read": "full",
    "kind": "review",
    "at": "10.3390/biom16091269",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Alcohol consumption, alcohol-metabolizing enzyme genotypes, and glycemic control in type 2 diabetes: Sex-specific findings from the Fukuoka Diabetes Registry",
-   "read": "full",
-   "kind": "study",
-   "at": "10.1111/jdi.70122",
-   "kept": 1,
+   "kept": 3,
    "thrown": [
     {
-     "kind": "limit",
-     "text": "Further studies are required to confirm the hypothesis regarding the management of alcohol consumption in patients with type 2 diabetes.",
-     "quote": "Further studies will be required to confirm this hypothesis.",
-     "why": "a number of the sentence is not in its quote"
+     "kind": "finding",
+     "text": "For heavy drinkers (≥72 g/day), reducing alcohol consumption by half decreases systolic blood pressure by 5.50 mmHg and diastolic blood pressure by 3.97 mmHg.",
+     "quote": "For heavy drinkers (≥72 g/day), reduction in half of the alcohol consumption reportedly results in considerable decreases in systolic and diastolic blood pressure levels amounting to 5.50 and 3.97 mmH",
+     "why": "it holds an amount or a time between uses"
     }
    ]
   },
@@ -519,82 +462,93 @@
  ],
  "plan": {
   "short": [
-   "F2"
+   "F2",
+   "F3"
   ],
   "direct": "",
-  "but": [],
+  "but": [
+   "L1"
+  ],
   "how": [
    [
-    "F2"
+    "DA",
+    "F2",
+    "F3"
    ]
   ],
-  "unanswered": "exact BAC increase for two drinks"
- },
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.9392,
-   "but": 0.3792,
-   "how1": 0.957
-  },
-  "scores_quotes_alone": {
-   "short": 0.6706,
-   "but": 0.2883,
-   "how1": 0.6181
-  }
+  "unanswered": "exact quantitative BAC after two drinks"
  },
  "tries": [
   {
    "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Women have higher blood alcohol concentrations than men after consuming the same amount of alcohol.",
+     "text": "Not known from these sources. They show that after the same amount of alcohol, women generally reach higher peak blood alcohol concentrations than men, and older drinkers reach higher peaks and stay exposed longer than younger drinkers.",
      "rests_on": [
       {
        "label": "F2",
-       "ref": "ohkuma_2025",
-       "where": "DISCUSSION",
-       "quote": "The lower first‐pass metabolism of alcohol and smaller volume of distribution in women than men result in higher blood alcohol concentrations after consuming the same amount of alcohol.",
-       "sha": "1c46909dc3b6dae4"
+       "ref": "pechkovsky_2026",
+       "where": "Biochemical pathways and cellular consequences of alcohol metabolism › Sex differences",
+       "quote": "After equivalent doses, women generally reach higher peak blood alcohol concentrations (BACs) than men, primarily because of (i) lower gastric ADH activity and consequently reduced first-pass metabolism",
+       "sha": "d2e6387c864c5a65"
+      },
+      {
+       "label": "F3",
+       "ref": "pechkovsky_2026",
+       "where": "Biochemical pathways and cellular consequences of alcohol metabolism › Age",
+       "quote": "The combined effect is higher peak BACs and prolonged exposure at any given intake, with greater central-nervous-system sensitivity, slower recovery from acute intoxication, and increased risk of hepatic and other organ injury in older drinkers",
+       "sha": "5e9b0567b3fec617"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "it does not answer the question itself (Sentence 1 is supported, but it compares women and men after the same amount of alcohol; it does not state the effect of two drinks on blood alcohol concentration. Sentence 2 identifies the study as single, but this does not limit or cast d)"
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“drinkers”)"
     },
     {
      "part": "but",
-     "text": "This is a single study.",
+     "text": "Observational studies cannot separate alcohol's direct effects from differences between people who choose different drinking habits.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "ohkuma_2025",
-       "where": "Abstract",
-       "quote": "In total, 4,923 Japanese individuals with type 2 diabetes were included. Participants were classified based on alcohol drinking status, alcohol consumption amount (<20, 20–39, or ≥40 g/day), and ADH1B (rs1229984) and ALDH2 (rs671) genotype",
-       "sha": "15c7a99a5c950df3"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 is supported, but it compares women and men after the same amount of alcohol; it does not state the effect of two drinks on blood alcohol concentration. Sentence 2 identifies the study as single, but this does not limit or cast d)"
-    },
-    {
-     "part": "how1",
-     "text": "Women have higher blood alcohol concentrations than men after consuming the same amount of alcohol due to lower first-pass metabolism and a smaller volume of distribution.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "ohkuma_2025",
-       "where": "DISCUSSION",
-       "quote": "The lower first‐pass metabolism of alcohol and smaller volume of distribution in women than men result in higher blood alcohol concentrations after consuming the same amount of alcohol.",
-       "sha": "1c46909dc3b6dae4"
+       "label": "L1",
+       "ref": "pechkovsky_2026",
+       "where": "Alcohol and cognitive health",
+       "quote": "observational designs cannot disentangle alcohol’s direct effects from differences between individuals who self-select into different drinking categories.",
+       "sha": "1c09de2afd89ab79"
       }
      ],
      "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "Women generally reach higher peak blood alcohol than men after equivalent amounts, mainly because their stomach breaks down less alcohol before it reaches the blood.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "pechkovsky_2026",
+       "where": "Biochemical pathways and cellular consequences of alcohol metabolism › Sex differences",
+       "quote": "After equivalent doses, women generally reach higher peak blood alcohol concentrations (BACs) than men, primarily because of (i) lower gastric ADH activity and consequently reduced first-pass metabolism",
+       "sha": "d2e6387c864c5a65"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Older drinkers reach higher peak blood alcohol than younger people at any given intake, and stay exposed longer, with slower recovery from intoxication.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "pechkovsky_2026",
+       "where": "Biochemical pathways and cellular consequences of alcohol metabolism › Age",
+       "quote": "The combined effect is higher peak BACs and prolonged exposure at any given intake, with greater central-nervous-system sensitivity, slower recovery from acute intoxication, and increased risk of hepatic and other organ injury in older drinkers",
+       "sha": "5e9b0567b3fec617"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“drinkers”)"
     }
    ]
   },
@@ -604,105 +558,189 @@
    "parts": [
     {
      "part": "short",
-     "text": "Women have higher blood alcohol concentrations than men after consuming the same amount of alcohol.",
+     "text": "Not known from these sources, which do not give the effect of two drinks. They show that after the same amount of alcohol, women generally reach higher peak blood alcohol concentrations than men, and older people reach higher peaks than younger people.",
      "rests_on": [
       {
        "label": "F2",
-       "ref": "ohkuma_2025",
-       "where": "DISCUSSION",
-       "quote": "The lower first‐pass metabolism of alcohol and smaller volume of distribution in women than men result in higher blood alcohol concentrations after consuming the same amount of alcohol.",
-       "sha": "1c46909dc3b6dae4"
+       "ref": "pechkovsky_2026",
+       "where": "Biochemical pathways and cellular consequences of alcohol metabolism › Sex differences",
+       "quote": "After equivalent doses, women generally reach higher peak blood alcohol concentrations (BACs) than men, primarily because of (i) lower gastric ADH activity and consequently reduced first-pass metabolism",
+       "sha": "d2e6387c864c5a65"
+      },
+      {
+       "label": "F3",
+       "ref": "pechkovsky_2026",
+       "where": "Biochemical pathways and cellular consequences of alcohol metabolism › Age",
+       "quote": "The combined effect is higher peak BACs and prolonged exposure at any given intake, with greater central-nervous-system sensitivity, slower recovery from acute intoxication, and increased risk of hepatic and other organ injury in older drinkers",
+       "sha": "5e9b0567b3fec617"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "it does not answer the question itself (Sentence 1 compares women's and men's blood alcohol concentrations after the same amount of alcohol, but does not say what two drinks do. Sentence 2 is not stated in the passage and does not qualify the blood-alcohol claim.)"
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.04): say only what those words say, in their own measure"
     },
     {
      "part": "but",
-     "text": "It was a single study.",
+     "text": "Observational studies cannot separate alcohol's direct effects from differences between people who choose different drinking habits, so the differences seen between groups may not come from alcohol alone.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "ohkuma_2025",
-       "where": "Abstract",
-       "quote": "In total, 4,923 Japanese individuals with type 2 diabetes were included. Participants were classified based on alcohol drinking status, alcohol consumption amount (<20, 20–39, or ≥40 g/day), and ADH1B (rs1229984) and ALDH2 (rs671) genotype",
-       "sha": "15c7a99a5c950df3"
+       "label": "L1",
+       "ref": "pechkovsky_2026",
+       "where": "Alcohol and cognitive health",
+       "quote": "observational designs cannot disentangle alcohol’s direct effects from differences between individuals who self-select into different drinking categories.",
+       "sha": "1c09de2afd89ab79"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage describes a cross-sectional analysis but does not state that it was a single study."
+     "said": "it is about something else than the short answer (Sentence 1 directly says the sources do not give the effect of two drinks on blood alcohol concentration. Sentence 2 concerns confounding in observational studies of drinking categories and cognitive health, not that dose-specific blood-alc)"
     },
     {
-     "part": "how1",
-     "text": "Women have higher blood alcohol concentrations than men after consuming the same amount of alcohol due to lower first-pass metabolism and a smaller volume of distribution.",
+     "part": "how2",
+     "text": "Older people reach higher peak blood alcohol concentrations than younger people at any given intake, and alcohol stays in the blood for longer.",
      "rests_on": [
       {
-       "label": "F2",
-       "ref": "ohkuma_2025",
-       "where": "DISCUSSION",
-       "quote": "The lower first‐pass metabolism of alcohol and smaller volume of distribution in women than men result in higher blood alcohol concentrations after consuming the same amount of alcohol.",
-       "sha": "1c46909dc3b6dae4"
+       "label": "F3",
+       "ref": "pechkovsky_2026",
+       "where": "Biochemical pathways and cellular consequences of alcohol metabolism › Age",
+       "quote": "The combined effect is higher peak BACs and prolonged exposure at any given intake, with greater central-nervous-system sensitivity, slower recovery from acute intoxication, and increased risk of hepatic and other organ injury in older drinkers",
+       "sha": "5e9b0567b3fec617"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says older drinkers have prolonged exposure at a given intake, but does not specifically say that alcohol stays in the blood longer."
     }
    ]
   },
   {
    "try": 3,
-   "why": "the last draft: no answer",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Women have higher blood alcohol concentrations than men after the same amount of alcohol.",
+     "text": "Not known from these sources: they do not give the blood alcohol level after two drinks. They do say that after the same amount, women generally reach a higher peak level than men, and older drinkers reach a higher peak and stay exposed longer.",
      "rests_on": [
       {
        "label": "F2",
-       "ref": "ohkuma_2025",
-       "where": "DISCUSSION",
-       "quote": "The lower first‐pass metabolism of alcohol and smaller volume of distribution in women than men result in higher blood alcohol concentrations after consuming the same amount of alcohol.",
-       "sha": "1c46909dc3b6dae4"
+       "ref": "pechkovsky_2026",
+       "where": "Biochemical pathways and cellular consequences of alcohol metabolism › Sex differences",
+       "quote": "After equivalent doses, women generally reach higher peak blood alcohol concentrations (BACs) than men, primarily because of (i) lower gastric ADH activity and consequently reduced first-pass metabolism",
+       "sha": "d2e6387c864c5a65"
+      },
+      {
+       "label": "F3",
+       "ref": "pechkovsky_2026",
+       "where": "Biochemical pathways and cellular consequences of alcohol metabolism › Age",
+       "quote": "The combined effect is higher peak BACs and prolonged exposure at any given intake, with greater central-nervous-system sensitivity, slower recovery from acute intoxication, and increased risk of hepatic and other organ injury in older drinkers",
+       "sha": "5e9b0567b3fec617"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "it does not answer the question itself (Sentence 1 states a sex difference after the same amount of alcohol, but does not directly say what two drinks do to blood alcohol concentration. Sentence 2 describes the study of glycemic control in Japanese individuals with type 2 diabete)"
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“drinkers”)"
     },
     {
      "part": "but",
-     "text": "This was a single study.",
+     "text": "The sex and age comparisons come from observational designs, which cannot separate alcohol's direct effects from differences between people who choose different drinking habits.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "ohkuma_2025",
-       "where": "Abstract",
-       "quote": "In total, 4,923 Japanese individuals with type 2 diabetes were included. Participants were classified based on alcohol drinking status, alcohol consumption amount (<20, 20–39, or ≥40 g/day), and ADH1B (rs1229984) and ALDH2 (rs671) genotype",
-       "sha": "15c7a99a5c950df3"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 states a sex difference after the same amount of alcohol, but does not directly say what two drinks do to blood alcohol concentration. Sentence 2 describes the study of glycemic control in Japanese individuals with type 2 diabete)"
-    },
-    {
-     "part": "how1",
-     "text": "Women have higher blood alcohol concentrations than men after the same amount of alcohol due to lower first-pass metabolism and a smaller volume of distribution.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "ohkuma_2025",
-       "where": "DISCUSSION",
-       "quote": "The lower first‐pass metabolism of alcohol and smaller volume of distribution in women than men result in higher blood alcohol concentrations after consuming the same amount of alcohol.",
-       "sha": "1c46909dc3b6dae4"
+       "label": "L1",
+       "ref": "pechkovsky_2026",
+       "where": "Alcohol and cognitive health",
+       "quote": "observational designs cannot disentangle alcohol’s direct effects from differences between individuals who self-select into different drinking categories.",
+       "sha": "1c09de2afd89ab79"
       }
      ],
      "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "After equivalent doses, women generally reach higher peak blood alcohol concentrations than men, mainly because they have lower stomach ADH activity (an enzyme that breaks down alcohol before it reaches the blood), so less alcohol is cleared first.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "pechkovsky_2026",
+       "where": "Abstract",
+       "quote": "In this review we consolidate 3 decades of biochemical, clinical, and epidemiological evidence into an integrated picture of alcohol’s effects on the liver, brain, and other organ systems",
+       "sha": "fb89fbf7b80609f6"
+      },
+      {
+       "label": "F2",
+       "ref": "pechkovsky_2026",
+       "where": "Biochemical pathways and cellular consequences of alcohol metabolism › Sex differences",
+       "quote": "After equivalent doses, women generally reach higher peak blood alcohol concentrations (BACs) than men, primarily because of (i) lower gastric ADH activity and consequently reduced first-pass metabolism",
+       "sha": "d2e6387c864c5a65"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Older drinkers reach higher peak blood alcohol concentrations and stay exposed longer at any given intake than younger people, with greater central nervous system sensitivity and slower recovery.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "pechkovsky_2026",
+       "where": "Abstract",
+       "quote": "In this review we consolidate 3 decades of biochemical, clinical, and epidemiological evidence into an integrated picture of alcohol’s effects on the liver, brain, and other organ systems",
+       "sha": "fb89fbf7b80609f6"
+      },
+      {
+       "label": "F3",
+       "ref": "pechkovsky_2026",
+       "where": "Biochemical pathways and cellular consequences of alcohol metabolism › Age",
+       "quote": "The combined effect is higher peak BACs and prolonged exposure at any given intake, with greater central-nervous-system sensitivity, slower recovery from acute intoxication, and increased risk of hepatic and other organ injury in older drinkers",
+       "sha": "5e9b0567b3fec617"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“drinkers”)"
     }
    ]
   }
  ],
+ "dropped": [
+  {
+   "try": 2,
+   "part": "how1",
+   "text": "In this review, women generally reach higher peak blood alcohol concentrations than men after equal doses. The likely reasons are lower activity of an enzyme in the stomach that breaks down alcohol, so less alcohol is broken down before it reaches the blood.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "pechkovsky_2026",
+     "where": "Abstract",
+     "quote": "In this review we consolidate 3 decades of biochemical, clinical, and epidemiological evidence into an integrated picture of alcohol’s effects on the liver, brain, and other organ systems",
+     "sha": "fb89fbf7b80609f6"
+    },
+    {
+     "label": "F2",
+     "ref": "pechkovsky_2026",
+     "where": "Biochemical pathways and cellular consequences of alcohol metabolism › Sex differences",
+     "quote": "After equivalent doses, women generally reach higher peak blood alcohol concentrations (BACs) than men, primarily because of (i) lower gastric ADH activity and consequently reduced first-pass metabolism",
+     "sha": "d2e6387c864c5a65"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 10 words of the short answer (“women generally reach higher peak blood alcohol concentrations than”): each line of How adds something the short answer does not already say; too long (43 words)"
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.0441,
+   "but": 0.2613,
+   "how2": 0.1382
+  },
+  "scores_quotes_alone": {
+   "short": 0.0141,
+   "but": 0.1459,
+   "how2": 0.0899
+  }
+ },
  "place": {
   "home": "alcohol",
   "also": [],

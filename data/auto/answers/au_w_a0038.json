@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_a0038",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_a0038",
  "question": "Does PCP give users superhuman powers?",
@@ -17,45 +17,130 @@
   "pcp"
  ],
  "made": {
-  "on": "2026-12-03",
+  "on": "2026-12-11",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
+   "reader": "openrouter:openai/gpt-oss-120b",
+   "writer": "openrouter:anthropic/claude-haiku-5.5",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "gemini:gemma-4-31b-it",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "groq:qwen/qwen3.8-27b"
   },
-  "run": "47148484723",
+  "run": "48705684241",
   "read_by": {
-   "gemini-3.5-flash-lite": 3,
-   "gpt-oss-20b": 1
+   "gemini-3.5-flash-lite": 1,
+   "gpt-oss-20b": 1,
+   "llama-4-scout-17b-16e-instruct": 1,
+   "gemini-3.1-flash-lite": 1
   },
-  "read_seconds": 20,
+  "read_seconds": 11,
   "from": {
    "papers": 0,
    "summaries": 0,
-   "official": 1
+   "official": 2
   },
-  "neurons": 0.0,
-  "seconds": 94
+  "neurons": 55.8,
+  "seconds": 39
  },
  "status": "none",
  "why": "the second reader did not accept the answer",
  "gates": {
-  "read": "2 findings kept from 1 sources (0 papers read in full, 1 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “No. PCP can lead to violent behavior and danger to oneself and others, and it can distort sight and sound.”: the word it opens with (“No”) is not the answer the passages bear out: The passages do not address whether PCP gives users superhuman powers, so “No” is not established; a f",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it repeats 11 words of the short answer (“loss of coordination higher body temperature and feeling detached”): each line of How adds something the short answer does not already say)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.45, but 0.01, how1 0.94, how2 0.92",
-  "check": "short: NOT accepted: The passage lists these as physical health risks; it does not state that PCP invariably causes them.; but: NOT accepted: The passage does not say the information is from an official page rather than a study, or whether the effects were measured for frequency.; how1: accepted; how2: NOT accepted: The passage says people who are violent may do more harm, but it does not specifically say they may fail to get medical help when hurt; that point is stated more generally about users."
+  "read": "4 findings kept from 2 sources (0 papers read in full, 2 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
+  "rules": "broken at try 2: short: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.04, but 0.02, how1 0.38",
+  "check": "short: NOT accepted: The passages do not establish that PCP gives users no superhuman powers. Also, the duration is qualified: it depends on how much PCP is taken and how it is taken.; but: NOT accepted: The passage says information about long-term physical effects is unavailable, but it does not say that no study tested strength or other body powers.; how1: NOT accepted: The passage qualifies this as some people who are violent toward others; the sentence omits that condition. The passage also does not call this the closest item to a claimed power."
  },
  "sources": [
+  {
+   "read": "page",
+   "ref": {
+    "id": "healthcanada_pcp",
+    "type": "webpage",
+    "title": "PCP",
+    "author": [
+     {
+      "literal": "Health Canada"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2023,
+       2,
+       8
+      ]
+     ]
+    },
+    "URL": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/pcp.html",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       11
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-11"
+    },
+    "publisher": "Government of Canada"
+   },
+   "title": "PCP",
+   "year": 2023,
+   "kind": "official",
+   "people": true,
+   "near": 0.624,
+   "name": "Health Canada",
+   "short": "Health Canada",
+   "tier": 1,
+   "address": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/pcp.html",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 6,
+     "where": "Short-term effects of PCP / Mental effects",
+     "quote": "PCP can produce feelings of: relaxation; pleasure and well-being (euphoria)",
+     "text": "PCP can produce feelings of relaxation and euphoria.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 6,
+     "where": "Short-term effects of PCP / Mental effects",
+     "quote": "You can become violent and a danger to yourself and others.",
+     "text": "PCP use can lead to violent behavior and danger to oneself and others.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 3,
+     "where": "About PCP",
+     "quote": "The effects last about 4 to 6 hours depending on how much PCP you take and how you take it.",
+     "text": "The effects of PCP last about 4 to 6 hours, depending on the dose and method of use.",
+     "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 8,
+     "where": "Long-term effects of PCP",
+     "quote": "There is currently no available information about the long-term physical effects of PCP.",
+     "text": "The long-term physical effects of PCP are not known.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
+   "tag": "A"
+  },
   {
    "read": "page",
    "ref": {
@@ -78,14 +163,14 @@
       [
        2026,
        12,
-       3
+       11
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-03"
+     "verified_on": "2026-12-11"
     }
    },
    "title": "PCP",
@@ -104,22 +189,14 @@
     {
      "passage": 6,
      "where": "Mixing PCP with other drugs / Physical health risks",
-     "quote": "PCP is an anaesthetic and was designed to stop people feeling pain during operations. The physical health risks include: A loss of coordination and control. An increase in body temperature. Feeling detached from reality.",
-     "text": "PCP is an anaesthetic designed to stop people feeling pain during operations, and its physical health risks include a loss of coordination and control, an increase in body temperature, and feeling detached from reality.",
-     "id": "F1",
-     "second_hand": ""
-    },
-    {
-     "passage": 6,
-     "where": "Mixing PCP with other drugs / Physical health risks",
-     "quote": "Some, who are violent towards others, may do more harm because they feel less pain. And because it’s a painkiller you can’t tell as easily when you’re hurt and you may not get medical help when you need it.",
-     "text": "People who are violent towards others may do more harm because they feel less pain, and because it is a painkiller you cannot tell as easily when you are hurt and may not get medical help when you need it.",
-     "id": "F2",
+     "quote": "Some, who are violent towards others, may do more harm because they feel less pain.",
+     "text": "Some people who use PCP may cause more harm to others because they experience less pain.",
+     "id": "F4",
      "second_hand": ""
     }
    ],
    "limits": [],
-   "tag": "A"
+   "tag": "B"
   }
  ],
  "parts": [],
@@ -128,6 +205,14 @@
  "wanted": [],
  "person": null,
  "history": [
+  {
+   "on": "2026-12-03",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
+  },
   {
    "on": "2026-12-03",
    "lane": 19,
@@ -144,7 +229,14 @@
    "kind": "review",
    "at": "10.3390/ph17040452",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "A literature review on 3-Methoxy-Phencyclidine and a case report",
+     "quote": "This literature review aimed to summarize available evidence about 3-MeO-PCP mechanisms of action and physical and psychotropic effects and to spread preliminary findings about persistent psychotic sy",
+     "why": "a number of the sentence is not in its quote"
+    }
+   ]
   },
   {
    "title": "Advances in the study of phencyclidine-induced schizophrenia-like animal models and the underlying neural mechanisms",
@@ -159,7 +251,7 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/pcp.html",
-   "kept": 0,
+   "kept": 3,
    "thrown": []
   },
   {
@@ -167,57 +259,43 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.talktofrank.com/drug/pcp",
-   "kept": 2,
+   "kept": 1,
    "thrown": []
   }
  ],
- "plan": {
-  "short": [
-   "F1",
-   "F2"
-  ],
-  "direct": "No",
-  "but": [],
-  "how": [
-   [
-    "F1",
-    "F2"
-   ]
-  ],
-  "unanswered": ""
- },
+ "plan": "the planner gave no plan that could be used: the writer chose the items itself",
  "dropped": [
   {
    "try": 1,
-   "part": "how1",
-   "text": "PCP is an anaesthetic designed to stop pain during operations. It can cause loss of coordination, higher body temperature, and feeling detached from reality.",
-   "rests_on": [
-    {
-     "label": "F1",
-     "ref": "frank_pcp",
-     "where": "Mixing PCP with other drugs / Physical health risks",
-     "quote": "PCP is an anaesthetic and was designed to stop people feeling pain during operations. The physical health risks include: A loss of coordination and control. An increase in body temperature. Feeling detached from reality.",
-     "sha": "08f79b76ce64438c"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it repeats 11 words of the short answer (“loss of coordination higher body temperature and feeling detached”): each line of How adds something the short answer does not already say"
-  },
-  {
-   "try": 3,
    "part": "how2",
-   "text": "People who are violent may do more harm because they feel less pain and may not get medical help when hurt.",
+   "text": "PCP can make people violent and a danger to themselves and others.",
    "rests_on": [
     {
      "label": "F2",
+     "ref": "healthcanada_pcp",
+     "where": "Short-term effects of PCP / Mental effects",
+     "quote": "You can become violent and a danger to yourself and others.",
+     "sha": "6bbffa652fe8f250"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 11 words of the short answer (“can make people violent and a danger to themselves”): each line of How adds something "
+  },
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "Some people who use PCP may cause more harm to others because they feel less pain, which is the closest item to a claimed power.",
+   "rests_on": [
+    {
+     "label": "F4",
      "ref": "frank_pcp",
      "where": "Mixing PCP with other drugs / Physical health risks",
-     "quote": "Some, who are violent towards others, may do more harm because they feel less pain. And because it’s a painkiller you can’t tell as easily when you’re hurt and you may not get medical help when you need it.",
+     "quote": "Some, who are violent towards others, may do more harm because they feel less pain.",
      "sha": "08f79b76ce64438c"
     }
    ],
    "by": "the second reader",
-   "said": "The passage says people who are violent may do more harm, but it does not specifically say they may fail to get medical help when hurt; that point is stated more generally about users."
+   "said": "The passage qualifies this as some people who are violent toward others; the sentence omits that condition. The passage also does not call this the closest item to a claimed power."
   }
  ],
  "panel_gap": [],
@@ -225,16 +303,14 @@
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.4478,
-   "but": 0.0082,
-   "how1": 0.9417,
-   "how2": 0.9168
+   "short": 0.0361,
+   "but": 0.0156,
+   "how1": 0.3763
   },
   "scores_quotes_alone": {
-   "short": 0.2925,
-   "but": 0.0053,
-   "how1": 0.6537,
-   "how2": 0.6611
+   "short": 0.2004,
+   "but": 0.0115,
+   "how1": 0.3533
   }
  },
  "tries": [
@@ -244,117 +320,178 @@
    "parts": [
     {
      "part": "short",
-     "text": "No. PCP is an anaesthetic that stops pain. It causes loss of coordination, higher body temperature, and feeling detached from reality.",
+     "text": "No. The items show that PCP can cause feelings of relaxation and pleasure, and that it can make people violent and a danger to themselves and others. They do not show any superhuman powers.",
      "rests_on": [
       {
        "label": "F1",
-       "ref": "frank_pcp",
-       "where": "Mixing PCP with other drugs / Physical health risks",
-       "quote": "PCP is an anaesthetic and was designed to stop people feeling pain during operations. The physical health risks include: A loss of coordination and control. An increase in body temperature. Feeling detached from reality.",
-       "sha": "08f79b76ce64438c"
+       "ref": "healthcanada_pcp",
+       "where": "Short-term effects of PCP / Mental effects",
+       "quote": "PCP can produce feelings of: relaxation; pleasure and well-being (euphoria)",
+       "sha": "6bbffa652fe8f250"
+      },
+      {
+       "label": "F2",
+       "ref": "healthcanada_pcp",
+       "where": "Short-term effects of PCP / Mental effects",
+       "quote": "You can become violent and a danger to yourself and others.",
+       "sha": "6bbffa652fe8f250"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "the word it opens with (“No”) is not the answer the passages bear out: The passages do not say whether PCP gives users superhuman powers, so “No” is too certain; “The passages don’t say” would be fair. Sentence 2 is a caveat about the frequ"
+     "said": "The passages do not say whether PCP gives users superhuman powers, so they do not support the claim that it does not. The passages do support the stated effects of relaxation, pleasure, and possible violence."
     },
     {
      "part": "but",
-     "text": "This is an official information page, not a study, so it does not show how often these effects happen.",
+     "text": "The long-term physical effects of PCP are not known, so the items cannot say what PCP does to the body over time.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "healthcanada_pcp",
+       "where": "Long-term effects of PCP",
+       "quote": "There is currently no available information about the long-term physical effects of PCP.",
+       "sha": "649904946ec51dc6"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says there is no available information about long-term physical effects, but it also says prolonged use is known to produce some mental effects. So it does not support the broader claim that the passages cannot say what PCP does"
+    },
+    {
+     "part": "how1",
+     "text": "PCP can produce feelings of relaxation and pleasure, and its effects last about 4 to 6 hours, depending on how much a person takes and how they take it.",
      "rests_on": [
       {
        "label": "F1",
-       "ref": "frank_pcp",
-       "where": "Mixing PCP with other drugs / Physical health risks",
-       "quote": "PCP is an anaesthetic and was designed to stop people feeling pain during operations. The physical health risks include: A loss of coordination and control. An increase in body temperature. Feeling detached from reality.",
-       "sha": "08f79b76ce64438c"
+       "ref": "healthcanada_pcp",
+       "where": "Short-term effects of PCP / Mental effects",
+       "quote": "PCP can produce feelings of: relaxation; pleasure and well-being (euphoria)",
+       "sha": "6bbffa652fe8f250"
+      },
+      {
+       "label": "F3",
+       "ref": "healthcanada_pcp",
+       "where": "About PCP",
+       "quote": "The effects last about 4 to 6 hours depending on how much PCP you take and how you take it.",
+       "sha": "c19b907deb4e1dbe"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage does not identify itself as an official information page or say that it does not show how often the effects happen."
+     "ok": true
     },
     {
-     "part": "how2",
-     "text": "People who are violent may do more harm because they feel less pain. They may not get medical help when hurt.",
+     "part": "how3",
+     "text": "Some people who use PCP may do more harm to others because they feel less pain.",
      "rests_on": [
       {
-       "label": "F2",
+       "label": "F4",
        "ref": "frank_pcp",
        "where": "Mixing PCP with other drugs / Physical health risks",
-       "quote": "Some, who are violent towards others, may do more harm because they feel less pain. And because it’s a painkiller you can’t tell as easily when you’re hurt and you may not get medical help when you need it.",
+       "quote": "Some, who are violent towards others, may do more harm because they feel less pain.",
        "sha": "08f79b76ce64438c"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage says people who are violent may do more harm, but its statement about possibly not getting medical help applies generally to PCP users, not specifically to those people."
+     "said": "The passage narrows this to users who are violent towards others; the sentence leaves out that qualification."
     }
    ]
   },
   {
    "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Not known. PCP is an anaesthetic that can cause loss of coordination, higher body temperature, and feeling detached from reality.",
+     "text": "No. The sources do not say PCP gives superhuman powers. They list relaxation, euphoria, violence, and less pain felt by some people who are violent.",
      "rests_on": [
       {
        "label": "F1",
+       "ref": "healthcanada_pcp",
+       "where": "Short-term effects of PCP / Mental effects",
+       "quote": "PCP can produce feelings of: relaxation; pleasure and well-being (euphoria)",
+       "sha": "6bbffa652fe8f250"
+      },
+      {
+       "label": "F2",
+       "ref": "healthcanada_pcp",
+       "where": "Short-term effects of PCP / Mental effects",
+       "quote": "You can become violent and a danger to yourself and others.",
+       "sha": "6bbffa652fe8f250"
+      },
+      {
+       "label": "F4",
        "ref": "frank_pcp",
        "where": "Mixing PCP with other drugs / Physical health risks",
-       "quote": "PCP is an anaesthetic and was designed to stop people feeling pain during operations. The physical health risks include: A loss of coordination and control. An increase in body temperature. Feeling detached from reality.",
+       "quote": "Some, who are violent towards others, may do more harm because they feel less pain.",
        "sha": "08f79b76ce64438c"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
+    },
+    {
+     "part": "but",
+     "text": "The sources say the long-term physical effects of PCP are not known, so they cannot show what repeated use does to the body over time.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "healthcanada_pcp",
+       "where": "Long-term effects of PCP",
+       "quote": "There is currently no available information about the long-term physical effects of PCP.",
+       "sha": "649904946ec51dc6"
       }
      ],
      "ok": true
     },
     {
-     "part": "but",
-     "text": "The information comes from an official page, not a study, so it does not say if PCP gives superhuman powers.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "frank_pcp",
-       "where": "Mixing PCP with other drugs / Physical health risks",
-       "quote": "PCP is an anaesthetic and was designed to stop people feeling pain during operations. The physical health risks include: A loss of coordination and control. An increase in body temperature. Feeling detached from reality.",
-       "sha": "08f79b76ce64438c"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage does not say the information comes from an official page rather than a study, or mention whether PCP gives users superhuman powers."
-    },
-    {
      "part": "how1",
-     "text": "PCP is an anaesthetic designed to stop pain during operations, with risks like loss of coordination and feeling detached.",
+     "text": "PCP can produce feelings of relaxation and euphoria, and its effects last about 4 to 6 hours depending on how much is taken and how.",
      "rests_on": [
       {
        "label": "F1",
-       "ref": "frank_pcp",
-       "where": "Mixing PCP with other drugs / Physical health risks",
-       "quote": "PCP is an anaesthetic and was designed to stop people feeling pain during operations. The physical health risks include: A loss of coordination and control. An increase in body temperature. Feeling detached from reality.",
-       "sha": "08f79b76ce64438c"
+       "ref": "healthcanada_pcp",
+       "where": "Short-term effects of PCP / Mental effects",
+       "quote": "PCP can produce feelings of: relaxation; pleasure and well-being (euphoria)",
+       "sha": "6bbffa652fe8f250"
+      },
+      {
+       "label": "F3",
+       "ref": "healthcanada_pcp",
+       "where": "About PCP",
+       "quote": "The effects last about 4 to 6 hours depending on how much PCP you take and how you take it.",
+       "sha": "c19b907deb4e1dbe"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "People who are violent may do more harm because they feel less pain and may not get medical help when hurt.",
+     "text": "PCP use can lead to violent behavior and danger to oneself and others.",
      "rests_on": [
       {
        "label": "F2",
+       "ref": "healthcanada_pcp",
+       "where": "Short-term effects of PCP / Mental effects",
+       "quote": "You can become violent and a danger to yourself and others.",
+       "sha": "6bbffa652fe8f250"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Some people who use PCP may cause more harm to others because they experience less pain.",
+     "rests_on": [
+      {
+       "label": "F4",
        "ref": "frank_pcp",
        "where": "Mixing PCP with other drugs / Physical health risks",
-       "quote": "Some, who are violent towards others, may do more harm because they feel less pain. And because it’s a painkiller you can’t tell as easily when you’re hurt and you may not get medical help when you need it.",
+       "quote": "Some, who are violent towards others, may do more harm because they feel less pain.",
        "sha": "08f79b76ce64438c"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says people who are violent may do more harm because they feel less pain, but it does not specifically say those people may not get medical help when hurt."
+     "ok": true
     }
    ]
   },
@@ -364,65 +501,65 @@
    "parts": [
     {
      "part": "short",
-     "text": "No. PCP is an anaesthetic that stops pain, causing loss of coordination, higher body temperature, and feeling detached from reality.",
+     "text": "No, the items show no superhuman powers. They show that PCP can make people feel relaxed and euphoric, that it can lead to violent behavior and danger to oneself and others, and that its effects last about 4 to 6 hours.",
      "rests_on": [
       {
        "label": "F1",
-       "ref": "frank_pcp",
-       "where": "Mixing PCP with other drugs / Physical health risks",
-       "quote": "PCP is an anaesthetic and was designed to stop people feeling pain during operations. The physical health risks include: A loss of coordination and control. An increase in body temperature. Feeling detached from reality.",
-       "sha": "08f79b76ce64438c"
+       "ref": "healthcanada_pcp",
+       "where": "Short-term effects of PCP / Mental effects",
+       "quote": "PCP can produce feelings of: relaxation; pleasure and well-being (euphoria)",
+       "sha": "6bbffa652fe8f250"
+      },
+      {
+       "label": "F2",
+       "ref": "healthcanada_pcp",
+       "where": "Short-term effects of PCP / Mental effects",
+       "quote": "You can become violent and a danger to yourself and others.",
+       "sha": "6bbffa652fe8f250"
+      },
+      {
+       "label": "F3",
+       "ref": "healthcanada_pcp",
+       "where": "About PCP",
+       "quote": "The effects last about 4 to 6 hours depending on how much PCP you take and how you take it.",
+       "sha": "c19b907deb4e1dbe"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage lists these as physical health risks; it does not state that PCP invariably causes them."
+     "said": "The passages do not establish that PCP gives users no superhuman powers. Also, the duration is qualified: it depends on how much PCP is taken and how it is taken."
     },
     {
      "part": "but",
-     "text": "The information comes from an official page, not a study, so it does not measure how often these effects happen.",
+     "text": "The long-term physical effects of PCP are not known, and the items do not describe any study testing strength or other body powers.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "frank_pcp",
-       "where": "Mixing PCP with other drugs / Physical health risks",
-       "quote": "PCP is an anaesthetic and was designed to stop people feeling pain during operations. The physical health risks include: A loss of coordination and control. An increase in body temperature. Feeling detached from reality.",
-       "sha": "08f79b76ce64438c"
+       "label": "L1",
+       "ref": "healthcanada_pcp",
+       "where": "Long-term effects of PCP",
+       "quote": "There is currently no available information about the long-term physical effects of PCP.",
+       "sha": "649904946ec51dc6"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage does not say the information is from an official page rather than a study, or whether the effects were measured for frequency."
+     "said": "The passage says information about long-term physical effects is unavailable, but it does not say that no study tested strength or other body powers."
     },
     {
      "part": "how1",
-     "text": "PCP is an anaesthetic designed to stop pain during operations, with risks including loss of coordination and feeling detached from reality.",
+     "text": "Some people who use PCP may cause more harm to others because they feel less pain, which is the closest item to a claimed power.",
      "rests_on": [
       {
-       "label": "F1",
+       "label": "F4",
        "ref": "frank_pcp",
        "where": "Mixing PCP with other drugs / Physical health risks",
-       "quote": "PCP is an anaesthetic and was designed to stop people feeling pain during operations. The physical health risks include: A loss of coordination and control. An increase in body temperature. Feeling detached from reality.",
-       "sha": "08f79b76ce64438c"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "People who are violent may do more harm because they feel less pain and may not get medical help when hurt.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "frank_pcp",
-       "where": "Mixing PCP with other drugs / Physical health risks",
-       "quote": "Some, who are violent towards others, may do more harm because they feel less pain. And because it’s a painkiller you can’t tell as easily when you’re hurt and you may not get medical help when you need it.",
+       "quote": "Some, who are violent towards others, may do more harm because they feel less pain.",
        "sha": "08f79b76ce64438c"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage says people who are violent may do more harm, but it does not specifically say they may fail to get medical help when hurt; that point is stated more generally about users."
+     "said": "The passage qualifies this as some people who are violent toward others; the sentence omits that condition. The passage also does not call this the closest item to a claimed power."
     }
    ]
   }

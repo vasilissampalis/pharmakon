@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_a0036",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_a0036",
  "question": "Can cannabis cause permanent brain damage?",
@@ -17,42 +17,41 @@
   "cannabis"
  ],
  "made": {
-  "on": "2026-12-02",
+  "on": "2026-12-11",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "reader": "openrouter:openai/gpt-oss-120b",
+   "writer": "openrouter:anthropic/claude-haiku-5.5",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "groq:openai/gpt-oss-120b",
-   "team": "team B",
-   "reader_2": "groq:openai/gpt-oss-20b",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "gemini:gemma-4-31b-it",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "groq:qwen/qwen3.8-27b"
   },
-  "run": "46775787880",
+  "run": "48705684241",
   "read_by": {
-   "gemini-3.5-flash-lite": 2,
+   "llama-4-scout-17b-16e-instruct": 2,
    "gemini-3.1-flash-lite": 1,
-   "llama-4-scout-17b-16e-instruct": 1
+   "gpt-oss-20b": 1,
+   "gemini-3.5-flash-lite": 1
   },
-  "read_seconds": 57,
+  "read_seconds": 12,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
-  "neurons": 396.3,
-  "seconds": 102
+  "neurons": 219.3,
+  "seconds": 53
  },
  "status": "none",
  "why": "the second reader did not accept the answer",
  "gates": {
-  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gemini-3.5-flash-lite read from there",
-  "read": "6 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 6 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "11 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “It can cause effects on attention, memory, and learning that may last a long time or even be permanent. There are long-term effects of marijuana use on the brain.”: The passage says effects on attention, memory, and learning may last a long time or be permanent; it does not establi",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how3: it says what a source did or looked at, not what it found: state the result itself, with who was studied and how it was measured where the items say it)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.97, but 0.93, how1 0.98, how2 0.95",
-  "check": "short: NOT accepted: The passage specifies that daily or near-daily cannabis use can harm those functions; the sentence omits that limitation. The review’s reversibility finding is about medical cannabis-based medicines and a period of abstinence.; but: accepted; how1: NOT accepted: The passage says daily or near-daily use can harm these functions, not that it invariably does.; how2: accepted"
+  "rules": "broken at try 2: how3: too long (46 words); short: it says “Heavy”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.74, but 0.94, how1 0.94, how2 0.99, how3 0.21",
+  "check": "short: NOT accepted: The passages do not establish that long-lasting or permanent effects on attention, memory, and learning follow from daily or near-daily use generally; the CDC passage discusses these effects in the context of developing brains and cannabis ; but: accepted; how1: accepted; how2: accepted; how3: accepted"
  },
  "sources": [
   {
@@ -93,10 +92,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-02",
+     "verified_on": "2026-12-11",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-02"
+      "checked_on": "2026-12-11"
      }
     },
     "volume": "11",
@@ -116,151 +115,144 @@
     "AcknowledgementsNot applicable."
    ],
    "design": {
-    "passage": 1,
+    "passage": 2,
     "where": "Abstract",
-    "quote": "Hence, the objective of the present study was to identify, critically appraise and synthesise research findings on the potential impact of cannabis-based medicines on cognitive functioning.",
-    "text": "A systematic review of the impact of medical cannabis on cognitive functions"
+    "quote": "Studies were included if they provided findings on the impact of cannabis-based medicines in controlled settings on cognitive functioning measured by recognised cognitive tests in human adults.",
+    "text": "A systematic review of the impact of medical cannabis on cognitive functioning in human adults."
    },
    "findings": [
     {
      "passage": 7,
      "where": "Introduction",
-     "quote": "Moreover, the long-term negative effects of CBMs have been questioned, with some studies finding the negative effects reversible after a period of drug abstinence.",
-     "text": "The long-term negative effects of cannabis-based medicines have been questioned, with some studies finding the negative effects reversible after a period of drug abstinence.",
+     "quote": "the long-term negative effects of CBMs have been questioned, with some studies finding the negative effects reversible after a period of drug abstinence.",
+     "text": "Some studies find that negative effects of cannabis-based medicines on cognitive functioning are reversible after a period of drug abstinence.",
      "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 7,
      "where": "Introduction",
-     "quote": "For instance, Feinstein et al. found that in a group of long-term users with multiple sclerosis (> 5 years), a 28-day-period of abstinence resulted in significant improvements in memory, processing speed and executive function.",
-     "text": "In a group of long-term users with multiple sclerosis for more than 5 years, a 28-day period of abstinence resulted in significant improvements in memory, processing speed, and executive function.",
+     "quote": "Feinstein et al. found that in a group of long-term users with multiple sclerosis (> 5 years), a 28-day-period of abstinence resulted in significant improvements in memory, processing speed and executive function.",
+     "text": "In a group of long-term users with multiple sclerosis for more than 5 years, a 28-day period of abstinence resulted in significant improvements in memory, processing speed and executive function.",
      "id": "F2",
      "second_hand": "For instance, Feinstein et al found that in a group of long-term users with multiple sclerosis (> 5 years), a 28-day-period of abstinence resulted in significant improvements in me"
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 6,
+     "where": "Introduction",
+     "quote": "it is not known whether long-term or chronic use of oral cannabis-based medical preparations may still negatively affect cognitive functioning.",
+     "text": "It is not known if long-term or chronic use of oral cannabis-based medical preparations negatively affects cognitive functioning.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "A"
   },
   {
    "read": "full",
    "ref": {
-    "id": "pathak_2024",
+    "id": "rajaei_2025",
     "type": "article-journal",
-    "title": "Assessing effects of cannabis on various neuropathologies: A systematic review",
+    "title": "Considering the effects of cannabinoids and exercise on the brain: A narrative review",
     "author": [
      {
-      "family": "Pathak",
-      "given": "Suhrud"
+      "family": "Rajaei",
+      "given": "Amir Yahya"
      },
      {
-      "family": "Jeyabalan",
-      "given": "Jeyaram Bharathi"
+      "family": "Neary",
+      "given": "J. Patrick"
      },
      {
-      "family": "Liu",
-      "given": "Keyi"
+      "family": "Thompson",
+      "given": "Elizabeth S."
      },
      {
-      "family": "Cook",
-      "given": "Preston"
+      "family": "Singh",
+      "given": "Jyotpal"
      },
      {
-      "family": "Lange",
-      "given": "Bennett"
-     },
-     {
-      "family": "Kim",
-      "given": "Shannon"
-     },
-     {
-      "family": "Nadar",
-      "given": "Rishi"
-     },
-     {
-      "family": "Ward",
-      "given": "Kiersten"
-     },
-     {
-      "family": "Watts Alexander",
-      "given": "Courtney S."
-     },
-     {
-      "family": "Kumar",
-      "given": "Ashwani"
-     },
-     {
-      "family": "Dua",
-      "given": "Kamal"
-     },
-     {
-      "family": "Moore",
-      "given": "Timothy"
-     },
-     {
-      "family": "Govindasamy",
-      "given": "Jeyabalan"
-     },
-     {
-      "family": "Dhanasekaran",
-      "given": "Muralikrishnan"
+      "family": "Mang",
+      "given": "Cameron S."
      }
     ],
-    "container-title": "Journal of Ayurveda and Integrative Medicine",
+    "container-title": "Sports",
     "issued": {
      "date-parts": [
       [
-       2024
+       2025
       ]
      ]
     },
-    "DOI": "10.1016/j.jaim.2024.100911",
+    "DOI": "10.3390/sports13090320",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-02",
+     "verified_on": "2026-12-11",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-02"
+      "checked_on": "2026-12-11"
      }
     },
-    "volume": "15",
-    "issue": "3",
-    "number": "100911",
-    "PMCID": "PMC11282377"
+    "volume": "13",
+    "issue": "9",
+    "number": "320",
+    "PMCID": "PMC12473783"
    },
-   "doi": "10.1016/j.jaim.2024.100911",
-   "pmcid": "PMC11282377",
-   "title": "Assessing effects of Cannabis on various neuropathologies: A systematic review",
-   "year": 2024,
-   "journal": "Journal of Ayurveda and integrative medicine",
+   "doi": "10.3390/sports13090320",
+   "pmcid": "PMC12473783",
+   "title": "Considering the Effects of Cannabinoids and Exercise on the Brain: A Narrative Review",
+   "year": 2025,
+   "journal": "Sports (Basel, Switzerland)",
    "kind": "review",
-   "people": false,
-   "near": 0.826,
+   "people": true,
+   "near": 0.766,
    "money": [
-    "None",
-    "All the authors declare no conflict of interest."
+    "Research projects relevant to the manuscript and overseen by CSM and JPN are funded by a Natural Sciences and Engineering Research Council of Canada (NSERC) Discovery Grant and an NFL and NFL Player Association’s Joint Pain Management Committee, respectively. The University of Regina President’s Publication Fund supported open access publication."
    ],
-   "design": null,
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "This narrative review describes mechanistic overlaps between cannabinoid and exercise effects on brain function.",
+    "text": "A narrative review of research on cannabinoids and exercise effects on brain function"
+   },
    "findings": [
     {
-     "passage": 27,
-     "where": "Results",
-     "quote": "Cannabis showed neuroprotective effects against most neuropathologies and exhibited a negative impact or elevated the risk of a few neuropathologies",
-     "text": "Cannabis showed neuroprotective effects against most neuropathologies and exhibited a negative impact or elevated the risk of a few neuropathologies.",
+     "passage": 28,
+     "where": "7. Promoting Neuroplasticity",
+     "quote": "Most work in this topic area suggests that regular THC dominant cannabis use disrupts positive, adaptive neuroplasticity.",
+     "text": "Most work in this topic area suggests that regular THC dominant cannabis use disrupts positive, adaptive neuroplasticity.",
      "id": "F3",
+     "second_hand": ""
+    },
+    {
+     "passage": 28,
+     "where": "7. Promoting Neuroplasticity",
+     "quote": "For example, the non-specific activation of CB1 receptors by THC may disrupt the physiological, activity-dependent effects of endocannabinoids and globally suppress release of neurotransmitters that typically promote functional connectivity throughout the brain.",
+     "text": "The non-specific activation of CB1 receptors by THC may disrupt the physiological, activity-dependent effects of endocannabinoids and globally suppress the release of neurotransmitters that typically promote functional connectivity throughout the brain.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 37,
+     "where": "9. Conclusions",
+     "quote": "Given the homeostatic effects and finely tuned nature of endocannabinoid system signaling, there is some potential that intake of exogenous cannabinoids (i.e., THC) might be disruptive to these processes.",
+     "text": "Given the homeostatic effects and finely tuned nature of endocannabinoid system signaling, there is some potential that the intake of exogenous cannabinoids such as THC might be disruptive to these processes.",
+     "id": "F5",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 12,
-     "where": "Introduction",
-     "quote": "However, the general effect of Cannabis on various neuropathologies is unknown.",
-     "text": "The general effect of cannabis on various neuropathologies is unknown.",
-     "id": "L1",
+     "passage": 36,
+     "where": "9. Conclusions",
+     "quote": "Although largely unstudied, the endocannabinoid system could plausibly contribute to other known exercise effects on the brain, such as cortical disinhibition and altered expression of neurotrophic growth factors and neurotransmitters.",
+     "text": "The contribution of the endocannabinoid system to other known exercise effects on the brain remains largely unstudied.",
+     "id": "L2",
      "second_hand": ""
     }
    ],
@@ -292,14 +284,14 @@
       [
        2026,
        12,
-       2
+       11
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-02"
+     "verified_on": "2026-12-11"
     }
    },
    "title": "Cannabis and Brain Health",
@@ -318,20 +310,36 @@
     {
      "passage": 3,
      "where": "Short and long-term effects of cannabis use on the brain / What are the long-term effects of cannabis use on the brain?",
+     "quote": "Cannabis's effects on attention, memory, and learning may last a long time or even be permanent,",
+     "text": "Cannabis's effects on attention, memory, and learning may last a long time or even be permanent.",
+     "id": "F6",
+     "second_hand": ""
+    },
+    {
+     "passage": 3,
+     "where": "Short and long-term effects of cannabis use on the brain / What are the long-term effects of cannabis use on the brain?",
      "quote": "Using cannabis before age 18 may affect how the brain builds connections for functions like attention, memory, and learning.",
      "text": "Using cannabis before age 18 may affect how the brain builds connections for functions like attention, memory, and learning.",
-     "id": "F4",
+     "id": "F7",
+     "second_hand": ""
+    },
+    {
+     "passage": 7,
+     "where": "Factors that determine impact",
+     "quote": "Long-term effects of marijuana use on the brain.",
+     "text": "There are long-term effects of marijuana use on the brain.",
+     "id": "F8",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 3,
-     "where": "Short and long-term effects of cannabis use on the brain / What are the long-term effects of cannabis use on the brain?",
-     "quote": "Although scientists are still learning about the effects of cannabis on developing brains, studies suggest that cannabis use by mothers during pregnancy could be linked to problems with attention, memory, problem-solving skills, and behavior in their children.",
-     "text": "Scientists are still learning about the effects of cannabis on developing brains.",
-     "id": "L2",
-     "second_hand": "12 Although scientists are still learning about the effects of cannabis on developing brains, studies suggest that cannabis use by mothers during pregnancy could be linked to probl"
+     "passage": 4,
+     "where": "Factors that determine impact",
+     "quote": "Long-term impacts on the brain may also be caused by something other than cannabis, such as genetics, the home environment, or other unknown factors.",
+     "text": "Long-term impacts on the brain may be caused by factors other than cannabis.",
+     "id": "L3",
+     "second_hand": ""
     }
    ],
    "tag": "C"
@@ -362,14 +370,14 @@
       [
        2026,
        12,
-       2
+       11
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-02"
+     "verified_on": "2026-12-11"
     },
     "publisher": "Government of Canada"
    },
@@ -390,8 +398,8 @@
      "passage": 8,
      "where": "Risks to brain function",
      "quote": "Daily or near daily cannabis use can harm your short and long-term memory, thought patterns, focus and speech.",
-     "text": "Daily or near daily cannabis use can harm memory, thought patterns, focus, and speech.",
-     "id": "F5",
+     "text": "Daily or near daily cannabis use can harm short and long-term memory, thought patterns, focus, and speech.",
+     "id": "F9",
      "second_hand": ""
     },
     {
@@ -399,7 +407,15 @@
      "where": "Risks to brain function",
      "quote": "Reducing or stopping cannabis use can reverse some or all of its effects, and can help improve your long-term mental health and brain function.",
      "text": "Reducing or stopping cannabis use can reverse some or all of its effects on brain function.",
-     "id": "F6",
+     "id": "F10",
+     "second_hand": ""
+    },
+    {
+     "passage": 9,
+     "where": "Lower your risk",
+     "quote": "Cannabis can interfere with brain development until around the age of 25.",
+     "text": "Cannabis can interfere with brain development until around the age of 25.",
+     "id": "F11",
      "second_hand": ""
     }
    ],
@@ -408,8 +424,8 @@
      "passage": 8,
      "where": "Risks to brain function",
      "quote": "Everyone's response to cannabis and their response to reducing or stopping cannabis can differ.",
-     "text": "Responses to cannabis and to reducing or stopping cannabis use can vary between individuals.",
-     "id": "L3",
+     "text": "Individual responses to cannabis and to reducing or stopping cannabis can differ.",
+     "id": "L4",
      "second_hand": ""
     }
    ],
@@ -418,7 +434,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "whether any damage is permanent",
+ "missing": "exact prevalence and dose‑response details",
  "wanted": [
   {
    "doi": "10.1093/brain/awg143",
@@ -475,6 +491,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-02",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -484,226 +508,168 @@
    "kind": "review",
    "at": "10.1186/s13643-022-02073-5",
    "kept": 2,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "Also, it is not known whether long-term or chronic use of oral cannabis-based medical preparations may still negatively affect cognitive functioning.",
-     "why": "no sentence"
-    },
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "These mixed findings may be the results of different explanatory and confounding factors, such as conditions that CBMs are used for, product and dose used, prior experience and length of treatment as ",
-     "why": "no sentence"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Assessing effects of Cannabis on various neuropathologies: A systematic review",
    "read": "full",
    "kind": "review",
    "at": "10.1016/j.jaim.2024.100911",
-   "kept": 1,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "a systematic review of the effects of cannabis on various neuropathologies",
-     "quote": "Assessing effects of Cannabis on various neuropathologies: A systematic review (2024), Journal of Ayurveda and integrative medicine.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Considering the Effects of Cannabinoids and Exercise on the Brain: A Narrative Review",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3390/sports13090320",
+   "kept": 3,
+   "thrown": []
   },
   {
    "title": "Cannabis and Brain Health",
    "read": "page",
    "kind": "official",
    "at": "https://www.cdc.gov/cannabis/health-effects/brain-health.html",
-   "kept": 1,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "Cannabis's effects on attention, memory, and learning may last a long time or even be permanent.",
-     "quote": "Cannabis's effects on attention, memory, and learning may last a long time or even be permanent, but more research is needed to fully understand these effects.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "limit",
-     "text": "More research is needed to fully understand these effects.",
-     "quote": "Cannabis's effects on attention, memory, and learning may last a long time or even be permanent, but more research is needed to fully understand these effects.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
+   "kept": 3,
+   "thrown": []
   },
   {
    "title": "Cannabis and mental health",
    "read": "page",
    "kind": "official",
    "at": "https://www.canada.ca/en/health-canada/services/drugs-medication/cannabis/health-effects/mental-health.html",
-   "kept": 2,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "The effects of cannabis on brain development may not be fully understood for people over 25.",
-     "quote": "Cannabis can interfere with brain development until around the age of 25.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "kept": 3,
+   "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "F5",
-   "F1"
+   "F6",
+   "F9"
   ],
-  "direct": "It can",
+  "direct": "Sometimes",
   "but": [
-   "F6"
+   "L3"
   ],
   "how": [
    [
-    "F5",
-    "F6"
+    "F6",
+    "F7"
    ],
    [
-    "DA",
-    "F1",
-    "F2"
+    "F9",
+    "F11"
+   ],
+   [
+    "DB",
+    "F3",
+    "F4"
    ]
   ],
-  "unanswered": "whether any damage is permanent"
- },
- "dropped": [
-  {
-   "try": 1,
-   "part": "how2",
-   "text": "In long-term users with multiple sclerosis, a 28-day period of abstinence improved memory, processing speed, and executive function.",
-   "rests_on": [
-    {
-     "label": "F2",
-     "ref": "wieghorst_2022",
-     "where": "Introduction",
-     "quote": "For instance, Feinstein et al. found that in a group of long-term users with multiple sclerosis (> 5 years), a 28-day-period of abstinence resulted in significant improvements in memory, processing speed and executive function.",
-     "sha": "45d6fe9457be613f"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: words that are not person-first (“users”)"
-  },
-  {
-   "try": 3,
-   "part": "how3",
-   "text": "A systematic review studied the impact of medical cannabis on cognitive functions in people who use it.",
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "wieghorst_2022",
-     "where": "Abstract",
-     "quote": "Hence, the objective of the present study was to identify, critically appraise and synthesise research findings on the potential impact of cannabis-based medicines on cognitive functioning.",
-     "sha": "18767be5c7161e6d"
-    },
-    {
-     "label": "F1",
-     "ref": "wieghorst_2022",
-     "where": "Introduction",
-     "quote": "Moreover, the long-term negative effects of CBMs have been questioned, with some studies finding the negative effects reversible after a period of drug abstinence.",
-     "sha": "45d6fe9457be613f"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it says what a source did or looked at, not what it found: state the result itself, with who was studied and how it was measured where the items say it"
-  },
-  {
-   "try": 3,
-   "part": "how1",
-   "text": "Daily or near daily cannabis use harms memory, thought patterns, focus, and speech.",
-   "rests_on": [
-    {
-     "label": "F5",
-     "ref": "healthcanada_mental-health",
-     "where": "Risks to brain function",
-     "quote": "Daily or near daily cannabis use can harm your short and long-term memory, thought patterns, focus and speech.",
-     "sha": "e2d48e87af43f664"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The passage says daily or near-daily use can harm these functions, not that it invariably does."
-  }
- ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.9674,
-   "but": 0.9271,
-   "how1": 0.9773,
-   "how2": 0.9458
-  },
-  "scores_quotes_alone": {
-   "short": 0.8494,
-   "but": 0.6787,
-   "how1": 0.8388,
-   "how2": 0.636
-  }
+  "unanswered": "exact prevalence and dose‑response details"
  },
  "tries": [
   {
    "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "It can harm memory, thought patterns, focus, and speech, but some effects may be reversible after stopping use.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "healthcanada_mental-health",
-       "where": "Risks to brain function",
-       "quote": "Daily or near daily cannabis use can harm your short and long-term memory, thought patterns, focus and speech.",
-       "sha": "e2d48e87af43f664"
-      },
-      {
-       "label": "F1",
-       "ref": "wieghorst_2022",
-       "where": "Introduction",
-       "quote": "Moreover, the long-term negative effects of CBMs have been questioned, with some studies finding the negative effects reversible after a period of drug abstinence.",
-       "sha": "45d6fe9457be613f"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says daily or near-daily use can harm these functions; the sentence leaves out that use-frequency qualifier. The passage supports that reducing or stopping use can reverse some or all effects."
-    },
-    {
-     "part": "but",
-     "text": "Reversing effects may depend on reducing or stopping use.",
+     "text": "Sometimes. Official health pages say cannabis's effects on attention, memory, and learning may last a long time or even be permanent. They do not say it always causes lasting damage.",
      "rests_on": [
       {
        "label": "F6",
-       "ref": "healthcanada_mental-health",
-       "where": "Risks to brain function",
-       "quote": "Reducing or stopping cannabis use can reverse some or all of its effects, and can help improve your long-term mental health and brain function.",
-       "sha": "e2d48e87af43f664"
+       "ref": "cdc_brain-health",
+       "where": "Short and long-term effects of cannabis use on the brain / What are the long-term effects of cannabis use on the brain?",
+       "quote": "Cannabis's effects on attention, memory, and learning may last a long time or even be permanent,",
+       "sha": "91dcd847a64e8e36"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it copies 17 words of its source in a row (“cannabis s effects on attention memory and learning …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+    },
+    {
+     "part": "but",
+     "text": "Long-term effects on the brain may come from other things too, such as genetics, the home environment, or other unknown factors, not only cannabis.",
+     "rests_on": [
+      {
+       "label": "L3",
+       "ref": "cdc_brain-health",
+       "where": "Factors that determine impact",
+       "quote": "Long-term impacts on the brain may also be caused by something other than cannabis, such as genetics, the home environment, or other unknown factors.",
+       "sha": "77641adf441b5774"
       }
      ],
      "ok": true
     },
     {
      "part": "how1",
-     "text": "Daily or near daily cannabis use harmed memory, thought patterns, focus, and speech.",
+     "text": "Using cannabis before age 18 may affect how the brain builds connections for functions like attention, memory, and learning.",
      "rests_on": [
       {
-       "label": "F5",
+       "label": "F7",
+       "ref": "cdc_brain-health",
+       "where": "Short and long-term effects of cannabis use on the brain / What are the long-term effects of cannabis use on the brain?",
+       "quote": "Using cannabis before age 18 may affect how the brain builds connections for functions like attention, memory, and learning.",
+       "sha": "91dcd847a64e8e36"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it copies 19 words of its source in a row (“using cannabis before age 18 may affect how …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+    },
+    {
+     "part": "how2",
+     "text": "Daily or near daily cannabis use can harm short and long-term memory, thought patterns, focus, and speech. Cannabis can interfere with brain development until around the age of 25.",
+     "rests_on": [
+      {
+       "label": "F9",
        "ref": "healthcanada_mental-health",
        "where": "Risks to brain function",
        "quote": "Daily or near daily cannabis use can harm your short and long-term memory, thought patterns, focus and speech.",
        "sha": "e2d48e87af43f664"
+      },
+      {
+       "label": "F11",
+       "ref": "healthcanada_mental-health",
+       "where": "Lower your risk",
+       "quote": "Cannabis can interfere with brain development until around the age of 25.",
+       "sha": "97149117cfd67a4d"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Most studies on this topic suggest that regular use of cannabis high in THC disrupts positive, adaptive changes in the brain's connections. THC may disrupt natural signalling through CB1 receptors (docking points on brain cells) and reduce the release of chemical messengers that help brain regions work together.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "rajaei_2025",
+       "where": "Abstract",
+       "quote": "This narrative review describes mechanistic overlaps between cannabinoid and exercise effects on brain function.",
+       "sha": "a782965941fa2fc6"
+      },
+      {
+       "label": "F3",
+       "ref": "rajaei_2025",
+       "where": "7. Promoting Neuroplasticity",
+       "quote": "Most work in this topic area suggests that regular THC dominant cannabis use disrupts positive, adaptive neuroplasticity.",
+       "sha": "495463c529a63541"
+      },
+      {
+       "label": "F4",
+       "ref": "rajaei_2025",
+       "where": "7. Promoting Neuroplasticity",
+       "quote": "For example, the non-specific activation of CB1 receptors by THC may disrupt the physiological, activity-dependent effects of endocannabinoids and globally suppress release of neurotransmitters that typically promote functional connectivity throughout the brain.",
+       "sha": "495463c529a63541"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passage says daily or near-daily use can harm these functions, not that it did harm them."
+     "by": "a rule",
+     "said": "a rule: too long (48 words)"
     }
    ]
   },
@@ -713,86 +679,98 @@
    "parts": [
     {
      "part": "short",
-     "text": "It can harm memory, thought patterns, focus, and speech, but some effects may be reversible after stopping use.",
+     "text": "Sometimes. Cannabis can have effects on attention, memory, and learning that may last a long time or even be permanent. Heavy daily use can harm short and long-term memory, focus, and speech.",
      "rests_on": [
       {
-       "label": "F5",
+       "label": "F6",
+       "ref": "cdc_brain-health",
+       "where": "Short and long-term effects of cannabis use on the brain / What are the long-term effects of cannabis use on the brain?",
+       "quote": "Cannabis's effects on attention, memory, and learning may last a long time or even be permanent,",
+       "sha": "91dcd847a64e8e36"
+      },
+      {
+       "label": "F9",
        "ref": "healthcanada_mental-health",
        "where": "Risks to brain function",
        "quote": "Daily or near daily cannabis use can harm your short and long-term memory, thought patterns, focus and speech.",
        "sha": "e2d48e87af43f664"
-      },
-      {
-       "label": "F1",
-       "ref": "wieghorst_2022",
-       "where": "Introduction",
-       "quote": "Moreover, the long-term negative effects of CBMs have been questioned, with some studies finding the negative effects reversible after a period of drug abstinence.",
-       "sha": "45d6fe9457be613f"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it says “Heavy”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
     },
     {
      "part": "but",
-     "text": "Reversing effects may depend on reducing or stopping use.",
+     "text": "Other things, such as genetics, the home environment, or other unknown factors, may also cause long-term changes in the brain, not only cannabis.",
      "rests_on": [
       {
-       "label": "F6",
-       "ref": "healthcanada_mental-health",
-       "where": "Risks to brain function",
-       "quote": "Reducing or stopping cannabis use can reverse some or all of its effects, and can help improve your long-term mental health and brain function.",
-       "sha": "e2d48e87af43f664"
+       "label": "L3",
+       "ref": "cdc_brain-health",
+       "where": "Factors that determine impact",
+       "quote": "Long-term impacts on the brain may also be caused by something other than cannabis, such as genetics, the home environment, or other unknown factors.",
+       "sha": "77641adf441b5774"
       }
      ],
      "ok": true
     },
     {
      "part": "how1",
-     "text": "Daily or near daily cannabis use can harm memory, thought patterns, focus, and speech.",
+     "text": "Using cannabis before age 18 may affect how the brain forms links needed for attention, memory, and learning.",
      "rests_on": [
       {
-       "label": "F5",
-       "ref": "healthcanada_mental-health",
-       "where": "Risks to brain function",
-       "quote": "Daily or near daily cannabis use can harm your short and long-term memory, thought patterns, focus and speech.",
-       "sha": "e2d48e87af43f664"
+       "label": "F7",
+       "ref": "cdc_brain-health",
+       "where": "Short and long-term effects of cannabis use on the brain / What are the long-term effects of cannabis use on the brain?",
+       "quote": "Using cannabis before age 18 may affect how the brain builds connections for functions like attention, memory, and learning.",
+       "sha": "91dcd847a64e8e36"
       }
      ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it repeats 8 words of the short answer (“can harm memory thought patterns focus and speech”): each line of How adds something the short answer does not already say"
+     "ok": true
     },
     {
      "part": "how2",
-     "text": "In a group of long-term users with multiple sclerosis, a 28-day period of abstinence resulted in significant improvements in memory, processing speed, and executive function.",
+     "text": "Cannabis can interfere with brain development until about age 25.",
      "rests_on": [
       {
-       "label": "F2",
-       "ref": "wieghorst_2022",
-       "where": "Introduction",
-       "quote": "For instance, Feinstein et al. found that in a group of long-term users with multiple sclerosis (> 5 years), a 28-day-period of abstinence resulted in significant improvements in memory, processing speed and executive function.",
-       "sha": "45d6fe9457be613f"
+       "label": "F11",
+       "ref": "healthcanada_mental-health",
+       "where": "Lower your risk",
+       "quote": "Cannabis can interfere with brain development until around the age of 25.",
+       "sha": "97149117cfd67a4d"
       }
      ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“users”); it copies 17 words of its source in a row (“a 28 day period of abstinence resulted in …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+     "ok": true
     },
     {
      "part": "how3",
-     "text": "A systematic review examined the impact of medical cannabis on cognitive functions.",
+     "text": "Most work in this area suggests that regular use of THC-heavy cannabis disrupts healthy brain changes that adapt to experience. THC can overactivate a receptor on brain cells called CB1, which may block the brain's own cannabis-like chemicals and reduce signals that link brain regions together.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "wieghorst_2022",
+       "label": "DB",
+       "ref": "rajaei_2025",
        "where": "Abstract",
-       "quote": "Hence, the objective of the present study was to identify, critically appraise and synthesise research findings on the potential impact of cannabis-based medicines on cognitive functioning.",
-       "sha": "18767be5c7161e6d"
+       "quote": "This narrative review describes mechanistic overlaps between cannabinoid and exercise effects on brain function.",
+       "sha": "a782965941fa2fc6"
+      },
+      {
+       "label": "F3",
+       "ref": "rajaei_2025",
+       "where": "7. Promoting Neuroplasticity",
+       "quote": "Most work in this topic area suggests that regular THC dominant cannabis use disrupts positive, adaptive neuroplasticity.",
+       "sha": "495463c529a63541"
+      },
+      {
+       "label": "F4",
+       "ref": "rajaei_2025",
+       "where": "7. Promoting Neuroplasticity",
+       "quote": "For example, the non-specific activation of CB1 receptors by THC may disrupt the physiological, activity-dependent effects of endocannabinoids and globally suppress release of neurotransmitters that typically promote functional connectivity throughout the brain.",
+       "sha": "495463c529a63541"
       }
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: it says what a source did or looked at, not what it found: state the result itself, with who was studied and how it was measured where the items say it; it rests only on what kind of source that is (DA): a line of How, like the short answer, gives what a source FOUND, so it rests on a findin"
+     "said": "a rule: too long (46 words)"
     }
    ]
   },
@@ -802,67 +780,107 @@
    "parts": [
     {
      "part": "short",
-     "text": "It can harm memory, thought patterns, focus, and speech, but some negative effects may be reversible after stopping use.",
+     "text": "Sometimes. Daily or near daily cannabis use can harm short and long-term memory, thought patterns, focus and speech. Its effects on attention, memory and learning may last a long time or even be permanent.",
      "rests_on": [
       {
-       "label": "F5",
+       "label": "F6",
+       "ref": "cdc_brain-health",
+       "where": "Short and long-term effects of cannabis use on the brain / What are the long-term effects of cannabis use on the brain?",
+       "quote": "Cannabis's effects on attention, memory, and learning may last a long time or even be permanent,",
+       "sha": "91dcd847a64e8e36"
+      },
+      {
+       "label": "F9",
        "ref": "healthcanada_mental-health",
        "where": "Risks to brain function",
        "quote": "Daily or near daily cannabis use can harm your short and long-term memory, thought patterns, focus and speech.",
        "sha": "e2d48e87af43f664"
-      },
-      {
-       "label": "F1",
-       "ref": "wieghorst_2022",
-       "where": "Introduction",
-       "quote": "Moreover, the long-term negative effects of CBMs have been questioned, with some studies finding the negative effects reversible after a period of drug abstinence.",
-       "sha": "45d6fe9457be613f"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage specifies that daily or near-daily cannabis use can harm those functions; the sentence omits that limitation. The review’s reversibility finding is about medical cannabis-based medicines and a period of abstinence."
+     "said": "The passages do not establish that long-lasting or permanent effects on attention, memory, and learning follow from daily or near-daily use generally; the CDC passage discusses these effects in the context of developing brains and cannabis "
     },
     {
      "part": "but",
-     "text": "Reducing or stopping use can reverse some or all of its effects on brain function.",
+     "text": "Long-term brain effects may also come from something other than cannabis, such as genetics, home life, or other unknown factors.",
      "rests_on": [
       {
-       "label": "F6",
-       "ref": "healthcanada_mental-health",
-       "where": "Risks to brain function",
-       "quote": "Reducing or stopping cannabis use can reverse some or all of its effects, and can help improve your long-term mental health and brain function.",
-       "sha": "e2d48e87af43f664"
+       "label": "L3",
+       "ref": "cdc_brain-health",
+       "where": "Factors that determine impact",
+       "quote": "Long-term impacts on the brain may also be caused by something other than cannabis, such as genetics, the home environment, or other unknown factors.",
+       "sha": "77641adf441b5774"
       }
      ],
      "ok": true
     },
     {
      "part": "how1",
-     "text": "Daily or near daily cannabis use harms memory, thought patterns, focus, and speech.",
+     "text": "Using cannabis before age 18 may affect how the brain builds connections for attention, memory and learning, and those effects may last a long time.",
      "rests_on": [
       {
-       "label": "F5",
+       "label": "F6",
+       "ref": "cdc_brain-health",
+       "where": "Short and long-term effects of cannabis use on the brain / What are the long-term effects of cannabis use on the brain?",
+       "quote": "Cannabis's effects on attention, memory, and learning may last a long time or even be permanent,",
+       "sha": "91dcd847a64e8e36"
+      },
+      {
+       "label": "F7",
+       "ref": "cdc_brain-health",
+       "where": "Short and long-term effects of cannabis use on the brain / What are the long-term effects of cannabis use on the brain?",
+       "quote": "Using cannabis before age 18 may affect how the brain builds connections for functions like attention, memory, and learning.",
+       "sha": "91dcd847a64e8e36"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Cannabis can interfere with brain development until around age 25.",
+     "rests_on": [
+      {
+       "label": "F9",
        "ref": "healthcanada_mental-health",
        "where": "Risks to brain function",
        "quote": "Daily or near daily cannabis use can harm your short and long-term memory, thought patterns, focus and speech.",
        "sha": "e2d48e87af43f664"
+      },
+      {
+       "label": "F11",
+       "ref": "healthcanada_mental-health",
+       "where": "Lower your risk",
+       "quote": "Cannabis can interfere with brain development until around the age of 25.",
+       "sha": "97149117cfd67a4d"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says daily or near-daily use can harm these functions, not that it invariably does."
+     "ok": true
     },
     {
-     "part": "how2",
-     "text": "In people with multiple sclerosis who used cannabis for over 5 years, a month without it improved memory, processing speed, and executive function.",
+     "part": "how3",
+     "text": "Most work in this area suggests regular THC-dominant cannabis use disrupts adaptive brain plasticity, the brain's ability to rewire itself. THC may also weaken chemical messengers linking brain regions.",
      "rests_on": [
       {
-       "label": "F2",
-       "ref": "wieghorst_2022",
-       "where": "Introduction",
-       "quote": "For instance, Feinstein et al. found that in a group of long-term users with multiple sclerosis (> 5 years), a 28-day-period of abstinence resulted in significant improvements in memory, processing speed and executive function.",
-       "sha": "45d6fe9457be613f"
+       "label": "DB",
+       "ref": "rajaei_2025",
+       "where": "Abstract",
+       "quote": "This narrative review describes mechanistic overlaps between cannabinoid and exercise effects on brain function.",
+       "sha": "a782965941fa2fc6"
+      },
+      {
+       "label": "F3",
+       "ref": "rajaei_2025",
+       "where": "7. Promoting Neuroplasticity",
+       "quote": "Most work in this topic area suggests that regular THC dominant cannabis use disrupts positive, adaptive neuroplasticity.",
+       "sha": "495463c529a63541"
+      },
+      {
+       "label": "F4",
+       "ref": "rajaei_2025",
+       "where": "7. Promoting Neuroplasticity",
+       "quote": "For example, the non-specific activation of CB1 receptors by THC may disrupt the physiological, activity-dependent effects of endocannabinoids and globally suppress release of neurotransmitters that typically promote functional connectivity throughout the brain.",
+       "sha": "495463c529a63541"
       }
      ],
      "ok": true
@@ -870,6 +888,25 @@
    ]
   }
  ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.7393,
+   "but": 0.9416,
+   "how1": 0.9403,
+   "how2": 0.9875,
+   "how3": 0.2119
+  },
+  "scores_quotes_alone": {
+   "short": 0.5531,
+   "but": 0.7813,
+   "how1": 0.606,
+   "how2": 0.9271,
+   "how3": 0.2569
+  }
+ },
  "place": {
   "home": "cannabis",
   "also": [],
