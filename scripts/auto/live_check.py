@@ -161,7 +161,7 @@ def lines(opener=urllib.request.urlopen, base=BASE, emit=None):
     out, yes = Out(emit), lambda d, k: "yes" if d.get(k) is True else "no"
     try:
         d = ask(opener, base, "/api/ask?run=1")
-        out.append(f"server: takes questions {yes(d, 'ok')}; looks research up {yes(d, 'find')}; takes questions the page sends by itself {yes(d, 'auto')}; writes a short answer at once {yes(d, 'quick')}"
+        out.append(f"server: takes questions {yes(d, 'ok')}; looks research up {yes(d, 'find')}; takes questions the page sends by itself {yes(d, 'auto')}; has its own PubMed key {yes(d, 'pmkey')}; writes a short answer at once {yes(d, 'quick')}"
                    + ("" if d.get("quick") is True else " (no key of its own on the server: docs/AUTOMATION.md, decision 50)"))
     except Exception as e:
         out.append("server: /api/ask did not answer (" + type(e).__name__ + ")"); return out
@@ -212,7 +212,7 @@ def selftest():
         if body.get("names") == ["mdma"]: return R({"ok": True, "more": 1, "ms": [None, 210, 480], "again": 2, "won": [None, 0, 1], "own": [None, 210, 130], "kept": 0, "papers": [{"t": "A trial", "kind": "Trial", "y": "2021", "q": "\u2026MDMA-assisted therapy is highly efficacious\u2026"}]})
         return R({"ok": True, "ms": [300, 200, 250], "again": 0, "won": [0, 0, 0], "own": [300, 200, 250], "kept": 0, "papers": [{"t": "A Chewable Cure", "kind": "Review", "y": "2021", "q": "\u2026the plant reduced anxiety", "an": 1}, {"t": "Another", "kind": "Study", "y": "2019"}]})
     L = lines(opener, "https://x.test")
-    assert L[0] == "server: takes questions yes; looks research up yes; takes questions the page sends by itself yes; writes a short answer at once no (no key of its own on the server: docs/AUTOMATION.md, decision 50)", L[0]
+    assert L[0] == "server: takes questions yes; looks research up yes; takes questions the page sends by itself yes; has its own PubMed key no; writes a short answer at once no (no key of its own on the server: docs/AUTOMATION.md, decision 50)", L[0]
     assert L[1].startswith("server: research on kanna and anxiety: 2 papers in 0.0 s; searches 0.3 s, 0.2 s, 0.2 s; 1 with words of their own"), L[1]
     assert L[2] == "server: paper 1: A Chewable Cure (Review, 2021) | its own words: \u2026the plant reduced anxiety (in animals or cells)" and L[3] == "server: paper 2: Another (Study, 2019) | no words", L
     assert L[5] == "server: MDMA and PTSD: 1 papers in 0.0 s; searches not back, 0.2 s, 0.5 s by its second asking in 0.1 s; 2 asked again; given without the most cited, more to come; 1 with words: \u201C\u2026MDMA-assisted therapy is highly efficacious\u2026\u201D", L[5]

@@ -1676,7 +1676,7 @@ export default {
     const store = env.QUESTIONS;
     if (at === "/api/want") return want(request, url, store);
     if (request.method === "GET") {   // what this server can do. 200 either way: a missing store is a state, not an error in the reader's console
-      const can = { ok: !!store, find: true, auto: !!store, quick: !!String((env && env.OPENROUTER_API_KEY) || "").trim(), own: !!(OWN.on || (env && env.OWN === "1")), live: true, start: !!String((env && env.GH_RUN_TOKEN) || "").trim() };   // (2.23) live: GET /api/asked says what the system is doing for a sent question   // (2.21.3) start: is the key there that starts the work when a question arrives (never the key itself)
+      const can = { ok: !!store, find: true, auto: !!store, quick: !!String((env && env.OPENROUTER_API_KEY) || "").trim(), own: !!(OWN.on || (env && env.OWN === "1")), live: true, start: !!String((env && env.GH_RUN_TOKEN) || "").trim(), pmkey: !!String((env && env.NCBI_API_KEY) || "").trim() };   // (2.38.2) pmkey: is his NCBI key there, for PubMed at ten calls a second (never the key itself)   // (2.23) live: GET /api/asked says what the system is doing for a sent question   // (2.21.3) start: is the key there that starts the work when a question arrives (never the key itself)
       if (store && url.searchParams.get("run") === "1") { try { const s = await store.get(RUN_LAST, "json"); if (s && s.what) can.started = { what: String(s.what).slice(0, 40), since: String(s.since || "").slice(0, 24) }; } catch (e) { /* no note */ } }   // asked for by the publishing's check only: a page's own look reads nothing from the store
       return json(can);
     }
