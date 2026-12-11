@@ -21,3 +21,6 @@ Disagreements:
 None: all three were used.
 
 Slim cards written: sc_nagele_2015, sc_myles_2025 (nitrous-oxide), sc_lyons_2018 (psilocybin). No automatic filter stopped any step.
+
+## Fix pass after checker 1161 (2026-12-11)
+All 12 corrections followed through statement, plain, grade notes and lines. New anchors for details outside the checker's packets: cl_n2o_depression_trials [18]–[22] (author lists of both papers; Myles procedures and sites; Myles discussion with "underpowered" and the 3-point threshold, the comparison labelled an editors' calculation; Myles funding and disclosures) and cl_psi_nature_politics [9]–[10] (preparatory session; no correlation with depression change). Anchor [9] of the nitrous answer: "abusers" and "drug of abuse" reworded person-first, meaning unchanged. "Melbourne" became "Australia"; "word of mouth" dropped. The weak card was replaced with a week-7 card.
