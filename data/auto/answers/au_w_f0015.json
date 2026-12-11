@@ -17,21 +17,21 @@
  "made": {
   "on": "2026-12-11",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
+   "reader": "gemini:gemini-3.1-flash-lite",
    "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "groq:openai/gpt-oss-120b",
+   "checker": "gemini:gemini-3.5-flash-lite",
    "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "also1": "gemini:gemini-3.1-flash-lite",
+   "team": "team Z",
+   "reader_2": "gemini:gemini-3.1-flash-lite",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "also1_else": "gemini:gemma-4-31b-it",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "48808779813",
+  "run": "48811006467",
   "read_by": {
-   "gemini-3.1-flash-lite": 9,
-   "gemma-4-31b-it": 1
+   "gemini-3.1-flash-lite": 3,
+   "gemma-4-31b-it": 2
   },
   "read_seconds": 100,
   "from": {
@@ -40,15 +40,16 @@
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 229
+  "seconds": 267
  },
  "status": "none",
  "why": "no draft passed: the form was wrong: no JSON",
  "gates": {
-  "time": "4 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "1 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
+  "time": "5 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
+  "read": "1 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9224) try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 10086)"
+  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9624) try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 10086)"
  },
  "sources": [
   {
@@ -170,14 +171,6 @@
  "person": null,
  "history": [
   {
-   "on": "2026-11-20",
-   "lane": 19,
-   "status": "none",
-   "why": "no source that can be read gave a finding for this question (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
-   "short": "",
-   "complete": false
-  },
-  {
    "on": "2026-11-22",
    "lane": 19,
    "status": "none",
@@ -216,6 +209,14 @@
    "why": "no source that can be read gave a finding for this question (3 source(s) could not be fetched just now, 3 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-11",
+   "lane": 20,
+   "status": "none",
+   "why": "no draft passed: the form was wrong: no JSON",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -246,14 +247,7 @@
    "kind": "review",
    "at": "10.7759/cureus.87356",
    "kept": 0,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "A review of literature regarding the cardiovascular impacts of lysergic acid diethylamide (LSD).",
-     "quote": "Lysergic acid diethylamide (LSD) and the Heart: Exploring the Potential Impacts of LSD on Cardiovascular Function (2025), Cureus.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Psychedelic Drugs in Mental Disorders: Current Clinical Scope and Deep Learning-Based Advanced Perspectives",
@@ -277,7 +271,8 @@
    "kind": "review",
    "at": "10.3390/ph17111484",
    "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   },
   {
    "title": "A systematic review of the pharmacokinetics of classical serotonergic psychedelic compounds in healthy adult subjects",
@@ -293,48 +288,14 @@
    "kind": "review",
    "at": "10.1002/brb3.71187",
    "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   },
   {
    "title": "Psychedelic Modulation of Excitation/Inhibition Balance: A Dual-Phase Neurodevelopmental Model",
    "read": "full",
    "kind": "review",
    "at": "10.1021/acschemneuro.5c00892",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Psychedelic Therapies for Comorbid Major Depressive Disorder and Chronic Pain: A Review of Putative Mechanisms of Action",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1002/prp2.70238",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
-  },
-  {
-   "title": "The Therapeutic Potential of Psychedelics in Treating Substance Use Disorders: A Review of Clinical Trials",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3390/medicina61020278",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
-  },
-  {
-   "title": "Psychedelic use in Poland: prevalence, correlates and social attitudes",
-   "read": "full",
-   "kind": "other",
-   "at": "10.5114/ppn.2025.153566",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
-  },
-  {
-   "title": "Psychedelic Drugs or Hallucinogens: Exploring Their Medicinal Potential",
-   "read": "full",
-   "kind": "review",
-   "at": "10.7759/cureus.48719",
    "kept": 0,
    "thrown": [],
    "fault": "it was not read: the time this run has for reading was over"
@@ -345,7 +306,8 @@
    "kind": "official",
    "at": "https://adf.org.au/drug-facts/lsd/",
    "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   },
   {
    "title": "LSD",
@@ -353,7 +315,8 @@
    "kind": "official",
    "at": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/lsd.html",
    "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   }
  ],
  "plan": "the planner gave no plan that could be used: the writer chose the items itself",
