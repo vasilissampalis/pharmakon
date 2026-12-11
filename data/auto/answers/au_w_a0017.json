@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_a0017",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_a0017",
  "question": "Is methamphetamine safe when laced with other substances?",
@@ -17,43 +17,43 @@
   "methamphetamine"
  ],
  "made": {
-  "on": "2026-12-06",
+  "on": "2026-12-11",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
+   "reader": "openrouter:openai/gpt-oss-120b",
    "writer": "groq:qwen/qwen3.8-27b",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "gemini:gemma-4-31b-it",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "groq:qwen/qwen3.8-27b",
+   "writer_first": "openrouter:anthropic/claude-haiku-5.5"
   },
-  "run": "47605218408",
+  "run": "48709434435",
   "read_by": {
-   "gemini-3.5-flash-lite": 15,
-   "gpt-oss-20b": 2
+   "gemini-3.5-flash-lite": 9,
+   "gpt-oss-20b": 3,
+   "gemini-3.1-flash-lite": 2
   },
-  "read_seconds": 64,
+  "read_seconds": 150,
   "from": {
    "papers": 0,
    "summaries": 0,
    "official": 2
   },
   "neurons": 0.0,
-  "seconds": 129
+  "seconds": 240
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 1: a second reader did not accept short (The passage says alcohol can increase harm or death, but only lists new synthetic opioids and heroin as dangerous combinations; it does not say they increase that specific risk. The serotonin-syndrome warning is for amphetamines used with d); but (The passage says nothing about hidden additives, sugars, starch, weight, or profits. It concerns mixing methamphetamine with other drugs, not methamphetamine laced with hidden substances.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "read": "4 findings kept from 2 sources (0 papers read in full, 2 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "time": "1 source(s) were not read: the time this run has for reading one question (150 seconds) was over",
+  "read": "5 findings kept from 2 sources (0 papers read in full, 2 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the But “The overdose warning is tied to higher doses and to snorting or injection, so it does not show how taking methamphetamine with other substances changes that risk.”: it is about something else than the short answer (Sentence 2 concerns the FDA warning about overdose risk from higher doses an",
-  "rules": "broken at try 3: but: it repeats 6 words of the short answer (“the risk of harm or death”): the But adds a limit the short answer does not already say; how1: it says “often”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.57, but 0.00, how3 0.98",
-  "check": "not accepted at try 1: a second reader did not accept short (The passage says alcohol can increase harm or death, but only lists new synthetic opioids and heroin as dangerous combinations; it does not say they increase that specific risk. The serotonin-syndrome warning is for amphetamines used with d); but (The passage says nothing about hidden additives, sugars, starch, weight, or profits. It concerns mixing methamphetamine with other drugs, not methamphetamine laced with hidden substances.). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
+  "writer": "try 1: no JSON (how the reply ended: length; reasoned 2649 characters, wrote 0) claude-haiku-5.5 gave no answer in the form asked for: qwen3.8-27b wrote from there.",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how3: it says “often”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.30, but 0.03, how1 0.76, how2 0.86",
+  "check": "short: NOT accepted: The FDA says overdose and death risk increases with higher doses or unapproved methods of administration; it does not say that combining methamphetamine with dose-increasing substances raises that risk. That phrasing also suggests the sourc; but: NOT accepted: The passages do not say that both sources are official safety warnings or that they are not studies measuring how often these harms happen in real life.; how1: accepted; how2: accepted"
  },
  "sources": [
   {
@@ -78,14 +78,14 @@
       [
        2026,
        12,
-       6
+       11
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-06"
+     "verified_on": "2026-12-11"
     }
    },
    "title": "Methamphetamine",
@@ -105,7 +105,7 @@
      "passage": 5,
      "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
      "quote": "Mixing methamphetamine with alcohol can have serious consequences – as the stimulant effects of methamphetamine and the depressant effects of alcohol interact unpredictably, which can increase the risk of harm or even death.",
-     "text": "Mixing methamphetamine with alcohol has serious consequences because their stimulant and depressant effects interact unpredictably, increasing the risk of harm or death.",
+     "text": "Mixing methamphetamine with alcohol can lead to serious consequences because their effects interact unpredictably, increasing the risk of harm or death.",
      "id": "F1",
      "second_hand": ""
     },
@@ -121,7 +121,7 @@
      "passage": 11,
      "where": "Mixing methamphetamine with other drugs / What is methamphetamine cut with?",
      "quote": "It’s not unusual for drugs to have things added to them to increase the weight and the dealer’s profits. They can be cut with other amphetamines (like speed, caffeine, ephedrine, sugars (like glucose), starch powder, laxatives, talcum powder, paracetamol and other drugs with some similar effects.",
-     "text": "Methamphetamine is often cut with other amphetamines like speed, caffeine, and ephedrine, as well as sugars, starch powder, laxatives, talcum powder, paracetamol, and other drugs to increase dealer profits.",
+     "text": "Methamphetamine can be cut with other amphetamines like speed, caffeine, ephedrine, sugars like glucose, starch powder, laxatives, talcum powder, paracetamol, and other drugs with similar effects to increase weight and dealer profits.",
      "id": "F3",
      "second_hand": ""
     }
@@ -155,14 +155,14 @@
       [
        2026,
        12,
-       6
+       11
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-06"
+     "verified_on": "2026-12-11"
     },
     "publisher": "DailyMed",
     "genre": "Drug label"
@@ -183,19 +183,36 @@
     {
      "passage": 14,
      "where": "Warnings and precautions",
-     "quote": "Serotonin syndrome, a potentially life-threatening reaction, may occur when amphetamines are used in combination with other drugs that affect the serotonergic neurotransmitter systems",
-     "text": "A potentially life-threatening reaction called serotonin syndrome may occur when amphetamines are used in combination with other drugs that affect the serotonergic neurotransmitter systems.",
+     "quote": "Serotonin syndrome, a potentially life‑threatening reaction, may occur when amphetamines are used in combination with other drugs that affect the serotonergic neurotransmitter systems such as monoamine oxidase inhibitors (MAOIs), selective serotonin reuptake inhibitors (SSRIs), serotonin norepinephrine reuptake inhibitors (SNRIs), triptans, tricyclic antidepressants, fentanyl, lithium, tramadol, tryptophan, buspirone, and St. John’s Wort [see Drug Interactions (7.1)].",
+     "text": "When methamphetamine is combined with serotonergic drugs such as MAOIs, SSRIs, SNRIs, triptans, tricyclic antidepressants, fentanyl, lithium, tramadol, tryptophan, buspirone, or St. John’s Wort, serotonin syndrome may occur.",
      "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "Boxed warning",
+     "quote": "Misuse and abuse of CNS stimulants, including METHAMPHETAMINE, can result in overdose and death [see Overdosage ( 10 )], and this risk is increased with higher doses or unapproved methods of administration, such as snorting or injection.",
+     "text": "Combining methamphetamine with other substances that increase its dose or using unapproved methods of administration raises the risk of overdose and death.",
+     "id": "F5",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 14,
+     "where": "Warnings and precautions",
+     "quote": "Serotonin syndrome, a potentially life‑threatening reaction, may occur when amphetamines are used in combination with other drugs that affect the serotonergic neurotransmitter systems such as monoamine oxidase inhibitors (MAOIs), selective serotonin reuptake inhibitors (SSRIs), serotonin norepinephrine reuptake inhibitors (SNRIs), triptans, tricyclic antidepressants, fentanyl, lithium, tramadol, tryptophan, buspirone, and St. John’s Wort [see Drug Interactions (7.1)].",
+     "text": "The risk of serotonin syndrome is specifically noted for combinations with serotonergic drugs, not for all possible substances.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "B"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "specific risk levels for each adulterant",
+ "missing": "exact risk magnitude",
  "wanted": [
   {
    "doi": "10.1111/j.1360-0443.2009.02564.x",
@@ -221,14 +238,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-27",
-   "lane": 19,
-   "status": "none",
-   "why": "about dying: written, but it does not meet the stricter bar for such an answer (no further reader read it): no answer yet",
-   "short": "No. FRANK says mixing methamphetamine with alcohol can increase the risk of harm or death. It also names new synthetic opioids and heroin as dangerous combinations.",
-   "complete": true
-  },
   {
    "on": "2026-11-29",
    "lane": 19,
@@ -266,6 +275,14 @@
    "lane": 19,
    "status": "none",
    "why": "no draft passed: not accepted at try 2: a second reader did not accept but (it is about something else than the short answer (Sentence 2 concerns the FDA warning about overdose risk from higher doses and certain administration methods, not the combination risks described in sentence 1.)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
+  },
+  {
+   "on": "2026-12-06",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 1: a second reader did not accept short (The passage says alcohol can increase harm or death, but only lists new synthetic opioids and heroin as dangerous combinations; it does not say they increase that specific risk. The serotonin-syndrome warning is for amphetamines used with d); but (The passage says nothing about hidden additives, sugars, starch, weight, or profits. It concerns mixing methamphetamine with other drugs, not methamphetamine laced with hidden substances.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
    "short": "",
    "complete": false
   }
@@ -316,7 +333,14 @@
    "kind": "review",
    "at": "10.3390/brainsci14040320",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "Review paper on mindfulness for methamphetamine addiction",
+     "quote": "The Effectiveness of Mindfulness in the Treatment of Methamphetamine Addiction Symptoms: Does Neuroplasticity Play a Role? (2024), Brain sciences.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "Current Understanding of Methamphetamine-Associated Metabolic Changes Revealed by the Metabolomics Approach",
@@ -364,14 +388,7 @@
    "kind": "review",
    "at": "10.3389/ftox.2023.1135792",
    "kept": 0,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "Review paper summarizing ophthalmic complications of methamphetamine use",
-     "quote": "Methamphetamine use has become a rampant public health issue that not only causes devastating consequences to the user but also poses a burden to surrounding communities.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Roles of gut and oral microbiota in methamphetamine-induced multi-organ toxicity",
@@ -394,68 +411,69 @@
    "read": "page",
    "kind": "official",
    "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d0905e2c-a02f-ec4f-59a3-6f7ad0acbbf6",
-   "kept": 1,
-   "thrown": []
-  },
-  {
-   "title": "A review of the clinical pharmacology of methamphetamine",
-   "read": "summary",
-   "kind": "review",
-   "at": "10.1111/j.1360-0443.2009.02564.x",
-   "kept": 0,
+   "kept": 2,
    "thrown": [
     {
-     "kind": "text",
-     "text": "A review examining clinical pharmacokinetics, direct effects and adverse clinical outcomes associated with methamphetamine use based on literature identified through a PubMed search as well as books a",
-     "quote": "A review of the clinical pharmacology of methamphetamine (2009), Addiction (Abingdon, England).",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+     "kind": "limit",
+     "text": "The increased risk is associated with CYP2D6 inhibitors, and the effect may vary depending on the specific inhibitor used.",
+     "quote": "The coadministration with cytochrome P450 2D6 (CYP2D6) inhibitors may also increase the risk with increased exposure to methamphetamine.",
+     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   },
   {
-   "title": "Methamphetamine use: a comprehensive review of molecular, preclinical and clinical findings",
+   "title": "",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.1111/j.1360-0443.2009.02564.x",
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
+  },
+  {
+   "title": "",
    "read": "summary",
    "kind": "review",
    "at": "10.1016/j.drugalcdep.2012.11.016",
    "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "its summary could not be fetched (HTTPError)"
   },
   {
-   "title": "Major physical and psychological harms of methamphetamine use",
+   "title": "",
    "read": "summary",
    "kind": "review",
    "at": "10.1080/09595230801923702",
    "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "its summary could not be fetched (HTTPError)"
   }
  ],
  "plan": {
   "short": [
-   "F1",
-   "F2",
-   "F4"
+   "F5",
+   "F1"
   ],
   "direct": "No",
-  "but": [
-   "F2"
-  ],
+  "but": [],
   "how": [
+   [
+    "F5",
+    "F4"
+   ],
    [
     "F1",
     "F2",
     "F3"
-   ],
-   [
-    "F4"
    ]
   ],
-  "unanswered": "specific risk levels for each adulterant"
+  "unanswered": "exact risk magnitude"
  },
  "dropped": [
   {
-   "try": 1,
-   "part": "how1",
-   "text": "Methamphetamine is often cut with other amphetamines, caffeine, sugars, starch, laxatives, talcum powder, and paracetamol to increase dealer profits.",
+   "try": 2,
+   "part": "how3",
+   "text": "Methamphetamine is often cut with substances like caffeine, sugars, or talcum powder to increase weight and dealer profits.",
    "rests_on": [
     {
      "label": "F3",
@@ -469,20 +487,20 @@
    "said": "a rule: it says “often”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so"
   },
   {
-   "try": 1,
-   "part": "how2",
-   "text": "Mixing methamphetamine with alcohol creates unpredictable interactions between stimulant and depressant effects, which can increase the risk of harm or death.",
+   "try": 3,
+   "part": "how3",
+   "text": "Methamphetamine is often cut with substances like caffeine, starch, or paracetamol to increase weight and dealer profits.",
    "rests_on": [
     {
-     "label": "F1",
+     "label": "F3",
      "ref": "frank_methamphetamine",
-     "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
-     "quote": "Mixing methamphetamine with alcohol can have serious consequences – as the stimulant effects of methamphetamine and the depressant effects of alcohol interact unpredictably, which can increase the risk of harm or even death.",
-     "sha": "910aa7002e05b72a"
+     "where": "Mixing methamphetamine with other drugs / What is methamphetamine cut with?",
+     "quote": "It’s not unusual for drugs to have things added to them to increase the weight and the dealer’s profits. They can be cut with other amphetamines (like speed, caffeine, ephedrine, sugars (like glucose), starch powder, laxatives, talcum powder, paracetamol and other drugs with some similar effects.",
+     "sha": "1a4abcba7d92c641"
     }
    ],
    "by": "a rule",
-   "said": "a rule: it repeats 8 words of the short answer (“can increase the risk of harm or death”): each line of How adds something the short answer does not already say"
+   "said": "a rule: it says “often”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so"
   }
  ],
  "panel_gap": [],
@@ -490,178 +508,93 @@
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.5733,
-   "but": 0.0046,
-   "how3": 0.9766
+   "short": 0.2986,
+   "but": 0.0313,
+   "how1": 0.7638,
+   "how2": 0.8578
   },
   "scores_quotes_alone": {
-   "short": 0.2951,
-   "but": 0.0095,
-   "how3": 0.7535
+   "short": 0.2619,
+   "but": 0.0152,
+   "how1": 0.3576,
+   "how2": 0.8152
   }
  },
  "tries": [
   {
-   "try": 1,
+   "try": 2,
    "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "No. Mixing methamphetamine with alcohol, new synthetic opioids, or heroin can increase the risk of harm or death. A life-threatening reaction called serotonin syndrome may also occur.",
+     "text": "No. Combining methamphetamine with other substances raises the risk of overdose and death. Mixing it with alcohol can also lead to serious harm.",
      "rests_on": [
+      {
+       "label": "F5",
+       "ref": "label_methamphetamine-hydrochloride",
+       "where": "Boxed warning",
+       "quote": "Misuse and abuse of CNS stimulants, including METHAMPHETAMINE, can result in overdose and death [see Overdosage ( 10 )], and this risk is increased with higher doses or unapproved methods of administration, such as snorting or injection.",
+       "sha": "f798fdc66a27a4a1"
+      },
       {
        "label": "F1",
        "ref": "frank_methamphetamine",
        "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
        "quote": "Mixing methamphetamine with alcohol can have serious consequences – as the stimulant effects of methamphetamine and the depressant effects of alcohol interact unpredictably, which can increase the risk of harm or even death.",
        "sha": "910aa7002e05b72a"
-      },
-      {
-       "label": "F2",
-       "ref": "frank_methamphetamine",
-       "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
-       "quote": "Dangerous combinations: + New Synthetic opioids; + Heroin",
-       "sha": "910aa7002e05b72a"
-      },
-      {
-       "label": "F4",
-       "ref": "label_methamphetamine-hydrochloride",
-       "where": "Warnings and precautions",
-       "quote": "Serotonin syndrome, a potentially life-threatening reaction, may occur when amphetamines are used in combination with other drugs that affect the serotonergic neurotransmitter systems",
-       "sha": "7dc7b2b59a688173"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage says alcohol can increase harm or death, but only lists new synthetic opioids and heroin as dangerous combinations; it does not say they increase that specific risk. The serotonin-syndrome warning is for amphetamines used with d"
+     "said": "The passages do not establish that combining methamphetamine with all other substances raises the risk of overdose and death. The FDA passage links overdose and death to misuse or abuse, with increased risk at higher doses or unapproved met"
     },
     {
      "part": "but",
-     "text": "The specific risk of hidden additives like sugars or starch is not detailed, only that they are added to increase weight and profits.",
+     "text": "These are official safety warnings, not studies that measured how often these harms happen in real life.",
      "rests_on": [
       {
-       "label": "F2",
-       "ref": "frank_methamphetamine",
-       "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
-       "quote": "Dangerous combinations: + New Synthetic opioids; + Heroin",
-       "sha": "910aa7002e05b72a"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says nothing about hidden additives, sugars, starch, weight, or profits. It concerns mixing methamphetamine with other drugs, not methamphetamine laced with hidden substances."
-    },
-    {
-     "part": "how3",
-     "text": "Serotonin syndrome, a potentially life-threatening reaction, may occur when amphetamines are used with other drugs that affect serotonin systems.",
-     "rests_on": [
-      {
-       "label": "F4",
+       "label": "F5",
        "ref": "label_methamphetamine-hydrochloride",
-       "where": "Warnings and precautions",
-       "quote": "Serotonin syndrome, a potentially life-threatening reaction, may occur when amphetamines are used in combination with other drugs that affect the serotonergic neurotransmitter systems",
-       "sha": "7dc7b2b59a688173"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "No. Mixing methamphetamine with alcohol, new synthetic opioids, or heroin can increase the risk of harm or death. A life-threatening reaction called serotonin syndrome may also occur.",
-     "rests_on": [
+       "where": "Boxed warning",
+       "quote": "Misuse and abuse of CNS stimulants, including METHAMPHETAMINE, can result in overdose and death [see Overdosage ( 10 )], and this risk is increased with higher doses or unapproved methods of administration, such as snorting or injection.",
+       "sha": "f798fdc66a27a4a1"
+      },
       {
        "label": "F1",
        "ref": "frank_methamphetamine",
        "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
        "quote": "Mixing methamphetamine with alcohol can have serious consequences – as the stimulant effects of methamphetamine and the depressant effects of alcohol interact unpredictably, which can increase the risk of harm or even death.",
        "sha": "910aa7002e05b72a"
-      },
-      {
-       "label": "F2",
-       "ref": "frank_methamphetamine",
-       "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
-       "quote": "Dangerous combinations: + New Synthetic opioids; + Heroin",
-       "sha": "910aa7002e05b72a"
-      },
-      {
-       "label": "F4",
-       "ref": "label_methamphetamine-hydrochloride",
-       "where": "Warnings and precautions",
-       "quote": "Serotonin syndrome, a potentially life-threatening reaction, may occur when amphetamines are used in combination with other drugs that affect the serotonergic neurotransmitter systems",
-       "sha": "7dc7b2b59a688173"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "The warning names new synthetic opioids and heroin as dangerous combinations, but does not say how often this happens or who is most at risk.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "frank_methamphetamine",
-       "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
-       "quote": "Dangerous combinations: + New Synthetic opioids; + Heroin",
-       "sha": "910aa7002e05b72a"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says “most at”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
+     "by": "the second reader",
+     "said": "The passages do not establish that both sources are official safety warnings or that they are not studies measuring how often the harms happen in real life."
     },
     {
      "part": "how1",
-     "text": "Mixing methamphetamine with alcohol interacts unpredictably, increasing the risk of harm or death. New synthetic opioids and heroin are also dangerous combinations.",
+     "text": "Combining methamphetamine with drugs that affect serotonin, like certain antidepressants or fentanyl, may cause serotonin syndrome, a potentially life-threatening reaction.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "frank_methamphetamine",
-       "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
-       "quote": "Mixing methamphetamine with alcohol can have serious consequences – as the stimulant effects of methamphetamine and the depressant effects of alcohol interact unpredictably, which can increase the risk of harm or even death.",
-       "sha": "910aa7002e05b72a"
-      },
-      {
-       "label": "F2",
-       "ref": "frank_methamphetamine",
-       "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
-       "quote": "Dangerous combinations: + New Synthetic opioids; + Heroin",
-       "sha": "910aa7002e05b72a"
+       "label": "F4",
+       "ref": "label_methamphetamine-hydrochloride",
+       "where": "Warnings and precautions",
+       "quote": "Serotonin syndrome, a potentially life‑threatening reaction, may occur when amphetamines are used in combination with other drugs that affect the serotonergic neurotransmitter systems such as monoamine oxidase inhibitors (MAOIs), selective serotonin reuptake inhibitors (SSRIs), serotonin norepinephrine reuptake inhibitors (SNRIs), triptans, tricyclic antidepressants, fentanyl, lithium, tramadol, tryptophan, buspirone, and St. John’s Wort [see Drug Interactions (7.1)].",
+       "sha": "7dc7b2b59a688173"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "Methamphetamine is often cut with other amphetamines, caffeine, ephedrine, sugars, starch, laxatives, talcum powder, and paracetamol to increase dealer profits.",
+     "text": "Mixing methamphetamine with alcohol can lead to serious consequences because their effects interact unpredictably, increasing the risk of harm or death.",
      "rests_on": [
       {
-       "label": "F3",
+       "label": "F1",
        "ref": "frank_methamphetamine",
-       "where": "Mixing methamphetamine with other drugs / What is methamphetamine cut with?",
-       "quote": "It’s not unusual for drugs to have things added to them to increase the weight and the dealer’s profits. They can be cut with other amphetamines (like speed, caffeine, ephedrine, sugars (like glucose), starch powder, laxatives, talcum powder, paracetamol and other drugs with some similar effects.",
-       "sha": "1a4abcba7d92c641"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says “often”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so"
-    },
-    {
-     "part": "how3",
-     "text": "Serotonin syndrome, a potentially life-threatening reaction, may occur when amphetamines are used with other drugs that affect serotonin systems.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "label_methamphetamine-hydrochloride",
-       "where": "Warnings and precautions",
-       "quote": "Serotonin syndrome, a potentially life-threatening reaction, may occur when amphetamines are used in combination with other drugs that affect the serotonergic neurotransmitter systems",
-       "sha": "7dc7b2b59a688173"
+       "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
+       "quote": "Mixing methamphetamine with alcohol can have serious consequences – as the stimulant effects of methamphetamine and the depressant effects of alcohol interact unpredictably, which can increase the risk of harm or even death.",
+       "sha": "910aa7002e05b72a"
       }
      ],
      "ok": true
@@ -670,33 +603,42 @@
   },
   {
    "try": 3,
-   "why": "a rule was broken: written again",
+   "why": "the last draft: no answer",
    "parts": [
     {
      "part": "short",
-     "text": "No. Mixing methamphetamine with alcohol or other drugs can raise the risk of harm or death. A life-threatening reaction called serotonin syndrome may also occur.",
+     "text": "No. Combining methamphetamine with other substances that increase its dose raises the risk of overdose and death. Mixing it with alcohol can also lead to serious harm.",
      "rests_on": [
+      {
+       "label": "F5",
+       "ref": "label_methamphetamine-hydrochloride",
+       "where": "Boxed warning",
+       "quote": "Misuse and abuse of CNS stimulants, including METHAMPHETAMINE, can result in overdose and death [see Overdosage ( 10 )], and this risk is increased with higher doses or unapproved methods of administration, such as snorting or injection.",
+       "sha": "f798fdc66a27a4a1"
+      },
       {
        "label": "F1",
        "ref": "frank_methamphetamine",
        "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
        "quote": "Mixing methamphetamine with alcohol can have serious consequences – as the stimulant effects of methamphetamine and the depressant effects of alcohol interact unpredictably, which can increase the risk of harm or even death.",
        "sha": "910aa7002e05b72a"
-      },
-      {
-       "label": "F4",
-       "ref": "label_methamphetamine-hydrochloride",
-       "where": "Warnings and precautions",
-       "quote": "Serotonin syndrome, a potentially life-threatening reaction, may occur when amphetamines are used in combination with other drugs that affect the serotonergic neurotransmitter systems",
-       "sha": "7dc7b2b59a688173"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The FDA says overdose and death risk increases with higher doses or unapproved methods of administration; it does not say that combining methamphetamine with dose-increasing substances raises that risk. That phrasing also suggests the sourc"
     },
     {
      "part": "but",
-     "text": "The risk of harm or death is linked to the unpredictable interaction between stimulant and depressant effects.",
+     "text": "These are official safety warnings, not studies measuring how often these harms happen in real life.",
      "rests_on": [
+      {
+       "label": "F5",
+       "ref": "label_methamphetamine-hydrochloride",
+       "where": "Boxed warning",
+       "quote": "Misuse and abuse of CNS stimulants, including METHAMPHETAMINE, can result in overdose and death [see Overdosage ( 10 )], and this risk is increased with higher doses or unapproved methods of administration, such as snorting or injection.",
+       "sha": "f798fdc66a27a4a1"
+      },
       {
        "label": "F1",
        "ref": "frank_methamphetamine",
@@ -706,49 +648,33 @@
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: it repeats 6 words of the short answer (“the risk of harm or death”): the But adds a limit the short answer does not already say"
+     "by": "the second reader",
+     "said": "The passages do not say that both sources are official safety warnings or that they are not studies measuring how often these harms happen in real life."
     },
     {
      "part": "how1",
-     "text": "Methamphetamine is often cut with other amphetamines, caffeine, sugars, starch, laxatives, talcum powder, and paracetamol to increase dealer profits.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "frank_methamphetamine",
-       "where": "Mixing methamphetamine with other drugs / What is methamphetamine cut with?",
-       "quote": "It’s not unusual for drugs to have things added to them to increase the weight and the dealer’s profits. They can be cut with other amphetamines (like speed, caffeine, ephedrine, sugars (like glucose), starch powder, laxatives, talcum powder, paracetamol and other drugs with some similar effects.",
-       "sha": "1a4abcba7d92c641"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says “often”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so"
-    },
-    {
-     "part": "how2",
-     "text": "New synthetic opioids and heroin are named as dangerous combinations with methamphetamine.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "frank_methamphetamine",
-       "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
-       "quote": "Dangerous combinations: + New Synthetic opioids; + Heroin",
-       "sha": "910aa7002e05b72a"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "Serotonin syndrome, a potentially life-threatening reaction, may occur when amphetamines are used with other drugs that affect serotonin systems.",
+     "text": "Combining methamphetamine with drugs that affect serotonin, like SSRIs or fentanyl, may cause serotonin syndrome, a potentially life-threatening reaction.",
      "rests_on": [
       {
        "label": "F4",
        "ref": "label_methamphetamine-hydrochloride",
        "where": "Warnings and precautions",
-       "quote": "Serotonin syndrome, a potentially life-threatening reaction, may occur when amphetamines are used in combination with other drugs that affect the serotonergic neurotransmitter systems",
+       "quote": "Serotonin syndrome, a potentially life‑threatening reaction, may occur when amphetamines are used in combination with other drugs that affect the serotonergic neurotransmitter systems such as monoamine oxidase inhibitors (MAOIs), selective serotonin reuptake inhibitors (SSRIs), serotonin norepinephrine reuptake inhibitors (SNRIs), triptans, tricyclic antidepressants, fentanyl, lithium, tramadol, tryptophan, buspirone, and St. John’s Wort [see Drug Interactions (7.1)].",
        "sha": "7dc7b2b59a688173"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Mixing methamphetamine with alcohol can lead to serious consequences because their effects interact unpredictably, increasing the risk of harm or death.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "frank_methamphetamine",
+       "where": "Mixing methamphetamine with other drugs / Is it dangerous to mix with other drugs?",
+       "quote": "Mixing methamphetamine with alcohol can have serious consequences – as the stimulant effects of methamphetamine and the depressant effects of alcohol interact unpredictably, which can increase the risk of harm or even death.",
+       "sha": "910aa7002e05b72a"
       }
      ],
      "ok": true
