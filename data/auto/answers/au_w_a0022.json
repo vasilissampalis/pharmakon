@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_a0022",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_a0022",
  "question": "How can ibogaine-related heart attack risk be reduced?",
@@ -15,41 +15,42 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-03",
+  "on": "2026-12-11",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "reader": "openrouter:openai/gpt-oss-120b",
+   "writer": "groq:qwen/qwen3.8-27b",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "groq:openai/gpt-oss-120b",
-   "team": "team B",
-   "reader_2": "groq:openai/gpt-oss-20b",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "gemini:gemma-4-31b-it",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "groq:qwen/qwen3.8-27b",
+   "writer_first": "openrouter:anthropic/claude-haiku-5.5"
   },
-  "run": "47004564557",
+  "run": "48707474746",
   "read_by": {
-   "gemini-3.5-flash-lite": 1,
-   "llama-4-scout-17b-16e-instruct": 1
+   "gpt-oss-20b": 1,
+   "gemini-3.1-flash-lite": 1,
+   "gemini-3.5-flash-lite": 1
   },
-  "read_seconds": 34,
+  "read_seconds": 9,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
-  "neurons": 520.4,
-  "seconds": 61
+  "neurons": 80.8,
+  "seconds": 59
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The passage gives a 2015 review’s recommendation, but the sentence presents it as an unqualified instruction. It also does not establish that these steps reduce heart-attack risk; it discusses risk factors for drug-induced dangerous arrhyth); but (The passage says accurate clinical, intervention, and outcome assessments were impossible. Omitting those limits makes the sentence claim that assessments in general were impossible.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "no draft passed: not accepted at try 1: a second reader did not accept but (It presents the recommendation as advice in its own voice rather than attributing it to the 2015 review, as the editor requires.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gemini-3.5-flash-lite read from there",
   "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Two reviews recommend screening patients for heart risk factors first, and close medical monitoring during ibogaine use, to minimise the risk of a dangerous irregular heartbeat.”: The 2016 review recommends screening and close medical monitoring to minimise arrhythmia risk. The 201",
-  "rules": "broken at try 3: how3: a word a 14-year-old would not know (“cardiotoxicity”): say it in everyday words, or explain it in brackets right after it; short: a clinical word where an everyday one exists (“cardiovascular”): say it plainly",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.75, but 0.99, how2 0.90",
-  "check": "not accepted at try 2: a second reader did not accept short (The passage gives a 2015 review’s recommendation, but the sentence presents it as an unqualified instruction. It also does not establish that these steps reduce heart-attack risk; it discusses risk factors for drug-induced dangerous arrhyth); but (The passage says accurate clinical, intervention, and outcome assessments were impossible. Omitting those limits makes the sentence claim that assessments in general were impossible.). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.46, but 0.33, how1 0.94, how2 0.35",
+  "check": "not accepted at try 1: a second reader did not accept but (It presents the recommendation as advice in its own voice rather than attributing it to the 2015 review, as the editor requires.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+  "rules": "broken at try 2: but: it repeats 7 words of the short answer (“under strict observation and continuous heart monitoring”): the But adds a limit the short answer does not already say; how1: it repeats 8 words of the short answer (“under controlled medical supervision with cyp2d6 genotyping and”): each line of How adds something the short answer does not already say; how4: too long (42 words)",
+  "writer": "try 3: no JSON (how the reply ended: length; reasoned 2898 characters, wrote 160) claude-haiku-5.5 gave no answer in the form asked for: qwen3.8-27b wrote from there."
  },
  "sources": [
   {
@@ -82,10 +83,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-03",
+     "verified_on": "2026-12-11",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-03"
+      "checked_on": "2026-12-11"
      }
     },
     "volume": "20",
@@ -104,183 +105,130 @@
    "money": [
     "The authors declare no conflict of interest. The founding sponsors had no role in the design of the study; in the collection, analyses, or interpretation of data; in the writing of the manuscript, and in the decision to publish the results."
    ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "The aim of this review is to recapitulate the current knowledge about ibogaine’s effects on the heart and the cardiovascular system, and to assess the cardiac risks associated with the use of this drug in anti- addiction therapy.",
-    "text": "a review of ibogaine's effects on the heart and cardiovascular system"
-   },
+   "design": null,
    "findings": [
     {
-     "passage": 32,
+     "passage": 33,
      "where": "3. Effects on the Cardiovascular System › 3.2. Clinical Evidence of Cardiotoxicity › 3.2.2. Risk Factors",
-     "quote": "First, application of ibogaine, by trained medical personnel only, should be permitted merely under strict medical observation and continuous electrocardiographic monitoring for an extended time period, which carefully takes noribogaine’s longevity in human plasma into account.",
-     "text": "Application of ibogaine should be done by trained medical personnel only, under strict medical observation and continuous electrocardiographic monitoring for an extended time period that accounts for noribogaine's longevity in human plasma.",
+     "quote": "Secondly, prior to ibogaine application one should carefully consider additional risk factors for drug‑induced TdP arrhythmias in a patient including female gender, a prolonged baseline QT interval, bradycardia, abnormal electrolyte levels, preexisting cardiovascular disease, ion channel (e.g., hERG) mutations, drug‑drug interactions, and genetic variants influencing drug metabolism.",
+     "text": "Before ibogaine use, assess risk factors such as female gender, prolonged baseline QT, bradycardia, abnormal electrolytes, preexisting heart disease, hERG mutations, drug interactions, and genetic variants.",
      "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 33,
      "where": "3. Effects on the Cardiovascular System › 3.2. Clinical Evidence of Cardiotoxicity › 3.2.2. Risk Factors",
-     "quote": "Secondly, prior to ibogaine application one should carefully consider additional risk factors for drug-induced TdP arrhythmias in a patient including female gender, a prolonged baseline QT interval, bradycardia, abnormal electrolyte levels, preexisting cardiovascular disease, ion channel (e.g., hERG) mutations, drug-drug interactions, and genetic variants influencing drug metabolism.",
-     "text": "Prior to ibogaine application, one should carefully consider additional risk factors for drug-induced TdP arrhythmias in a patient, including female gender, a prolonged baseline QT interval, bradycardia, abnormal electrolyte levels, preexisting cardiovascular disease, ion channel mutations, drug-drug interactions, and genetic variants influencing drug metabolism.",
+     "quote": "For anti‑addiction treatment with ibogaine, two among the named risk factors deserve special attention: bradycardia and hypokalemia.",
+     "text": "Bradycardia and hypokalemia are the two risk factors that require special attention when treating patients with ibogaine.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 33,
-     "where": "3. Effects on the Cardiovascular System › 3.2. Clinical Evidence of Cardiotoxicity › 3.2.2. Risk Factors",
-     "quote": "For anti-addiction treatment with ibogaine, two among the named risk factors deserve special attention: bradycardia and hypokalemia. Thus, ibogaine itself induces bradycardia, and hypokalemia is frequent in drug users (see below).",
-     "text": "For anti-addiction treatment with ibogaine, bradycardia and hypokalemia deserve special attention because ibogaine itself induces bradycardia and hypokalemia is frequent in drug users.",
+     "passage": 30,
+     "where": "3. Effects on the Cardiovascular System › 3.2. Clinical Evidence of Cardiotoxicity › 3.2.1. Clinical Reports",
+     "quote": "QT interval prolongation after ibogaine administration typically lasts for more than 24 hours, and has been observed to sometimes persist for longer than a week.",
+     "text": "Ibogaine‑induced QT prolongation can last more than 24 hours and sometimes persist for over a week.",
      "id": "F3",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "A"
-  },
-  {
-   "read": "full",
-   "ref": {
-    "id": "mosca_2023",
-    "type": "article-journal",
-    "title": "Ibogaine/noribogaine in the treatment of substance use disorders: A systematic review of the current literature",
-    "author": [
-     {
-      "family": "Mosca",
-      "given": "Alessio"
-     },
-     {
-      "family": "Chiappini",
-      "given": "Stefania"
-     },
-     {
-      "family": "Miuli",
-      "given": "Andrea"
-     },
-     {
-      "family": "Mancusi",
-      "given": "Gianluca"
-     },
-     {
-      "family": "Santovito",
-      "given": "Maria Chiara"
-     },
-     {
-      "family": "Di Carlo",
-      "given": "Francesco"
-     },
-     {
-      "family": "Pettorruso",
-      "given": "Mauro"
-     },
-     {
-      "family": "Corkery",
-      "given": "John M."
-     },
-     {
-      "family": "Canessa",
-      "given": "Carlos"
-     },
-     {
-      "family": "Martinotti",
-      "given": "Giovanni"
-     },
-     {
-      "family": "Di Giannantonio",
-      "given": "Massimo"
-     }
-    ],
-    "container-title": "Current Neuropharmacology",
-    "issued": {
-     "date-parts": [
-      [
-       2023
-      ]
-     ]
-    },
-    "DOI": "10.2174/1570159x21666221017085612",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-03",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-12-03"
-     }
-    },
-    "volume": "21",
-    "issue": "11",
-    "page": "2178-2194",
-    "PMCID": "PMC10556383"
-   },
-   "doi": "10.2174/1570159x21666221017085612",
-   "pmcid": "PMC10556383",
-   "title": "Ibogaine/Noribogaine in the Treatment of Substance Use Disorders: A Systematic Review of the Current Literature",
-   "year": 2023,
-   "journal": "Current neuropharmacology",
-   "kind": "review",
-   "people": true,
-   "near": 0.805,
-   "money": [
-    "ACKNOWLEDGEMENTSDeclared none."
-   ],
-   "design": null,
-   "findings": [
-    {
-     "passage": 12,
-     "where": "RESULTS › Double-blind Placebo-controlled Study",
-     "quote": "side effects were headache and nausea",
-     "text": "People who took ibogaine experienced headache and nausea as side effects.",
-     "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 16,
-     "where": "RESULTS › Meta-analysis",
-     "quote": "A small significative risk to develop headache after ibogaine treatment was detected",
-     "text": "There was a small significant risk of developing headache after ibogaine treatment.",
-     "id": "F5",
-     "second_hand": ""
-    },
-    {
-     "passage": 19,
-     "where": "CONCLUSION",
-     "quote": "its cardiotoxicity and mortality are of concern",
-     "text": "Ibogaine's cardiotoxicity and mortality are of concern.",
-     "id": "F6",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 20,
-     "where": "LIMITATIONS",
-     "quote": "Many cases analyzed occurred in the home or clandestine settings, making accurate clinical, intervention and outcome assessment impossible",
-     "text": "Many cases were analyzed in home or clandestine settings, making accurate assessments impossible.",
+     "passage": 32,
+     "where": "3. Effects on the Cardiovascular System › 3.2. Clinical Evidence of Cardiotoxicity › 3.2.2. Risk Factors",
+     "quote": "First, application of ibogaine, by trained medical personnel only, should be permitted merely under strict medical observation and continuous electrocardiographic monitoring for an extended time period, which carefully takes noribogaine’s longevity in human plasma into account.",
+     "text": "The recommendation applies only when ibogaine is administered by trained medical personnel under strict observation.",
      "id": "L1",
      "second_hand": ""
     }
    ],
+   "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "brunt_2026",
+    "type": "article-journal",
+    "title": "Rare but relevant: Ibogaine and cardiovascular complications—prolonged QT interval and ventricular arrhythmias",
+    "author": [
+     {
+      "family": "Brunt",
+      "given": "Tibor Markus"
+     }
+    ],
+    "container-title": "Addiction",
+    "issued": {
+     "date-parts": [
+      [
+       2026
+      ]
+     ]
+    },
+    "DOI": "10.1111/add.70319",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-11",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-11"
+     }
+    },
+    "volume": "121",
+    "issue": "6",
+    "page": "1616-1621",
+    "PMCID": "PMC13155281"
+   },
+   "doi": "10.1111/add.70319",
+   "pmcid": "PMC13155281",
+   "title": "Rare but relevant: Ibogaine and cardiovascular complications-prolonged QT interval and ventricular arrhythmias",
+   "year": 2026,
+   "journal": "Addiction (Abingdon, England)",
+   "kind": "review",
+   "people": true,
+   "near": 0.822,
+   "money": [
+    "None."
+   ],
+   "design": null,
+   "findings": [
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Recent efforts to improve safety of ibogaine include different dosing strategies, cardiovascular monitoring and the development of ibogaine analogues, which retain anti‐addictive efficacy while lacking cardiotoxicity in preclinical models.",
+     "text": "Recent efforts to improve the safety of ibogaine include different dosing strategies, cardiovascular monitoring, and the development of ibogaine analogues that lack cardiotoxicity in preclinical models.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Future ibogaine‐assisted treatment should be conducted exclusively under controlled medical supervision, with CYP2D6 genotyping and rigorous monitoring of cardiovascular functioning.",
+     "text": "Future ibogaine-assisted treatment should be conducted exclusively under controlled medical supervision, with CYP2D6 genotyping and rigorous monitoring of cardiovascular functioning.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "A large interindividual variability in CYP2D6 metabolism of ibogaine was shown and might contribute to higher cardiovascular risk in certain individuals.",
+     "text": "A large interindividual variability in CYP2D6 metabolism of ibogaine was shown and might contribute to higher cardiovascular risk in certain individuals.",
+     "id": "F6",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
    "tag": "B"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "specific dosing protocols",
+ "missing": "",
  "wanted": [],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-27",
-   "lane": 19,
-   "status": "none",
-   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The passages do not show that supervision, controlled settings, or heart monitoring reduce the chance of cardiac events; monitoring is described as detecting and managing complications. The analogue passage concerns preclinical models and f); but (The passage says a specific dose reduced tenfold from the studied treatment dose might have no therapeutic effects. The sentence generalizes this to reducing the dose in general.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
-   "short": "",
-   "complete": false
-  },
   {
    "on": "2026-11-27",
    "lane": 19,
@@ -320,6 +268,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-03",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The passage gives a 2015 review’s recommendation, but the sentence presents it as an unqualified instruction. It also does not establish that these steps reduce heart-attack risk; it discusses risk factors for drug-induced dangerous arrhyth); but (The passage says accurate clinical, intervention, and outcome assessments were impossible. Omitting those limits makes the sentence claim that assessments in general were impossible.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -331,16 +287,16 @@
    "kept": 3,
    "thrown": [
     {
-     "kind": "limit",
-     "text": "",
-     "quote": "At the moment it is completely unclear which mechanism or which combination of mechanisms essentially contribute.",
-     "why": "no sentence"
+     "kind": "text",
+     "text": "Review article summarising cardiac effects of ibogaine",
+     "quote": "The aim of this review is to recapitulate the current knowledge about ibogaine’s effects on the heart and the cardiovascular system, and to assess the cardiac risks associated with the use of this dru",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     },
     {
-     "kind": "limit",
-     "text": "",
-     "quote": "Given the complexity of both the alkaloid’s pharmacology and the regulation of physiological heart rate, it is well conceivable that this issue will never be completely resolved.",
-     "why": "no sentence"
+     "kind": "finding",
+     "text": "Ibogaine should be administered only under strict medical observation with continuous ECG monitoring for an extended period that accounts for noribogaine’s long plasma half‑life.",
+     "quote": "First, application of ibogaine, by trained medical personnel only, should be permitted merely under strict medical observation and continuous electrocardiographic monitoring for an extended time perio",
+     "why": "a number of the sentence is not in its quote"
     }
    ]
   },
@@ -349,28 +305,36 @@
    "read": "full",
    "kind": "review",
    "at": "10.2174/1570159x21666221017085612",
+   "kept": 0,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "A systematic review of literature regarding the use of ibogaine and noribogaine for substance use disorders.",
+     "quote": "This review aims to assess the anti-addictive role of ibogaine and evaluate its side effects.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
+  },
+  {
+   "title": "Rare but relevant: Ibogaine and cardiovascular complications-prolonged QT interval and ventricular arrhythmias",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1111/add.70319",
    "kept": 3,
    "thrown": [
     {
      "kind": "text",
-     "text": "A systematic review of the current literature",
-     "quote": "This review aims to assess the anti-addictive role of ibogaine and evaluate its side effects.",
+     "text": "A literature review examining ibogaine and its cardiovascular complications",
+     "quote": "Recent efforts to improve safety of ibogaine include different dosing strategies, cardiovascular monitoring and the development of ibogaine analogues, which retain anti‐addictive efficacy while lackin",
      "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "finding",
-     "text": "People who took ibogaine experienced visual hallucinations without cardiovascular events as side effects.",
-     "quote": "side effects were visual hallucinations without cardiovascular events",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
   }
  ],
  "plan": {
   "short": [
-   "F1",
-   "F2",
-   "F3"
+   "F5",
+   "F1"
   ],
   "direct": "",
   "but": [
@@ -378,298 +342,235 @@
   ],
   "how": [
    [
-    "F1",
-    "F2",
-    "F3"
+    "F5",
+    "F4",
+    "F6"
    ],
    [
-    "F6"
+    "F1",
+    "F2"
    ]
   ],
-  "unanswered": "specific dosing protocols"
+  "unanswered": ""
+ },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.4618,
+   "but": 0.3321,
+   "how1": 0.9401,
+   "how2": 0.348
+  },
+  "scores_quotes_alone": {
+   "short": 0.3487,
+   "but": 0.8256,
+   "how1": 0.0422,
+   "how2": 0.1479
+  }
  },
  "tries": [
   {
    "try": 1,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Ibogaine should be given by trained medical personnel under strict medical observation and continuous electrocardiographic monitoring, considering additional risk factors for a dangerous irregular heartbeat.",
+     "text": "Sources recommend giving ibogaine only under controlled medical supervision, with a gene test for how the body breaks it down (CYP2D6) and close heart monitoring. The risk they name is a dangerous irregular heartbeat.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "koenig_2015",
-       "where": "3. Effects on the Cardiovascular System › 3.2. Clinical Evidence of Cardiotoxicity › 3.2.2. Risk Factors",
-       "quote": "First, application of ibogaine, by trained medical personnel only, should be permitted merely under strict medical observation and continuous electrocardiographic monitoring for an extended time period, which carefully takes noribogaine’s longevity in human plasma into account.",
-       "sha": "36d88339971b361f"
-      },
-      {
-       "label": "F2",
-       "ref": "koenig_2015",
-       "where": "3. Effects on the Cardiovascular System › 3.2. Clinical Evidence of Cardiotoxicity › 3.2.2. Risk Factors",
-       "quote": "Secondly, prior to ibogaine application one should carefully consider additional risk factors for drug-induced TdP arrhythmias in a patient including female gender, a prolonged baseline QT interval, bradycardia, abnormal electrolyte levels, preexisting cardiovascular disease, ion channel (e.g., hERG) mutations, drug-drug interactions, and genetic variants influencing drug metabolism.",
-       "sha": "8322136500c5d142"
+       "label": "F5",
+       "ref": "brunt_2026",
+       "where": "Abstract",
+       "quote": "Future ibogaine‐assisted treatment should be conducted exclusively under controlled medical supervision, with CYP2D6 genotyping and rigorous monitoring of cardiovascular functioning.",
+       "sha": "fe42210921266e8c"
       }
      ],
      "ok": true
     },
     {
      "part": "but",
-     "text": "Many cases were analyzed in home or clandestine settings, making accurate assessments impossible.",
+     "text": "This advice applies only when trained medical staff give ibogaine under strict observation with continuous heart tracing over an extended time.",
      "rests_on": [
       {
        "label": "L1",
-       "ref": "mosca_2023",
-       "where": "LIMITATIONS",
-       "quote": "Many cases analyzed occurred in the home or clandestine settings, making accurate clinical, intervention and outcome assessment impossible",
-       "sha": "49214d53f2b03681"
+       "ref": "koenig_2015",
+       "where": "3. Effects on the Cardiovascular System › 3.2. Clinical Evidence of Cardiotoxicity › 3.2.2. Risk Factors",
+       "quote": "First, application of ibogaine, by trained medical personnel only, should be permitted merely under strict medical observation and continuous electrocardiographic monitoring for an extended time period, which carefully takes noribogaine’s longevity in human plasma into account.",
+       "sha": "36d88339971b361f"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "It presents the recommendation as advice in its own voice rather than attributing it to the 2015 review, as the editor requires."
     },
     {
      "part": "how1",
-     "text": "Trained medical personnel should consider risk factors, including female gender and preexisting cardiovascular disease, under strict medical observation and continuous electrocardiographic monitoring.",
+     "text": "How the body breaks down ibogaine varies a lot between people, which may raise heart risk in some. That is why a gene test for this enzyme is recommended.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "brunt_2026",
+       "where": "Abstract",
+       "quote": "A large interindividual variability in CYP2D6 metabolism of ibogaine was shown and might contribute to higher cardiovascular risk in certain individuals.",
+       "sha": "fe42210921266e8c"
+      },
+      {
+       "label": "F5",
+       "ref": "brunt_2026",
+       "where": "Abstract",
+       "quote": "Future ibogaine‐assisted treatment should be conducted exclusively under controlled medical supervision, with CYP2D6 genotyping and rigorous monitoring of cardiovascular functioning.",
+       "sha": "fe42210921266e8c"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says CYP2D6 variability might contribute to higher risk and separately recommends genotyping; it does not explicitly say the variability is why genotyping is recommended."
+    },
+    {
+     "part": "how2",
+     "text": "Before use, check for female sex, a long baseline QT interval (a heart rhythm measure), slow heartbeat, low potassium, existing heart disease, and drug interactions. Slow heartbeat and low potassium need special attention.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "koenig_2015",
        "where": "3. Effects on the Cardiovascular System › 3.2. Clinical Evidence of Cardiotoxicity › 3.2.2. Risk Factors",
-       "quote": "First, application of ibogaine, by trained medical personnel only, should be permitted merely under strict medical observation and continuous electrocardiographic monitoring for an extended time period, which carefully takes noribogaine’s longevity in human plasma into account.",
-       "sha": "36d88339971b361f"
+       "quote": "Secondly, prior to ibogaine application one should carefully consider additional risk factors for drug‑induced TdP arrhythmias in a patient including female gender, a prolonged baseline QT interval, bradycardia, abnormal electrolyte levels, preexisting cardiovascular disease, ion channel (e.g., hERG) mutations, drug‑drug interactions, and genetic variants influencing drug metabolism.",
+       "sha": "8322136500c5d142"
       },
       {
        "label": "F2",
        "ref": "koenig_2015",
        "where": "3. Effects on the Cardiovascular System › 3.2. Clinical Evidence of Cardiotoxicity › 3.2.2. Risk Factors",
-       "quote": "Secondly, prior to ibogaine application one should carefully consider additional risk factors for drug-induced TdP arrhythmias in a patient including female gender, a prolonged baseline QT interval, bradycardia, abnormal electrolyte levels, preexisting cardiovascular disease, ion channel (e.g., hERG) mutations, drug-drug interactions, and genetic variants influencing drug metabolism.",
-       "sha": "8322136500c5d142"
-      },
-      {
-       "label": "F3",
-       "ref": "koenig_2015",
-       "where": "3. Effects on the Cardiovascular System › 3.2. Clinical Evidence of Cardiotoxicity › 3.2.2. Risk Factors",
-       "quote": "For anti-addiction treatment with ibogaine, two among the named risk factors deserve special attention: bradycardia and hypokalemia. Thus, ibogaine itself induces bradycardia, and hypokalemia is frequent in drug users (see below).",
+       "quote": "For anti‑addiction treatment with ibogaine, two among the named risk factors deserve special attention: bradycardia and hypokalemia.",
        "sha": "8322136500c5d142"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: it repeats 8 words of the short answer (“under strict medical observation and continuous electrocardiographic monitoring”): each line of How adds something the short answer does not already say"
-    },
-    {
-     "part": "how2",
-     "text": "Ibogaine's cardiotoxicity and mortality are of concern.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "mosca_2023",
-       "where": "CONCLUSION",
-       "quote": "its cardiotoxicity and mortality are of concern",
-       "sha": "e9b85ed2c93382a2"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: a word a 14-year-old would not know (“cardiotoxicity”): say it in everyday words, or explain it in brackets right after it"
+     "by": "the second reader",
+     "said": "It gives the review’s recommendation as a direct instruction rather than attributing it to the review; also, the passage says to consider risk factors, not specifically to check for them."
     }
    ]
   },
   {
    "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Ibogaine should be given by trained medical personnel, with electrocardiographic monitoring, and considering risk factors like female gender and abnormal electrolyte levels.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "koenig_2015",
-       "where": "3. Effects on the Cardiovascular System › 3.2. Clinical Evidence of Cardiotoxicity › 3.2.2. Risk Factors",
-       "quote": "First, application of ibogaine, by trained medical personnel only, should be permitted merely under strict medical observation and continuous electrocardiographic monitoring for an extended time period, which carefully takes noribogaine’s longevity in human plasma into account.",
-       "sha": "36d88339971b361f"
-      },
-      {
-       "label": "F2",
-       "ref": "koenig_2015",
-       "where": "3. Effects on the Cardiovascular System › 3.2. Clinical Evidence of Cardiotoxicity › 3.2.2. Risk Factors",
-       "quote": "Secondly, prior to ibogaine application one should carefully consider additional risk factors for drug-induced TdP arrhythmias in a patient including female gender, a prolonged baseline QT interval, bradycardia, abnormal electrolyte levels, preexisting cardiovascular disease, ion channel (e.g., hERG) mutations, drug-drug interactions, and genetic variants influencing drug metabolism.",
-       "sha": "8322136500c5d142"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage gives a 2015 review’s recommendation, but the sentence presents it as an unqualified instruction. It also does not establish that these steps reduce heart-attack risk; it discusses risk factors for drug-induced dangerous arrhyth"
-    },
-    {
-     "part": "but",
-     "text": "Many cases were in home or clandestine settings, making assessments impossible.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "mosca_2023",
-       "where": "LIMITATIONS",
-       "quote": "Many cases analyzed occurred in the home or clandestine settings, making accurate clinical, intervention and outcome assessment impossible",
-       "sha": "49214d53f2b03681"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage says accurate clinical, intervention, and outcome assessments were impossible. Omitting those limits makes the sentence claim that assessments in general were impossible."
-    },
-    {
-     "part": "how2",
-     "text": "Ibogaine's danger to the heart is a concern.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "mosca_2023",
-       "where": "CONCLUSION",
-       "quote": "its cardiotoxicity and mortality are of concern",
-       "sha": "e9b85ed2c93382a2"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
    "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Ibogaine should be given by trained medical personnel, with electrocardiographic monitoring, considering risk factors like female gender and preexisting cardiovascular disease.",
+     "text": "Not known for sure, but a 2015 review says ibogaine should be given only by trained medical staff under strict observation and continuous heart monitoring. A 2026 review says future treatment should be under controlled medical supervision, with CYP2D6 genotyping and close heart monitoring.",
      "rests_on": [
+      {
+       "label": "F5",
+       "ref": "brunt_2026",
+       "where": "Abstract",
+       "quote": "Future ibogaine‐assisted treatment should be conducted exclusively under controlled medical supervision, with CYP2D6 genotyping and rigorous monitoring of cardiovascular functioning.",
+       "sha": "fe42210921266e8c"
+      },
       {
        "label": "F1",
        "ref": "koenig_2015",
        "where": "3. Effects on the Cardiovascular System › 3.2. Clinical Evidence of Cardiotoxicity › 3.2.2. Risk Factors",
-       "quote": "First, application of ibogaine, by trained medical personnel only, should be permitted merely under strict medical observation and continuous electrocardiographic monitoring for an extended time period, which carefully takes noribogaine’s longevity in human plasma into account.",
-       "sha": "36d88339971b361f"
+       "quote": "Secondly, prior to ibogaine application one should carefully consider additional risk factors for drug‑induced TdP arrhythmias in a patient including female gender, a prolonged baseline QT interval, bradycardia, abnormal electrolyte levels, preexisting cardiovascular disease, ion channel (e.g., hERG) mutations, drug‑drug interactions, and genetic variants influencing drug metabolism.",
+       "sha": "8322136500c5d142"
       },
       {
-       "label": "F2",
+       "label": "L1",
        "ref": "koenig_2015",
        "where": "3. Effects on the Cardiovascular System › 3.2. Clinical Evidence of Cardiotoxicity › 3.2.2. Risk Factors",
-       "quote": "Secondly, prior to ibogaine application one should carefully consider additional risk factors for drug-induced TdP arrhythmias in a patient including female gender, a prolonged baseline QT interval, bradycardia, abnormal electrolyte levels, preexisting cardiovascular disease, ion channel (e.g., hERG) mutations, drug-drug interactions, and genetic variants influencing drug metabolism.",
-       "sha": "8322136500c5d142"
+       "quote": "First, application of ibogaine, by trained medical personnel only, should be permitted merely under strict medical observation and continuous electrocardiographic monitoring for an extended time period, which carefully takes noribogaine’s longevity in human plasma into account.",
+       "sha": "36d88339971b361f"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "The 2015 review's advice applies only when trained medical personnel give ibogaine under strict observation and continuous heart monitoring for an extended time.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "koenig_2015",
+       "where": "3. Effects on the Cardiovascular System › 3.2. Clinical Evidence of Cardiotoxicity › 3.2.2. Risk Factors",
+       "quote": "First, application of ibogaine, by trained medical personnel only, should be permitted merely under strict medical observation and continuous electrocardiographic monitoring for an extended time period, which carefully takes noribogaine’s longevity in human plasma into account.",
+       "sha": "36d88339971b361f"
       }
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: a clinical word where an everyday one exists (“cardiovascular”): say it plainly"
-    },
-    {
-     "part": "but",
-     "text": "Many cases were analyzed in home or clandestine settings, making accurate assessments impossible.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "mosca_2023",
-       "where": "LIMITATIONS",
-       "quote": "Many cases analyzed occurred in the home or clandestine settings, making accurate clinical, intervention and outcome assessment impossible",
-       "sha": "49214d53f2b03681"
-      }
-     ],
-     "ok": true
+     "said": "a rule: it repeats 7 words of the short answer (“under strict observation and continuous heart monitoring”): the But adds a limit the short answer does not already say"
     },
     {
      "part": "how1",
-     "text": "Trained medical personnel should apply ibogaine under strict medical observation and continuous electrocardiographic monitoring.",
+     "text": "A 2026 review says ibogaine treatment should be done only under controlled medical supervision, with CYP2D6 genotyping and rigorous monitoring of heart function.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "koenig_2015",
-       "where": "3. Effects on the Cardiovascular System › 3.2. Clinical Evidence of Cardiotoxicity › 3.2.2. Risk Factors",
-       "quote": "First, application of ibogaine, by trained medical personnel only, should be permitted merely under strict medical observation and continuous electrocardiographic monitoring for an extended time period, which carefully takes noribogaine’s longevity in human plasma into account.",
-       "sha": "36d88339971b361f"
+       "label": "F5",
+       "ref": "brunt_2026",
+       "where": "Abstract",
+       "quote": "Future ibogaine‐assisted treatment should be conducted exclusively under controlled medical supervision, with CYP2D6 genotyping and rigorous monitoring of cardiovascular functioning.",
+       "sha": "fe42210921266e8c"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it repeats 8 words of the short answer (“under controlled medical supervision with cyp2d6 genotyping and”): each line of How adds something the short answer does not already say"
     },
     {
      "part": "how2",
-     "text": "Prior to ibogaine application, risk factors for drug-induced arrhythmias should be considered.",
+     "text": "A 2026 review says different dosing strategies, heart monitoring, and ibogaine analogues that lack heart toxicity in preclinical models are recent efforts to improve safety.",
      "rests_on": [
       {
-       "label": "F2",
-       "ref": "koenig_2015",
-       "where": "3. Effects on the Cardiovascular System › 3.2. Clinical Evidence of Cardiotoxicity › 3.2.2. Risk Factors",
-       "quote": "Secondly, prior to ibogaine application one should carefully consider additional risk factors for drug-induced TdP arrhythmias in a patient including female gender, a prolonged baseline QT interval, bradycardia, abnormal electrolyte levels, preexisting cardiovascular disease, ion channel (e.g., hERG) mutations, drug-drug interactions, and genetic variants influencing drug metabolism.",
-       "sha": "8322136500c5d142"
+       "label": "F4",
+       "ref": "brunt_2026",
+       "where": "Abstract",
+       "quote": "Recent efforts to improve safety of ibogaine include different dosing strategies, cardiovascular monitoring and the development of ibogaine analogues, which retain anti‐addictive efficacy while lacking cardiotoxicity in preclinical models.",
+       "sha": "fe42210921266e8c"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "Ibogaine's cardiotoxicity and mortality are of concern.",
+     "text": "A 2026 review reports a large difference between people in how they break down ibogaine through CYP2D6, which might raise heart risk in certain individuals.",
      "rests_on": [
       {
        "label": "F6",
-       "ref": "mosca_2023",
-       "where": "CONCLUSION",
-       "quote": "its cardiotoxicity and mortality are of concern",
-       "sha": "e9b85ed2c93382a2"
+       "ref": "brunt_2026",
+       "where": "Abstract",
+       "quote": "A large interindividual variability in CYP2D6 metabolism of ibogaine was shown and might contribute to higher cardiovascular risk in certain individuals.",
+       "sha": "fe42210921266e8c"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "A 2015 review lists female gender, a long baseline QT interval, slow heartbeat, abnormal electrolytes, existing heart disease, hERG mutations, drug interactions, and genetic variants as risk factors to assess before use, and says slow heartbeat and low potassium need special attention.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "koenig_2015",
+       "where": "3. Effects on the Cardiovascular System › 3.2. Clinical Evidence of Cardiotoxicity › 3.2.2. Risk Factors",
+       "quote": "Secondly, prior to ibogaine application one should carefully consider additional risk factors for drug‑induced TdP arrhythmias in a patient including female gender, a prolonged baseline QT interval, bradycardia, abnormal electrolyte levels, preexisting cardiovascular disease, ion channel (e.g., hERG) mutations, drug‑drug interactions, and genetic variants influencing drug metabolism.",
+       "sha": "8322136500c5d142"
+      },
+      {
+       "label": "F2",
+       "ref": "koenig_2015",
+       "where": "3. Effects on the Cardiovascular System › 3.2. Clinical Evidence of Cardiotoxicity › 3.2.2. Risk Factors",
+       "quote": "For anti‑addiction treatment with ibogaine, two among the named risk factors deserve special attention: bradycardia and hypokalemia.",
+       "sha": "8322136500c5d142"
       }
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: a word a 14-year-old would not know (“cardiotoxicity”): say it in everyday words, or explain it in brackets right after it"
+     "said": "a rule: too long (42 words)"
     }
    ]
   }
  ],
- "dropped": [
-  {
-   "try": 2,
-   "part": "how1",
-   "text": "Trained medical personnel should give ibogaine, considering risk factors and monitoring the heart.",
-   "rests_on": [
-    {
-     "label": "F1",
-     "ref": "koenig_2015",
-     "where": "3. Effects on the Cardiovascular System › 3.2. Clinical Evidence of Cardiotoxicity › 3.2.2. Risk Factors",
-     "quote": "First, application of ibogaine, by trained medical personnel only, should be permitted merely under strict medical observation and continuous electrocardiographic monitoring for an extended time period, which carefully takes noribogaine’s longevity in human plasma into account.",
-     "sha": "36d88339971b361f"
-    },
-    {
-     "label": "F2",
-     "ref": "koenig_2015",
-     "where": "3. Effects on the Cardiovascular System › 3.2. Clinical Evidence of Cardiotoxicity › 3.2.2. Risk Factors",
-     "quote": "Secondly, prior to ibogaine application one should carefully consider additional risk factors for drug-induced TdP arrhythmias in a patient including female gender, a prolonged baseline QT interval, bradycardia, abnormal electrolyte levels, preexisting cardiovascular disease, ion channel (e.g., hERG) mutations, drug-drug interactions, and genetic variants influencing drug metabolism.",
-     "sha": "8322136500c5d142"
-    },
-    {
-     "label": "F3",
-     "ref": "koenig_2015",
-     "where": "3. Effects on the Cardiovascular System › 3.2. Clinical Evidence of Cardiotoxicity › 3.2.2. Risk Factors",
-     "quote": "For anti-addiction treatment with ibogaine, two among the named risk factors deserve special attention: bradycardia and hypokalemia. Thus, ibogaine itself induces bradycardia, and hypokalemia is frequent in drug users (see below).",
-     "sha": "8322136500c5d142"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
-  }
- ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.7539,
-   "but": 0.9856,
-   "how2": 0.8963
-  },
-  "scores_quotes_alone": {
-   "short": 0.8468,
-   "but": 0.9341,
-   "how2": 0.9131
-  }
- },
  "place": {
   "home": "new:Ibogaine",
   "also": [],
