@@ -21,7 +21,7 @@ page states the same in public terms. The project's history is in the GitHub rep
   and the whole-page re-check 1165 with page pictures (Sonnet), the editor's sample of 3 (Grabski 2022, Reid 2019, Freudenmann 2006: every figure
   stands; Reid's funding statement found on PDF p. 7). v65_apply now writes back only the lines files a checker changed (it rewrote every writer's
   file, a race with a fix pass). About 2.35 million agent tokens for 13 answers, about 181k per answer (h22: about 192k). No filter stopped any
-  step. Deploy requested (`data/auto/requests/deploy-20261211-h23.json`). Next (h24): a new round of surprise myth papers.
+  step. Live (stamp 202612110631, every gate passed). Next (h24): a new round of surprise myth papers.
 - **10 December 2026, about 20:45 to 21:15 (Athens), published: site 2.37.1, lean-pipeline batch h22 (the third round of myth papers, surprises
   only, batch 2), 9 myth answers (7 new, 2 revised).** Psychedelics and opioid problems (`cl_psi_opioid_problems`, Pisano 2017, Jones 2022: lower
   odds, psilocybin only in the later survey), LSD or mushrooms and physical health (`cl_psi_physical_health_markers`, Simonsson 2021 a/b), ecstasy
