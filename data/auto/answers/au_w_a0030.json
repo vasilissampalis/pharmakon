@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_a0030",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_a0030",
  "question": "What is the interaction between MDMA and reversible MAO inhibitors?",
@@ -17,41 +17,41 @@
   "mdma"
  ],
  "made": {
-  "on": "2026-12-03",
+  "on": "2026-12-11",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "reader": "openrouter:openai/gpt-oss-120b",
+   "writer": "openrouter:anthropic/claude-haiku-5.5",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "groq:openai/gpt-oss-120b",
-   "team": "team B",
-   "reader_2": "groq:openai/gpt-oss-20b",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "gemini:gemma-4-31b-it",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "groq:qwen/qwen3.8-27b"
   },
-  "run": "47000144220",
+  "run": "48705684241",
   "read_by": {
-   "gemini-3.5-flash-lite": 10,
-   "llama-4-scout-17b-16e-instruct": 5
+   "gemini-3.5-flash-lite": 7,
+   "gemini-3.1-flash-lite": 4,
+   "gpt-oss-20b": 2,
+   "llama-4-scout-17b-16e-instruct": 2
   },
-  "read_seconds": 82,
+  "read_seconds": 69,
   "from": {
    "papers": 1,
    "summaries": 0,
    "official": 2
   },
-  "neurons": 593.7,
-  "seconds": 124
+  "neurons": 92.3,
+  "seconds": 138
  },
  "status": "none",
  "why": "the second reader did not accept the answer",
  "gates": {
-  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gemini-3.5-flash-lite read from there",
-  "read": "5 findings kept from 3 sources (1 papers read in full, 2 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "6 findings kept from 3 sources (1 papers read in full, 2 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “It can. MDMA and MAOIs greatly increase the risk of serotonin syndrome, and taking MDMA within a time after stopping MAOIs can potentially be life threatening.”: the word it opens with (“It can”) is not the answer the passages bear out: The passages do not specify whether the state",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it repeats 10 words of the short answer (“mdma and maois greatly increase the risk of serotonin”): each line of How adds something the short answer does not already say)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.97, but 0.21, how2 0.89",
-  "check": "short: NOT accepted: it does not answer the question itself (Sentence 1 describes the interaction with MAOIs generally but does not address reversible MAO inhibitors specifically. Sentence 2 concerns that scope, so it is a limit on sentence 1, though the passages do not support it.); but: NOT accepted: The passages do not say whether the risk applies to MAOIs generally or specifically to reversible MAOIs.; how2: accepted"
+  "rules": "1 How-do-we-know line(s) left out for a rule (how2: it copies 16 words of its source in a row (“the literature indicates that particular caution is required …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.89, but 0.97, how1 0.98",
+  "check": "short: NOT accepted: it does not answer the question itself (The passages support an affirmative claim about mixing MDMA with MAOIs, but they do not specifically address reversible MAO inhibitors. Also, “Yes” followed by sentence 1 does not directly answer what the interaction is.); but: accepted; how1: accepted"
  },
  "sources": [
   {
@@ -116,10 +116,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-03",
+     "verified_on": "2026-12-11",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-03"
+      "checked_on": "2026-12-11"
      }
     },
     "PMCID": "PMC12826408"
@@ -141,15 +141,23 @@
     "passage": 9,
     "where": "Introduction and background",
     "quote": "The aim of this narrative review is to evaluate current data on classic psychedelics and related substances (MDMA) in the treatment of selected psychiatric disorders",
-    "text": "a narrative review"
+    "text": "a narrative review of classic psychedelics and related substances"
    },
    "findings": [
     {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "The literature indicates that particular caution is required when using these substances in therapy because of the risk of acute and chronic adverse reactions and potential drug interactions, including with serotonergic agents and monoamine oxidase inhibitors (MAOIs).",
+     "text": "The literature indicates that particular caution is required when using these substances because of the risk of potential drug interactions including with monoamine oxidase inhibitors.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
      "passage": 49,
      "where": "Conclusions",
-     "quote": "Potential interactions with psychiatric medications, especially serotonergic agents and drugs affecting MAO activity, must also be taken into account",
-     "text": "The paper notes potential interactions between MDMA and drugs affecting MAO activity",
-     "id": "F1",
+     "quote": "Potential interactions with psychiatric medications, especially serotonergic agents and drugs affecting MAO activity, must also be taken into account.",
+     "text": "Potential interactions with drugs affecting MAO activity must also be taken into account.",
+     "id": "F2",
      "second_hand": ""
     }
    ],
@@ -182,14 +190,14 @@
       [
        2026,
        12,
-       3
+       11
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-03"
+     "verified_on": "2026-12-11"
     }
    },
    "title": "MDMA (ecstasy)",
@@ -209,24 +217,24 @@
      "passage": 12,
      "where": "Mixing with other drugs",
      "quote": "MDMA and antidepressants (MAOIs): greatly increases the risk of serotonin syndrome.",
-     "text": "MDMA and MAOIs greatly increase the risk of serotonin syndrome.",
-     "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 12,
-     "where": "Mixing with other drugs",
-     "quote": "MAOIs can last up to two weeks within the body after stopping treatment.",
-     "text": "MAOIs can last up to two weeks in the body after stopping treatment.",
+     "text": "Mixing MDMA with MAOIs greatly increases the risk of serotonin syndrome.",
      "id": "F3",
      "second_hand": ""
     },
     {
      "passage": 12,
      "where": "Mixing with other drugs",
-     "quote": "This means taking MDMA within this period can potentially be life threatening.",
-     "text": "Taking MDMA within this period can potentially be life threatening.",
+     "quote": "MAOIs can last up to two weeks within the body after stopping treatment.",
+     "text": "The effects of MAOIs can last up to two weeks in the body after stopping treatment.",
      "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 12,
+     "where": "Mixing with other drugs",
+     "quote": "MAOIs have a much higher risk of harm when mixed with MDMA compared to other antidepressants.",
+     "text": "MAOIs have a much higher risk of harm when mixed with MDMA compared to other antidepressants.",
+     "id": "F5",
      "second_hand": ""
     }
    ],
@@ -257,14 +265,14 @@
       [
        2026,
        12,
-       3
+       11
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-03"
+     "verified_on": "2026-12-11"
     }
    },
    "title": "MDA",
@@ -283,9 +291,9 @@
     {
      "passage": 12,
      "where": "Overdose / Mixing with other drugs",
-     "quote": "MDA and some antidepressants (MAOI, SSRIs, SNRIs): increases the risk of a dangerous build-up of the serotonin in the brain (known as serotonin syndrome).40",
-     "text": "Mixing MDA and some antidepressants such as MAOIs increases the risk of a dangerous build-up of serotonin in the brain, known as serotonin syndrome.",
-     "id": "F5",
+     "quote": "MDA and some antidepressants (MAOI, SSRIs, SNRIs): increases the risk of a dangerous build-up of the serotonin in the brain (known as serotonin syndrome).",
+     "text": "Mixing MDA with MAOI antidepressants increases the risk of a dangerous build-up of serotonin in the brain, which is known as serotonin syndrome.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
@@ -325,14 +333,6 @@
    "on": "2026-11-26",
    "lane": 19,
    "status": "none",
-   "why": "the answer was not accepted: a further reader (gemini-3.6-flash) did not accept it: The passage from the 2025 review does not mention MDMA, so it does not support that the review notes interactions specifically between MDMA and drugs affecting MAO activity.",
-   "short": "",
-   "complete": false
-  },
-  {
-   "on": "2026-11-26",
-   "lane": 19,
-   "status": "none",
    "why": "about mixing drugs: written, but it does not meet the stricter bar for such an answer (its short answer rests on no official body's page and on no review read in full; no further reader read it): no answer yet",
    "short": "Mixing MDMA with MAOIs greatly increases the risk of serotonin syndrome.",
    "complete": false
@@ -368,6 +368,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-03",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -377,7 +385,14 @@
    "kind": "review",
    "at": "10.7759/cureus.15070",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "A systematic review and meta-analysis of humans studied regarding the efficacy of MDMA for post-traumatic stress disorder",
+     "quote": "The Efficacy of MDMA (3,4-Methylenedioxymethamphetamine) for Post-traumatic Stress Disorder in Humans: A Systematic Review and Meta-Analysis (2021)",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "3,4-methylenedioxymethamphetamine (MDMA): current perspectives",
@@ -385,14 +400,7 @@
    "kind": "review",
    "at": "10.2147/sar.s37258",
    "kept": 0,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "review of current perspectives on MDMA",
-     "quote": "3,4-methylenedioxymethamphetamine (MDMA): current perspectives (2013), Substance abuse and rehabilitation.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "A Review of 3,4-methylenedioxymethamphetamine (MDMA)-Assisted Psychotherapy",
@@ -407,15 +415,8 @@
    "read": "full",
    "kind": "review",
    "at": "10.7759/cureus.99942",
-   "kept": 1,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "The paper notes that larger trials with longer follow-up are needed",
-     "quote": "Future research should focus on larger, multicentre trials with longer follow-up, direct comparisons with standard treatments and a more precise definition of patient groups most likely to achieve mea",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "kept": 2,
+   "thrown": []
   },
   {
    "title": "Beyond ecstasy: Alternative entactogens to 3,4-methylenedioxymethamphetamine with potential applications in psychotherapy",
@@ -508,23 +509,21 @@
  ],
  "plan": {
   "short": [
-   "F2",
    "F3",
-   "F4"
+   "F5"
   ],
-  "direct": "",
+  "direct": "Yes",
   "but": [
-   "F3"
+   "F4"
   ],
   "how": [
    [
-    "F2",
     "F3",
-    "F4"
+    "F5"
    ],
    [
-    "DA",
-    "F1"
+    "F1",
+    "F2"
    ]
   ],
   "unanswered": "specifics about reversible MAO inhibitors"
@@ -533,64 +532,64 @@
   {
    "try": 1,
    "part": "how1",
-   "text": "MDMA and MAOIs greatly increase the risk of serotonin syndrome.",
+   "text": "Of all antidepressants, MAOIs have a much higher risk of harm when mixed with MDMA than the others do.",
    "rests_on": [
     {
-     "label": "F2",
+     "label": "F5",
      "ref": "adf_mdma",
      "where": "Mixing with other drugs",
-     "quote": "MDMA and antidepressants (MAOIs): greatly increases the risk of serotonin syndrome.",
+     "quote": "MAOIs have a much higher risk of harm when mixed with MDMA compared to other antidepressants.",
      "sha": "419992e362ba03b7"
     }
    ],
    "by": "a rule",
-   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 10 words of the short answer (“mdma and maois greatly increase the risk of serotonin”): each line of How adds somethi"
+   "said": "a rule: it says “all”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
   },
   {
    "try": 2,
    "part": "how1",
-   "text": "MDMA and MAOIs greatly increase the risk of serotonin syndrome.",
+   "text": "Mixing MDMA with MAOIs greatly increases the risk of serotonin syndrome. MAOIs have a much higher risk of harm when mixed with MDMA than with other antidepressants.",
    "rests_on": [
-    {
-     "label": "F2",
-     "ref": "adf_mdma",
-     "where": "Mixing with other drugs",
-     "quote": "MDMA and antidepressants (MAOIs): greatly increases the risk of serotonin syndrome.",
-     "sha": "419992e362ba03b7"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 10 words of the short answer (“mdma and maois greatly increase the risk of serotonin”): each line of How adds somethi"
-  },
-  {
-   "try": 3,
-   "part": "how1",
-   "text": "MDMA and MAOIs greatly increase the risk of serotonin syndrome, and taking MDMA within two weeks after stopping MAOIs can be life threatening.",
-   "rests_on": [
-    {
-     "label": "F2",
-     "ref": "adf_mdma",
-     "where": "Mixing with other drugs",
-     "quote": "MDMA and antidepressants (MAOIs): greatly increases the risk of serotonin syndrome.",
-     "sha": "419992e362ba03b7"
-    },
     {
      "label": "F3",
      "ref": "adf_mdma",
      "where": "Mixing with other drugs",
-     "quote": "MAOIs can last up to two weeks within the body after stopping treatment.",
+     "quote": "MDMA and antidepressants (MAOIs): greatly increases the risk of serotonin syndrome.",
      "sha": "419992e362ba03b7"
     },
     {
-     "label": "F4",
+     "label": "F5",
      "ref": "adf_mdma",
      "where": "Mixing with other drugs",
-     "quote": "This means taking MDMA within this period can potentially be life threatening.",
+     "quote": "MAOIs have a much higher risk of harm when mixed with MDMA compared to other antidepressants.",
      "sha": "419992e362ba03b7"
     }
    ],
    "by": "a rule",
-   "said": "a rule: it repeats 10 words of the short answer (“mdma and maois greatly increase the risk of serotonin”): each line of How adds something the short answer does not already say"
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 13 words of the short answer (“maois have a much higher risk of harm when”): each line of How adds something the shor"
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "The literature indicates that particular caution is required when using these substances in therapy because of potential drug interactions, including with monoamine oxidase inhibitors.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "liszka_2025",
+     "where": "Abstract",
+     "quote": "The literature indicates that particular caution is required when using these substances in therapy because of the risk of acute and chronic adverse reactions and potential drug interactions, including with serotonergic agents and monoamine oxidase inhibitors (MAOIs).",
+     "sha": "055f0ec245b2d741"
+    },
+    {
+     "label": "F2",
+     "ref": "liszka_2025",
+     "where": "Conclusions",
+     "quote": "Potential interactions with psychiatric medications, especially serotonergic agents and drugs affecting MAO activity, must also be taken into account.",
+     "sha": "ee08710aff2cceac"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it copies 16 words of its source in a row (“the literature indicates that particular caution is required …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
   }
  ],
  "panel_gap": [],
@@ -598,14 +597,14 @@
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.9737,
-   "but": 0.2128,
-   "how2": 0.8906
+   "short": 0.8864,
+   "but": 0.9689,
+   "how1": 0.9756
   },
   "scores_quotes_alone": {
-   "short": 0.8656,
-   "but": 0.0439,
-   "how2": 0.8555
+   "short": 0.4032,
+   "but": 0.8083,
+   "how1": 0.9304
   }
  },
  "tries": [
@@ -615,10 +614,10 @@
    "parts": [
     {
      "part": "short",
-     "text": "MDMA and MAOIs greatly increase the risk of serotonin syndrome.",
+     "text": "Yes. Mixing MDMA with MAOIs (a type of antidepressant) greatly increases the risk of serotonin syndrome, a dangerous condition.",
      "rests_on": [
       {
-       "label": "F2",
+       "label": "F3",
        "ref": "adf_mdma",
        "where": "Mixing with other drugs",
        "quote": "MDMA and antidepressants (MAOIs): greatly increases the risk of serotonin syndrome.",
@@ -627,58 +626,44 @@
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it does not answer the question itself (Sentence 1 states the reported interaction for MAOIs generally, but does not specifically address reversible MAO inhibitors. Sentence 2 adds the duration for which MAOIs can remain in the body, which is relevant to the interaction window de)"
+     "said": "The passage says the MDMA–MAOI combination greatly increases the risk of serotonin syndrome, but it does not describe serotonin syndrome itself as a dangerous condition."
     },
     {
      "part": "but",
-     "text": "MAOIs can last up to two weeks in the body after stopping treatment.",
+     "text": "The effects of MAOIs can last up to two weeks in the body after stopping them, so the risk may last that long too.",
      "rests_on": [
       {
-       "label": "F3",
+       "label": "F4",
        "ref": "adf_mdma",
        "where": "Mixing with other drugs",
        "quote": "MAOIs can last up to two weeks within the body after stopping treatment.",
        "sha": "419992e362ba03b7"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says MAOIs can remain in the body for up to two weeks and that taking MDMA during that period can potentially be life-threatening; it does not say the effects of MAOIs last that long or explicitly state how long the risk lasts."
     },
     {
      "part": "how2",
-     "text": "Taking MDMA within this period can potentially be life threatening.",
+     "text": "Particular caution is needed with these drugs in therapy because of possible interactions with MAOIs and other drugs that affect serotonin.",
      "rests_on": [
-      {
-       "label": "F4",
-       "ref": "adf_mdma",
-       "where": "Mixing with other drugs",
-       "quote": "This means taking MDMA within this period can potentially be life threatening.",
-       "sha": "419992e362ba03b7"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "Potential interactions between MDMA and drugs affecting MAO activity were noted.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "liszka_2025",
-       "where": "Introduction and background",
-       "quote": "The aim of this narrative review is to evaluate current data on classic psychedelics and related substances (MDMA) in the treatment of selected psychiatric disorders",
-       "sha": "bbc576388cd3c0a1"
-      },
       {
        "label": "F1",
        "ref": "liszka_2025",
+       "where": "Abstract",
+       "quote": "The literature indicates that particular caution is required when using these substances in therapy because of the risk of acute and chronic adverse reactions and potential drug interactions, including with serotonergic agents and monoamine oxidase inhibitors (MAOIs).",
+       "sha": "055f0ec245b2d741"
+      },
+      {
+       "label": "F2",
+       "ref": "liszka_2025",
        "where": "Conclusions",
-       "quote": "Potential interactions with psychiatric medications, especially serotonergic agents and drugs affecting MAO activity, must also be taken into account",
+       "quote": "Potential interactions with psychiatric medications, especially serotonergic agents and drugs affecting MAO activity, must also be taken into account.",
        "sha": "ee08710aff2cceac"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage mentions potential interactions with psychiatric medications and drugs affecting MAO activity, but does not explicitly identify MDMA as the interacting substance."
+     "ok": true
     }
    ]
   },
@@ -688,26 +673,33 @@
    "parts": [
     {
      "part": "short",
-     "text": "MDMA and MAOIs greatly increase the risk of serotonin syndrome, but it's not specified if this applies to reversible MAOIs.",
+     "text": "Yes. Mixing MDMA with MAOIs (a type of antidepressant) greatly increases the risk of serotonin syndrome, a dangerous build-up of serotonin, a chemical messenger in the brain. MAOIs have a much higher risk of harm when mixed with MDMA than other antidepressants.",
      "rests_on": [
       {
-       "label": "F2",
+       "label": "F3",
        "ref": "adf_mdma",
        "where": "Mixing with other drugs",
        "quote": "MDMA and antidepressants (MAOIs): greatly increases the risk of serotonin syndrome.",
        "sha": "419992e362ba03b7"
+      },
+      {
+       "label": "F5",
+       "ref": "adf_mdma",
+       "where": "Mixing with other drugs",
+       "quote": "MAOIs have a much higher risk of harm when mixed with MDMA compared to other antidepressants.",
+       "sha": "419992e362ba03b7"
       }
      ],
      "ok": false,
-     "by": "our own checker",
-     "said": "our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure"
+     "by": "the second reader",
+     "said": "The passages do not define serotonin syndrome as a dangerous build-up of serotonin or describe serotonin as a chemical messenger in the brain."
     },
     {
      "part": "but",
-     "text": "The risk period after stopping MAOIs is not specified for reversible MAOIs.",
+     "text": "The effects of MAOIs can last up to two weeks in the body after stopping treatment, so the interaction is not limited to the time someone is still taking them.",
      "rests_on": [
       {
-       "label": "F3",
+       "label": "F4",
        "ref": "adf_mdma",
        "where": "Mixing with other drugs",
        "quote": "MAOIs can last up to two weeks within the body after stopping treatment.",
@@ -716,28 +708,30 @@
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 directly addresses the interaction asked about, while sentence 2 concerns the duration of MAOIs after stopping treatment, not whether the serotonin-syndrome risk applies to reversible MAOIs.)"
+     "said": "The passage says MAOIs can remain in the body for up to two weeks and that taking MDMA during that period can potentially be life-threatening; it does not say that the effects of MAOIs last that long."
     },
     {
      "part": "how2",
-     "text": "Potential interactions between MDMA and drugs affecting MAO activity were noted.",
+     "text": "A review of psychedelics says particular caution is needed because of possible drug interactions, including with MAOIs and other drugs that affect MAO activity (the enzyme MAOIs block).",
      "rests_on": [
-      {
-       "label": "DA",
-       "ref": "liszka_2025",
-       "where": "Introduction and background",
-       "quote": "The aim of this narrative review is to evaluate current data on classic psychedelics and related substances (MDMA) in the treatment of selected psychiatric disorders",
-       "sha": "bbc576388cd3c0a1"
-      },
       {
        "label": "F1",
        "ref": "liszka_2025",
+       "where": "Abstract",
+       "quote": "The literature indicates that particular caution is required when using these substances in therapy because of the risk of acute and chronic adverse reactions and potential drug interactions, including with serotonergic agents and monoamine oxidase inhibitors (MAOIs).",
+       "sha": "055f0ec245b2d741"
+      },
+      {
+       "label": "F2",
+       "ref": "liszka_2025",
        "where": "Conclusions",
-       "quote": "Potential interactions with psychiatric medications, especially serotonergic agents and drugs affecting MAO activity, must also be taken into account",
+       "quote": "Potential interactions with psychiatric medications, especially serotonergic agents and drugs affecting MAO activity, must also be taken into account.",
        "sha": "ee08710aff2cceac"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages support caution about interactions with MAOIs and drugs affecting MAO activity, but do not say that MAOIs block the enzyme."
     }
    ]
   },
@@ -747,10 +741,10 @@
    "parts": [
     {
      "part": "short",
-     "text": "MDMA and MAOIs greatly increase the risk of serotonin syndrome.",
+     "text": "Yes. Mixing MDMA with MAOIs, a type of antidepressant, greatly increases the risk of serotonin syndrome.",
      "rests_on": [
       {
-       "label": "F2",
+       "label": "F3",
        "ref": "adf_mdma",
        "where": "Mixing with other drugs",
        "quote": "MDMA and antidepressants (MAOIs): greatly increases the risk of serotonin syndrome.",
@@ -759,48 +753,32 @@
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it does not answer the question itself (Sentence 1 describes the interaction with MAOIs generally but does not address reversible MAO inhibitors specifically. Sentence 2 concerns that scope, so it is a limit on sentence 1, though the passages do not support it.)"
+     "said": "it does not answer the question itself (The passages support an affirmative claim about mixing MDMA with MAOIs, but they do not specifically address reversible MAO inhibitors. Also, “Yes” followed by sentence 1 does not directly answer what the interaction is.)"
     },
     {
      "part": "but",
-     "text": "The risk applies to MAOIs in general, not specifically to reversible MAOIs.",
+     "text": "The warning also covers the time after stopping: MAOIs can stay in the body for up to two weeks after treatment ends.",
      "rests_on": [
       {
-       "label": "F2",
-       "ref": "adf_mdma",
-       "where": "Mixing with other drugs",
-       "quote": "MDMA and antidepressants (MAOIs): greatly increases the risk of serotonin syndrome.",
-       "sha": "419992e362ba03b7"
-      },
-      {
-       "label": "F3",
+       "label": "F4",
        "ref": "adf_mdma",
        "where": "Mixing with other drugs",
        "quote": "MAOIs can last up to two weeks within the body after stopping treatment.",
        "sha": "419992e362ba03b7"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not say whether the risk applies to MAOIs generally or specifically to reversible MAOIs."
+     "ok": true
     },
     {
-     "part": "how2",
-     "text": "Potential interactions between MDMA and drugs affecting MAO activity must be taken into account.",
+     "part": "how1",
+     "text": "MAOIs carry a much higher risk of harm when mixed with MDMA than other antidepressants do.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "liszka_2025",
-       "where": "Introduction and background",
-       "quote": "The aim of this narrative review is to evaluate current data on classic psychedelics and related substances (MDMA) in the treatment of selected psychiatric disorders",
-       "sha": "bbc576388cd3c0a1"
-      },
-      {
-       "label": "F1",
-       "ref": "liszka_2025",
-       "where": "Conclusions",
-       "quote": "Potential interactions with psychiatric medications, especially serotonergic agents and drugs affecting MAO activity, must also be taken into account",
-       "sha": "ee08710aff2cceac"
+       "label": "F5",
+       "ref": "adf_mdma",
+       "where": "Mixing with other drugs",
+       "quote": "MAOIs have a much higher risk of harm when mixed with MDMA compared to other antidepressants.",
+       "sha": "419992e362ba03b7"
       }
      ],
      "ok": true
