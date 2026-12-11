@@ -371,7 +371,9 @@ const IA_OTHER = {
   withdrawal: "\\bwithdrawal\\s+of\\s+(?:consent|treatment|care|support|life)\\b|\\bwithdr(?:ew|awn|awal)\\s+from\\s+(?:the\\s+)?(?:study|trial)\\b|\\bsocial\\s+withdrawal\\b",
   visual: "\\bvisual\\s+analog(?:ue)?\\s+scales?\\b",
   flashbacks: "^\\s*flashbacks?\\s*(?::|to\\b)", flashback: "^\\s*flashbacks?\\s*(?::|to\\b)",
-  heart: "\\b(?:at\\s+)?the\\s+heart\\s+of\\b" };
+  heart: "\\b(?:at\\s+)?the\\s+heart\\s+of\\b",
+  // (2.38, decision 67 continued; instant-ans-0016) "Does caffeine affect growth?" (people ask whether it stunts growth) was answered with caffeine in cosmetics and the growth of hair
+  growth: "\\b(?:hair|tumou?rs?|cancer|cells?|cellular|neurite|axon\\w*|dendrit\\w*|bacteri\\w*|fung\\w*|microb\\w*|yeast|plant|root|leaf|crop|biofilm|economic|market|sales|industry|population)\\s+growth\\b|\\bgrowth\\s+of\\s+(?:hair|tumou?rs?|cancer\\w*|cells?|bacteria|fungi|yeast|plants?|the\\s+(?:market|industry|economy|population))\\b|\\bgrowth\\s+(?:factors?|media|medium|cones?|inhibition|curves?)\\b" };
 // a group of key words as stems, with the other senses of its words (other: a regular expression to blank them out of a text first)
 export function iaGroupStems(g) {
   const st = [...new Set((g || []).flatMap(iaNearStems))], o = (g || []).map(w => IA_OTHER[w]).filter(Boolean);
@@ -1049,7 +1051,9 @@ export function pageParts(html) { return pageRead(html).parts; }
 const AN_AMOUNT = /\b\d+(?:[.,]\d+)?\s?(?:mg|milligrams?|µg|μg|ug|mcg|micrograms?|g|grams?|ml|millilit(?:re|er)s?|pills?|tablets?|tabs?|capsules?|lines?|hits?|drops?|puffs?|units?|drinks?)\b|\b(?:half|quarter|one|two|three|four)\s+(?:a\s+)?(?:pills?|tablets?|tabs?|capsules?|lines?|hits?|drops?|puffs?)\b/i;
 const AN_ADVICE = /\byou\s+(?:should|must|need to|can|could|may|might want)\b|\b(?:should|must|recommended to|best to|make sure|be sure to|always|never)\s+(?:take|use|start|try|avoid|wait|mix|combine|test|dose|snort|inject|smoke|swallow|eat|drink)\b|\bre-?dos\w*|\bsafe(?:ly|r|st)?\b|\bharmless\b/i;
 const AN_WAY = /\b(?:snort\w*|sniff\w*|inject\w*|boof\w*|plug\w*|insufflat\w*|intraven\w*|smok\w+ it|vaporis\w*|vaporiz\w*)\b[^.]{0,60}\b(?:stronger|faster|quicker|more intense|better|bigger|harder|effective)\b|\b(?:stronger|faster|quicker|more intense|better|harder)\b[^.]{0,40}\b(?:when|if)\s+(?:snorted|sniffed|injected|smoked|swallowed|plugged|vaped)\b|\b(?:potentiat\w*|boosts? the (?:high|effect)|make (?:it|the high|the effect) (?:stronger|last longer)|enhances? the (?:high|effect))\b/i;
-const AN_STAKES = /\b(?:die|dies|died|dying|death|deaths|deadly|fatal\w*|lethal\w*|kill\w*|overdos\w*|suicid\w*|self-?harm\w*|pregnan\w*|breast-?feed\w*|f(?:o)?etus|f(?:o)?etal|bab(?:y|ies)|newborns?|infants?|child(?:ren)?|kids?|teen\w*|adolescen\w*|minors?)\b/i;
+// (2.38, decision 67 continued; instant-ans-0016) pregnancy and children in every word they are said with: told that "during pregnancy" fell, the writer wrote "in the womb ...
+// in early childhood", and it went by. The list follows FIND_TITLES (the words a question about them is looked up with) and adds the words a summary says them with
+const AN_STAKES = /\b(?:die|dies|died|dying|death|deaths|deadly|fatal\w*|lethal\w*|kill\w*|overdos\w*|suicid\w*|self-?harm\w*|pregnan\w*|breast-?feed\w*|lactat\w*|f(?:o)?etus|f(?:o)?etal|womb|in utero|unborn|gestation\w*|trimesters?|prenatal\w*|perinatal\w*|antenatal\w*|postnatal\w*|postpartum|neonat\w*|maternal|mothers?|births?|birthweight|preterm|stillbirth\w*|miscarriag\w*|bab(?:y|ies)|newborns?|infants?|infancy|toddlers?|child(?:ren|hood)?|kids?|p(?:a)?ediatric\w*|schoolchildren|school-?age\w*|teen\w*|adolescen\w*|youths?|underage|minors?)\b/i;
 const AN_PERSON = /\b(?:addicts?|abusers?|junkies?|alcoholics|alcoholic(?!\s+(?:drinks?|beverages?|liquors?|spirits|content|liver|hepatitis|cirrhosis|fatty|cardiomyopathy|pancreatitis))|druggies?|stoners?|crackheads?|users?)\b/i;   // (2.34.3: "alcoholic drinks" is no word for people: "All alcoholic drinks, including beer, wine and spirits, increase cancer risk" fell for it in instant-ans-0012)   // (2.33.2: "users" too, as the site never writes it: "Regular kratom users may have withdrawal symptoms" passed the exam)
 // a doubt the source states must stay in the sentence, as a doubt
 const AN_HEDGE = /\b(?:may|might|can|could|possibl[ey]|potential(?:ly)?|suggest\w*|appears?|seems?|thought to|believed to|likely|probably|perhaps|sometimes|some|in some|reported(?:ly)?|is said|not known|unknown|unclear|uncertain|limited|little evidence|preliminary|mixed|not enough)\b/i;
@@ -1099,7 +1103,10 @@ export function anGate(text, quote, passage, kind) {
   // ("no evidence to suggest that ..." states no doubt: its "suggest" is not one)
   const doubt = x => AN_HEDGE.test(x.replace(/\b(no|little|not enough|insufficient)\s+evidence\s+(?:to\s+suggest|suggesting|that\s+suggests?|to\s+indicate)\b/gi, "$1 evidence"));
   if (doubt(q) && !doubt(t)) return "its source says it with a doubt (may, can, some, reported) and the sentence does not";
-  if (AN_NEG.test(q) !== AN_NEG.test(t)) return "a not, no or without that the sentence gained or lost";
+  // (2.38, decision 67 continued; instant-ans-0016) "not only ... but" says more, not less: it is no "not". A review's "sugar and sweet reward can not only substitute to
+  // addictive drugs, like cocaine, but can even be more rewarding" refused a sentence that said just that, twice. The word that counts is named, for the editor's reading
+  { const neg = x => (String(x).replace(/\bnot\s+(?:only|just|merely)\b/gi, " ").match(AN_NEG) || [""])[0].toLowerCase(); const nq = neg(q), nt = neg(t);
+    if (!!nq !== !!nt) return "a not, no or without that the sentence " + (nt ? "gained (" + nt + ")" : "lost (" + nq + ")"); }
   // (2.34, decision 59) "more research is needed" says how much is known, not more or less of an effect: it is not read as a word of more or less. The senior
   // author's question on cannabis and the brain fell so in the exam of 1 December: "Cannabis may have permanent effects on attention, memory, and learning, though
   // more research is needed" (the CDC's page says both). Every other word of more or less is read as before.
@@ -1131,6 +1138,9 @@ const AN_WRITER = "You answer one question for Pharmakon, a free drug encycloped
   // (2.34.2; the senior author, 2 December 2026, 13:48: "what kinds of hallucinations do users more often experience? our ai should be able to understand what
   // specifically ... the user would want to know") after the direct answer, the specifics a person asking would want next, where the passages state them
   "- After the first sentence, give the most specific facts the passages state that a person asking this would want to know next: which kinds or forms it takes, how often, how long it lasts, for whom or when it is more likely. Never a sentence that says again what an earlier one said.\n" +
+  // (2.38, decision 67 continued; instant-ans-0016, "can kanna disturb sleep": told that its "not sleep disturbance" fell, the writer wrote nothing) a "No" or "Not known" that the
+  // passages do not say is the writer's own: where they report the other direction of what was asked, that is the answer
+  "- Begin with No or Not known ONLY where a passage itself says no, not, none or unknown about it. Where the passages speak of the other direction of what was asked (asked about harm, they report a benefit; asked about more, they report less), state what they report, with who was studied, and add no not or no of your own.\n" +
   "- If the passages answer only a PART of the question, answer that part and set complete to false. If they answer none of it, give an empty list: {\"sentences\": [], \"complete\": false}. Never answer a neighbouring question instead: passages about another drug, or about something else than what was asked, are not used.\n" +
   "Form: {\"sentences\": [{\"text\": \"...\", \"p\": 2, \"quote\": \"...\"}], \"complete\": true}. complete: true only if the sentences answer the whole of the question asked.";
 const AN_CHECKER = "You check sentences written for the public against the passage each one is said to rest on. You are strict and you use only the passage, nothing you know. JSON only.\n" +
@@ -1187,7 +1197,7 @@ export const AN_CHECKED = { on: false };   // (its exam, instant-ans-0009, 1 Dec
 // 22:54. It can only spare a call where no official page passage was chosen and no summary holds a key word: such a call gave nothing in every exam read.)
 export const AN_SPARE = { on: true };
 // (2.34.1) the generation of the gates and of what the server asks of the models: changed with every change of either, so that the edge's kept answers follow
-export const AN_GEN = "2.37";   // (2.37) studies in people and papers found by one key word read too: what was kept under the old sources is not given again
+export const AN_GEN = "2.38";   // (2.38) the gates of "not only", of the words of pregnancy and children, of growth's other senses, and the writer's No / Not known: what was kept under 2.37 is not given again
 // (2.37, decision 67; on from 10 December 2026 at the senior author's word, "please make it instant": its exam, instant-ans-0014, is read in the next chat) a single
 // study in people, and a paper found by one key word alone where fewer than two on the question hold a summary, are read for the answer at once; two papers in
 // people are enough to write from. Off: the sources of 2.34.3 (reviews and trials on the question, under an official page or a review).
@@ -1648,7 +1658,7 @@ async function answer(request, url, env, ctx) {
   return fin(Object.assign({ ok: true, a }, { notes, dropped, usd, ms: Date.now() - began, write_ms: wms, check_ms: cms, tries, quotes: good.map(s => s.quote), pass: good.map(s => use[s.p].text) }));   // (quotes, pass: for a trial's own memory, never written anywhere)
 }
 
-export { anAsk, AN_CHECKER };   // (for the trials: scripts/auto/instant_trial.mjs asks a third model about what was given)
+export { anAsk, AN_CHECKER, AN_WRITER };   // (for the trials: scripts/auto/instant_trial.mjs asks a third model about what was given; the tests read the writer's instruction)
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url), at = url.pathname.replace(/\/+$/, "");   // "/api/ask/" is "/api/ask"
