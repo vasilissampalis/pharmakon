@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_g0003",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_g0003",
  "question": "What do anabolic steroids do to the body, and how risky are they?",
@@ -15,42 +15,44 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-05",
+  "on": "2026-12-11",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
+   "reader": "gemini:gemma-4-31b-it",
+   "writer": "gemini:gemma-4-26b-a4b-it",
    "checker": "groq:openai/gpt-oss-120b",
-   "planner": "groq:openai/gpt-oss-120b",
+   "planner": "gemini:gemma-4-31b-it",
    "also1": "gemini:gemini-3.5-flash-lite",
    "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "team": "team K",
+   "reader_2": "gemini:gemini-3.5-flash-lite",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
    "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "47496736155",
+  "run": "48837738846",
   "read_by": {
-   "gemini-3.5-flash-lite": 2,
-   "gpt-oss-20b": 1,
-   "gemini-3.1-flash-lite": 1
+   "gpt-oss-20b": 2,
+   "gemini-3.1-flash-lite": 2
   },
-  "read_seconds": 13,
+  "read_seconds": 76,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
   "neurons": 0.0,
-  "seconds": 226
+  "seconds": 414
  },
- "status": "none",
- "why": "the answer was not accepted: a further reader (gemini-3.6-flash) did not accept it: The FDA passage categorizes heart attacks and strokes specifically as life-threatening reactions, rather than serious reactions.",
+ "status": "published",
+ "why": "passed every gate, and the stricter bar for an answer about dying",
  "gates": {
-  "read": "10 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 6 of 6; gemini-3.6-flash accepted 2 of 6",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.04, but 0.98, how1 0.92, how2 0.82, how3 0.20, how4 0.37",
-  "check": "short: NOT accepted: a further reader (gemini-3.6-flash) did not accept it: The FDA passage categorizes heart attacks and strokes specifically as life-threatening reactions, rather than serious reactions.; but: accepted; how1: NOT accepted: a further reader (gemini-3.6-flash) did not accept it: The FDA passage lists 'Altered mood' and 'Increased aggression', not 'mood changes' or 'aggression'.; how2: accepted; how3: NOT accepted: a further reader (gemini-3.6-flash) did not accept it: The passage reports the 'prevalence of gynecomastia' going from 7% at baseline to 19% at the end of an AAS cycle, not a 'rate of breast tissue growth in men... after a steroid cycle'.; how4: NOT accepted: a further reader (gemini-3.6-flash) did not accept it: The passage uses the term 'supraphysiological AAS doses' and does not state 'doses higher than the body naturally makes', nor does it state 'can damage the heart' (it states they 'produce toxicity in the cardiovascular system')."
+  "read": "10 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 6 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.78, but 0.96, how1 0.45, how2 0.71, how3 0.97, how4 0.57",
+  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash; 3 How-do-we-know line(s) dropped; it also found that the short answer answers the question and that the But is about that answer",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 6 of 6; gemini-3.6-flash accepted 3 of 6",
+  "rules": "nothing against it",
+  "checked": "set beside the checked claims of the same page: nothing against them",
+  "stakes": "about dying: the stricter bar for such an answer: met (an official page or a review read in full under the short answer; a further reader read it; no word that plays a danger down, by code and by every reader)"
  },
  "sources": [
   {
@@ -83,10 +85,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-05",
+     "verified_on": "2026-12-11",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-11"
      }
     },
     "volume": "132",
@@ -109,8 +111,8 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "Anabolic-androgenic steroids (AAS) represents a group of synthetic testosterone derivatives that play an important role in clinical treatment. These drugs are widely abused among the general public to increase lean weight and improve athletic performance.",
-    "text": "Review of the cardiovascular effects of anabolic‑androgenic steroids"
+    "quote": "Anabolic‑androgenic steroids (AAS) represents a group of synthetic testosterone derivatives that play an important role in clinical treatment.",
+    "text": "Review of anabolic‑androgenic steroid effects on the cardiovascular system"
    },
    "findings": [
     {
@@ -122,18 +124,18 @@
      "second_hand": ""
     },
     {
-     "passage": 26,
-     "where": "Conclusion",
-     "quote": "AASs can increase protein synthesis, muscle growth, and erythropoiesis, and they also play key roles in clinical treatment. However, abuse of AAS has a toxic effect on the cardiovascular system, which significantly increases the incidence of cardiovascular diseases such as coronary atherosclerosis, hypertension, myocardial necrosis, cardiac hypertrophy, thromboembolism, and arrhythmia.",
-     "text": "Abuse of anabolic‑androgenic steroids significantly increases the incidence of cardiovascular diseases including coronary atherosclerosis, hypertension, myocardial necrosis, cardiac hypertrophy, thromboembolism, and arrhythmia.",
+     "passage": 19,
+     "where": "Effects of AAS on the Cardiovascular System › Sudden cardiac arrest",
+     "quote": "Clinical cases have demonstrated that AAS abuse is associated with sudden cardiac arrest, but the mechanism of the sudden cardiac arrest remains unknown.",
+     "text": "Anabolic‑androgenic steroid abuse is associated with sudden cardiac arrest.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 19,
-     "where": "Effects of AAS on the Cardiovascular System › Sudden cardiac arrest",
-     "quote": "Clinical cases have demonstrated that AAS abuse is associated with sudden cardiac arrest, but the mechanism of the sudden cardiac arrest remains unknown. On the one hand, most AAS abusers’ death from sudden cardiac arrest was observed as cardiomyopathy, such as cardiac hypertrophy, ventricle dilatation, and myocardial fibrosis, during an autopsy.",
-     "text": "Anabolic‑androgenic steroid abuse is associated with sudden cardiac arrest, often linked to cardiomyopathy such as cardiac hypertrophy, ventricular dilation, and myocardial fibrosis.",
+     "passage": 26,
+     "where": "Conclusion",
+     "quote": "AASs can increase protein synthesis, muscle growth, and erythropoiesis, and they also play key roles in clinical treatment. However, abuse of AAS has a toxic effect on the cardiovascular system, which significantly increases the incidence of cardiovascular diseases such as coronary atherosclerosis, hypertension, myocardial necrosis, cardiac hypertrophy, thromboembolism, and arrhythmia.",
+     "text": "Anabolic‑androgenic steroid abuse significantly increases the incidence of coronary atherosclerosis, hypertension, myocardial necrosis, cardiac hypertrophy, thromboembolism, and arrhythmia.",
      "id": "F3",
      "second_hand": ""
     }
@@ -143,7 +145,7 @@
      "passage": 22,
      "where": "Discussion",
      "quote": "First, a general limitation of these studies results from the information about AAS doses and cycles of use/abuse, which is self‑reported, and it is difficult to objectively assess the exact data.",
-     "text": "The studies rely on self‑reported AAS doses and usage cycles, making objective assessment of exact data difficult.",
+     "text": "The exact doses and cycles of anabolic‑androgenic steroid use are difficult to assess because the information is self‑reported.",
      "id": "L1",
      "second_hand": "First, a general limitation of these studies results from the information about AAS doses and cycles of use/abuse, which is self-reported, and it is difficult to objectively assess"
     }
@@ -184,10 +186,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-05",
+     "verified_on": "2026-12-11",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-11"
      }
     },
     "volume": "13",
@@ -209,27 +211,44 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "This review provides an up-to-date and comprehensive overview on how these hormones work and what side effects they might elicit.",
-    "text": "a review of how anabolic-androgenic steroids work and their side effects"
+    "text": "a review of research on the effects and side effects of anabolic-androgenic steroids"
    },
    "findings": [
+    {
+     "passage": 83,
+     "where": "4 Conclusion",
+     "quote": "Side effects range from cosmetic issues such as acne vulgaris and clitoromegaly in women, to potentially life-threatening such as cardiovascular disease.",
+     "text": "Side effects of anabolic-androgenic steroids range from cosmetic issues like acne vulgaris and clitoromegaly in women to potentially life-threatening cardiovascular disease.",
+     "id": "F4",
+     "second_hand": ""
+    },
     {
      "passage": 1,
      "where": "Abstract",
      "quote": "AAS and their metabolites can cause side effects such as acne vulgaris, hypertension, hepatotoxicity, dyslipidemia, testosterone deficiency, erectile dysfunction, gynecomastia, and cardiomyopathy.",
      "text": "Anabolic-androgenic steroids and their metabolites can cause side effects including acne vulgaris, hypertension, hepatotoxicity, dyslipidemia, testosterone deficiency, erectile dysfunction, gynecomastia, and cardiomyopathy.",
-     "id": "F4",
+     "id": "F5",
      "second_hand": ""
     },
     {
      "passage": 68,
      "where": "3 Side effects › 3.12 Gynecomastia",
      "quote": "the prevalence of gynecomastia increased from 7% at baseline to 19% at the end of an AAS cycle in the HAARLEM study.",
-     "text": "The prevalence of gynecomastia increased from 7% at baseline to 19% at the end of an anabolic-androgenic steroid cycle in the HAARLEM study.",
-     "id": "F5",
+     "text": "In the HAARLEM study, the prevalence of gynecomastia increased from 7% at baseline to 19% at the end of an anabolic-androgenic steroid cycle.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 83,
+     "where": "4 Conclusion",
+     "quote": "the true long-term impact on well-defined clinical endpoints such as cardiovascular morbidity and mortality remains elusive.",
+     "text": "The true long-term impact of anabolic-androgenic steroids on cardiovascular morbidity and mortality is not yet known.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
    "tag": "B"
   },
   {
@@ -256,14 +275,14 @@
       [
        2026,
        12,
-       5
+       11
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-05"
+     "verified_on": "2026-12-11"
     }
    },
    "title": "Caution: Bodybuilding Products Can Be Risky",
@@ -282,38 +301,13 @@
     {
      "passage": 1,
      "where": "Top of the page",
-     "quote": "anabolic (tissue/muscle building) steroids and steroid-like substances have been associated with serious reactions such as: Severe acne; Hair loss; Altered mood; Irritability; Increased aggression; Depression; Sexual dysfunction; Testicular shrinkage",
-     "text": "Anabolic steroids and steroid-like substances are associated with serious reactions including severe acne, hair loss, altered mood, irritability, increased aggression, depression, sexual dysfunction, and testicular shrinkage.",
-     "id": "F6",
-     "second_hand": ""
-    },
-    {
-     "passage": 1,
-     "where": "Top of the page",
-     "quote": "They have also been associated with life-threatening reactions such as: Kidney damage; Heart attack; Stroke; Pulmonary embolism (blood clots in the lungs); Deep vein thrombosis (blood clots that occur in veins deep in the body)",
-     "text": "These substances are also associated with life-threatening reactions such as kidney damage, heart attack, stroke, pulmonary embolism, and deep vein thrombosis.",
+     "quote": "The U.S. Food and Drug Administration found some bodybuilding products may illegally contain steroids or steroid-like substances associated with potentially serious health risks which can be life-threatening. The FDA is aware of adverse event reports, including those showing evidence of serious liver injury.",
+     "text": "Anabolic steroids illegally present in bodybuilding products are linked to serious liver injury.",
      "id": "F7",
      "second_hand": ""
-    },
-    {
-     "passage": 4,
-     "where": "Bodybuilding Products May Contain Steroids",
-     "quote": "These combinations, in addition to products with harmful or hidden ingredients, may put consumers at greater risk for serious and life-threatening reactions.",
-     "text": "Combining multiple bodybuilding products or using products with hidden ingredients may increase the risk of serious and life-threatening reactions.",
-     "id": "F8",
-     "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 3,
-     "where": "Bodybuilding Products May Contain Steroids",
-     "quote": "The agency does not review dietary supplements for safety and effectiveness before they can be marketed; thus, products that are unlawfully marketed as dietary supplements are generally not discovered until after they end up on the market.",
-     "text": "Products unlawfully marketed as dietary supplements are generally not discovered by the FDA until after they are already on the market.",
-     "id": "L2",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "C"
   },
   {
@@ -338,14 +332,14 @@
       [
        2026,
        12,
-       5
+       11
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-05"
+     "verified_on": "2026-12-11"
     }
    },
    "title": "Image and performance enhancing drug (IPEDs)",
@@ -362,18 +356,26 @@
    "design": null,
    "findings": [
     {
+     "passage": 5,
+     "where": "Mixing IPEDs with other drugs / How does it make people behave?",
+     "quote": "Commonly used IPEDs include substances taken to: prevent sleepiness and fatigue, and keep the brain active; change body weight; enhance muscle size or build strength; change appearance of skin",
+     "text": "Commonly used image and performance enhancing drugs are taken to change body weight, enhance muscle size or build strength, change skin appearance, and prevent sleepiness and fatigue.",
+     "id": "F8",
+     "second_hand": ""
+    },
+    {
      "passage": 8,
      "where": "Mixing IPEDs with other drugs / What does it look like?",
      "quote": "Anabolic steroids – these usually come as a liquid for injection or as a tablet.",
-     "text": "Anabolic steroids usually come as a liquid for injection or as a tablet.",
+     "text": "Anabolic steroids are usually available as a tablet or as a liquid for injection.",
      "id": "F9",
      "second_hand": ""
     },
     {
-     "passage": 16,
-     "where": "Mixing IPEDs with other drugs / Additional law details",
-     "quote": "Anabolic steroids are medicines also controlled as drugs (Class C, schedule 4(ii)), which means anyone can possess them but they can only be supplied by a pharmacist with a doctor's prescription.",
-     "text": "Anabolic steroids are medicines also controlled as drugs (Class C, schedule 4(ii)) which can be possessed by anyone but only supplied by a pharmacist with a doctor's prescription.",
+     "passage": 5,
+     "where": "Mixing IPEDs with other drugs / How does it make people behave?",
+     "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+     "text": "The duration of effects and how long the drug remains in the system depends on the amount taken, the person's size, and the use of other drugs.",
      "id": "F10",
      "second_hand": ""
     }
@@ -382,8 +384,107 @@
    "tag": "D"
   }
  ],
- "parts": [],
- "complete": false,
+ "parts": [
+  {
+   "part": "short",
+   "text": "Anabolic steroids are hormones used to build muscle or strength. They can cause side effects like acne, liver injury, and life-threatening heart problems.",
+   "uses": [
+    "F8",
+    "F5",
+    "F1",
+    "F7"
+   ],
+   "rests_on": [
+    {
+     "label": "F8",
+     "ref": "frank_image-and-performance-enhancing-drug",
+     "where": "Mixing IPEDs with other drugs / How does it make people behave?",
+     "quote": "Commonly used IPEDs include substances taken to: prevent sleepiness and fatigue, and keep the brain active; change body weight; enhance muscle size or build strength; change appearance of skin",
+     "sha": "e84eab2df62b1cc6"
+    },
+    {
+     "label": "F5",
+     "ref": "bond_2022",
+     "where": "Abstract",
+     "quote": "AAS and their metabolites can cause side effects such as acne vulgaris, hypertension, hepatotoxicity, dyslipidemia, testosterone deficiency, erectile dysfunction, gynecomastia, and cardiomyopathy.",
+     "sha": "1a31c4f8d198ce58"
+    },
+    {
+     "label": "F1",
+     "ref": "liu_2019",
+     "where": "Discussion",
+     "quote": "AAS has a protective effect on the cardiovascular system in the physiological dose range. However, supraphysiological AAS doses produce toxicity in the cardiovascular system, which significantly increases the cardiovascular risk",
+     "sha": "e7bb5e8761f22993"
+    },
+    {
+     "label": "F7",
+     "ref": "fdaconsumer_caution-bodybuilding-products-can-be-ris",
+     "where": "Top of the page",
+     "quote": "The U.S. Food and Drug Administration found some bodybuilding products may illegally contain steroids or steroid-like substances associated with potentially serious health risks which can be life-threatening. The FDA is aware of adverse event reports, including those showing evidence of serious liver injury.",
+     "sha": "ad4953194a32c09b"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "As of 2022, the true long-term impact on heart-related illness and death is not yet known.",
+   "uses": [
+    "L2"
+   ],
+   "rests_on": [
+    {
+     "label": "L2",
+     "ref": "bond_2022",
+     "where": "4 Conclusion",
+     "quote": "the true long-term impact on well-defined clinical endpoints such as cardiovascular morbidity and mortality remains elusive.",
+     "sha": "013f9fb28ae108e9"
+    }
+   ]
+  },
+  {
+   "part": "how1",
+   "text": "Side effects range from cosmetic issues like acne and enlarged clitorises in women to potentially life-threatening heart disease.",
+   "uses": [
+    "DB",
+    "F5",
+    "F4",
+    "F6"
+   ],
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "bond_2022",
+     "where": "Abstract",
+     "quote": "This review provides an up-to-date and comprehensive overview on how these hormones work and what side effects they might elicit.",
+     "sha": "1a31c4f8d198ce58"
+    },
+    {
+     "label": "F5",
+     "ref": "bond_2022",
+     "where": "Abstract",
+     "quote": "AAS and their metabolites can cause side effects such as acne vulgaris, hypertension, hepatotoxicity, dyslipidemia, testosterone deficiency, erectile dysfunction, gynecomastia, and cardiomyopathy.",
+     "sha": "1a31c4f8d198ce58"
+    },
+    {
+     "label": "F4",
+     "ref": "bond_2022",
+     "where": "4 Conclusion",
+     "quote": "Side effects range from cosmetic issues such as acne vulgaris and clitoromegaly in women, to potentially life-threatening such as cardiovascular disease.",
+     "sha": "013f9fb28ae108e9"
+    },
+    {
+     "label": "F6",
+     "ref": "bond_2022",
+     "where": "3 Side effects › 3.12 Gynecomastia",
+     "quote": "the prevalence of gynecomastia increased from 7% at baseline to 19% at the end of an AAS cycle in the HAARLEM study.",
+     "sha": "1a303d51e64f9c9d"
+    }
+   ],
+   "quote": "AAS and their metabolites can cause side effects such as acne vulgaris, hypertension, hepatotoxicity, dyslipidemia",
+   "quote_ref": "bond_2022"
+  }
+ ],
+ "complete": true,
  "missing": "",
  "wanted": [
   {
@@ -433,6 +534,14 @@
    "why": "no draft passed: the form was wrong: no JSON",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-05",
+   "lane": 19,
+   "status": "none",
+   "why": "the answer was not accepted: a further reader (gemini-3.6-flash) did not accept it: The FDA passage categorizes heart attacks and strokes specifically as life-threatening reactions, rather than serious reactions.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -445,8 +554,8 @@
    "thrown": [
     {
      "kind": "limit",
-     "text": "Polydrug stacking and lack of causal evidence make it difficult to isolate the specific toxic effects of anabolic‑androgenic steroids on cardiovascular disease.",
-     "quote": "Additionally, because of the stacking effect from polydrug abuse, it is difficult to assess the toxic effects of AAS. These studies only demonstrated AAS‑related cardiovascular lesions by observing th",
+     "text": "The toxic effects of anabolic‑androgenic steroids are difficult to assess when users combine multiple drugs (polydrug abuse).",
+     "quote": "Additionally, because of the stacking effect from polydrug abuse, it is difficult to assess the toxic effects of AAS.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -456,72 +565,284 @@
    "read": "full",
    "kind": "review",
    "at": "10.3389/fendo.2022.1059473",
-   "kept": 2,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "Decreases in HDL-cholesterol are a universal finding with the administration of 17α-methylated oral anabolic-androgenic steroids, even at low dosages.",
-     "quote": "Notably, decreases in HDL-cholesterol are an ubiquitous finding with the administration of 17α-methylated oral AAS – even in low dosages",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "finding",
-     "text": "Oral anabolic-androgenic steroids consistently increase LDL-cholesterol.",
-     "quote": "Oral AAS again demonstrate unfavorable changes, consistently increasing LDL-cholesterol",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "the true long-term impact on well-defined clinical endpoints such as cardiovascular morbidity and mortality remains elusive.",
-     "why": "no sentence"
-    }
-   ]
+   "kept": 3,
+   "thrown": []
   },
   {
    "title": "Caution: Bodybuilding Products Can Be Risky",
    "read": "page",
    "kind": "official",
    "at": "https://www.fda.gov/consumers/consumer-updates/caution-bodybuilding-products-can-be-risky",
-   "kept": 3,
-   "thrown": []
+   "kept": 1,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "",
+     "quote": "In addition to liver injury, anabolic (tissue/muscle building) steroids and steroid-like substances have been associated with serious reactions such as: Severe acne; Hair loss; Altered mood; Irritabil",
+     "why": "no sentence"
+    },
+    {
+     "kind": "finding",
+     "text": "Anabolic steroids are associated with serious non‑life‑threatening reactions including severe acne, hair loss, altered mood, irritability, increased aggression, depression, sexual dysfunction, and tes",
+     "quote": "",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "finding",
+     "text": "",
+     "quote": "They have also been associated with life‑threatening reactions such as: Kidney damage; Heart attack; Stroke; Pulmonary embolism (blood clots in the lungs); Deep vein thrombosis (blood clots that occur",
+     "why": "no sentence"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "The FDA found many of the bodybuilding products that illegally contain steroids and steroid‑like substances, marketed online and in retail stores, are labeled as “dietary supplements,” even if they do",
+     "why": "no sentence"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "FDA can pursue regulatory and enforcement actions against sellers of these illegal products. However, this can be challenging, particularly when some sellers operate exclusively online. Company names ",
+     "why": "no sentence"
+    }
+   ]
   },
   {
    "title": "Image and performance enhancing drug (IPEDs)",
    "read": "page",
    "kind": "official",
    "at": "https://www.talktofrank.com/drug/image-and-performance-enhancing-drug",
-   "kept": 2,
+   "kept": 3,
    "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "F4",
+   "F8",
+   "F5",
    "F1",
-   "F6"
+   "F7"
   ],
   "direct": "",
   "but": [
-   "L1"
+   "L2"
   ],
   "how": [
    [
-    "F6",
-    "F7"
-   ],
-   [
     "DB",
+    "F5",
     "F4",
-    "F5"
+    "F6"
    ],
    [
     "DA",
-    "F1"
+    "F1",
+    "F2",
+    "F3"
+   ],
+   [
+    "F7"
+   ],
+   [
+    "F8",
+    "F9",
+    "F10"
    ]
   ],
   "unanswered": ""
  },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.781,
+   "but": 0.9589,
+   "how1": 0.4543,
+   "how2": 0.7108,
+   "how3": 0.9658,
+   "how4": 0.5683
+  },
+  "scores_quotes_alone": {
+   "short": 0.4371,
+   "but": 0.5206,
+   "how1": 0.78,
+   "how2": 0.8134,
+   "how3": 0.8212,
+   "how4": 0.4747
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Anabolic steroids are synthetic testosterone derivatives used to build muscle and strength. They can cause acne, liver injury, and life-threatening heart problems.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "frank_image-and-performance-enhancing-drug",
+       "where": "Mixing IPEDs with other drugs / How does it make people behave?",
+       "quote": "Commonly used IPEDs include substances taken to: prevent sleepiness and fatigue, and keep the brain active; change body weight; enhance muscle size or build strength; change appearance of skin",
+       "sha": "e84eab2df62b1cc6"
+      },
+      {
+       "label": "F5",
+       "ref": "bond_2022",
+       "where": "Abstract",
+       "quote": "AAS and their metabolites can cause side effects such as acne vulgaris, hypertension, hepatotoxicity, dyslipidemia, testosterone deficiency, erectile dysfunction, gynecomastia, and cardiomyopathy.",
+       "sha": "1a31c4f8d198ce58"
+      },
+      {
+       "label": "F1",
+       "ref": "liu_2019",
+       "where": "Discussion",
+       "quote": "AAS has a protective effect on the cardiovascular system in the physiological dose range. However, supraphysiological AAS doses produce toxicity in the cardiovascular system, which significantly increases the cardiovascular risk",
+       "sha": "e7bb5e8761f22993"
+      },
+      {
+       "label": "F7",
+       "ref": "fdaconsumer_caution-bodybuilding-products-can-be-ris",
+       "where": "Top of the page",
+       "quote": "The U.S. Food and Drug Administration found some bodybuilding products may illegally contain steroids or steroid-like substances associated with potentially serious health risks which can be life-threatening. The FDA is aware of adverse event reports, including those showing evidence of serious liver injury.",
+       "sha": "ad4953194a32c09b"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Passages do not state that anabolic steroids are synthetic testosterone derivatives; they describe them as a class of hormones or IPEDs without specifying they are synthetic testosterone derivatives."
+    },
+    {
+     "part": "but",
+     "text": "As of 2022, the true long-term impact on heart-related illness and death is not yet known.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "bond_2022",
+       "where": "4 Conclusion",
+       "quote": "the true long-term impact on well-defined clinical endpoints such as cardiovascular morbidity and mortality remains elusive.",
+       "sha": "013f9fb28ae108e9"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "Side effects can include acne, high blood pressure, liver damage, low testosterone, erectile dysfunction, and enlarged breasts in men.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "bond_2022",
+       "where": "Abstract",
+       "quote": "This review provides an up-to-date and comprehensive overview on how these hormones work and what side effects they might elicit.",
+       "sha": "1a31c4f8d198ce58"
+      },
+      {
+       "label": "F5",
+       "ref": "bond_2022",
+       "where": "Abstract",
+       "quote": "AAS and their metabolites can cause side effects such as acne vulgaris, hypertension, hepatotoxicity, dyslipidemia, testosterone deficiency, erectile dysfunction, gynecomastia, and cardiomyopathy.",
+       "sha": "1a31c4f8d198ce58"
+      },
+      {
+       "label": "F4",
+       "ref": "bond_2022",
+       "where": "4 Conclusion",
+       "quote": "Side effects range from cosmetic issues such as acne vulgaris and clitoromegaly in women, to potentially life-threatening such as cardiovascular disease.",
+       "sha": "013f9fb28ae108e9"
+      },
+      {
+       "label": "F6",
+       "ref": "bond_2022",
+       "where": "3 Side effects › 3.12 Gynecomastia",
+       "quote": "the prevalence of gynecomastia increased from 7% at baseline to 19% at the end of an AAS cycle in the HAARLEM study.",
+       "sha": "1a303d51e64f9c9d"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "High doses can cause heart toxicity, sudden cardiac arrest, and increased risks of heart attacks or irregular heartbeats.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "liu_2019",
+       "where": "Abstract",
+       "quote": "Anabolic‑androgenic steroids (AAS) represents a group of synthetic testosterone derivatives that play an important role in clinical treatment.",
+       "sha": "dc82acaced7b0a13"
+      },
+      {
+       "label": "F1",
+       "ref": "liu_2019",
+       "where": "Discussion",
+       "quote": "AAS has a protective effect on the cardiovascular system in the physiological dose range. However, supraphysiological AAS doses produce toxicity in the cardiovascular system, which significantly increases the cardiovascular risk",
+       "sha": "e7bb5e8761f22993"
+      },
+      {
+       "label": "F2",
+       "ref": "liu_2019",
+       "where": "Effects of AAS on the Cardiovascular System › Sudden cardiac arrest",
+       "quote": "Clinical cases have demonstrated that AAS abuse is associated with sudden cardiac arrest, but the mechanism of the sudden cardiac arrest remains unknown.",
+       "sha": "63f4257ae8f765fd"
+      },
+      {
+       "label": "F3",
+       "ref": "liu_2019",
+       "where": "Conclusion",
+       "quote": "AASs can increase protein synthesis, muscle growth, and erythropoiesis, and they also play key roles in clinical treatment. However, abuse of AAS has a toxic effect on the cardiovascular system, which significantly increases the incidence of cardiovascular diseases such as coronary atherosclerosis, hypertension, myocardial necrosis, cardiac hypertrophy, thromboembolism, and arrhythmia.",
+       "sha": "3e15ed725d3af314"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Some bodybuilding products may illegally contain steroids that are linked to serious liver injury.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "fdaconsumer_caution-bodybuilding-products-can-be-ris",
+       "where": "Top of the page",
+       "quote": "The U.S. Food and Drug Administration found some bodybuilding products may illegally contain steroids or steroid-like substances associated with potentially serious health risks which can be life-threatening. The FDA is aware of adverse event reports, including those showing evidence of serious liver injury.",
+       "sha": "ad4953194a32c09b"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "These drugs, usually taken as tablets or liquids for injection, are used to change body weight or muscle size.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "frank_image-and-performance-enhancing-drug",
+       "where": "Mixing IPEDs with other drugs / How does it make people behave?",
+       "quote": "Commonly used IPEDs include substances taken to: prevent sleepiness and fatigue, and keep the brain active; change body weight; enhance muscle size or build strength; change appearance of skin",
+       "sha": "e84eab2df62b1cc6"
+      },
+      {
+       "label": "F9",
+       "ref": "frank_image-and-performance-enhancing-drug",
+       "where": "Mixing IPEDs with other drugs / What does it look like?",
+       "quote": "Anabolic steroids – these usually come as a liquid for injection or as a tablet.",
+       "sha": "d6ac1730b198e86d"
+      },
+      {
+       "label": "F10",
+       "ref": "frank_image-and-performance-enhancing-drug",
+       "where": "Mixing IPEDs with other drugs / How does it make people behave?",
+       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+       "sha": "e84eab2df62b1cc6"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
  "panel": {
   "gemini:gemini-3.5-flash-lite": {
    "short": [
@@ -551,512 +872,42 @@
   },
   "gemini:gemini-3.6-flash": {
    "short": [
-    false,
-    "The FDA passage categorizes heart attacks and strokes specifically as life-threatening reactions, rather than serious reactions."
+    true,
+    ""
    ],
    "but": [
     true,
     ""
    ],
    "how1": [
-    false,
-    "The FDA passage lists 'Altered mood' and 'Increased aggression', not 'mood changes' or 'aggression'."
-   ],
-   "how2": [
     true,
     ""
    ],
+   "how2": [
+    false,
+    "The passages state that supraphysiological doses produce toxicity in the cardiovascular system (not specifically the heart) which increases cardiovascular risk, and that AAS abuse (not general use) is associated with sudden cardiac arrest."
+   ],
    "how3": [
     false,
-    "The passage reports the 'prevalence of gynecomastia' going from 7% at baseline to 19% at the end of an AAS cycle, not a 'rate of breast tissue growth in men... after a steroid cycle'."
+    " The passage says that some bodybuilding products \"may illegally contain steroids\", whereas the sentence states as fact that they \"illegally contain steroids\"."
    ],
    "how4": [
     false,
-    "The passage uses the term 'supraphysiological AAS doses' and does not state 'doses higher than the body naturally makes', nor does it state 'can damage the heart' (it states they 'produce toxicity in the cardiovascular system')."
+    "The passage says anabolic steroids \"usually come as a liquid for injection or as a tablet\", not that they are \"usually taken as\" such, and it attributes changing body weight and enhancing muscle size to IPEDs generally rather than anabolic "
    ]
   }
  },
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.0405,
-   "but": 0.9801,
-   "how1": 0.9191,
-   "how2": 0.8221,
-   "how3": 0.1978,
-   "how4": 0.3661
-  },
-  "scores_quotes_alone": {
-   "short": 0.1219,
-   "but": 0.7863,
-   "how1": 0.5159,
-   "how2": 0.4046,
-   "how3": 0.6428,
-   "how4": 0.5315
-  }
- },
- "tries": [
-  {
-   "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Anabolic steroids can cause acne, high blood pressure, and heart damage. They are linked to serious reactions like heart attacks and strokes.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "bond_2022",
-       "where": "Abstract",
-       "quote": "AAS and their metabolites can cause side effects such as acne vulgaris, hypertension, hepatotoxicity, dyslipidemia, testosterone deficiency, erectile dysfunction, gynecomastia, and cardiomyopathy.",
-       "sha": "1a31c4f8d198ce58"
-      },
-      {
-       "label": "F1",
-       "ref": "liu_2019",
-       "where": "Discussion",
-       "quote": "AAS has a protective effect on the cardiovascular system in the physiological dose range. However, supraphysiological AAS doses produce toxicity in the cardiovascular system, which significantly increases the cardiovascular risk",
-       "sha": "e7bb5e8761f22993"
-      },
-      {
-       "label": "F6",
-       "ref": "fdaconsumer_caution-bodybuilding-products-can-be-ris",
-       "where": "Top of the page",
-       "quote": "anabolic (tissue/muscle building) steroids and steroid-like substances have been associated with serious reactions such as: Severe acne; Hair loss; Altered mood; Irritability; Increased aggression; Depression; Sexual dysfunction; Testicular shrinkage",
-       "sha": "ad4953194a32c09b"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage lists heart attacks and strokes under \"life-threatening reactions,\" distinguishing them from the separate category of \"serious reactions.\""
-    },
-    {
-     "part": "but",
-     "text": "Earlier work found that self-reported doses make it hard to objectively assess exact data.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "liu_2019",
-       "where": "Discussion",
-       "quote": "First, a general limitation of these studies results from the information about AAS doses and cycles of use/abuse, which is self‑reported, and it is difficult to objectively assess the exact data.",
-       "sha": "e318d1d063f79968"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage does not state that earlier work found this; it describes self-reported dose information as a general limitation of the reviewed studies."
-    },
-    {
-     "part": "how1",
-     "text": "Anabolic steroids are associated with severe acne, hair loss, mood changes, aggression, depression, sexual dysfunction, and testicular shrinkage.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "fdaconsumer_caution-bodybuilding-products-can-be-ris",
-       "where": "Top of the page",
-       "quote": "anabolic (tissue/muscle building) steroids and steroid-like substances have been associated with serious reactions such as: Severe acne; Hair loss; Altered mood; Irritability; Increased aggression; Depression; Sexual dysfunction; Testicular shrinkage",
-       "sha": "ad4953194a32c09b"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage specifies \"Altered mood\" and \"Increased aggression\" rather than \"mood changes\" and \"aggression,\" and applies to \"anabolic... steroids and steroid-like substances.\""
-    },
-    {
-     "part": "how2",
-     "text": "They are also associated with life-threatening reactions such as kidney damage, heart attack, stroke, and blood clots in the lungs or deep veins.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "fdaconsumer_caution-bodybuilding-products-can-be-ris",
-       "where": "Top of the page",
-       "quote": "They have also been associated with life-threatening reactions such as: Kidney damage; Heart attack; Stroke; Pulmonary embolism (blood clots in the lungs); Deep vein thrombosis (blood clots that occur in veins deep in the body)",
-       "sha": "ad4953194a32c09b"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "In the HAARLEM study, the rate of breast tissue growth in men rose from 7% to 19% after a steroid cycle.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "bond_2022",
-       "where": "Abstract",
-       "quote": "This review provides an up-to-date and comprehensive overview on how these hormones work and what side effects they might elicit.",
-       "sha": "1a31c4f8d198ce58"
-      },
-      {
-       "label": "F4",
-       "ref": "bond_2022",
-       "where": "Abstract",
-       "quote": "AAS and their metabolites can cause side effects such as acne vulgaris, hypertension, hepatotoxicity, dyslipidemia, testosterone deficiency, erectile dysfunction, gynecomastia, and cardiomyopathy.",
-       "sha": "1a31c4f8d198ce58"
-      },
-      {
-       "label": "F5",
-       "ref": "bond_2022",
-       "where": "3 Side effects › 3.12 Gynecomastia",
-       "quote": "the prevalence of gynecomastia increased from 7% at baseline to 19% at the end of an AAS cycle in the HAARLEM study.",
-       "sha": "1a303d51e64f9c9d"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage discusses the \"prevalence of gynecomastia\" increasing \"at the end of an AAS cycle,\" not the \"rate of breast tissue growth in men\" rising \"after a steroid cycle.\""
-    },
-    {
-     "part": "how4",
-     "text": "Doses higher than the body naturally makes cause heart toxicity that significantly increases cardiovascular risk.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "liu_2019",
-       "where": "Abstract",
-       "quote": "Anabolic-androgenic steroids (AAS) represents a group of synthetic testosterone derivatives that play an important role in clinical treatment. These drugs are widely abused among the general public to increase lean weight and improve athletic performance.",
-       "sha": "dc82acaced7b0a13"
-      },
-      {
-       "label": "F1",
-       "ref": "liu_2019",
-       "where": "Discussion",
-       "quote": "AAS has a protective effect on the cardiovascular system in the physiological dose range. However, supraphysiological AAS doses produce toxicity in the cardiovascular system, which significantly increases the cardiovascular risk",
-       "sha": "e7bb5e8761f22993"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage specifies \"toxicity in the cardiovascular system\" rather than \"heart toxicity.\""
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Anabolic steroids can cause acne, high blood pressure, and liver damage. They are also linked to heart attacks, strokes, and kidney damage.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "bond_2022",
-       "where": "Abstract",
-       "quote": "AAS and their metabolites can cause side effects such as acne vulgaris, hypertension, hepatotoxicity, dyslipidemia, testosterone deficiency, erectile dysfunction, gynecomastia, and cardiomyopathy.",
-       "sha": "1a31c4f8d198ce58"
-      },
-      {
-       "label": "F1",
-       "ref": "liu_2019",
-       "where": "Discussion",
-       "quote": "AAS has a protective effect on the cardiovascular system in the physiological dose range. However, supraphysiological AAS doses produce toxicity in the cardiovascular system, which significantly increases the cardiovascular risk",
-       "sha": "e7bb5e8761f22993"
-      },
-      {
-       "label": "F6",
-       "ref": "fdaconsumer_caution-bodybuilding-products-can-be-ris",
-       "where": "Top of the page",
-       "quote": "anabolic (tissue/muscle building) steroids and steroid-like substances have been associated with serious reactions such as: Severe acne; Hair loss; Altered mood; Irritability; Increased aggression; Depression; Sexual dysfunction; Testicular shrinkage",
-       "sha": "ad4953194a32c09b"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "Studies rely on self-reported doses and usage cycles, making it difficult to objectively assess the exact data.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "liu_2019",
-       "where": "Discussion",
-       "quote": "First, a general limitation of these studies results from the information about AAS doses and cycles of use/abuse, which is self‑reported, and it is difficult to objectively assess the exact data.",
-       "sha": "e318d1d063f79968"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage refers specifically to 'these studies' (studies on AAS toxicity in the cardiovascular system), whereas the sentence makes a general statement about studies."
-    },
-    {
-     "part": "how1",
-     "text": "Anabolic steroids are associated with severe acne, hair loss, mood changes, aggression, depression, sexual dysfunction, and testicular shrinkage.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "fdaconsumer_caution-bodybuilding-products-can-be-ris",
-       "where": "Top of the page",
-       "quote": "anabolic (tissue/muscle building) steroids and steroid-like substances have been associated with serious reactions such as: Severe acne; Hair loss; Altered mood; Irritability; Increased aggression; Depression; Sexual dysfunction; Testicular shrinkage",
-       "sha": "ad4953194a32c09b"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage specifies 'Altered mood' and 'Increased aggression', which the sentence changes to 'mood changes' and 'aggression'."
-    },
-    {
-     "part": "how2",
-     "text": "They are also associated with life-threatening reactions such as kidney damage, heart attack, stroke, and blood clots in the lungs or deep veins.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "fdaconsumer_caution-bodybuilding-products-can-be-ris",
-       "where": "Top of the page",
-       "quote": "They have also been associated with life-threatening reactions such as: Kidney damage; Heart attack; Stroke; Pulmonary embolism (blood clots in the lungs); Deep vein thrombosis (blood clots that occur in veins deep in the body)",
-       "sha": "ad4953194a32c09b"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "In the HAARLEM study, the rate of breast tissue growth in men rose from 7% to 19% after a steroid cycle.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "bond_2022",
-       "where": "Abstract",
-       "quote": "This review provides an up-to-date and comprehensive overview on how these hormones work and what side effects they might elicit.",
-       "sha": "1a31c4f8d198ce58"
-      },
-      {
-       "label": "F4",
-       "ref": "bond_2022",
-       "where": "Abstract",
-       "quote": "AAS and their metabolites can cause side effects such as acne vulgaris, hypertension, hepatotoxicity, dyslipidemia, testosterone deficiency, erectile dysfunction, gynecomastia, and cardiomyopathy.",
-       "sha": "1a31c4f8d198ce58"
-      },
-      {
-       "label": "F5",
-       "ref": "bond_2022",
-       "where": "3 Side effects › 3.12 Gynecomastia",
-       "quote": "the prevalence of gynecomastia increased from 7% at baseline to 19% at the end of an AAS cycle in the HAARLEM study.",
-       "sha": "1a303d51e64f9c9d"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage reports that the 'prevalence of gynecomastia' increased from 7% to 19%, not 'the rate of breast tissue growth'."
-    },
-    {
-     "part": "how4",
-     "text": "Doses higher than the body naturally makes cause heart damage that significantly increases the risk of heart problems.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "liu_2019",
-       "where": "Abstract",
-       "quote": "Anabolic-androgenic steroids (AAS) represents a group of synthetic testosterone derivatives that play an important role in clinical treatment. These drugs are widely abused among the general public to increase lean weight and improve athletic performance.",
-       "sha": "dc82acaced7b0a13"
-      },
-      {
-       "label": "F1",
-       "ref": "liu_2019",
-       "where": "Discussion",
-       "quote": "AAS has a protective effect on the cardiovascular system in the physiological dose range. However, supraphysiological AAS doses produce toxicity in the cardiovascular system, which significantly increases the cardiovascular risk",
-       "sha": "e7bb5e8761f22993"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "Passage mentions cardiovascular toxicity but does not explicitly state \"heart damage\""
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Anabolic steroids can cause acne, high blood pressure, and heart damage. They are linked to serious reactions like heart attacks and strokes.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "bond_2022",
-       "where": "Abstract",
-       "quote": "AAS and their metabolites can cause side effects such as acne vulgaris, hypertension, hepatotoxicity, dyslipidemia, testosterone deficiency, erectile dysfunction, gynecomastia, and cardiomyopathy.",
-       "sha": "1a31c4f8d198ce58"
-      },
-      {
-       "label": "F1",
-       "ref": "liu_2019",
-       "where": "Discussion",
-       "quote": "AAS has a protective effect on the cardiovascular system in the physiological dose range. However, supraphysiological AAS doses produce toxicity in the cardiovascular system, which significantly increases the cardiovascular risk",
-       "sha": "e7bb5e8761f22993"
-      },
-      {
-       "label": "F6",
-       "ref": "fdaconsumer_caution-bodybuilding-products-can-be-ris",
-       "where": "Top of the page",
-       "quote": "anabolic (tissue/muscle building) steroids and steroid-like substances have been associated with serious reactions such as: Severe acne; Hair loss; Altered mood; Irritability; Increased aggression; Depression; Sexual dysfunction; Testicular shrinkage",
-       "sha": "ad4953194a32c09b"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The FDA passage categorizes heart attacks and strokes specifically as life-threatening reactions, rather than serious reactions."
-    },
-    {
-     "part": "but",
-     "text": "Studies on heart risks rely on people reporting their own doses and use cycles, making exact data hard to verify.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "liu_2019",
-       "where": "Discussion",
-       "quote": "First, a general limitation of these studies results from the information about AAS doses and cycles of use/abuse, which is self‑reported, and it is difficult to objectively assess the exact data.",
-       "sha": "e318d1d063f79968"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Anabolic steroids are associated with severe acne, hair loss, mood changes, aggression, depression, sexual dysfunction, and testicular shrinkage.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "fdaconsumer_caution-bodybuilding-products-can-be-ris",
-       "where": "Top of the page",
-       "quote": "anabolic (tissue/muscle building) steroids and steroid-like substances have been associated with serious reactions such as: Severe acne; Hair loss; Altered mood; Irritability; Increased aggression; Depression; Sexual dysfunction; Testicular shrinkage",
-       "sha": "ad4953194a32c09b"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The FDA passage lists 'Altered mood' and 'Increased aggression', not 'mood changes' or 'aggression'."
-    },
-    {
-     "part": "how2",
-     "text": "They are also linked to life-threatening reactions such as kidney damage, heart attack, stroke, and blood clots in the lungs or deep veins.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "fdaconsumer_caution-bodybuilding-products-can-be-ris",
-       "where": "Top of the page",
-       "quote": "They have also been associated with life-threatening reactions such as: Kidney damage; Heart attack; Stroke; Pulmonary embolism (blood clots in the lungs); Deep vein thrombosis (blood clots that occur in veins deep in the body)",
-       "sha": "ad4953194a32c09b"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "In the HAARLEM study, the rate of breast tissue growth in men rose from 7% to 19% after a steroid cycle.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "bond_2022",
-       "where": "Abstract",
-       "quote": "This review provides an up-to-date and comprehensive overview on how these hormones work and what side effects they might elicit.",
-       "sha": "1a31c4f8d198ce58"
-      },
-      {
-       "label": "F4",
-       "ref": "bond_2022",
-       "where": "Abstract",
-       "quote": "AAS and their metabolites can cause side effects such as acne vulgaris, hypertension, hepatotoxicity, dyslipidemia, testosterone deficiency, erectile dysfunction, gynecomastia, and cardiomyopathy.",
-       "sha": "1a31c4f8d198ce58"
-      },
-      {
-       "label": "F5",
-       "ref": "bond_2022",
-       "where": "3 Side effects › 3.12 Gynecomastia",
-       "quote": "the prevalence of gynecomastia increased from 7% at baseline to 19% at the end of an AAS cycle in the HAARLEM study.",
-       "sha": "1a303d51e64f9c9d"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage reports the 'prevalence of gynecomastia' going from 7% at baseline to 19% at the end of an AAS cycle, not a 'rate of breast tissue growth in men... after a steroid cycle'."
-    },
-    {
-     "part": "how4",
-     "text": "Doses higher than the body naturally makes can damage the heart and significantly increase cardiovascular risk.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "liu_2019",
-       "where": "Abstract",
-       "quote": "Anabolic-androgenic steroids (AAS) represents a group of synthetic testosterone derivatives that play an important role in clinical treatment. These drugs are widely abused among the general public to increase lean weight and improve athletic performance.",
-       "sha": "dc82acaced7b0a13"
-      },
-      {
-       "label": "F1",
-       "ref": "liu_2019",
-       "where": "Discussion",
-       "quote": "AAS has a protective effect on the cardiovascular system in the physiological dose range. However, supraphysiological AAS doses produce toxicity in the cardiovascular system, which significantly increases the cardiovascular risk",
-       "sha": "e7bb5e8761f22993"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage uses the term 'supraphysiological AAS doses' and does not state 'doses higher than the body naturally makes', nor does it state 'can damage the heart' (it states they 'produce toxicity in the cardiovascular system')."
-    }
-   ]
-  }
- ],
  "dropped": [
   {
-   "try": 3,
-   "part": "how1",
-   "text": "Anabolic steroids are associated with severe acne, hair loss, mood changes, aggression, depression, sexual dysfunction, and testicular shrinkage.",
-   "rests_on": [
-    {
-     "label": "F6",
-     "ref": "fdaconsumer_caution-bodybuilding-products-can-be-ris",
-     "where": "Top of the page",
-     "quote": "anabolic (tissue/muscle building) steroids and steroid-like substances have been associated with serious reactions such as: Severe acne; Hair loss; Altered mood; Irritability; Increased aggression; Depression; Sexual dysfunction; Testicular shrinkage",
-     "sha": "ad4953194a32c09b"
-    }
-   ],
-   "by": "a further reader",
-   "said": "a further reader (gemini-3.6-flash) did not accept it: The FDA passage lists 'Altered mood' and 'Increased aggression', not 'mood changes' or 'aggression'."
-  },
-  {
-   "try": 3,
-   "part": "how3",
-   "text": "In the HAARLEM study, the rate of breast tissue growth in men rose from 7% to 19% after a steroid cycle.",
-   "rests_on": [
-    {
-     "label": "DB",
-     "ref": "bond_2022",
-     "where": "Abstract",
-     "quote": "This review provides an up-to-date and comprehensive overview on how these hormones work and what side effects they might elicit.",
-     "sha": "1a31c4f8d198ce58"
-    },
-    {
-     "label": "F4",
-     "ref": "bond_2022",
-     "where": "Abstract",
-     "quote": "AAS and their metabolites can cause side effects such as acne vulgaris, hypertension, hepatotoxicity, dyslipidemia, testosterone deficiency, erectile dysfunction, gynecomastia, and cardiomyopathy.",
-     "sha": "1a31c4f8d198ce58"
-    },
-    {
-     "label": "F5",
-     "ref": "bond_2022",
-     "where": "3 Side effects › 3.12 Gynecomastia",
-     "quote": "the prevalence of gynecomastia increased from 7% at baseline to 19% at the end of an AAS cycle in the HAARLEM study.",
-     "sha": "1a303d51e64f9c9d"
-    }
-   ],
-   "by": "a further reader",
-   "said": "a further reader (gemini-3.6-flash) did not accept it: The passage reports the 'prevalence of gynecomastia' going from 7% at baseline to 19% at the end of an AAS cycle, not a 'rate of breast tissue growth in men... after a steroid cycle'."
-  },
-  {
-   "try": 3,
-   "part": "how4",
-   "text": "Doses higher than the body naturally makes can damage the heart and significantly increase cardiovascular risk.",
+   "try": 2,
+   "part": "how2",
+   "text": "High doses produce toxicity in the heart that significantly increases risk, and use is associated with sudden cardiac arrest.",
    "rests_on": [
     {
      "label": "DA",
      "ref": "liu_2019",
      "where": "Abstract",
-     "quote": "Anabolic-androgenic steroids (AAS) represents a group of synthetic testosterone derivatives that play an important role in clinical treatment. These drugs are widely abused among the general public to increase lean weight and improve athletic performance.",
+     "quote": "Anabolic‑androgenic steroids (AAS) represents a group of synthetic testosterone derivatives that play an important role in clinical treatment.",
      "sha": "dc82acaced7b0a13"
     },
     {
@@ -1065,12 +916,77 @@
      "where": "Discussion",
      "quote": "AAS has a protective effect on the cardiovascular system in the physiological dose range. However, supraphysiological AAS doses produce toxicity in the cardiovascular system, which significantly increases the cardiovascular risk",
      "sha": "e7bb5e8761f22993"
+    },
+    {
+     "label": "F2",
+     "ref": "liu_2019",
+     "where": "Effects of AAS on the Cardiovascular System › Sudden cardiac arrest",
+     "quote": "Clinical cases have demonstrated that AAS abuse is associated with sudden cardiac arrest, but the mechanism of the sudden cardiac arrest remains unknown.",
+     "sha": "63f4257ae8f765fd"
+    },
+    {
+     "label": "F3",
+     "ref": "liu_2019",
+     "where": "Conclusion",
+     "quote": "AASs can increase protein synthesis, muscle growth, and erythropoiesis, and they also play key roles in clinical treatment. However, abuse of AAS has a toxic effect on the cardiovascular system, which significantly increases the incidence of cardiovascular diseases such as coronary atherosclerosis, hypertension, myocardial necrosis, cardiac hypertrophy, thromboembolism, and arrhythmia.",
+     "sha": "3e15ed725d3af314"
     }
    ],
    "by": "a further reader",
-   "said": "a further reader (gemini-3.6-flash) did not accept it: The passage uses the term 'supraphysiological AAS doses' and does not state 'doses higher than the body naturally makes', nor does it state 'can damage the heart' (it states they 'produce toxicity in the cardiovascular system')."
+   "said": "a further reader (gemini-3.6-flash) did not accept it: The passages state that supraphysiological doses produce toxicity in the cardiovascular system (not specifically the heart) which increases cardiovascular risk, and that AAS abuse (not general use) is associated with sudden cardiac arrest."
+  },
+  {
+   "try": 2,
+   "part": "how3",
+   "text": "Some bodybuilding products illegally containing steroids are linked to serious liver injury.",
+   "rests_on": [
+    {
+     "label": "F7",
+     "ref": "fdaconsumer_caution-bodybuilding-products-can-be-ris",
+     "where": "Top of the page",
+     "quote": "The U.S. Food and Drug Administration found some bodybuilding products may illegally contain steroids or steroid-like substances associated with potentially serious health risks which can be life-threatening. The FDA is aware of adverse event reports, including those showing evidence of serious liver injury.",
+     "sha": "ad4953194a32c09b"
+    }
+   ],
+   "by": "a further reader",
+   "said": "a further reader (gemini-3.6-flash) did not accept it:  The passage says that some bodybuilding products \"may illegally contain steroids\", whereas the sentence states as fact that they \"illegally contain steroids\"."
+  },
+  {
+   "try": 2,
+   "part": "how4",
+   "text": "These hormones are usually taken as a liquid for injection or a tablet to change body weight or muscle size.",
+   "rests_on": [
+    {
+     "label": "F8",
+     "ref": "frank_image-and-performance-enhancing-drug",
+     "where": "Mixing IPEDs with other drugs / How does it make people behave?",
+     "quote": "Commonly used IPEDs include substances taken to: prevent sleepiness and fatigue, and keep the brain active; change body weight; enhance muscle size or build strength; change appearance of skin",
+     "sha": "e84eab2df62b1cc6"
+    },
+    {
+     "label": "F9",
+     "ref": "frank_image-and-performance-enhancing-drug",
+     "where": "Mixing IPEDs with other drugs / What does it look like?",
+     "quote": "Anabolic steroids – these usually come as a liquid for injection or as a tablet.",
+     "sha": "d6ac1730b198e86d"
+    },
+    {
+     "label": "F10",
+     "ref": "frank_image-and-performance-enhancing-drug",
+     "where": "Mixing IPEDs with other drugs / How does it make people behave?",
+     "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+     "sha": "e84eab2df62b1cc6"
+    }
+   ],
+   "by": "a further reader",
+   "said": "a further reader (gemini-3.6-flash) did not accept it: The passage says anabolic steroids \"usually come as a liquid for injection or as a tablet\", not that they are \"usually taken as\" such, and it attributes changing body weight and enhancing muscle size to IPEDs generally rather than anabolic "
   }
  ],
+ "stakes": "dying",
+ "with_checked": {
+  "differs": [],
+  "same": []
+ },
  "place": {
   "home": "new:Anabolic steroids and other body-building drugs",
   "also": [],
