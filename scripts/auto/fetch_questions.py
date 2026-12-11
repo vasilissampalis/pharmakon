@@ -158,7 +158,7 @@ COUNTS_NOTE = ("The site's own server, each day: how many short answers at once 
                "(site/worker/_worker.js, anCount, keys am:<day>; docs/AUTOMATION.md, decision 55). Numbers only: never a question or anything of a reader. Read here by "
                "scripts/auto/fetch_questions.py --counts (every Auto run); used by scripts/editor/metrics.py and by the background lane, which keeps the website's own share "
                "of the credit out of what it spends (scripts/auto/llm.py, site_left).")
-COUNT_KEYS = ("asked", "answered", "kept", "held", "ms", "ms_a", "usd", "judged", "jusd", "pga", "pgg", "pgl")   # (2.34.3) judged, jusd: the papers list read by a model, and its money; (2.34.4) pga, pgg, pgl: official pages asked for, there, still being read
+COUNT_KEYS = ("asked", "answered", "kept", "held", "ms", "ms_a", "usd", "judged", "jusd", "pga", "pgg", "pgl", "pm")   # (2.34.3) judged, jusd: the papers list read by a model, and its money; (2.34.4) pga, pgg, pgl: official pages asked for, there, still being read; (2.38) pm: searches PubMed's own index answered in Europe PMC's place (decision 67 continued)
 
 
 def clean_counts(key, v):
