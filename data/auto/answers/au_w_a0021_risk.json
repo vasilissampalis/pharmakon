@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_a0021_risk",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_a0021_risk",
  "question": "What are the risks of kanna?",
@@ -15,24 +15,25 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-02",
+  "on": "2026-12-11",
   "models": {
    "reader": "gemini:gemini-3.5-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "openrouter:openai/gpt-6-luna",
+   "checker": "@cf/openai/gpt-oss-120b",
    "planner": "groq:openai/gpt-oss-120b",
    "also1": "gemini:gemini-3.5-flash-lite",
    "also2": "gemini:gemini-3.6-flash",
    "team": "team I",
    "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
    "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
    "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "46780337980",
+  "run": "48721491067",
   "read_by": {
-   "gemini-3.1-flash-lite": 2,
-   "gemini-3.5-flash-lite": 2
+   "gemini-3.5-flash-lite": 2,
+   "gpt-oss-20b": 1,
+   "gemini-3.1-flash-lite": 1
   },
   "read_seconds": 8,
   "from": {
@@ -40,18 +41,17 @@
    "summaries": 0,
    "official": 0
   },
-  "neurons": 0.0,
-  "seconds": 81
+  "neurons": 146.9,
+  "seconds": 74
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The passages mention mild headaches and hypnotic (sleepy) effects, but do not mention feeling drunk or harmful use.); but (The passages note few reports, but do not explicitly state that the prevalence of risks is unknown.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "read": "4 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Kanna's side effects were described as mild, such as headaches and a drowsy, sleepy feeling. In a small trial of a kanna extract, some people had stomach upset that went away on its own.”: The review says headaches and hypnotic effects were mild, but does not specifically attribute",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.08, but 0.68, how1 0.95, how2 0.98, how3 0.99",
-  "check": "short: NOT accepted: The passages do not specifically link kanna to headaches or hypnotic effects, and they say Zembrin was studied preclinically, not specifically in animal studies.; but: accepted; how1: accepted; how2: accepted; how3: accepted",
-  "rules": "2 How-do-we-know line(s) say only what the short answer says: kept in the record, never shown"
+  "rules": "broken at try 3: how2: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how2: it repeats 12 words of the short answer (“effects is critical for mitigating undesirable outcomes such as”): each line of How adds something the short answer does not already say; short: a clinical word where an everyday one exists (“intoxication”): say it plainly",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.07, but 0.43, how1 0.10, how2 0.80",
+  "check": "not accepted at try 2: a second reader did not accept short (The passages mention mild headaches and hypnotic (sleepy) effects, but do not mention feeling drunk or harmful use.); but (The passages note few reports, but do not explicitly state that the prevalence of risks is unknown.). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
  },
  "sources": [
   {
@@ -96,10 +96,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-02",
+     "verified_on": "2026-12-11",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-02"
+      "checked_on": "2026-12-11"
      }
     },
     "volume": "13",
@@ -116,29 +116,34 @@
    "people": false,
    "near": 0.371,
    "money": [],
-   "design": null,
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "We reviewed the psychiatric and neurological adverse effects associated with the consumption of herbal aphrodisiacs",
+    "text": "a review of psychiatric and neurological adverse effects associated with herbal aphrodisiacs"
+   },
    "findings": [
     {
-     "passage": 34,
-     "where": "3. Discussion › 3.10. General Discussion",
-     "quote": "Few clinical reports and few data were found for the side effects of bitter orange (C. aurantium), muirapuama (P. olacoides), and kanna (S. tortuosum), and only preclinical reports were found for muirapuama.",
-     "text": "Few clinical reports and few data were found for the side effects of kanna.",
+     "passage": 28,
+     "where": "3. Discussion › 3.8. Sceletium tortuosum (L.) N. E. Brown (Kanna)",
+     "quote": "Zembrin®, a standardized hydroalcoholic extract, was found to be safe and well-tolerated in preclinical studies with mild adverse effects and is widely sold as a dietary supplement.",
+     "text": "Zembrin, a standardized hydroalcoholic extract, was found to be safe and well-tolerated in preclinical studies with mild adverse effects.",
      "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 34,
      "where": "3. Discussion › 3.10. General Discussion",
-     "quote": "Psychiatric and neurological side effects included headaches and hypnotic effects and were mild.",
-     "text": "Psychiatric and neurological side effects of kanna included headaches and hypnotic effects and were mild.",
+     "quote": "Few clinical reports and few data were found for the side effects of bitter orange (C. aurantium), muirapuama (P. olacoides), and kanna (S. tortuosum)",
+     "text": "Few clinical reports and few data were found for the side effects of kanna.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 28,
-     "where": "3. Discussion › 3.8. Sceletium tortuosum (L.) N. E. Brown (Kanna)",
-     "quote": "Zembrin®, a standardized hydroalcoholic extract, was found to be safe and well-tolerated in preclinical studies with mild adverse effects and is widely sold as a dietary supplement.",
-     "text": "A standardized hydroalcoholic extract of kanna called Zembrin was found to be safe and well-tolerated in preclinical studies with mild adverse effects.",
+     "passage": 34,
+     "where": "3. Discussion › 3.10. General Discussion",
+     "quote": "Psychiatric and neurological side effects included headaches and hypnotic effects and were mild.",
+     "text": "Psychiatric and neurological side effects included headaches and hypnotic effects and were mild.",
      "id": "F3",
      "second_hand": ""
     }
@@ -180,10 +185,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-02",
+     "verified_on": "2026-12-11",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-02"
+      "checked_on": "2026-12-11"
      }
     },
     "volume": "15",
@@ -205,7 +210,7 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "A review of socio-pharmacological studies to evaluate the consequences of exposure to ethnomedicinal plants with psychoactive properties was conducted with the aim of identifying harm reduction strategies",
-    "text": "A review of socio-pharmacological studies on psychoactive plants in southern Africa."
+    "text": "A review of socio-pharmacological studies on the consequences of exposure to psychoactive plants in southern Africa."
    },
    "findings": [
     {
@@ -215,6 +220,14 @@
      "text": "There is a need to translate the understanding of the positive and negative consequences of Sceletium tortuosum.",
      "id": "F4",
      "second_hand": ""
+    },
+    {
+     "passage": 24,
+     "where": "Results and discussion › Social pharmacology",
+     "quote": "It cannot be over emphasized that an understanding of neurocognitive effects, whether positive or negative, is critical in the context of medical use to optimize any products that are developed. This is also important when it comes to clinical utility and mitigating undesirable outcomes such as intoxication and abuse.",
+     "text": "Understanding neurocognitive effects is critical for mitigating undesirable outcomes such as intoxication and use.",
+     "id": "F5",
+     "second_hand": ""
     }
    ],
    "limits": [
@@ -222,7 +235,7 @@
      "passage": 86,
      "where": "Conclusion",
      "quote": "Although the CNS effects of the psychoactive plants identified are known, little is known about their potential for abuse among TMPs and in some communities in southern Africa.",
-     "text": "Little is known about the potential for abuse of these psychoactive plants among traditional medical practitioners and in some communities in southern Africa.",
+     "text": "Little is known about the potential for use of these psychoactive plants among traditional medical practitioners and in some communities in southern Africa.",
      "id": "L1",
      "second_hand": ""
     }
@@ -232,7 +245,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "who is at higher risk and how common the side effects are",
+ "missing": "how common the side effects are and which groups are at higher risk",
  "wanted": [],
  "person": null,
  "history": [
@@ -259,6 +272,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-02",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "facet": {
@@ -272,14 +293,7 @@
    "kind": "review",
    "at": "10.3390/molecules26092557",
    "kept": 0,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "A review of the biological and pharmaceutical properties of Sceletium tortuosum.",
-     "quote": "Thus, this review provides an extensive overview of the biological and pharmaceutical properties of Sceletium tortuosum, a South African botanical asset.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Effectiveness of Kanna photoscreener in detecting amblyopia risk factors",
@@ -297,21 +311,9 @@
    "kept": 3,
    "thrown": [
     {
-     "kind": "text",
-     "text": "a review of psychiatric and neurological adverse effects associated with the consumption of herbal aphrodisiacs",
-     "quote": "We reviewed the psychiatric and neurological adverse effects associated with the consumption of herbal aphrodisiacs Areca catechu L., Argemone Mexicana L., Citrus aurantium L., Eurycoma longifolia Jac",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
      "kind": "limit",
      "text": "",
-     "quote": "Few clinical reports and few data were found for the side effects of bitter orange (C. aurantium), muirapuama (P. olacoides), and kanna (S. tortuosum), and only preclinical reports were found for muir",
-     "why": "no sentence"
-    },
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "Although several of these plants have been used for centuries in traditional medicines, they have not been as extensively studied as the other plants included in this review.",
+     "quote": "Considering the paucity of data and the frequent co-exposure to other psychoactive substances, conclusions can be hardly drawn regarding the psychiatric/neurological adverse effects of several of the ",
      "why": "no sentence"
     }
    ]
@@ -321,85 +323,68 @@
    "read": "full",
    "kind": "review",
    "at": "10.3389/fphar.2024.1269247",
-   "kept": 1,
+   "kept": 2,
    "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "F2",
-   "F1",
-   "F3"
+   "F3",
+   "F5"
   ],
   "direct": "",
   "but": [
-   "F1"
+   "F2"
   ],
   "how": [
    [
-    "F2",
-    "F3",
-    "F1"
+    "DA",
+    "F3"
+   ],
+   [
+    "DB",
+    "F5"
    ]
   ],
-  "unanswered": "who is at higher risk and how common the side effects are"
- },
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.0809,
-   "but": 0.6771,
-   "how1": 0.9536,
-   "how2": 0.9829,
-   "how3": 0.9851
-  },
-  "scores_quotes_alone": {
-   "short": 0.0489,
-   "but": 0.1057,
-   "how1": 0.6127,
-   "how2": 0.4748,
-   "how3": 0.6925
-  }
+  "unanswered": "how common the side effects are and which groups are at higher risk"
  },
  "tries": [
   {
    "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Kanna is linked to mild side effects like headaches and a sleepy feeling. A kanna extract called Zembrin was well-tolerated in animal studies.",
+     "text": "Kanna can cause mild headaches and drowsiness. Understanding its effects on the brain is key to avoiding bad outcomes like intoxication.",
      "rests_on": [
       {
-       "label": "F2",
+       "label": "F3",
        "ref": "brunetti_2020",
        "where": "3. Discussion › 3.10. General Discussion",
        "quote": "Psychiatric and neurological side effects included headaches and hypnotic effects and were mild.",
        "sha": "17b4f7b9d37fed9b"
       },
       {
-       "label": "F3",
-       "ref": "brunetti_2020",
-       "where": "3. Discussion › 3.8. Sceletium tortuosum (L.) N. E. Brown (Kanna)",
-       "quote": "Zembrin®, a standardized hydroalcoholic extract, was found to be safe and well-tolerated in preclinical studies with mild adverse effects and is widely sold as a dietary supplement.",
-       "sha": "c93ac151a59835b4"
+       "label": "F5",
+       "ref": "nyazema_2024",
+       "where": "Results and discussion › Social pharmacology",
+       "quote": "It cannot be over emphasized that an understanding of neurocognitive effects, whether positive or negative, is critical in the context of medical use to optimize any products that are developed. This is also important when it comes to clinical utility and mitigating undesirable outcomes such as intoxication and abuse.",
+       "sha": "abcf2b1c684cdb69"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not specifically link headaches or hypnotic effects to kanna, and they say Zembrin was studied preclinically—not specifically in animal studies."
+     "by": "a rule",
+     "said": "a rule: a clinical word where an everyday one exists (“intoxication”): say it plainly"
     },
     {
      "part": "but",
-     "text": "Few clinical reports or data exist for kanna side effects, so these risks are not well understood in people.",
+     "text": "Few clinical reports and data exist on kanna side effects, so it is not known how common these risks are.",
      "rests_on": [
       {
-       "label": "F1",
+       "label": "F2",
        "ref": "brunetti_2020",
        "where": "3. Discussion › 3.10. General Discussion",
-       "quote": "Few clinical reports and few data were found for the side effects of bitter orange (C. aurantium), muirapuama (P. olacoides), and kanna (S. tortuosum), and only preclinical reports were found for muirapuama.",
+       "quote": "Few clinical reports and few data were found for the side effects of bitter orange (C. aurantium), muirapuama (P. olacoides), and kanna (S. tortuosum)",
        "sha": "17b4f7b9d37fed9b"
       }
      ],
@@ -407,10 +392,17 @@
     },
     {
      "part": "how1",
-     "text": "Psychiatric and neurological side effects included headaches and hypnotic effects, which were mild.",
+     "text": "In a review of herbal aphrodisiacs, psychiatric and neurological side effects included mild headaches and drowsiness.",
      "rests_on": [
       {
-       "label": "F2",
+       "label": "DA",
+       "ref": "brunetti_2020",
+       "where": "Abstract",
+       "quote": "We reviewed the psychiatric and neurological adverse effects associated with the consumption of herbal aphrodisiacs",
+       "sha": "b8cd5802fe4f17bf"
+      },
+      {
+       "label": "F3",
        "ref": "brunetti_2020",
        "where": "3. Discussion › 3.10. General Discussion",
        "quote": "Psychiatric and neurological side effects included headaches and hypnotic effects and were mild.",
@@ -421,31 +413,26 @@
     },
     {
      "part": "how2",
-     "text": "In preclinical studies, a kanna extract called Zembrin was safe and well-tolerated with mild adverse effects.",
+     "text": "In a review of psychoactive plants in southern Africa, knowing brain effects is critical to prevent intoxication and misuse.",
      "rests_on": [
       {
-       "label": "F3",
-       "ref": "brunetti_2020",
-       "where": "3. Discussion › 3.8. Sceletium tortuosum (L.) N. E. Brown (Kanna)",
-       "quote": "Zembrin®, a standardized hydroalcoholic extract, was found to be safe and well-tolerated in preclinical studies with mild adverse effects and is widely sold as a dietary supplement.",
-       "sha": "c93ac151a59835b4"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "Few clinical reports and data were found for the side effects of kanna.",
-     "rests_on": [
+       "label": "DB",
+       "ref": "nyazema_2024",
+       "where": "Abstract",
+       "quote": "A review of socio-pharmacological studies to evaluate the consequences of exposure to ethnomedicinal plants with psychoactive properties was conducted with the aim of identifying harm reduction strategies",
+       "sha": "b0347be256ac4c0e"
+      },
       {
-       "label": "F1",
-       "ref": "brunetti_2020",
-       "where": "3. Discussion › 3.10. General Discussion",
-       "quote": "Few clinical reports and few data were found for the side effects of bitter orange (C. aurantium), muirapuama (P. olacoides), and kanna (S. tortuosum), and only preclinical reports were found for muirapuama.",
-       "sha": "17b4f7b9d37fed9b"
+       "label": "F5",
+       "ref": "nyazema_2024",
+       "where": "Results and discussion › Social pharmacology",
+       "quote": "It cannot be over emphasized that an understanding of neurocognitive effects, whether positive or negative, is critical in the context of medical use to optimize any products that are developed. This is also important when it comes to clinical utility and mitigating undesirable outcomes such as intoxication and abuse.",
+       "sha": "abcf2b1c684cdb69"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“misuse”)"
     }
    ]
   },
@@ -455,65 +442,81 @@
    "parts": [
     {
      "part": "short",
-     "text": "Kanna has few reported side effects. A kanna extract called Zembrin was found to be safe and well-tolerated in preclinical studies, with mild adverse effects.",
+     "text": "Kanna can cause mild headaches and make people feel sleepy. It can also lead to feeling drunk or using it in a way that harms them.",
      "rests_on": [
-      {
-       "label": "F1",
-       "ref": "brunetti_2020",
-       "where": "3. Discussion › 3.10. General Discussion",
-       "quote": "Few clinical reports and few data were found for the side effects of bitter orange (C. aurantium), muirapuama (P. olacoides), and kanna (S. tortuosum), and only preclinical reports were found for muirapuama.",
-       "sha": "17b4f7b9d37fed9b"
-      },
       {
        "label": "F3",
        "ref": "brunetti_2020",
-       "where": "3. Discussion › 3.8. Sceletium tortuosum (L.) N. E. Brown (Kanna)",
-       "quote": "Zembrin®, a standardized hydroalcoholic extract, was found to be safe and well-tolerated in preclinical studies with mild adverse effects and is widely sold as a dietary supplement.",
-       "sha": "c93ac151a59835b4"
+       "where": "3. Discussion › 3.10. General Discussion",
+       "quote": "Psychiatric and neurological side effects included headaches and hypnotic effects and were mild.",
+       "sha": "17b4f7b9d37fed9b"
+      },
+      {
+       "label": "F5",
+       "ref": "nyazema_2024",
+       "where": "Results and discussion › Social pharmacology",
+       "quote": "It cannot be over emphasized that an understanding of neurocognitive effects, whether positive or negative, is critical in the context of medical use to optimize any products that are developed. This is also important when it comes to clinical utility and mitigating undesirable outcomes such as intoxication and abuse.",
+       "sha": "abcf2b1c684cdb69"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage says there were few clinical reports and little data about kanna’s side effects; it does not establish that kanna itself has few reported side effects. The Zembrin claim is supported."
+     "said": "The passages mention mild headaches and hypnotic (sleepy) effects, but do not mention feeling drunk or harmful use."
     },
     {
      "part": "but",
-     "text": "Few clinical reports and data exist for kanna side effects, so the risks are not well understood in people.",
+     "text": "There are few reports on kanna side effects, so it is not known how common these risks are.",
      "rests_on": [
       {
-       "label": "F1",
+       "label": "F2",
        "ref": "brunetti_2020",
        "where": "3. Discussion › 3.10. General Discussion",
-       "quote": "Few clinical reports and few data were found for the side effects of bitter orange (C. aurantium), muirapuama (P. olacoides), and kanna (S. tortuosum), and only preclinical reports were found for muirapuama.",
+       "quote": "Few clinical reports and few data were found for the side effects of bitter orange (C. aurantium), muirapuama (P. olacoides), and kanna (S. tortuosum)",
        "sha": "17b4f7b9d37fed9b"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages note few reports, but do not explicitly state that the prevalence of risks is unknown."
     },
     {
      "part": "how1",
-     "text": "A standardized kanna extract called Zembrin was found to be safe and well-tolerated in preclinical studies, with mild adverse effects.",
+     "text": "In a review of herbal sexual enhancers, psychiatric and neurological side effects included mild headaches and sleepy feelings.",
      "rests_on": [
+      {
+       "label": "DA",
+       "ref": "brunetti_2020",
+       "where": "Abstract",
+       "quote": "We reviewed the psychiatric and neurological adverse effects associated with the consumption of herbal aphrodisiacs",
+       "sha": "b8cd5802fe4f17bf"
+      },
       {
        "label": "F3",
        "ref": "brunetti_2020",
-       "where": "3. Discussion › 3.8. Sceletium tortuosum (L.) N. E. Brown (Kanna)",
-       "quote": "Zembrin®, a standardized hydroalcoholic extract, was found to be safe and well-tolerated in preclinical studies with mild adverse effects and is widely sold as a dietary supplement.",
-       "sha": "c93ac151a59835b4"
+       "where": "3. Discussion › 3.10. General Discussion",
+       "quote": "Psychiatric and neurological side effects included headaches and hypnotic effects and were mild.",
+       "sha": "17b4f7b9d37fed9b"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "Few clinical reports and data were found for the side effects of kanna.",
+     "text": "In a review of psychoactive plants in southern Africa, understanding brain effects is key to preventing bad outcomes like feeling drunk or harmful use.",
      "rests_on": [
       {
-       "label": "F1",
-       "ref": "brunetti_2020",
-       "where": "3. Discussion › 3.10. General Discussion",
-       "quote": "Few clinical reports and few data were found for the side effects of bitter orange (C. aurantium), muirapuama (P. olacoides), and kanna (S. tortuosum), and only preclinical reports were found for muirapuama.",
-       "sha": "17b4f7b9d37fed9b"
+       "label": "DB",
+       "ref": "nyazema_2024",
+       "where": "Abstract",
+       "quote": "A review of socio-pharmacological studies to evaluate the consequences of exposure to ethnomedicinal plants with psychoactive properties was conducted with the aim of identifying harm reduction strategies",
+       "sha": "b0347be256ac4c0e"
+      },
+      {
+       "label": "F5",
+       "ref": "nyazema_2024",
+       "where": "Results and discussion › Social pharmacology",
+       "quote": "It cannot be over emphasized that an understanding of neurocognitive effects, whether positive or negative, is critical in the context of medical use to optimize any products that are developed. This is also important when it comes to clinical utility and mitigating undesirable outcomes such as intoxication and abuse.",
+       "sha": "abcf2b1c684cdb69"
       }
      ],
      "ok": true
@@ -522,40 +525,40 @@
   },
   {
    "try": 3,
-   "why": "the last draft: no answer",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Kanna was linked to mild headaches and a sleepy feeling. A kanna extract called Zembrin was well-tolerated in animal studies.",
+     "text": "Mild headaches and sleepy effects have been reported. Understanding these effects is critical for mitigating undesirable outcomes such as intoxication and use.",
      "rests_on": [
       {
-       "label": "F2",
+       "label": "F3",
        "ref": "brunetti_2020",
        "where": "3. Discussion › 3.10. General Discussion",
        "quote": "Psychiatric and neurological side effects included headaches and hypnotic effects and were mild.",
        "sha": "17b4f7b9d37fed9b"
       },
       {
-       "label": "F3",
-       "ref": "brunetti_2020",
-       "where": "3. Discussion › 3.8. Sceletium tortuosum (L.) N. E. Brown (Kanna)",
-       "quote": "Zembrin®, a standardized hydroalcoholic extract, was found to be safe and well-tolerated in preclinical studies with mild adverse effects and is widely sold as a dietary supplement.",
-       "sha": "c93ac151a59835b4"
+       "label": "F5",
+       "ref": "nyazema_2024",
+       "where": "Results and discussion › Social pharmacology",
+       "quote": "It cannot be over emphasized that an understanding of neurocognitive effects, whether positive or negative, is critical in the context of medical use to optimize any products that are developed. This is also important when it comes to clinical utility and mitigating undesirable outcomes such as intoxication and abuse.",
+       "sha": "abcf2b1c684cdb69"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not specifically link kanna to headaches or hypnotic effects, and they say Zembrin was studied preclinically, not specifically in animal studies."
+     "by": "a rule",
+     "said": "a rule: a clinical word where an everyday one exists (“intoxication”): say it plainly"
     },
     {
      "part": "but",
-     "text": "Few clinical reports and little data exist on kanna side effects, so these risks are not well understood.",
+     "text": "Few clinical reports and few data were found for the side effects of kanna.",
      "rests_on": [
       {
-       "label": "F1",
+       "label": "F2",
        "ref": "brunetti_2020",
        "where": "3. Discussion › 3.10. General Discussion",
-       "quote": "Few clinical reports and few data were found for the side effects of bitter orange (C. aurantium), muirapuama (P. olacoides), and kanna (S. tortuosum), and only preclinical reports were found for muirapuama.",
+       "quote": "Few clinical reports and few data were found for the side effects of bitter orange (C. aurantium), muirapuama (P. olacoides), and kanna (S. tortuosum)",
        "sha": "17b4f7b9d37fed9b"
       }
      ],
@@ -563,10 +566,17 @@
     },
     {
      "part": "how1",
-     "text": "Psychiatric and neurological side effects included mild headaches and hypnotic effects.",
+     "text": "Psychiatric and neurological side effects included headaches and hypnotic effects and were mild.",
      "rests_on": [
       {
-       "label": "F2",
+       "label": "DA",
+       "ref": "brunetti_2020",
+       "where": "Abstract",
+       "quote": "We reviewed the psychiatric and neurological adverse effects associated with the consumption of herbal aphrodisiacs",
+       "sha": "b8cd5802fe4f17bf"
+      },
+      {
+       "label": "F3",
        "ref": "brunetti_2020",
        "where": "3. Discussion › 3.10. General Discussion",
        "quote": "Psychiatric and neurological side effects included headaches and hypnotic effects and were mild.",
@@ -577,35 +587,47 @@
     },
     {
      "part": "how2",
-     "text": "In preclinical studies, the kanna extract Zembrin was safe and well-tolerated with mild adverse effects.",
+     "text": "Understanding neurocognitive effects is critical for mitigating undesirable outcomes such as intoxication and use.",
      "rests_on": [
       {
-       "label": "F3",
-       "ref": "brunetti_2020",
-       "where": "3. Discussion › 3.8. Sceletium tortuosum (L.) N. E. Brown (Kanna)",
-       "quote": "Zembrin®, a standardized hydroalcoholic extract, was found to be safe and well-tolerated in preclinical studies with mild adverse effects and is widely sold as a dietary supplement.",
-       "sha": "c93ac151a59835b4"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "Few clinical reports and few data were found for the side effects of kanna.",
-     "rests_on": [
+       "label": "DB",
+       "ref": "nyazema_2024",
+       "where": "Abstract",
+       "quote": "A review of socio-pharmacological studies to evaluate the consequences of exposure to ethnomedicinal plants with psychoactive properties was conducted with the aim of identifying harm reduction strategies",
+       "sha": "b0347be256ac4c0e"
+      },
       {
-       "label": "F1",
-       "ref": "brunetti_2020",
-       "where": "3. Discussion › 3.10. General Discussion",
-       "quote": "Few clinical reports and few data were found for the side effects of bitter orange (C. aurantium), muirapuama (P. olacoides), and kanna (S. tortuosum), and only preclinical reports were found for muirapuama.",
-       "sha": "17b4f7b9d37fed9b"
+       "label": "F5",
+       "ref": "nyazema_2024",
+       "where": "Results and discussion › Social pharmacology",
+       "quote": "It cannot be over emphasized that an understanding of neurocognitive effects, whether positive or negative, is critical in the context of medical use to optimize any products that are developed. This is also important when it comes to clinical utility and mitigating undesirable outcomes such as intoxication and abuse.",
+       "sha": "abcf2b1c684cdb69"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 12 words of the short answer (“effects is critical for mitigating undesirable outcomes such as”): each line of How ad"
     }
    ]
   }
  ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.0711,
+   "but": 0.4322,
+   "how1": 0.0977,
+   "how2": 0.8049
+  },
+  "scores_quotes_alone": {
+   "short": 0.0152,
+   "but": 0.2976,
+   "how1": 0.0366,
+   "how2": 0.4989
+  }
+ },
  "place": {
   "home": "new:Kanna",
   "also": [],
