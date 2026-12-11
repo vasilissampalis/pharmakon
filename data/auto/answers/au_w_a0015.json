@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_a0015",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_a0015",
  "question": "What is the mortality rate associated with heroin use in Greece?",
@@ -17,38 +17,37 @@
   "heroin"
  ],
  "made": {
-  "on": "2026-12-06",
+  "on": "2026-12-11",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
+   "reader": "openrouter:openai/gpt-oss-120b",
+   "writer": "openrouter:anthropic/claude-haiku-5.5",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "gemini:gemma-4-31b-it",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "groq:qwen/qwen3.8-27b"
   },
-  "run": "47606374527",
+  "run": "48711829858",
   "read_by": {
-   "gemini-3.5-flash-lite": 13,
+   "gemini-3.5-flash-lite": 8,
+   "gemini-3.1-flash-lite": 4,
    "gpt-oss-20b": 3
   },
-  "read_seconds": 105,
+  "read_seconds": 150,
   "from": {
    "papers": 0,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 105
+  "seconds": 150
  },
  "status": "none",
- "why": "no source that can be read gave a finding for this question (1 source(s) could not be fetched just now: tried again in the next run)",
+ "why": "no source that can be read gave a finding for this question (2 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
  "gates": {
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "time": "1 source(s) were not read: the time this run has for reading one question (150 seconds) was over",
+  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)"
  },
  "sources": [],
  "parts": [],
@@ -65,14 +64,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-23",
-   "lane": 19,
-   "status": "none",
-   "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (2 source(s) could not be fetched just now: tried again in the next run)",
-   "short": "",
-   "complete": false
-  },
   {
    "on": "2026-11-27",
    "lane": 19,
@@ -111,6 +102,14 @@
    "status": "none",
    "why": "about dying: written, but it does not meet the stricter bar for such an answer (its short answer rests on no official body's page and on no review read in full; no further reader read it; its short holds words that can be read as saying a danger is small or absent (“No death”)): no answer yet",
    "short": "Not known from these sources. No death rate for heroin use in Greece is given. A review of toxicology cases in Greece found that heroin, alone or with cannabis and cocaine, is the main drug involved in drug-related deaths.",
+   "complete": false
+  },
+  {
+   "on": "2026-12-06",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question (1 source(s) could not be fetched just now: tried again in the next run)",
+   "short": "",
    "complete": false
   }
  ],
@@ -173,7 +172,7 @@
    "thrown": [
     {
      "kind": "text",
-     "text": "not mentioned in the passages",
+     "text": "not mentioned in the text",
      "quote": "This work employs Henderson–Hasselbalch models to analyse the risk of venous damage by placing solution pH within the context of the buffer capacity of the blood.",
      "why": "the sentence is not carried by its quote and passage"
     }
@@ -193,7 +192,14 @@
    "kind": "review",
    "at": "10.3390/ijerph16030447",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "not mentioned in the passages",
+     "quote": "In this article we review and discuss data collected by the V.P. Dole Research Group in Dual Disorder (V.P. Dole DD-RG) patients according to the following six discussion points",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Prevalence of Deliberate Self-harm Among Chinese Patients With Heroin Dependence: A Meta-Analysis",
@@ -252,12 +258,13 @@
    "thrown": []
   },
   {
-   "title": "Toxicological investigation of drug-related cases in Greece: interpretation of analytical findings",
+   "title": "",
    "read": "summary",
    "kind": "review",
    "at": "10.1080/10915810701352788",
    "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   }
  ],
  "soft": "a source could not be fetched",

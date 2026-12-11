@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_a0014",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_a0014",
  "question": "Does caffeine affect growth?",
@@ -17,42 +17,43 @@
   "caffeine"
  ],
  "made": {
-  "on": "2026-12-06",
+  "on": "2026-12-11",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
+   "reader": "openrouter:openai/gpt-oss-120b",
    "writer": "groq:qwen/qwen3.8-27b",
    "checker": "openrouter:openai/gpt-6-luna",
-   "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "gemini:gemma-4-31b-it",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "groq:qwen/qwen3.8-27b",
+   "writer_first": "openrouter:anthropic/claude-haiku-5.5"
   },
-  "run": "47606374527",
+  "run": "48711829858",
   "read_by": {
-   "gemini-3.5-flash-lite": 8,
-   "gpt-oss-20b": 1
+   "gpt-oss-120b": 3,
+   "gpt-oss-20b": 2,
+   "gemini-3.1-flash-lite": 2,
+   "gemini-3.5-flash-lite": 2
   },
-  "read_seconds": 42,
+  "read_seconds": 45,
   "from": {
    "papers": 2,
    "summaries": 0,
-   "official": 0
+   "official": 1
   },
   "neurons": 0.0,
-  "seconds": 140
+  "seconds": 126
  },
  "status": "none",
  "why": "the second reader did not accept the answer",
  "gates": {
-  "read": "4 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.68, but 0.22, how1 0.92, how2 0.97, how3 0.99",
-  "check": "short: NOT accepted: The claim that caffeine can lower growth factors by up to 40% comes from a specific in-vivo rat model. The sentence omits that animal-study context and presents the finding generally.; but: accepted; how1: accepted; how2: accepted; how3: NOT accepted: The decrease of up to 40% was reported in a specific in-vivo rat model, but the sentence presents it as a general finding.",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how1: it repeats 11 words of the short answer (“the growth plate cartilage which is linked to abnormal”): each line of How adds so)"
+  "read": "5 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.60, but 0.10, how2 0.87",
+  "check": "short: NOT accepted: The passage says too much caffeine can increase the risk of a baby having low birth weight; it does not say caffeine can lead to low birth weight. The rat growth-plate claim is supported.; but: accepted; how2: accepted",
+  "writer": "try 2: no JSON (how the reply ended: length; reasoned 2202 characters, wrote 951) claude-haiku-5.5 gave no answer in the form asked for: qwen3.8-27b wrote from there.",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it copies 18 words of its source in a row (“too much caffeine can increase the risk of …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most)"
  },
  "sources": [
   {
@@ -89,10 +90,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-06",
+     "verified_on": "2026-12-11",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-06"
+      "checked_on": "2026-12-11"
      }
     },
     "volume": "14",
@@ -194,10 +195,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-06",
+     "verified_on": "2026-12-11",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-06"
+      "checked_on": "2026-12-11"
      }
     },
     "volume": "9",
@@ -218,41 +219,116 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "Accordingly, in this review, we summarize all current knowledge in the PubMed database about caffeine catabolic effects on articular and growth plate cartilage.",
-    "text": "a review summarizing current knowledge in the PubMed database about caffeine effects on articular and growth plate cartilage"
+    "text": "a review of current knowledge in the PubMed database regarding caffeine's effects on cartilage"
    },
    "findings": [
-    {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "Overall, there is ample evidence indicating that caffeine intake negatively affects the physiology of both articular and growth plate cartilage, increasing consumers predisposition to suffer OA and LBGI.",
-     "text": "Caffeine intake negatively affects the physiology of both articular and growth plate cartilage, increasing consumers predisposition to suffer OA and LBGI.",
-     "id": "F2",
-     "second_hand": ""
-    },
     {
      "passage": 19,
      "where": "5. Caffeine’s Role in Cartilage-Related Disorders",
      "quote": "Caffeine has also been related to abnormal bone growth due to alterations in the growth plate cartilage.",
-     "text": "Caffeine has been related to abnormal bone growth due to alterations in the growth plate cartilage.",
+     "text": "Caffeine is related to abnormal bone growth because it causes alterations in the growth plate cartilage.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 35,
+     "where": "5. Caffeine’s Role in Cartilage-Related Disorders › 5.2. Caffeine Effects on the Growth Plate: Longitudinal Bone Growth Inhibition › 5.2.2. Direct and Indirect Effect of Caffeine on Growth Plate Chondrocytes",
+     "quote": "In vivo rat models of EO, developed through the subcutaneous implantation of demineralized bone particles, revealed that caffeine may exert local harmful effects on the growth plates of growing rats.",
+     "text": "In vivo rat models show that caffeine may exert local harmful effects on the growth plates of growing rats.",
      "id": "F3",
      "second_hand": ""
     },
     {
      "passage": 35,
      "where": "5. Caffeine’s Role in Cartilage-Related Disorders › 5.2. Caffeine Effects on the Growth Plate: Longitudinal Bone Growth Inhibition › 5.2.2. Direct and Indirect Effect of Caffeine on Growth Plate Chondrocytes",
-     "quote": "Likewise, caffeine’s consumption in a dose-dependent manner decreased up to 40% of the expression of the other key growth factors and structural proteins, such as TGF-β, COL2A1, and the hypertrophic markers COL1A1 and OCN.",
-     "text": "Caffeine's consumption in a dose-dependent manner decreased up to 40% of the expression of other key growth factors and structural proteins, such as TGF-β, COL2A1, and the hypertrophic markers COL1A1 and OCN.",
+     "quote": "caffeine’s consumption in a dose-dependent manner decreased up to 40% of the expression of the other key growth factors and structural proteins, such as TGF-β, COL2A1, and the hypertrophic markers COL1A1 and OCN.",
+     "text": "In rats, caffeine consumption in a dose-dependent manner decreased the expression of key growth factors and structural proteins by up to 40%.",
      "id": "F4",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 34,
+     "where": "5. Caffeine’s Role in Cartilage-Related Disorders › 5.2. Caffeine Effects on the Growth Plate: Longitudinal Bone Growth Inhibition › 5.2.2. Direct and Indirect Effect of Caffeine on Growth Plate Chondrocytes",
+     "quote": "In vivo and in vitro experiments designed to evaluate the effects of caffeine on the growth plate have revealed that caffeine’s direct effects on the GPCh may be different from those observed in PCE in vivo experiments",
+     "text": "Direct effects of caffeine on growth plate chondrocytes may differ from those observed in prenatal caffeine exposure experiments.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
    "tag": "B"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "camh_caffeine",
+    "type": "webpage",
+    "title": "Caffeine",
+    "author": [
+     {
+      "literal": "Centre for Addiction and Mental Health"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      []
+     ]
+    },
+    "URL": "https://www.camh.ca/en/health-info/mental-illness-and-addiction-index/caffeine",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       11
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-11"
+    }
+   },
+   "title": "Caffeine",
+   "year": null,
+   "kind": "official",
+   "people": true,
+   "near": 0.66,
+   "name": "Centre for Addiction and Mental Health",
+   "short": "Canada's Centre for Addiction and Mental Health, a teaching hospital",
+   "tier": 2,
+   "address": "https://www.camh.ca/en/health-info/mental-illness-and-addiction-index/caffeine",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 12,
+     "where": "Is it dangerous?",
+     "quote": "too much caffeine can increase the risk of miscarriage and of the baby having a low birth weight.",
+     "text": "Too much caffeine can increase the risk of miscarriage and of the baby having a low birth weight.",
+     "id": "F5",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 12,
+     "where": "Is it dangerous?",
+     "quote": "Although caffeine has not been proven to cause birth defects",
+     "text": "Caffeine has not been proven to cause birth defects.",
+     "id": "L3",
+     "second_hand": ""
+    }
+   ],
+   "tag": "C"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "effects of regular caffeine intake on growth in children or adolescents",
  "wanted": [
   {
    "doi": "10.1080/10408398.2022.2068499",
@@ -278,14 +354,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-28",
-   "lane": 19,
-   "status": "none",
-   "why": "about pregnancy or children: written, but it does not meet the stricter bar for such an answer (no further reader read it): no answer yet",
-   "short": "Yes, caffeine can affect growth, and intake is linked to delays in fetal development.",
-   "complete": false
-  },
   {
    "on": "2026-11-28",
    "lane": 19,
@@ -323,6 +391,14 @@
    "lane": 19,
    "status": "none",
    "why": "no draft passed: not accepted at try 2: a second reader did not accept short (It presents the rat finding without the exposure context required by the editor’s note, which warns that the rat and mouse findings concern prenatal exposure, not young animals taking caffeine.); but (The passage’s dose-dependent decrease is from rat models, but the sentence omits who was exposed and the exposure context required by the editor’s note.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
+  },
+  {
+   "on": "2026-12-06",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
   }
@@ -374,7 +450,7 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.camh.ca/en/health-info/mental-illness-and-addiction-index/caffeine",
-   "kept": 0,
+   "kept": 1,
    "thrown": []
   },
   {
@@ -428,39 +504,39 @@
  ],
  "plan": {
   "short": [
-   "F3",
-   "F2",
-   "F4"
+   "F5",
+   "F2"
   ],
   "direct": "Yes",
-  "but": [],
+  "but": [
+   "L2"
+  ],
   "how": [
    [
+    "F5"
+   ],
+   [
     "DB",
-    "F3",
     "F2",
+    "F3",
     "F4"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "effects of regular caffeine intake on growth in children or adolescents"
  },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.6827,
-   "but": 0.2235,
-   "how1": 0.9246,
-   "how2": 0.973,
-   "how3": 0.9885
+   "short": 0.5952,
+   "but": 0.0955,
+   "how2": 0.8691
   },
   "scores_quotes_alone": {
-   "short": 0.6254,
-   "but": 0.1607,
-   "how1": 0.7949,
-   "how2": 0.8347,
-   "how3": 0.9696
+   "short": 0.4416,
+   "but": 0.2648,
+   "how2": 0.7323
   }
  },
  "tries": [
@@ -470,140 +546,53 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes. In lab studies, caffeine changed the cartilage that helps bones grow, which can lead to abnormal bone growth.",
+     "text": "Yes, it may. Caffeine has been linked to abnormal bone growth because it changes the growth-plate cartilage, the soft tissue at the ends of bones where they lengthen. Large amounts in pregnancy can also raise the risk of miscarriage and low birth weight.",
      "rests_on": [
       {
-       "label": "F3",
+       "label": "F2",
        "ref": "guillnfresco_2020",
        "where": "5. Caffeine’s Role in Cartilage-Related Disorders",
        "quote": "Caffeine has also been related to abnormal bone growth due to alterations in the growth plate cartilage.",
        "sha": "603b769fb9fa20e9"
       },
       {
-       "label": "F2",
-       "ref": "guillnfresco_2020",
-       "where": "Abstract",
-       "quote": "Overall, there is ample evidence indicating that caffeine intake negatively affects the physiology of both articular and growth plate cartilage, increasing consumers predisposition to suffer OA and LBGI.",
-       "sha": "c9cd1592add6e1bd"
-      },
-      {
-       "label": "F4",
-       "ref": "guillnfresco_2020",
-       "where": "5. Caffeine’s Role in Cartilage-Related Disorders › 5.2. Caffeine Effects on the Growth Plate: Longitudinal Bone Growth Inhibition › 5.2.2. Direct and Indirect Effect of Caffeine on Growth Plate Chondrocytes",
-       "quote": "Likewise, caffeine’s consumption in a dose-dependent manner decreased up to 40% of the expression of the other key growth factors and structural proteins, such as TGF-β, COL2A1, and the hypertrophic markers COL1A1 and OCN.",
-       "sha": "3b63b0867e1aa941"
+       "label": "F5",
+       "ref": "camh_caffeine",
+       "where": "Is it dangerous?",
+       "quote": "too much caffeine can increase the risk of miscarriage and of the baby having a low birth weight.",
+       "sha": "13a02de55cdac951"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passages describe in vivo rat models, not “lab studies” generally. They do link caffeine-related growth-plate alterations with abnormal bone growth, but the sentence does not identify the animal setting."
+     "said": "the checker gave no clear verdict"
     },
     {
      "part": "but",
-     "text": "This is a review of existing research, not a new study on people, so it cannot prove caffeine affects human growth.",
+     "text": "The growth-plate findings come from studies in rats and cells, and the paper says caffeine's direct effects on growth-plate cells may differ from those seen when caffeine was given before birth.",
      "rests_on": [
       {
-       "label": "DB",
+       "label": "L2",
        "ref": "guillnfresco_2020",
-       "where": "Abstract",
-       "quote": "Accordingly, in this review, we summarize all current knowledge in the PubMed database about caffeine catabolic effects on articular and growth plate cartilage.",
-       "sha": "c9cd1592add6e1bd"
+       "where": "5. Caffeine’s Role in Cartilage-Related Disorders › 5.2. Caffeine Effects on the Growth Plate: Longitudinal Bone Growth Inhibition › 5.2.2. Direct and Indirect Effect of Caffeine on Growth Plate Chondrocytes",
+       "quote": "In vivo and in vitro experiments designed to evaluate the effects of caffeine on the growth plate have revealed that caffeine’s direct effects on the GPCh may be different from those observed in PCE in vivo experiments",
+       "sha": "0e8c4975397215ac"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage says this is a review of existing research, but it does not say the review cannot prove an effect on human growth or establish what studies measured in people."
+     "said": "the checker gave no clear verdict"
     },
     {
      "part": "how1",
-     "text": "Caffeine has been linked to abnormal bone growth because it changes the cartilage in the growth plate.",
+     "text": "Large amounts of caffeine can increase the risk of miscarriage and of a baby having low birth weight. This is about pregnancy and birth weight, not about bone growth.",
      "rests_on": [
       {
-       "label": "F3",
-       "ref": "guillnfresco_2020",
-       "where": "5. Caffeine’s Role in Cartilage-Related Disorders",
-       "quote": "Caffeine has also been related to abnormal bone growth due to alterations in the growth plate cartilage.",
-       "sha": "603b769fb9fa20e9"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "Caffeine intake negatively affects the physiology of both articular and growth plate cartilage.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "guillnfresco_2020",
-       "where": "Abstract",
-       "quote": "Overall, there is ample evidence indicating that caffeine intake negatively affects the physiology of both articular and growth plate cartilage, increasing consumers predisposition to suffer OA and LBGI.",
-       "sha": "c9cd1592add6e1bd"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "Caffeine consumption decreased the expression of key growth factors and structural proteins by up to 40%.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "guillnfresco_2020",
-       "where": "5. Caffeine’s Role in Cartilage-Related Disorders › 5.2. Caffeine Effects on the Growth Plate: Longitudinal Bone Growth Inhibition › 5.2.2. Direct and Indirect Effect of Caffeine on Growth Plate Chondrocytes",
-       "quote": "Likewise, caffeine’s consumption in a dose-dependent manner decreased up to 40% of the expression of the other key growth factors and structural proteins, such as TGF-β, COL2A1, and the hypertrophic markers COL1A1 and OCN.",
-       "sha": "3b63b0867e1aa941"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The finding is specifically from growing rats that ingested caffeine; the sentence presents it without that animal-study limitation."
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes. In rats, caffeine changed the growth plate cartilage, which is linked to abnormal bone growth. It also cut key growth factors by up to 40%.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "guillnfresco_2020",
-       "where": "5. Caffeine’s Role in Cartilage-Related Disorders",
-       "quote": "Caffeine has also been related to abnormal bone growth due to alterations in the growth plate cartilage.",
-       "sha": "603b769fb9fa20e9"
-      },
-      {
-       "label": "F2",
-       "ref": "guillnfresco_2020",
-       "where": "Abstract",
-       "quote": "Overall, there is ample evidence indicating that caffeine intake negatively affects the physiology of both articular and growth plate cartilage, increasing consumers predisposition to suffer OA and LBGI.",
-       "sha": "c9cd1592add6e1bd"
-      },
-      {
-       "label": "F4",
-       "ref": "guillnfresco_2020",
-       "where": "5. Caffeine’s Role in Cartilage-Related Disorders › 5.2. Caffeine Effects on the Growth Plate: Longitudinal Bone Growth Inhibition › 5.2.2. Direct and Indirect Effect of Caffeine on Growth Plate Chondrocytes",
-       "quote": "Likewise, caffeine’s consumption in a dose-dependent manner decreased up to 40% of the expression of the other key growth factors and structural proteins, such as TGF-β, COL2A1, and the hypertrophic markers COL1A1 and OCN.",
-       "sha": "3b63b0867e1aa941"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "the checker gave no clear verdict"
-    },
-    {
-     "part": "but",
-     "text": "This is a review of existing research, not a study that measured growth in people.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "guillnfresco_2020",
-       "where": "Abstract",
-       "quote": "Accordingly, in this review, we summarize all current knowledge in the PubMed database about caffeine catabolic effects on articular and growth plate cartilage.",
-       "sha": "c9cd1592add6e1bd"
+       "label": "F5",
+       "ref": "camh_caffeine",
+       "where": "Is it dangerous?",
+       "quote": "too much caffeine can increase the risk of miscarriage and of the baby having a low birth weight.",
+       "sha": "13a02de55cdac951"
       }
      ],
      "ok": false,
@@ -612,29 +601,20 @@
     },
     {
      "part": "how2",
-     "text": "Caffeine intake negatively affects the physiology of both articular and growth plate cartilage.",
+     "text": "In rats, caffeine may harm the growth plates of growing rats. Caffeine intake also lowered several key growth factors and structural proteins by up to 40%, in a dose-dependent way.",
      "rests_on": [
       {
-       "label": "F2",
+       "label": "F3",
        "ref": "guillnfresco_2020",
-       "where": "Abstract",
-       "quote": "Overall, there is ample evidence indicating that caffeine intake negatively affects the physiology of both articular and growth plate cartilage, increasing consumers predisposition to suffer OA and LBGI.",
-       "sha": "c9cd1592add6e1bd"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "the checker gave no clear verdict"
-    },
-    {
-     "part": "how3",
-     "text": "Caffeine consumption decreased the expression of key growth factors and structural proteins by up to 40%.",
-     "rests_on": [
+       "where": "5. Caffeine’s Role in Cartilage-Related Disorders › 5.2. Caffeine Effects on the Growth Plate: Longitudinal Bone Growth Inhibition › 5.2.2. Direct and Indirect Effect of Caffeine on Growth Plate Chondrocytes",
+       "quote": "In vivo rat models of EO, developed through the subcutaneous implantation of demineralized bone particles, revealed that caffeine may exert local harmful effects on the growth plates of growing rats.",
+       "sha": "3b63b0867e1aa941"
+      },
       {
        "label": "F4",
        "ref": "guillnfresco_2020",
        "where": "5. Caffeine’s Role in Cartilage-Related Disorders › 5.2. Caffeine Effects on the Growth Plate: Longitudinal Bone Growth Inhibition › 5.2.2. Direct and Indirect Effect of Caffeine on Growth Plate Chondrocytes",
-       "quote": "Likewise, caffeine’s consumption in a dose-dependent manner decreased up to 40% of the expression of the other key growth factors and structural proteins, such as TGF-β, COL2A1, and the hypertrophic markers COL1A1 and OCN.",
+       "quote": "caffeine’s consumption in a dose-dependent manner decreased up to 40% of the expression of the other key growth factors and structural proteins, such as TGF-β, COL2A1, and the hypertrophic markers COL1A1 and OCN.",
        "sha": "3b63b0867e1aa941"
       }
      ],
@@ -650,127 +630,88 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes. Caffeine has been linked to abnormal bone growth by changing the growth plate cartilage. It can lower key growth factors by up to 40%.",
+     "text": "Yes. In rats, caffeine can harm growth plate cartilage. Too much caffeine in pregnancy can also lead to low birth weight.",
      "rests_on": [
       {
-       "label": "F3",
+       "label": "F2",
        "ref": "guillnfresco_2020",
        "where": "5. Caffeine’s Role in Cartilage-Related Disorders",
        "quote": "Caffeine has also been related to abnormal bone growth due to alterations in the growth plate cartilage.",
        "sha": "603b769fb9fa20e9"
       },
       {
-       "label": "F2",
-       "ref": "guillnfresco_2020",
-       "where": "Abstract",
-       "quote": "Overall, there is ample evidence indicating that caffeine intake negatively affects the physiology of both articular and growth plate cartilage, increasing consumers predisposition to suffer OA and LBGI.",
-       "sha": "c9cd1592add6e1bd"
-      },
-      {
-       "label": "F4",
+       "label": "F3",
        "ref": "guillnfresco_2020",
        "where": "5. Caffeine’s Role in Cartilage-Related Disorders › 5.2. Caffeine Effects on the Growth Plate: Longitudinal Bone Growth Inhibition › 5.2.2. Direct and Indirect Effect of Caffeine on Growth Plate Chondrocytes",
-       "quote": "Likewise, caffeine’s consumption in a dose-dependent manner decreased up to 40% of the expression of the other key growth factors and structural proteins, such as TGF-β, COL2A1, and the hypertrophic markers COL1A1 and OCN.",
+       "quote": "In vivo rat models of EO, developed through the subcutaneous implantation of demineralized bone particles, revealed that caffeine may exert local harmful effects on the growth plates of growing rats.",
        "sha": "3b63b0867e1aa941"
+      },
+      {
+       "label": "F5",
+       "ref": "camh_caffeine",
+       "where": "Is it dangerous?",
+       "quote": "too much caffeine can increase the risk of miscarriage and of the baby having a low birth weight.",
+       "sha": "13a02de55cdac951"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The claim that caffeine can lower growth factors by up to 40% comes from a specific in-vivo rat model. The sentence omits that animal-study context and presents the finding generally."
+     "said": "The passage says too much caffeine can increase the risk of a baby having low birth weight; it does not say caffeine can lead to low birth weight. The rat growth-plate claim is supported."
     },
     {
      "part": "but",
-     "text": "This is a review of existing knowledge, not a new study on people or animals.",
+     "text": "Direct effects on growth plate cells may differ from those seen in prenatal exposure experiments.",
      "rests_on": [
       {
-       "label": "DB",
+       "label": "L2",
        "ref": "guillnfresco_2020",
-       "where": "Abstract",
-       "quote": "Accordingly, in this review, we summarize all current knowledge in the PubMed database about caffeine catabolic effects on articular and growth plate cartilage.",
-       "sha": "c9cd1592add6e1bd"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Caffeine has been related to abnormal bone growth due to alterations in the growth plate cartilage.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "guillnfresco_2020",
-       "where": "5. Caffeine’s Role in Cartilage-Related Disorders",
-       "quote": "Caffeine has also been related to abnormal bone growth due to alterations in the growth plate cartilage.",
-       "sha": "603b769fb9fa20e9"
+       "where": "5. Caffeine’s Role in Cartilage-Related Disorders › 5.2. Caffeine Effects on the Growth Plate: Longitudinal Bone Growth Inhibition › 5.2.2. Direct and Indirect Effect of Caffeine on Growth Plate Chondrocytes",
+       "quote": "In vivo and in vitro experiments designed to evaluate the effects of caffeine on the growth plate have revealed that caffeine’s direct effects on the GPCh may be different from those observed in PCE in vivo experiments",
+       "sha": "0e8c4975397215ac"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "Caffeine intake negatively affects the physiology of both articular and growth plate cartilage.",
+     "text": "In rats, caffeine may exert local harmful effects on growth plates and decreased key growth factors by up to 40%.",
      "rests_on": [
       {
-       "label": "F2",
+       "label": "F3",
        "ref": "guillnfresco_2020",
-       "where": "Abstract",
-       "quote": "Overall, there is ample evidence indicating that caffeine intake negatively affects the physiology of both articular and growth plate cartilage, increasing consumers predisposition to suffer OA and LBGI.",
-       "sha": "c9cd1592add6e1bd"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "Caffeine consumption decreased the expression of key growth factors and structural proteins by up to 40%.",
-     "rests_on": [
+       "where": "5. Caffeine’s Role in Cartilage-Related Disorders › 5.2. Caffeine Effects on the Growth Plate: Longitudinal Bone Growth Inhibition › 5.2.2. Direct and Indirect Effect of Caffeine on Growth Plate Chondrocytes",
+       "quote": "In vivo rat models of EO, developed through the subcutaneous implantation of demineralized bone particles, revealed that caffeine may exert local harmful effects on the growth plates of growing rats.",
+       "sha": "3b63b0867e1aa941"
+      },
       {
        "label": "F4",
        "ref": "guillnfresco_2020",
        "where": "5. Caffeine’s Role in Cartilage-Related Disorders › 5.2. Caffeine Effects on the Growth Plate: Longitudinal Bone Growth Inhibition › 5.2.2. Direct and Indirect Effect of Caffeine on Growth Plate Chondrocytes",
-       "quote": "Likewise, caffeine’s consumption in a dose-dependent manner decreased up to 40% of the expression of the other key growth factors and structural proteins, such as TGF-β, COL2A1, and the hypertrophic markers COL1A1 and OCN.",
+       "quote": "caffeine’s consumption in a dose-dependent manner decreased up to 40% of the expression of the other key growth factors and structural proteins, such as TGF-β, COL2A1, and the hypertrophic markers COL1A1 and OCN.",
        "sha": "3b63b0867e1aa941"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The decrease of up to 40% was reported in a specific in-vivo rat model, but the sentence presents it as a general finding."
+     "ok": true
     }
    ]
   }
  ],
  "dropped": [
   {
-   "try": 2,
+   "try": 3,
    "part": "how1",
-   "text": "In rats, caffeine altered the growth plate cartilage, which is linked to abnormal bone growth.",
+   "text": "Too much caffeine can increase the risk of miscarriage and of the baby having a low birth weight.",
    "rests_on": [
     {
-     "label": "F3",
-     "ref": "guillnfresco_2020",
-     "where": "5. Caffeine’s Role in Cartilage-Related Disorders",
-     "quote": "Caffeine has also been related to abnormal bone growth due to alterations in the growth plate cartilage.",
-     "sha": "603b769fb9fa20e9"
+     "label": "F5",
+     "ref": "camh_caffeine",
+     "where": "Is it dangerous?",
+     "quote": "too much caffeine can increase the risk of miscarriage and of the baby having a low birth weight.",
+     "sha": "13a02de55cdac951"
     }
    ],
    "by": "a rule",
-   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 11 words of the short answer (“the growth plate cartilage which is linked to abnormal”): each line of How adds someth"
-  },
-  {
-   "try": 3,
-   "part": "how3",
-   "text": "Caffeine consumption decreased the expression of key growth factors and structural proteins by up to 40%.",
-   "rests_on": [
-    {
-     "label": "F4",
-     "ref": "guillnfresco_2020",
-     "where": "5. Caffeine’s Role in Cartilage-Related Disorders › 5.2. Caffeine Effects on the Growth Plate: Longitudinal Bone Growth Inhibition › 5.2.2. Direct and Indirect Effect of Caffeine on Growth Plate Chondrocytes",
-     "quote": "Likewise, caffeine’s consumption in a dose-dependent manner decreased up to 40% of the expression of the other key growth factors and structural proteins, such as TGF-β, COL2A1, and the hypertrophic markers COL1A1 and OCN.",
-     "sha": "3b63b0867e1aa941"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The decrease of up to 40% was reported in a specific in-vivo rat model, but the sentence presents it as a general finding."
+   "said": "a rule: it copies 18 words of its source in a row (“too much caffeine can increase the risk of …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
   }
  ],
  "place": {
