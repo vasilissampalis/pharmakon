@@ -19,42 +19,41 @@
  "made": {
   "on": "2026-12-11",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "writer": "groq:qwen/qwen3.8-27b",
    "checker": "groq:openai/gpt-oss-120b",
    "planner": "groq:openai/gpt-oss-120b",
    "also1": "gemini:gemini-3.5-flash-lite",
    "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "team": "team H",
+   "reader_2": "groq:openai/gpt-oss-20b",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
    "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "writer_first": "groq:qwen/qwen3.8-27b"
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
   "run": "48715945788",
   "read_by": {
-   "gemini-3.5-flash-lite": 3,
-   "gemini-3.1-flash-lite": 3,
-   "gpt-oss-20b": 1
+   "gemini-3.5-flash-lite": 2,
+   "llama-4-scout-17b-16e-instruct": 2,
+   "gemini-3.1-flash-lite": 1
   },
-  "read_seconds": 26,
+  "read_seconds": 19,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
-  "neurons": 0.0,
-  "seconds": 182
+  "neurons": 243.9,
+  "seconds": 148
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 2: a second reader did not accept short (it does not answer the question itself (All six sentences are directly supported by the provided passages; however, sentence 1 does not give a specific mortality rate per population, so it does not directly answer the question about the mortality rate associated with heroin use.)); but (it is about something else than the short answer (All six sentences are directly supported by the provided passages; however, sentence 1 does not give a specific mortality rate per population, so it does not directly answer the question about the mortality rate associated with heroin use.)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "read": "10 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "10 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.98, but 0.66, how1 0.93, how2 0.82, how3 0.99, how4 0.98",
-  "check": "not accepted at try 2: a second reader did not accept short (it does not answer the question itself (All six sentences are directly supported by the provided passages; however, sentence 1 does not give a specific mortality rate per population, so it does not directly answer the question about the mortality rate associated with heroin use.)); but (it is about something else than the short answer (All six sentences are directly supported by the provided passages; however, sentence 1 does not give a specific mortality rate per population, so it does not directly answer the question about the mortality rate associated with heroin use.)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
-  "writer": "try 3: no JSON (how the reply ended: stop; reasoned 0 characters, wrote 30) qwen3.8-27b gave no answer in the form asked for: llama-3.3-70b-instruct-fp8-fast wrote from there."
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “In the USA, 13,000 people died from heroin in 2015. The rate of heroin-related deaths increased between 2006 and 2015.”: it does not answer the question itself (All six sentences are directly supported by the provided passages; however, sentence 1 does not give a specific mortality",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.40, but 0.10, how1 0.95, how2 0.93",
+  "check": "short: NOT accepted: it does not answer the question itself; but: NOT accepted: The passage does not state that the figure comes from a review of public health measures or that it is not a direct study.; how1: accepted; how2: accepted"
  },
  "sources": [
   {
@@ -133,67 +132,80 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "Naloxone is a well-established essential medicine for the treatment of life-threatening heroin/opioid overdose in emergency medicine.",
-    "text": "A drug encyclopedia research paper reviewing take-home naloxone and opioid overdose epidemiology"
+    "quote": "Over two decades, the concept of ‘take-home naloxone’ has evolved, comprising pre-provision of an emergency supply to laypersons likely to witness an opioid overdose",
+    "text": "A review of the public health application of take-home naloxone for opioid overdose management."
    },
    "findings": [
+    {
+     "passage": 26,
+     "where": "Clusters of Deaths and Crucial At-Risk Populations",
+     "quote": "For prisoners with a previous history of heroin use by injection, one in 200 will be dead within a fortnight of their release from prison, with most deaths being caused by opioid overdose.",
+     "text": "For people who use heroin by injection, one in 200 will be dead within a fortnight of their release from prison, with most deaths being caused by opioid overdose.",
+     "id": "F1",
+     "second_hand": ""
+    },
     {
      "passage": 2,
      "where": "Introduction",
      "quote": "In the USA, 20,000 deaths from prescription opioids and 13,000 deaths from heroin were registered in 2015 alone.",
      "text": "In the USA, 13,000 deaths from heroin were registered in 2015 alone.",
-     "id": "F1",
+     "id": "F2",
      "second_hand": ""
     },
     {
      "passage": 15,
      "where": "Epidemiology of Opioid Overdose Deaths › USA › Re-emergence and Increase of Heroin Use",
      "quote": "heroin-related overdose increased from 1842 deaths in 2000 to 10,574 deaths in 2014",
-     "text": "Heroin-related overdose increased from 1,842 deaths in 2000 to 10,574 deaths in 2014.",
-     "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 26,
-     "where": "Clusters of Deaths and Crucial At-Risk Populations",
-     "quote": "For prisoners with a previous history of heroin use by injection, one in 200 will be dead within a fortnight of their release from prison, with most deaths being caused by opioid overdose.",
-     "text": "For prisoners with a previous history of heroin use by injection, one in 200 will be dead within a fortnight of their release from prison, with most deaths being caused by opioid overdose.",
+     "text": "In the USA, heroin-related overdose increased from 1842 deaths in 2000 to 10,574 deaths in 2014.",
      "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 22,
+     "where": "Epidemiology of Opioid Overdose Deaths › Europe",
+     "quote": "Comparisons across different countries are hampered by differences in data collection",
+     "text": "Differences in data collection make comparisons across different countries difficult.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "A"
   },
   {
    "read": "full",
    "ref": {
-    "id": "odonnell_2017",
+    "id": "kiang_2019",
     "type": "article-journal",
-    "title": "Trends in deaths involving heroin and synthetic opioids excluding methadone, and law enforcement drug product reports, by census region — United States, 2006–2015",
+    "title": "Assessment of changes in the geographical distribution of opioid-related mortality across the United States by opioid type, 1999-2016",
     "author": [
      {
-      "family": "O’Donnell",
-      "given": "Julie K."
+      "family": "Kiang",
+      "given": "Mathew V."
      },
      {
-      "family": "Gladden",
-      "given": "R. Matthew"
+      "family": "Basu",
+      "given": "Sanjay"
      },
      {
-      "family": "Seth",
-      "given": "Puja"
+      "family": "Chen",
+      "given": "Jarvis"
+     },
+     {
+      "family": "Alexander",
+      "given": "Monica J."
      }
     ],
-    "container-title": "MMWR. Morbidity and Mortality Weekly Report",
+    "container-title": "JAMA Network Open",
     "issued": {
      "date-parts": [
       [
-       2017
+       2019
       ]
      ]
     },
-    "DOI": "10.15585/mmwr.mm6634a2",
+    "DOI": "10.1001/jamanetworkopen.2019.0040",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
@@ -205,59 +217,38 @@
       "checked_on": "2026-12-11"
      }
     },
-    "volume": "66",
-    "issue": "34",
-    "page": "897-903",
-    "PMCID": "PMC5657786"
+    "volume": "2",
+    "issue": "2",
+    "number": "e190040",
+    "PMCID": "PMC6484620"
    },
-   "doi": "10.15585/mmwr.mm6634a2",
-   "pmcid": "PMC5657786",
-   "title": "Trends in Deaths Involving Heroin and Synthetic Opioids Excluding Methadone, and Law Enforcement Drug Product Reports, by Census Region - United States, 2006-2015",
-   "year": 2017,
-   "journal": "MMWR. Morbidity and mortality weekly report",
+   "doi": "10.1001/jamanetworkopen.2019.0040",
+   "pmcid": "PMC6484620",
+   "title": "Assessment of Changes in the Geographical Distribution of Opioid-Related Mortality Across the United States by Opioid Type, 1999-2016",
+   "year": 2019,
+   "journal": "JAMA network open",
    "kind": "other",
    "people": true,
-   "near": 0.739,
+   "near": 0.752,
    "money": [],
-   "design": {
-    "passage": 1,
-    "where": "Text",
-    "quote": "CDC examined trends in unintentional and undetermined deaths involving heroin or synthetic opioids excluding methadone (i.e., synthetic opioids) by the four U.S. Census regions during 2006–2015.",
-    "text": "A study of trends in unintentional and undetermined deaths involving heroin or synthetic opioids in the United States from 2006 to 2015."
-   },
+   "design": null,
    "findings": [
     {
-     "passage": 1,
-     "where": "Text",
-     "quote": "During 2010–2015, heroin overdose deaths quadrupled from 3,036 to 12,989.",
-     "text": "Heroin overdose deaths quadrupled from 3,036 to 12,989 between 2010 and 2015.",
+     "passage": 18,
+     "where": "Results",
+     "quote": "The mean (SD) age at death was 39.8 (12.5) years for men and 43.5 (12.9) years for women.",
+     "text": "The mean age at death from opioid-related causes was 39.8 years for men and 43.5 years for women.",
      "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 3,
-     "where": "Text",
-     "quote": "The rate of deaths involving heroin increased during 2006–2015 nationally and in all four U.S. Census regions.",
-     "text": "The rate of deaths involving heroin increased nationally and in all four U.S. Census regions between 2006 and 2015.",
-     "id": "F5",
-     "second_hand": ""
-    },
-    {
-     "passage": 6,
-     "where": "Discussion",
-     "quote": "Approximately half of the increase in deaths involving heroin after 2013 is attributable to increases in deaths involving use of both heroin and fentanyl.",
-     "text": "Approximately half of the increase in deaths involving heroin after 2013 is attributed to deaths involving the use of both heroin and fentanyl.",
-     "id": "F6",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 8,
-     "where": "Discussion",
-     "quote": "although analyses excluded intentional deaths, it is possible that deaths involving heroin and synthetic opioids of undetermined intent might include homicides or suicides",
-     "text": "It is possible that deaths involving heroin and synthetic opioids categorized as undetermined intent might include homicides or suicides.",
-     "id": "L1",
+     "passage": 23,
+     "where": "Discussion › Limitations",
+     "quote": "Our analysis assumes the accurate classification of deaths; however, opioid-related mortality may be underreported, and this underreporting may vary geographically.",
+     "text": "Opioid-related mortality may be underreported and vary geographically.",
+     "id": "L2",
      "second_hand": ""
     }
    ],
@@ -314,27 +305,27 @@
    "design": null,
    "findings": [
     {
+     "passage": 11,
+     "where": "Risks related to heroin use",
+     "quote": "If you take too much you may lose consciousness almost immediately. Symptoms of overdose include: unresponsiveness; slow, shallow breathing; gurgling sounds or snoring; cold, clammy or bluish skin; severe sleepiness or loss of consciousness In large enough quantities heroin can stop your breathing. This can be fatal.",
+     "text": "In large enough quantities heroin can stop breathing, which can be fatal.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
      "passage": 14,
      "where": "Substance use disorders and withdrawal",
      "quote": "Mortality most often results from overdose, accidents or infections.",
-     "text": "Mortality associated with heroin use most often results from overdose, accidents, or infections.",
-     "id": "F7",
+     "text": "Mortality most often results from overdose, accidents, or infections.",
+     "id": "F6",
      "second_hand": ""
     },
     {
      "passage": 1,
      "where": "Top of the page",
      "quote": "An overdose can be fatal.",
-     "text": "An overdose of heroin can be fatal.",
-     "id": "F8",
-     "second_hand": ""
-    },
-    {
-     "passage": 11,
-     "where": "Risks related to heroin use",
-     "quote": "In large enough quantities heroin can stop your breathing. This can be fatal.",
-     "text": "In large enough quantities, heroin can stop a person's breathing, which can be fatal.",
-     "id": "F9",
+     "text": "An overdose can be fatal.",
+     "id": "F7",
      "second_hand": ""
     }
    ],
@@ -344,24 +335,20 @@
   {
    "read": "page",
    "ref": {
-    "id": "adf_heroin",
+    "id": "frank_heroin",
     "type": "webpage",
     "title": "Heroin",
     "author": [
      {
-      "literal": "Alcohol and Drug Foundation"
+      "literal": "FRANK"
      }
     ],
     "issued": {
      "date-parts": [
-      [
-       2025,
-       5,
-       22
-      ]
+      []
      ]
     },
-    "URL": "https://adf.org.au/drug-facts/heroin/",
+    "URL": "https://www.talktofrank.com/drug/heroin",
     "accessed": {
      "date-parts": [
       [
@@ -378,23 +365,39 @@
     }
    },
    "title": "Heroin",
-   "year": 2025,
+   "year": null,
    "kind": "official",
    "people": true,
-   "near": 0.701,
-   "name": "Alcohol and Drug Foundation",
-   "short": "Australia's Alcohol and Drug Foundation",
-   "tier": 2,
-   "address": "https://adf.org.au/drug-facts/heroin/",
+   "near": 0.681,
+   "name": "FRANK",
+   "short": "FRANK",
+   "tier": 1,
+   "address": "https://www.talktofrank.com/drug/heroin",
    "money": [],
    "label": false,
    "design": null,
    "findings": [
     {
-     "passage": 10,
-     "where": "Effects of heroin / Overdose",
-     "quote": "If you take a large amount of heroin or use a strong batch, you could overdose. Your risk of overdose can also increase if you mix heroin with alcohol or other drugs, including medications. Heroin overdose can cause death.",
-     "text": "Taking a large amount of heroin, using a strong batch, or mixing heroin with alcohol, medications, or other drugs can cause an overdose, which can lead to death.",
+     "passage": 13,
+     "where": "Mixing heroin with other drugs / Physical health risks",
+     "quote": "It's very easy to overdose from heroin, which kills far more people in the UK than any other illegal drug.",
+     "text": "Heroin kills far more people in the UK than any other illegal drug.",
+     "id": "F8",
+     "second_hand": ""
+    },
+    {
+     "passage": 14,
+     "where": "Mixing heroin with other drugs / Physical health risks",
+     "quote": "Other sedating drugs – such as benzodiazepine tranquillisers or methadone – are also linked with deaths from heroin overdose.",
+     "text": "Benzodiazepine tranquillisers or methadone are linked with deaths from heroin overdose.",
+     "id": "F9",
+     "second_hand": ""
+    },
+    {
+     "passage": 6,
+     "where": "Common risks",
+     "quote": "Risk of overdose and death is high.",
+     "text": "The risk of overdose and death from heroin is high.",
      "id": "F10",
      "second_hand": ""
     }
@@ -405,7 +408,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "exact mortality rate per population (e.g., deaths per 100,000 people)",
+ "missing": "",
  "wanted": [
   {
    "doi": "10.2105/ajph.2015.302843",
@@ -431,14 +434,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-23",
-   "lane": 19,
-   "status": "none",
-   "why": "no draft passed: broken at try 3: but: it says “all”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out",
-   "short": "",
-   "complete": false
-  },
   {
    "on": "2026-11-29",
    "lane": 19,
@@ -478,6 +473,14 @@
    "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The 0.04–46.6 range is for population-based crude overdose mortality rates generally, not heroin mortality rates. The other figures are average yearly increases during 2010–2015; the sentence omits those qualifications.); but (it is about something else than the short answer (Sentence 1 directly attempts to give a heroin mortality rate, but the passages do not support that attribution. Sentence 2 explains variation in general overdose mortality rates, not heroin mortality rates.)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-11",
+   "lane": 20,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (it does not answer the question itself (All six sentences are directly supported by the provided passages; however, sentence 1 does not give a specific mortality rate per population, so it does not directly answer the question about the mortality rate associated with heroin use.)); but (it is about something else than the short answer (All six sentences are directly supported by the provided passages; however, sentence 1 does not give a specific mortality rate per population, so it does not directly answer the question about the mortality rate associated with heroin use.)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -487,14 +490,7 @@
    "kind": "review",
    "at": "10.1007/s40265-019-01154-5",
    "kept": 3,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "Comparisons across different countries are hampered by differences in data collection",
-     "why": "no sentence"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Why have overdose deaths decreased? Widespread fentanyl saturation and decreased drug use among key drivers",
@@ -509,16 +505,27 @@
    "read": "full",
    "kind": "other",
    "at": "10.1001/jamanetworkopen.2019.0040",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Trends in Deaths Involving Heroin and Synthetic Opioids Excluding Methadone, and Law Enforcement Drug Product Reports, by Census Region - United States, 2006-2015",
-   "read": "full",
-   "kind": "other",
-   "at": "10.15585/mmwr.mm6634a2",
-   "kept": 3,
-   "thrown": []
+   "kept": 1,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "a cross-sectional study of US residents",
+     "quote": "We identified opioid-related deaths through recommended guidelines",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "finding",
+     "text": "In 2016, there were 42,249 opioid-related deaths in the United States.",
+     "quote": "In 2016, there were 42 249 opioid-related deaths (28 498 men and 13 751 women) in the United States.",
+     "why": "a number of the sentence is not in its quote"
+    },
+    {
+     "kind": "finding",
+     "text": "The age-standardized opioid-related mortality rate was 13.2 per 100,000 people in 2016.",
+     "quote": "This number corresponded to an age-standardized, opioid-related mortality rate of 13.2 (95% CI, 13.1-13.3) that was increasing by 18.5% (95% CI, 13.7%-23.5%; P <.001) per year since 2014.",
+     "why": "a number of the sentence is not in its quote"
+    }
+   ]
   },
   {
    "title": "Heroin",
@@ -533,64 +540,55 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.talktofrank.com/drug/heroin",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Heroin",
-   "read": "page",
-   "kind": "official",
-   "at": "https://adf.org.au/drug-facts/heroin/",
-   "kept": 1,
-   "thrown": []
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The information about heroin mortality might not be specific to heroin alone.",
+     "quote": "This is happening in a wide range of drugs, not just heroin, and you can never really know what is in any street or counterfeit drug.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The risk of overdose and death might vary depending on the individual's tolerance.",
+     "quote": "If you have been taking heroin regularly you may have built up some tolerance.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   }
  ],
  "plan": {
   "short": [
-   "F1",
-   "F5"
+   "F1"
   ],
   "direct": "",
-  "but": [
-   "F3"
-  ],
+  "but": [],
   "how": [
-   [
-    "F7"
-   ],
-   [
-    "F10"
-   ],
    [
     "DA",
     "F1"
    ],
    [
-    "DB",
-    "F5"
+    "F6"
    ]
   ],
-  "unanswered": "exact mortality rate per population (e.g., deaths per 100,000 people)"
+  "unanswered": ""
  },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.9846,
-   "but": 0.6615,
-   "how1": 0.9325,
-   "how2": 0.8217,
-   "how3": 0.9873,
-   "how4": 0.9807
+   "short": 0.4034,
+   "but": 0.1007,
+   "how1": 0.9544,
+   "how2": 0.9325
   },
   "scores_quotes_alone": {
-   "short": 0.9864,
-   "but": 0.5513,
-   "how1": 0.7844,
-   "how2": 0.4231,
-   "how3": 0.9903,
-   "how4": 0.791
+   "short": 0.47,
+   "but": 0.0167,
+   "how1": 0.9108,
+   "how2": 0.7844
   }
  },
  "tries": [
@@ -600,33 +598,10 @@
    "parts": [
     {
      "part": "short",
-     "text": "In the USA, 13,000 people died from heroin in 2015. The rate of heroin-related deaths increased in all four U.S. regions between 2006 and 2015.",
+     "text": "For people who inject heroin, one in 200 is dead within two weeks of leaving prison. Most of these deaths are from opioid overdose.",
      "rests_on": [
       {
        "label": "F1",
-       "ref": "strang_2019",
-       "where": "Introduction",
-       "quote": "In the USA, 20,000 deaths from prescription opioids and 13,000 deaths from heroin were registered in 2015 alone.",
-       "sha": "5b635b179a4657db"
-      },
-      {
-       "label": "F5",
-       "ref": "odonnell_2017",
-       "where": "Text",
-       "quote": "The rate of deaths involving heroin increased during 2006–2015 nationally and in all four U.S. Census regions.",
-       "sha": "4e08259f0e62e910"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it does not answer the question itself (All six sentences are fully supported by the cited passages; however, sentence 1 does not provide a specific mortality rate (e.g., deaths per 100 000), only absolute deaths and a trend, so it does not directly answer the question about the )"
-    },
-    {
-     "part": "but",
-     "text": "For prisoners with a history of injecting heroin, one in 200 dies within two weeks of release, mostly from overdose.",
-     "rests_on": [
-      {
-       "label": "F3",
        "ref": "strang_2019",
        "where": "Clusters of Deaths and Crucial At-Risk Populations",
        "quote": "For prisoners with a previous history of heroin use by injection, one in 200 will be dead within a fortnight of their release from prison, with most deaths being caused by opioid overdose.",
@@ -635,74 +610,55 @@
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it is about something else than the short answer (All six sentences are fully supported by the cited passages; however, sentence 1 does not provide a specific mortality rate (e.g., deaths per 100 000), only absolute deaths and a trend, so it does not directly answer the question about the )"
+     "said": "it does not answer the question itself (Sentence 1 gives a specific mortality rate for heroin‑injecting prisoners after release, which does not answer the general question about overall heroin mortality. Sentence 2 lacks any passage support about the source of the figure. Sentenc)"
+    },
+    {
+     "part": "but",
+     "text": "This figure comes from a review of public health applications, not a direct study of mortality rates.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "strang_2019",
+       "where": "Abstract",
+       "quote": "Over two decades, the concept of ‘take-home naloxone’ has evolved, comprising pre-provision of an emergency supply to laypersons likely to witness an opioid overdose",
+       "sha": "1d0f544e02759276"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages do not state that the figure comes from a review rather than a direct mortality study."
     },
     {
      "part": "how1",
-     "text": "Mortality from heroin use most often results from overdose, accidents, or infections.",
+     "text": "In prisoners with a history of injecting heroin, one in 200 died within a fortnight of release, mostly from overdose.",
      "rests_on": [
       {
-       "label": "F7",
-       "ref": "healthcanada_heroin",
-       "where": "Substance use disorders and withdrawal",
-       "quote": "Mortality most often results from overdose, accidents or infections.",
-       "sha": "40ba76220c324de9"
+       "label": "DA",
+       "ref": "strang_2019",
+       "where": "Abstract",
+       "quote": "Over two decades, the concept of ‘take-home naloxone’ has evolved, comprising pre-provision of an emergency supply to laypersons likely to witness an opioid overdose",
+       "sha": "1d0f544e02759276"
+      },
+      {
+       "label": "F1",
+       "ref": "strang_2019",
+       "where": "Clusters of Deaths and Crucial At-Risk Populations",
+       "quote": "For prisoners with a previous history of heroin use by injection, one in 200 will be dead within a fortnight of their release from prison, with most deaths being caused by opioid overdose.",
+       "sha": "a4ac9b23bd0228d3"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "Taking a large amount, using a strong batch, or mixing heroin with alcohol or other drugs can cause a fatal overdose.",
+     "text": "Mortality from heroin use most often results from overdose, accidents, or infections.",
      "rests_on": [
       {
-       "label": "F10",
-       "ref": "adf_heroin",
-       "where": "Effects of heroin / Overdose",
-       "quote": "If you take a large amount of heroin or use a strong batch, you could overdose. Your risk of overdose can also increase if you mix heroin with alcohol or other drugs, including medications. Heroin overdose can cause death.",
-       "sha": "edcfcb3bd83e17da"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "In the USA, 13,000 deaths from heroin were registered in 2015 alone.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "strang_2019",
-       "where": "Abstract",
-       "quote": "Naloxone is a well-established essential medicine for the treatment of life-threatening heroin/opioid overdose in emergency medicine.",
-       "sha": "1d0f544e02759276"
-      },
-      {
-       "label": "F1",
-       "ref": "strang_2019",
-       "where": "Introduction",
-       "quote": "In the USA, 20,000 deaths from prescription opioids and 13,000 deaths from heroin were registered in 2015 alone.",
-       "sha": "5b635b179a4657db"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how4",
-     "text": "The rate of deaths involving heroin increased nationally and in all four U.S. Census regions between 2006 and 2015.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "odonnell_2017",
-       "where": "Text",
-       "quote": "CDC examined trends in unintentional and undetermined deaths involving heroin or synthetic opioids excluding methadone (i.e., synthetic opioids) by the four U.S. Census regions during 2006–2015.",
-       "sha": "4ef8b4dd7d6350c2"
-      },
-      {
-       "label": "F5",
-       "ref": "odonnell_2017",
-       "where": "Text",
-       "quote": "The rate of deaths involving heroin increased during 2006–2015 nationally and in all four U.S. Census regions.",
-       "sha": "4e08259f0e62e910"
+       "label": "F6",
+       "ref": "healthcanada_heroin",
+       "where": "Substance use disorders and withdrawal",
+       "quote": "Mortality most often results from overdose, accidents or infections.",
+       "sha": "40ba76220c324de9"
       }
      ],
      "ok": true
@@ -715,33 +671,10 @@
    "parts": [
     {
      "part": "short",
-     "text": "In the USA, 13,000 people died from heroin in 2015. The rate of heroin-related deaths increased between 2006 and 2015.",
+     "text": "For people who inject heroin, one in 200 dies within two weeks of leaving prison, mostly from overdose.",
      "rests_on": [
       {
        "label": "F1",
-       "ref": "strang_2019",
-       "where": "Introduction",
-       "quote": "In the USA, 20,000 deaths from prescription opioids and 13,000 deaths from heroin were registered in 2015 alone.",
-       "sha": "5b635b179a4657db"
-      },
-      {
-       "label": "F5",
-       "ref": "odonnell_2017",
-       "where": "Text",
-       "quote": "The rate of deaths involving heroin increased during 2006–2015 nationally and in all four U.S. Census regions.",
-       "sha": "4e08259f0e62e910"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it does not answer the question itself (All six sentences are directly supported by the provided passages; however, sentence 1 does not give a specific mortality rate per population, so it does not directly answer the question about the mortality rate associated with heroin use.)"
-    },
-    {
-     "part": "but",
-     "text": "For prisoners with a history of injecting heroin, one in 200 dies within two weeks of release, mostly from overdose.",
-     "rests_on": [
-      {
-       "label": "F3",
        "ref": "strang_2019",
        "where": "Clusters of Deaths and Crucial At-Risk Populations",
        "quote": "For prisoners with a previous history of heroin use by injection, one in 200 will be dead within a fortnight of their release from prison, with most deaths being caused by opioid overdose.",
@@ -750,14 +683,51 @@
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it is about something else than the short answer (All six sentences are directly supported by the provided passages; however, sentence 1 does not give a specific mortality rate per population, so it does not directly answer the question about the mortality rate associated with heroin use.)"
+     "said": "it does not answer the question itself (Sentence 1 accurately reflects the statistic given in the 'Clusters of Deaths' passage. Sentence 2 adds a claim about the source of that statistic that is not found in its passage, making it unsupported. Sentence 3 restates the same statist)"
+    },
+    {
+     "part": "but",
+     "text": "This figure comes from a review of public health applications, not a direct study of overall heroin mortality.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "strang_2019",
+       "where": "Abstract",
+       "quote": "Over two decades, the concept of ‘take-home naloxone’ has evolved, comprising pre-provision of an emergency supply to laypersons likely to witness an opioid overdose",
+       "sha": "1d0f544e02759276"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not state that the figure comes from a review of public health applications nor that it is not a direct study of overall heroin mortality."
     },
     {
      "part": "how1",
+     "text": "In prisoners with a history of injecting heroin, one in 200 died within a fortnight of release, mostly from opioid overdose.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "strang_2019",
+       "where": "Abstract",
+       "quote": "Over two decades, the concept of ‘take-home naloxone’ has evolved, comprising pre-provision of an emergency supply to laypersons likely to witness an opioid overdose",
+       "sha": "1d0f544e02759276"
+      },
+      {
+       "label": "F1",
+       "ref": "strang_2019",
+       "where": "Clusters of Deaths and Crucial At-Risk Populations",
+       "quote": "For prisoners with a previous history of heroin use by injection, one in 200 will be dead within a fortnight of their release from prison, with most deaths being caused by opioid overdose.",
+       "sha": "a4ac9b23bd0228d3"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
      "text": "Mortality from heroin use most often results from overdose, accidents, or infections.",
      "rests_on": [
       {
-       "label": "F7",
+       "label": "F6",
        "ref": "healthcanada_heroin",
        "where": "Substance use disorders and withdrawal",
        "quote": "Mortality most often results from overdose, accidents or infections.",
@@ -765,59 +735,76 @@
       }
      ],
      "ok": true
-    },
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
     {
-     "part": "how2",
-     "text": "Taking a large amount, using a strong batch, or mixing heroin with alcohol or other drugs can cause a fatal overdose.",
+     "part": "short",
+     "text": "For people who inject heroin, one in 200 is dead within two weeks of leaving prison. Most of these deaths are from opioid overdose.",
      "rests_on": [
       {
-       "label": "F10",
-       "ref": "adf_heroin",
-       "where": "Effects of heroin / Overdose",
-       "quote": "If you take a large amount of heroin or use a strong batch, you could overdose. Your risk of overdose can also increase if you mix heroin with alcohol or other drugs, including medications. Heroin overdose can cause death.",
-       "sha": "edcfcb3bd83e17da"
+       "label": "F1",
+       "ref": "strang_2019",
+       "where": "Clusters of Deaths and Crucial At-Risk Populations",
+       "quote": "For prisoners with a previous history of heroin use by injection, one in 200 will be dead within a fortnight of their release from prison, with most deaths being caused by opioid overdose.",
+       "sha": "a4ac9b23bd0228d3"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "it does not answer the question itself"
     },
     {
-     "part": "how3",
-     "text": "In the USA, 13,000 deaths from heroin were registered in 2015 alone.",
+     "part": "but",
+     "text": "This figure comes from a review of public health measures, not a direct study of overall heroin mortality rates.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "strang_2019",
        "where": "Abstract",
-       "quote": "Naloxone is a well-established essential medicine for the treatment of life-threatening heroin/opioid overdose in emergency medicine.",
+       "quote": "Over two decades, the concept of ‘take-home naloxone’ has evolved, comprising pre-provision of an emergency supply to laypersons likely to witness an opioid overdose",
+       "sha": "1d0f544e02759276"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not state that the figure comes from a review of public health measures or that it is not a direct study."
+    },
+    {
+     "part": "how1",
+     "text": "In prisoners with a history of injecting heroin, one in 200 died within a fortnight of release, mostly from overdose.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "strang_2019",
+       "where": "Abstract",
+       "quote": "Over two decades, the concept of ‘take-home naloxone’ has evolved, comprising pre-provision of an emergency supply to laypersons likely to witness an opioid overdose",
        "sha": "1d0f544e02759276"
       },
       {
        "label": "F1",
        "ref": "strang_2019",
-       "where": "Introduction",
-       "quote": "In the USA, 20,000 deaths from prescription opioids and 13,000 deaths from heroin were registered in 2015 alone.",
-       "sha": "5b635b179a4657db"
+       "where": "Clusters of Deaths and Crucial At-Risk Populations",
+       "quote": "For prisoners with a previous history of heroin use by injection, one in 200 will be dead within a fortnight of their release from prison, with most deaths being caused by opioid overdose.",
+       "sha": "a4ac9b23bd0228d3"
       }
      ],
      "ok": true
     },
     {
-     "part": "how4",
-     "text": "The rate of deaths involving heroin increased nationally and in all four U.S. Census regions between 2006 and 2015.",
+     "part": "how2",
+     "text": "Mortality from heroin use most often results from overdose, accidents, or infections.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "odonnell_2017",
-       "where": "Text",
-       "quote": "CDC examined trends in unintentional and undetermined deaths involving heroin or synthetic opioids excluding methadone (i.e., synthetic opioids) by the four U.S. Census regions during 2006–2015.",
-       "sha": "4ef8b4dd7d6350c2"
-      },
-      {
-       "label": "F5",
-       "ref": "odonnell_2017",
-       "where": "Text",
-       "quote": "The rate of deaths involving heroin increased during 2006–2015 nationally and in all four U.S. Census regions.",
-       "sha": "4e08259f0e62e910"
+       "label": "F6",
+       "ref": "healthcanada_heroin",
+       "where": "Substance use disorders and withdrawal",
+       "quote": "Mortality most often results from overdose, accidents or infections.",
+       "sha": "40ba76220c324de9"
       }
      ],
      "ok": true
