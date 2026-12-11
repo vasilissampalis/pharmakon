@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_a0006",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_a0006",
  "question": "Do certain drugs increase wisdom?",
@@ -15,39 +15,43 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-06",
+  "on": "2026-12-11",
   "models": {
-   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "checker": "openrouter:openai/gpt-6-luna",
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "groq:openai/gpt-oss-120b",
    "planner": "groq:openai/gpt-oss-120b",
-   "team": "team B",
-   "reader_2": "groq:openai/gpt-oss-20b",
-   "reader_3": "openrouter:openai/gpt-oss-120b"
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "47607650641",
+  "run": "48714182325",
   "read_by": {
-   "llama-4-scout-17b-16e-instruct": 5,
-   "gemini-3.5-flash-lite": 4
+   "gemini-3.1-flash-lite": 3,
+   "gemini-3.5-flash-lite": 2,
+   "gpt-oss-20b": 1
   },
-  "read_seconds": 35,
+  "read_seconds": 39,
   "from": {
    "papers": 2,
-   "summaries": 1,
+   "summaries": 0,
    "official": 0
   },
-  "neurons": 662.5,
-  "seconds": 81
+  "neurons": 0.0,
+  "seconds": 104
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 2: a second reader did not accept short (Although the study reports superior strategic thinking and decision-making in recently abstinent PCE users, it did not measure wisdom or show that methylphenidate caused those results; using this finding to answer whether drugs increase wis). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The clause 'No study measured wisdom' is not mentioned in the passage; the passage does not address wisdom.); but (our own checker does not find it in the words it rests on (0.03): say only what those words say, in their own measure). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "read": "7 findings kept from 3 sources (2 papers read in full, 0 official pages, 1 papers read in summary); 7 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 0 official page(s), 1 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “It depends. In one study, people who use methylphenidate for thinking boosts did better at strategic thinking and decision-making than people who never used it.”: The passage’s finding concerns recently abstinent PCE users; the sentence leaves out that narrowing detail. | the But “",
-  "rules": "broken at try 3: short: words that are not person-first (“users”); but: words that are not person-first (“users”); how2: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how2: words that are not person-first (“users”)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.64, but 0.75, how1 0.98",
-  "check": "not accepted at try 2: a second reader did not accept short (Although the study reports superior strategic thinking and decision-making in recently abstinent PCE users, it did not measure wisdom or show that methylphenidate caused those results; using this finding to answer whether drugs increase wis). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
+  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "rules": "broken at try 3: short: words that are not person-first (“users”); how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how1: it repeats 10 words of the short answer (“so it is unlikely the drug improved their general”): each line of How adds something the short answer does not already say; how1: words that are not person-first (“users”)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.09, but 0.03, how1 0.96, how2 0.67",
+  "check": "not accepted at try 2: a second reader did not accept short (The clause 'No study measured wisdom' is not mentioned in the passage; the passage does not address wisdom.); but (our own checker does not find it in the words it rests on (0.03): say only what those words say, in their own measure). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
  },
  "sources": [
   {
@@ -104,10 +108,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-06",
+     "verified_on": "2026-12-11",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-06"
+      "checked_on": "2026-12-11"
      }
     },
     "volume": "10",
@@ -128,35 +132,22 @@
     "This study was funded by the Swiss National Science Foundation, (SNSF; grant No. PP00P1-146326/1). The SNSF did not influence study design, data collection and analysis, decision to publish, or preparation of the manuscript.",
     "This study was funded by the Swiss National Science Foundation (SNSF; grants No. PP00P1-123516/1 and PP00P1-146326/1). The authors thank Stefania Niedecker, Kathrin Küpeli, Katrin H. Preller, and Lea M. Hulka for their support with the recruitment and the neuropsychological assessment of the study participants."
    ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "Thus, we investigated whether the cognitive performance and personality of healthy individuals with regular nonmedical methylphenidate (MPH) use for PCE differ from stimulant-naïve controls.",
-    "text": "a study comparing cognitive performance and personality of healthy individuals using methylphenidate for cognitive enhancement with stimulant-naïve controls"
-   },
+   "design": null,
    "findings": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "Recently abstinent PCE users showed no cognitive impairment but superior strategic thinking and decision-making.",
-     "text": "Recently abstinent methylphenidate users for cognitive enhancement showed no cognitive impairment but superior strategic thinking and decision-making.",
+     "passage": 21,
+     "where": "Discussion",
+     "quote": "it is unlikely that MPH actually improved general cognitive functioning of the present PCE users because they already performed very well and sometimes better than controls.",
+     "text": "It is unlikely that methylphenidate actually improved general cognitive functioning of the PCE users because they already performed very well and sometimes better than controls.",
      "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 21,
      "where": "Discussion",
-     "quote": "As it was shown that only individuals with low baseline performance show cognitive improvements using stimulant drugs, it is unlikely that MPH actually improved general cognitive functioning of the present PCE users because they already performed very well and sometimes better than controls.",
-     "text": "It is unlikely that methylphenidate actually improved general cognitive functioning of the participants because only individuals with low baseline performance show cognitive improvements using stimulant drugs, and these participants already performed very well and sometimes better than controls.",
-     "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 21,
-     "where": "Discussion",
      "quote": "Thus, MPH might improve impulse control of PCE users, helping them to begin and sustain studying, rather than enhancing cognition directly.",
-     "text": "Methylphenidate might improve impulse control of users, helping them to begin and sustain studying, rather than enhancing cognition directly.",
-     "id": "F3",
+     "text": "Methylphenidate might improve impulse control of PCE users, helping them to begin and sustain studying, rather than enhancing cognition directly.",
+     "id": "F2",
      "second_hand": ""
     }
    ],
@@ -164,8 +155,8 @@
     {
      "passage": 23,
      "where": "Discussion",
-     "quote": "First, the number of PCE users was relatively small.",
-     "text": "The number of methylphenidate users for cognitive enhancement was relatively small.",
+     "quote": "Third, we used a cross-sectional design but a longitudinal design would have been most appropriate to investigate cause-effect relationships between PCE drug use and changes in cognition and personality.",
+     "text": "A cross-sectional design was used instead of a longitudinal design, which would have been most appropriate to investigate cause-effect relationships between PCE drug use and changes in cognition and personality.",
      "id": "L1",
      "second_hand": ""
     }
@@ -218,10 +209,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-06",
+     "verified_on": "2026-12-11",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-06"
+      "checked_on": "2026-12-11"
      }
     },
     "volume": "9",
@@ -242,124 +233,50 @@
     "passage": 2,
     "where": "Abstract",
     "quote": "A nationwide survey was conducted among 1572 student respondents of all government supported Dutch universities.",
-    "text": "A survey of substance use for cognitive enhancement by university students"
+    "text": "A nationwide survey of 1572 university students in the Netherlands regarding substance use for cognitive enhancement."
    },
    "findings": [
+    {
+     "passage": 41,
+     "where": "Discussion",
+     "quote": "The use of lifestyle drugs to enhance cognitive performance (45.6%) is lower than found by Wolff et al. (; 83.2%), but more in line with the prevalence of the use of coffee for this purpose by 53% respondents",
+     "text": "In one survey, 45.6% of students reported using lifestyle drugs to enhance cognitive performance.",
+     "id": "F3",
+     "second_hand": ""
+    },
+    {
+     "passage": 41,
+     "where": "Discussion",
+     "quote": "The use of illicit drugs to enhance cognitive performance in our sample (1.3%) is a little lower than previous prevalence numbers of 2.9% (Franke et al.,) and 3.5% in Germany",
+     "text": "In one survey, 1.3% of students reported using illicit drugs to enhance cognitive performance.",
+     "id": "F4",
+     "second_hand": ""
+    },
     {
      "passage": 40,
      "where": "Discussion",
      "quote": "The use of specific prescription drugs and general prescription drugs with this intention (1.7 and 1.6%) is lower than most lifetime prevalence numbers in Europe",
-     "text": "In one survey of university students in the Netherlands, 1.7% used specific prescription drugs and 1.6% used general prescription drugs for cognitive enhancement.",
-     "id": "F4",
+     "text": "In one survey, 1.7% of students reported using specific prescription drugs and 1.6% reported using general prescription drugs to enhance cognitive performance.",
+     "id": "F5",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 40,
+     "passage": 42,
      "where": "Discussion",
-     "quote": "our numbers are lower due to their timeframe being based on “during respondent's university studies” instead of lifetime prevalence",
-     "text": "The findings might be limited because the timeframe studied was during university studies, not lifetime.",
+     "quote": "Lesser awareness of the possibility to use substances for the purpose of cognitive enhancement among peers can have an impact on the prevalence",
+     "text": "Low awareness among peers regarding the possibility of using substances for cognitive enhancement may affect the prevalence findings.",
      "id": "L2",
      "second_hand": ""
     }
    ],
    "tag": "B"
-  },
-  {
-   "read": "summary",
-   "ref": {
-    "id": "franke_2014",
-    "type": "article-journal",
-    "title": "Substances used and prevalence rates of pharmacological cognitive enhancement among healthy subjects",
-    "author": [
-     {
-      "family": "Franke",
-      "given": "Andreas G."
-     },
-     {
-      "family": "Bagusat",
-      "given": "Christiana"
-     },
-     {
-      "family": "Rust",
-      "given": "Sebastian"
-     },
-     {
-      "family": "Engel",
-      "given": "Alice"
-     },
-     {
-      "family": "Lieb",
-      "given": "Klaus"
-     }
-    ],
-    "container-title": "European Archives of Psychiatry and Clinical Neuroscience",
-    "issued": {
-     "date-parts": [
-      [
-       2014
-      ]
-     ]
-    },
-    "DOI": "10.1007/s00406-014-0537-1",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-06",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-12-06"
-     }
-    },
-    "volume": "264",
-    "issue": "S1",
-    "page": "83-90"
-   },
-   "doi": "10.1007/s00406-014-0537-1",
-   "title": "Substances used and prevalence rates of pharmacological cognitive enhancement among healthy subjects",
-   "year": 2014,
-   "journal": "European archives of psychiatry and clinical neuroscience",
-   "kind": "review",
-   "people": true,
-   "near": 0.768,
-   "money": [],
-   "design": null,
-   "findings": [
-    {
-     "passage": 1,
-     "where": "Summary",
-     "quote": "Pharmacological \"cognitive enhancement\" (CE) is defined as the use of any psychoactive drug with the purpose of enhancing cognition, e.g. regarding attention, concentration or memory by healthy subjects.",
-     "text": "Pharmacological cognitive enhancement is defined as using any psychoactive drug to enhance cognition, such as attention, concentration, or memory, among healthy subjects.",
-     "id": "F5",
-     "second_hand": ""
-    },
-    {
-     "passage": 2,
-     "where": "Summary",
-     "quote": "Evidence from randomized placebo-controlled trials shows that the abovementioned substances have limited pro-cognitive effects as demonstrated, e.g. regarding increased attention, increased cognitive speed or shortening of reaction times, but on the same time poses considerable safety risks on the consumers.",
-     "text": "Evidence from randomized placebo-controlled trials shows that these substances have limited pro-cognitive effects, such as increased attention, increased cognitive speed, or shortened reaction times, while also posing considerable safety risks to consumers.",
-     "id": "F6",
-     "second_hand": ""
-    },
-    {
-     "passage": 2,
-     "where": "Summary",
-     "quote": "Prevalence rates for the use of CE drugs among healthy subjects show a broad range from less than 1 % up to more than 20 %.",
-     "text": "Prevalence rates for the use of cognitive enhancement drugs among healthy subjects range broadly from less than 1% to more than 20%.",
-     "id": "F7",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "C"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "long‑term impact on wisdom",
+ "missing": "",
  "wanted": [
   {
    "doi": "10.1007/s00406-014-0537-1",
@@ -385,14 +302,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-26",
-   "lane": 19,
-   "status": "none",
-   "why": "the answer was not accepted: our own checker does not find it in the words it rests on (0.03): say only what those words say, in their own measure",
-   "short": "",
-   "complete": false
-  },
   {
    "on": "2026-11-29",
    "lane": 19,
@@ -432,6 +341,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-06",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (Although the study reports superior strategic thinking and decision-making in recently abstinent PCE users, it did not measure wisdom or show that methylphenidate caused those results; using this finding to answer whether drugs increase wis). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -440,41 +357,23 @@
    "read": "full",
    "kind": "other",
    "at": "10.1371/journal.pone.0129805",
-   "kept": 3,
-   "thrown": []
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "a study comparing cognitive performance and personality of 25 healthy individuals regularly using methylphenidate for pharmacological cognitive enhancement with 39 matched healthy controls",
+     "quote": "Twenty-five healthy individuals using MPH for PCE were compared with 39 age-, sex-, and education-matched healthy controls regarding cognitive performance and personality assessed by a comprehensive n",
+     "why": "a number of the sentence is not in its quote"
+    }
+   ]
   },
   {
    "title": "A survey of substance use for cognitive enhancement by university students in the Netherlands",
    "read": "full",
    "kind": "other",
    "at": "10.3389/fnsys.2015.00010",
-   "kept": 1,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "In one survey of university students in the Netherlands, 1.3% used illicit drugs for cognitive enhancement.",
-     "quote": "The use of illicit drugs to enhance cognitive performance in our sample (1.3%) is a little lower than previous prevalence numbers of 2.9% and 3.5% in Germany",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "finding",
-     "text": "In one survey of university students in the Netherlands, 45.6% used lifestyle drugs for cognitive enhancement.",
-     "quote": "The use of lifestyle drugs to enhance cognitive performance (45.6%) is lower than found by Wolff et al. (; 83.2%)",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "finding",
-     "text": "In one survey of university students in the Netherlands, people who use prescription drugs for cognitive enhancement are more likely to use other substances.",
-     "quote": "users of prescription drugs for cognitive enhancement reported more often the use of other substances such as soft drugs, nicotine and stimulants than non-users",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "The study notes lesser awareness of the possibility to use substances for cognitive enhancement among peers.",
-     "quote": "only 13.7% of our current sample has ever spoken about the use of prescription drugs for cognitive enhancement",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "kept": 3,
+   "thrown": []
   },
   {
    "title": "Drinking Alcohol While Using Other Drugs Can Be Deadly",
@@ -509,70 +408,34 @@
    "thrown": []
   },
   {
-   "title": "Substances used and prevalence rates of pharmacological cognitive enhancement among healthy subjects",
+   "title": "",
    "read": "summary",
    "kind": "review",
    "at": "10.1007/s00406-014-0537-1",
-   "kept": 3,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "A summary of a review of substances used for pharmacological cognitive enhancement among healthy subjects",
-     "quote": "Substances used and prevalence rates of pharmacological cognitive enhancement among healthy subjects",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "finding",
-     "text": "Substances commonly used for cognitive enhancement fall into three groups: over-the-counter drugs like coffee and Ginkgo biloba, prescription drugs approved for disorders like ADHD, sleep disorders, o",
-     "quote": "Substances commonly used as CE drugs can be categorized into three groups of drugs: (1) over-the-counter (OTC) drugs such as coffee, caffeinated drinks/energy drinks, caffeine tablets or Ginkgo biloba",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "The range in prevalence rates estimates results from several factors which are chosen differently in the available survey studies: type of subjects (students, pupils, special professions, etc.), degre",
-     "why": "no sentence"
-    }
-   ]
+   "kept": 0,
+   "thrown": [],
+   "fault": "its summary could not be fetched (HTTPError)"
   },
   {
-   "title": "Cognitive enhancers in the treatment of substance use disorders: clinical evidence",
+   "title": "",
    "read": "summary",
    "kind": "review",
    "at": "10.1016/j.pbb.2011.04.017",
    "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "its summary could not be fetched (HTTPError)"
   },
   {
-   "title": "Transcranial direct current stimulation in psychiatric disorders",
+   "title": "",
    "read": "summary",
    "kind": "review",
    "at": "10.5498/wjp.v5.i1.88",
    "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "its summary could not be fetched (HTTPError)"
   }
  ],
- "plan": {
-  "short": [
-   "F1",
-   "F2"
-  ],
-  "direct": "It depends",
-  "but": [
-   "L1"
-  ],
-  "how": [
-   [
-    "F5",
-    "F6"
-   ],
-   [
-    "DA",
-    "F1"
-   ]
-  ],
-  "unanswered": "long‑term impact on wisdom"
- },
+ "plan": "the planner gave no plan that could be used: the writer chose the items itself",
  "tries": [
   {
    "try": 1,
@@ -580,20 +443,13 @@
    "parts": [
     {
      "part": "short",
-     "text": "It depends. Recently abstinent methylphenidate users showed superior strategic thinking and decision-making.",
+     "text": "No source measured wisdom. In one study, methylphenidate users already performed very well, so it is unlikely the drug improved their general thinking.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "maier_2015",
-       "where": "Abstract",
-       "quote": "Recently abstinent PCE users showed no cognitive impairment but superior strategic thinking and decision-making.",
-       "sha": "8b2c234a70b4fb68"
-      },
-      {
-       "label": "F2",
-       "ref": "maier_2015",
        "where": "Discussion",
-       "quote": "As it was shown that only individuals with low baseline performance show cognitive improvements using stimulant drugs, it is unlikely that MPH actually improved general cognitive functioning of the present PCE users because they already performed very well and sometimes better than controls.",
+       "quote": "it is unlikely that MPH actually improved general cognitive functioning of the present PCE users because they already performed very well and sometimes better than controls.",
        "sha": "15916b2b61c7693b"
       }
      ],
@@ -603,56 +459,54 @@
     },
     {
      "part": "but",
-     "text": "The number of methylphenidate users studied was relatively small.",
+     "text": "The study took a one-time snapshot, so it cannot show if the drug caused any change in thinking.",
      "rests_on": [
       {
        "label": "L1",
        "ref": "maier_2015",
        "where": "Discussion",
-       "quote": "First, the number of PCE users was relatively small.",
+       "quote": "Third, we used a cross-sectional design but a longitudinal design would have been most appropriate to investigate cause-effect relationships between PCE drug use and changes in cognition and personality.",
        "sha": "d608ed23817bd792"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“users”)"
-    },
-    {
-     "part": "how1",
-     "text": "Pharmacological cognitive enhancement is using psychoactive drugs to enhance cognition among healthy subjects.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "franke_2014",
-       "where": "Summary",
-       "quote": "Pharmacological \"cognitive enhancement\" (CE) is defined as the use of any psychoactive drug with the purpose of enhancing cognition, e.g. regarding attention, concentration or memory by healthy subjects.",
-       "sha": "3c6d8547602b47e8"
       }
      ],
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "Recently abstinent methylphenidate users for cognitive enhancement showed no cognitive impairment but superior strategic thinking and decision-making.",
+     "part": "how1",
+     "text": "In one study, methylphenidate users performed as well or better than controls, so it is unlikely the drug improved their general thinking.",
      "rests_on": [
-      {
-       "label": "DA",
-       "ref": "maier_2015",
-       "where": "Abstract",
-       "quote": "Thus, we investigated whether the cognitive performance and personality of healthy individuals with regular nonmedical methylphenidate (MPH) use for PCE differ from stimulant-naïve controls.",
-       "sha": "8b2c234a70b4fb68"
-      },
       {
        "label": "F1",
        "ref": "maier_2015",
-       "where": "Abstract",
-       "quote": "Recently abstinent PCE users showed no cognitive impairment but superior strategic thinking and decision-making.",
-       "sha": "8b2c234a70b4fb68"
+       "where": "Discussion",
+       "quote": "it is unlikely that MPH actually improved general cognitive functioning of the present PCE users because they already performed very well and sometimes better than controls.",
+       "sha": "15916b2b61c7693b"
       }
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; words that are not person-first (“users”)"
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 10 words of the short answer (“so it is unlikely the drug improved their general”): each line of How adds something t"
+    },
+    {
+     "part": "how2",
+     "text": "In a survey of 1572 Dutch students, 45.6% said they used lifestyle drugs to boost their thinking.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "schelle_2015",
+       "where": "Abstract",
+       "quote": "A nationwide survey was conducted among 1572 student respondents of all government supported Dutch universities.",
+       "sha": "b58e83138df1b6d8"
+      },
+      {
+       "label": "F3",
+       "ref": "schelle_2015",
+       "where": "Discussion",
+       "quote": "The use of lifestyle drugs to enhance cognitive performance (45.6%) is lower than found by Wolff et al. (; 83.2%), but more in line with the prevalence of the use of coffee for this purpose by 53% respondents",
+       "sha": "97aa80f2322084ce"
+      }
+     ],
+     "ok": true
     }
    ]
   },
@@ -662,58 +516,74 @@
    "parts": [
     {
      "part": "short",
-     "text": "It depends. Recently abstinent people who use methylphenidate for cognitive enhancement showed superior strategic thinking and decision-making.",
+     "text": "No. No study measured wisdom. In one study, people who used methylphenidate already performed very well, so it is unlikely the drug improved their general thinking.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "maier_2015",
-       "where": "Abstract",
-       "quote": "Recently abstinent PCE users showed no cognitive impairment but superior strategic thinking and decision-making.",
-       "sha": "8b2c234a70b4fb68"
-      },
-      {
-       "label": "F2",
-       "ref": "maier_2015",
        "where": "Discussion",
-       "quote": "As it was shown that only individuals with low baseline performance show cognitive improvements using stimulant drugs, it is unlikely that MPH actually improved general cognitive functioning of the present PCE users because they already performed very well and sometimes better than controls.",
+       "quote": "it is unlikely that MPH actually improved general cognitive functioning of the present PCE users because they already performed very well and sometimes better than controls.",
        "sha": "15916b2b61c7693b"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "Although the study reports superior strategic thinking and decision-making in recently abstinent PCE users, it did not measure wisdom or show that methylphenidate caused those results; using this finding to answer whether drugs increase wis"
+     "said": "The clause 'No study measured wisdom' is not mentioned in the passage; the passage does not address wisdom."
     },
     {
      "part": "but",
-     "text": "The answer holds for a relatively small number of people who use methylphenidate.",
+     "text": "The study took a single snapshot, so it cannot show if the drug caused any change in thinking over time.",
      "rests_on": [
       {
        "label": "L1",
        "ref": "maier_2015",
        "where": "Discussion",
-       "quote": "First, the number of PCE users was relatively small.",
+       "quote": "Third, we used a cross-sectional design but a longitudinal design would have been most appropriate to investigate cause-effect relationships between PCE drug use and changes in cognition and personality.",
        "sha": "d608ed23817bd792"
+      }
+     ],
+     "ok": false,
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.03): say only what those words say, in their own measure"
+    },
+    {
+     "part": "how1",
+     "text": "In one study, methylphenidate might help people who use it start and keep studying by improving impulse control, rather than boosting thinking directly.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "maier_2015",
+       "where": "Discussion",
+       "quote": "Thus, MPH might improve impulse control of PCE users, helping them to begin and sustain studying, rather than enhancing cognition directly.",
+       "sha": "15916b2b61c7693b"
       }
      ],
      "ok": true
     },
     {
-     "part": "how1",
-     "text": "Pharmacological cognitive enhancement is using any psychoactive drug to enhance cognition among healthy subjects.",
+     "part": "how2",
+     "text": "In a survey of 1572 Dutch university students, 45.6% said they used lifestyle drugs to boost thinking, while 1.3% used illicit drugs.",
      "rests_on": [
       {
-       "label": "F5",
-       "ref": "franke_2014",
-       "where": "Summary",
-       "quote": "Pharmacological \"cognitive enhancement\" (CE) is defined as the use of any psychoactive drug with the purpose of enhancing cognition, e.g. regarding attention, concentration or memory by healthy subjects.",
-       "sha": "3c6d8547602b47e8"
+       "label": "DB",
+       "ref": "schelle_2015",
+       "where": "Abstract",
+       "quote": "A nationwide survey was conducted among 1572 student respondents of all government supported Dutch universities.",
+       "sha": "b58e83138df1b6d8"
       },
       {
-       "label": "F6",
-       "ref": "franke_2014",
-       "where": "Summary",
-       "quote": "Evidence from randomized placebo-controlled trials shows that the abovementioned substances have limited pro-cognitive effects as demonstrated, e.g. regarding increased attention, increased cognitive speed or shortening of reaction times, but on the same time poses considerable safety risks on the consumers.",
-       "sha": "cee3c4783107fcbd"
+       "label": "F3",
+       "ref": "schelle_2015",
+       "where": "Discussion",
+       "quote": "The use of lifestyle drugs to enhance cognitive performance (45.6%) is lower than found by Wolff et al. (; 83.2%), but more in line with the prevalence of the use of coffee for this purpose by 53% respondents",
+       "sha": "97aa80f2322084ce"
+      },
+      {
+       "label": "F4",
+       "ref": "schelle_2015",
+       "where": "Discussion",
+       "quote": "The use of illicit drugs to enhance cognitive performance in our sample (1.3%) is a little lower than previous prevalence numbers of 2.9% (Franke et al.,) and 3.5% in Germany",
+       "sha": "97aa80f2322084ce"
       }
      ],
      "ok": true
@@ -726,20 +596,13 @@
    "parts": [
     {
      "part": "short",
-     "text": "It depends. Recently abstinent methylphenidate users showed superior strategic thinking and decision-making.",
+     "text": "No study measured wisdom. In one study, methylphenidate users already performed very well, so it is unlikely the drug improved their general thinking.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "maier_2015",
-       "where": "Abstract",
-       "quote": "Recently abstinent PCE users showed no cognitive impairment but superior strategic thinking and decision-making.",
-       "sha": "8b2c234a70b4fb68"
-      },
-      {
-       "label": "F2",
-       "ref": "maier_2015",
        "where": "Discussion",
-       "quote": "As it was shown that only individuals with low baseline performance show cognitive improvements using stimulant drugs, it is unlikely that MPH actually improved general cognitive functioning of the present PCE users because they already performed very well and sometimes better than controls.",
+       "quote": "it is unlikely that MPH actually improved general cognitive functioning of the present PCE users because they already performed very well and sometimes better than controls.",
        "sha": "15916b2b61c7693b"
       }
      ],
@@ -749,83 +612,56 @@
     },
     {
      "part": "but",
-     "text": "The number of methylphenidate users studied was relatively small.",
+     "text": "The study took a one-time snapshot, so it cannot show if the drug caused any change in thinking.",
      "rests_on": [
       {
        "label": "L1",
        "ref": "maier_2015",
        "where": "Discussion",
-       "quote": "First, the number of PCE users was relatively small.",
+       "quote": "Third, we used a cross-sectional design but a longitudinal design would have been most appropriate to investigate cause-effect relationships between PCE drug use and changes in cognition and personality.",
        "sha": "d608ed23817bd792"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“users”)"
-    },
-    {
-     "part": "how1",
-     "text": "Pharmacological cognitive enhancement uses psychoactive drugs to enhance cognition among healthy subjects.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "franke_2014",
-       "where": "Summary",
-       "quote": "Pharmacological \"cognitive enhancement\" (CE) is defined as the use of any psychoactive drug with the purpose of enhancing cognition, e.g. regarding attention, concentration or memory by healthy subjects.",
-       "sha": "3c6d8547602b47e8"
       }
      ],
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "Recently abstinent methylphenidate users showed no cognitive impairment but superior strategic thinking and decision-making.",
+     "part": "how1",
+     "text": "In one study, methylphenidate users performed as well or better than controls, so it is unlikely the drug improved their general thinking.",
      "rests_on": [
-      {
-       "label": "DA",
-       "ref": "maier_2015",
-       "where": "Abstract",
-       "quote": "Thus, we investigated whether the cognitive performance and personality of healthy individuals with regular nonmedical methylphenidate (MPH) use for PCE differ from stimulant-naïve controls.",
-       "sha": "8b2c234a70b4fb68"
-      },
       {
        "label": "F1",
        "ref": "maier_2015",
-       "where": "Abstract",
-       "quote": "Recently abstinent PCE users showed no cognitive impairment but superior strategic thinking and decision-making.",
-       "sha": "8b2c234a70b4fb68"
+       "where": "Discussion",
+       "quote": "it is unlikely that MPH actually improved general cognitive functioning of the present PCE users because they already performed very well and sometimes better than controls.",
+       "sha": "15916b2b61c7693b"
       }
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; words that are not person-first (“users”)"
-    }
-   ]
-  }
- ],
- "dropped": [
-  {
-   "try": 2,
-   "part": "how2",
-   "text": "Recently abstinent people who use methylphenidate for cognitive enhancement showed no cognitive impairment but superior strategic thinking and decision-making.",
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "maier_2015",
-     "where": "Abstract",
-     "quote": "Thus, we investigated whether the cognitive performance and personality of healthy individuals with regular nonmedical methylphenidate (MPH) use for PCE differ from stimulant-naïve controls.",
-     "sha": "8b2c234a70b4fb68"
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 10 words of the short answer (“so it is unlikely the drug improved their general”): each line of How adds something t"
     },
     {
-     "label": "F1",
-     "ref": "maier_2015",
-     "where": "Abstract",
-     "quote": "Recently abstinent PCE users showed no cognitive impairment but superior strategic thinking and decision-making.",
-     "sha": "8b2c234a70b4fb68"
+     "part": "how2",
+     "text": "In a survey of 1572 Dutch students, 45.6% said they used lifestyle drugs to boost their thinking.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "schelle_2015",
+       "where": "Abstract",
+       "quote": "A nationwide survey was conducted among 1572 student respondents of all government supported Dutch universities.",
+       "sha": "b58e83138df1b6d8"
+      },
+      {
+       "label": "F3",
+       "ref": "schelle_2015",
+       "where": "Discussion",
+       "quote": "The use of lifestyle drugs to enhance cognitive performance (45.6%) is lower than found by Wolff et al. (; 83.2%), but more in line with the prevalence of the use of coffee for this purpose by 53% respondents",
+       "sha": "97aa80f2322084ce"
+      }
+     ],
+     "ok": true
     }
-   ],
-   "by": "a rule",
-   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 10 words of the short answer (“recently abstinent people who use methylphenidate for cognitive enhancement”): each li"
+   ]
   }
  ],
  "panel_gap": [],
@@ -833,14 +669,16 @@
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.6373,
-   "but": 0.7534,
-   "how1": 0.9844
+   "short": 0.092,
+   "but": 0.0262,
+   "how1": 0.9637,
+   "how2": 0.671
   },
   "scores_quotes_alone": {
-   "short": 0.1742,
-   "but": 0.1637,
-   "how1": 0.9788
+   "short": 0.2092,
+   "but": 0.0145,
+   "how1": 0.6163,
+   "how2": 0.511
   }
  },
  "place": {
