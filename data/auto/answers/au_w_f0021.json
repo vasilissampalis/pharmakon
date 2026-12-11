@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_f0021",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_f0021",
  "question": "Does hydrocodone (Vicodin) cause a high, and what are the risks of misusing it?",
@@ -17,126 +17,41 @@
   "prescription-opioids"
  ],
  "made": {
-  "on": "2026-12-07",
+  "on": "2026-12-11",
   "models": {
-   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "checker": "@cf/openai/gpt-oss-120b",
-   "planner": "@cf/openai/gpt-oss-120b",
-   "team": "team B",
-   "reader_2": "groq:openai/gpt-oss-20b",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
+   "reader": "gemini:gemma-4-31b-it",
+   "writer": "gemini:gemma-4-26b-a4b-it",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "gemini:gemma-4-31b-it",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team K",
+   "reader_2": "gemini:gemini-3.5-flash-lite",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "47737470990",
-  "read_by": {
-   "llama-4-scout-17b-16e-instruct": 2,
-   "gemini-3.1-flash-lite": 1,
-   "gemini-3.5-flash-lite": 1
-  },
-  "read_seconds": 29,
+  "run": "48812804333",
+  "read_seconds": 100,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
-  "neurons": 995.4,
-  "seconds": 76
+  "neurons": 0.0,
+  "seconds": 357
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 2: a second reader did not accept short (Passages do not explicitly state that hydrocodone can cause a high.); but (it is about something else than the short answer (The passages do not explicitly say that hydrocodone causes a high, so the simple “Yes” does not accurately answer the first part of the question.)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "no draft passed: not accepted at try 1: a second reader did not accept but (it is about something else than the short answer (The opening word 'Yes' correctly affirms that hydrocodone can produce a high and carries serious risks, which is supported by the passages. Sentence 1 directly addresses both parts of the question. Sentence 2 discusses reporting limitations)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "read": "9 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
+  "read": "10 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 6 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes, people who use hydrocodone for non-therapeutic reasons may do so to achieve desirable psychological or physiological effects. Using it in ways other than prescribed increases the risk of overdose, addiction, and dea”: The passage defines misuse as 'the intentional use, for the",
-  "rules": "broken at try 3: short: words that are not person-first (“misuse”); how1: words that are not person-first (“Abuse”); how1: it copies 17 words of its source in a row (“risk of overdose which may lead to central …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most; how3: words that are not person-first (“misuse”); how4: words that are not person-first (“abuse”); how3: it says “caused”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.28, but 0.99, how2 0.10",
-  "check": "not accepted at try 2: a second reader did not accept short (Passages do not explicitly state that hydrocodone can cause a high.); but (it is about something else than the short answer (The passages do not explicitly say that hydrocodone causes a high, so the simple “Yes” does not accurately answer the first part of the question.)). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
+  "rules": "1 How-do-we-know line(s) left out for a rule (how2: words that are not person-first (“misuse”))",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.23, but 0.93, how1 0.02, how3 0.97, how4 0.80",
+  "check": "not accepted at try 1: a second reader did not accept but (it is about something else than the short answer (The opening word 'Yes' correctly affirms that hydrocodone can produce a high and carries serious risks, which is supported by the passages. Sentence 1 directly addresses both parts of the question. Sentence 2 discusses reporting limitations)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+  "writer": "try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9447) try 3: no JSON (how the reply ended: length; reasoned 0 characters, wrote 10061)"
  },
  "sources": [
-  {
-   "read": "full",
-   "ref": {
-    "id": "gouldiii_2015",
-    "type": "article-journal",
-    "title": "Critical appraisal of extended-release hydrocodone for chronic pain: Patient considerations",
-    "author": [
-     {
-      "family": "Gould, III",
-      "given": "Harry"
-     },
-     {
-      "family": "Paul",
-      "given": "Dennis"
-     }
-    ],
-    "container-title": "Therapeutics and Clinical Risk Management",
-    "issued": {
-     "date-parts": [
-      [
-       2015
-      ]
-     ]
-    },
-    "DOI": "10.2147/tcrm.s81979",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-07",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-12-07"
-     }
-    },
-    "page": "1635",
-    "PMCID": "PMC4622415"
-   },
-   "doi": "10.2147/tcrm.s81979",
-   "pmcid": "PMC4622415",
-   "title": "Critical appraisal of extended-release hydrocodone for chronic pain: patient considerations",
-   "year": 2015,
-   "journal": "Therapeutics and clinical risk management",
-   "kind": "review",
-   "people": true,
-   "near": 0.642,
-   "money": [],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "Here, we discuss how the approval of extended-release formulations of hydrocodone and the emotionally charged controversy over their release may affect physician prescribing and the care available to patients in need of chronic opioid therapy for the management of pain.",
-    "text": "A critical appraisal of extended-release hydrocodone formulations for chronic pain management."
-   },
-   "findings": [
-    {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "the approval of the new formulations has fueled controversy over the general safety and need for opioid medications, in light of their potential for misuse, abuse, diversion, and addiction.",
-     "text": "The approval of new hydrocodone formulations has caused controversy regarding their safety due to the potential for misuse, abuse, diversion, and addiction.",
-     "id": "F1",
-     "second_hand": ""
-    },
-    {
-     "passage": 9,
-     "where": "Potential limitations to improvements for patients and prescribers",
-     "quote": "there is “no substantial evidence for the maintenance of pain relief or improved function over long periods of time without incurring serious risk of overdose, dependence, or addiction”.",
-     "text": "There is no substantial evidence that long-term use of opioid medications maintains pain relief or improves function without creating a serious risk of overdose, dependence, or addiction.",
-     "id": "F2",
-     "second_hand": ""
-    }
-   ],
-   "limits": [
-    {
-     "passage": 9,
-     "where": "Potential limitations to improvements for patients and prescribers",
-     "quote": "the frequent, subjective impression that many patients who receive regular treatment with opioid medications seem to show little change in their reported pain scores and levels of activity, raises strong concern over the prudence of using opioid medications for the treatment of chronic pain in general.",
-     "text": "Concerns about the prudence of using opioid medications for chronic pain are based on the frequent, subjective impression that many patients show little change in pain scores and activity levels.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
-   "tag": "A"
-  },
   {
    "read": "full",
    "ref": {
@@ -175,10 +90,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-07",
+     "verified_on": "2026-12-11",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-07"
+      "checked_on": "2026-12-11"
      }
     },
     "volume": "6",
@@ -197,28 +112,127 @@
    "money": [
     "Victor S. Sloan and Chidi Maduka are employees of UCB BioSciences Inc., Alphia Jones is an employee of UCB Inc., and Jürgen W. G. Bentz is an employee of UCB Biopharma SPRL; all four are shareholders of UCB S.A."
    ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "We present findings from a modern benefit risk review of hydrocodone/chlorpheniramine use as an antitussive agent in patients aged 6 to < 18 years.",
-    "text": "a modern benefit risk review of pediatric use of hydrocodone/chlorpheniramine"
-   },
+   "design": null,
    "findings": [
     {
      "passage": 9,
      "where": "Introduction",
      "quote": "In October 2014, hydrocodone-containing antitussive agents were reclassified from schedule III to schedule II drugs by the US Drug Enforcement Administration in recognition of their high potential for drug abuse.",
-     "text": "Hydrocodone-containing antitussive agents have a high potential for drug abuse.",
-     "id": "F3",
+     "text": "In October 2014, the US Drug Enforcement Administration reclassified hydrocodone-containing antitussive agents from schedule III to schedule II drugs because they have a high potential for drug abuse.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 27,
+     "where": "Discussion",
+     "quote": "Our review of all available safety data for hydrocodone/chlorpheniramine use in pediatric patients confirms that the contraindication for children < 6 years remains appropriate due to the susceptibility of this population to life-threatening and fatal respiratory depression.",
+     "text": "Children under 6 years old are susceptible to life-threatening and fatal respiratory depression from the use of hydrocodone/chlorpheniramine.",
+     "id": "F2",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 27,
-     "where": "Discussion",
-     "quote": "However, many of the ICSRs identified were poorly documented such that causality with hydrocodone/chlorpheniramine could not be confirmed.",
-     "text": "Many of the identified individual case safety reports were poorly documented, meaning causality with hydrocodone/chlorpheniramine could not be confirmed.",
+     "passage": 31,
+     "where": "Conclusion",
+     "quote": "Given the lack of evidence supporting the efficacy of hydrocodone/chlorpheniramine as an antitussive agent in patients < 18 years of age",
+     "text": "There is a lack of evidence supporting the efficacy of hydrocodone/chlorpheniramine as a cough treatment in patients under 18 years of age.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
+   "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "coates_2023",
+    "type": "article-journal",
+    "title": "Hydrocodone, oxycodone, and morphine metabolism and drug–drug interactions",
+    "author": [
+     {
+      "family": "Coates",
+      "given": "Shelby"
+     },
+     {
+      "family": "Lazarus",
+      "given": "Philip"
+     }
+    ],
+    "container-title": "The Journal of Pharmacology and Experimental Therapeutics",
+    "issued": {
+     "date-parts": [
+      [
+       2023
+      ]
+     ]
+    },
+    "DOI": "10.1124/jpet.123.001651",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-11",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-11"
+     }
+    },
+    "volume": "387",
+    "issue": "2",
+    "page": "150-169",
+    "PMCID": "PMC10586512"
+   },
+   "doi": "10.1124/jpet.123.001651",
+   "pmcid": "PMC10586512",
+   "title": "Hydrocodone, Oxycodone, and Morphine Metabolism and Drug-Drug Interactions",
+   "year": 2023,
+   "journal": "The Journal of pharmacology and experimental therapeutics",
+   "kind": "review",
+   "people": true,
+   "near": 0.605,
+   "money": [
+    "Data AvailabilityThis article contains no datasets generated or analyzed during the current study."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "This review focuses on the current knowledge of common opioid drug–drug interactions (DDIs), focusing specifically on hydrocodone, oxycodone, and morphine DDIs.",
+    "text": "a review of literature on opioid drug-drug interactions"
+   },
+   "findings": [
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Not only do opioids have narrow therapeutic indexes and are extensively used, but they have the potential to cause severe toxicity.",
+     "text": "Opioids have narrow therapeutic indexes and have the potential to cause severe toxicity.",
+     "id": "F3",
+     "second_hand": ""
+    },
+    {
+     "passage": 2,
+     "where": "Abstract",
+     "quote": "A review of the literature focusing on drug–drug interactions involving opioids is important because they can be toxic and potentially lethal",
+     "text": "Opioid drug-drug interactions can be toxic and potentially lethal.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 25,
+     "where": "Results › Genotype Influence on Metabolism › Hydrocodone",
+     "quote": "The researchers recommended a 50% dose reduction in hydrocodone to account for the increase in hydrocodone exposure with concomitant administration with the 3D regimen to avoid potential adverse drug events.",
+     "text": "Researchers recommended a 50% dose reduction in hydrocodone when taken with the 3D regimen to avoid potential adverse drug events.",
+     "id": "F5",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 25,
+     "where": "Results › Genotype Influence on Metabolism › Hydrocodone",
+     "quote": "Future studies will be required to determine how the inhibition of this major metabolic pathway will affect the pharmacodynamics of hydrocodone.",
+     "text": "It is not yet known how the inhibition of the major metabolic pathway for hydrocodone affects its pharmacodynamics.",
      "id": "L2",
      "second_hand": ""
     }
@@ -251,14 +265,14 @@
       [
        2026,
        12,
-       7
+       11
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-07"
+     "verified_on": "2026-12-11"
     },
     "publisher": "DailyMed",
     "genre": "Drug label"
@@ -277,27 +291,19 @@
    "design": null,
    "findings": [
     {
-     "passage": 18,
-     "where": "Warnings",
-     "quote": "Hydrocodone Bitartrate and Acetaminophen Tablets contain hydrocodone, a Schedule II controlled substance. As an opioid, Hydrocodone Bitartrate and Acetaminophen Tablets expose users to the risks of addiction, abuse, and misuse",
-     "text": "Hydrocodone Bitartrate and Acetaminophen Tablets expose people to the risks of addiction, abuse, and misuse.",
-     "id": "F4",
-     "second_hand": ""
-    },
-    {
      "passage": 43,
      "where": "Drug abuse and dependence",
      "quote": "Abuse is the intentional, non-therapeutic use of a drug, even once, for its desirable psychological or physiological effects.",
-     "text": "Abuse of Hydrocodone Bitartrate and Acetaminophen Tablets is the intentional, non-therapeutic use for its desirable psychological or physiological effects.",
-     "id": "F5",
+     "text": "People who use this drug intentionally for non-therapeutic reasons may do so to achieve desirable psychological or physiological effects.",
+     "id": "F6",
      "second_hand": ""
     },
     {
      "passage": 44,
      "where": "Drug abuse and dependence",
      "quote": "Misuse and abuse of Hydrocodone Bitartrate and Acetaminophen Tablets increases risk of overdose, which may lead to central nervous system and respiratory depression, hypotension, seizures, and death.",
-     "text": "Misuse and abuse of Hydrocodone Bitartrate and Acetaminophen Tablets increases the risk of overdose, which may lead to central nervous system and respiratory depression, hypotension, seizures, and death.",
-     "id": "F6",
+     "text": "Misusing or using this drug in ways other than prescribed increases the risk of overdose, which can result in respiratory depression, seizures, hypotension, central nervous system depression, or death.",
+     "id": "F7",
      "second_hand": ""
     }
    ],
@@ -306,7 +312,7 @@
      "passage": 62,
      "where": "Adverse reactions",
      "quote": "Because these reactions are reported voluntarily from a population of uncertain size, it is not always possible to reliably estimate their frequency or establish a causal relationship to drug exposure.",
-     "text": "The frequency of adverse reactions cannot be reliably estimated due to the voluntary reporting from a population of uncertain size.",
+     "text": "It is not always possible to reliably estimate the frequency of adverse reactions or confirm a causal relationship because they are reported voluntarily from a population of uncertain size.",
      "id": "L3",
      "second_hand": ""
     }
@@ -339,14 +345,14 @@
       [
        2026,
        12,
-       7
+       11
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-07"
+     "verified_on": "2026-12-11"
     }
    },
    "title": "About Prescription Opioids",
@@ -363,46 +369,37 @@
    "design": null,
    "findings": [
     {
-     "passage": 7,
-     "where": "Opioid use disorder and the risk of overdose",
-     "quote": "Of those who reported misuse of prescription pain relievers in 2023, more than two thirds reported misusing to relieve physical pain, and more than a quarter obtained their pain reliever from a friend or relative.",
-     "text": "More than two thirds of people who misused prescription pain relievers did so to relieve physical pain, and more than a quarter obtained the pain reliever from a friend or relative.",
-     "id": "F7",
+     "passage": 1,
+     "where": "What to know",
+     "quote": "Prescription opioids can treat pain but carry serious risks of addiction, overdose, and even death. Anyone who takes prescription opioids can become addicted to them.",
+     "text": "Prescription opioids like hydrocodone carry serious risks of addiction, overdose, and death for anyone who takes them.",
+     "id": "F8",
      "second_hand": ""
     },
     {
-     "passage": 1,
-     "where": "What to know",
-     "quote": "Anyone who takes prescription opioids can become addicted to them.",
-     "text": "Anyone who takes prescription opioids can become addicted to them.",
-     "id": "F8",
+     "passage": 4,
+     "where": "Side effects of opioids",
+     "quote": "In addition to the serious risks of addiction, misuse, and overdose, the use of prescription opioids can have several side effects, even when taken as directed",
+     "text": "The use of prescription opioids can result in addiction, misuse, overdose, and several side effects even when the medication is taken as directed.",
+     "id": "F9",
      "second_hand": ""
     },
     {
      "passage": 8,
      "where": "Opioid use disorder and the risk of overdose",
      "quote": "Risk of opioid overdose and death increases at higher dosages and when taken for longer periods of time or more often than prescribed.",
-     "text": "The risk of opioid overdose and death increases with higher dosages and longer periods of use or more frequent use than prescribed.",
-     "id": "F9",
+     "text": "The risk of overdose and death from prescription opioids increases when they are taken at higher dosages, for longer periods, or more frequently than prescribed.",
+     "id": "F10",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 9,
-     "where": "Opioid use disorder and the risk of overdose",
-     "quote": "Having a history of overdose or a substance use disorder (SUD); Having sleep apnea or other sleep-disordered breathing; Taking higher dosages of opioids (e.g., ≥50 MME/day); Returning to a high dose after losing tolerance (e.g., patients undergoing tapering or recently released from prison); Taking benzodiazepines with opioids; Having kidney or liver failure; Being 65 years and older",
-     "text": "Certain factors may increase the risk of overdose, including a history of overdose or substance use disorder, sleep apnea, and taking higher dosages of opioids.",
-     "id": "L4",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "D"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "how often a high is experienced",
+ "missing": "",
  "wanted": [
   {
    "doi": "10.1358/dot.2015.51.7.2361328",
@@ -428,14 +425,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-20",
-   "lane": 19,
-   "status": "none",
-   "why": "no draft passed: the form was wrong: no JSON",
-   "short": "",
-   "complete": false
-  },
   {
    "on": "2026-11-20",
    "lane": 19,
@@ -475,6 +464,14 @@
    "why": "no draft passed: not accepted at try 1: a second reader did not accept short (The passage defines misuse as 'the intentional use, for therapeutic purposes' in a way other than prescribed, whereas the sentence refers to 'non-therapeutic reasons', which matches the definition of abuse in the text rather than misuse.); but (it is about something else than the short answer). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-07",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (Passages do not explicitly state that hydrocodone can cause a high.); but (it is about something else than the short answer (The passages do not explicitly say that hydrocodone causes a high, so the simple “Yes” does not accurately answer the first part of the question.)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -483,22 +480,37 @@
    "read": "full",
    "kind": "review",
    "at": "10.2147/tcrm.s81979",
-   "kept": 2,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "The US Food and Drug Administration limited single doses of hydrocodone-acetaminophen combinations to 325 mg because of the high incidence of hepatotoxicity in people who develop tolerance to the opio",
-     "quote": "due to a high incidence of hepatotoxicity for those who develop tolerance to the opioid effect and for those who abuse these combination drugs and the frequency of potentially fatal skin rashes, the U",
-     "why": "it holds an amount or a time between uses"
-    }
-   ]
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   },
   {
    "title": "A Benefit Risk Review of Pediatric Use of Hydrocodone/Chlorpheniramine, a Prescription Opioid Antitussive Agent for the Treatment of Cough",
    "read": "full",
    "kind": "review",
    "at": "10.1007/s40801-019-0152-6",
-   "kept": 1,
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "a benefit risk review of hydrocodone/chlorpheniramine use in pediatric patients",
+     "quote": "We present findings from a modern pharmacovigilance analysis that includes thorough and comprehensive review of the available safety and efficacy data for hydrocodone/chlorpheniramine use in pediatric",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "Causality between hydrocodone/chlorpheniramine and reported adverse events could not be confirmed because many individual case safety reports were poorly documented.",
+     "quote": "However, many of the ICSRs identified were poorly documented such that causality with hydrocodone/chlorpheniramine could not be confirmed.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
+  },
+  {
+   "title": "Hydrocodone, Oxycodone, and Morphine Metabolism and Drug-Drug Interactions",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1124/jpet.123.001651",
+   "kept": 3,
    "thrown": []
   },
   {
@@ -506,12 +518,24 @@
    "read": "page",
    "kind": "official",
    "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=136bbd47-7a54-493f-9158-a84d39221d6c",
-   "kept": 3,
+   "kept": 2,
    "thrown": [
     {
+     "kind": "finding",
+     "text": "People who use this drug are exposed to risks of addiction, abuse, and misuse, even when the drug is appropriately prescribed.",
+     "quote": "Hydrocodone Bitartrate and Acetaminophen Tablets expose users to the risks of addiction, abuse, and misuse. Although the risk of addiction in any individual is unknown, it can occur in patients approp",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "finding",
+     "text": "Using acetaminophen in doses exceeding 4,000 milligrams per day is associated with cases of acute liver failure, which can lead to death or the need for a liver transplant.",
+     "quote": "Hepatotoxicity Acetaminophen has been associated with cases of acute liver failure, at times resulting in liver transplant and death. Most of the cases of liver injury are associated with the use of a",
+     "why": "it holds an amount or a time between uses"
+    },
+    {
      "kind": "limit",
-     "text": "The passages do not provide information on the effectiveness of pain management.",
-     "quote": "The potential for these risks should not, however, prevent the proper management of pain in any given patient.",
+     "text": "The specific risk of addiction for any individual person is not known.",
+     "quote": "Although the risk of addiction in any individual is unknown, it can occur in patients appropriately prescribed Hydrocodone Bitartrate and Acetaminophen Tablets.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -522,14 +546,21 @@
    "kind": "official",
    "at": "https://www.cdc.gov/overdose-prevention/about/prescription-opioids.html",
    "kept": 3,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "Certain factors, such as a history of substance use disorder or taking other specific medications, may increase the risk of overdose for people who use opioids.",
+     "quote": "Anyone who uses opioids can experience an overdose, but certain factors may increase risk that your clinician can consider when prescribing",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   }
  ],
  "plan": {
   "short": [
-   "F5",
-   "F4",
    "F6",
+   "F7",
+   "F8",
    "F1"
   ],
   "direct": "Yes",
@@ -538,491 +569,36 @@
   ],
   "how": [
    [
-    "F5",
-    "F4",
-    "F6"
-   ],
-   [
     "F8",
-    "F9"
+    "F9",
+    "F10"
    ],
    [
-    "DA",
+    "F6",
+    "F7"
+   ],
+   [
     "F1"
-   ],
-   [
-    "DB",
-    "F3"
    ]
   ],
-  "unanswered": "how often a high is experienced"
+  "unanswered": ""
  },
- "tries": [
-  {
-   "try": 1,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes, hydrocodone can cause a high and has a high potential for misuse and abuse, increasing the risk of overdose and addiction.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "label_hydrocodone-bitartrate",
-       "where": "Drug abuse and dependence",
-       "quote": "Abuse is the intentional, non-therapeutic use of a drug, even once, for its desirable psychological or physiological effects.",
-       "sha": "f5256f16c6562821"
-      },
-      {
-       "label": "F4",
-       "ref": "label_hydrocodone-bitartrate",
-       "where": "Warnings",
-       "quote": "Hydrocodone Bitartrate and Acetaminophen Tablets contain hydrocodone, a Schedule II controlled substance. As an opioid, Hydrocodone Bitartrate and Acetaminophen Tablets expose users to the risks of addiction, abuse, and misuse",
-       "sha": "dde6d1aacdc47451"
-      },
-      {
-       "label": "F6",
-       "ref": "label_hydrocodone-bitartrate",
-       "where": "Drug abuse and dependence",
-       "quote": "Misuse and abuse of Hydrocodone Bitartrate and Acetaminophen Tablets increases risk of overdose, which may lead to central nervous system and respiratory depression, hypotension, seizures, and death.",
-       "sha": "e223c2c1468849b4"
-      },
-      {
-       "label": "F1",
-       "ref": "gouldiii_2015",
-       "where": "Abstract",
-       "quote": "the approval of the new formulations has fueled controversy over the general safety and need for opioid medications, in light of their potential for misuse, abuse, diversion, and addiction.",
-       "sha": "c759d15a1cd2a8f7"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“misuse”)"
-    },
-    {
-     "part": "but",
-     "text": "The frequency of adverse reactions cannot be reliably estimated due to voluntary reporting.",
-     "rests_on": [
-      {
-       "label": "L3",
-       "ref": "label_hydrocodone-bitartrate",
-       "where": "Adverse reactions",
-       "quote": "Because these reactions are reported voluntarily from a population of uncertain size, it is not always possible to reliably estimate their frequency or establish a causal relationship to drug exposure.",
-       "sha": "47834b46b8e67a88"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Abuse is the intentional, non-therapeutic use for desirable psychological or physiological effects, and misuse increases the risk of overdose and death.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "label_hydrocodone-bitartrate",
-       "where": "Drug abuse and dependence",
-       "quote": "Abuse is the intentional, non-therapeutic use of a drug, even once, for its desirable psychological or physiological effects.",
-       "sha": "f5256f16c6562821"
-      },
-      {
-       "label": "F4",
-       "ref": "label_hydrocodone-bitartrate",
-       "where": "Warnings",
-       "quote": "Hydrocodone Bitartrate and Acetaminophen Tablets contain hydrocodone, a Schedule II controlled substance. As an opioid, Hydrocodone Bitartrate and Acetaminophen Tablets expose users to the risks of addiction, abuse, and misuse",
-       "sha": "dde6d1aacdc47451"
-      },
-      {
-       "label": "F6",
-       "ref": "label_hydrocodone-bitartrate",
-       "where": "Drug abuse and dependence",
-       "quote": "Misuse and abuse of Hydrocodone Bitartrate and Acetaminophen Tablets increases risk of overdose, which may lead to central nervous system and respiratory depression, hypotension, seizures, and death.",
-       "sha": "e223c2c1468849b4"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“Abuse”)"
-    },
-    {
-     "part": "how2",
-     "text": "Anyone can become addicted to prescription opioids, and the risk of overdose and death increases with higher dosages and longer use.",
-     "rests_on": [
-      {
-       "label": "F8",
-       "ref": "cdc_prescription-opioids",
-       "where": "What to know",
-       "quote": "Anyone who takes prescription opioids can become addicted to them.",
-       "sha": "675cadfa38677396"
-      },
-      {
-       "label": "F9",
-       "ref": "cdc_prescription-opioids",
-       "where": "Opioid use disorder and the risk of overdose",
-       "quote": "Risk of opioid overdose and death increases at higher dosages and when taken for longer periods of time or more often than prescribed.",
-       "sha": "39509b5ab52d0440"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "The approval of new hydrocodone formulations has caused controversy regarding their safety due to the potential for misuse, abuse, diversion, and addiction.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "gouldiii_2015",
-       "where": "Abstract",
-       "quote": "Here, we discuss how the approval of extended-release formulations of hydrocodone and the emotionally charged controversy over their release may affect physician prescribing and the care available to patients in need of chronic opioid therapy for the management of pain.",
-       "sha": "c759d15a1cd2a8f7"
-      },
-      {
-       "label": "F1",
-       "ref": "gouldiii_2015",
-       "where": "Abstract",
-       "quote": "the approval of the new formulations has fueled controversy over the general safety and need for opioid medications, in light of their potential for misuse, abuse, diversion, and addiction.",
-       "sha": "c759d15a1cd2a8f7"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“misuse”); it says “caused”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
-    },
-    {
-     "part": "how4",
-     "text": "Hydrocodone-containing antitussive agents have a high potential for drug abuse in patients aged 6 to 18 years.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "sloan_2019",
-       "where": "Abstract",
-       "quote": "We present findings from a modern benefit risk review of hydrocodone/chlorpheniramine use as an antitussive agent in patients aged 6 to < 18 years.",
-       "sha": "58431bec0408eb85"
-      },
-      {
-       "label": "F3",
-       "ref": "sloan_2019",
-       "where": "Introduction",
-       "quote": "In October 2014, hydrocodone-containing antitussive agents were reclassified from schedule III to schedule II drugs by the US Drug Enforcement Administration in recognition of their high potential for drug abuse.",
-       "sha": "e300678081637e82"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“abuse”)"
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes, hydrocodone can cause a high, and people who use it in ways other than prescribed are at risk of overdose and addiction.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "label_hydrocodone-bitartrate",
-       "where": "Drug abuse and dependence",
-       "quote": "Abuse is the intentional, non-therapeutic use of a drug, even once, for its desirable psychological or physiological effects.",
-       "sha": "f5256f16c6562821"
-      },
-      {
-       "label": "F4",
-       "ref": "label_hydrocodone-bitartrate",
-       "where": "Warnings",
-       "quote": "Hydrocodone Bitartrate and Acetaminophen Tablets contain hydrocodone, a Schedule II controlled substance. As an opioid, Hydrocodone Bitartrate and Acetaminophen Tablets expose users to the risks of addiction, abuse, and misuse",
-       "sha": "dde6d1aacdc47451"
-      },
-      {
-       "label": "F6",
-       "ref": "label_hydrocodone-bitartrate",
-       "where": "Drug abuse and dependence",
-       "quote": "Misuse and abuse of Hydrocodone Bitartrate and Acetaminophen Tablets increases risk of overdose, which may lead to central nervous system and respiratory depression, hypotension, seizures, and death.",
-       "sha": "e223c2c1468849b4"
-      },
-      {
-       "label": "F1",
-       "ref": "gouldiii_2015",
-       "where": "Abstract",
-       "quote": "the approval of the new formulations has fueled controversy over the general safety and need for opioid medications, in light of their potential for misuse, abuse, diversion, and addiction.",
-       "sha": "c759d15a1cd2a8f7"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "Passages do not explicitly state that hydrocodone can cause a high."
-    },
-    {
-     "part": "but",
-     "text": "The frequency of adverse reactions cannot be reliably estimated due to voluntary reporting from a population of uncertain size.",
-     "rests_on": [
-      {
-       "label": "L3",
-       "ref": "label_hydrocodone-bitartrate",
-       "where": "Adverse reactions",
-       "quote": "Because these reactions are reported voluntarily from a population of uncertain size, it is not always possible to reliably estimate their frequency or establish a causal relationship to drug exposure.",
-       "sha": "47834b46b8e67a88"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (The passages do not explicitly say that hydrocodone causes a high, so the simple “Yes” does not accurately answer the first part of the question.)"
-    },
-    {
-     "part": "how2",
-     "text": "Anyone who takes prescription opioids, including people who use hydrocodone, can become addicted to them, and the risk of overdose and death increases with higher dosages and longer periods of use.",
-     "rests_on": [
-      {
-       "label": "F8",
-       "ref": "cdc_prescription-opioids",
-       "where": "What to know",
-       "quote": "Anyone who takes prescription opioids can become addicted to them.",
-       "sha": "675cadfa38677396"
-      },
-      {
-       "label": "F9",
-       "ref": "cdc_prescription-opioids",
-       "where": "Opioid use disorder and the risk of overdose",
-       "quote": "Risk of opioid overdose and death increases at higher dosages and when taken for longer periods of time or more often than prescribed.",
-       "sha": "39509b5ab52d0440"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes, hydrocodone can cause desirable psychological or physiological effects, and its misuse increases the risk of overdose and addiction.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "label_hydrocodone-bitartrate",
-       "where": "Drug abuse and dependence",
-       "quote": "Abuse is the intentional, non-therapeutic use of a drug, even once, for its desirable psychological or physiological effects.",
-       "sha": "f5256f16c6562821"
-      },
-      {
-       "label": "F4",
-       "ref": "label_hydrocodone-bitartrate",
-       "where": "Warnings",
-       "quote": "Hydrocodone Bitartrate and Acetaminophen Tablets contain hydrocodone, a Schedule II controlled substance. As an opioid, Hydrocodone Bitartrate and Acetaminophen Tablets expose users to the risks of addiction, abuse, and misuse",
-       "sha": "dde6d1aacdc47451"
-      },
-      {
-       "label": "F6",
-       "ref": "label_hydrocodone-bitartrate",
-       "where": "Drug abuse and dependence",
-       "quote": "Misuse and abuse of Hydrocodone Bitartrate and Acetaminophen Tablets increases risk of overdose, which may lead to central nervous system and respiratory depression, hypotension, seizures, and death.",
-       "sha": "e223c2c1468849b4"
-      },
-      {
-       "label": "F1",
-       "ref": "gouldiii_2015",
-       "where": "Abstract",
-       "quote": "the approval of the new formulations has fueled controversy over the general safety and need for opioid medications, in light of their potential for misuse, abuse, diversion, and addiction.",
-       "sha": "c759d15a1cd2a8f7"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“misuse”)"
-    },
-    {
-     "part": "but",
-     "text": "The frequency of adverse reactions cannot be reliably estimated due to voluntary reporting from a population of uncertain size.",
-     "rests_on": [
-      {
-       "label": "L3",
-       "ref": "label_hydrocodone-bitartrate",
-       "where": "Adverse reactions",
-       "quote": "Because these reactions are reported voluntarily from a population of uncertain size, it is not always possible to reliably estimate their frequency or establish a causal relationship to drug exposure.",
-       "sha": "47834b46b8e67a88"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Abuse of hydrocodone is the intentional, non-therapeutic use for its desirable psychological or physiological effects, and misuse increases the risk of overdose, which may lead to central nervous system and respiratory depression, hypotension, seizures, and death.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "label_hydrocodone-bitartrate",
-       "where": "Drug abuse and dependence",
-       "quote": "Abuse is the intentional, non-therapeutic use of a drug, even once, for its desirable psychological or physiological effects.",
-       "sha": "f5256f16c6562821"
-      },
-      {
-       "label": "F4",
-       "ref": "label_hydrocodone-bitartrate",
-       "where": "Warnings",
-       "quote": "Hydrocodone Bitartrate and Acetaminophen Tablets contain hydrocodone, a Schedule II controlled substance. As an opioid, Hydrocodone Bitartrate and Acetaminophen Tablets expose users to the risks of addiction, abuse, and misuse",
-       "sha": "dde6d1aacdc47451"
-      },
-      {
-       "label": "F6",
-       "ref": "label_hydrocodone-bitartrate",
-       "where": "Drug abuse and dependence",
-       "quote": "Misuse and abuse of Hydrocodone Bitartrate and Acetaminophen Tablets increases risk of overdose, which may lead to central nervous system and respiratory depression, hypotension, seizures, and death.",
-       "sha": "e223c2c1468849b4"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“Abuse”); it copies 17 words of its source in a row (“risk of overdose which may lead to central …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
-    },
-    {
-     "part": "how2",
-     "text": "Anyone who takes prescription opioids can become addicted to them, and the risk of opioid overdose and death increases with higher dosages and longer periods of use.",
-     "rests_on": [
-      {
-       "label": "F8",
-       "ref": "cdc_prescription-opioids",
-       "where": "What to know",
-       "quote": "Anyone who takes prescription opioids can become addicted to them.",
-       "sha": "675cadfa38677396"
-      },
-      {
-       "label": "F9",
-       "ref": "cdc_prescription-opioids",
-       "where": "Opioid use disorder and the risk of overdose",
-       "quote": "Risk of opioid overdose and death increases at higher dosages and when taken for longer periods of time or more often than prescribed.",
-       "sha": "39509b5ab52d0440"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "The approval of new hydrocodone formulations has caused controversy regarding their safety due to the potential for misuse, abuse, diversion, and addiction.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "gouldiii_2015",
-       "where": "Abstract",
-       "quote": "Here, we discuss how the approval of extended-release formulations of hydrocodone and the emotionally charged controversy over their release may affect physician prescribing and the care available to patients in need of chronic opioid therapy for the management of pain.",
-       "sha": "c759d15a1cd2a8f7"
-      },
-      {
-       "label": "F1",
-       "ref": "gouldiii_2015",
-       "where": "Abstract",
-       "quote": "the approval of the new formulations has fueled controversy over the general safety and need for opioid medications, in light of their potential for misuse, abuse, diversion, and addiction.",
-       "sha": "c759d15a1cd2a8f7"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“misuse”); it says “caused”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
-    },
-    {
-     "part": "how4",
-     "text": "Hydrocodone-containing antitussive agents have a high potential for drug abuse.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "sloan_2019",
-       "where": "Abstract",
-       "quote": "We present findings from a modern benefit risk review of hydrocodone/chlorpheniramine use as an antitussive agent in patients aged 6 to < 18 years.",
-       "sha": "58431bec0408eb85"
-      },
-      {
-       "label": "F3",
-       "ref": "sloan_2019",
-       "where": "Introduction",
-       "quote": "In October 2014, hydrocodone-containing antitussive agents were reclassified from schedule III to schedule II drugs by the US Drug Enforcement Administration in recognition of their high potential for drug abuse.",
-       "sha": "e300678081637e82"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“abuse”)"
-    }
-   ]
-  }
- ],
  "dropped": [
   {
-   "try": 2,
-   "part": "how1",
-   "text": "People who use hydrocodone in ways other than prescribed are at risk of overdose, which may lead to central nervous system and respiratory depression, hypotension, seizures, and death.",
+   "try": 1,
+   "part": "how2",
+   "text": "Prescription opioids can cause addiction, misuse, overdose, and several side effects even when taken as directed.",
    "rests_on": [
     {
-     "label": "F5",
-     "ref": "label_hydrocodone-bitartrate",
-     "where": "Drug abuse and dependence",
-     "quote": "Abuse is the intentional, non-therapeutic use of a drug, even once, for its desirable psychological or physiological effects.",
-     "sha": "f5256f16c6562821"
-    },
-    {
-     "label": "F4",
-     "ref": "label_hydrocodone-bitartrate",
-     "where": "Warnings",
-     "quote": "Hydrocodone Bitartrate and Acetaminophen Tablets contain hydrocodone, a Schedule II controlled substance. As an opioid, Hydrocodone Bitartrate and Acetaminophen Tablets expose users to the risks of addiction, abuse, and misuse",
-     "sha": "dde6d1aacdc47451"
-    },
-    {
-     "label": "F6",
-     "ref": "label_hydrocodone-bitartrate",
-     "where": "Drug abuse and dependence",
-     "quote": "Misuse and abuse of Hydrocodone Bitartrate and Acetaminophen Tablets increases risk of overdose, which may lead to central nervous system and respiratory depression, hypotension, seizures, and death.",
-     "sha": "e223c2c1468849b4"
+     "label": "F9",
+     "ref": "cdc_prescription-opioids",
+     "where": "Side effects of opioids",
+     "quote": "In addition to the serious risks of addiction, misuse, and overdose, the use of prescription opioids can have several side effects, even when taken as directed",
+     "sha": "87a80ab606ce8316"
     }
    ],
    "by": "a rule",
-   "said": "a rule: it repeats 10 words of the short answer (“in ways other than prescribed are at risk of”): each line of How adds something the short answer does not already say; it copies 17 words of its source in a row (“risk of overdose which may lead to central …”): say it in your own plain words; a sourc"
-  },
-  {
-   "try": 2,
-   "part": "how3",
-   "text": "The approval of new hydrocodone formulations has caused controversy regarding their safety due to the potential for misuse, abuse, diversion, and addiction in people who use them.",
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "gouldiii_2015",
-     "where": "Abstract",
-     "quote": "Here, we discuss how the approval of extended-release formulations of hydrocodone and the emotionally charged controversy over their release may affect physician prescribing and the care available to patients in need of chronic opioid therapy for the management of pain.",
-     "sha": "c759d15a1cd2a8f7"
-    },
-    {
-     "label": "F1",
-     "ref": "gouldiii_2015",
-     "where": "Abstract",
-     "quote": "the approval of the new formulations has fueled controversy over the general safety and need for opioid medications, in light of their potential for misuse, abuse, diversion, and addiction.",
-     "sha": "c759d15a1cd2a8f7"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: words that are not person-first (“misuse”); it says “caused”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
-  },
-  {
-   "try": 2,
-   "part": "how4",
-   "text": "Hydrocodone-containing antitussive agents have a high potential for drug abuse in people who use them, leading to their reclassification from schedule III to schedule II drugs.",
-   "rests_on": [
-    {
-     "label": "DB",
-     "ref": "sloan_2019",
-     "where": "Abstract",
-     "quote": "We present findings from a modern benefit risk review of hydrocodone/chlorpheniramine use as an antitussive agent in patients aged 6 to < 18 years.",
-     "sha": "58431bec0408eb85"
-    },
-    {
-     "label": "F3",
-     "ref": "sloan_2019",
-     "where": "Introduction",
-     "quote": "In October 2014, hydrocodone-containing antitussive agents were reclassified from schedule III to schedule II drugs by the US Drug Enforcement Administration in recognition of their high potential for drug abuse.",
-     "sha": "e300678081637e82"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: words that are not person-first (“abuse”)"
+   "said": "a rule: words that are not person-first (“misuse”)"
   }
  ],
  "panel_gap": [],
@@ -1030,16 +606,124 @@
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.2801,
-   "but": 0.9862,
-   "how2": 0.1022
+   "short": 0.2252,
+   "but": 0.9349,
+   "how1": 0.0223,
+   "how3": 0.9706,
+   "how4": 0.795
   },
   "scores_quotes_alone": {
-   "short": 0.3793,
-   "but": 0.9209,
-   "how2": 0.0383
+   "short": 0.5105,
+   "but": 0.6435,
+   "how1": 0.0442,
+   "how3": 0.8575,
+   "how4": 0.7144
   }
  },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes, people who use hydrocodone may do so to achieve a high. This medicine carries serious risks of addiction, overdose, and death for anyone who takes it.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "sloan_2019",
+       "where": "Introduction",
+       "quote": "In October 2014, hydrocodone-containing antitussive agents were reclassified from schedule III to schedule II drugs by the US Drug Enforcement Administration in recognition of their high potential for drug abuse.",
+       "sha": "e300678081637e82"
+      },
+      {
+       "label": "F6",
+       "ref": "label_hydrocodone-bitartrate",
+       "where": "Drug abuse and dependence",
+       "quote": "Abuse is the intentional, non-therapeutic use of a drug, even once, for its desirable psychological or physiological effects.",
+       "sha": "f5256f16c6562821"
+      },
+      {
+       "label": "F7",
+       "ref": "label_hydrocodone-bitartrate",
+       "where": "Drug abuse and dependence",
+       "quote": "Misuse and abuse of Hydrocodone Bitartrate and Acetaminophen Tablets increases risk of overdose, which may lead to central nervous system and respiratory depression, hypotension, seizures, and death.",
+       "sha": "e223c2c1468849b4"
+      },
+      {
+       "label": "F8",
+       "ref": "cdc_prescription-opioids",
+       "where": "What to know",
+       "quote": "Prescription opioids can treat pain but carry serious risks of addiction, overdose, and even death. Anyone who takes prescription opioids can become addicted to them.",
+       "sha": "675cadfa38677396"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "It is not always possible to reliably estimate how often these reactions happen or confirm they were caused by the drug because they are reported voluntarily.",
+     "rests_on": [
+      {
+       "label": "L3",
+       "ref": "label_hydrocodone-bitartrate",
+       "where": "Adverse reactions",
+       "quote": "Because these reactions are reported voluntarily from a population of uncertain size, it is not always possible to reliably estimate their frequency or establish a causal relationship to drug exposure.",
+       "sha": "47834b46b8e67a88"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (The opening word 'Yes' correctly affirms that hydrocodone can produce a high and carries serious risks, which is supported by the passages. Sentence 1 directly addresses both parts of the question. Sentence 2 discusses reporting limitations)"
+    },
+    {
+     "part": "how1",
+     "text": "Anyone who takes prescription opioids like hydrocodone can face serious risks of addiction, overdose, and death.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "cdc_prescription-opioids",
+       "where": "What to know",
+       "quote": "Prescription opioids can treat pain but carry serious risks of addiction, overdose, and even death. Anyone who takes prescription opioids can become addicted to them.",
+       "sha": "675cadfa38677396"
+      }
+     ],
+     "ok": false,
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure"
+    },
+    {
+     "part": "how3",
+     "text": "The risk of overdose and death increases when these drugs are taken at higher dosages, for longer periods, or more frequently than prescribed.",
+     "rests_on": [
+      {
+       "label": "F10",
+       "ref": "cdc_prescription-opioids",
+       "where": "Opioid use disorder and the risk of overdose",
+       "quote": "Risk of opioid overdose and death increases at higher dosages and when taken for longer periods of time or more often than prescribed.",
+       "sha": "39509b5ab52d0440"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "People who use this drug for non-therapeutic reasons may do so to achieve desirable psychological or physiological effects.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "label_hydrocodone-bitartrate",
+       "where": "Drug abuse and dependence",
+       "quote": "Abuse is the intentional, non-therapeutic use of a drug, even once, for its desirable psychological or physiological effects.",
+       "sha": "f5256f16c6562821"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "soft": "the writer's reply was not in the form asked for",
  "place": {
   "home": "prescription-opioids",
   "also": [],
