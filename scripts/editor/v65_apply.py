@@ -41,25 +41,27 @@ owner = {}
 for w in {x.get("writer") for x in T["tf"]} | {f.stem[1:].split("_")[0] for f in D.glob("w*_simple.json")}:
     if not w: continue
     for cid in wfile(w).get("claims", {}): owner[cid] = w
+changed = set()   # (11 December 2026, h23) only the writers' files this checker changed are written back: the others may be open in a writer's fix pass
 for r in O.get("lines", []):
     if r["verdict"] == "fix" and r.get("fields"):
-        e = wfile(owner[r["id"]])["claims"][r["id"]]
+        e = wfile(owner[r["id"]])["claims"][r["id"]]; changed.add(owner[r["id"]])
         for k, v in r["fields"].items(): log["lines"].append({"id": r["id"], "field": k, "old": e.get(k), "new": v, "reason": r.get("reason", "")}); e[k] = v
 for r in O.get("rate", []):
     e = wfile(owner[r["id"]])["claims"][r["id"]]
-    if r["verdict"] == "fix": log["rate"].append({"id": r["id"], "old": e.get("rate"), "new": r["text"]}); e["rate"] = r["text"]
-    elif r["verdict"] == "reject": log["rate"].append({"id": r["id"], "old": e.pop("rate", None), "new": None, "reason": r.get("reason", "")})
+    if r["verdict"] == "fix": log["rate"].append({"id": r["id"], "old": e.get("rate"), "new": r["text"]}); e["rate"] = r["text"]; changed.add(owner[r["id"]])
+    elif r["verdict"] == "reject": log["rate"].append({"id": r["id"], "old": e.pop("rate", None), "new": None, "reason": r.get("reason", "")}); changed.add(owner[r["id"]])
 Q = {x["n"]: x for x in T["tf"]}
 for r in O.get("quiz", []):
     q = Q[r["n"]]; items = wfile(q["writer"])["tf"][q["page"]]
     j = next((i for i, x in enumerate(items) if x and x["claim"] == q["item"]["claim"] and x["statement"] == q["item"]["statement"]), None)
     if j is None: continue
     if r["verdict"] == "reject" or r.get("weak"):
-        log["tf"].append({"n": r["n"], "page": q["page"], "removed": items[j]["statement"], "reason": r.get("reason", "")}); items[j] = None
+        log["tf"].append({"n": r["n"], "page": q["page"], "removed": items[j]["statement"], "reason": r.get("reason", "")}); items[j] = None; changed.add(q["writer"])
     elif r["verdict"] == "fix" and r.get("item"):
         new = {"claim": q["item"]["claim"], **{k: r["item"][k] for k in ("statement", "answer", "why") if k in r["item"]}}
-        log["tf"].append({"n": r["n"], "page": q["page"], "old": items[j], "new": new, "reason": r.get("reason", "")}); items[j] = new
+        log["tf"].append({"n": r["n"], "page": q["page"], "old": items[j], "new": new, "reason": r.get("reason", "")}); items[j] = new; changed.add(q["writer"])
 for w, d in W.items():
+    if w not in changed: continue
     for pg in d.get("tf", {}): d["tf"][pg] = [x for x in d["tf"][pg] if x]
     if not dry: (D / f"w{w}_simple.json").write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 if not dry: (D / f"c{cn}_applied.json").write_text(json.dumps(log, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
