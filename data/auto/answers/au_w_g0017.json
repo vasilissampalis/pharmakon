@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_g0017",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_g0017",
  "question": "How long do antipsychotics like quetiapine (Seroquel) stay in your body, and can a drug test find them?",
@@ -15,136 +15,49 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-05",
+  "on": "2026-12-11",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
+   "reader": "gemini:gemini-3.1-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
    "checker": "groq:openai/gpt-oss-120b",
-   "planner": "groq:openai/gpt-oss-120b",
+   "planner": "gemini:gemma-4-31b-it",
    "also1": "gemini:gemini-3.5-flash-lite",
    "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "team": "team K",
+   "reader_2": "gemini:gemini-3.5-flash-lite",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "writer_2": "groq:qwen/qwen3.8-27b",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemma-4-31b-it",
+   "writer_first": "gemini:gemma-4-26b-a4b-it"
   },
-  "run": "47526676750",
+  "run": "48862857827",
   "read_by": {
-   "gemini-3.5-flash-lite": 4,
-   "gemini-3.1-flash-lite": 2,
-   "gpt-oss-20b": 1
+   "gemini-3.1-flash-lite": 6,
+   "gpt-oss-20b": 1,
+   "gemini-3.5-flash-lite": 1
   },
-  "read_seconds": 22,
+  "read_seconds": 85,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 90
+  "seconds": 231
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The passage does not mention drug testing; the claim that it is not known if standard drug tests find quetiapine is not stated.); but (The passage states the estimate comes from a literature review but does not explicitly say it is not from a controlled study.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "read": "3 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “In cases of taking too much quetiapine, the body takes about 16.5 hours to clear half of it. Quetiapine can also show up in urine drug tests.”: The passage reports a 16.5 h half‑life in overdose, but does not state that quetiapine itself can be detected in urine drug tests; it only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.06, but 0.14, how1 0.70",
-  "check": "not accepted at try 2: a second reader did not accept short (The passage does not mention drug testing; the claim that it is not known if standard drug tests find quetiapine is not stated.); but (The passage states the estimate comes from a literature review but does not explicitly say it is not from a controlled study.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
-  "rules": "broken at try 3: how1: it repeats 8 words of the short answer (“in cases of taking too much quetiapine the”): each line of How adds something the short answer does not already say; short: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
+  "read": "3 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8147) gemma-4-26b-a4b-it gave no answer in the form asked for: qwen3.8-27b wrote from there.",
+  "rules": "broken at try 2: how2: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; but: a clinical word where an everyday one exists (“intoxication”): say it plainly",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.27, but 0.37, how1 0.52, how2 0.46",
+  "check": "short: NOT accepted: the word it opens with (“Yes”) is not the answer the passages bear out: The opening word \"Yes\" does not directly answer the question \"How long do antipsychotics like quetiapine stay in your body, and can a drug test find them?\" A suitable a; but: accepted; how1: accepted; how2: accepted"
  },
  "sources": [
-  {
-   "read": "full",
-   "ref": {
-    "id": "joshi_2025",
-    "type": "article-journal",
-    "title": "A review of pharmacokinetic and pharmacodynamic properties of quetiapine IR and XR: Insights and clinical practice implications",
-    "author": [
-     {
-      "family": "Joshi",
-      "given": "Kalpesh"
-     },
-     {
-      "family": "Rao",
-      "given": "Sameer"
-     },
-     {
-      "family": "Mehta",
-      "given": "Suyog"
-     }
-    ],
-    "container-title": "Cureus",
-    "issued": {
-     "date-parts": [
-      [
-       2025
-      ]
-     ]
-    },
-    "DOI": "10.7759/cureus.86258",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-05",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-12-05"
-     }
-    },
-    "PMCID": "PMC12272296"
-   },
-   "doi": "10.7759/cureus.86258",
-   "pmcid": "PMC12272296",
-   "title": "A Review of Pharmacokinetic and Pharmacodynamic Properties of Quetiapine IR and XR: Insights and Clinical Practice Implications",
-   "year": 2025,
-   "journal": "Cureus",
-   "kind": "review",
-   "people": true,
-   "near": 0.663,
-   "money": [
-    "Sun Pharmaceutical Industries Ltd provided financial support for the editorial charges involved in the publication",
-    "Conflicts of interest: In compliance with the ICMJE uniform disclosure form, all authors declare the following:",
-    "Payment/services info: Sun Pharmaceutical Industries Ltd provided financial support for the editorial charges involved in the publication."
-   ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "This narrative review compares the similarities, differences, and clinical implications of two formulations of quetiapine: immediate-release (IR) and XR.",
-    "text": "a narrative review comparing the pharmacokinetic and pharmacodynamic properties of quetiapine IR and XR formulations"
-   },
-   "findings": [
-    {
-     "passage": 32,
-     "where": "Review",
-     "quote": "A retrospective study (n=256) indicated a requirement of larger mean dose (5.7g for XR vs 1.75g for IR; P = 0.004), delayed onset of overdosage symptoms, and delayed time to recovery for quetiapine XR as compared to the IR.",
-     "text": "A retrospective study of 256 people indicated that quetiapine XR requires a larger mean dose and results in a delayed time to recovery compared to quetiapine IR.",
-     "id": "F1",
-     "second_hand": "A retrospective study (n=256) indicated a requirement of larger mean dose (5."
-    },
-    {
-     "passage": 32,
-     "where": "Review",
-     "quote": "There are a few reports of addiction liability with quetiapine, especially the IR formulation, due to the fast onset of PK properties and sedative effect.",
-     "text": "There are a few reports of addiction liability with quetiapine, particularly the IR formulation, because of its fast onset of pharmacokinetic properties and sedative effect.",
-     "id": "F2",
-     "second_hand": ""
-    }
-   ],
-   "limits": [
-    {
-     "passage": 28,
-     "where": "Review",
-     "quote": "However, long-term studies are missing in this regard.",
-     "text": "Long-term studies regarding the differences in sedation between quetiapine XR and IR are missing.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
-   "tag": "A"
-  },
   {
    "read": "full",
    "ref": {
@@ -183,10 +96,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-05",
+     "verified_on": "2026-12-11",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-11"
      }
     },
     "volume": "14",
@@ -205,24 +118,148 @@
    "money": [
     "This research was funded by the Slovenian Research and Innovation Agency grant No. P3-0019 to M.B.; I.G acknowledges the financial support from the Slovenian Research and Innovation Agency (grant No. P1-0189)."
    ],
-   "design": null,
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "A structured literature review and analysis were conducted to assess the relationship between the kinetic and dynamic profiles in acute quetiapine intoxication.",
+    "text": "structured literature review and analysis of acute quetiapine intoxication cases"
+   },
    "findings": [
     {
      "passage": 1,
      "where": "Abstract",
      "quote": "The typical half-life was estimated to be 16.5 h, significantly longer than at therapeutic doses.",
-     "text": "The typical half-life was estimated to be 16.5 hours, which is significantly longer than at therapeutic doses.",
-     "id": "F3",
+     "text": "The typical half-life was estimated to be 16.5 h, which is significantly longer than at therapeutic doses.",
+     "id": "F1",
      "second_hand": ""
     }
    ],
    "limits": [],
+   "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "muozmuoz_2022",
+    "type": "article-journal",
+    "title": "Norbuprenorphine interferences in urine drug testing LC–MS-MS confirmation methods from quetiapine metabolites",
+    "author": [
+     {
+      "family": "Muñoz-Muñoz",
+      "given": "Ana Celia"
+     },
+     {
+      "family": "Pekol",
+      "given": "Teresa"
+     },
+     {
+      "family": "Awad",
+      "given": "Amber"
+     },
+     {
+      "family": "Hackett",
+      "given": "Phillip"
+     },
+     {
+      "family": "Sullivan",
+      "given": "Lynnea"
+     },
+     {
+      "family": "Rodrigues",
+      "given": "Art"
+     },
+     {
+      "family": "Brelsford",
+      "given": "Erin"
+     },
+     {
+      "family": "Engert",
+      "given": "Richard"
+     },
+     {
+      "family": "Savery",
+      "given": "Debra"
+     },
+     {
+      "family": "Andrade",
+      "given": "Lawrence"
+     }
+    ],
+    "container-title": "Journal of Analytical Toxicology",
+    "issued": {
+     "date-parts": [
+      [
+       2022
+      ]
+     ]
+    },
+    "DOI": "10.1093/jat/bkab113",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-11",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-11"
+     },
+     "online_first_year": 2021
+    },
+    "volume": "46",
+    "issue": "7",
+    "page": "757-764",
+    "PMCID": "PMC9375234"
+   },
+   "doi": "10.1093/jat/bkab113",
+   "pmcid": "PMC9375234",
+   "title": "Norbuprenorphine Interferences in Urine Drug Testing LC-MS-MS Confirmation Methods from Quetiapine Metabolites",
+   "year": 2022,
+   "journal": "Journal of analytical toxicology",
+   "kind": "other",
+   "people": true,
+   "near": 0.712,
+   "money": [],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Here, we present the study of four quetiapine metabolites found to have significant direct or potential interferences in norbuprenorphine quantitation.",
+    "text": "a study of quetiapine metabolites that interfere with norbuprenorphine urine drug testing"
+   },
+   "findings": [
+    {
+     "passage": 20,
+     "where": "Results and Discussion",
+     "quote": "Of the 25 specimens analyzed, 23 were positive for quetiapine. The two specimens that were not positive for quetiapine had unrelated norbuprenorphine interferences and were not investigated further for this study.",
+     "text": "In a study of 25 specimens, 23 tested positive for quetiapine.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 20,
+     "where": "Results and Discussion",
+     "quote": "Additionally, 22 patient specimens that tested positive for quetiapine but had no buprenorphine medication history were analyzed by the buprenorphine confirmation method. As expected, buprenorphine and naloxone were negative for all 22 samples, but norbuprenorphine-like peaks similar to those shown in were observed in all cases.",
+     "text": "In 22 patient specimens that tested positive for quetiapine, norbuprenorphine-like peaks were observed in all cases.",
+     "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 23,
+     "where": "Results and Discussion",
+     "quote": "Quetiapine metabolites with accurate mass of m/z 414.1482 were not commercially available; therefore, to characterize the unknown metabolites, quetiapine, 7-hydroxyquetiapine, quetiapine acid and quetiapine sulfoxide standards were used. As such, identification of the unknown metabolites could be proposed but not confirmed.",
+     "text": "The identification of the unknown metabolites could be proposed but not confirmed because the specific metabolites were not commercially available.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "B"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "detectability of quetiapine in drug tests",
+ "missing": "other antipsychotics",
  "wanted": [
   {
    "doi": "10.2165/00003088-200140070-00003",
@@ -287,6 +324,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-05",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The passage does not mention drug testing; the claim that it is not known if standard drug tests find quetiapine is not stated.); but (The passage states the estimate comes from a literature review but does not explicitly say it is not from a controlled study.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -311,8 +356,15 @@
    "read": "full",
    "kind": "review",
    "at": "10.7759/cureus.86258",
-   "kept": 2,
-   "thrown": []
+   "kept": 0,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "In a retrospective study of 256 people, quetiapine XR required a larger mean dose of 5.7g compared to 1.75g for IR, and resulted in a delayed time to recovery.",
+     "quote": "A retrospective study (n=256) indicated a requirement of larger mean dose (5.7g for XR vs 1.75g for IR; P = 0.004), delayed onset of overdosage symptoms, and delayed time to recovery for quetiapine XR",
+     "why": "it holds an amount or a time between uses"
+    }
+   ]
   },
   {
    "title": "Acute Quetiapine Intoxication: Relationship Between Ingested Dose, Serum Concentration and Clinical Presentation-Structured Literature Review and Analysis",
@@ -322,12 +374,20 @@
    "kept": 1,
    "thrown": [
     {
-     "kind": "text",
-     "text": "structured literature review and analysis of 134 acute quetiapine ingestion cases",
-     "quote": "A structured literature review and analysis were conducted to assess the relationship between the kinetic and dynamic profiles in acute quetiapine intoxication.",
+     "kind": "finding",
+     "text": "In the case of a 39-year-old female patient who had ingested 30 g of quetiapine, the maximum concentration was reached 62 h post-admission and concentrations were still elevated after 80 h.",
+     "quote": "The cmax of 10.2 µmol/L was reached 62 h post-admission, and the concentrations were still elevated after 80 h.",
      "why": "a number of the sentence is not in its quote"
     }
    ]
+  },
+  {
+   "title": "Norbuprenorphine Interferences in Urine Drug Testing LC-MS-MS Confirmation Methods from Quetiapine Metabolites",
+   "read": "full",
+   "kind": "other",
+   "at": "10.1093/jat/bkab113",
+   "kept": 2,
+   "thrown": []
   },
   {
    "title": "Quetiapine Common brands: Seroquel",
@@ -356,111 +416,57 @@
  ],
  "plan": {
   "short": [
-   "F3"
+   "F1",
+   "F2"
   ],
-  "direct": "",
-  "but": [],
+  "direct": "Yes",
+  "but": [
+   "F1"
+  ],
   "how": [
    [
-    "F3"
+    "DA",
+    "F1"
+   ],
+   [
+    "DB",
+    "F2"
    ]
   ],
-  "unanswered": "detectability of quetiapine in drug tests"
- },
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.0553,
-   "but": 0.1408,
-   "how1": 0.7002
-  },
-  "scores_quotes_alone": {
-   "short": 0.0482,
-   "but": 0.0104,
-   "how1": 0.2019
-  }
+  "unanswered": "other antipsychotics"
  },
  "tries": [
   {
-   "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "In cases of taking too much quetiapine, the body takes about 16.5 hours to clear half of it.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "dobravcverbi_2024",
-       "where": "Abstract",
-       "quote": "The typical half-life was estimated to be 16.5 h, significantly longer than at therapeutic doses.",
-       "sha": "1b95ad3655b9da9b"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it does not answer the question itself"
-    },
-    {
-     "part": "but",
-     "text": "This estimate comes from a review of reported cases, not a controlled study.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "dobravcverbi_2024",
-       "where": "Abstract",
-       "quote": "The typical half-life was estimated to be 16.5 h, significantly longer than at therapeutic doses.",
-       "sha": "1b95ad3655b9da9b"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage does not explicitly state that the estimate is not from a controlled study."
-    },
-    {
-     "part": "how1",
-     "text": "In cases of acute quetiapine intoxication, the typical half-life was estimated to be 16.5 hours.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "dobravcverbi_2024",
-       "where": "Abstract",
-       "quote": "The typical half-life was estimated to be 16.5 h, significantly longer than at therapeutic doses.",
-       "sha": "1b95ad3655b9da9b"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
    "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "In cases of taking too much quetiapine, the body takes about 16.5 hours to clear half of it. It is not known if standard drug tests find quetiapine.",
+     "text": "Yes. Quetiapine has a half-life of 16.5 hours in overdose cases. In 25 urine samples, 23 tested positive for quetiapine.",
      "rests_on": [
       {
-       "label": "F3",
+       "label": "F1",
        "ref": "dobravcverbi_2024",
        "where": "Abstract",
        "quote": "The typical half-life was estimated to be 16.5 h, significantly longer than at therapeutic doses.",
        "sha": "1b95ad3655b9da9b"
+      },
+      {
+       "label": "F2",
+       "ref": "muozmuoz_2022",
+       "where": "Results and Discussion",
+       "quote": "Of the 25 specimens analyzed, 23 were positive for quetiapine. The two specimens that were not positive for quetiapine had unrelated norbuprenorphine interferences and were not investigated further for this study.",
+       "sha": "877e26097bce48e4"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage does not mention drug testing; the claim that it is not known if standard drug tests find quetiapine is not stated."
+     "ok": true
     },
     {
      "part": "but",
-     "text": "The 16.5-hour estimate comes from a review of reported cases, not a controlled study.",
+     "text": "The 16.5-hour half-life was estimated from acute intoxication cases, which is significantly longer than at therapeutic doses.",
      "rests_on": [
       {
-       "label": "F3",
+       "label": "F1",
        "ref": "dobravcverbi_2024",
        "where": "Abstract",
        "quote": "The typical half-life was estimated to be 16.5 h, significantly longer than at therapeutic doses.",
@@ -468,15 +474,22 @@
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passage states the estimate comes from a literature review but does not explicitly say it is not from a controlled study."
+     "by": "a rule",
+     "said": "a rule: a clinical word where an everyday one exists (“intoxication”): say it plainly"
     },
     {
      "part": "how1",
-     "text": "In people who took too much quetiapine, the time to clear half the drug was estimated at 16.5 hours.",
+     "text": "In a review of acute quetiapine intoxication cases, the typical half-life was estimated to be 16.5 hours.",
      "rests_on": [
       {
-       "label": "F3",
+       "label": "DA",
+       "ref": "dobravcverbi_2024",
+       "where": "Abstract",
+       "quote": "A structured literature review and analysis were conducted to assess the relationship between the kinetic and dynamic profiles in acute quetiapine intoxication.",
+       "sha": "1b95ad3655b9da9b"
+      },
+      {
+       "label": "F1",
        "ref": "dobravcverbi_2024",
        "where": "Abstract",
        "quote": "The typical half-life was estimated to be 16.5 h, significantly longer than at therapeutic doses.",
@@ -484,35 +497,65 @@
       }
      ],
      "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "In a study of 25 urine specimens, 23 tested positive for quetiapine.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "muozmuoz_2022",
+       "where": "Abstract",
+       "quote": "Here, we present the study of four quetiapine metabolites found to have significant direct or potential interferences in norbuprenorphine quantitation.",
+       "sha": "27f36ccd0778e44c"
+      },
+      {
+       "label": "F2",
+       "ref": "muozmuoz_2022",
+       "where": "Results and Discussion",
+       "quote": "Of the 25 specimens analyzed, 23 were positive for quetiapine. The two specimens that were not positive for quetiapine had unrelated norbuprenorphine interferences and were not investigated further for this study.",
+       "sha": "877e26097bce48e4"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
     }
    ]
   },
   {
    "try": 3,
-   "why": "a rule was broken: written again",
+   "why": "the last draft: no answer",
    "parts": [
     {
      "part": "short",
-     "text": "In cases of taking too much quetiapine, the body takes about 16.5 hours to clear half of it. The sources do not say if drug tests find it.",
+     "text": "Yes. Quetiapine stays in the body for about 16.5 hours after a large dose. In 25 urine samples, 23 tested positive for it.",
      "rests_on": [
       {
-       "label": "F3",
+       "label": "F1",
        "ref": "dobravcverbi_2024",
        "where": "Abstract",
        "quote": "The typical half-life was estimated to be 16.5 h, significantly longer than at therapeutic doses.",
        "sha": "1b95ad3655b9da9b"
+      },
+      {
+       "label": "F2",
+       "ref": "muozmuoz_2022",
+       "where": "Results and Discussion",
+       "quote": "Of the 25 specimens analyzed, 23 were positive for quetiapine. The two specimens that were not positive for quetiapine had unrelated norbuprenorphine interferences and were not investigated further for this study.",
+       "sha": "877e26097bce48e4"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
+     "by": "the second reader",
+     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The opening word \"Yes\" does not directly answer the question \"How long do antipsychotics like quetiapine stay in your body, and can a drug test find them?\" A suitable a"
     },
     {
      "part": "but",
-     "text": "This estimate comes from a literature review, not a controlled study.",
+     "text": "This 16.5-hour time was found in people who took a very large amount, not the usual medicine dose.",
      "rests_on": [
       {
-       "label": "F3",
+       "label": "F1",
        "ref": "dobravcverbi_2024",
        "where": "Abstract",
        "quote": "The typical half-life was estimated to be 16.5 h, significantly longer than at therapeutic doses.",
@@ -523,23 +566,66 @@
     },
     {
      "part": "how1",
-     "text": "In cases of taking too much quetiapine, the typical half-life was estimated to be 16.5 hours.",
+     "text": "In cases of taking a very large amount, the drug stayed in the body for about 16.5 hours.",
      "rests_on": [
       {
-       "label": "F3",
+       "label": "DA",
+       "ref": "dobravcverbi_2024",
+       "where": "Abstract",
+       "quote": "A structured literature review and analysis were conducted to assess the relationship between the kinetic and dynamic profiles in acute quetiapine intoxication.",
+       "sha": "1b95ad3655b9da9b"
+      },
+      {
+       "label": "F1",
        "ref": "dobravcverbi_2024",
        "where": "Abstract",
        "quote": "The typical half-life was estimated to be 16.5 h, significantly longer than at therapeutic doses.",
        "sha": "1b95ad3655b9da9b"
       }
      ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it repeats 8 words of the short answer (“in cases of taking too much quetiapine the”): each line of How adds something the short answer does not already say"
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "In 25 urine samples, 23 showed quetiapine, which can interfere with tests for another drug.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "muozmuoz_2022",
+       "where": "Abstract",
+       "quote": "Here, we present the study of four quetiapine metabolites found to have significant direct or potential interferences in norbuprenorphine quantitation.",
+       "sha": "27f36ccd0778e44c"
+      },
+      {
+       "label": "F2",
+       "ref": "muozmuoz_2022",
+       "where": "Results and Discussion",
+       "quote": "Of the 25 specimens analyzed, 23 were positive for quetiapine. The two specimens that were not positive for quetiapine had unrelated norbuprenorphine interferences and were not investigated further for this study.",
+       "sha": "877e26097bce48e4"
+      }
+     ],
+     "ok": true
     }
    ]
   }
  ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.2652,
+   "but": 0.3728,
+   "how1": 0.5243,
+   "how2": 0.4583
+  },
+  "scores_quotes_alone": {
+   "short": 0.1307,
+   "but": 0.0102,
+   "how1": 0.236,
+   "how2": 0.5808
+  }
+ },
  "place": {
   "home": "new:Antipsychotics",
   "also": [],
