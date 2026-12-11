@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_0029",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_0029",
  "question": "What side effects does kratom have?",
@@ -17,9 +17,9 @@
   "kratom"
  ],
  "made": {
-  "on": "2026-12-04",
+  "on": "2026-12-11",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
+   "reader": "gemini:gemini-3.1-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
    "checker": "gemini:gemini-3.5-flash-lite",
    "planner": "gemini:gemma-4-31b-it",
@@ -27,31 +27,130 @@
    "team": "team L",
    "reader_2": "groq:openai/gpt-oss-20b",
    "reader_3": "openrouter:openai/gpt-oss-120b",
-   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "47393833577",
-  "read_seconds": 26,
+  "run": "48770243265",
+  "read_seconds": 100,
   "from": {
-   "papers": 1,
+   "papers": 2,
    "summaries": 0,
-   "official": 1
+   "official": 0
   },
   "neurons": 0.0,
-  "seconds": 387
+  "seconds": 371
  },
  "status": "none",
- "why": "about overdose or an emergency: written, but it does not meet the stricter bar for such an answer (a reader found that its lead can be read as saying a danger is small or absent): no answer yet",
+ "why": "about overdose or an emergency: written, but it does not meet the stricter bar for such an answer (no further reader read it): no answer yet",
  "gates": {
-  "read": "9 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
-  "panel": "further readers, each of which must accept every sentence too: gemini-3.6-flash accepted 4 of 5",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.93, but 0.84, how2 0.99, how3 0.68, how4 0.96",
-  "check": "every sentence kept was accepted by the second reader (gemini:gemini-3.5-flash-lite) and by gemini:gemini-3.6-flash; 1 How-do-we-know line(s) dropped; it also found that the short answer answers the question and that the But is about that answer",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it copies 17 words of its source in a row (“that long term use of large doses of …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most)",
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
+  "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
+  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.77, but 0.95, how1 0.89, how2 0.91, how3 0.04",
+  "check": "every sentence kept was accepted by the second reader (gemini:gemini-3.5-flash-lite) and by gemini:gemini-3.6-flash; 1 How-do-we-know line(s) dropped",
+  "but": "the writer's But was not accepted (it is about something else than the short answer): the code wrote the But itself, from what this answer rests on",
+  "rules": "nothing against it",
   "checked": "set beside the checked claims of the same page: nothing against them",
-  "stakes": "about overdose or an emergency: the stricter bar for such an answer: NOT met: a reader found that its lead can be read as saying a danger is small or absent"
+  "stakes": "about overdose or an emergency: the stricter bar for such an answer: NOT met: no further reader read it"
  },
  "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "fluyau_2017",
+    "type": "article-journal",
+    "title": "Biochemical benefits, diagnosis, and clinical risks evaluation of kratom",
+    "author": [
+     {
+      "family": "Fluyau",
+      "given": "Dimy",
+      "suffix": "Fluyau"
+     },
+     {
+      "family": "Revadigar",
+      "given": "Neelambika"
+     }
+    ],
+    "container-title": "Frontiers in Psychiatry",
+    "issued": {
+     "date-parts": [
+      [
+       2017
+      ]
+     ]
+    },
+    "DOI": "10.3389/fpsyt.2017.00062",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-11",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-11"
+     }
+    },
+    "volume": "8",
+    "number": "62",
+    "PMCID": "PMC5402527"
+   },
+   "doi": "10.3389/fpsyt.2017.00062",
+   "pmcid": "PMC5402527",
+   "title": "Biochemical Benefits, Diagnosis, and Clinical Risks Evaluation of Kratom",
+   "year": 2017,
+   "journal": "Frontiers in psychiatry",
+   "kind": "review",
+   "people": true,
+   "near": 0.822,
+   "money": [
+    "The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest."
+   ],
+   "design": {
+    "passage": 2,
+    "where": "Abstract",
+    "quote": "Literature review using databases such as Embase, Medline, PubMed, Cochrane Library, and Mendeley from 2007 to 2017 were evaluated by all authors to analyze current state on benefits, risks, and diagnosis evaluation of kratom",
+    "text": "A literature review analyzing the benefits, risks, and diagnosis evaluation of kratom."
+   },
+   "findings": [
+    {
+     "passage": 19,
+     "where": "Diagnosis Evaluation",
+     "quote": "The negative symptoms are mostly extrapolated from kratom side effects or withdrawal symptoms that users describe as stomach ache, nausea and vomiting, dry mouth, polyuria, anorexia, weight loss and frequent constipation",
+     "text": "People who use kratom report negative symptoms including stomach ache, nausea, vomiting, dry mouth, polyuria, anorexia, weight loss, and frequent constipation.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 19,
+     "where": "Diagnosis Evaluation",
+     "quote": "psychological symptoms such as hostility, aggression, anxiety, depressed mood, dysphoria, moodiness, annoyance, restlessness, visual alterations and unsteadiness, low sexual drive, and irritability",
+     "text": "People who use kratom report psychological symptoms including hostility, aggression, anxiety, depressed mood, dysphoria, moodiness, annoyance, restlessness, visual alterations, unsteadiness, low sexual drive, and irritability.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 21,
+     "where": "Discussion",
+     "quote": "It is also suggested that kratom can cause intrahepatic cholestasis, seizure, arrhythmia, impair memory function, coma, and death.",
+     "text": "Kratom can cause intrahepatic cholestasis, seizure, arrhythmia, impaired memory function, coma, and death.",
+     "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "The clinical manifestations of kratom effects are not well defined and the clinical studies are limited.",
+     "text": "The clinical manifestations of kratom are not well defined and clinical studies are limited.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
+   "tag": "A"
+  },
   {
    "read": "full",
    "ref": {
@@ -86,10 +185,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-04",
+     "verified_on": "2026-12-11",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-04"
+      "checked_on": "2026-12-11"
      }
     },
     "volume": "9",
@@ -112,14 +211,14 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "This manuscript will discuss the most current epidemiology, pharmacology, toxicity, and management related to kratom, while seeking to provide a contemporary perspective on the issue and its role in the greater context of the opioid epidemic.",
-    "text": "a comprehensive review of kratom pharmacology, clinical implications, and toxicity"
+    "text": "a comprehensive review of the pharmacology, clinical implications, and toxicity of kratom"
    },
    "findings": [
     {
      "passage": 21,
      "where": "Clinical Presentations of Kratom Abuse",
      "quote": "a 2019 retrospective review of cases reported to the National Poison Data System and New York City Office of the Chief Medical Examiner identified a wide variety of presenting symptoms, with agitation being the most common at 18.6%, followed by tachycardia at 16.9%, drowsiness at 13.6%, and confusion at 8.1%.",
-     "text": "In one retrospective review of cases, the most common symptoms of kratom toxicity were agitation at 18.6%, tachycardia at 16.9%, drowsiness at 13.6%, and confusion at 8.1%.",
+     "text": "In a 2019 retrospective review of cases, the most common symptoms of kratom toxicity were agitation at 18.6%, tachycardia at 16.9%, drowsiness at 13.6%, and confusion at 8.1%.",
      "id": "F4",
      "second_hand": "Seeking to gauge the spectrum of possible symptoms associated with kratom toxicity, a 2019 retrospective review of cases reported to the National Poison Data System and New York Ci"
     },
@@ -127,15 +226,15 @@
      "passage": 21,
      "where": "Clinical Presentations of Kratom Abuse",
      "quote": "Serious neurological sequelae included seizures in 6.1% of cases, and hallucinations in 4.8%, with 2.3% progressing to coma.",
-     "text": "Serious neurological effects included seizures in 6.1% of cases, hallucinations in 4.8% of cases, and progression to coma in 2.3% of cases.",
+     "text": "Serious neurological effects included seizures in 6.1% of cases, hallucinations in 4.8% of cases, and 2.3% of cases progressing to coma.",
      "id": "F5",
      "second_hand": ""
     },
     {
-     "passage": 20,
-     "where": "Potential for Addiction and Toxicity",
-     "quote": "For example, laboratory and epidemiological evidence identified kratom as the source of a multi-state salmonella outbreak in 2018. There have also been cases describing the sale of kratom products later found to contain harmful heavy metal contaminants.",
-     "text": "Kratom products have been linked to a multi-state salmonella outbreak and have been found to contain harmful heavy metal contaminants.",
+     "passage": 23,
+     "where": "Clinical Presentations of Kratom Abuse",
+     "quote": "the incidence of kratom-related mortality appears to be rising, according to reporting by the Centers for Disease Control and Prevention (CDC), which linked kratom to 152 deaths between 2016 and 2017.",
+     "text": "The Centers for Disease Control and Prevention reported that kratom was linked to 152 deaths between 2016 and 2017.",
      "id": "F6",
      "second_hand": ""
     }
@@ -144,155 +243,106 @@
     {
      "passage": 20,
      "where": "Potential for Addiction and Toxicity",
-     "quote": "Without regulatory oversight, there is little to ensure the authenticity, purity, quality, potency, and safety of commercially available kratom preparations. Consequently, it is difficult to know for certain what is actually present within commercially available kratom preparations",
-     "text": "Because kratom is an unregulated supplement, it is difficult to know the exact contents, purity, and safety of available products.",
+     "quote": "Without regulatory oversight, there is little to ensure the authenticity, purity, quality, potency, and safety of commercially available kratom preparations.",
+     "text": "The lack of regulatory oversight makes it difficult to ensure the quality, purity, and safety of kratom products.",
      "id": "L2",
      "second_hand": ""
     }
    ],
    "tag": "B"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "nccih_kratom",
-    "type": "webpage",
-    "title": "Kratom",
-    "author": [
-     {
-      "literal": "National Center for Complementary and Integrative Health"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      []
-     ]
-    },
-    "URL": "https://www.nccih.nih.gov/health/kratom",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       12,
-       4
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-04"
-    }
-   },
-   "title": "Kratom",
-   "year": null,
-   "kind": "official",
-   "people": true,
-   "near": 0.785,
-   "name": "National Center for Complementary and Integrative Health",
-   "short": "the US National Center for Complementary and Integrative Health",
-   "tier": 1,
-   "address": "https://www.nccih.nih.gov/health/kratom",
-   "money": [],
-   "label": false,
-   "design": null,
-   "findings": [
-    {
-     "passage": 5,
-     "where": "Safety",
-     "quote": "They include mild effects, such as nausea, constipation, dizziness, and drowsiness, and rare but serious effects such as seizures, high blood pressure, and liver problems.",
-     "text": "Reported side effects of kratom include mild effects like nausea, constipation, dizziness, and drowsiness, as well as rare but serious effects such as seizures, high blood pressure, and liver problems.",
-     "id": "F7",
-     "second_hand": ""
-    },
-    {
-     "passage": 5,
-     "where": "Safety",
-     "quote": "There have been reports that long-term use of large doses of kratom may cause serious liver problems in some people.",
-     "text": "Reports indicate that long-term use of large doses of kratom may cause serious liver problems in some people.",
-     "id": "F8",
-     "second_hand": ""
-    },
-    {
-     "passage": 5,
-     "where": "Safety",
-     "quote": "Harmful contaminants such as heavy metals and disease-causing bacteria have been found in some kratom products.",
-     "text": "Some kratom products have been found to contain harmful contaminants such as heavy metals and disease-causing bacteria.",
-     "id": "F9",
-     "second_hand": ""
-    }
-   ],
-   "limits": [
-    {
-     "passage": 2,
-     "where": "Top of the page",
-     "quote": "Much remains to be learned about the short- and long-term effects of kratom in the body, its safety, and whether it may have therapeutic uses.",
-     "text": "The short- and long-term effects of kratom in the body and its safety are not yet fully understood.",
-     "id": "L3",
-     "second_hand": ""
-    }
-   ],
-   "tag": "C"
   }
  ],
  "parts": [
   {
    "part": "short",
-   "text": "Kratom can cause nausea, constipation, dizziness, and drowsiness. It can also cause rare but serious effects like seizures, high blood pressure, and liver problems.",
+   "text": "People who use kratom report stomach ache, nausea, dry mouth, and constipation. They also report anxiety, moodiness, and low sexual drive.",
    "uses": [
-    "F7"
+    "F1",
+    "F2"
    ],
    "rests_on": [
     {
-     "label": "F7",
-     "ref": "nccih_kratom",
-     "where": "Safety",
-     "quote": "They include mild effects, such as nausea, constipation, dizziness, and drowsiness, and rare but serious effects such as seizures, high blood pressure, and liver problems.",
-     "sha": "271286f7d50eb4ad"
+     "label": "F1",
+     "ref": "fluyau_2017",
+     "where": "Diagnosis Evaluation",
+     "quote": "The negative symptoms are mostly extrapolated from kratom side effects or withdrawal symptoms that users describe as stomach ache, nausea and vomiting, dry mouth, polyuria, anorexia, weight loss and frequent constipation",
+     "sha": "2c1b853b4a997327"
+    },
+    {
+     "label": "F2",
+     "ref": "fluyau_2017",
+     "where": "Diagnosis Evaluation",
+     "quote": "psychological symptoms such as hostility, aggression, anxiety, depressed mood, dysphoria, moodiness, annoyance, restlessness, visual alterations and unsteadiness, low sexual drive, and irritability",
+     "sha": "2c1b853b4a997327"
     }
    ]
   },
   {
    "part": "but",
-   "text": "The short- and long-term effects of kratom in the body and its safety are not yet fully understood.",
+   "text": "This rests on 2 reviews.",
    "uses": [
-    "L3"
+    "DA",
+    "DB"
    ],
+   "fixed": true,
    "rests_on": [
     {
-     "label": "L3",
-     "ref": "nccih_kratom",
-     "where": "Top of the page",
-     "quote": "Much remains to be learned about the short- and long-term effects of kratom in the body, its safety, and whether it may have therapeutic uses.",
-     "sha": "695374ab00a7160d"
+     "label": "DA",
+     "ref": "fluyau_2017",
+     "where": "Abstract",
+     "quote": "Literature review using databases such as Embase, Medline, PubMed, Cochrane Library, and Mendeley from 2007 to 2017 were evaluated by all authors to analyze current state on benefits, risks, and diagnosis evaluation of kratom",
+     "sha": "44723a8f7598b3e0"
+    },
+    {
+     "label": "DB",
+     "ref": "eastlack_2020",
+     "where": "Abstract",
+     "quote": "This manuscript will discuss the most current epidemiology, pharmacology, toxicity, and management related to kratom, while seeking to provide a contemporary perspective on the issue and its role in the greater context of the opioid epidemic.",
+     "sha": "ebd49b9d1775d58e"
     }
    ]
   },
   {
-   "part": "how2",
-   "text": "Some kratom products have been found to contain harmful contaminants such as heavy metals and disease-causing bacteria.",
+   "part": "how1",
+   "text": "In a 2019 review of poison control cases, agitation was the most common symptom at 18.6%, followed by fast heart rate at 16.9%.",
    "uses": [
-    "F9"
+    "DB",
+    "F4"
    ],
    "rests_on": [
     {
-     "label": "F9",
-     "ref": "nccih_kratom",
-     "where": "Safety",
-     "quote": "Harmful contaminants such as heavy metals and disease-causing bacteria have been found in some kratom products.",
-     "sha": "271286f7d50eb4ad"
+     "label": "DB",
+     "ref": "eastlack_2020",
+     "where": "Abstract",
+     "quote": "This manuscript will discuss the most current epidemiology, pharmacology, toxicity, and management related to kratom, while seeking to provide a contemporary perspective on the issue and its role in the greater context of the opioid epidemic.",
+     "sha": "ebd49b9d1775d58e"
+    },
+    {
+     "label": "F4",
+     "ref": "eastlack_2020",
+     "where": "Clinical Presentations of Kratom Abuse",
+     "quote": "a 2019 retrospective review of cases reported to the National Poison Data System and New York City Office of the Chief Medical Examiner identified a wide variety of presenting symptoms, with agitation being the most common at 18.6%, followed by tachycardia at 16.9%, drowsiness at 13.6%, and confusion at 8.1%.",
+     "sha": "4a099596801c2c71"
     }
    ],
-   "quote": "contaminants such as heavy metals and disease-causing bacteria have been found in some kratom products",
-   "quote_ref": "nccih_kratom"
+   "quote": "agitation being the most common at 18.6%, followed by tachycardia at 16.9%, drowsiness at 13.6%",
+   "quote_ref": "eastlack_2020"
   },
   {
-   "part": "how4",
-   "text": "In the same case review, seizures occurred in 6.1% of cases, hallucinations in 4.8%, and coma in 2.3%.",
+   "part": "how2",
+   "text": "In that same review, seizures occurred in 6.1% of cases, hallucinations in 4.8%, and coma in 2.3%.",
    "uses": [
+    "DB",
     "F5"
    ],
    "rests_on": [
+    {
+     "label": "DB",
+     "ref": "eastlack_2020",
+     "where": "Abstract",
+     "quote": "This manuscript will discuss the most current epidemiology, pharmacology, toxicity, and management related to kratom, while seeking to provide a contemporary perspective on the issue and its role in the greater context of the opioid epidemic.",
+     "sha": "ebd49b9d1775d58e"
+    },
     {
      "label": "F5",
      "ref": "eastlack_2020",
@@ -371,6 +421,14 @@
    "why": "about overdose or an emergency: written, but it does not meet the stricter bar for such an answer (no further reader read it): no answer yet",
    "short": "People who use kratom report side effects like nausea, stomach ache, and seizures. Serious side effects include liver problems and coma.",
    "complete": true
+  },
+  {
+   "on": "2026-12-04",
+   "lane": 19,
+   "status": "none",
+   "why": "about overdose or an emergency: written, but it does not meet the stricter bar for such an answer (a reader found that its lead can be read as saying a danger is small or absent): no answer yet",
+   "short": "Kratom can cause nausea, constipation, dizziness, and drowsiness. It can also cause rare but serious effects like seizures, high blood pressure, and liver problems.",
+   "complete": true
   }
  ],
  "looked": [
@@ -402,27 +460,23 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.nccih.nih.gov/health/kratom",
-   "kept": 3,
-   "thrown": []
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   }
  ],
  "plan": {
   "short": [
-   "F7",
    "F1",
    "F2",
-   "F3"
+   "F4",
+   "F5"
   ],
   "direct": "",
   "but": [
-   "L3"
+   "L1"
   ],
   "how": [
-   [
-    "F7",
-    "F8",
-    "F9"
-   ],
    [
     "DB",
     "F4",
@@ -438,47 +492,23 @@
   ],
   "unanswered": ""
  },
- "panel": {
-  "gemini:gemini-3.6-flash": {
-   "short": [
-    true,
-    ""
-   ],
-   "but": [
-    true,
-    ""
-   ],
-   "how2": [
-    true,
-    ""
-   ],
-   "how3": [
-    false,
-    "The passage uses the term 'tachycardia' rather than 'fast heart rate', which is not mentioned in the text."
-   ],
-   "how4": [
-    true,
-    ""
-   ]
-  }
- },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.9322,
-   "but": 0.8354,
-   "how2": 0.9874,
-   "how3": 0.6844,
-   "how4": 0.9576
+   "short": 0.7673,
+   "but": 0.9452,
+   "how1": 0.8921,
+   "how2": 0.914,
+   "how3": 0.0383
   },
   "scores_quotes_alone": {
-   "short": 0.6496,
-   "but": 0.9217,
-   "how2": 0.9325,
-   "how3": 0.8597,
-   "how4": 0.7059
+   "short": 0.3858,
+   "but": 0.8338,
+   "how1": 0.9151,
+   "how2": 0.7875,
+   "how3": 0.0656
   }
  },
  "tries": [
@@ -488,15 +518,8 @@
    "parts": [
     {
      "part": "short",
-     "text": "Kratom can cause nausea, constipation, dizziness, and drowsiness. Rarely, it causes seizures, high blood pressure, liver problems, and death.",
+     "text": "People who use kratom report stomach ache, nausea, dry mouth, and anxiety. In a 2019 case review, agitation and fast heart rate were the most common signs of toxicity.",
      "rests_on": [
-      {
-       "label": "F7",
-       "ref": "nccih_kratom",
-       "where": "Safety",
-       "quote": "They include mild effects, such as nausea, constipation, dizziness, and drowsiness, and rare but serious effects such as seizures, high blood pressure, and liver problems.",
-       "sha": "271286f7d50eb4ad"
-      },
       {
        "label": "F1",
        "ref": "fluyau_2017",
@@ -512,48 +535,34 @@
        "sha": "2c1b853b4a997327"
       },
       {
-       "label": "F3",
-       "ref": "fluyau_2017",
-       "where": "Discussion",
-       "quote": "It is also suggested that kratom can cause intrahepatic cholestasis, seizure, arrhythmia, impair memory function, coma, and death.",
-       "sha": "2684d7b8953d5c4d"
+       "label": "F4",
+       "ref": "eastlack_2020",
+       "where": "Clinical Presentations of Kratom Abuse",
+       "quote": "a 2019 retrospective review of cases reported to the National Poison Data System and New York City Office of the Chief Medical Examiner identified a wide variety of presenting symptoms, with agitation being the most common at 18.6%, followed by tachycardia at 16.9%, drowsiness at 13.6%, and confusion at 8.1%.",
+       "sha": "4a099596801c2c71"
       }
      ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The passages state that serious effects have been reported or suggested, and that fatal overdoses alone appear to be extremely rare, rather than stating definitively that kratom causes seizures, high blood pressure, liver problems, and deat"
+     "ok": true
     },
     {
      "part": "but",
-     "text": "The short- and long-term effects of kratom in the body and its safety are not yet fully understood.",
+     "text": "The clinical effects of kratom are not well defined, and clinical studies are limited.",
      "rests_on": [
       {
-       "label": "L3",
-       "ref": "nccih_kratom",
-       "where": "Top of the page",
-       "quote": "Much remains to be learned about the short- and long-term effects of kratom in the body, its safety, and whether it may have therapeutic uses.",
-       "sha": "695374ab00a7160d"
+       "label": "L1",
+       "ref": "fluyau_2017",
+       "where": "Abstract",
+       "quote": "The clinical manifestations of kratom effects are not well defined and the clinical studies are limited.",
+       "sha": "6b4fcae0c3461e7e"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer"
     },
     {
      "part": "how1",
-     "text": "Some kratom products have been found to contain harmful contaminants such as heavy metals and disease-causing bacteria.",
-     "rests_on": [
-      {
-       "label": "F9",
-       "ref": "nccih_kratom",
-       "where": "Safety",
-       "quote": "Harmful contaminants such as heavy metals and disease-causing bacteria have been found in some kratom products.",
-       "sha": "271286f7d50eb4ad"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "In a review of poison control cases, agitation was the most common symptom at 18.6%, followed by fast heart rate at 16.9%.",
+     "text": "In a 2019 review of poison control and medical examiner cases, agitation was the most common symptom at 18.6%, followed by fast heart rate at 16.9%.",
      "rests_on": [
       {
        "label": "DB",
@@ -570,13 +579,53 @@
        "sha": "4a099596801c2c71"
       }
      ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage describes a review of cases reported to the National Poison Data System and the New York City Office of the Chief Medical Examiner, not solely poison control cases."
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "In that same case review, seizures occurred in 6.1% of cases, hallucinations in 4.8%, and 2.3% progressed to coma.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "eastlack_2020",
+       "where": "Abstract",
+       "quote": "This manuscript will discuss the most current epidemiology, pharmacology, toxicity, and management related to kratom, while seeking to provide a contemporary perspective on the issue and its role in the greater context of the opioid epidemic.",
+       "sha": "ebd49b9d1775d58e"
+      },
+      {
+       "label": "F5",
+       "ref": "eastlack_2020",
+       "where": "Clinical Presentations of Kratom Abuse",
+       "quote": "Serious neurological sequelae included seizures in 6.1% of cases, and hallucinations in 4.8%, with 2.3% progressing to coma.",
+       "sha": "4a099596801c2c71"
+      }
+     ],
+     "ok": true
     },
     {
      "part": "how3",
-     "text": "People who use kratom report stomach ache, nausea, vomiting, dry mouth, and frequent constipation.",
+     "text": "The Centers for Disease Control and Prevention linked kratom to 152 deaths between 2016 and 2017.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "eastlack_2020",
+       "where": "Abstract",
+       "quote": "This manuscript will discuss the most current epidemiology, pharmacology, toxicity, and management related to kratom, while seeking to provide a contemporary perspective on the issue and its role in the greater context of the opioid epidemic.",
+       "sha": "ebd49b9d1775d58e"
+      },
+      {
+       "label": "F6",
+       "ref": "eastlack_2020",
+       "where": "Clinical Presentations of Kratom Abuse",
+       "quote": "the incidence of kratom-related mortality appears to be rising, according to reporting by the Centers for Disease Control and Prevention (CDC), which linked kratom to 152 deaths between 2016 and 2017.",
+       "sha": "073e5ef40dcff57b"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "People who use kratom report psychological symptoms like anxiety, moodiness, and irritability, as well as stomach ache and constipation.",
      "rests_on": [
       {
        "label": "DA",
@@ -590,6 +639,13 @@
        "ref": "fluyau_2017",
        "where": "Diagnosis Evaluation",
        "quote": "The negative symptoms are mostly extrapolated from kratom side effects or withdrawal symptoms that users describe as stomach ache, nausea and vomiting, dry mouth, polyuria, anorexia, weight loss and frequent constipation",
+       "sha": "2c1b853b4a997327"
+      },
+      {
+       "label": "F2",
+       "ref": "fluyau_2017",
+       "where": "Diagnosis Evaluation",
+       "quote": "psychological symptoms such as hostility, aggression, anxiety, depressed mood, dysphoria, moodiness, annoyance, restlessness, visual alterations and unsteadiness, low sexual drive, and irritability",
        "sha": "2c1b853b4a997327"
       }
      ],
@@ -603,15 +659,8 @@
    "parts": [
     {
      "part": "short",
-     "text": "Kratom can cause nausea, constipation, and dizziness. It has also been linked to seizures, high blood pressure, liver problems, and death.",
+     "text": "People who use kratom report stomach ache, nausea, dry mouth, and constipation. They also report anxiety, moodiness, and low sexual drive.",
      "rests_on": [
-      {
-       "label": "F7",
-       "ref": "nccih_kratom",
-       "where": "Safety",
-       "quote": "They include mild effects, such as nausea, constipation, dizziness, and drowsiness, and rare but serious effects such as seizures, high blood pressure, and liver problems.",
-       "sha": "271286f7d50eb4ad"
-      },
       {
        "label": "F1",
        "ref": "fluyau_2017",
@@ -625,36 +674,29 @@
        "where": "Diagnosis Evaluation",
        "quote": "psychological symptoms such as hostility, aggression, anxiety, depressed mood, dysphoria, moodiness, annoyance, restlessness, visual alterations and unsteadiness, low sexual drive, and irritability",
        "sha": "2c1b853b4a997327"
-      },
-      {
-       "label": "F3",
-       "ref": "fluyau_2017",
-       "where": "Discussion",
-       "quote": "It is also suggested that kratom can cause intrahepatic cholestasis, seizure, arrhythmia, impair memory function, coma, and death.",
-       "sha": "2684d7b8953d5c4d"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The passages state that the use of kratom in combination with other drugs has been linked to deaths, not kratom alone."
-    },
-    {
-     "part": "but",
-     "text": "The short- and long-term effects of kratom in the body and its safety are not yet fully understood.",
-     "rests_on": [
-      {
-       "label": "L3",
-       "ref": "nccih_kratom",
-       "where": "Top of the page",
-       "quote": "Much remains to be learned about the short- and long-term effects of kratom in the body, its safety, and whether it may have therapeutic uses.",
-       "sha": "695374ab00a7160d"
       }
      ],
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "In a 2019 review of poison control cases, agitation was the most common symptom at 18.6%, followed by fast heart rate at 16.9% and drowsiness at 13.6%.",
+     "part": "but",
+     "text": "The clinical effects of kratom are not well defined, and clinical studies are limited.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "fluyau_2017",
+       "where": "Abstract",
+       "quote": "The clinical manifestations of kratom effects are not well defined and the clinical studies are limited.",
+       "sha": "6b4fcae0c3461e7e"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer"
+    },
+    {
+     "part": "how1",
+     "text": "In a 2019 review of poison control cases, agitation was the most common symptom at 18.6%, followed by fast heart rate at 16.9%.",
      "rests_on": [
       {
        "label": "DB",
@@ -669,6 +711,20 @@
        "where": "Clinical Presentations of Kratom Abuse",
        "quote": "a 2019 retrospective review of cases reported to the National Poison Data System and New York City Office of the Chief Medical Examiner identified a wide variety of presenting symptoms, with agitation being the most common at 18.6%, followed by tachycardia at 16.9%, drowsiness at 13.6%, and confusion at 8.1%.",
        "sha": "4a099596801c2c71"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "In that same review, seizures occurred in 6.1% of cases, hallucinations in 4.8%, and coma in 2.3%.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "eastlack_2020",
+       "where": "Abstract",
+       "quote": "This manuscript will discuss the most current epidemiology, pharmacology, toxicity, and management related to kratom, while seeking to provide a contemporary perspective on the issue and its role in the greater context of the opioid epidemic.",
+       "sha": "ebd49b9d1775d58e"
       },
       {
        "label": "F5",
@@ -676,22 +732,13 @@
        "where": "Clinical Presentations of Kratom Abuse",
        "quote": "Serious neurological sequelae included seizures in 6.1% of cases, and hallucinations in 4.8%, with 2.3% progressing to coma.",
        "sha": "4a099596801c2c71"
-      },
-      {
-       "label": "F6",
-       "ref": "eastlack_2020",
-       "where": "Potential for Addiction and Toxicity",
-       "quote": "For example, laboratory and epidemiological evidence identified kratom as the source of a multi-state salmonella outbreak in 2018. There have also been cases describing the sale of kratom products later found to contain harmful heavy metal contaminants.",
-       "sha": "c075ae48f4630858"
       }
      ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage states the symptom was tachycardia (not 'fast heart rate') and describes the cases as reported to the National Poison Data System and New York City Office of the Chief Medical Examiner."
+     "ok": true
     },
     {
      "part": "how3",
-     "text": "People who use kratom report stomach ache, nausea, vomiting, dry mouth, and frequent constipation, along with anxiety, moodiness, and irritability.",
+     "text": "Kratom can cause liver problems, seizures, irregular heartbeats, memory issues, coma, and death.",
      "rests_on": [
       {
        "label": "DA",
@@ -701,20 +748,6 @@
        "sha": "44723a8f7598b3e0"
       },
       {
-       "label": "F1",
-       "ref": "fluyau_2017",
-       "where": "Diagnosis Evaluation",
-       "quote": "The negative symptoms are mostly extrapolated from kratom side effects or withdrawal symptoms that users describe as stomach ache, nausea and vomiting, dry mouth, polyuria, anorexia, weight loss and frequent constipation",
-       "sha": "2c1b853b4a997327"
-      },
-      {
-       "label": "F2",
-       "ref": "fluyau_2017",
-       "where": "Diagnosis Evaluation",
-       "quote": "psychological symptoms such as hostility, aggression, anxiety, depressed mood, dysphoria, moodiness, annoyance, restlessness, visual alterations and unsteadiness, low sexual drive, and irritability",
-       "sha": "2c1b853b4a997327"
-      },
-      {
        "label": "F3",
        "ref": "fluyau_2017",
        "where": "Discussion",
@@ -722,73 +755,52 @@
        "sha": "2684d7b8953d5c4d"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.04): say only what those words say, in their own measure"
     }
    ]
   }
  ],
  "dropped": [
   {
-   "try": 2,
-   "part": "how1",
-   "text": "Reported side effects include mild effects like nausea, constipation, dizziness, and drowsiness, as well as rare but serious effects such as seizures, high blood pressure, and liver problems.",
-   "rests_on": [
-    {
-     "label": "F7",
-     "ref": "nccih_kratom",
-     "where": "Safety",
-     "quote": "They include mild effects, such as nausea, constipation, dizziness, and drowsiness, and rare but serious effects such as seizures, high blood pressure, and liver problems.",
-     "sha": "271286f7d50eb4ad"
-    },
-    {
-     "label": "F8",
-     "ref": "nccih_kratom",
-     "where": "Safety",
-     "quote": "There have been reports that long-term use of large doses of kratom may cause serious liver problems in some people.",
-     "sha": "271286f7d50eb4ad"
-    },
-    {
-     "label": "F9",
-     "ref": "nccih_kratom",
-     "where": "Safety",
-     "quote": "Harmful contaminants such as heavy metals and disease-causing bacteria have been found in some kratom products.",
-     "sha": "271286f7d50eb4ad"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: its source gives this “in some people”: say for how many it was so, not as true of everyone"
-  },
-  {
    "try": 3,
-   "part": "how1",
-   "text": "Reports indicate that long-term use of large doses of kratom may cause serious liver problems in some people.",
+   "part": "but",
+   "text": "The clinical effects of kratom are not well defined, and clinical studies are limited.",
    "rests_on": [
     {
-     "label": "F8",
-     "ref": "nccih_kratom",
-     "where": "Safety",
-     "quote": "There have been reports that long-term use of large doses of kratom may cause serious liver problems in some people.",
-     "sha": "271286f7d50eb4ad"
+     "label": "L1",
+     "ref": "fluyau_2017",
+     "where": "Abstract",
+     "quote": "The clinical manifestations of kratom effects are not well defined and the clinical studies are limited.",
+     "sha": "6b4fcae0c3461e7e"
     }
    ],
-   "by": "a rule",
-   "said": "a rule: it copies 17 words of its source in a row (“that long term use of large doses of …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+   "by": "the second reader",
+   "said": "it is about something else than the short answer"
   },
   {
    "try": 3,
    "part": "how3",
-   "text": "In a review of cases, agitation was the most common symptom at 18.6%, followed by fast heart rate at 16.9% and drowsiness at 13.6%.",
+   "text": "Kratom can cause liver problems, seizures, irregular heartbeats, memory issues, coma, and death.",
    "rests_on": [
     {
-     "label": "F4",
-     "ref": "eastlack_2020",
-     "where": "Clinical Presentations of Kratom Abuse",
-     "quote": "a 2019 retrospective review of cases reported to the National Poison Data System and New York City Office of the Chief Medical Examiner identified a wide variety of presenting symptoms, with agitation being the most common at 18.6%, followed by tachycardia at 16.9%, drowsiness at 13.6%, and confusion at 8.1%.",
-     "sha": "4a099596801c2c71"
+     "label": "DA",
+     "ref": "fluyau_2017",
+     "where": "Abstract",
+     "quote": "Literature review using databases such as Embase, Medline, PubMed, Cochrane Library, and Mendeley from 2007 to 2017 were evaluated by all authors to analyze current state on benefits, risks, and diagnosis evaluation of kratom",
+     "sha": "44723a8f7598b3e0"
+    },
+    {
+     "label": "F3",
+     "ref": "fluyau_2017",
+     "where": "Discussion",
+     "quote": "It is also suggested that kratom can cause intrahepatic cholestasis, seizure, arrhythmia, impair memory function, coma, and death.",
+     "sha": "2684d7b8953d5c4d"
     }
    ],
-   "by": "a further reader",
-   "said": "a further reader (gemini-3.6-flash) did not accept it: The passage uses the term 'tachycardia' rather than 'fast heart rate', which is not mentioned in the text."
+   "by": "our own checker",
+   "said": "our own checker does not find it in the words it rests on (0.04): say only what those words say, in their own measure"
   }
  ],
  "stakes": "overdose or an emergency",
