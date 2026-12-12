@@ -18,42 +18,39 @@
   "cocaine"
  ],
  "made": {
-  "on": "2026-12-11",
+  "on": "2026-12-12",
   "models": {
-   "reader": "groq:openai/gpt-oss-20b",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "gemini:gemini-3.5-flash-lite",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.1-flash-lite",
-   "team": "team Z",
-   "reader_2": "gemini:gemini-3.1-flash-lite",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "also1_else": "gemini:gemma-4-31b-it",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "@cf/openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "48798507005",
+  "run": "48970022683",
   "read_by": {
-   "gpt-oss-20b": 2,
-   "gemma-4-31b-it": 2
+   "gemini-3.5-flash-lite": 3,
+   "gemini-3.1-flash-lite": 2,
+   "llama-4-scout-17b-16e-instruct": 2
   },
-  "read_seconds": 100,
+  "read_seconds": 29,
   "from": {
-   "papers": 1,
-   "summaries": 0,
-   "official": 1
+   "papers": 2,
+   "summaries": 2,
+   "official": 2
   },
-  "neurons": 0.0,
-  "seconds": 259
+  "neurons": 1039.4,
+  "seconds": 89
  },
  "status": "none",
- "why": "no draft passed: the form was wrong: no JSON",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-20b read from there",
-  "time": "3 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "3 findings kept from 2 sources (1 papers read in full, 1 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Mixing Xanax with cocaine can lead to unpredictable effects and an increased risk of harm. Using these medicines with illicit substances is associated with more serious outcomes, like overdose, death, or slowed breathing”: includes claim of 'unpredictable effects' not stated in the",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9147) try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9624)"
+  "read": "12 findings kept from 6 sources (2 papers read in full, 2 official pages, 2 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 2 other paper(s), 2 official page(s), 2 paper(s) read in summary only",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.83, but 0.95, how1 0.97, how2 0.87",
+  "check": "short: NOT accepted: it does not answer the question itself (Sentence 1 discusses mixing cocaine with other drugs in general and with CNS stimulants, but it does not specifically address Xanax, so it does not answer the question about Xanax and cocaine. Sentence 2 talks about individual variability i); but: NOT accepted: it is about something else than the short answer (Sentence 1 discusses mixing cocaine with other drugs in general and with CNS stimulants, but it does not specifically address Xanax, so it does not answer the question about Xanax and cocaine. Sentence 2 talks about individual variability i); how1: accepted; how2: accepted",
+  "rules": "2 How-do-we-know line(s) say only what the short answer says: kept in the record, never shown"
  },
  "sources": [
   {
@@ -90,10 +87,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-11",
+     "verified_on": "2026-12-12",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-11"
+      "checked_on": "2026-12-12"
      }
     },
     "volume": "15",
@@ -113,40 +110,115 @@
     "AcknowledgementsThe authors would like to thank the Dirección General de Tráfico for giving us the permission to access the confirmation analysis data. Authorization from the Dirección General de Tráfico was requested on July 20, 2015 for data from 2011 to 2014, and on March 1, 2017 for data from 2015 to 2016."
    ],
    "design": {
-    "passage": 1,
+    "passage": 2,
     "where": "Abstract",
-    "quote": "Driving under the influence of alcohol, illicit drugs and certain medicines is not allowed worldwide. Roadside drug testing is considered an important tool for determining such behavior.",
-    "text": "Observational study of roadside oral fluid drug testing in Spanish drivers"
+    "quote": "This study assessed data on Spanish drivers with confirmed drug-positive results recorded by the Spanish National Traffic Agency (Dirección General de Tráfico) between 2011 and 2016, accounting for 179,645 tests and 65,244 confirmed drug-positive tests.",
+    "text": "An observational study of drug-positive results in Spanish drivers between 2011 and 2016."
    },
    "findings": [
     {
      "passage": 23,
      "where": "Results",
      "quote": "Benzodiazepines were confirmed in 4.3% of the drivers tested (2785 out of 65,244). In most of those drivers (97.1%), other substances were also detected, particularly cocaine (75.3%) and cannabis (64.0%; Table).",
-     "text": "In this survey, 75.3% of drivers who tested positive for benzodiazepines also tested positive for cocaine.",
+     "text": "In one survey of drivers, 97.1% of those who tested positive for benzodiazepines also tested positive for other substances, with cocaine being the most common at 75.3%.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 29,
-     "where": "Discussion",
-     "quote": "Results from the DRUID project have already emphasized the sharp increase in the risk of injuries and death with the use of multiple drugs and alcohol in combination with drugs; notably, southern Europe countries were more acutely affected.",
-     "text": "The study notes that using multiple drugs, such as benzodiazepines with cocaine, sharply increases the risk of injuries and death.",
+     "passage": 37,
+     "where": "Conclusions",
+     "quote": "the population, health professionals and authorities need to be aware that the concomitant use of benzodiazepines and other psychoactive substances on the road has become common enough to be a serious issue.",
+     "text": "The combined use of benzodiazepines and other psychoactive substances by drivers has become common enough to be a serious issue.",
      "id": "F2",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 36,
+     "passage": 34,
      "where": "Discussion",
-     "quote": "First, data on alcohol were not available. In the current practice of the Spanish traffic police, when an alcohol breath test is positive, screening for drugs is not performed (although this is not always the case). Consequently, our results do not allow for the assessment of the important issue of concomitant use of benzodiazepines and alcohol.",
-     "text": "The study could not assess the combined effects of benzodiazepines and alcohol because alcohol data were not available.",
+     "quote": "the finding of benzodiazepines in a sample of oral fluid does not prove that the driver is clinically impaired but merely that the drug has been taken recently.",
+     "text": "The presence of benzodiazepines in oral fluid samples does not prove that a driver is clinically impaired.",
      "id": "L1",
      "second_hand": ""
     }
    ],
    "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "lockwood_2021",
+    "type": "article-journal",
+    "title": "High concentrations of illicit stimulants and cutting agents cause false positives on fentanyl test strips",
+    "author": [
+     {
+      "family": "Lockwood",
+      "given": "Tracy-Lynn E."
+     },
+     {
+      "family": "Vervoordt",
+      "given": "Alexandra"
+     },
+     {
+      "family": "Lieberman",
+      "given": "Marya"
+     }
+    ],
+    "container-title": "Harm Reduction Journal",
+    "issued": {
+     "date-parts": [
+      [
+       2021
+      ]
+     ]
+    },
+    "DOI": "10.1186/s12954-021-00478-4",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-12",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-12"
+     }
+    },
+    "volume": "18",
+    "issue": "1",
+    "number": "30",
+    "PMCID": "PMC7941948"
+   },
+   "doi": "10.1186/s12954-021-00478-4",
+   "pmcid": "PMC7941948",
+   "title": "High concentrations of illicit stimulants and cutting agents cause false positives on fentanyl test strips",
+   "year": 2021,
+   "journal": "Harm reduction journal",
+   "kind": "other",
+   "people": true,
+   "near": 0.529,
+   "money": [
+    "This study was supported by the Advanced Diagnostics and Therapeutics (AD&T) Substance Abuse Discovery Award and by the Indiana Clinical and Translational Sciences Institute (CTSI; Grant #UL1TR002529) from the National Institutes of Health (NIH), National Center for Advancing Translational Sciences, Clinical and Translational Sciences Award. The content is solely the responsibility of the authors and does not necessarily represent the official views of the National Institutes of Health. AD&T and NIH had no role in the study design, collection, analysis or interpretation of the data, writing the manuscript, or the decision to submit the paper for publication."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "We tested whether these concentrated samples could cause false positive results on a FTS.",
+    "text": "A laboratory study testing pharmaceutical and illicit substances for false positive results on fentanyl test strips"
+   },
+   "findings": [
+    {
+     "passage": 20,
+     "where": "Results › Interference study",
+     "quote": "By eye, FTS with cocaine, alprazolam, gabapentin, and naloxone buprenorphine were negative even at the highest concentration, with the appearance of dark bands in both the control and test regions",
+     "text": "In laboratory testing by eye, fentanyl test strips with cocaine and alprazolam were negative even at the highest concentration, with the appearance of dark bands in both the control and test regions.",
+     "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "B"
   },
   {
    "read": "page",
@@ -174,14 +246,14 @@
       [
        2026,
        12,
-       11
+       12
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-11"
+     "verified_on": "2026-12-12"
     }
    },
    "title": "Cocaine",
@@ -200,19 +272,277 @@
     {
      "passage": 11,
      "where": "Overdose / Mixing cocaine with other drugs",
-     "quote": "Mixing cocaine with other drugs can have unpredictable effects and increase the risk of harm. Mixing includes using more than one drug (including alcohol or medications) at the same time, or one after another.",
-     "text": "Mixing cocaine with other drugs, including medications, can have unpredictable effects and increase the risk of harm.",
-     "id": "F3",
+     "quote": "Mixing cocaine with other drugs can have unpredictable effects and increase the risk of harm.",
+     "text": "Mixing cocaine with other drugs can have unpredictable effects and increase the risk of harm.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 11,
+     "where": "Overdose / Mixing cocaine with other drugs",
+     "quote": "Cocaine and methamphetamine: can increase the risk of heart strain.",
+     "text": "Cocaine and methamphetamine can increase the risk of heart strain.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 11,
+     "where": "Overdose / Mixing cocaine with other drugs",
+     "quote": "Cocaine and ketamine: can impair thinking, coordination and increase blood pressure depending on amount taken.",
+     "text": "Cocaine and ketamine can impair thinking, coordination and increase blood pressure depending on amount taken.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
    "limits": [],
-   "tag": "B"
+   "tag": "C"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "label_cocaine-hydrochloride",
+    "type": "webpage",
+    "title": "Numbrino (cocaine hydrochloride)",
+    "author": [
+     {
+      "literal": "OMNIVIUM PHARMACEUTICALS LLC."
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       1,
+       12
+      ]
+     ]
+    },
+    "URL": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d724b5b4-6654-4bf5-9eed-e2c7943084ed",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       12
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-12"
+    },
+    "publisher": "DailyMed",
+    "genre": "Drug label"
+   },
+   "title": "Numbrino (cocaine hydrochloride)",
+   "year": 2026,
+   "kind": "official",
+   "people": true,
+   "near": 0.617,
+   "name": "U.S. Food and Drug Administration",
+   "short": "the US label for cocaine",
+   "tier": 1,
+   "address": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d724b5b4-6654-4bf5-9eed-e2c7943084ed",
+   "money": [],
+   "label": true,
+   "design": null,
+   "findings": [
+    {
+     "passage": 12,
+     "where": "Drug abuse and dependence",
+     "quote": "Adverse events associated with abuse of cocaine include euphoria, excitation, irritability, restlessness, anxiety, paranoia, confusion, headache, psychosis, hypertension, stroke, seizures, dilated pupils, nausea, vomiting, and abdominal pain.",
+     "text": "Adverse events associated with abuse of cocaine include euphoria, excitation, irritability, restlessness, anxiety, paranoia, confusion, headache, psychosis, hypertension, stroke, seizures, dilated pupils, nausea, vomiting, and abdominal pain.",
+     "id": "F7",
+     "second_hand": ""
+    },
+    {
+     "passage": 30,
+     "where": "Drug interactions",
+     "quote": "Concurrent use of other central nervous system stimulants with cocaine may result in excessive stimulation, leading to nervousness, irritability, or possibly convulsions, or cardiac arrhythmias.",
+     "text": "Concurrent use of other central nervous system stimulants with cocaine may result in excessive stimulation, leading to nervousness, irritability, or possibly convulsions, or cardiac arrhythmias.",
+     "id": "F8",
+     "second_hand": ""
+    },
+    {
+     "passage": 14,
+     "where": "Overdosage",
+     "quote": "Manifestations of cocaine overdose associated with illicit use of cocaine reported in literature and based on reports in FDA’s Adverse Events Reporting System (AERS) database include death, cardio-respiratory arrest, cardiac arrest, respiratory arrest, tachycardia, myocardial infarction, agitation, aggression, restlessness, tremor, hyperreflexia, rapid respiration, confusion, assaultiveness, hallucinations, panic states, hyperpyrexia, and rhabdomyolysis.",
+     "text": "Manifestations of cocaine overdose include death, cardio-respiratory arrest, cardiac arrest, respiratory arrest, tachycardia, myocardial infarction, agitation, aggression, restlessness, tremor, hyperreflexia, rapid respiration, confusion, assaultiveness, hallucinations, panic states, hyperpyrexia, and rhabdomyolysis.",
+     "id": "F9",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 14,
+     "where": "Overdosage",
+     "quote": "Individual patient response to cocaine varies widely. Toxic symptoms may occur idiosyncratically at low doses.",
+     "text": "Individual patient response to cocaine varies widely, and toxic symptoms may occur at low doses.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
+   "tag": "D"
+  },
+  {
+   "read": "summary",
+   "ref": {
+    "id": "pichini_2018",
+    "type": "article-journal",
+    "title": "Acute intoxications and fatalities from illicit fentanyl and analogues: An update",
+    "author": [
+     {
+      "family": "Pichini",
+      "given": "Simona"
+     },
+     {
+      "family": "Solimini",
+      "given": "Renata"
+     },
+     {
+      "family": "Berretta",
+      "given": "Paolo"
+     },
+     {
+      "family": "Pacifici",
+      "given": "Roberta"
+     },
+     {
+      "family": "Busardò",
+      "given": "Francesco Paolo"
+     }
+    ],
+    "container-title": "Therapeutic Drug Monitoring",
+    "issued": {
+     "date-parts": [
+      [
+       2018
+      ]
+     ]
+    },
+    "DOI": "10.1097/ftd.0000000000000465",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-12",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-12"
+     }
+    },
+    "volume": "40",
+    "issue": "1",
+    "page": "38-51"
+   },
+   "doi": "10.1097/ftd.0000000000000465",
+   "title": "Acute Intoxications and Fatalities From Illicit Fentanyl and Analogues: An Update",
+   "year": 2018,
+   "journal": "Therapeutic drug monitoring",
+   "kind": "review",
+   "people": true,
+   "near": 0.523,
+   "money": [],
+   "design": {
+    "passage": 2,
+    "where": "Summary",
+    "quote": "A review of the most recent case reports or case series of acute intoxications and fatalities involving illicit fentanyl and its newest analogues is herein provided",
+    "text": "A review of case reports and case series regarding acute intoxications and fatalities involving illicit fentanyl and its analogues."
+   },
+   "findings": [
+    {
+     "passage": 1,
+     "where": "Summary",
+     "quote": "Fentanyl and its analogues have also been identified in counterfeit medicinal products, such as oxycodone, hydrocodone, and alprazolam tablets, or as components of speedball mixtures together with cocaine or other stimulants.",
+     "text": "Fentanyl and its analogues are found in counterfeit alprazolam tablets and as components of speedball mixtures with cocaine or other stimulants.",
+     "id": "F10",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "E"
+  },
+  {
+   "read": "summary",
+   "ref": {
+    "id": "goeders_1997",
+    "type": "article-journal",
+    "title": "A neuroendocrine role in cocaine reinforcement",
+    "author": [
+     {
+      "family": "Goeders",
+      "given": "Nick E."
+     }
+    ],
+    "container-title": "Psychoneuroendocrinology",
+    "issued": {
+     "date-parts": [
+      [
+       1997
+      ]
+     ]
+    },
+    "DOI": "10.1016/s0306-4530(97)00027-9",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-12",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-12"
+     }
+    },
+    "volume": "22",
+    "issue": "4",
+    "page": "237-259"
+   },
+   "doi": "10.1016/s0306-4530(97)00027-9",
+   "title": "A neuroendocrine role in cocaine reinforcement",
+   "year": 1997,
+   "journal": "Psychoneuroendocrinology",
+   "kind": "review",
+   "people": false,
+   "near": 0.574,
+   "money": [],
+   "design": null,
+   "findings": [
+    {
+     "passage": 2,
+     "where": "Summary",
+     "quote": "pretreatment with the benzodiazepine receptor agonists chlordiazepoxide and alprazolam decreased cocaine self-administration without decreasing food-reinforced responding, suggesting that these effects were specific for cocaine.",
+     "text": "In rats, pretreatment with the benzodiazepine receptor agonists chlordiazepoxide and alprazolam decreased cocaine self-administration without decreasing food-reinforced responding, suggesting that these effects were specific for cocaine.",
+     "id": "F11",
+     "second_hand": ""
+    },
+    {
+     "passage": 2,
+     "where": "Summary",
+     "quote": "Since this attenuation of self-administration was reversed by increasing the unit dose of cocaine, it is likely that these drugs were decreasing cocaine reinforcement.",
+     "text": "In rats, because this attenuation of self-administration was reversed by increasing the unit dose of cocaine, it is likely that these drugs were decreasing cocaine reinforcement.",
+     "id": "F12",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 4,
+     "where": "Summary",
+     "quote": "The mechanisms through which adrenocorticosteroids alter cocaine reinforcement remain to be determined, but there is increasing evidence that the mesocorticolimbic dopaminergic system is involved.",
+     "text": "The mechanisms through which adrenocorticosteroids alter cocaine reinforcement remain to be determined.",
+     "id": "L3",
+     "second_hand": ""
+    }
+   ],
+   "tag": "F"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "exact symptom profile and dose‑response details",
  "wanted": [
   {
    "doi": "10.1097/ftd.0000000000000465",
@@ -238,14 +568,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-28",
-   "lane": 19,
-   "status": "none",
-   "why": "the second reader did not accept the answer",
-   "short": "",
-   "complete": false
-  },
   {
    "on": "2026-11-28",
    "lane": 19,
@@ -285,6 +607,14 @@
    "why": "no draft passed: not accepted at try 1: a second reader did not accept short (includes claim of 'unpredictable effects' not stated in the passages). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-11",
+   "lane": 20,
+   "status": "none",
+   "why": "no draft passed: the form was wrong: no JSON",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -294,87 +624,338 @@
    "kind": "other",
    "at": "10.1186/s13011-020-00260-y",
    "kept": 2,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "The study could not analyze how gender or age might influence the co‑use of benzodiazepines and cocaine.",
-     "quote": "Second, information on gender and age was only regularly available for the year 2016.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "High concentrations of illicit stimulants and cutting agents cause false positives on fentanyl test strips",
    "read": "full",
    "kind": "other",
    "at": "10.1186/s12954-021-00478-4",
-   "kept": 0,
+   "kept": 1,
    "thrown": []
-  },
-  {
-   "title": "Benzodiazepines reported in NFLIS-Drug, 2015 to 2018",
-   "read": "full",
-   "kind": "other",
-   "at": "10.1016/j.fsisyn.2021.100138",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
-  },
-  {
-   "title": "Mercy killing of a 72-year-old woman through heroin intoxication",
-   "read": "full",
-   "kind": "case",
-   "at": "10.1111/1556-4029.15637",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
   },
   {
    "title": "Alprazolam",
    "read": "page",
    "kind": "official",
-   "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ffcdbab-17e4-4395-8155-5b6ad00be6c2",
+   "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7538d0d0-346e-4c3e-8f7a-c1cac8ec8ed3",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
   },
   {
    "title": "Cocaine",
    "read": "page",
    "kind": "official",
    "at": "https://adf.org.au/drug-facts/cocaine/",
-   "kept": 1,
-   "thrown": []
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "Effects of cocaine can vary based on individual factors.",
+     "quote": "Cocaine can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength ",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The page does not provide specific information on Xanax and cocaine combination.",
+     "quote": "Mixing includes using more than one drug (including alcohol or medications) at the same time, or one after another.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Numbrino (cocaine hydrochloride)",
    "read": "page",
    "kind": "official",
    "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d724b5b4-6654-4bf5-9eed-e2c7943084ed",
-   "kept": 0,
+   "kept": 3,
    "thrown": []
+  },
+  {
+   "title": "Acute Intoxications and Fatalities From Illicit Fentanyl and Analogues: An Update",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.1097/ftd.0000000000000465",
+   "kept": 1,
+   "thrown": []
+  },
+  {
+   "title": "A neuroendocrine role in cocaine reinforcement",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.1016/s0306-4530(97)00027-9",
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "a research paper studying rats",
+     "quote": "Cocaine also alters benzodiazepine receptor binding in discrete regions of the rat brain.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   }
  ],
  "plan": {
   "short": [
-   "F3",
-   "F2"
+   "F8",
+   "F4"
   ],
   "direct": "",
-  "but": [],
+  "but": [
+   "L2"
+  ],
   "how": [
    [
-    "F3"
+    "F8"
    ],
    [
-    "DA",
-    "F1",
-    "F2"
+    "F4"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "exact symptom profile and dose‑response details"
  },
- "soft": "the writer's reply was not in the form asked for",
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.8348,
+   "but": 0.9525,
+   "how1": 0.9701,
+   "how2": 0.8719
+  },
+  "scores_quotes_alone": {
+   "short": 0.6514,
+   "but": 0.6538,
+   "how1": 0.719,
+   "how2": 0.8343
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Mixing Xanax and cocaine can have unpredictable effects and increase harm. Concurrent use may result in excessive stimulation.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "adf_cocaine",
+       "where": "Overdose / Mixing cocaine with other drugs",
+       "quote": "Mixing cocaine with other drugs can have unpredictable effects and increase the risk of harm.",
+       "sha": "2637628719b23ddd"
+      },
+      {
+       "label": "F8",
+       "ref": "label_cocaine-hydrochloride",
+       "where": "Drug interactions",
+       "quote": "Concurrent use of other central nervous system stimulants with cocaine may result in excessive stimulation, leading to nervousness, irritability, or possibly convulsions, or cardiac arrhythmias.",
+       "sha": "2206ecb822e26eb0"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Second clause about excessive stimulation is not supported for Xanax, which is not a CNS stimulant"
+    },
+    {
+     "part": "but",
+     "text": "Individual response to cocaine varies widely, and toxic symptoms may occur at low doses.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "label_cocaine-hydrochloride",
+       "where": "Overdosage",
+       "quote": "Individual patient response to cocaine varies widely. Toxic symptoms may occur idiosyncratically at low doses.",
+       "sha": "808faa35879ae24c"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (Sentence 1 addresses the asked question but includes an unsupported claim about excessive stimulation with Xanax. Sentence 2 provides a general limit about cocaine response, not specifically about the Xanax‑cocaine combination, so it does n)"
+    },
+    {
+     "part": "how1",
+     "text": "Concurrent use of other central nervous system stimulants with cocaine may result in nervousness or convulsions.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "label_cocaine-hydrochloride",
+       "where": "Drug interactions",
+       "quote": "Concurrent use of other central nervous system stimulants with cocaine may result in excessive stimulation, leading to nervousness, irritability, or possibly convulsions, or cardiac arrhythmias.",
+       "sha": "2206ecb822e26eb0"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Mixing cocaine with other drugs can increase the risk of harm.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "adf_cocaine",
+       "where": "Overdose / Mixing cocaine with other drugs",
+       "quote": "Mixing cocaine with other drugs can have unpredictable effects and increase the risk of harm.",
+       "sha": "2637628719b23ddd"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Mixing Xanax and cocaine can have unpredictable effects and increase the risk of harm. Concurrent use may result in excessive stimulation.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "adf_cocaine",
+       "where": "Overdose / Mixing cocaine with other drugs",
+       "quote": "Mixing cocaine with other drugs can have unpredictable effects and increase the risk of harm.",
+       "sha": "2637628719b23ddd"
+      },
+      {
+       "label": "F8",
+       "ref": "label_cocaine-hydrochloride",
+       "where": "Drug interactions",
+       "quote": "Concurrent use of other central nervous system stimulants with cocaine may result in excessive stimulation, leading to nervousness, irritability, or possibly convulsions, or cardiac arrhythmias.",
+       "sha": "2206ecb822e26eb0"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Passages do not mention Xanax; the excessive stimulation statement refers to other CNS stimulants, not benzodiazepines."
+    },
+    {
+     "part": "but",
+     "text": "Individual patient response to cocaine varies widely, and toxic symptoms may occur at low doses.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "label_cocaine-hydrochloride",
+       "where": "Overdosage",
+       "quote": "Individual patient response to cocaine varies widely. Toxic symptoms may occur idiosyncratically at low doses.",
+       "sha": "808faa35879ae24c"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer"
+    },
+    {
+     "part": "how1",
+     "text": "Concurrent use of other central nervous system stimulants with cocaine may result in excessive stimulation.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "label_cocaine-hydrochloride",
+       "where": "Drug interactions",
+       "quote": "Concurrent use of other central nervous system stimulants with cocaine may result in excessive stimulation, leading to nervousness, irritability, or possibly convulsions, or cardiac arrhythmias.",
+       "sha": "2206ecb822e26eb0"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Mixing cocaine with other drugs can have unpredictable effects and increase the risk of harm. Concurrent use with other central nervous system stimulants may result in excessive stimulation.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "adf_cocaine",
+       "where": "Overdose / Mixing cocaine with other drugs",
+       "quote": "Mixing cocaine with other drugs can have unpredictable effects and increase the risk of harm.",
+       "sha": "2637628719b23ddd"
+      },
+      {
+       "label": "F8",
+       "ref": "label_cocaine-hydrochloride",
+       "where": "Drug interactions",
+       "quote": "Concurrent use of other central nervous system stimulants with cocaine may result in excessive stimulation, leading to nervousness, irritability, or possibly convulsions, or cardiac arrhythmias.",
+       "sha": "2206ecb822e26eb0"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it does not answer the question itself (Sentence 1 discusses mixing cocaine with other drugs in general and with CNS stimulants, but it does not specifically address Xanax, so it does not answer the question about Xanax and cocaine. Sentence 2 talks about individual variability i)"
+    },
+    {
+     "part": "but",
+     "text": "Individual patient response to cocaine varies widely, and toxic symptoms may occur at low doses.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "label_cocaine-hydrochloride",
+       "where": "Overdosage",
+       "quote": "Individual patient response to cocaine varies widely. Toxic symptoms may occur idiosyncratically at low doses.",
+       "sha": "808faa35879ae24c"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (Sentence 1 discusses mixing cocaine with other drugs in general and with CNS stimulants, but it does not specifically address Xanax, so it does not answer the question about Xanax and cocaine. Sentence 2 talks about individual variability i)"
+    },
+    {
+     "part": "how1",
+     "text": "Concurrent use of other central nervous system stimulants with cocaine may result in excessive stimulation.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "label_cocaine-hydrochloride",
+       "where": "Drug interactions",
+       "quote": "Concurrent use of other central nervous system stimulants with cocaine may result in excessive stimulation, leading to nervousness, irritability, or possibly convulsions, or cardiac arrhythmias.",
+       "sha": "2206ecb822e26eb0"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Mixing cocaine with other drugs can have unpredictable effects and increase the risk of harm.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "adf_cocaine",
+       "where": "Overdose / Mixing cocaine with other drugs",
+       "quote": "Mixing cocaine with other drugs can have unpredictable effects and increase the risk of harm.",
+       "sha": "2637628719b23ddd"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "try": 2,
+   "part": "how2",
+   "text": "Mixing cocaine with other drugs can have unpredictable effects and increase the risk of harm.",
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "adf_cocaine",
+     "where": "Overdose / Mixing cocaine with other drugs",
+     "quote": "Mixing cocaine with other drugs can have unpredictable effects and increase the risk of harm.",
+     "sha": "2637628719b23ddd"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 10 words of the short answer (“can have unpredictable effects and increase the risk of”): each line of How adds somet"
+  }
+ ],
  "place": {
   "home": "interactions",
   "also": [

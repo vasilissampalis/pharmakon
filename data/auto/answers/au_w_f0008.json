@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_f0008",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_f0008",
  "question": "What is tramadol like, and what are its risks?",
@@ -17,40 +17,41 @@
   "prescription-opioids"
  ],
  "made": {
-  "on": "2026-12-04",
+  "on": "2026-12-12",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "groq:openai/gpt-oss-120b",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "reader": "groq:openai/gpt-oss-20b",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "@cf/openai/gpt-oss-120b",
+   "planner": "@cf/openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "47417983242",
-  "read_seconds": 100,
+  "run": "48970022683",
+  "read_by": {
+   "gemini-3.5-flash-lite": 2,
+   "gpt-oss-20b": 1,
+   "gemini-3.1-flash-lite": 1
+  },
+  "read_seconds": 31,
   "from": {
-   "papers": 2,
+   "papers": 1,
    "summaries": 0,
-   "official": 0
+   "official": 2
   },
-  "neurons": 0.0,
-  "seconds": 386
+  "neurons": 916.2,
+  "seconds": 105
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 2: a second reader did not accept but (it is about something else than the short answer). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "about dying: written, but it does not meet the stricter bar for such an answer (no further reader read it; a reader found that its lead can be read as saying a danger is small or absent): no answer yet",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
-  "time": "2 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 6 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "rules": "broken at try 3: short: a word a 14-year-old would not know (“reuptake”): say it in everyday words, or explain it in brackets right after it; how1: a word a 14-year-old would not know (“reuptake”): say it in everyday words, or explain it in brackets right after it; how1: it repeats 20 words of the short answer (“works by binding to mu receptors docking points on”): each line of How adds something the short answer does not already say; how2: words that are not person-first (“misuse”)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.54, but 0.98, how1 0.38, how2 0.94, how3 0.97, how4 0.48",
-  "check": "not accepted at try 2: a second reader did not accept but (it is about something else than the short answer). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
+  "read": "10 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 7 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "rules": "2 How-do-we-know line(s) left out for a rule (how1: a word a 14-year-old would not know (“reuptake”): say it in everyday words, or explain it in brackets right after it; how2: it repeats 8 words of the short answer (“long-term use can lead to tolerance and addiction”): each line of How adds something the short answer does not already say)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.11, but 0.99, how3 0.88",
+  "check": "every sentence kept was accepted by the second reader (@cf/openai/gpt-oss-120b); it also found that the short answer answers the question and that the But is about that answer",
+  "checked": "set beside the checked claims of the same page: nothing against them",
+  "stakes": "about dying: the stricter bar for such an answer: NOT met: no further reader read it; a reader found that its lead can be read as saying a danger is small or absent"
  },
  "sources": [
   {
@@ -119,10 +120,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-04",
+     "verified_on": "2026-12-12",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-04"
+      "checked_on": "2026-12-12"
      }
     },
     "volume": "11",
@@ -144,7 +145,7 @@
      "passage": 28,
      "where": "6. Atypical Opioids",
      "quote": "Tramadol is considered a mixed-mechanism opioid drug, as it is a centrally acting analgesic that exerts its effects via binding mu receptors and blocking the reuptake of monoamines (serotonin and norepinephrine).",
-     "text": "Tramadol is a centrally acting analgesic with a mixed mechanism that exerts its effects by binding mu receptors and blocking the reuptake of serotonin and norepinephrine.",
+     "text": "Tramadol is a mixed-mechanism opioid drug and centrally acting analgesic that exerts its effects by binding mu receptors and blocking the reuptake of serotonin and norepinephrine.",
      "id": "F1",
      "second_hand": ""
     },
@@ -152,15 +153,15 @@
      "passage": 30,
      "where": "6. Atypical Opioids",
      "quote": "As tramadol has a milder action on opioid receptors as opposed to typical opioid drugs, the side effects of tramadol administration are also less significant than those of classic opioids. This means that with tramadol administration, there is a less significant risk of respiratory depression and constipation, as well as a lower risk of tolerance and dependence on the drug.",
-     "text": "Tramadol has a milder action on opioid receptors, resulting in less significant side effects such as lower risks of respiratory depression, constipation, tolerance, and dependence compared to classic opioids.",
+     "text": "Tramadol has a milder action on opioid receptors than typical opioid drugs, resulting in a less significant risk of respiratory depression and constipation, as well as a lower risk of tolerance and dependence.",
      "id": "F2",
      "second_hand": ""
     },
     {
      "passage": 31,
      "where": "6. Atypical Opioids",
-     "quote": "Due to its monoaminergic effects, tramadol is also capable of anxiolytic, antidepressant, and anti-shivering activities that can potentially improve pain management outcomes.",
-     "text": "Tramadol is capable of anxiolytic, antidepressant, and anti-shivering activities due to its monoaminergic effects.",
+     "quote": "Tramadol typically provides a stronger and frequently safer alternative to treating pain with high doses of NSAIDs or low doses of stronger opioid medications.",
+     "text": "Tramadol typically provides a stronger and frequently safer alternative to treating pain with high doses of NSAIDs or low doses of stronger opioid medications.",
      "id": "F3",
      "second_hand": ""
     }
@@ -169,114 +170,250 @@
    "tag": "A"
   },
   {
-   "read": "full",
+   "read": "page",
    "ref": {
-    "id": "reines_2020",
-    "type": "article-journal",
-    "title": "Misuse of tramadol in the United States: An analysis of the national survey of drug use and health 2002-2017",
+    "id": "nhs_side-effects-of-tramadol",
+    "type": "webpage",
+    "title": "Side effects of tramadol",
     "author": [
      {
-      "family": "Reines",
-      "given": "Scott A"
-     },
-     {
-      "family": "Goldmann",
-      "given": "Bonnie"
-     },
-     {
-      "family": "Harnett",
-      "given": "Mark"
-     },
-     {
-      "family": "Lu",
-      "given": "Lucy"
+      "literal": "NHS"
      }
     ],
-    "container-title": "Substance Abuse: Research and Treatment",
     "issued": {
      "date-parts": [
       [
-       2020
+       2026,
+       3,
+       23
       ]
      ]
     },
-    "DOI": "10.1177/1178221820930006",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-04",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-12-04"
-     }
+    "URL": "https://www.nhs.uk/medicines/tramadol/side-effects-of-tramadol/",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       12
+      ]
+     ]
     },
-    "volume": "14",
-    "number": "1178221820930006",
-    "PMCID": "PMC7271275"
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-12"
+    }
    },
-   "doi": "10.1177/1178221820930006",
-   "pmcid": "PMC7271275",
-   "title": "Misuse of Tramadol in the United States: An Analysis of the National Survey of Drug Use and Health 2002-2017",
-   "year": 2020,
-   "journal": "Substance abuse : research and treatment",
-   "kind": "review",
+   "title": "Side effects of tramadol",
+   "year": 2026,
+   "kind": "official",
    "people": true,
-   "near": 0.793,
-   "money": [
-    "This study was funded by Avenue Therapeutics. Special thanks to CERobs Consulting LLC, Chapel Hill, NC, for performing the data analysis and review.",
-    "Declaration of Conflicting Interests:The author(s) declared no potential conflicts of interest with respect to the research, authorship, and/or publication of this article.",
-    "Funding:The author(s) disclosed receipt of the following financial support for the research, authorship, and/or publication of this article: Avenue Therapeutics, Inc., funded this study in full."
-   ],
-   "design": {
-    "passage": 2,
-    "where": "Abstract",
-    "quote": "A cross-sectional surveillance study design was used to examine lifetime and past year misuse of oral tramadol and comparators of interest among NSHUH respondents aged 12 years or older.",
-    "text": "A cross-sectional surveillance study of NSDUH respondents aged 12 years or older to analyze rates of oral tramadol misuse."
-   },
+   "near": 0.8,
+   "name": "NHS",
+   "short": "the NHS",
+   "tier": 1,
+   "address": "https://www.nhs.uk/medicines/tramadol/side-effects-of-tramadol/",
+   "money": [],
+   "label": false,
+   "design": null,
    "findings": [
     {
-     "passage": 31,
-     "where": "Discussion",
-     "quote": "In randomized trials and other studies, the abuse potential for oral tramadol is low in comparison to more potent opioids such as morphine, oxycodone, and hydrocodone",
-     "text": "In randomized trials and other studies, the abuse potential for oral tramadol is low in comparison to more potent opioids such as morphine, oxycodone, and hydrocodone.",
-     "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 25,
-     "where": "Results › Oral tramadol versus alprazolam › 2012 to 2014 (Any lifetime misuse)",
-     "quote": "Data from 2002 to 2014 indicate that any lifetime misuse of oral tramadol increased from approximately 0.4% to 1.5% from 2002 through 2014.",
-     "text": "Data from 2002 to 2014 indicate that any lifetime misuse of oral tramadol increased from approximately 0.4% to 1.5% from 2002 through 2014.",
+     "passage": 2,
+     "where": "Common side effects of tramadol",
+     "quote": "These common side effects of tramadol happen to more than 1 in 100 people. There are things you can do to help cope with them. Headaches Try to rest and drink plenty of fluids.",
+     "text": "Common side effects of tramadol, such as headaches, occur in more than 1 in 100 people.",
      "id": "F5",
      "second_hand": ""
     },
     {
-     "passage": 29,
-     "where": "Discussion",
-     "quote": "Furthermore, “any lifetime misuse” of tramadol (1.5% or less) between 2002 and 2014 was much lower than other commonly prescribed Schedule II opioids (6-9% for hydrocodone and 4% to 6% for oxycodone).",
-     "text": "Furthermore, any lifetime misuse of tramadol (1.5% or less) between 2002 and 2014 was much lower than other commonly prescribed Schedule II opioids (6-9% for hydrocodone and 4% to 6% for oxycodone).",
+     "passage": 9,
+     "where": "Long-term side effects",
+     "quote": "If you need to take it for a long time your body can become used to it (tolerance). That means you need higher doses to control your pain over time.",
+     "text": "Long-term use of tramadol can lead to tolerance, where higher doses are required to control pain.",
      "id": "F6",
      "second_hand": ""
-    }
-   ],
-   "limits": [
+    },
     {
-     "passage": 23,
-     "where": "Results › Data on misuse via injection",
-     "quote": "The NSDUH data included too few reports of tramadol use by injection to allow for reliable estimates or statistical comparisons with other drugs.",
-     "text": "The NSDUH data included too few reports of tramadol use by injection to allow for reliable estimates or statistical comparisons with other drugs.",
-     "id": "L1",
+     "passage": 9,
+     "where": "Long-term side effects",
+     "quote": "It's possible to become addicted to tramadol. For this reason, your dose will be reviewed to make sure you're only having the amount you need to control your pain.",
+     "text": "It is possible for people who use tramadol to become addicted to the medication.",
+     "id": "F7",
      "second_hand": ""
     }
    ],
-   "tag": "B"
+   "limits": [],
+   "tag": "C"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "frank_tramadol",
+    "type": "webpage",
+    "title": "Tramadol",
+    "author": [
+     {
+      "literal": "FRANK"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      []
+     ]
+    },
+    "URL": "https://www.talktofrank.com/drug/tramadol",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       12
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-12"
+    }
+   },
+   "title": "Tramadol",
+   "year": null,
+   "kind": "official",
+   "people": true,
+   "near": 0.794,
+   "name": "FRANK",
+   "short": "FRANK",
+   "tier": 1,
+   "address": "https://www.talktofrank.com/drug/tramadol",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 4,
+     "where": "Mixing tramadol with other drugs / How does it make you feel?",
+     "quote": "Although tramadol is not as strong as heroin, it shares many of the same effects and both are addictive.",
+     "text": "Although tramadol is not as strong as heroin, it shares many of the same effects and both are addictive.",
+     "id": "F8",
+     "second_hand": ""
+    },
+    {
+     "passage": 7,
+     "where": "Mixing tramadol with other drugs / Physical health risks",
+     "quote": "Although tramadol isn’t as strong as some of the other opioid drugs (such as heroin), it can still cause some of the same problems and, like other opoid drugs, overdosing can kill.",
+     "text": "Although tramadol is not as strong as some other opioid drugs, it can still cause some of the same problems and overdosing can kill.",
+     "id": "F9",
+     "second_hand": ""
+    },
+    {
+     "passage": 11,
+     "where": "Mixing tramadol with other drugs / Can you get addicted?",
+     "quote": "Over time, tramadol can produce cravings and a psychological desire to keep on using.",
+     "text": "Over time, tramadol can produce cravings and a psychological desire to keep on using.",
+     "id": "F10",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "D"
   }
  ],
- "parts": [],
+ "parts": [
+  {
+   "part": "short",
+   "text": "Tramadol is a pain reliever that can be addictive and have side effects like headaches. Long-term use can lead to tolerance and addiction.",
+   "uses": [
+    "F1",
+    "F5",
+    "F6",
+    "F7"
+   ],
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "edinoff_2021",
+     "where": "6. Atypical Opioids",
+     "quote": "Tramadol is considered a mixed-mechanism opioid drug, as it is a centrally acting analgesic that exerts its effects via binding mu receptors and blocking the reuptake of monoamines (serotonin and norepinephrine).",
+     "sha": "689e9372fcec2fad"
+    },
+    {
+     "label": "F5",
+     "ref": "nhs_side-effects-of-tramadol",
+     "where": "Common side effects of tramadol",
+     "quote": "These common side effects of tramadol happen to more than 1 in 100 people. There are things you can do to help cope with them. Headaches Try to rest and drink plenty of fluids.",
+     "sha": "5dbed563d9e08d15"
+    },
+    {
+     "label": "F6",
+     "ref": "nhs_side-effects-of-tramadol",
+     "where": "Long-term side effects",
+     "quote": "If you need to take it for a long time your body can become used to it (tolerance). That means you need higher doses to control your pain over time.",
+     "sha": "195390a1842fc99d"
+    },
+    {
+     "label": "F7",
+     "ref": "nhs_side-effects-of-tramadol",
+     "where": "Long-term side effects",
+     "quote": "It's possible to become addicted to tramadol. For this reason, your dose will be reviewed to make sure you're only having the amount you need to control your pain.",
+     "sha": "195390a1842fc99d"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "Its risk of tolerance and dependence is lower than typical opioid drugs.",
+   "uses": [
+    "F2"
+   ],
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "edinoff_2021",
+     "where": "6. Atypical Opioids",
+     "quote": "As tramadol has a milder action on opioid receptors as opposed to typical opioid drugs, the side effects of tramadol administration are also less significant than those of classic opioids. This means that with tramadol administration, there is a less significant risk of respiratory depression and constipation, as well as a lower risk of tolerance and dependence on the drug.",
+     "sha": "1961195fce122652"
+    }
+   ]
+  },
+  {
+   "part": "how3",
+   "text": "Tramadol shares effects with heroin, can cause problems, and overdosing can kill, producing cravings and a psychological desire to keep using.",
+   "uses": [
+    "F8",
+    "F9",
+    "F10"
+   ],
+   "rests_on": [
+    {
+     "label": "F8",
+     "ref": "frank_tramadol",
+     "where": "Mixing tramadol with other drugs / How does it make you feel?",
+     "quote": "Although tramadol is not as strong as heroin, it shares many of the same effects and both are addictive.",
+     "sha": "ee19753961eae29e"
+    },
+    {
+     "label": "F9",
+     "ref": "frank_tramadol",
+     "where": "Mixing tramadol with other drugs / Physical health risks",
+     "quote": "Although tramadol isn’t as strong as some of the other opioid drugs (such as heroin), it can still cause some of the same problems and, like other opoid drugs, overdosing can kill.",
+     "sha": "37ed1e83f023f038"
+    },
+    {
+     "label": "F10",
+     "ref": "frank_tramadol",
+     "where": "Mixing tramadol with other drugs / Can you get addicted?",
+     "quote": "Over time, tramadol can produce cravings and a psychological desire to keep on using.",
+     "sha": "3383a429c36aac80"
+    }
+   ],
+   "quote": "Although tramadol is not as strong as heroin, it shares many of the same effects",
+   "quote_ref": "frank_tramadol"
+  }
+ ],
  "complete": false,
- "missing": "",
+ "missing": "a paper that stands nearer the question could not be read",
  "wanted": [
   {
    "doi": "10.1016/j.amjmed.2018.04.025",
@@ -341,6 +478,14 @@
    "why": "about dying: written, but it does not meet the stricter bar for such an answer (no further reader read it): no answer yet",
    "short": "Tramadol is a painkiller that is addictive and can make people feel awake, sick, dizzy, tired or confused. It can cause serotonin syndrome and seizures, and overdosing can kill.",
    "complete": false
+  },
+  {
+   "on": "2026-12-04",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept but (it is about something else than the short answer). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -353,7 +498,7 @@
    "thrown": [
     {
      "kind": "text",
-     "text": "a research paper reviewing opioid pharmacology and clinical considerations",
+     "text": "a review of pharmacological and clinical considerations of full opioid agonists and tramadol",
      "quote": "Full Opioid Agonists and Tramadol: Pharmacological and Clinical Considerations (2021), Anesthesiology and pain medicine.",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
@@ -364,63 +509,61 @@
    "read": "full",
    "kind": "review",
    "at": "10.1177/1178221820930006",
-   "kept": 3,
-   "thrown": []
+   "kept": 1,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "In one survey, people who use oral tramadol had a lifetime misuse rate of 1.5% or less, far below the 6‑9% for hydrocodone and 4‑6% for oxycodone.",
+     "quote": "‘any lifetime misuse’ of tramadol (1.5% or less) between 2002 and 2014 was much lower than other commonly prescribed Schedule II opioids (6-9% for hydrocodone and 4% to 6% for oxycodone).",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "finding",
+     "text": "In one survey, reports of tramadol misuse by injection were virtually non‑existent, with only 7 cases over 16 years.",
+     "quote": "The NSDUH data included too few reports of tramadol use by injection to allow for reliable estimates or statistical comparisons with other drugs.",
+     "why": "a number of the sentence is not in its quote"
+    },
+    {
+     "kind": "finding",
+     "text": "In one survey, people who use oral tramadol had a much lower misuse rate than people who use alprazolam.",
+     "quote": "Reports of oral tramadol misuse are also much less than alprazolam, another Schedule IV drug.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The comparison with morphine may be unreliable because morphine is not widely prescribed as an oral opioid.",
+     "quote": "The misuse data on morphine is comparable those of other Schedule II opioids when adjusted for availability.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Side effects of tramadol",
    "read": "page",
    "kind": "official",
    "at": "https://www.nhs.uk/medicines/tramadol/side-effects-of-tramadol/",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The provided information does not include a complete list of all possible side effects.",
+     "quote": "These are not all the side effects of tramadol. For a full list, see the leaflet inside your medicine packet.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Tramadol",
    "read": "page",
    "kind": "official",
    "at": "https://www.talktofrank.com/drug/tramadol",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
-  },
-  {
-   "title": "Tramadol Hydrochloride",
-   "read": "page",
-   "kind": "official",
-   "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9f0e33bd-65f8-446a-886f-e7e16a142ce5",
-   "kept": 0,
+   "kept": 3,
    "thrown": [
     {
-     "kind": "finding",
-     "text": "As an opioid, tramadol hydrochloride tablets exposes users to the risks of addiction, abuse, and misuse.",
-     "quote": "",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "finding",
-     "text": "The risk of opioid-related overdose or overdose-related death is increased with higher opioid doses, and this risk persists over the course of therapy.",
-     "quote": "",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "finding",
-     "text": "Seizures have been reported in patients receiving tramadol hydrochloride tablets within the recommended dosage range.",
-     "quote": "",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "finding",
-     "text": "Tramadol hydrochloride tablets may impair the mental or physical abilities needed to perform potentially hazardous activities such as driving a car or operating machinery.",
-     "quote": "",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
      "kind": "limit",
-     "text": "The risk of addiction in any individual is unknown.",
-     "quote": "",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+     "text": "",
+     "quote": "If you’re not sure where the tablets have come from, there’s no way of knowing what’s inside them. Even testing kits may not find everything.",
+     "why": "no sentence"
     }
    ]
   }
@@ -428,12 +571,13 @@
  "plan": {
   "short": [
    "F1",
-   "F2",
-   "F4"
+   "F5",
+   "F6",
+   "F7"
   ],
   "direct": "",
   "but": [
-   "L1"
+   "F2"
   ],
   "how": [
    [
@@ -442,344 +586,138 @@
     "F3"
    ],
    [
-    "DB",
-    "F4",
     "F5",
-    "F6"
+    "F6",
+    "F7"
+   ],
+   [
+    "F8",
+    "F9",
+    "F10"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "exact incidence rates of serious adverse events"
  },
- "tries": [
+ "dropped": [
   {
    "try": 1,
-   "why": "a rule was broken: written again",
-   "parts": [
+   "part": "how1",
+   "text": "Tramadol binds mu receptors and blocks the reuptake of serotonin and norepinephrine, providing a stronger alternative to NSAIDs or low doses of stronger opioids.",
+   "rests_on": [
     {
-     "part": "short",
-     "text": "Tramadol is a medicine that works by binding to mu receptors [docking points on brain cells] and blocking the reuptake of serotonin and norepinephrine. It has a lower risk of breathing problems, constipation, and dependence than classic opioids.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "edinoff_2021",
-       "where": "6. Atypical Opioids",
-       "quote": "Tramadol is considered a mixed-mechanism opioid drug, as it is a centrally acting analgesic that exerts its effects via binding mu receptors and blocking the reuptake of monoamines (serotonin and norepinephrine).",
-       "sha": "689e9372fcec2fad"
-      },
-      {
-       "label": "F2",
-       "ref": "edinoff_2021",
-       "where": "6. Atypical Opioids",
-       "quote": "As tramadol has a milder action on opioid receptors as opposed to typical opioid drugs, the side effects of tramadol administration are also less significant than those of classic opioids. This means that with tramadol administration, there is a less significant risk of respiratory depression and constipation, as well as a lower risk of tolerance and dependence on the drug.",
-       "sha": "1961195fce122652"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: a word a 14-year-old would not know (“reuptake”): say it in everyday words, or explain it in brackets right after it"
+     "label": "F1",
+     "ref": "edinoff_2021",
+     "where": "6. Atypical Opioids",
+     "quote": "Tramadol is considered a mixed-mechanism opioid drug, as it is a centrally acting analgesic that exerts its effects via binding mu receptors and blocking the reuptake of monoamines (serotonin and norepinephrine).",
+     "sha": "689e9372fcec2fad"
     },
     {
-     "part": "but",
-     "text": "There were too few reports of people who use tramadol by injection to allow for reliable comparisons with other drugs.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "reines_2020",
-       "where": "Results › Data on misuse via injection",
-       "quote": "The NSDUH data included too few reports of tramadol use by injection to allow for reliable estimates or statistical comparisons with other drugs.",
-       "sha": "72d09530f73e7539"
-      }
-     ],
-     "ok": true
+     "label": "F2",
+     "ref": "edinoff_2021",
+     "where": "6. Atypical Opioids",
+     "quote": "As tramadol has a milder action on opioid receptors as opposed to typical opioid drugs, the side effects of tramadol administration are also less significant than those of classic opioids. This means that with tramadol administration, there is a less significant risk of respiratory depression and constipation, as well as a lower risk of tolerance and dependence on the drug.",
+     "sha": "1961195fce122652"
     },
     {
-     "part": "how1",
-     "text": "Tramadol works by binding to mu receptors [docking points on brain cells] and blocking the reuptake of serotonin and norepinephrine. It can also act as an antidepressant or reduce shivering.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "edinoff_2021",
-       "where": "6. Atypical Opioids",
-       "quote": "Tramadol is considered a mixed-mechanism opioid drug, as it is a centrally acting analgesic that exerts its effects via binding mu receptors and blocking the reuptake of monoamines (serotonin and norepinephrine).",
-       "sha": "689e9372fcec2fad"
-      },
-      {
-       "label": "F3",
-       "ref": "edinoff_2021",
-       "where": "6. Atypical Opioids",
-       "quote": "Due to its monoaminergic effects, tramadol is also capable of anxiolytic, antidepressant, and anti-shivering activities that can potentially improve pain management outcomes.",
-       "sha": "ad79c2996dac88bd"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: a word a 14-year-old would not know (“reuptake”): say it in everyday words, or explain it in brackets right after it; it repeats 20 words of the short answer (“works by binding to mu receptors docking points on”): each line of How adds something the short answer does not already say"
-    },
-    {
-     "part": "how2",
-     "text": "In a study of people aged 12 or older, the potential for misuse is low compared to morphine or oxycodone. Lifetime misuse of oral tramadol rose from 0.4% to 1.5% between 2002 and 2014.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "reines_2020",
-       "where": "Abstract",
-       "quote": "A cross-sectional surveillance study design was used to examine lifetime and past year misuse of oral tramadol and comparators of interest among NSHUH respondents aged 12 years or older.",
-       "sha": "964d8b36dd59d693"
-      },
-      {
-       "label": "F4",
-       "ref": "reines_2020",
-       "where": "Discussion",
-       "quote": "In randomized trials and other studies, the abuse potential for oral tramadol is low in comparison to more potent opioids such as morphine, oxycodone, and hydrocodone",
-       "sha": "bafa10641bba459e"
-      },
-      {
-       "label": "F5",
-       "ref": "reines_2020",
-       "where": "Results › Oral tramadol versus alprazolam › 2012 to 2014 (Any lifetime misuse)",
-       "quote": "Data from 2002 to 2014 indicate that any lifetime misuse of oral tramadol increased from approximately 0.4% to 1.5% from 2002 through 2014.",
-       "sha": "5fb2d20e4da3ab4e"
-      },
-      {
-       "label": "F6",
-       "ref": "reines_2020",
-       "where": "Discussion",
-       "quote": "Furthermore, “any lifetime misuse” of tramadol (1.5% or less) between 2002 and 2014 was much lower than other commonly prescribed Schedule II opioids (6-9% for hydrocodone and 4% to 6% for oxycodone).",
-       "sha": "bf941b5b0c3e1dc6"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“misuse”)"
+     "label": "F3",
+     "ref": "edinoff_2021",
+     "where": "6. Atypical Opioids",
+     "quote": "Tramadol typically provides a stronger and frequently safer alternative to treating pain with high doses of NSAIDs or low doses of stronger opioid medications.",
+     "sha": "ad79c2996dac88bd"
     }
-   ]
+   ],
+   "by": "a rule",
+   "said": "a rule: a word a 14-year-old would not know (“reuptake”): say it in everyday words, or explain it in brackets right after it"
+  },
+  {
+   "try": 1,
+   "part": "how2",
+   "text": "Common side effects occur in more than 1 in 100 people, and long-term use can lead to tolerance and addiction.",
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "nhs_side-effects-of-tramadol",
+     "where": "Common side effects of tramadol",
+     "quote": "These common side effects of tramadol happen to more than 1 in 100 people. There are things you can do to help cope with them. Headaches Try to rest and drink plenty of fluids.",
+     "sha": "5dbed563d9e08d15"
+    },
+    {
+     "label": "F6",
+     "ref": "nhs_side-effects-of-tramadol",
+     "where": "Long-term side effects",
+     "quote": "If you need to take it for a long time your body can become used to it (tolerance). That means you need higher doses to control your pain over time.",
+     "sha": "195390a1842fc99d"
+    },
+    {
+     "label": "F7",
+     "ref": "nhs_side-effects-of-tramadol",
+     "where": "Long-term side effects",
+     "quote": "It's possible to become addicted to tramadol. For this reason, your dose will be reviewed to make sure you're only having the amount you need to control your pain.",
+     "sha": "195390a1842fc99d"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 8 words of the short answer (“long-term use can lead to tolerance and addiction”): each line of How adds something the short answer does not already say"
   },
   {
    "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
+   "part": "how1",
+   "text": "Tramadol binds mu receptors and blocks serotonin and norepinephrine reuptake, providing a stronger alternative to NSAIDs or low-dose opioids.",
+   "rests_on": [
     {
-     "part": "short",
-     "text": "Tramadol is a medicine that relieves pain by binding to mu [opioid] receptors and blocking the recycling of serotonin and norepinephrine [brain chemicals]. It has a lower risk of breathing problems, constipation, and dependence than classic opioids.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "edinoff_2021",
-       "where": "6. Atypical Opioids",
-       "quote": "Tramadol is considered a mixed-mechanism opioid drug, as it is a centrally acting analgesic that exerts its effects via binding mu receptors and blocking the reuptake of monoamines (serotonin and norepinephrine).",
-       "sha": "689e9372fcec2fad"
-      },
-      {
-       "label": "F2",
-       "ref": "edinoff_2021",
-       "where": "6. Atypical Opioids",
-       "quote": "As tramadol has a milder action on opioid receptors as opposed to typical opioid drugs, the side effects of tramadol administration are also less significant than those of classic opioids. This means that with tramadol administration, there is a less significant risk of respiratory depression and constipation, as well as a lower risk of tolerance and dependence on the drug.",
-       "sha": "1961195fce122652"
-      }
-     ],
-     "ok": true
+     "label": "F1",
+     "ref": "edinoff_2021",
+     "where": "6. Atypical Opioids",
+     "quote": "Tramadol is considered a mixed-mechanism opioid drug, as it is a centrally acting analgesic that exerts its effects via binding mu receptors and blocking the reuptake of monoamines (serotonin and norepinephrine).",
+     "sha": "689e9372fcec2fad"
     },
     {
-     "part": "but",
-     "text": "There were too few reports of people who use tramadol by injection to allow for reliable comparisons with other drugs.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "reines_2020",
-       "where": "Results › Data on misuse via injection",
-       "quote": "The NSDUH data included too few reports of tramadol use by injection to allow for reliable estimates or statistical comparisons with other drugs.",
-       "sha": "72d09530f73e7539"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer"
+     "label": "F2",
+     "ref": "edinoff_2021",
+     "where": "6. Atypical Opioids",
+     "quote": "As tramadol has a milder action on opioid receptors as opposed to typical opioid drugs, the side effects of tramadol administration are also less significant than those of classic opioids. This means that with tramadol administration, there is a less significant risk of respiratory depression and constipation, as well as a lower risk of tolerance and dependence on the drug.",
+     "sha": "1961195fce122652"
     },
     {
-     "part": "how1",
-     "text": "Tramadol can also act like an antidepressant or help with anxiety and shivering due to its effects on brain chemicals.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "edinoff_2021",
-       "where": "6. Atypical Opioids",
-       "quote": "Due to its monoaminergic effects, tramadol is also capable of anxiolytic, antidepressant, and anti-shivering activities that can potentially improve pain management outcomes.",
-       "sha": "ad79c2996dac88bd"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "In a study of people aged 12 or older, the potential for people to use tramadol in harmful ways is low compared to morphine or oxycodone.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "reines_2020",
-       "where": "Abstract",
-       "quote": "A cross-sectional surveillance study design was used to examine lifetime and past year misuse of oral tramadol and comparators of interest among NSHUH respondents aged 12 years or older.",
-       "sha": "964d8b36dd59d693"
-      },
-      {
-       "label": "F4",
-       "ref": "reines_2020",
-       "where": "Discussion",
-       "quote": "In randomized trials and other studies, the abuse potential for oral tramadol is low in comparison to more potent opioids such as morphine, oxycodone, and hydrocodone",
-       "sha": "bafa10641bba459e"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "In a survey of people aged 12 or older, lifetime harmful use of oral tramadol increased from about 0.4% to 1.5% between 2002 and 2014.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "reines_2020",
-       "where": "Abstract",
-       "quote": "A cross-sectional surveillance study design was used to examine lifetime and past year misuse of oral tramadol and comparators of interest among NSHUH respondents aged 12 years or older.",
-       "sha": "964d8b36dd59d693"
-      },
-      {
-       "label": "F5",
-       "ref": "reines_2020",
-       "where": "Results › Oral tramadol versus alprazolam › 2012 to 2014 (Any lifetime misuse)",
-       "quote": "Data from 2002 to 2014 indicate that any lifetime misuse of oral tramadol increased from approximately 0.4% to 1.5% from 2002 through 2014.",
-       "sha": "5fb2d20e4da3ab4e"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage reports \"any lifetime misuse\" of oral tramadol, not \"harmful use\"; the sentence introduces the term \"harmful\" which is not stated in the source."
-    },
-    {
-     "part": "how4",
-     "text": "Between 2002 and 2014, lifetime harmful use of tramadol was 1.5% or less, which was much lower than the 4% to 9% seen with other common opioids.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "reines_2020",
-       "where": "Abstract",
-       "quote": "A cross-sectional surveillance study design was used to examine lifetime and past year misuse of oral tramadol and comparators of interest among NSHUH respondents aged 12 years or older.",
-       "sha": "964d8b36dd59d693"
-      },
-      {
-       "label": "F6",
-       "ref": "reines_2020",
-       "where": "Discussion",
-       "quote": "Furthermore, “any lifetime misuse” of tramadol (1.5% or less) between 2002 and 2014 was much lower than other commonly prescribed Schedule II opioids (6-9% for hydrocodone and 4% to 6% for oxycodone).",
-       "sha": "bf941b5b0c3e1dc6"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage discusses \"any lifetime misuse\" of tramadol, not \"harmful use\"; the sentence uses a term not present in the source."
+     "label": "F3",
+     "ref": "edinoff_2021",
+     "where": "6. Atypical Opioids",
+     "quote": "Tramadol typically provides a stronger and frequently safer alternative to treating pain with high doses of NSAIDs or low doses of stronger opioid medications.",
+     "sha": "ad79c2996dac88bd"
     }
-   ]
+   ],
+   "by": "a rule",
+   "said": "a rule: a word a 14-year-old would not know (“reuptake”): say it in everyday words, or explain it in brackets right after it"
   },
   {
-   "try": 3,
-   "why": "a rule was broken: written again",
-   "parts": [
+   "try": 2,
+   "part": "how2",
+   "text": "Common side effects occur in more than 1 in 100 people, and long-term use can lead to tolerance and addiction.",
+   "rests_on": [
     {
-     "part": "short",
-     "text": "Tramadol is a medicine that works by binding to mu receptors [docking points on brain cells] and blocking the reuptake of serotonin and norepinephrine. It has a lower risk of dependence, constipation, and breathing problems than classic opioids.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "edinoff_2021",
-       "where": "6. Atypical Opioids",
-       "quote": "Tramadol is considered a mixed-mechanism opioid drug, as it is a centrally acting analgesic that exerts its effects via binding mu receptors and blocking the reuptake of monoamines (serotonin and norepinephrine).",
-       "sha": "689e9372fcec2fad"
-      },
-      {
-       "label": "F2",
-       "ref": "edinoff_2021",
-       "where": "6. Atypical Opioids",
-       "quote": "As tramadol has a milder action on opioid receptors as opposed to typical opioid drugs, the side effects of tramadol administration are also less significant than those of classic opioids. This means that with tramadol administration, there is a less significant risk of respiratory depression and constipation, as well as a lower risk of tolerance and dependence on the drug.",
-       "sha": "1961195fce122652"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: a word a 14-year-old would not know (“reuptake”): say it in everyday words, or explain it in brackets right after it"
+     "label": "F5",
+     "ref": "nhs_side-effects-of-tramadol",
+     "where": "Common side effects of tramadol",
+     "quote": "These common side effects of tramadol happen to more than 1 in 100 people. There are things you can do to help cope with them. Headaches Try to rest and drink plenty of fluids.",
+     "sha": "5dbed563d9e08d15"
     },
     {
-     "part": "but",
-     "text": "Reliable estimates or comparisons for people who use tramadol by injection were not possible because there were too few reports.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "reines_2020",
-       "where": "Results › Data on misuse via injection",
-       "quote": "The NSDUH data included too few reports of tramadol use by injection to allow for reliable estimates or statistical comparisons with other drugs.",
-       "sha": "72d09530f73e7539"
-      }
-     ],
-     "ok": true
+     "label": "F6",
+     "ref": "nhs_side-effects-of-tramadol",
+     "where": "Long-term side effects",
+     "quote": "If you need to take it for a long time your body can become used to it (tolerance). That means you need higher doses to control your pain over time.",
+     "sha": "195390a1842fc99d"
     },
     {
-     "part": "how1",
-     "text": "Tramadol works by binding to mu receptors [docking points on brain cells] and blocking the reuptake of serotonin and norepinephrine. It can also act to reduce anxiety, depression, and shivering.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "edinoff_2021",
-       "where": "6. Atypical Opioids",
-       "quote": "Tramadol is considered a mixed-mechanism opioid drug, as it is a centrally acting analgesic that exerts its effects via binding mu receptors and blocking the reuptake of monoamines (serotonin and norepinephrine).",
-       "sha": "689e9372fcec2fad"
-      },
-      {
-       "label": "F3",
-       "ref": "edinoff_2021",
-       "where": "6. Atypical Opioids",
-       "quote": "Due to its monoaminergic effects, tramadol is also capable of anxiolytic, antidepressant, and anti-shivering activities that can potentially improve pain management outcomes.",
-       "sha": "ad79c2996dac88bd"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: a word a 14-year-old would not know (“reuptake”): say it in everyday words, or explain it in brackets right after it; it repeats 20 words of the short answer (“works by binding to mu receptors docking points on”): each line of How adds something the short answer does not already say"
-    },
-    {
-     "part": "how2",
-     "text": "In a study of people aged 12 or older, the potential for misuse is low compared to morphine or oxycodone. Lifetime misuse of oral tramadol increased from 0.4% to 1.5% between 2002 and 2014.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "reines_2020",
-       "where": "Abstract",
-       "quote": "A cross-sectional surveillance study design was used to examine lifetime and past year misuse of oral tramadol and comparators of interest among NSHUH respondents aged 12 years or older.",
-       "sha": "964d8b36dd59d693"
-      },
-      {
-       "label": "F4",
-       "ref": "reines_2020",
-       "where": "Discussion",
-       "quote": "In randomized trials and other studies, the abuse potential for oral tramadol is low in comparison to more potent opioids such as morphine, oxycodone, and hydrocodone",
-       "sha": "bafa10641bba459e"
-      },
-      {
-       "label": "F5",
-       "ref": "reines_2020",
-       "where": "Results › Oral tramadol versus alprazolam › 2012 to 2014 (Any lifetime misuse)",
-       "quote": "Data from 2002 to 2014 indicate that any lifetime misuse of oral tramadol increased from approximately 0.4% to 1.5% from 2002 through 2014.",
-       "sha": "5fb2d20e4da3ab4e"
-      },
-      {
-       "label": "F6",
-       "ref": "reines_2020",
-       "where": "Discussion",
-       "quote": "Furthermore, “any lifetime misuse” of tramadol (1.5% or less) between 2002 and 2014 was much lower than other commonly prescribed Schedule II opioids (6-9% for hydrocodone and 4% to 6% for oxycodone).",
-       "sha": "bf941b5b0c3e1dc6"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“misuse”)"
+     "label": "F7",
+     "ref": "nhs_side-effects-of-tramadol",
+     "where": "Long-term side effects",
+     "quote": "It's possible to become addicted to tramadol. For this reason, your dose will be reviewed to make sure you're only having the amount you need to control your pain.",
+     "sha": "195390a1842fc99d"
     }
-   ]
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 8 words of the short answer (“long-term use can lead to tolerance and addiction”): each line of How adds something the short answer does not already say"
   }
  ],
  "panel_gap": [],
@@ -787,21 +725,107 @@
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.5426,
-   "but": 0.9772,
-   "how1": 0.3793,
-   "how2": 0.9424,
-   "how3": 0.9689,
-   "how4": 0.4754
+   "short": 0.1132,
+   "but": 0.9865,
+   "how3": 0.8754
   },
   "scores_quotes_alone": {
-   "short": 0.2786,
-   "but": 0.9555,
-   "how1": 0.3486,
-   "how2": 0.8443,
-   "how3": 0.9514,
-   "how4": 0.2329
+   "short": 0.4617,
+   "but": 0.9827,
+   "how3": 0.5708
   }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Tramadol is a pain reliever that can be addictive and have side effects like headaches. Long-term use can lead to tolerance and addiction.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "edinoff_2021",
+       "where": "6. Atypical Opioids",
+       "quote": "Tramadol is considered a mixed-mechanism opioid drug, as it is a centrally acting analgesic that exerts its effects via binding mu receptors and blocking the reuptake of monoamines (serotonin and norepinephrine).",
+       "sha": "689e9372fcec2fad"
+      },
+      {
+       "label": "F5",
+       "ref": "nhs_side-effects-of-tramadol",
+       "where": "Common side effects of tramadol",
+       "quote": "These common side effects of tramadol happen to more than 1 in 100 people. There are things you can do to help cope with them. Headaches Try to rest and drink plenty of fluids.",
+       "sha": "5dbed563d9e08d15"
+      },
+      {
+       "label": "F6",
+       "ref": "nhs_side-effects-of-tramadol",
+       "where": "Long-term side effects",
+       "quote": "If you need to take it for a long time your body can become used to it (tolerance). That means you need higher doses to control your pain over time.",
+       "sha": "195390a1842fc99d"
+      },
+      {
+       "label": "F7",
+       "ref": "nhs_side-effects-of-tramadol",
+       "where": "Long-term side effects",
+       "quote": "It's possible to become addicted to tramadol. For this reason, your dose will be reviewed to make sure you're only having the amount you need to control your pain.",
+       "sha": "195390a1842fc99d"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "Its milder action on opioid receptors results in a lower risk of tolerance and dependence, but this may not hold for everyone.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "edinoff_2021",
+       "where": "6. Atypical Opioids",
+       "quote": "As tramadol has a milder action on opioid receptors as opposed to typical opioid drugs, the side effects of tramadol administration are also less significant than those of classic opioids. This means that with tramadol administration, there is a less significant risk of respiratory depression and constipation, as well as a lower risk of tolerance and dependence on the drug.",
+       "sha": "1961195fce122652"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "adds a caveat ('but this may not hold for everyone') not present in the source passages and downplays risk contrary to the editor's guidance"
+    },
+    {
+     "part": "how3",
+     "text": "Tramadol shares many effects with heroin, can cause problems, and overdosing can be fatal, producing cravings and a psychological desire to keep using over time.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "frank_tramadol",
+       "where": "Mixing tramadol with other drugs / How does it make you feel?",
+       "quote": "Although tramadol is not as strong as heroin, it shares many of the same effects and both are addictive.",
+       "sha": "ee19753961eae29e"
+      },
+      {
+       "label": "F9",
+       "ref": "frank_tramadol",
+       "where": "Mixing tramadol with other drugs / Physical health risks",
+       "quote": "Although tramadol isn’t as strong as some of the other opioid drugs (such as heroin), it can still cause some of the same problems and, like other opoid drugs, overdosing can kill.",
+       "sha": "37ed1e83f023f038"
+      },
+      {
+       "label": "F10",
+       "ref": "frank_tramadol",
+       "where": "Mixing tramadol with other drugs / Can you get addicted?",
+       "quote": "Over time, tramadol can produce cravings and a psychological desire to keep on using.",
+       "sha": "3383a429c36aac80"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "stakes": "dying",
+ "with_checked": {
+  "differs": [],
+  "same": []
  },
  "place": {
   "home": "prescription-opioids",
