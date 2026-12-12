@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_g0104",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_g0104",
  "question": "What is phenibut like, and how risky is it?",
@@ -15,38 +15,41 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-03",
+  "on": "2026-12-12",
   "models": {
    "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
+   "writer": "gemini:gemma-4-26b-a4b-it",
    "checker": "groq:openai/gpt-oss-120b",
-   "planner": "groq:openai/gpt-oss-120b",
+   "planner": "gemini:gemma-4-31b-it",
    "also1": "gemini:gemini-3.5-flash-lite",
    "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "team": "team K",
+   "reader_2": "gemini:gemini-3.5-flash-lite",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "writer_2": "groq:qwen/qwen3.8-27b",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "47157298583",
-  "read_seconds": 16,
+  "run": "49039817069",
+  "read_seconds": 100,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 149
+  "seconds": 362
  },
  "status": "none",
  "why": "the second reader did not accept the answer",
  "gates": {
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
   "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "1 review(s) or meta-analyses, 0 single studies in people, 1 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it copies 25 words of its source in a row (“side effects that may occur when taking phenibut …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.05, but 0.99, how2 0.87",
-  "check": "short: NOT accepted: The passage does not explicitly state that phenibut causes \"relaxation\"; it mentions \"anxiolysis\" and uses \"may report\" rather than \"can cause\", making the claim stronger than the source.; but: NOT accepted: it is about something else than the short answer (Sentence 1 partially matches the source but overstates and adds a term not present; Sentence 2 is a direct quote and fully supported; Sentence 3 misrepresents the source by linking general symptom possibilities to a single case. The first s); how2: NOT accepted: The sentence attributes the general possible symptoms (anxiolysis, euphoria, hypnosis, increased anxiety, delirium, agitation) to the specific 30‑year‑old male case, which the passages do not state."
+  "rules": "1 How-do-we-know line(s) left out for a rule (how2: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how2: it repeats 11 words of the short answer (“coma and death may occur especially when combined with”): each line of How adds so)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.80, but 0.98, how1 0.84, how3 0.97, how4 0.08",
+  "check": "short: NOT accepted: The sentence states that phenibut \"can cause\" effects and presents side‑effect information as definitive facts, which is stronger than the passages that say effects \"may occur\"; it also presents the review's introductory summary as a factua; but: NOT accepted: it is about something else than the short answer (Sentence 1 overstates the certainty of side‑effects and treats introductory material as definitive findings, violating the support criteria. Sentence 2 directly mirrors the review's limitation statement, so it is supported. Sentence 3 accur); how1: accepted; how3: NOT accepted: The passages do not report that the specific 30‑year‑old male exhibited depressed mental status, stupor, or unresponsiveness; they only describe these findings generally for patients.; how4: accepted",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 2 of 5"
  },
  "sources": [
   {
@@ -91,10 +94,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-03",
+     "verified_on": "2026-12-12",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-03"
+      "checked_on": "2026-12-12"
      }
     },
     "PMCID": "PMC11456982"
@@ -131,20 +134,29 @@
      "passage": 5,
      "where": "Introduction and background",
      "quote": "While individuals may take this drug thinking they are using a supplement to help with their anxiety and depression, serious side effects may occur, especially when phenibut is combined with other substances, including coma and death.",
-     "text": "Serious side effects, including coma and death, may occur especially when phenibut is combined with other substances.",
+     "text": "Serious side effects including coma and death may occur, especially when phenibut is combined with other substances.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 26,
-     "where": "Review",
-     "quote": "Based on the results previously discussed, phenibut abuse shows to be more prevalent in younger males.",
-     "text": "Phenibut use shows to be more prevalent in younger males.",
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "The average age of patients with phenibut withdrawals was 31.8 years (SD=12.66 years), and 13 cases (87%) were males.",
+     "text": "The average age of patients with phenibut withdrawals was 31.8 years, and 87% were males.",
      "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 28,
+     "where": "Review",
+     "quote": "Another limitation of this study is that the study is based on cases that have been reported.",
+     "text": "The study is based on cases that have been reported.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "A"
   },
   {
@@ -177,10 +189,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-03",
+     "verified_on": "2026-12-12",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-03"
+      "checked_on": "2026-12-12"
      }
     },
     "PMCID": "PMC9078085"
@@ -197,15 +209,15 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "We present the case of a 30-year-old-male with a history of polysubstance abuse, anxiety, and depression, who presented to the Emergency Department by ambulance for altered mental status with severe agitation",
-    "text": "a case report of a 30-year-old male with phenibut overdose"
+    "quote": "We present the case of a 30-year-old-male with a history of polysubstance abuse, anxiety, and depression, who presented to the Emergency Department by ambulance for altered mental status",
+    "text": "a case report of a 30-year-old male"
    },
    "findings": [
     {
      "passage": 12,
      "where": "Discussion",
      "quote": "Acute phenibut intoxication is typically showcased by CNS depressive effects. While phenibut intoxication lacks pathognomonic signs and symptoms, patients will likely have depressed mental statuses, stupor, or even unresponsiveness.",
-     "text": "Acute phenibut intoxication typically presents with central nervous system depressive effects, including depressed mental statuses, stupor, or unresponsiveness.",
+     "text": "Acute phenibut intoxication is typically showcased by CNS depressive effects, and patients will likely have depressed mental statuses, stupor, or even unresponsiveness.",
      "id": "F4",
      "second_hand": ""
     },
@@ -213,7 +225,7 @@
      "passage": 12,
      "where": "Discussion",
      "quote": "Patients may report anxiolysis, euphoria, and hypnosis. Other case reports have described patients having mildly increased anxiety, delirium, and psychomotor agitation.",
-     "text": "Patients may report anxiolysis, euphoria, and hypnosis, or may experience mildly increased anxiety, delirium, and psychomotor agitation.",
+     "text": "Patients may report anxiolysis, euphoria, and hypnosis, while other case reports have described patients having mildly increased anxiety, delirium, and psychomotor agitation.",
      "id": "F5",
      "second_hand": ""
     },
@@ -221,27 +233,18 @@
      "passage": 12,
      "where": "Discussion",
      "quote": "Like other GABA analogs, there may also be a paradoxical effect (disinhibitory reactions) causing hyperactivity rather than depression.",
-     "text": "There may also be a paradoxical effect of disinhibitory reactions causing hyperactivity rather than depression.",
+     "text": "There may also be a paradoxical effect causing hyperactivity rather than depression, like other GABA analogs.",
      "id": "F6",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 11,
-     "where": "Discussion",
-     "quote": "Literature reviews of acute phenibut ingestion and acute withdrawal syndromes are limited.",
-     "text": "Literature reviews of acute phenibut ingestion and acute withdrawal syndromes are limited.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "B"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "long‑term risk and typical dosage",
+ "missing": "",
  "wanted": [
   {
    "doi": "10.1007/s11920-019-1009-0",
@@ -290,6 +293,14 @@
    "why": "no draft passed: broken at try 3: short: words that are not person-first (“abuse”); how2: words that are not person-first (“abuse”)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-03",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -299,20 +310,7 @@
    "kind": "review",
    "at": "10.7759/cureus.68775",
    "kept": 3,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "This study's limitations include the small number of cases available, along with the limited age range and the gender of reporting patients.",
-     "why": "no sentence"
-    },
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "Another limitation of this study is that the study is based on cases that have been reported.",
-     "why": "no sentence"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "An Unusual Presentation of an Uncommon Drug: A Case Report on Phenibut Overdose",
@@ -320,7 +318,20 @@
    "kind": "case",
    "at": "10.7759/cureus.23913",
    "kept": 3,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "Literature reviews of acute phenibut ingestion and acute withdrawal syndromes are limited.",
+     "why": "no sentence"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "Currently, no readily available confirmatory laboratory tests exist to aid in the diagnosis of acute phenibut intoxication.",
+     "why": "no sentence"
+    }
+   ]
   }
  ],
  "plan": {
@@ -341,111 +352,68 @@
    ],
    [
     "DB",
+    "F4",
     "F5",
     "F6"
    ]
   ],
-  "unanswered": "long‑term risk and typical dosage"
+  "unanswered": ""
  },
  "dropped": [
   {
    "try": 1,
-   "part": "how1",
-   "text": "Side effects that may occur when taking phenibut include relaxation, drowsiness, sedation, confusion, irritability, delirium, seizures, dilated pupils, high blood pressure, and increased heart rate.",
+   "part": "how2",
+   "text": "Serious side effects like coma and death may occur, especially when combined with other substances.",
    "rests_on": [
     {
-     "label": "DA",
-     "ref": "stewart_2024",
-     "where": "Abstract",
-     "quote": "This is a systematic review of case reports of phenibut patients with withdrawal symptoms published in the PubMed database between January 2010 and October 2023.",
-     "sha": "e8018770f8536c9e"
-    },
-    {
-     "label": "F1",
+     "label": "F2",
      "ref": "stewart_2024",
      "where": "Introduction and background",
-     "quote": "Additional side effects that may occur when taking phenibut include relaxation, drowsiness, sedation, confusion, irritability, delirium, seizures, dilated pupils, high blood pressure, and increased heart rate.",
+     "quote": "While individuals may take this drug thinking they are using a supplement to help with their anxiety and depression, serious side effects may occur, especially when phenibut is combined with other substances, including coma and death.",
      "sha": "8b07c0752425f21f"
     }
    ],
    "by": "a rule",
-   "said": "a rule: it copies 25 words of its source in a row (“side effects that may occur when taking phenibut …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
-  },
-  {
-   "try": 2,
-   "part": "how1",
-   "text": "Side effects that may occur when taking phenibut include relaxation, drowsiness, sedation, confusion, irritability, delirium, seizures, dilated pupils, high blood pressure, and increased heart rate.",
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "stewart_2024",
-     "where": "Abstract",
-     "quote": "This is a systematic review of case reports of phenibut patients with withdrawal symptoms published in the PubMed database between January 2010 and October 2023.",
-     "sha": "e8018770f8536c9e"
-    },
-    {
-     "label": "F1",
-     "ref": "stewart_2024",
-     "where": "Introduction and background",
-     "quote": "Additional side effects that may occur when taking phenibut include relaxation, drowsiness, sedation, confusion, irritability, delirium, seizures, dilated pupils, high blood pressure, and increased heart rate.",
-     "sha": "8b07c0752425f21f"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it copies 25 words of its source in a row (“side effects that may occur when taking phenibut …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
-  },
-  {
-   "try": 3,
-   "part": "how1",
-   "text": "Side effects that may occur when taking phenibut include relaxation, drowsiness, sedation, confusion, irritability, delirium, seizures, dilated pupils, high blood pressure, and increased heart rate.",
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "stewart_2024",
-     "where": "Abstract",
-     "quote": "This is a systematic review of case reports of phenibut patients with withdrawal symptoms published in the PubMed database between January 2010 and October 2023.",
-     "sha": "e8018770f8536c9e"
-    },
-    {
-     "label": "F1",
-     "ref": "stewart_2024",
-     "where": "Introduction and background",
-     "quote": "Additional side effects that may occur when taking phenibut include relaxation, drowsiness, sedation, confusion, irritability, delirium, seizures, dilated pupils, high blood pressure, and increased heart rate.",
-     "sha": "8b07c0752425f21f"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it copies 25 words of its source in a row (“side effects that may occur when taking phenibut …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 10 words of the short answer (“serious side effects like coma and death may occur”): each line of How adds something "
   },
   {
    "try": 3,
    "part": "how2",
-   "text": "In one reported case of a 30-year-old male, patients may report anxiolysis, euphoria, and hypnosis, or experience increased anxiety, delirium, and agitation.",
+   "text": "Serious side effects, including coma and death, may occur, especially when combined with other substances.",
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "stewart_2024",
+     "where": "Introduction and background",
+     "quote": "While individuals may take this drug thinking they are using a supplement to help with their anxiety and depression, serious side effects may occur, especially when phenibut is combined with other substances, including coma and death.",
+     "sha": "8b07c0752425f21f"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 11 words of the short answer (“coma and death may occur especially when combined with”): each line of How adds someth"
+  },
+  {
+   "try": 3,
+   "part": "how3",
+   "text": "In one 30-year-old male, acute intoxication showed depressed mental status, stupor, or unresponsiveness.",
    "rests_on": [
     {
      "label": "DB",
      "ref": "nedzlek_2022",
      "where": "Abstract",
-     "quote": "We present the case of a 30-year-old-male with a history of polysubstance abuse, anxiety, and depression, who presented to the Emergency Department by ambulance for altered mental status with severe agitation",
+     "quote": "We present the case of a 30-year-old-male with a history of polysubstance abuse, anxiety, and depression, who presented to the Emergency Department by ambulance for altered mental status",
      "sha": "cef5df56c23143ce"
     },
     {
-     "label": "F5",
+     "label": "F4",
      "ref": "nedzlek_2022",
      "where": "Discussion",
-     "quote": "Patients may report anxiolysis, euphoria, and hypnosis. Other case reports have described patients having mildly increased anxiety, delirium, and psychomotor agitation.",
-     "sha": "93a6b5ad47d69835"
-    },
-    {
-     "label": "F6",
-     "ref": "nedzlek_2022",
-     "where": "Discussion",
-     "quote": "Like other GABA analogs, there may also be a paradoxical effect (disinhibitory reactions) causing hyperactivity rather than depression.",
+     "quote": "Acute phenibut intoxication is typically showcased by CNS depressive effects. While phenibut intoxication lacks pathognomonic signs and symptoms, patients will likely have depressed mental statuses, stupor, or even unresponsiveness.",
      "sha": "93a6b5ad47d69835"
     }
    ],
    "by": "the second reader",
-   "said": "The sentence attributes the general possible symptoms (anxiolysis, euphoria, hypnosis, increased anxiety, delirium, agitation) to the specific 30‑year‑old male case, which the passages do not state."
+   "said": "The passages do not report that the specific 30‑year‑old male exhibited depressed mental status, stupor, or unresponsiveness; they only describe these findings generally for patients."
   }
  ],
  "panel_gap": [],
@@ -453,14 +421,18 @@
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.0459,
-   "but": 0.9871,
-   "how2": 0.8673
+   "short": 0.8023,
+   "but": 0.9828,
+   "how1": 0.8376,
+   "how3": 0.972,
+   "how4": 0.0817
   },
   "scores_quotes_alone": {
-   "short": 0.5945,
-   "but": 0.8929,
-   "how2": 0.6269
+   "short": 0.4379,
+   "but": 0.828,
+   "how1": 0.6858,
+   "how3": 0.2468,
+   "how4": 0.116
   }
  },
  "tries": [
@@ -470,15 +442,8 @@
    "parts": [
     {
      "part": "short",
-     "text": "Phenibut can cause relaxation, euphoria, or agitation. Serious side effects, including coma and death, may occur, especially when combined with other substances.",
+     "text": "Phenibut can cause relaxation, euphoria, or sleepiness, but it may also cause anxiety, delirium, or seizures. Serious side effects like coma and death may occur, especially if combined with other substances.",
      "rests_on": [
-      {
-       "label": "F5",
-       "ref": "nedzlek_2022",
-       "where": "Discussion",
-       "quote": "Patients may report anxiolysis, euphoria, and hypnosis. Other case reports have described patients having mildly increased anxiety, delirium, and psychomotor agitation.",
-       "sha": "93a6b5ad47d69835"
-      },
       {
        "label": "F1",
        "ref": "stewart_2024",
@@ -492,39 +457,85 @@
        "where": "Introduction and background",
        "quote": "While individuals may take this drug thinking they are using a supplement to help with their anxiety and depression, serious side effects may occur, especially when phenibut is combined with other substances, including coma and death.",
        "sha": "8b07c0752425f21f"
-      }
-     ],
-     "ok": false,
-     "by": "our own checker",
-     "said": "our own checker does not find it in the words it rests on (0.05): say only what those words say, in their own measure"
-    },
-    {
-     "part": "but",
-     "text": "Literature reviews of acute phenibut ingestion and acute withdrawal syndromes are limited.",
-     "rests_on": [
+      },
       {
-       "label": "L1",
+       "label": "F5",
        "ref": "nedzlek_2022",
        "where": "Discussion",
-       "quote": "Literature reviews of acute phenibut ingestion and acute withdrawal syndromes are limited.",
-       "sha": "9249c9c293f9c66c"
+       "quote": "Patients may report anxiolysis, euphoria, and hypnosis. Other case reports have described patients having mildly increased anxiety, delirium, and psychomotor agitation.",
+       "sha": "93a6b5ad47d69835"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 accurately reflects the effects and serious risks described in the passages. Sentence 2 is a direct quotation of the passage. Sentence 3 misrepresents the source by linking general symptom possibilities to a specific case that th)"
+     "said": "Sentence presents the introduction's summary of side effects as definitive effects of phenibut, violating the editor's guidance to attribute such summaries to the source."
     },
     {
-     "part": "how2",
-     "text": "In one reported case of a 30-year-old male, patients may report anxiolysis, euphoria, and hypnosis, or experience increased anxiety, delirium, and agitation.",
+     "part": "but",
+     "text": "These findings are based only on cases that have been reported.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "stewart_2024",
+       "where": "Review",
+       "quote": "Another limitation of this study is that the study is based on cases that have been reported.",
+       "sha": "4b0b9b9701386c9a"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (Only sentence 2 is directly supported by the cited passages. Sentences 1, 3, and 5 misuse introductory summaries as definitive findings, which the editor explicitly warned against. Sentence 4 makes a claim about a specific patient that is n)"
+    },
+    {
+     "part": "how1",
+     "text": "In a review of case reports from 2010 to 2023, side effects included relaxation, drowsiness, confusion, seizures, high blood pressure, and increased heart rate.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "stewart_2024",
+       "where": "Abstract",
+       "quote": "This is a systematic review of case reports of phenibut patients with withdrawal symptoms published in the PubMed database between January 2010 and October 2023.",
+       "sha": "e8018770f8536c9e"
+      },
+      {
+       "label": "F1",
+       "ref": "stewart_2024",
+       "where": "Introduction and background",
+       "quote": "Additional side effects that may occur when taking phenibut include relaxation, drowsiness, sedation, confusion, irritability, delirium, seizures, dilated pupils, high blood pressure, and increased heart rate.",
+       "sha": "8b07c0752425f21f"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Sentence attributes side‑effect listings from the review's introduction to the review's own findings, which the editor note says is not allowed."
+    },
+    {
+     "part": "how3",
+     "text": "In one 30-year-old male, acute use led to a depressed mental state, stupor, or unresponsiveness.",
      "rests_on": [
       {
        "label": "DB",
        "ref": "nedzlek_2022",
        "where": "Abstract",
-       "quote": "We present the case of a 30-year-old-male with a history of polysubstance abuse, anxiety, and depression, who presented to the Emergency Department by ambulance for altered mental status with severe agitation",
+       "quote": "We present the case of a 30-year-old-male with a history of polysubstance abuse, anxiety, and depression, who presented to the Emergency Department by ambulance for altered mental status",
        "sha": "cef5df56c23143ce"
       },
+      {
+       "label": "F4",
+       "ref": "nedzlek_2022",
+       "where": "Discussion",
+       "quote": "Acute phenibut intoxication is typically showcased by CNS depressive effects. While phenibut intoxication lacks pathognomonic signs and symptoms, patients will likely have depressed mental statuses, stupor, or even unresponsiveness.",
+       "sha": "93a6b5ad47d69835"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Passages do not state that the 30‑year‑old male experienced a depressed mental state, stupor, or unresponsiveness; they describe altered mental status with agitation."
+    },
+    {
+     "part": "how4",
+     "text": "People may report euphoria and sleepiness, but some case reports describe increased anxiety, delirium, or hyperactivity.",
+     "rests_on": [
       {
        "label": "F5",
        "ref": "nedzlek_2022",
@@ -542,7 +553,7 @@
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The sentence attributes general possible symptoms (anxiolysis, euphoria, hypnosis, increased anxiety, delirium, agitation) to the specific 30‑year‑old male case, but the passages only describe those symptoms in other patients or in general;"
+     "said": "The term \"sleepiness\" is not mentioned in the passages (only drowsiness/sedation); additionally the sentence presents introductory findings without attribution, contrary to editor guidance."
     }
    ]
   },
@@ -552,15 +563,8 @@
    "parts": [
     {
      "part": "short",
-     "text": "Phenibut can cause relaxation, euphoria, or agitation. Serious side effects, including coma and death, may occur, especially when combined with other substances.",
+     "text": "Phenibut can cause relaxation, euphoria, or sleepiness, but it may also cause anxiety, delirium, or seizures. Serious side effects like coma and death may occur, especially when combined with other substances.",
      "rests_on": [
-      {
-       "label": "F5",
-       "ref": "nedzlek_2022",
-       "where": "Discussion",
-       "quote": "Patients may report anxiolysis, euphoria, and hypnosis. Other case reports have described patients having mildly increased anxiety, delirium, and psychomotor agitation.",
-       "sha": "93a6b5ad47d69835"
-      },
       {
        "label": "F1",
        "ref": "stewart_2024",
@@ -574,44 +578,72 @@
        "where": "Introduction and background",
        "quote": "While individuals may take this drug thinking they are using a supplement to help with their anxiety and depression, serious side effects may occur, especially when phenibut is combined with other substances, including coma and death.",
        "sha": "8b07c0752425f21f"
-      }
-     ],
-     "ok": false,
-     "by": "our own checker",
-     "said": "our own checker does not find it in the words it rests on (0.05): say only what those words say, in their own measure"
-    },
-    {
-     "part": "but",
-     "text": "Literature reviews of acute phenibut ingestion and acute withdrawal syndromes are limited.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "nedzlek_2022",
-       "where": "Discussion",
-       "quote": "Literature reviews of acute phenibut ingestion and acute withdrawal syndromes are limited.",
-       "sha": "9249c9c293f9c66c"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 directly describes phenibut's effects and risks, matching the passages. Sentence 2 correctly reports the limited literature as stated. Sentence 3 misrepresents the source by linking general symptom reports to the single 30‑year‑o)"
-    },
-    {
-     "part": "how2",
-     "text": "In one reported case of a 30-year-old male, patients may report anxiolysis, euphoria, and hypnosis, or may experience mildly increased anxiety, delirium, and psychomotor agitation.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "nedzlek_2022",
-       "where": "Abstract",
-       "quote": "We present the case of a 30-year-old-male with a history of polysubstance abuse, anxiety, and depression, who presented to the Emergency Department by ambulance for altered mental status with severe agitation",
-       "sha": "cef5df56c23143ce"
       },
       {
        "label": "F5",
        "ref": "nedzlek_2022",
        "where": "Discussion",
        "quote": "Patients may report anxiolysis, euphoria, and hypnosis. Other case reports have described patients having mildly increased anxiety, delirium, and psychomotor agitation.",
+       "sha": "93a6b5ad47d69835"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passages do not state that phenibut can cause euphoria, sleepiness, or delirium as a direct finding of the review, but rather the introduction lists side effects reported in literature; moreover, the sentence turns background claims abo"
+    },
+    {
+     "part": "but",
+     "text": "These findings are based only on cases that have been reported.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "stewart_2024",
+       "where": "Review",
+       "quote": "Another limitation of this study is that the study is based on cases that have been reported.",
+       "sha": "4b0b9b9701386c9a"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "In a review of case reports published between 2010 and 2023, side effects included relaxation, drowsiness, confusion, seizures, high blood pressure, and increased heart rate.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "stewart_2024",
+       "where": "Abstract",
+       "quote": "This is a systematic review of case reports of phenibut patients with withdrawal symptoms published in the PubMed database between January 2010 and October 2023.",
+       "sha": "e8018770f8536c9e"
+      },
+      {
+       "label": "F1",
+       "ref": "stewart_2024",
+       "where": "Introduction and background",
+       "quote": "Additional side effects that may occur when taking phenibut include relaxation, drowsiness, sedation, confusion, irritability, delirium, seizures, dilated pupils, high blood pressure, and increased heart rate.",
+       "sha": "8b07c0752425f21f"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The sentence presents side‑effect frequencies as findings of the review, but the listed side effects come from the review’s introduction (a summary of other papers), not from the review’s own results, violating the editor’s guidance."
+    },
+    {
+     "part": "how2",
+     "text": "In one 30-year-old male, acute use led to a depressed mental state, stupor, or unresponsiveness, though some people may also experience hyperactivity.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "nedzlek_2022",
+       "where": "Abstract",
+       "quote": "We present the case of a 30-year-old-male with a history of polysubstance abuse, anxiety, and depression, who presented to the Emergency Department by ambulance for altered mental status",
+       "sha": "cef5df56c23143ce"
+      },
+      {
+       "label": "F4",
+       "ref": "nedzlek_2022",
+       "where": "Discussion",
+       "quote": "Acute phenibut intoxication is typically showcased by CNS depressive effects. While phenibut intoxication lacks pathognomonic signs and symptoms, patients will likely have depressed mental statuses, stupor, or even unresponsiveness.",
        "sha": "93a6b5ad47d69835"
       },
       {
@@ -624,7 +656,23 @@
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The sentence attributes anxiolysis, euphoria, hypnosis, and agitation to the specific 30‑year‑old male case, which the passages do not state; those effects are described in other reports or generally, not for that individual."
+     "said": "The abstract for the 30‑year‑old male describes severe agitation, not a depressed mental state, stupor, or unresponsiveness; thus the specific patient outcome claimed is not in the passages."
+    },
+    {
+     "part": "how3",
+     "text": "Other case reports have described people experiencing euphoria, sleepiness, or mildly increased anxiety and delirium.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "nedzlek_2022",
+       "where": "Discussion",
+       "quote": "Patients may report anxiolysis, euphoria, and hypnosis. Other case reports have described patients having mildly increased anxiety, delirium, and psychomotor agitation.",
+       "sha": "93a6b5ad47d69835"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages mention euphoria, mildly increased anxiety, and delirium, but they do not mention \"sleepiness\" (only drowsiness/sedation), so the claim is not fully supported."
     }
    ]
   },
@@ -634,15 +682,8 @@
    "parts": [
     {
      "part": "short",
-     "text": "Phenibut can cause relaxation, euphoria, or agitation. Serious side effects, including coma and death, may occur, especially when combined with other substances.",
+     "text": "Phenibut can cause relaxation, drowsiness, or euphoria, but it may also cause anxiety, delirium, or seizures. Serious side effects like coma and death may occur, especially when combined with other substances.",
      "rests_on": [
-      {
-       "label": "F5",
-       "ref": "nedzlek_2022",
-       "where": "Discussion",
-       "quote": "Patients may report anxiolysis, euphoria, and hypnosis. Other case reports have described patients having mildly increased anxiety, delirium, and psychomotor agitation.",
-       "sha": "93a6b5ad47d69835"
-      },
       {
        "label": "F1",
        "ref": "stewart_2024",
@@ -656,39 +697,83 @@
        "where": "Introduction and background",
        "quote": "While individuals may take this drug thinking they are using a supplement to help with their anxiety and depression, serious side effects may occur, especially when phenibut is combined with other substances, including coma and death.",
        "sha": "8b07c0752425f21f"
+      },
+      {
+       "label": "F5",
+       "ref": "nedzlek_2022",
+       "where": "Discussion",
+       "quote": "Patients may report anxiolysis, euphoria, and hypnosis. Other case reports have described patients having mildly increased anxiety, delirium, and psychomotor agitation.",
+       "sha": "93a6b5ad47d69835"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage does not explicitly state that phenibut causes \"relaxation\"; it mentions \"anxiolysis\" and uses \"may report\" rather than \"can cause\", making the claim stronger than the source."
+     "said": "The sentence states that phenibut \"can cause\" effects and presents side‑effect information as definitive facts, which is stronger than the passages that say effects \"may occur\"; it also presents the review's introductory summary as a factua"
     },
     {
      "part": "but",
-     "text": "Literature reviews of acute phenibut ingestion and acute withdrawal syndromes are limited.",
+     "text": "These findings are based on cases that have been reported.",
      "rests_on": [
       {
        "label": "L1",
-       "ref": "nedzlek_2022",
-       "where": "Discussion",
-       "quote": "Literature reviews of acute phenibut ingestion and acute withdrawal syndromes are limited.",
-       "sha": "9249c9c293f9c66c"
+       "ref": "stewart_2024",
+       "where": "Review",
+       "quote": "Another limitation of this study is that the study is based on cases that have been reported.",
+       "sha": "4b0b9b9701386c9a"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 partially matches the source but overstates and adds a term not present; Sentence 2 is a direct quote and fully supported; Sentence 3 misrepresents the source by linking general symptom possibilities to a single case. The first s)"
+     "said": "it is about something else than the short answer (Sentence 1 overstates the certainty of side‑effects and treats introductory material as definitive findings, violating the support criteria. Sentence 2 directly mirrors the review's limitation statement, so it is supported. Sentence 3 accur)"
     },
     {
-     "part": "how2",
-     "text": "In one reported case of a 30-year-old male, patients may report anxiolysis, euphoria, and hypnosis, or experience increased anxiety, delirium, and agitation.",
+     "part": "how1",
+     "text": "In a review of case reports published between 2010 and 2023, side effects included relaxation, drowsiness, confusion, seizures, high blood pressure, and increased heart rate.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "stewart_2024",
+       "where": "Abstract",
+       "quote": "This is a systematic review of case reports of phenibut patients with withdrawal symptoms published in the PubMed database between January 2010 and October 2023.",
+       "sha": "e8018770f8536c9e"
+      },
+      {
+       "label": "F1",
+       "ref": "stewart_2024",
+       "where": "Introduction and background",
+       "quote": "Additional side effects that may occur when taking phenibut include relaxation, drowsiness, sedation, confusion, irritability, delirium, seizures, dilated pupils, high blood pressure, and increased heart rate.",
+       "sha": "8b07c0752425f21f"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "In one 30-year-old male, acute intoxication showed depressed mental status, stupor, or unresponsiveness.",
      "rests_on": [
       {
        "label": "DB",
        "ref": "nedzlek_2022",
        "where": "Abstract",
-       "quote": "We present the case of a 30-year-old-male with a history of polysubstance abuse, anxiety, and depression, who presented to the Emergency Department by ambulance for altered mental status with severe agitation",
+       "quote": "We present the case of a 30-year-old-male with a history of polysubstance abuse, anxiety, and depression, who presented to the Emergency Department by ambulance for altered mental status",
        "sha": "cef5df56c23143ce"
       },
+      {
+       "label": "F4",
+       "ref": "nedzlek_2022",
+       "where": "Discussion",
+       "quote": "Acute phenibut intoxication is typically showcased by CNS depressive effects. While phenibut intoxication lacks pathognomonic signs and symptoms, patients will likely have depressed mental statuses, stupor, or even unresponsiveness.",
+       "sha": "93a6b5ad47d69835"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages do not report that the specific 30‑year‑old male exhibited depressed mental status, stupor, or unresponsiveness; they only describe these findings generally for patients."
+    },
+    {
+     "part": "how4",
+     "text": "People may report euphoria and sleepiness, but others have reported increased anxiety, delirium, or hyperactivity.",
+     "rests_on": [
       {
        "label": "F5",
        "ref": "nedzlek_2022",
@@ -704,13 +789,35 @@
        "sha": "93a6b5ad47d69835"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The sentence attributes the general possible symptoms (anxiolysis, euphoria, hypnosis, increased anxiety, delirium, agitation) to the specific 30‑year‑old male case, which the passages do not state."
+     "ok": true
     }
    ]
   }
  ],
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    false,
+    "The passages do not state that phenibut can cause euphoria, sleepiness, or delirium as a direct finding of the review, but rather the introduction lists side effects reported in literature; moreover, the sentence turns background claims abo"
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    false,
+    "The sentence presents facts from a review's introduction/background or general medical knowledge rather than what the study itself found as its primary results, violating the editor's warning."
+   ],
+   "how2": [
+    false,
+    "The sentence states that acute use 'led to' depressed mental state, establishing causation where the source only reports that patients 'will likely have' these conditions during intoxication."
+   ],
+   "how3": [
+    true,
+    ""
+   ]
+  }
+ },
  "place": {
   "home": "new:Phenibut",
   "also": [],
