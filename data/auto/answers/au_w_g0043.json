@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_g0043",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_g0043",
  "question": "How long do muscle relaxants like cyclobenzaprine (Flexeril) stay in your body, and can a drug test find them?",
@@ -15,42 +15,37 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-05",
+  "on": "2026-12-12",
   "models": {
-   "reader": "gemini:gemini-3.1-flash-lite",
+   "reader": "gemini:gemma-4-31b-it",
    "writer": "groq:qwen/qwen3.8-27b",
    "checker": "gemini:gemini-3.5-flash-lite",
    "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.1-flash-lite",
-   "team": "team Z",
-   "reader_2": "gemini:gemini-3.1-flash-lite",
+   "also1": "gemini:gemini-3.6-flash",
+   "team": "team L",
+   "reader_2": "groq:openai/gpt-oss-20b",
    "reader_3": "openrouter:openai/gpt-oss-120b",
-   "writer_2": "groq:qwen/qwen3.8-27b",
-   "also1_else": "gemini:gemma-4-31b-it",
-   "reader_first": "gemini:gemma-4-31b-it",
-   "writer_first": "gemini:gemma-4-26b-a4b-it"
+   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "47544551384",
-  "read_seconds": 100,
+  "run": "48990433338",
+  "read_seconds": 36,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 375
+  "seconds": 264
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "the answer was not accepted: a further reader (gemini-3.6-flash) did not accept it: The passages state that cyclobenzaprine has a terminal half-life of 30–35 hours, not that it stays in the body for 30 to 35 hours, and they describe assessing plasma concentrations using HPLC-MS/MS in a specific study rather than stating th",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
-  "time": "3 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "0 review(s) or meta-analyses, 2 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8481) gemma-4-26b-a4b-it gave no answer in the form asked for: qwen3.8-27b wrote from there.",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.10, but 0.71, how3 0.05, how4 0.44",
-  "check": "short: NOT accepted: The passages state that the terminal half-life of cyclobenzaprine is 30-35 hours, but the active metabolite norcyclobenzaprine has an elimination half-life of ~60 hours; the sentence incorrectly conflates the two by stating that cyclobenzap; but: NOT accepted: it is about something else than the short answer (The answer does not directly address whether a drug test can find cyclobenzaprine.); how3: accepted; how4: accepted",
-  "rules": "2 How-do-we-know line(s) left out for a rule (how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how2: it repeats 9 words of the short answer (“stays in the body for 30 to 35 hours”): each line of How adds something the short a)"
+  "rules": "broken at try 2: short: a word a 14-year-old would not know (“metabolite”): say it in everyday words, or explain it in brackets right after it; how1: a word a 14-year-old would not know (“metabolite”): say it in everyday words, or explain it in brackets right after it; how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how1: it repeats 8 words of the short answer (“30 to 35 hours and its active metabolite”): each line of How adds something the short answer does not already say",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.6-flash accepted 1 of 4",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.04, but 0.57, how1 0.06, how2 0.12",
+  "check": "short: NOT accepted: a further reader (gemini-3.6-flash) did not accept it: The passages state that cyclobenzaprine has a terminal half-life of 30–35 hours, not that it stays in the body for 30 to 35 hours, and they describe assessing plasma concentrations using HPLC-MS/MS in a specific study rather than stating th; but: accepted; how1: NOT accepted: a further reader (gemini-3.6-flash) did not accept it: The passage states that the active metabolite norcyclobenzaprine has an elimination half-life of ~60 hours, which is the time required for its concentration to decrease by half, not that it stays in the body for about 60 hours.; how2: NOT accepted: a further reader (gemini-3.6-flash) did not accept it: The passage states that cyclobenzaprine has an average terminal elimination half-life of 31.9 hours, not that it leaves the body over 31.9 hours."
  },
  "sources": [
   {
@@ -103,10 +98,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-05",
+     "verified_on": "2026-12-12",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-12"
      }
     },
     "volume": "2013",
@@ -208,10 +203,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-05",
+     "verified_on": "2026-12-12",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-12"
      }
     },
     "volume": "15",
@@ -335,6 +330,14 @@
    "why": "no draft passed: broken at try 3: short: a number that is not in the paper's words it rests on (32)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-05",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -363,31 +366,35 @@
    "thrown": []
   },
   {
-   "title": "",
+   "title": "Cyclobenzaprine Reimagined: Clinical Insights Into Tonmya for Fibromyalgia",
    "read": "summary",
    "kind": "review",
    "at": "10.1177/87551225261426559",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
   },
   {
-   "title": "",
+   "title": "Review of oral skeletal muscle relaxants for the craniomandibular disorder (CMD) practitioner",
    "read": "summary",
    "kind": "review",
    "at": "10.1080/08869634.1990.11678317",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
   },
   {
-   "title": "",
+   "title": "Insights into the substrate specificity, inhibitors, regulation, and polymorphisms and the clinical impact of human cytochrome P450 1A2",
    "read": "summary",
    "kind": "review",
    "at": "10.1208/s12248-009-9127-y",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "a review of human CYP1A2 enzyme function and clinical impact",
+     "quote": "Human CYP1A2 is one of the major CYPs in human liver and metabolizes a variety of clinically important drugs (e.g., clozapine, tacrine, tizanidine, and theophylline)",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   }
  ],
  "plan": {
@@ -415,31 +422,143 @@
   ],
   "unanswered": "Other muscle relaxants besides cyclobenzaprine"
  },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how2",
+   "text": "In healthy adults, the main form of cyclobenzaprine has an elimination half-life of 30 to 35 hours.",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "daugherty_2026",
+     "where": "Abstract",
+     "quote": "Two open‐label studies evaluated the pharmacokinetics (PK), tolerability, and relative bioavailability of sublingual cyclobenzaprine HCl in healthy adults.",
+     "sha": "eecb67476763bd97"
+    },
+    {
+     "label": "F4",
+     "ref": "daugherty_2026",
+     "where": "Methods › Study 1 › Model‐Based Analysis of Cyclobenzaprine Pharmacokinetic Data",
+     "quote": "Due to the short sampling window (48 h) compared to the terminal half‐life of cyclobenzaprine (30‐35 h), analysis of individual concentration–time profiles failed for many participants.",
+     "sha": "d75ac9e9917ebf95"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  },
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "In healthy adults, the body breaks cyclobenzaprine into a new chemical that stays for about 60 hours.",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "daugherty_2026",
+     "where": "Abstract",
+     "quote": "Two open‐label studies evaluated the pharmacokinetics (PK), tolerability, and relative bioavailability of sublingual cyclobenzaprine HCl in healthy adults.",
+     "sha": "eecb67476763bd97"
+    },
+    {
+     "label": "F4",
+     "ref": "daugherty_2026",
+     "where": "Methods › Study 1 › Model‐Based Analysis of Cyclobenzaprine Pharmacokinetic Data",
+     "quote": "Due to the short sampling window (48 h) compared to the terminal half‐life of cyclobenzaprine (30‐35 h), analysis of individual concentration–time profiles failed for many participants.",
+     "sha": "d75ac9e9917ebf95"
+    },
+    {
+     "label": "F5",
+     "ref": "daugherty_2026",
+     "where": "Abstract",
+     "quote": "Furthermore, this is the first report describing the active metabolite norcyclobenzaprine in clinical studies, showing an elimination half‐life of ∼60 h.",
+     "sha": "eecb67476763bd97"
+    },
+    {
+     "label": "F6",
+     "ref": "daugherty_2026",
+     "where": "Methods › Study 1 › Pharmacokinetic Sampling and Analysis",
+     "quote": "Cyclobenzaprine concentrations in plasma were assessed using high‐performance liquid chromatography with tandem mass spectrometry (HPLC‐MS/MS).",
+     "sha": "743287eff9e9cbb8"
+    }
+   ],
+   "by": "a further reader",
+   "said": "a further reader (gemini-3.6-flash) did not accept it: The passage states that the active metabolite norcyclobenzaprine has an elimination half-life of ~60 hours, which is the time required for its concentration to decrease by half, not that it stays in the body for about 60 hours."
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "In healthy people, the drug leaves the body quickly at first, then slowly over 31.9 hours.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "brioschi_2013",
+     "where": "Abstract",
+     "quote": "The purpose of this study was to investigate cyclobenzaprine pharmacokinetics and to evaluate bioequivalence between two different tablet formulations containing the drug.",
+     "sha": "42f6bd73f99ffb99"
+    },
+    {
+     "label": "F1",
+     "ref": "brioschi_2013",
+     "where": "Abstract",
+     "quote": "Cyclobenzaprine pharmacokinetics can be described by a multicompartment open model with an average rapid elimination half-life (t (1/2)β) of 3.1 hours and an average terminal elimination half-life (t (1/2)γ) of 31.9 hours.",
+     "sha": "42f6bd73f99ffb99"
+    },
+    {
+     "label": "F3",
+     "ref": "brioschi_2013",
+     "where": "1. Introduction",
+     "quote": "Some authors describe the highly variable elimination half-life, ranging from 8 to 37 hours, while Darwish and coworkers describe the average values of 30–35 hours",
+     "sha": "ee98dd3fa2687b4d"
+    }
+   ],
+   "by": "a further reader",
+   "said": "a further reader (gemini-3.6-flash) did not accept it: The passage states that cyclobenzaprine has an average terminal elimination half-life of 31.9 hours, not that it leaves the body over 31.9 hours."
+  }
+ ],
+ "panel": {
+  "gemini:gemini-3.6-flash": {
+   "short": [
+    false,
+    "The passages state that cyclobenzaprine has a terminal half-life of 30–35 hours, not that it stays in the body for 30 to 35 hours, and they describe assessing plasma concentrations using HPLC-MS/MS in a specific study rather than stating th"
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    false,
+    "The passage states that the active metabolite norcyclobenzaprine has an elimination half-life of ~60 hours, which is the time required for its concentration to decrease by half, not that it stays in the body for about 60 hours."
+   ],
+   "how2": [
+    false,
+    "The passage states that cyclobenzaprine has an average terminal elimination half-life of 31.9 hours, not that it leaves the body over 31.9 hours."
+   ]
+  }
+ },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.1022,
-   "but": 0.7071,
-   "how3": 0.0512,
-   "how4": 0.4438
+   "short": 0.0402,
+   "but": 0.566,
+   "how1": 0.0606,
+   "how2": 0.1176
   },
   "scores_quotes_alone": {
-   "short": 0.1119,
-   "but": 0.673,
-   "how3": 0.0066,
-   "how4": 0.0663
+   "short": 0.0496,
+   "but": 0.6045,
+   "how1": 0.0713,
+   "how2": 0.0139
   }
  },
  "tries": [
   {
-   "try": 2,
+   "try": 1,
    "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Yes. Cyclobenzaprine stays in the body for about 30 to 35 hours, and its active form lasts about 60 hours. Blood tests can find it.",
+     "text": "Yes. In healthy adults, cyclobenzaprine stays in the body for about 30 to 35 hours, and its active form lasts about 60 hours.",
      "rests_on": [
       {
        "label": "F6",
@@ -464,12 +583,12 @@
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not mention that blood tests can find cyclobenzaprine."
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passages state that cyclobenzaprine has a terminal half-life of 30–35 hours and its active metabolite norcyclobenzaprine has an elimination half-life of ~60 hours; they do not state that cyclobenzaprine stays in the body for 30 to 35 ho"
     },
     {
      "part": "but",
-     "text": "The time it stays in the body is longer in elderly people and people with liver problems.",
+     "text": "The time it stays in the body is longer in elderly people and in people with liver problems.",
      "rests_on": [
       {
        "label": "F2",
@@ -480,12 +599,129 @@
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (The passages do not state that blood tests can find cyclobenzaprine.)"
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage states that cyclobenzaprine's elimination half-life is increased in the elderly and in patients with hepatic impairment, not that the total time it stays in the body is longer."
     },
     {
      "part": "how1",
-     "text": "In healthy adults, the active form of cyclobenzaprine stays in the body for about 60 hours. The drug itself stays for 30 to 35 hours.",
+     "text": "In healthy adults, the active form of cyclobenzaprine, norcyclobenzaprine, has an elimination half-life of about 60 hours.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "daugherty_2026",
+       "where": "Abstract",
+       "quote": "Two open‐label studies evaluated the pharmacokinetics (PK), tolerability, and relative bioavailability of sublingual cyclobenzaprine HCl in healthy adults.",
+       "sha": "eecb67476763bd97"
+      },
+      {
+       "label": "F5",
+       "ref": "daugherty_2026",
+       "where": "Abstract",
+       "quote": "Furthermore, this is the first report describing the active metabolite norcyclobenzaprine in clinical studies, showing an elimination half‐life of ∼60 h.",
+       "sha": "eecb67476763bd97"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "In healthy adults, cyclobenzaprine has a rapid elimination half-life of 3.1 hours and a terminal half-life of 31.9 hours.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "brioschi_2013",
+       "where": "Abstract",
+       "quote": "The purpose of this study was to investigate cyclobenzaprine pharmacokinetics and to evaluate bioequivalence between two different tablet formulations containing the drug.",
+       "sha": "42f6bd73f99ffb99"
+      },
+      {
+       "label": "F1",
+       "ref": "brioschi_2013",
+       "where": "Abstract",
+       "quote": "Cyclobenzaprine pharmacokinetics can be described by a multicompartment open model with an average rapid elimination half-life (t (1/2)β) of 3.1 hours and an average terminal elimination half-life (t (1/2)γ) of 31.9 hours.",
+       "sha": "42f6bd73f99ffb99"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it:  The passage refers to healthy subjects (not specified as adults) and describes average rapid elimination half-life and average terminal elimination half-life."
+    },
+    {
+     "part": "how4",
+     "text": "Earlier work found the elimination half-life can range from 8 to 37 hours in different people.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "brioschi_2013",
+       "where": "Abstract",
+       "quote": "The purpose of this study was to investigate cyclobenzaprine pharmacokinetics and to evaluate bioequivalence between two different tablet formulations containing the drug.",
+       "sha": "42f6bd73f99ffb99"
+      },
+      {
+       "label": "F3",
+       "ref": "brioschi_2013",
+       "where": "1. Introduction",
+       "quote": "Some authors describe the highly variable elimination half-life, ranging from 8 to 37 hours, while Darwish and coworkers describe the average values of 30–35 hours",
+       "sha": "ee98dd3fa2687b4d"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage states that \"some authors describe\" this half-life range; it does not explicitly state that earlier work found it or that it ranges in different people."
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. In healthy adults, cyclobenzaprine has a terminal half-life of 30 to 35 hours, and its active metabolite lasts about 60 hours. Blood tests can detect it.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "daugherty_2026",
+       "where": "Methods › Study 1 › Pharmacokinetic Sampling and Analysis",
+       "quote": "Cyclobenzaprine concentrations in plasma were assessed using high‐performance liquid chromatography with tandem mass spectrometry (HPLC‐MS/MS).",
+       "sha": "743287eff9e9cbb8"
+      },
+      {
+       "label": "F5",
+       "ref": "daugherty_2026",
+       "where": "Abstract",
+       "quote": "Furthermore, this is the first report describing the active metabolite norcyclobenzaprine in clinical studies, showing an elimination half‐life of ∼60 h.",
+       "sha": "eecb67476763bd97"
+      },
+      {
+       "label": "F4",
+       "ref": "daugherty_2026",
+       "where": "Methods › Study 1 › Model‐Based Analysis of Cyclobenzaprine Pharmacokinetic Data",
+       "quote": "Due to the short sampling window (48 h) compared to the terminal half‐life of cyclobenzaprine (30‐35 h), analysis of individual concentration–time profiles failed for many participants.",
+       "sha": "d75ac9e9917ebf95"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a word a 14-year-old would not know (“metabolite”): say it in everyday words, or explain it in brackets right after it"
+    },
+    {
+     "part": "but",
+     "text": "The elimination half-life is increased in elderly people and in patients with hepatic impairment.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "brioschi_2013",
+       "where": "1. Introduction",
+       "quote": "Its elimination half-life is increased in the elderly and in patients with hepatic impairment.",
+       "sha": "ee98dd3fa2687b4d"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "In healthy adults, the terminal half-life of cyclobenzaprine is 30 to 35 hours, and its active metabolite has an elimination half-life of about 60 hours.",
      "rests_on": [
       {
        "label": "DB",
@@ -509,11 +745,13 @@
        "sha": "eecb67476763bd97"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a word a 14-year-old would not know (“metabolite”): say it in everyday words, or explain it in brackets right after it; it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repea"
     },
     {
      "part": "how2",
-     "text": "In healthy adults, the drug leaves the body quickly at first, then slowly. Earlier work found the time it stays can range from 8 to 37 hours.",
+     "text": "In healthy human subjects, cyclobenzaprine has an average rapid elimination half-life of 3.1 hours and an average terminal elimination half-life of 31.9 hours.",
      "rests_on": [
       {
        "label": "DA",
@@ -528,18 +766,9 @@
        "where": "Abstract",
        "quote": "Cyclobenzaprine pharmacokinetics can be described by a multicompartment open model with an average rapid elimination half-life (t (1/2)β) of 3.1 hours and an average terminal elimination half-life (t (1/2)γ) of 31.9 hours.",
        "sha": "42f6bd73f99ffb99"
-      },
-      {
-       "label": "F3",
-       "ref": "brioschi_2013",
-       "where": "1. Introduction",
-       "quote": "Some authors describe the highly variable elimination half-life, ranging from 8 to 37 hours, while Darwish and coworkers describe the average values of 30–35 hours",
-       "sha": "ee98dd3fa2687b4d"
       }
      ],
-     "ok": false,
-     "by": "our own checker",
-     "said": "our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure"
+     "ok": true
     }
    ]
   },
@@ -549,8 +778,59 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes. In healthy adults, cyclobenzaprine stays in the body for 30 to 35 hours, and its active form lasts about 60 hours.",
+     "text": "Yes. In healthy adults, cyclobenzaprine stays in the body for 30 to 35 hours, and a blood test can find it.",
      "rests_on": [
+      {
+       "label": "F6",
+       "ref": "daugherty_2026",
+       "where": "Methods › Study 1 › Pharmacokinetic Sampling and Analysis",
+       "quote": "Cyclobenzaprine concentrations in plasma were assessed using high‐performance liquid chromatography with tandem mass spectrometry (HPLC‐MS/MS).",
+       "sha": "743287eff9e9cbb8"
+      },
+      {
+       "label": "F5",
+       "ref": "daugherty_2026",
+       "where": "Abstract",
+       "quote": "Furthermore, this is the first report describing the active metabolite norcyclobenzaprine in clinical studies, showing an elimination half‐life of ∼60 h.",
+       "sha": "eecb67476763bd97"
+      },
+      {
+       "label": "F4",
+       "ref": "daugherty_2026",
+       "where": "Methods › Study 1 › Model‐Based Analysis of Cyclobenzaprine Pharmacokinetic Data",
+       "quote": "Due to the short sampling window (48 h) compared to the terminal half‐life of cyclobenzaprine (30‐35 h), analysis of individual concentration–time profiles failed for many participants.",
+       "sha": "d75ac9e9917ebf95"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passages state that cyclobenzaprine has a terminal half-life of 30–35 hours, not that it stays in the body for 30 to 35 hours, and they describe assessing plasma concentrations using HPLC-MS/MS in a specific study rather than stating th"
+    },
+    {
+     "part": "but",
+     "text": "It stays longer in older people and people with liver problems.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "brioschi_2013",
+       "where": "1. Introduction",
+       "quote": "Its elimination half-life is increased in the elderly and in patients with hepatic impairment.",
+       "sha": "ee98dd3fa2687b4d"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "In healthy adults, the body breaks cyclobenzaprine into a new chemical that stays for about 60 hours.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "daugherty_2026",
+       "where": "Abstract",
+       "quote": "Two open‐label studies evaluated the pharmacokinetics (PK), tolerability, and relative bioavailability of sublingual cyclobenzaprine HCl in healthy adults.",
+       "sha": "eecb67476763bd97"
+      },
       {
        "label": "F4",
        "ref": "daugherty_2026",
@@ -564,31 +844,22 @@
        "where": "Abstract",
        "quote": "Furthermore, this is the first report describing the active metabolite norcyclobenzaprine in clinical studies, showing an elimination half‐life of ∼60 h.",
        "sha": "eecb67476763bd97"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages state that the terminal half-life of cyclobenzaprine is 30-35 hours, but the active metabolite norcyclobenzaprine has an elimination half-life of ~60 hours; the sentence incorrectly conflates the two by stating that cyclobenzap"
-    },
-    {
-     "part": "but",
-     "text": "The time it stays in the body is longer in elderly people and those with liver problems.",
-     "rests_on": [
+      },
       {
-       "label": "F2",
-       "ref": "brioschi_2013",
-       "where": "1. Introduction",
-       "quote": "Its elimination half-life is increased in the elderly and in patients with hepatic impairment.",
-       "sha": "ee98dd3fa2687b4d"
+       "label": "F6",
+       "ref": "daugherty_2026",
+       "where": "Methods › Study 1 › Pharmacokinetic Sampling and Analysis",
+       "quote": "Cyclobenzaprine concentrations in plasma were assessed using high‐performance liquid chromatography with tandem mass spectrometry (HPLC‐MS/MS).",
+       "sha": "743287eff9e9cbb8"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (The answer does not directly address whether a drug test can find cyclobenzaprine.)"
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage states that the active metabolite norcyclobenzaprine has an elimination half-life of ~60 hours, which is the time required for its concentration to decrease by half, not that it stays in the body for about 60 hours."
     },
     {
-     "part": "how3",
-     "text": "In healthy adults, the drug leaves the body quickly at first, then slowly over 31.9 hours.",
+     "part": "how2",
+     "text": "In healthy people, the drug leaves the body quickly at first, then slowly over 31.9 hours.",
      "rests_on": [
       {
        "label": "DA",
@@ -603,20 +874,6 @@
        "where": "Abstract",
        "quote": "Cyclobenzaprine pharmacokinetics can be described by a multicompartment open model with an average rapid elimination half-life (t (1/2)β) of 3.1 hours and an average terminal elimination half-life (t (1/2)γ) of 31.9 hours.",
        "sha": "42f6bd73f99ffb99"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how4",
-     "text": "Earlier work found the time it stays in the body can range from 8 to 37 hours.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "brioschi_2013",
-       "where": "Abstract",
-       "quote": "The purpose of this study was to investigate cyclobenzaprine pharmacokinetics and to evaluate bioequivalence between two different tablet formulations containing the drug.",
-       "sha": "42f6bd73f99ffb99"
       },
       {
        "label": "F3",
@@ -626,57 +883,11 @@
        "sha": "ee98dd3fa2687b4d"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage states that cyclobenzaprine has an average terminal elimination half-life of 31.9 hours, not that it leaves the body over 31.9 hours."
     }
    ]
-  }
- ],
- "dropped": [
-  {
-   "try": 3,
-   "part": "how1",
-   "text": "In healthy adults, the active form of cyclobenzaprine stays in the body for about 60 hours.",
-   "rests_on": [
-    {
-     "label": "DB",
-     "ref": "daugherty_2026",
-     "where": "Abstract",
-     "quote": "Two open‐label studies evaluated the pharmacokinetics (PK), tolerability, and relative bioavailability of sublingual cyclobenzaprine HCl in healthy adults.",
-     "sha": "eecb67476763bd97"
-    },
-    {
-     "label": "F5",
-     "ref": "daugherty_2026",
-     "where": "Abstract",
-     "quote": "Furthermore, this is the first report describing the active metabolite norcyclobenzaprine in clinical studies, showing an elimination half‐life of ∼60 h.",
-     "sha": "eecb67476763bd97"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
-  },
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "In healthy adults, the main drug stays in the body for 30 to 35 hours.",
-   "rests_on": [
-    {
-     "label": "DB",
-     "ref": "daugherty_2026",
-     "where": "Abstract",
-     "quote": "Two open‐label studies evaluated the pharmacokinetics (PK), tolerability, and relative bioavailability of sublingual cyclobenzaprine HCl in healthy adults.",
-     "sha": "eecb67476763bd97"
-    },
-    {
-     "label": "F4",
-     "ref": "daugherty_2026",
-     "where": "Methods › Study 1 › Model‐Based Analysis of Cyclobenzaprine Pharmacokinetic Data",
-     "quote": "Due to the short sampling window (48 h) compared to the terminal half‐life of cyclobenzaprine (30‐35 h), analysis of individual concentration–time profiles failed for many participants.",
-     "sha": "d75ac9e9917ebf95"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it repeats 9 words of the short answer (“stays in the body for 30 to 35 hours”): each line of How adds something the short answer does not already say"
   }
  ],
  "place": {
