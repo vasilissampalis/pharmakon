@@ -17,7 +17,7 @@
  "made": {
   "on": "2026-12-12",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
+   "reader": "groq:openai/gpt-oss-20b",
    "writer": "gemini:gemma-4-26b-a4b-it",
    "checker": "gemini:gemini-3.5-flash-lite",
    "planner": "gemini:gemma-4-31b-it",
@@ -25,13 +25,10 @@
    "team": "team Z",
    "reader_2": "gemini:gemini-3.1-flash-lite",
    "reader_3": "openrouter:openai/gpt-oss-120b",
-   "also1_else": "gemini:gemma-4-31b-it"
+   "also1_else": "gemini:gemma-4-31b-it",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "48972696322",
-  "read_by": {
-   "gpt-oss-20b": 3,
-   "gemma-4-31b-it": 1
-  },
+  "run": "48973590363",
   "read_seconds": 100,
   "from": {
    "papers": 1,
@@ -39,15 +36,16 @@
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 292
+  "seconds": 245
  },
  "status": "none",
  "why": "no draft passed: the form was wrong: no JSON",
  "gates": {
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-20b read from there",
   "time": "3 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "3 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "3 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8348) try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8435)"
+  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8348) try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8429)"
  },
  "sources": [
   {
@@ -212,6 +210,14 @@
    "why": "no draft passed: the form was wrong: no JSON",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-12",
+   "lane": 20,
+   "status": "none",
+   "why": "no draft passed: the form was wrong: no JSON",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -242,7 +248,14 @@
    "kind": "review",
    "at": "10.15386/mpr-1564",
    "kept": 0,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "Review paper on genotyping and phenotyping in fluoropyrimidine treatment",
+     "quote": "Fluoropyrimidines, after more than 50 years from their discovery, are still the treatment of many types of cancer, and it is estimated that two million patients receive fluoropyrimidine therapy annual",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Individualized Dosing of Fluoropyrimidine-Based Chemotherapy to Prevent Severe Fluoropyrimidine-Related Toxicity: What Are the Options?",
@@ -283,8 +296,14 @@
    "kind": "review",
    "at": "10.6004/jadpro.2014.5.3.5",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "Case report of a colorectal cancer patient with delayed capecitabine toxicity due to DPD deficiency",
+     "quote": "Mr. D., a 55-year-old male, presented to the medical oncology service with a diagnosis of stage III adenocarcinoma of the sigmoid colon.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Pretreatment serum uracil concentration as a predictor of severe and fatal fluoropyrimidine-associated toxicity",
@@ -292,7 +311,8 @@
    "kind": "study",
    "at": "10.1038/bjc.2017.94",
    "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   }
  ],
  "plan": {
