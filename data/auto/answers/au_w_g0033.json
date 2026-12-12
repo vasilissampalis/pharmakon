@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_g0033",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_g0033",
  "question": "How long do 3-MeO-PCP and other PCP-like drugs stay in your body, and can a drug test find them?",
@@ -15,43 +15,38 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-07",
+  "on": "2026-12-12",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "@cf/openai/gpt-oss-120b",
-   "planner": "groq:openai/gpt-oss-120b",
+   "reader": "gemini:gemma-4-31b-it",
+   "writer": "gemini:gemma-4-26b-a4b-it",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "gemini:gemma-4-31b-it",
    "also1": "gemini:gemini-3.5-flash-lite",
    "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "team": "team K",
+   "reader_2": "gemini:gemini-3.5-flash-lite",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
    "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "47741206640",
-  "read_by": {
-   "gemini-3.5-flash-lite": 3,
-   "gpt-oss-20b": 1,
-   "gemini-3.1-flash-lite": 1
-  },
-  "read_seconds": 10,
+  "run": "48987207682",
+  "read_seconds": 19,
   "from": {
    "papers": 2,
    "summaries": 0,
-   "official": 2
+   "official": 0
   },
-  "neurons": 506.0,
-  "seconds": 124
+  "neurons": 0.0,
+  "seconds": 206
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (the word it opens with (“Yes”) is not the answer the passages bear out: The opening word 'Yes' does not fairly answer the asked question, which is not a yes/no question.); but (The passage reports only the number of reported cases; it does not state that the information is limited or that the limitation is caused by the small number of cases.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "read": "4 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 1 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “3-MeO-PCP can be found in blood and urine. PCP, a different drug, can be found in urine for up to 14 days.”: it does not answer the question itself",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.50, but 0.29, how1 0.97, how2 0.81",
-  "check": "short: NOT accepted: the word it opens with (“Yes”) is not the answer the passages bear out: The opening word 'Yes' does not address the multi‑part question about how long 3‑MeO‑PCP and related drugs stay in the body and whether a drug test can detect them; it ; but: NOT accepted: adds claim 'may vary between individuals' which is not stated in the passage; how1: accepted; how2: accepted"
+  "read": "4 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 7228)",
+  "rules": "broken at try 3: how2: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how2: it repeats 12 words of the short answer (“earlier work by two research groups estimated the time”): each line of How adds something the short answer does not already say; but: a clinical word where an everyday one exists (“intoxication”): say it plainly",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.73, but 0.21, how2 0.89",
+  "check": "not accepted at try 2: a second reader did not accept short (the word it opens with (“Yes”) is not the answer the passages bear out: The opening word 'Yes' does not fairly answer the asked question, which is not a yes/no question.); but (The passage reports only the number of reported cases; it does not state that the information is limited or that the limitation is caused by the small number of cases.). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
  },
  "sources": [
   {
@@ -108,10 +103,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-07",
+     "verified_on": "2026-12-12",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-07"
+      "checked_on": "2026-12-12"
      }
     },
     "volume": "98",
@@ -128,25 +123,38 @@
    "people": true,
    "near": 0.727,
    "money": [],
-   "design": null,
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Here, we report 2 cases of 3-MeO-PCP intoxication in the same patient, and summarize the manifestations of this intoxication reported in literature.",
+    "text": "A case report and literature review of 3-MeO-PCP intoxication."
+   },
    "findings": [
     {
      "passage": 35,
      "where": "Discussion › Management",
-     "quote": "3‑MeO‑PCP's half‑life in vivo (estimated at 10 and 11 hours by 2 different research groups) explains the rapid clinical improvement observed in 3‑MeO‑PCP‑only intoxications.",
-     "text": "The half‑life of 3‑MeO‑PCP in humans is estimated to be 10 to 11 hours.",
+     "quote": "3-MeO-PCP's half-life in vivo (estimated at 10 and 11 hours by 2 different research groups) explains the rapid clinical improvement observed in 3-MeO-PCP-only intoxications.",
+     "text": "The half-life of 3-MeO-PCP in vivo is estimated to be between 10 and 11 hours.",
      "id": "F1",
      "second_hand": "3-MeO-PCP's half-life in vivo (estimated at 10 and 11 hours by 2 different research groups) explains the rapid clinical improvement observed in 3-MeO-PCP-only intoxications."
+    },
+    {
+     "passage": 31,
+     "where": "Discussion › Confusion between 3-MeO-PCP and its isomers",
+     "quote": "In view of the patient's account and the label on the sachet, we first confirmed that the powder contained 3-MeO-PCP. Indeed, we were, thus, able to detect this compound in the patient's blood and urine samples.",
+     "text": "3-MeO-PCP can be detected in the blood and urine samples of people who use it.",
+     "id": "F2",
+     "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 35,
-     "where": "Discussion › Management",
-     "quote": "3‑MeO‑PCP's half‑life in vivo (estimated at 10 and 11 hours by 2 different research groups) explains the rapid clinical improvement observed in 3‑MeO‑PCP‑only intoxications.",
-     "text": "The half‑life estimate is based on two research groups and may vary between individuals.",
+     "passage": 20,
+     "where": "Discussion › Clinical and biochemical manifestations",
+     "quote": "In a review of the literature, we found only 9 other reports of nonfatal intoxications with 3-MeO-PCP alone.",
+     "text": "There are only 9 other reported cases of nonfatal intoxications involving 3-MeO-PCP alone in the literature.",
      "id": "L1",
-     "second_hand": "3-MeO-PCP's half-life in vivo (estimated at 10 and 11 hours by 2 different research groups) explains the rapid clinical improvement observed in 3-MeO-PCP-only intoxications."
+     "second_hand": ""
     }
    ],
    "tag": "A"
@@ -189,10 +197,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-07",
+     "verified_on": "2026-12-12",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-07"
+      "checked_on": "2026-12-12"
      }
     },
     "volume": "3",
@@ -211,143 +219,36 @@
    "money": [
     "AcknowledgementsThe authors would like to acknowledge Michael Orris, DO, and Elliot Blum for their assistance.Conflicts of interestNone.Open AccessThis article is distributed under the terms of the Creative Commons Attribution Noncommercial License which permits any noncommercial use, distribution, and reproduction in any medium, provided the original author(s) and source are credited."
    ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "This report describes two cases with unexplained positive results for phencyclidine (PCP).",
-    "text": "A case report describing two cases with unexplained positive results for phencyclidine."
-   },
+   "design": null,
    "findings": [
     {
      "passage": 8,
      "where": "Discussion",
      "quote": "PCP can be seen in the urine 4-6 h after use and can be detected for up to 14 days.",
-     "text": "PCP can be seen in the urine 4 to 6 hours after use and can be detected for up to 14 days.",
-     "id": "F2",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "B"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "healthcanada_pcp",
-    "type": "webpage",
-    "title": "PCP",
-    "author": [
-     {
-      "literal": "Health Canada"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      [
-       2023,
-       2,
-       8
-      ]
-     ]
-    },
-    "URL": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/pcp.html",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       12,
-       7
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-07"
-    },
-    "publisher": "Government of Canada"
-   },
-   "title": "PCP",
-   "year": 2023,
-   "kind": "official",
-   "people": true,
-   "near": 0.49,
-   "name": "Health Canada",
-   "short": "Health Canada",
-   "tier": 1,
-   "address": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/pcp.html",
-   "money": [],
-   "label": false,
-   "design": null,
-   "findings": [
-    {
-     "passage": 3,
-     "where": "About PCP",
-     "quote": "The effects last about 4 to 6 hours depending on how much PCP you take and how you take it.",
-     "text": "The effects of PCP last about 4 to 6 hours depending on how much you take and how you take it.",
+     "text": "PCP can be detected in urine starting 4-6 hours after use and for up to 14 days.",
      "id": "F3",
      "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "C"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "frank_pcp",
-    "type": "webpage",
-    "title": "PCP",
-    "author": [
-     {
-      "literal": "FRANK"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      []
-     ]
     },
-    "URL": "https://www.talktofrank.com/drug/pcp",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       12,
-       7
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-07"
-    }
-   },
-   "title": "PCP",
-   "year": null,
-   "kind": "official",
-   "people": true,
-   "near": 0.476,
-   "name": "FRANK",
-   "short": "FRANK",
-   "tier": 1,
-   "address": "https://www.talktofrank.com/drug/pcp",
-   "money": [],
-   "label": false,
-   "design": null,
-   "findings": [
     {
-     "passage": 5,
-     "where": "Mixing PCP with other drugs / How does it make people behave?",
-     "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
-     "text": "How long the effects last and the drug stays in your system depends on how much you have taken, your size, and what other drugs you may have also taken.",
+     "passage": 16,
+     "where": "Conclusion",
+     "quote": "Lamotrigine has the potential to provide a false-positive result for PCP on the Bio-Rad TOX/See rapid urine toxicology screen.",
+     "text": "Lamotrigine can cause a false-positive result for PCP on the Bio-Rad TOX/See rapid urine toxicology screen.",
      "id": "F4",
      "second_hand": ""
     }
    ],
-   "limits": [],
-   "tag": "D"
+   "limits": [
+    {
+     "passage": 16,
+     "where": "Conclusion",
+     "quote": "Further research is warranted to elucidate the basis for the false-positive PCP result caused by lamotrigine on this and other rapid urine DOA assays.",
+     "text": "The scientific basis for why lamotrigine causes false-positive PCP results on this and other rapid urine drug tests is not yet understood.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
+   "tag": "B"
   }
  ],
  "parts": [],
@@ -401,6 +302,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-07",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -409,27 +318,8 @@
    "read": "full",
    "kind": "review",
    "at": "10.1097/md.0000000000018295",
-   "kept": 1,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "Case report and literature review of 3‑MeO‑PCP intoxication",
-     "quote": "Intoxication with 3-MeO-PCP alone: A case report and literature review (2019), Medicine.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "finding",
-     "text": "3‑MeO‑PCP can be detected in blood and urine samples.",
-     "quote": "we were, thus, able to detect this compound in the patient's blood and urine samples.",
-     "why": "a number of the sentence is not in its quote"
-    },
-    {
-     "kind": "limit",
-     "text": "Detection of 3‑MeO‑PCP requires specialized analytical techniques and may not be routinely available in all drug‑testing laboratories.",
-     "quote": "Several analytical techniques (ie, liquid chromatography with diode array detection, gas chromatography mass spectrometry, and LC‑HRMS) were needed to differentiate 3‑MeO‑PCP from its isomers, such as",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "kept": 2,
+   "thrown": []
   },
   {
    "title": "3-Methoxy-Phencyclidine Induced Psychotic Disorder: A Literature Review and an <sup>18</sup>F-FDG PET/CT Case Report",
@@ -451,30 +341,52 @@
    "read": "full",
    "kind": "other",
    "at": "10.1007/s12245-010-0235-3",
-   "kept": 1,
-   "thrown": []
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "A report describing two cases of false-positive phencyclidine (PCP) results on a rapid urine toxicology screen linked to lamotrigine use.",
+     "quote": "This report describes two cases with unexplained positive results for phencyclidine (PCP). This case will correlate lamotrigine (Lamictal®) use with false-positive results for PCP on a rapid urine tox",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "PCP",
    "read": "page",
    "kind": "official",
    "at": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/pcp.html",
-   "kept": 1,
-   "thrown": []
+   "kept": 0,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "The effects of PCP last about 4 to 6 hours depending on the amount taken and the method of use.",
+     "quote": "The effects last about 4 to 6 hours depending on how much PCP you take and how you take it.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "PCP",
    "read": "page",
    "kind": "official",
    "at": "https://www.talktofrank.com/drug/pcp",
-   "kept": 1,
-   "thrown": []
+   "kept": 0,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "The duration of the effects and the time the drug remains in the system depends on the amount taken, the person's size, and the use of other drugs.",
+     "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   }
  ],
  "plan": {
   "short": [
    "F1",
-   "F2"
+   "F2",
+   "F3"
   ],
   "direct": "Yes",
   "but": [
@@ -482,122 +394,88 @@
   ],
   "how": [
    [
-    "F1"
+    "DA",
+    "F1",
+    "F2"
    ],
    [
-    "F2"
+    "F3"
    ]
   ],
   "unanswered": "other PCP-like drugs"
  },
+ "dropped": [
+  {
+   "try": 2,
+   "part": "how1",
+   "text": "In one reported case, 3-MeO-PCP was detected in the patient's blood and urine samples. Earlier work found the time for half of the drug to leave the blood is between 10 and 11 hours.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "berar_2019",
+     "where": "Abstract",
+     "quote": "Here, we report 2 cases of 3-MeO-PCP intoxication in the same patient, and summarize the manifestations of this intoxication reported in literature.",
+     "sha": "d9196508274ec132"
+    },
+    {
+     "label": "F1",
+     "ref": "berar_2019",
+     "where": "Discussion › Management",
+     "quote": "3-MeO-PCP's half-life in vivo (estimated at 10 and 11 hours by 2 different research groups) explains the rapid clinical improvement observed in 3-MeO-PCP-only intoxications.",
+     "sha": "32edae4ded5243e9"
+    },
+    {
+     "label": "F2",
+     "ref": "berar_2019",
+     "where": "Discussion › Confusion between 3-MeO-PCP and its isomers",
+     "quote": "In view of the patient's account and the label on the sachet, we first confirmed that the powder contained 3-MeO-PCP. Indeed, we were, thus, able to detect this compound in the patient's blood and urine samples.",
+     "sha": "512c53e8ea3e344a"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 10 words of the short answer (“to leave the blood is between 10 and 11”): each line of How adds something the short answer does not already say"
+  }
+ ],
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.4953,
-   "but": 0.2911,
-   "how1": 0.9718,
-   "how2": 0.8074
+   "short": 0.7306,
+   "but": 0.2127,
+   "how2": 0.8926
   },
   "scores_quotes_alone": {
-   "short": 0.3988,
-   "but": 0.1326,
-   "how1": 0.9647,
-   "how2": 0.4681
+   "short": 0.7392,
+   "but": 0.4144,
+   "how2": 0.6039
   }
  },
  "tries": [
-  {
-   "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes. Two research groups estimated 3-MeO-PCP's half-life at 10 to 11 hours. PCP, a different drug, can be found in urine for up to 14 days.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "berar_2019",
-       "where": "Discussion › Management",
-       "quote": "3‑MeO‑PCP's half‑life in vivo (estimated at 10 and 11 hours by 2 different research groups) explains the rapid clinical improvement observed in 3‑MeO‑PCP‑only intoxications.",
-       "sha": "32edae4ded5243e9"
-      },
-      {
-       "label": "F2",
-       "ref": "geraci_2010",
-       "where": "Discussion",
-       "quote": "PCP can be seen in the urine 4-6 h after use and can be detected for up to 14 days.",
-       "sha": "771ba3e7f6be40ed"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The opening word \"Yes\" attempts to answer a question that asks for quantitative information and detection capability; it is not a yes/no question, so \"Yes\" is not a fai"
-    },
-    {
-     "part": "but",
-     "text": "The 3-MeO-PCP half-life estimate is based on two research groups and may vary between individuals.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "berar_2019",
-       "where": "Discussion › Management",
-       "quote": "3‑MeO‑PCP's half‑life in vivo (estimated at 10 and 11 hours by 2 different research groups) explains the rapid clinical improvement observed in 3‑MeO‑PCP‑only intoxications.",
-       "sha": "32edae4ded5243e9"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "adds the claim \"may vary between individuals\" which is not stated in the passage"
-    },
-    {
-     "part": "how1",
-     "text": "Two research groups estimated the time for half of 3-MeO-PCP to leave the blood at 10 to 11 hours.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "berar_2019",
-       "where": "Discussion › Management",
-       "quote": "3‑MeO‑PCP's half‑life in vivo (estimated at 10 and 11 hours by 2 different research groups) explains the rapid clinical improvement observed in 3‑MeO‑PCP‑only intoxications.",
-       "sha": "32edae4ded5243e9"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "PCP, a different drug, can be seen in urine 4 to 6 hours after use and detected for up to 14 days.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "geraci_2010",
-       "where": "Discussion",
-       "quote": "PCP can be seen in the urine 4-6 h after use and can be detected for up to 14 days.",
-       "sha": "771ba3e7f6be40ed"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
   {
    "try": 2,
    "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Earlier work estimated 3-MeO-PCP's half-life at 10 to 11 hours. PCP, a different drug, can be found in urine for up to 14 days.",
+     "text": "Yes, 3-MeO-PCP can be found in blood and urine. Earlier work estimated the time for half of it to leave the blood is between 10 and 11 hours. PCP, a different drug, can be found in urine for up to 14 days.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "berar_2019",
        "where": "Discussion › Management",
-       "quote": "3‑MeO‑PCP's half‑life in vivo (estimated at 10 and 11 hours by 2 different research groups) explains the rapid clinical improvement observed in 3‑MeO‑PCP‑only intoxications.",
+       "quote": "3-MeO-PCP's half-life in vivo (estimated at 10 and 11 hours by 2 different research groups) explains the rapid clinical improvement observed in 3-MeO-PCP-only intoxications.",
        "sha": "32edae4ded5243e9"
       },
       {
        "label": "F2",
+       "ref": "berar_2019",
+       "where": "Discussion › Confusion between 3-MeO-PCP and its isomers",
+       "quote": "In view of the patient's account and the label on the sachet, we first confirmed that the powder contained 3-MeO-PCP. Indeed, we were, thus, able to detect this compound in the patient's blood and urine samples.",
+       "sha": "512c53e8ea3e344a"
+      },
+      {
+       "label": "F3",
        "ref": "geraci_2010",
        "where": "Discussion",
        "quote": "PCP can be seen in the urine 4-6 h after use and can be detected for up to 14 days.",
@@ -606,44 +484,30 @@
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it does not answer the question itself (Sentence 1 correctly reports the half‑life estimate for 3‑MeO‑PCP and the urine detection window for PCP as stated in the passages, but it does not fully answer the asked question about detection of 3‑MeO‑PCP. Sentence 2 provides a limitati)"
+     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The opening word 'Yes' does not fairly answer the asked question, which is not a yes/no question."
     },
     {
      "part": "but",
-     "text": "The half-life estimate comes from two research groups.",
+     "text": "This information is limited because there are only 9 other reported cases of nonfatal intoxications involving 3-MeO-PCP alone in the literature.",
      "rests_on": [
       {
        "label": "L1",
        "ref": "berar_2019",
-       "where": "Discussion › Management",
-       "quote": "3‑MeO‑PCP's half‑life in vivo (estimated at 10 and 11 hours by 2 different research groups) explains the rapid clinical improvement observed in 3‑MeO‑PCP‑only intoxications.",
-       "sha": "32edae4ded5243e9"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Two research groups estimated 3-MeO-PCP's half-life in humans at 10 and 11 hours.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "berar_2019",
-       "where": "Discussion › Management",
-       "quote": "3‑MeO‑PCP's half‑life in vivo (estimated at 10 and 11 hours by 2 different research groups) explains the rapid clinical improvement observed in 3‑MeO‑PCP‑only intoxications.",
-       "sha": "32edae4ded5243e9"
+       "where": "Discussion › Clinical and biochemical manifestations",
+       "quote": "In a review of the literature, we found only 9 other reports of nonfatal intoxications with 3-MeO-PCP alone.",
+       "sha": "347ca80a33c35324"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "the sentence adds 'in humans' which is not specified in the passage"
+     "said": "The passage reports only the number of reported cases; it does not state that the information is limited or that the limitation is caused by the small number of cases."
     },
     {
      "part": "how2",
-     "text": "PCP, a different drug, can be seen in urine 4 to 6 hours after use and detected for up to 14 days.",
+     "text": "PCP can be seen in the urine 4-6 hours after use and can be detected for up to 14 days.",
      "rests_on": [
       {
-       "label": "F2",
+       "label": "F3",
        "ref": "geraci_2010",
        "where": "Discussion",
        "quote": "PCP can be seen in the urine 4-6 h after use and can be detected for up to 14 days.",
@@ -656,67 +520,95 @@
   },
   {
    "try": 3,
-   "why": "the last draft: no answer",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Yes. Earlier work estimated 3-MeO-PCP leaves the blood in 10 to 11 hours. PCP, a different drug, can be found in urine for up to 14 days.",
+     "text": "3-MeO-PCP can be found in blood and urine. Earlier work by two research groups estimated the time for half of the drug to leave the blood is between 10 and 11 hours. PCP, a different drug, can be found in urine for up to 14 days.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "berar_2019",
        "where": "Discussion › Management",
-       "quote": "3‑MeO‑PCP's half‑life in vivo (estimated at 10 and 11 hours by 2 different research groups) explains the rapid clinical improvement observed in 3‑MeO‑PCP‑only intoxications.",
+       "quote": "3-MeO-PCP's half-life in vivo (estimated at 10 and 11 hours by 2 different research groups) explains the rapid clinical improvement observed in 3-MeO-PCP-only intoxications.",
        "sha": "32edae4ded5243e9"
       },
       {
        "label": "F2",
+       "ref": "berar_2019",
+       "where": "Discussion › Confusion between 3-MeO-PCP and its isomers",
+       "quote": "In view of the patient's account and the label on the sachet, we first confirmed that the powder contained 3-MeO-PCP. Indeed, we were, thus, able to detect this compound in the patient's blood and urine samples.",
+       "sha": "512c53e8ea3e344a"
+      },
+      {
+       "label": "F3",
        "ref": "geraci_2010",
        "where": "Discussion",
        "quote": "PCP can be seen in the urine 4-6 h after use and can be detected for up to 14 days.",
        "sha": "771ba3e7f6be40ed"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The opening word 'Yes' does not address the multi‑part question about how long 3‑MeO‑PCP and related drugs stay in the body and whether a drug test can detect them; it "
+     "ok": true
     },
     {
      "part": "but",
-     "text": "The 3-MeO-PCP time is an estimate from two groups and may vary between individuals.",
+     "text": "Only 9 other nonfatal cases of intoxication with 3-MeO-PCP alone have been reported in the literature.",
      "rests_on": [
       {
        "label": "L1",
        "ref": "berar_2019",
-       "where": "Discussion › Management",
-       "quote": "3‑MeO‑PCP's half‑life in vivo (estimated at 10 and 11 hours by 2 different research groups) explains the rapid clinical improvement observed in 3‑MeO‑PCP‑only intoxications.",
-       "sha": "32edae4ded5243e9"
+       "where": "Discussion › Clinical and biochemical manifestations",
+       "quote": "In a review of the literature, we found only 9 other reports of nonfatal intoxications with 3-MeO-PCP alone.",
+       "sha": "347ca80a33c35324"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "adds claim 'may vary between individuals' which is not stated in the passage"
+     "by": "a rule",
+     "said": "a rule: a clinical word where an everyday one exists (“intoxication”): say it plainly"
     },
     {
      "part": "how1",
-     "text": "Two research groups estimated the time for half of 3-MeO-PCP to leave the blood is 10 to 11 hours.",
+     "text": "In one patient, 3-MeO-PCP was detected in blood and urine samples.",
      "rests_on": [
       {
-       "label": "F1",
+       "label": "DA",
        "ref": "berar_2019",
-       "where": "Discussion › Management",
-       "quote": "3‑MeO‑PCP's half‑life in vivo (estimated at 10 and 11 hours by 2 different research groups) explains the rapid clinical improvement observed in 3‑MeO‑PCP‑only intoxications.",
-       "sha": "32edae4ded5243e9"
+       "where": "Abstract",
+       "quote": "Here, we report 2 cases of 3-MeO-PCP intoxication in the same patient, and summarize the manifestations of this intoxication reported in literature.",
+       "sha": "d9196508274ec132"
+      },
+      {
+       "label": "F2",
+       "ref": "berar_2019",
+       "where": "Discussion › Confusion between 3-MeO-PCP and its isomers",
+       "quote": "In view of the patient's account and the label on the sachet, we first confirmed that the powder contained 3-MeO-PCP. Indeed, we were, thus, able to detect this compound in the patient's blood and urine samples.",
+       "sha": "512c53e8ea3e344a"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "PCP, a different drug, can be seen in urine 4 to 6 hours after use and detected for up to 14 days.",
+     "text": "Earlier work by two research groups estimated the time for half of 3-MeO-PCP to leave the blood is between 10 and 11 hours.",
      "rests_on": [
       {
-       "label": "F2",
+       "label": "F1",
+       "ref": "berar_2019",
+       "where": "Discussion › Management",
+       "quote": "3-MeO-PCP's half-life in vivo (estimated at 10 and 11 hours by 2 different research groups) explains the rapid clinical improvement observed in 3-MeO-PCP-only intoxications.",
+       "sha": "32edae4ded5243e9"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 12 words of the short answer (“earlier work by two research groups estimated the time”): each line of How adds someth"
+    },
+    {
+     "part": "how3",
+     "text": "PCP can be seen in urine 4-6 hours after use and can be detected for up to 14 days.",
+     "rests_on": [
+      {
+       "label": "F3",
        "ref": "geraci_2010",
        "where": "Discussion",
        "quote": "PCP can be seen in the urine 4-6 h after use and can be detected for up to 14 days.",
