@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_0016",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_0016",
  "question": "Is sugar really as addictive as cocaine?",
@@ -17,38 +17,304 @@
   "cocaine"
  ],
  "made": {
-  "on": "2026-12-04",
+  "on": "2026-12-12",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "gemini:gemini-3.5-flash-lite",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.1-flash-lite",
-   "team": "team Z",
-   "reader_2": "gemini:gemini-3.1-flash-lite",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "also1_else": "gemini:gemma-4-31b-it"
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "47379755868",
-  "read_seconds": 100,
+  "run": "48965825474",
+  "read_by": {
+   "gemini-3.5-flash-lite": 5,
+   "gemini-3.1-flash-lite": 4,
+   "gpt-oss-20b": 1
+  },
+  "read_seconds": 32,
   "from": {
-   "papers": 0,
+   "papers": 2,
    "summaries": 0,
-   "official": 0
+   "official": 1
   },
   "neurons": 0.0,
-  "seconds": 100
+  "seconds": 163
  },
  "status": "none",
- "why": "no source that can be read gave a finding for this question (5 source(s) could not be fetched just now, 5 of them for want of time: tried again in the next run)",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "time": "5 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "read": "7 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.77, but 0.08, how1 0.68, how2 0.97",
+  "check": "short: NOT accepted: it does not answer the question itself; but: accepted; how1: accepted; how2: accepted",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 3 of 4"
  },
- "sources": [],
+ "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "lustig_2025",
+    "type": "article-journal",
+    "title": "The battle over “food addiction”",
+    "author": [
+     {
+      "family": "Lustig",
+      "given": "Robert H."
+     }
+    ],
+    "container-title": "Frontiers in Psychiatry",
+    "issued": {
+     "date-parts": [
+      [
+       2025
+      ]
+     ]
+    },
+    "DOI": "10.3389/fpsyt.2025.1621742",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-12",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-12"
+     }
+    },
+    "volume": "16",
+    "number": "1621742",
+    "PMCID": "PMC12423058"
+   },
+   "doi": "10.3389/fpsyt.2025.1621742",
+   "pmcid": "PMC12423058",
+   "title": "The battle over \"food addiction\"",
+   "year": 2025,
+   "journal": "Frontiers in psychiatry",
+   "kind": "review",
+   "people": true,
+   "near": 0.648,
+   "money": [
+    "The author(s) declare that no financial support was received for the research, and/or publication of this article.",
+    "The author declares that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Despite decades of nutrition, obesity, and diabetes research, and worsening prevalences and severities of virtually every chronic metabolic disease, the scientific community remains divided over the existence and veracity of the concept of food addiction.",
+    "text": "Review paper on food addiction focusing on sugar and ultraprocessed foods"
+   },
+   "findings": [
+    {
+     "passage": 22,
+     "where": "The case against sugar",
+     "quote": "A systematic review of the literature demonstrates that ultraprocessed foods have the highest addictive potential due to their added sugar content.",
+     "text": "Ultraprocessed foods have the highest addictive potential because of their added sugar content.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 22,
+     "where": "The case against sugar",
+     "quote": "Other than caffeine, the component with the highest score on the YFAS is sugar.",
+     "text": "Sugar scores highest on the YFAS among food components.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 24,
+     "where": "The case against sugar › Animal studies",
+     "quote": "Oral sucrose administration uniquely induces the acute reactant c‑fos in the ventral tegmental area (VTA), documenting activation of the reward pathway.",
+     "text": "In rodents, oral sucrose activates the reward pathway via c‑fos in the VTA.",
+     "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 37,
+     "where": "Reconciling the argument over food addiction vs. eating addiction",
+     "quote": "While sugar itself does not exhibit the DSM‑IV criteria of classic tolerance and withdrawal, sugar clearly meets the DSM‑5 requirements of tolerance and dependence (use despite conscious knowledge and recognition of their detriment).",
+     "text": "The paper notes that sugar does not meet DSM‑IV criteria for tolerance and withdrawal, only DSM‑5 criteria for tolerance and dependence.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
+   "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "zinsmaier_2022",
+    "type": "article-journal",
+    "title": "Cocaine-induced projection-specific and cell type-specific adaptations in the nucleus accumbens",
+    "author": [
+     {
+      "family": "Zinsmaier",
+      "given": "Alexander K."
+     },
+     {
+      "family": "Dong",
+      "given": "Yan"
+     },
+     {
+      "family": "Huang",
+      "given": "Yanhua H."
+     }
+    ],
+    "container-title": "Molecular Psychiatry",
+    "issued": {
+     "date-parts": [
+      [
+       2022
+      ]
+     ]
+    },
+    "DOI": "10.1038/s41380-021-01112-2",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-12",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-12"
+     },
+     "online_first_year": 2021
+    },
+    "volume": "27",
+    "issue": "1",
+    "page": "669-686",
+    "PMCID": "PMC8691189"
+   },
+   "doi": "10.1038/s41380-021-01112-2",
+   "pmcid": "PMC8691189",
+   "title": "Cocaine-induced projection-specific and cell type-specific adaptations in the nucleus accumbens",
+   "year": 2022,
+   "journal": "Molecular psychiatry",
+   "kind": "review",
+   "people": false,
+   "near": 0.56,
+   "money": [
+    "Acknowledgement:Preparation of this review was supported by NIH funds DA043826 (YHH), DA046346 (YHH), DA046491 (YHH), AA028145 (YHH), R01DA040620 (YD), R21DA047861 (YD), R37DA023206 (YD) and R21DA051010 (YD)."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "In this review, we discuss such cell type- and projection-specific adaptations induced by cocaine experience.",
+    "text": "A review of research on cocaine-induced neural adaptations in the nucleus accumbens."
+   },
+   "findings": [
+    {
+     "passage": 42,
+     "where": "Introduction › A glimpse of neuronal ensembles",
+     "quote": "For example, cocaine versus sucrose seeking in response to reward-associated cues engage distinct sets of NAcCo D1 MSNs in the same animals.",
+     "text": "In the same animals, cocaine seeking and sucrose seeking in response to reward-associated cues engage distinct sets of NAcCo D1 MSNs.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 47,
+     "where": "Introduction › Concluding remarks",
+     "quote": "Beyond cocaine, projection and cell-type specificities of NAc circuits have also been observed in seeking behaviors induced by other drugs of abuse as well as natural rewards, with similar and yet differential cellular and circuit features in each case",
+     "text": "Projection and cell-type specificities of NAc circuits have been observed in seeking behaviors induced by other drugs of abuse and natural rewards, with similar yet differential cellular and circuit features in each case.",
+     "id": "F5",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 36,
+     "where": "Introduction › NAc interneuron-specific changes › Cholinergic interneurons:",
+     "quote": "It is not known, however, whether these cocaine-elicited responses may lead to longer-term adaptations in the NAc cholinergic system.",
+     "text": "It is not known if cocaine-elicited responses lead to longer-term adaptations in the NAc cholinergic system.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
+   "tag": "B"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "healthcanada_cocaine-crack",
+    "type": "webpage",
+    "title": "Cocaine and crack",
+    "author": [
+     {
+      "literal": "Health Canada"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2023,
+       2,
+       8
+      ]
+     ]
+    },
+    "URL": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/cocaine-crack.html",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       12
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-12"
+    },
+    "publisher": "Government of Canada"
+   },
+   "title": "Cocaine and crack",
+   "year": 2023,
+   "kind": "official",
+   "people": true,
+   "near": 0.549,
+   "name": "Health Canada",
+   "short": "Health Canada",
+   "tier": 1,
+   "address": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/cocaine-crack.html",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 1,
+     "where": "Top of the page",
+     "quote": "Cocaine and crack are powerful stimulants and highly addictive. Their effects on your physical and mental health can be serious and sometimes fatal.",
+     "text": "Cocaine and crack are powerful stimulants that are highly addictive and can have serious or fatal effects on physical and mental health.",
+     "id": "F6",
+     "second_hand": ""
+    },
+    {
+     "passage": 17,
+     "where": "Substance use disorders and withdrawal",
+     "quote": "Cocaine and crack are highly addictive. People with a substance use disorder cannot function without their drug. They also need more and more to get the same effect, because their body builds up tolerance.",
+     "text": "Cocaine and crack are highly addictive substances that cause people with a substance use disorder to build up a tolerance and become unable to function without the drug.",
+     "id": "F7",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "C"
+  }
+ ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "the exact level of equivalence in addictiveness",
  "wanted": [
   {
    "doi": "10.1016/j.neuropharm.2004.06.032",
@@ -97,6 +363,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-04",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question (5 source(s) could not be fetched just now, 5 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -105,9 +379,21 @@
    "read": "full",
    "kind": "review",
    "at": "10.3389/fpsyt.2025.1621742",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "People who reduce sugar intake report withdrawal symptoms such as irritability, shakiness, anxiety, and depression.",
+     "quote": "Sugar withdrawal as feeling “irritable”, “shaky”, “anxious” and “depressed” symptoms also seen in opiate withdrawal.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "The paper states that fructose does not contribute to growth or energy expenditure, indicating a limitation in its nutritional role.",
+     "quote": "Fructose does neither, in fact it inhibits both growth and burning.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Neurovascular effects of cocaine: relevance to addiction",
@@ -115,26 +401,30 @@
    "kind": "review",
    "at": "10.3389/fphar.2024.1357422",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
   },
   {
    "title": "Cocaine-induced projection-specific and cell type-specific adaptations in the nucleus accumbens",
    "read": "full",
    "kind": "review",
    "at": "10.1038/s41380-021-01112-2",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Behavioral adaptations after exposure to drugs of abuse are thought to be mediated by distinct neuronal ensembles in the reward circuitry that are separate from those directing natural reward seeking.",
+     "quote": "Behavioral adaptations following exposure to drugs of abuse are thought to be mediated by distinct neuronal ensembles in the reward circuitry, which are separate from those directing natural reward se",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "Cocaine and crack",
    "read": "page",
    "kind": "official",
    "at": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/cocaine-crack.html",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 2,
+   "thrown": []
   },
   {
    "title": "Cocaine",
@@ -142,11 +432,344 @@
    "kind": "official",
    "at": "https://www.talktofrank.com/drug/cocaine",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
+  },
+  {
+   "title": "Cocaine Crack",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.camh.ca/en/health-info/mental-illness-and-addiction-index/cocaine",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Cocaine",
+   "read": "page",
+   "kind": "official",
+   "at": "https://adf.org.au/drug-facts/cocaine/",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Cocaine",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.ccsa.ca/en/guidance-tools-resources/substances/cocaine",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Cocaine",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.betterhealth.vic.gov.au/health/healthyliving/cocaine",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Numbrino (cocaine hydrochloride)",
+   "read": "page",
+   "kind": "official",
+   "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d724b5b4-6654-4bf5-9eed-e2c7943084ed",
+   "kept": 0,
+   "thrown": []
   }
  ],
- "soft": "a source could not be fetched",
+ "plan": {
+  "short": [
+   "F1",
+   "F6"
+  ],
+  "direct": "It depends",
+  "but": [
+   "L1"
+  ],
+  "how": [
+   [
+    "F6"
+   ],
+   [
+    "DA",
+    "F1"
+   ]
+  ],
+  "unanswered": "the exact level of equivalence in addictiveness"
+ },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.7737,
+   "but": 0.0847,
+   "how1": 0.6818,
+   "how2": 0.9749
+  },
+  "scores_quotes_alone": {
+   "short": 0.4852,
+   "but": 0.4029,
+   "how1": 0.7968,
+   "how2": 0.9886
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "It depends. Ultraprocessed foods with added sugar have the highest addictive potential, while cocaine is a powerful stimulant that is highly addictive.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "lustig_2025",
+       "where": "The case against sugar",
+       "quote": "A systematic review of the literature demonstrates that ultraprocessed foods have the highest addictive potential due to their added sugar content.",
+       "sha": "65d5d4a52445a969"
+      },
+      {
+       "label": "F6",
+       "ref": "healthcanada_cocaine-crack",
+       "where": "Top of the page",
+       "quote": "Cocaine and crack are powerful stimulants and highly addictive. Their effects on your physical and mental health can be serious and sometimes fatal.",
+       "sha": "50531a0e8fd562a6"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it does not answer the question itself (The passages describe ultraprocessed foods with added sugar as having the highest addictive potential and cocaine as a highly addictive stimulant, but they do not give a direct comparison of sugar’s addictiveness to cocaine, making \"It depe)"
+    },
+    {
+     "part": "but",
+     "text": "Sugar does not meet the classic criteria for tolerance and withdrawal, only the newer criteria for dependence.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "lustig_2025",
+       "where": "Reconciling the argument over food addiction vs. eating addiction",
+       "quote": "While sugar itself does not exhibit the DSM‑IV criteria of classic tolerance and withdrawal, sugar clearly meets the DSM‑5 requirements of tolerance and dependence (use despite conscious knowledge and recognition of their detriment).",
+       "sha": "b99acbb29aee5531"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The sentence claims sugar meets only newer criteria for dependence, omitting that the passages state sugar also meets DSM‑5 criteria for tolerance."
+    },
+    {
+     "part": "how1",
+     "text": "Cocaine and crack are powerful stimulants that are highly addictive and can have serious or fatal effects on physical and mental health.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "healthcanada_cocaine-crack",
+       "where": "Top of the page",
+       "quote": "Cocaine and crack are powerful stimulants and highly addictive. Their effects on your physical and mental health can be serious and sometimes fatal.",
+       "sha": "50531a0e8fd562a6"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Ultraprocessed foods have the highest addictive potential because of their added sugar content.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "lustig_2025",
+       "where": "Abstract",
+       "quote": "Despite decades of nutrition, obesity, and diabetes research, and worsening prevalences and severities of virtually every chronic metabolic disease, the scientific community remains divided over the existence and veracity of the concept of food addiction.",
+       "sha": "9d11f1d451ca73d1"
+      },
+      {
+       "label": "F1",
+       "ref": "lustig_2025",
+       "where": "The case against sugar",
+       "quote": "A systematic review of the literature demonstrates that ultraprocessed foods have the highest addictive potential due to their added sugar content.",
+       "sha": "65d5d4a52445a969"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "It depends. Ultraprocessed foods with added sugar have the highest addictive potential, while cocaine is a highly addictive stimulant.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "lustig_2025",
+       "where": "The case against sugar",
+       "quote": "A systematic review of the literature demonstrates that ultraprocessed foods have the highest addictive potential due to their added sugar content.",
+       "sha": "65d5d4a52445a969"
+      },
+      {
+       "label": "F6",
+       "ref": "healthcanada_cocaine-crack",
+       "where": "Top of the page",
+       "quote": "Cocaine and crack are powerful stimulants and highly addictive. Their effects on your physical and mental health can be serious and sometimes fatal.",
+       "sha": "50531a0e8fd562a6"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passages do not state that cocaine is a 'highly addictive stimulant' in the same sentence or comparison as ultraprocessed foods, nor do they compare their addictive potential directly in that manner."
+    },
+    {
+     "part": "but",
+     "text": "Sugar meets DSM-5 criteria for tolerance and dependence, but does not meet DSM-IV criteria for classic tolerance and withdrawal.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "lustig_2025",
+       "where": "Reconciling the argument over food addiction vs. eating addiction",
+       "quote": "While sugar itself does not exhibit the DSM‑IV criteria of classic tolerance and withdrawal, sugar clearly meets the DSM‑5 requirements of tolerance and dependence (use despite conscious knowledge and recognition of their detriment).",
+       "sha": "b99acbb29aee5531"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "Cocaine and crack are powerful stimulants that are highly addictive and can have serious or fatal effects on physical and mental health.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "healthcanada_cocaine-crack",
+       "where": "Top of the page",
+       "quote": "Cocaine and crack are powerful stimulants and highly addictive. Their effects on your physical and mental health can be serious and sometimes fatal.",
+       "sha": "50531a0e8fd562a6"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Ultraprocessed foods have the highest addictive potential because of their added sugar content.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "lustig_2025",
+       "where": "Abstract",
+       "quote": "Despite decades of nutrition, obesity, and diabetes research, and worsening prevalences and severities of virtually every chronic metabolic disease, the scientific community remains divided over the existence and veracity of the concept of food addiction.",
+       "sha": "9d11f1d451ca73d1"
+      },
+      {
+       "label": "F1",
+       "ref": "lustig_2025",
+       "where": "The case against sugar",
+       "quote": "A systematic review of the literature demonstrates that ultraprocessed foods have the highest addictive potential due to their added sugar content.",
+       "sha": "65d5d4a52445a969"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "It depends. Ultraprocessed foods with added sugar have the highest addictive potential. Cocaine is a powerful stimulant that is highly addictive.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "lustig_2025",
+       "where": "The case against sugar",
+       "quote": "A systematic review of the literature demonstrates that ultraprocessed foods have the highest addictive potential due to their added sugar content.",
+       "sha": "65d5d4a52445a969"
+      },
+      {
+       "label": "F6",
+       "ref": "healthcanada_cocaine-crack",
+       "where": "Top of the page",
+       "quote": "Cocaine and crack are powerful stimulants and highly addictive. Their effects on your physical and mental health can be serious and sometimes fatal.",
+       "sha": "50531a0e8fd562a6"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it does not answer the question itself"
+    },
+    {
+     "part": "but",
+     "text": "Sugar does not meet the older criteria for tolerance and withdrawal, only the newer ones for dependence.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "lustig_2025",
+       "where": "Reconciling the argument over food addiction vs. eating addiction",
+       "quote": "While sugar itself does not exhibit the DSM‑IV criteria of classic tolerance and withdrawal, sugar clearly meets the DSM‑5 requirements of tolerance and dependence (use despite conscious knowledge and recognition of their detriment).",
+       "sha": "b99acbb29aee5531"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "Cocaine and crack are powerful stimulants that are highly addictive and can have serious or fatal effects on health.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "healthcanada_cocaine-crack",
+       "where": "Top of the page",
+       "quote": "Cocaine and crack are powerful stimulants and highly addictive. Their effects on your physical and mental health can be serious and sometimes fatal.",
+       "sha": "50531a0e8fd562a6"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Ultraprocessed foods have the highest addictive potential because of their added sugar content.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "lustig_2025",
+       "where": "Abstract",
+       "quote": "Despite decades of nutrition, obesity, and diabetes research, and worsening prevalences and severities of virtually every chronic metabolic disease, the scientific community remains divided over the existence and veracity of the concept of food addiction.",
+       "sha": "9d11f1d451ca73d1"
+      },
+      {
+       "label": "F1",
+       "ref": "lustig_2025",
+       "where": "The case against sugar",
+       "quote": "A systematic review of the literature demonstrates that ultraprocessed foods have the highest addictive potential due to their added sugar content.",
+       "sha": "65d5d4a52445a969"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    false,
+    "The passages do not state that cocaine is a 'highly addictive stimulant' in the same sentence or comparison as ultraprocessed foods, nor do they compare their addictive potential directly in that manner."
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    true,
+    ""
+   ],
+   "how2": [
+    true,
+    ""
+   ]
+  }
+ },
  "place": {
   "home": "cocaine",
   "also": [],

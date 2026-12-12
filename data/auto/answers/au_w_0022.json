@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_0022",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_0022",
  "question": "Which drug is the most addictive?",
@@ -15,129 +15,45 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-06",
+  "on": "2026-12-12",
   "models": {
-   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "checker": "groq:openai/gpt-oss-120b",
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "@cf/openai/gpt-oss-120b",
    "planner": "groq:openai/gpt-oss-120b",
-   "team": "team B",
-   "reader_2": "groq:openai/gpt-oss-20b",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "47607650641",
+  "run": "48965825474",
   "read_by": {
-   "llama-4-scout-17b-16e-instruct": 4,
-   "gemini-3.5-flash-lite": 1
+   "gemini-3.5-flash-lite": 4,
+   "gemini-3.1-flash-lite": 2,
+   "gpt-oss-20b": 1
   },
-  "read_seconds": 14,
+  "read_seconds": 100,
   "from": {
    "papers": 2,
    "summaries": 0,
-   "official": 2
+   "official": 1
   },
-  "neurons": 613.8,
-  "seconds": 105
+  "neurons": 145.5,
+  "seconds": 167
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 2: a second reader did not accept short (it does not answer the question itself (Sentence 1 lists three drugs as highly addictive but does not identify which single drug is the most addictive, so it does not answer the question. Sentence 2 discusses experimental factors and does not serve as a limitation or doubt about )); but (it is about something else than the short answer (Sentence 1 lists three drugs as highly addictive but does not identify which single drug is the most addictive, so it does not answer the question. Sentence 2 discusses experimental factors and does not serve as a limitation or doubt about )). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (it does not answer the question itself); but (it is about something else than the short answer). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "read": "12 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 6 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "rules": "broken at try 3: how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how3: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; but: it says “the most addictive”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.02, but 0.99, how1 0.96, how3 0.99",
-  "check": "not accepted at try 2: a second reader did not accept short (it does not answer the question itself (Sentence 1 lists three drugs as highly addictive but does not identify which single drug is the most addictive, so it does not answer the question. Sentence 2 discusses experimental factors and does not serve as a limitation or doubt about )); but (it is about something else than the short answer (Sentence 1 lists three drugs as highly addictive but does not identify which single drug is the most addictive, so it does not answer the question. Sentence 2 discusses experimental factors and does not serve as a limitation or doubt about )). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
+  "read": "9 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
+  "rules": "broken at try 3: how3: it copies 19 words of its source in a row (“primary drug dependencies are typically found for alcohol …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most; short: it says “the most addictive”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out; how1: it says “each”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.01, but 0.81, how1 0.01, how2 0.96, how3 0.95",
+  "check": "not accepted at try 2: a second reader did not accept short (it does not answer the question itself); but (it is about something else than the short answer). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
  },
  "sources": [
-  {
-   "read": "full",
-   "ref": {
-    "id": "jordan_2017",
-    "type": "article-journal",
-    "title": "Sensitive periods of substance abuse: Early risk for the transition to dependence",
-    "author": [
-     {
-      "family": "Jordan",
-      "given": "Chloe J."
-     },
-     {
-      "family": "Andersen",
-      "given": "Susan L."
-     }
-    ],
-    "container-title": "Developmental Cognitive Neuroscience",
-    "issued": {
-     "date-parts": [
-      [
-       2017
-      ]
-     ]
-    },
-    "DOI": "10.1016/j.dcn.2016.10.004",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-06",
-     "retraction_check": {
-      "status": "correction",
-      "checked_on": "2026-12-06",
-      "note": "Crossref lists a correction; read it with the paper."
-     }
-    },
-    "volume": "25",
-    "page": "29-44",
-    "PMCID": "PMC5410194"
-   },
-   "doi": "10.1016/j.dcn.2016.10.004",
-   "pmcid": "PMC5410194",
-   "title": "Sensitive periods of substance abuse: Early risk for the transition to dependence",
-   "year": 2017,
-   "journal": "Developmental cognitive neuroscience",
-   "kind": "review",
-   "people": true,
-   "near": 0.601,
-   "money": [
-    "The authors do not have any competing interests with the present review.",
-    "None.",
-    "AcknowledgementsThis work was supported by the National Institutes of Drug Abuse DA-10543 and DA-026485 (to SLA) and by the John A. Kaneb Young Investigator Award (to CJJ). We thank Dr. Heather Brenhouse for the data presented in A."
-   ],
-   "design": {
-    "passage": 3,
-    "where": "Introduction",
-    "quote": "Substance use disorder is characterized by drug craving and loss of control over drug consumption",
-    "text": "research paper on substance use disorder"
-   },
-   "findings": [
-    {
-     "passage": 34,
-     "where": "Etiology of substance abuse and relevance to adolescence › Habit formation › Evidence from humans",
-     "quote": "early substance use (<14 years;,,,,) is associated with the highest risk of developing SUD",
-     "text": "people who use substances before age 14 have the highest risk of developing substance use disorder",
-     "id": "F1",
-     "second_hand": ""
-    },
-    {
-     "passage": 12,
-     "where": "Sensitive periods of substance abuse › Evidence for sensitive periods of substance abuse in animals",
-     "quote": "treatment with stimulant drugs during adolescence (post-natal days [P] 28–55) enhanced the rate to acquire cocaine self-administration",
-     "text": "in rats, adolescent exposure to stimulant drugs increases the rate of acquiring cocaine self-administration",
-     "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 35,
-     "where": "Etiology of substance abuse and relevance to adolescence › Habit formation › Evidence from humans",
-     "quote": "In drug-dependent humans, drug cues consistently increase BOLD responses in the STR, BLA, VTA, PFC, hippocampus, and NAc",
-     "text": "in drug-dependent humans, drug cues increase brain activity in several regions",
-     "id": "F3",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "A"
-  },
   {
    "read": "full",
    "ref": {
@@ -176,10 +92,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-06",
+     "verified_on": "2026-12-12",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-06"
+      "checked_on": "2026-12-12"
      }
     },
     "volume": "14",
@@ -197,40 +113,167 @@
    "money": [
     "The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest."
    ],
-   "design": null,
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Here, we review the current state of the field in understanding the behavioral and neural circuitry in",
+    "text": "a review of behavioral and neural circuitry in substance use disorder"
+   },
    "findings": [
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "having a SUD with one substance increases susceptibility to developing dependence on additional substances. For example, the increased risk of developing heroin dependence is twofold for alcohol misusers, threefold for cannabis users, 15-fold for cocaine users, and 40-fold for prescription misusers.",
+     "text": "Having a substance use disorder with one substance increases the risk of developing dependence on others, with the risk of heroin dependence being 40-fold higher for people who use prescription drugs.",
+     "id": "F1",
+     "second_hand": ""
+    },
     {
      "passage": 5,
      "where": "Public Health Trends in Substance Use",
-     "quote": "Indeed, drug-dependent individuals report an average use of 3.5 substances, including both simultaneous and sequential polydrug use.",
-     "text": "People with substance use disorders use an average of 3.5 substances.",
-     "id": "F4",
+     "quote": "drug-dependent individuals report an average use of 3.5 substances, including both simultaneous and sequential polydrug use.",
+     "text": "People who are dependent on drugs report using an average of 3.5 substances.",
+     "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 6,
-     "where": "Public Health Trends in Substance Use › Psychostimulants",
-     "quote": "Psychostimulants are the second-most widely used class of drugs, with 18 million current cocaine users and 29 million current prescription stimulant users worldwide.",
-     "text": "There are 18 million current cocaine users and 29 million current prescription stimulant users worldwide.",
-     "id": "F5",
-     "second_hand": ""
-    },
-    {
-     "passage": 33,
-     "where": "Neurobiology of Addiction › Mechanisms of Addiction: Acute Drug Effects",
-     "quote": "A unique feature of all potentially addictive drugs is the ability to reinforce the binge/intoxication phase of the addiction cycle via evoked phasic DA release into the NAc, yet the underlying mechanisms vary across drugs.",
-     "text": "All potentially addictive drugs can reinforce the binge/intoxication phase of addiction via evoked phasic DA release into the NAc.",
-     "id": "F6",
+     "passage": 5,
+     "where": "Public Health Trends in Substance Use",
+     "quote": "primary drug dependencies are typically found for alcohol, opioids, amphetamine, and methamphetamine, while cannabis and cocaine are more often reported as secondary-or tertiary-used substances.",
+     "text": "Primary drug dependencies are typically found for alcohol, opioids, amphetamine, and methamphetamine, while cannabis and cocaine are more often reported as secondary or tertiary substances.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 45,
-     "where": "Conclusion",
-     "quote": "Nevertheless, when designing experiments in clinical or preclinical populations, factors such as time of day of intake, temporal proximity of intake, and environmental preferences for administration must be consideredfor each substance class.",
-     "text": "Factors such as time of day of intake, temporal proximity of intake, and environmental preferences for administration must be considered for each substance class.",
+     "passage": 20,
+     "where": "Behavioral Models of Addiction in Polydrug Studies › Effects of Polydrug Use on Addictive Behaviors",
+     "quote": "given the vast number of potential substance combinations and the variability in methodologies that exist across studies, there are currently mixed results and interpretations regarding the impact of polydrug history on addiction-related behaviors.",
+     "text": "There are mixed results and interpretations regarding how a history of using multiple drugs impacts addiction-related behaviors due to the large number of substance combinations and varying study methods.",
      "id": "L1",
+     "second_hand": ""
+    }
+   ],
+   "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "edinoff_2021",
+    "type": "article-journal",
+    "title": "Benzodiazepines: Uses, dangers, and clinical considerations",
+    "author": [
+     {
+      "family": "Edinoff",
+      "given": "Amber N."
+     },
+     {
+      "family": "Nix",
+      "given": "Catherine A."
+     },
+     {
+      "family": "Hollier",
+      "given": "Janice"
+     },
+     {
+      "family": "Sagrera",
+      "given": "Caroline E."
+     },
+     {
+      "family": "Delacroix",
+      "given": "Blake M."
+     },
+     {
+      "family": "Abubakar",
+      "given": "Tunde"
+     },
+     {
+      "family": "Cornett",
+      "given": "Elyse M."
+     },
+     {
+      "family": "Kaye",
+      "given": "Adam M."
+     },
+     {
+      "family": "Kaye",
+      "given": "Alan D."
+     }
+    ],
+    "container-title": "Neurology International",
+    "issued": {
+     "date-parts": [
+      [
+       2021
+      ]
+     ]
+    },
+    "DOI": "10.3390/neurolint13040059",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-12",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-12"
+     }
+    },
+    "volume": "13",
+    "issue": "4",
+    "page": "594-607",
+    "PMCID": "PMC8629021"
+   },
+   "doi": "10.3390/neurolint13040059",
+   "pmcid": "PMC8629021",
+   "title": "Benzodiazepines: Uses, Dangers, and Clinical Considerations",
+   "year": 2021,
+   "journal": "Neurology international",
+   "kind": "review",
+   "people": true,
+   "near": 0.545,
+   "money": [],
+   "design": {
+    "passage": 5,
+    "where": "1. Introduction",
+    "quote": "Therefore, the aim of this review is to highlight the indications for BZD use, the dangers of withdrawal from BZD, concerns regarding the cognitive decline associated with BZD use, and the clinical studies regarding this cognitive decline and treatment of withdrawal symptoms.",
+    "text": "A review highlighting indications for BZD use, dangers of withdrawal, and clinical studies regarding cognitive decline and treatment of withdrawal symptoms"
+   },
+   "findings": [
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "One of the debilitating side effects of BZDs is their addictive potential. The dependence on BZDs generally leads to withdrawal symptoms, requiring careful tapering of the medication when prescribed.",
+     "text": "One of the debilitating side effects of benzodiazepines is their addictive potential, and dependence on them generally leads to withdrawal symptoms requiring careful tapering.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Regular use of BZDs has been shown to cause severe, harmful psychological and physical dependence, leading to withdrawal symptoms similar to that of alcohol withdrawal.",
+     "text": "Regular use of benzodiazepines causes severe, harmful psychological and physical dependence, leading to withdrawal symptoms similar to alcohol withdrawal.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 5,
+     "where": "1. Introduction",
+     "quote": "One study found a withdrawal rate of approximately 40% in those using for six or more months with abrupt cessation of long-acting BZDs.",
+     "text": "One study found a withdrawal rate of approximately 40% in those using for six or more months with abrupt cessation of long-acting benzodiazepines.",
+     "id": "F6",
+     "second_hand": "One study found a withdrawal rate of approximately 40% in those using for six or more months with abrupt cessation of long-acting BZDs."
+    }
+   ],
+   "limits": [
+    {
+     "passage": 40,
+     "where": "5. Clinical Studies › 5.2. Pharmacologic Management of Withdrawal Symptoms",
+     "quote": "However, this study was limited by a small sample size, so further randomized clinical trials need to be conducted to assess the efficacy of gabapentin treatment in BZD -dependent MMT patients.",
+     "text": "A study on gabapentin was limited by a small sample size.",
+     "id": "L2",
      "second_hand": ""
     }
    ],
@@ -262,14 +305,14 @@
       [
        2026,
        12,
-       6
+       12
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-06"
+     "verified_on": "2026-12-12"
     },
     "publisher": "Government of Canada"
    },
@@ -290,16 +333,8 @@
      "passage": 7,
      "where": "Services and information / Heroin",
      "quote": "Highly addictive opioid, many negative mental and physical side effects, painful withdrawal.",
-     "text": "Heroin is highly addictive.",
+     "text": "Heroin is a highly addictive opioid.",
      "id": "F7",
-     "second_hand": ""
-    },
-    {
-     "passage": 5,
-     "where": "Services and information / Fentanyl",
-     "quote": "Highly dangerous and potent opioid, high risks of addiction, overdose and death.",
-     "text": "Fentanyl has high risks of addiction.",
-     "id": "F8",
      "second_hand": ""
     },
     {
@@ -307,94 +342,25 @@
      "where": "Services and information / Methamphetamine",
      "quote": "Highly addictive, strong stimulant, dangerous to your health, long-lasting effects, can be fatal.",
      "text": "Methamphetamine is highly addictive.",
+     "id": "F8",
+     "second_hand": ""
+    },
+    {
+     "passage": 5,
+     "where": "Services and information / Fentanyl",
+     "quote": "Highly dangerous and potent opioid, high risks of addiction, overdose and death.",
+     "text": "Fentanyl carries high risks of addiction.",
      "id": "F9",
      "second_hand": ""
     }
    ],
    "limits": [],
    "tag": "C"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "cdc_other-drug-use",
-    "type": "webpage",
-    "title": "Drinking Alcohol While Using Other Drugs Can Be Deadly",
-    "author": [
-     {
-      "literal": "Centers for Disease Control and Prevention"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      [
-       2025,
-       1,
-       31
-      ]
-     ]
-    },
-    "URL": "https://www.cdc.gov/alcohol/about-alcohol-use/other-drug-use.html",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       12,
-       6
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-06"
-    }
-   },
-   "title": "Drinking Alcohol While Using Other Drugs Can Be Deadly",
-   "year": 2025,
-   "kind": "official",
-   "people": true,
-   "near": 0.537,
-   "name": "Centers for Disease Control and Prevention",
-   "short": "the US Centers for Disease Control and Prevention",
-   "tier": 1,
-   "address": "https://www.cdc.gov/alcohol/about-alcohol-use/other-drug-use.html",
-   "money": [],
-   "label": false,
-   "design": null,
-   "findings": [
-    {
-     "passage": 3,
-     "where": "Background / Alcohol and other drug use",
-     "quote": "Opioids—commonly used to reduce pain.",
-     "text": "Opioids are commonly used to reduce pain.",
-     "id": "F10",
-     "second_hand": ""
-    },
-    {
-     "passage": 3,
-     "where": "Background / Alcohol and other drug use",
-     "quote": "Benzodiazepines—help treat sleep problems, seizures, and mental health conditions like depression and anxiety.",
-     "text": "Benzodiazepines help treat sleep problems, seizures, and mental health conditions like depression and anxiety.",
-     "id": "F11",
-     "second_hand": ""
-    },
-    {
-     "passage": 7,
-     "where": "Health effects / Fact",
-     "quote": "Drinking alcohol at the same time or within a few hours of using other drugs like opioids or benzodiazepines can cause serious harm.",
-     "text": "Drinking alcohol with opioids or benzodiazepines can cause serious harm.",
-     "id": "F12",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "D"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "specific ranking of the single most addictive drug",
  "wanted": [
   {
    "doi": "10.1177/0163278710380124",
@@ -459,6 +425,14 @@
    "why": "no draft passed: broken at try 3: how2: words that are not person-first (“users”); short: it says “the most addictive”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out; how1: it says “quickly”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-06",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (it does not answer the question itself (Sentence 1 lists three drugs as highly addictive but does not identify which single drug is the most addictive, so it does not answer the question. Sentence 2 discusses experimental factors and does not serve as a limitation or doubt about )); but (it is about something else than the short answer (Sentence 1 lists three drugs as highly addictive but does not identify which single drug is the most addictive, so it does not answer the question. Sentence 2 discusses experimental factors and does not serve as a limitation or doubt about )). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -475,27 +449,8 @@
    "read": "full",
    "kind": "review",
    "at": "10.1016/j.dcn.2016.10.004",
-   "kept": 3,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "5 to 14 percent of people who try drugs develop substance use disorder",
-     "quote": "Nearly 8000 teenagers initiate substance use each day, but only 5–14% of those who try drugs develop SUD",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "findings may be limited to laboratory animals",
-     "quote": "Environment, genetics, and neurobiology can be manipulated in laboratory animals to determine mechanistic contributions to individual responses to drugs of abuse",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "the paper is based on theories and previous work, not direct evidence",
-     "quote": "Building on the work of others, we suggest that early risk for SUD emerges from an immature prefrontal control system, combined with hyper-reactivity of reward salience (,,,,), habit, and stress syste",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "kept": 0,
+   "thrown": []
   },
   {
    "title": "One Is Not Enough: Understanding and Modeling Polysubstance Use",
@@ -503,17 +458,27 @@
    "kind": "review",
    "at": "10.3389/fnins.2020.00569",
    "kept": 3,
+   "thrown": []
+  },
+  {
+   "title": "Treating addiction with an addictive drug: the ketamine paradox revisited",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3389/fpsyt.2026.1866092",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Benzodiazepines: Uses, Dangers, and Clinical Considerations",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3390/neurolint13040059",
+   "kept": 3,
    "thrown": [
     {
-     "kind": "text",
-     "text": "A research paper on polysubstance use and addiction",
-     "quote": "Substance use disorder (SUD) is a chronic, relapsing disease with a highly multifaceted pathology that includes (but is not limited to) sensitivity to drug-associated cues, negative affect, and motiva",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "finding",
-     "text": "An estimated 35 million people worldwide and 19.3 million people in the US have a substance use disorder.",
-     "quote": "An estimated 35 million people world-wide and 19.3 million people in the United States (US) currently meeting diagnostic criteria for a substance use disorder (SUD).",
+     "kind": "limit",
+     "text": "One study on flumazenil was limited by a small sample size, a lack of double-blinding, multiple parallel treatments, and the potential for subjects to fail to report relapse in drug use.",
+     "quote": "This study was limited by the small sample size, a lack of double-blind- ing, multiple parallel treatments, and had the potential for subjects to fail to report relapse in drug use.",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
@@ -538,98 +503,46 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.cdc.gov/alcohol/about-alcohol-use/other-drug-use.html",
-   "kept": 3,
+   "kept": 0,
    "thrown": []
   }
  ],
- "plan": "the planner gave no plan that could be used: the writer chose the items itself",
- "dropped": [
-  {
-   "try": 1,
-   "part": "how2",
-   "text": "Heroin, fentanyl, and methamphetamine are highly addictive.",
-   "rests_on": [
-    {
-     "label": "F7",
-     "ref": "healthcanada_controlled-illegal-drugs",
-     "where": "Services and information / Heroin",
-     "quote": "Highly addictive opioid, many negative mental and physical side effects, painful withdrawal.",
-     "sha": "a59a00667941facb"
-    },
-    {
-     "label": "F8",
-     "ref": "healthcanada_controlled-illegal-drugs",
-     "where": "Services and information / Fentanyl",
-     "quote": "Highly dangerous and potent opioid, high risks of addiction, overdose and death.",
-     "sha": "3f7cbbf60e76fcac"
-    },
-    {
-     "label": "F9",
-     "ref": "healthcanada_controlled-illegal-drugs",
-     "where": "Services and information / Methamphetamine",
-     "quote": "Highly addictive, strong stimulant, dangerous to your health, long-lasting effects, can be fatal.",
-     "sha": "0093cf2634de5e2a"
-    }
+ "plan": {
+  "short": [
+   "F7",
+   "F8",
+   "F9"
+  ],
+  "direct": "",
+  "but": [
+   "L1"
+  ],
+  "how": [
+   [
+    "F7",
+    "F8",
+    "F9"
    ],
-   "by": "a rule",
-   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
-  },
-  {
-   "try": 2,
-   "part": "how2",
-   "text": "Heroin, fentanyl, and methamphetamine are highly addictive.",
-   "rests_on": [
-    {
-     "label": "F7",
-     "ref": "healthcanada_controlled-illegal-drugs",
-     "where": "Services and information / Heroin",
-     "quote": "Highly addictive opioid, many negative mental and physical side effects, painful withdrawal.",
-     "sha": "a59a00667941facb"
-    },
-    {
-     "label": "F8",
-     "ref": "healthcanada_controlled-illegal-drugs",
-     "where": "Services and information / Fentanyl",
-     "quote": "Highly dangerous and potent opioid, high risks of addiction, overdose and death.",
-     "sha": "3f7cbbf60e76fcac"
-    },
-    {
-     "label": "F9",
-     "ref": "healthcanada_controlled-illegal-drugs",
-     "where": "Services and information / Methamphetamine",
-     "quote": "Highly addictive, strong stimulant, dangerous to your health, long-lasting effects, can be fatal.",
-     "sha": "0093cf2634de5e2a"
-    }
+   [
+    "DB",
+    "F4",
+    "F5"
    ],
-   "by": "a rule",
-   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
-  }
- ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.0247,
-   "but": 0.9859,
-   "how1": 0.9645,
-   "how3": 0.9856
-  },
-  "scores_quotes_alone": {
-   "short": 0.0429,
-   "but": 0.9652,
-   "how1": 0.8654,
-   "how3": 0.9677
-  }
+   [
+    "DA",
+    "F3"
+   ]
+  ],
+  "unanswered": "specific ranking of the single most addictive drug"
  },
  "tries": [
   {
    "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Heroin, fentanyl, and methamphetamine are highly addictive.",
+     "text": "No single drug is the most addictive. Heroin, methamphetamine, and fentanyl are all described as highly addictive.",
      "rests_on": [
       {
        "label": "F7",
@@ -641,65 +554,116 @@
       {
        "label": "F8",
        "ref": "healthcanada_controlled-illegal-drugs",
-       "where": "Services and information / Fentanyl",
-       "quote": "Highly dangerous and potent opioid, high risks of addiction, overdose and death.",
-       "sha": "3f7cbbf60e76fcac"
+       "where": "Services and information / Methamphetamine",
+       "quote": "Highly addictive, strong stimulant, dangerous to your health, long-lasting effects, can be fatal.",
+       "sha": "0093cf2634de5e2a"
       },
       {
        "label": "F9",
        "ref": "healthcanada_controlled-illegal-drugs",
-       "where": "Services and information / Methamphetamine",
-       "quote": "Highly addictive, strong stimulant, dangerous to your health, long-lasting effects, can be fatal.",
-       "sha": "0093cf2634de5e2a"
+       "where": "Services and information / Fentanyl",
+       "quote": "Highly dangerous and potent opioid, high risks of addiction, overdose and death.",
+       "sha": "3f7cbbf60e76fcac"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "it does not answer the question itself"
+     "by": "a rule",
+     "said": "a rule: it says “the most addictive”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
     },
     {
      "part": "but",
-     "text": "Factors like time of day and environment must be considered.",
+     "text": "Results on how using multiple drugs together affects addiction are mixed due to many combinations and varying study methods.",
      "rests_on": [
       {
        "label": "L1",
        "ref": "crummy_2020",
-       "where": "Conclusion",
-       "quote": "Nevertheless, when designing experiments in clinical or preclinical populations, factors such as time of day of intake, temporal proximity of intake, and environmental preferences for administration must be consideredfor each substance class.",
-       "sha": "7867b0616543a568"
+       "where": "Behavioral Models of Addiction in Polydrug Studies › Effects of Polydrug Use on Addictive Behaviors",
+       "quote": "given the vast number of potential substance combinations and the variability in methodologies that exist across studies, there are currently mixed results and interpretations regarding the impact of polydrug history on addiction-related behaviors.",
+       "sha": "2eddbdc3ba2a30c4"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer"
+     "ok": true
     },
     {
      "part": "how1",
-     "text": "In drug-dependent humans, drug cues increase brain activity.",
+     "text": "Heroin, methamphetamine, and fentanyl are each described as highly addictive, with fentanyl also carrying high risks of overdose and death.",
      "rests_on": [
       {
-       "label": "F3",
-       "ref": "jordan_2017",
-       "where": "Etiology of substance abuse and relevance to adolescence › Habit formation › Evidence from humans",
-       "quote": "In drug-dependent humans, drug cues consistently increase BOLD responses in the STR, BLA, VTA, PFC, hippocampus, and NAc",
-       "sha": "26a9d347ddac7abc"
+       "label": "F7",
+       "ref": "healthcanada_controlled-illegal-drugs",
+       "where": "Services and information / Heroin",
+       "quote": "Highly addictive opioid, many negative mental and physical side effects, painful withdrawal.",
+       "sha": "a59a00667941facb"
+      },
+      {
+       "label": "F8",
+       "ref": "healthcanada_controlled-illegal-drugs",
+       "where": "Services and information / Methamphetamine",
+       "quote": "Highly addictive, strong stimulant, dangerous to your health, long-lasting effects, can be fatal.",
+       "sha": "0093cf2634de5e2a"
+      },
+      {
+       "label": "F9",
+       "ref": "healthcanada_controlled-illegal-drugs",
+       "where": "Services and information / Fentanyl",
+       "quote": "Highly dangerous and potent opioid, high risks of addiction, overdose and death.",
+       "sha": "3f7cbbf60e76fcac"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it says “each”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
+    },
+    {
+     "part": "how2",
+     "text": "Regular use of benzodiazepines causes severe psychological and physical dependence, leading to withdrawal symptoms similar to alcohol withdrawal.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "edinoff_2021",
+       "where": "1. Introduction",
+       "quote": "Therefore, the aim of this review is to highlight the indications for BZD use, the dangers of withdrawal from BZD, concerns regarding the cognitive decline associated with BZD use, and the clinical studies regarding this cognitive decline and treatment of withdrawal symptoms.",
+       "sha": "33a6514f648454d6"
+      },
+      {
+       "label": "F4",
+       "ref": "edinoff_2021",
+       "where": "Abstract",
+       "quote": "One of the debilitating side effects of BZDs is their addictive potential. The dependence on BZDs generally leads to withdrawal symptoms, requiring careful tapering of the medication when prescribed.",
+       "sha": "f8e09655ec5d7fe4"
+      },
+      {
+       "label": "F5",
+       "ref": "edinoff_2021",
+       "where": "Abstract",
+       "quote": "Regular use of BZDs has been shown to cause severe, harmful psychological and physical dependence, leading to withdrawal symptoms similar to that of alcohol withdrawal.",
+       "sha": "f8e09655ec5d7fe4"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "People with substance use disorders use an average of 3.5 substances.",
+     "text": "Primary drug dependencies are typically found for alcohol, opioids, amphetamine, and methamphetamine, while cannabis and cocaine are more often secondary.",
      "rests_on": [
       {
-       "label": "F4",
+       "label": "DA",
+       "ref": "crummy_2020",
+       "where": "Abstract",
+       "quote": "Here, we review the current state of the field in understanding the behavioral and neural circuitry in",
+       "sha": "77a54fb33e97ff41"
+      },
+      {
+       "label": "F3",
        "ref": "crummy_2020",
        "where": "Public Health Trends in Substance Use",
-       "quote": "Indeed, drug-dependent individuals report an average use of 3.5 substances, including both simultaneous and sequential polydrug use.",
+       "quote": "primary drug dependencies are typically found for alcohol, opioids, amphetamine, and methamphetamine, while cannabis and cocaine are more often reported as secondary-or tertiary-used substances.",
        "sha": "d7df742519d40f43"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it copies 19 words of its source in a row (“primary drug dependencies are typically found for alcohol …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
     }
    ]
   },
@@ -709,7 +673,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Heroin, fentanyl, and methamphetamine are highly addictive.",
+     "text": "Heroin, methamphetamine, and fentanyl are described as highly addictive or carrying high risks of addiction.",
      "rests_on": [
       {
        "label": "F7",
@@ -721,62 +685,113 @@
       {
        "label": "F8",
        "ref": "healthcanada_controlled-illegal-drugs",
-       "where": "Services and information / Fentanyl",
-       "quote": "Highly dangerous and potent opioid, high risks of addiction, overdose and death.",
-       "sha": "3f7cbbf60e76fcac"
+       "where": "Services and information / Methamphetamine",
+       "quote": "Highly addictive, strong stimulant, dangerous to your health, long-lasting effects, can be fatal.",
+       "sha": "0093cf2634de5e2a"
       },
       {
        "label": "F9",
        "ref": "healthcanada_controlled-illegal-drugs",
-       "where": "Services and information / Methamphetamine",
-       "quote": "Highly addictive, strong stimulant, dangerous to your health, long-lasting effects, can be fatal.",
-       "sha": "0093cf2634de5e2a"
+       "where": "Services and information / Fentanyl",
+       "quote": "Highly dangerous and potent opioid, high risks of addiction, overdose and death.",
+       "sha": "3f7cbbf60e76fcac"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it does not answer the question itself (Sentence 1 lists three drugs as highly addictive but does not identify which single drug is the most addictive, so it does not answer the question. Sentence 2 discusses experimental factors and does not serve as a limitation or doubt about )"
+     "said": "it does not answer the question itself"
     },
     {
      "part": "but",
-     "text": "Factors like time of day and environment must be considered for each substance.",
+     "text": "Results on how using multiple drugs together affects addiction are mixed due to many combinations and varying study methods.",
      "rests_on": [
       {
        "label": "L1",
        "ref": "crummy_2020",
-       "where": "Conclusion",
-       "quote": "Nevertheless, when designing experiments in clinical or preclinical populations, factors such as time of day of intake, temporal proximity of intake, and environmental preferences for administration must be consideredfor each substance class.",
-       "sha": "7867b0616543a568"
+       "where": "Behavioral Models of Addiction in Polydrug Studies › Effects of Polydrug Use on Addictive Behaviors",
+       "quote": "given the vast number of potential substance combinations and the variability in methodologies that exist across studies, there are currently mixed results and interpretations regarding the impact of polydrug history on addiction-related behaviors.",
+       "sha": "2eddbdc3ba2a30c4"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 1 lists three drugs as highly addictive but does not identify which single drug is the most addictive, so it does not answer the question. Sentence 2 discusses experimental factors and does not serve as a limitation or doubt about )"
+     "said": "it is about something else than the short answer"
     },
     {
      "part": "how1",
-     "text": "In drug-dependent humans, drug cues increase brain activity.",
+     "text": "Heroin is a highly addictive opioid with painful withdrawal. Methamphetamine is highly addictive. Fentanyl carries high risks of addiction.",
      "rests_on": [
       {
-       "label": "F3",
-       "ref": "jordan_2017",
-       "where": "Etiology of substance abuse and relevance to adolescence › Habit formation › Evidence from humans",
-       "quote": "In drug-dependent humans, drug cues consistently increase BOLD responses in the STR, BLA, VTA, PFC, hippocampus, and NAc",
-       "sha": "26a9d347ddac7abc"
+       "label": "F7",
+       "ref": "healthcanada_controlled-illegal-drugs",
+       "where": "Services and information / Heroin",
+       "quote": "Highly addictive opioid, many negative mental and physical side effects, painful withdrawal.",
+       "sha": "a59a00667941facb"
+      },
+      {
+       "label": "F8",
+       "ref": "healthcanada_controlled-illegal-drugs",
+       "where": "Services and information / Methamphetamine",
+       "quote": "Highly addictive, strong stimulant, dangerous to your health, long-lasting effects, can be fatal.",
+       "sha": "0093cf2634de5e2a"
+      },
+      {
+       "label": "F9",
+       "ref": "healthcanada_controlled-illegal-drugs",
+       "where": "Services and information / Fentanyl",
+       "quote": "Highly dangerous and potent opioid, high risks of addiction, overdose and death.",
+       "sha": "3f7cbbf60e76fcac"
+      }
+     ],
+     "ok": false,
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.01): say only what those words say, in their own measure"
+    },
+    {
+     "part": "how2",
+     "text": "Regular use of benzodiazepines causes severe psychological and physical dependence, leading to withdrawal symptoms similar to alcohol withdrawal.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "edinoff_2021",
+       "where": "1. Introduction",
+       "quote": "Therefore, the aim of this review is to highlight the indications for BZD use, the dangers of withdrawal from BZD, concerns regarding the cognitive decline associated with BZD use, and the clinical studies regarding this cognitive decline and treatment of withdrawal symptoms.",
+       "sha": "33a6514f648454d6"
+      },
+      {
+       "label": "F4",
+       "ref": "edinoff_2021",
+       "where": "Abstract",
+       "quote": "One of the debilitating side effects of BZDs is their addictive potential. The dependence on BZDs generally leads to withdrawal symptoms, requiring careful tapering of the medication when prescribed.",
+       "sha": "f8e09655ec5d7fe4"
+      },
+      {
+       "label": "F5",
+       "ref": "edinoff_2021",
+       "where": "Abstract",
+       "quote": "Regular use of BZDs has been shown to cause severe, harmful psychological and physical dependence, leading to withdrawal symptoms similar to that of alcohol withdrawal.",
+       "sha": "f8e09655ec5d7fe4"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "All potentially addictive drugs can reinforce addiction via phasic DA release.",
+     "text": "Alcohol, opioids, amphetamine, and methamphetamine are typically the main drugs people depend on, while cannabis and cocaine are often secondary.",
      "rests_on": [
       {
-       "label": "F6",
+       "label": "DA",
        "ref": "crummy_2020",
-       "where": "Neurobiology of Addiction › Mechanisms of Addiction: Acute Drug Effects",
-       "quote": "A unique feature of all potentially addictive drugs is the ability to reinforce the binge/intoxication phase of the addiction cycle via evoked phasic DA release into the NAc, yet the underlying mechanisms vary across drugs.",
-       "sha": "fcefcf6020e0928e"
+       "where": "Abstract",
+       "quote": "Here, we review the current state of the field in understanding the behavioral and neural circuitry in",
+       "sha": "77a54fb33e97ff41"
+      },
+      {
+       "label": "F3",
+       "ref": "crummy_2020",
+       "where": "Public Health Trends in Substance Use",
+       "quote": "primary drug dependencies are typically found for alcohol, opioids, amphetamine, and methamphetamine, while cannabis and cocaine are more often reported as secondary-or tertiary-used substances.",
+       "sha": "d7df742519d40f43"
       }
      ],
      "ok": true
@@ -789,7 +804,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Heroin, fentanyl, and methamphetamine are highly addictive.",
+     "text": "No single drug is the most addictive. Heroin, methamphetamine, and fentanyl are all described as highly addictive.",
      "rests_on": [
       {
        "label": "F7",
@@ -801,44 +816,16 @@
       {
        "label": "F8",
        "ref": "healthcanada_controlled-illegal-drugs",
-       "where": "Services and information / Fentanyl",
-       "quote": "Highly dangerous and potent opioid, high risks of addiction, overdose and death.",
-       "sha": "3f7cbbf60e76fcac"
+       "where": "Services and information / Methamphetamine",
+       "quote": "Highly addictive, strong stimulant, dangerous to your health, long-lasting effects, can be fatal.",
+       "sha": "0093cf2634de5e2a"
       },
       {
        "label": "F9",
        "ref": "healthcanada_controlled-illegal-drugs",
-       "where": "Services and information / Methamphetamine",
-       "quote": "Highly addictive, strong stimulant, dangerous to your health, long-lasting effects, can be fatal.",
-       "sha": "0093cf2634de5e2a"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "No comparison shows which is the most addictive.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "healthcanada_controlled-illegal-drugs",
-       "where": "Services and information / Heroin",
-       "quote": "Highly addictive opioid, many negative mental and physical side effects, painful withdrawal.",
-       "sha": "a59a00667941facb"
-      },
-      {
-       "label": "F8",
-       "ref": "healthcanada_controlled-illegal-drugs",
        "where": "Services and information / Fentanyl",
        "quote": "Highly dangerous and potent opioid, high risks of addiction, overdose and death.",
        "sha": "3f7cbbf60e76fcac"
-      },
-      {
-       "label": "F9",
-       "ref": "healthcanada_controlled-illegal-drugs",
-       "where": "Services and information / Methamphetamine",
-       "quote": "Highly addictive, strong stimulant, dangerous to your health, long-lasting effects, can be fatal.",
-       "sha": "0093cf2634de5e2a"
       }
      ],
      "ok": false,
@@ -846,8 +833,22 @@
      "said": "a rule: it says “the most addictive”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
     },
     {
+     "part": "but",
+     "text": "Results on how using multiple drugs together affects addiction are mixed due to many combinations and varying study methods.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "crummy_2020",
+       "where": "Behavioral Models of Addiction in Polydrug Studies › Effects of Polydrug Use on Addictive Behaviors",
+       "quote": "given the vast number of potential substance combinations and the variability in methodologies that exist across studies, there are currently mixed results and interpretations regarding the impact of polydrug history on addiction-related behaviors.",
+       "sha": "2eddbdc3ba2a30c4"
+      }
+     ],
+     "ok": true
+    },
+    {
      "part": "how1",
-     "text": "Heroin is highly addictive.",
+     "text": "Heroin, methamphetamine, and fentanyl are each described as highly addictive, with fentanyl also carrying high risks of overdose and death.",
      "rests_on": [
       {
        "label": "F7",
@@ -855,45 +856,99 @@
        "where": "Services and information / Heroin",
        "quote": "Highly addictive opioid, many negative mental and physical side effects, painful withdrawal.",
        "sha": "a59a00667941facb"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
-    },
-    {
-     "part": "how2",
-     "text": "Fentanyl has high risks of addiction.",
-     "rests_on": [
+      },
       {
        "label": "F8",
+       "ref": "healthcanada_controlled-illegal-drugs",
+       "where": "Services and information / Methamphetamine",
+       "quote": "Highly addictive, strong stimulant, dangerous to your health, long-lasting effects, can be fatal.",
+       "sha": "0093cf2634de5e2a"
+      },
+      {
+       "label": "F9",
        "ref": "healthcanada_controlled-illegal-drugs",
        "where": "Services and information / Fentanyl",
        "quote": "Highly dangerous and potent opioid, high risks of addiction, overdose and death.",
        "sha": "3f7cbbf60e76fcac"
       }
      ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it says “each”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
+    },
+    {
+     "part": "how2",
+     "text": "Regular use of benzodiazepines causes severe psychological and physical dependence, leading to withdrawal symptoms similar to alcohol withdrawal.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "edinoff_2021",
+       "where": "1. Introduction",
+       "quote": "Therefore, the aim of this review is to highlight the indications for BZD use, the dangers of withdrawal from BZD, concerns regarding the cognitive decline associated with BZD use, and the clinical studies regarding this cognitive decline and treatment of withdrawal symptoms.",
+       "sha": "33a6514f648454d6"
+      },
+      {
+       "label": "F4",
+       "ref": "edinoff_2021",
+       "where": "Abstract",
+       "quote": "One of the debilitating side effects of BZDs is their addictive potential. The dependence on BZDs generally leads to withdrawal symptoms, requiring careful tapering of the medication when prescribed.",
+       "sha": "f8e09655ec5d7fe4"
+      },
+      {
+       "label": "F5",
+       "ref": "edinoff_2021",
+       "where": "Abstract",
+       "quote": "Regular use of BZDs has been shown to cause severe, harmful psychological and physical dependence, leading to withdrawal symptoms similar to that of alcohol withdrawal.",
+       "sha": "f8e09655ec5d7fe4"
+      }
+     ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "Methamphetamine is highly addictive.",
+     "text": "Primary drug dependencies are typically found for alcohol, opioids, amphetamine, and methamphetamine, while cannabis and cocaine are more often secondary.",
      "rests_on": [
       {
-       "label": "F9",
-       "ref": "healthcanada_controlled-illegal-drugs",
-       "where": "Services and information / Methamphetamine",
-       "quote": "Highly addictive, strong stimulant, dangerous to your health, long-lasting effects, can be fatal.",
-       "sha": "0093cf2634de5e2a"
+       "label": "DA",
+       "ref": "crummy_2020",
+       "where": "Abstract",
+       "quote": "Here, we review the current state of the field in understanding the behavioral and neural circuitry in",
+       "sha": "77a54fb33e97ff41"
+      },
+      {
+       "label": "F3",
+       "ref": "crummy_2020",
+       "where": "Public Health Trends in Substance Use",
+       "quote": "primary drug dependencies are typically found for alcohol, opioids, amphetamine, and methamphetamine, while cannabis and cocaine are more often reported as secondary-or tertiary-used substances.",
+       "sha": "d7df742519d40f43"
       }
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+     "said": "a rule: it copies 19 words of its source in a row (“primary drug dependencies are typically found for alcohol …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
     }
    ]
   }
  ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.0081,
+   "but": 0.811,
+   "how1": 0.0103,
+   "how2": 0.959,
+   "how3": 0.9546
+  },
+  "scores_quotes_alone": {
+   "short": 0.0168,
+   "but": 0.7633,
+   "how1": 0.058,
+   "how2": 0.9208,
+   "how3": 0.6356
+  }
+ },
  "place": {
   "home": "facts",
   "also": [],
