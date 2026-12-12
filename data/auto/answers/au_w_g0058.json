@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_g0058",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_g0058",
  "question": "Is alcohol addictive?",
@@ -17,9 +17,9 @@
   "alcohol"
  ],
  "made": {
-  "on": "2026-12-05",
+  "on": "2026-12-12",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
+   "reader": "gemini:gemma-4-31b-it",
    "writer": "groq:qwen/qwen3.8-27b",
    "checker": "groq:openai/gpt-oss-120b",
    "planner": "gemini:gemma-4-31b-it",
@@ -30,30 +30,26 @@
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
    "writer_2": "groq:qwen/qwen3.8-27b",
    "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "gemini:gemma-4-31b-it",
    "writer_first": "gemini:gemma-4-26b-a4b-it"
   },
-  "run": "47560182893",
-  "read_seconds": 100,
+  "run": "49007209443",
+  "read_seconds": 43,
   "from": {
    "papers": 2,
    "summaries": 0,
-   "official": 1
+   "official": 2
   },
   "neurons": 0.0,
-  "seconds": 317
+  "seconds": 236
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 2: a second reader did not accept short (uses stronger term 'severe illness' not stated in the passage (passage says 'feel very ill')). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
-  "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "8 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9385) gemma-4-26b-a4b-it gave no answer in the form asked for: qwen3.8-27b wrote from there.",
-  "rules": "broken at try 3: how1: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how1: it repeats 18 words of the short answer (“dependence is when the body needs and craves alcohol”): each line of How adds something the short answer does not already say; how2: it repeats 8 words of the short answer (“usually develops after many years of heavy drinking”): each line of How adds something the short answer does not already say; how3: words that are not person-first (“drinkers”)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.74, but 0.87, how1 0.81, how3 0.80, how4 0.86",
-  "check": "not accepted at try 2: a second reader did not accept short (uses stronger term 'severe illness' not stated in the passage (passage says 'feel very ill')). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
+  "read": "9 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.87, but 0.88, how1 0.93, how2 0.17, how3 0.08",
+  "check": "short: NOT accepted: Claims that alcohol \"causes\" physical and psychological dependence, which is stronger than the passages that only note dependence‑producing properties and that dependence makes quitting hard.; but: accepted; how1: accepted; how2: accepted; how3: accepted",
+  "writer": "try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9394) gemma-4-26b-a4b-it gave no answer in the form asked for: qwen3.8-27b wrote from there."
  },
  "sources": [
   {
@@ -102,10 +98,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-05",
+     "verified_on": "2026-12-12",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-12"
      }
     },
     "volume": "26",
@@ -129,27 +125,44 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "This systematic review examined the effects of brief exercise interventions on alcohol craving in young adults with problematic alcohol use or alcohol use disorder (AUD) and explored available evidence on associated neurobiological responses.",
-    "text": "a systematic review examining brief exercise interventions and alcohol craving in young adults with problematic alcohol use or alcohol use disorder"
+    "text": "A systematic review of studies on brief exercise interventions for alcohol craving in young adults with problematic alcohol use or alcohol use disorder."
    },
    "findings": [
     {
-     "passage": 4,
-     "where": "Introduction › Alcohol Craving and Withdrawal: Core Mechanisms of Relapse Vulnerability",
-     "quote": "Craving refers to a strong urge or desire to consume alcohol and reflects motivational processes underlying substance use behavior",
-     "text": "Craving refers to a strong urge or desire to consume alcohol and reflects motivational processes underlying substance use behavior.",
+     "passage": 30,
+     "where": "Discussion › Neurobiological Processes Associated With Alcohol Use and Acute Exercise",
+     "quote": "At the neurochemical level, alcohol has been linked to persistent adaptations in mesolimbic dopaminergic circuits involved in incentive salience and craving",
+     "text": "Alcohol is linked to persistent adaptations in mesolimbic dopaminergic circuits that are involved in incentive salience and craving.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 4,
-     "where": "Introduction › Alcohol Craving and Withdrawal: Core Mechanisms of Relapse Vulnerability",
-     "quote": "Importantly, craving is not restricted to clinical populations and is also present in young non‐dependent drinkers, where it is associated with patterns of alcohol consumption",
-     "text": "Craving is not restricted to clinical populations and is also present in young non-dependent drinkers, where it is associated with patterns of alcohol consumption.",
+     "passage": 30,
+     "where": "Discussion › Neurobiological Processes Associated With Alcohol Use and Acute Exercise",
+     "quote": "In addition, NMDA receptor‐mediated glutamatergic transmission contributes to synaptic adaptations underlying dependence and relapse vulnerability.",
+     "text": "NMDA receptor-mediated glutamatergic transmission contributes to synaptic adaptations that underlie dependence and relapse vulnerability.",
      "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 5,
+     "where": "Introduction › Alcohol Craving and Withdrawal: Core Mechanisms of Relapse Vulnerability",
+     "quote": "withdrawal‐related depression and anxiety increase with greater alcohol dependence severity",
+     "text": "Withdrawal-related depression and anxiety increase as the severity of alcohol dependence increases.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 33,
+     "where": "Conclusions",
+     "quote": "craving was typically assessed immediately post‐exercise, and little is known about the duration or stability of these effects beyond the acute time window.",
+     "text": "It is not known how long the effects of exercise on craving last beyond the immediate post-exercise period.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "A"
   },
   {
@@ -194,10 +207,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-05",
+     "verified_on": "2026-12-12",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-05"
+      "checked_on": "2026-12-12"
      }
     },
     "volume": "68",
@@ -221,30 +234,22 @@
     "passage": 2,
     "where": "Abstract",
     "quote": "This cross-sectional study included 200 outpatient males with alcohol dependence recruited by purposive sampling.",
-    "text": "cross-sectional study of outpatient males with alcohol dependence"
+    "text": "A cross-sectional study of 200 outpatient males with alcohol dependence."
    },
    "findings": [
     {
      "passage": 34,
      "where": "DISCUSSION",
      "quote": "SADQ scores correlated positively with the Ambivalence and Recognition factor score but negatively with the Taking Steps factor scores, suggesting that alcohol-related aversive incidents from more severe dependence may heighten awareness of problems while reducing action-oriented behavior.",
-     "text": "SADQ scores correlated positively with the Ambivalence and Recognition factor score but negatively with the Taking Steps factor scores, suggesting that alcohol-related aversive incidents from more severe dependence may heighten awareness of problems while reducing action-oriented behavior.",
-     "id": "F3",
-     "second_hand": ""
-    },
-    {
-     "passage": 34,
-     "where": "DISCUSSION",
-     "quote": "Heavier alcohol consumption is associated with negative consequences, leading to shifts in motivation, which may explain the correlation between Recognition and Ambivalence factors with alcohol consumption in the past month.",
-     "text": "Heavier alcohol consumption is associated with negative consequences, leading to shifts in motivation, which may explain the correlation between Recognition and Ambivalence factors with alcohol consumption in the past month.",
+     "text": "Higher levels of alcohol dependence are associated with increased awareness of problems but decreased action-oriented behavior.",
      "id": "F4",
      "second_hand": ""
     },
     {
      "passage": 34,
      "where": "DISCUSSION",
-     "quote": "Patients with mild dependence may not perceive their behavior as problematic, resulting in lower motivation.",
-     "text": "Patients with mild dependence may not perceive their behavior as problematic, resulting in lower motivation.",
+     "quote": "Heavier alcohol consumption is associated with negative consequences, leading to shifts in motivation, which may explain the correlation between Recognition and Ambivalence factors with alcohol consumption in the past month.",
+     "text": "Heavier alcohol consumption in the past month is linked to shifts in motivation regarding the recognition of and ambivalence toward the disorder.",
      "id": "F5",
      "second_hand": ""
     }
@@ -254,8 +259,8 @@
      "passage": 42,
      "where": "DISCUSSION",
      "quote": "Due to the limited generalizability of this study, further work with large, heterogeneous populations will be necessary to refine the scale and establish norms for different socio-demographic groups.",
-     "text": "Due to the limited generalizability of this study, further work with large, heterogeneous populations will be necessary to refine the scale and establish norms for different socio-demographic groups.",
-     "id": "L1",
+     "text": "The study has limited generalizability, requiring further research with large, diverse populations to establish norms.",
+     "id": "L2",
      "second_hand": ""
     }
    ],
@@ -283,14 +288,14 @@
       [
        2026,
        12,
-       5
+       12
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-05"
+     "verified_on": "2026-12-12"
     }
    },
    "title": "Signs of alcohol dependence",
@@ -307,32 +312,98 @@
    "design": null,
    "findings": [
     {
-     "passage": 1,
-     "where": "Top of the page",
-     "quote": "It's not possible to tell if and when someone will become dependent on alcohol. Everyone’s situation is different.",
-     "text": "It is not possible to tell if and when someone will become dependent on alcohol because everyone's situation is different.",
+     "passage": 11,
+     "where": "Why it is hard to stop",
+     "quote": "It can be very difficult to give up when you are dependent on alcohol. But it is possible to stop drinking. There are 2 main types of dependence which make it hard to stop: physical dependence; psychological dependence",
+     "text": "Alcohol dependence is categorized into two main types, physical and psychological, which make it difficult to stop drinking.",
      "id": "F6",
+     "second_hand": ""
+    },
+    {
+     "passage": 12,
+     "where": "Why it is hard to stop / Physical dependence",
+     "quote": "Physical dependence is when your body needs and craves alcohol. It can mean you feel very ill when you do not have alcohol. Symptoms of physical dependence include: shaking hands (tremor); feeling sick (nausea); sweating; seizures (fits); anxiety; insomnia",
+     "text": "Physical dependence on alcohol involves the body needing and craving it, which can cause symptoms like shaking, nausea, sweating, seizures, anxiety, and insomnia when alcohol is not consumed.",
+     "id": "F7",
      "second_hand": ""
     },
     {
      "passage": 10,
      "where": "How alcohol dependence develops",
      "quote": "Alcohol dependence usually develops after many years of heavy drinking. Sometimes it begins with social drinking. This becomes more frequent, until you can no longer control your drinking.",
-     "text": "Alcohol dependence usually develops after many years of heavy drinking and sometimes begins with social drinking that becomes more frequent until drinking can no longer be controlled.",
-     "id": "F7",
-     "second_hand": ""
-    },
-    {
-     "passage": 12,
-     "where": "Why it is hard to stop / Physical dependence",
-     "quote": "Physical dependence is when your body needs and craves alcohol. It can mean you feel very ill when you do not have alcohol.",
-     "text": "Physical dependence is when the body needs and craves alcohol, which can mean feeling very ill when not having alcohol.",
+     "text": "Alcohol dependence typically develops over many years of heavy drinking, sometimes starting from social drinking that becomes increasingly frequent until control is lost.",
      "id": "F8",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 1,
+     "where": "Top of the page",
+     "quote": "It's not possible to tell if and when someone will become dependent on alcohol. Everyone’s situation is different.",
+     "text": "It is not possible to predict if or when an individual will develop alcohol dependence because every situation is different.",
+     "id": "L3",
+     "second_hand": ""
+    }
+   ],
    "tag": "C"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "ccsa_alcohol",
+    "type": "webpage",
+    "title": "Alcohol",
+    "author": [
+     {
+      "literal": "Canadian Centre on Substance Use and Addiction"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      []
+     ]
+    },
+    "URL": "https://www.ccsa.ca/en/guidance-tools-resources/substances/alcohol",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       12
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-12"
+    }
+   },
+   "title": "Alcohol",
+   "year": null,
+   "kind": "official",
+   "people": true,
+   "near": 0.537,
+   "name": "Canadian Centre on Substance Use and Addiction",
+   "short": "the Canadian Centre on Substance Use and Addiction",
+   "tier": 1,
+   "address": "https://www.ccsa.ca/en/guidance-tools-resources/substances/alcohol",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 10,
+     "where": "What Is Alcohol?",
+     "quote": "the consumption of alcohol carries a risk of adverse health and social consequences related to its intoxicating, toxic and dependence-producing properties.",
+     "text": "The consumption of alcohol carries a risk of adverse health and social consequences because it has dependence-producing properties.",
+     "id": "F9",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "D"
   }
  ],
  "parts": [],
@@ -386,6 +457,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-05",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (uses stronger term 'severe illness' not stated in the passage (passage says 'feel very ill')). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -394,22 +473,15 @@
    "read": "full",
    "kind": "review",
    "at": "10.1002/ejsc.70258",
-   "kept": 2,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "Current evidence remains limited regarding the effectiveness of acute physical exercise as a strategy to reduce craving and modulate affective and cognitive processes, as well as its underlying mechan",
-     "quote": "although acute physical exercise has been proposed as a potential strategy to reduce craving and modulate affective and cognitive processes, current evidence remains limited regarding its effectivenes",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
+   "kept": 3,
+   "thrown": []
   },
   {
    "title": "Hindi adaptation and psychometric validation of \"Stages of Change Readiness and Treatment Eagerness Scale\" in alcohol dependence",
    "read": "full",
    "kind": "other",
    "at": "10.4103/indianjpsychiatry_1262_25",
-   "kept": 3,
+   "kept": 2,
    "thrown": []
   },
   {
@@ -418,7 +490,14 @@
    "kind": "official",
    "at": "https://www2.hse.ie/living-well/alcohol/dependence/signs-patterns/",
    "kept": 3,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "Drinking a large amount of alcohol does not mean that every person will become dependent on it.",
+     "quote": "Not everyone who drinks a lot is dependent on alcohol.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "About alcohol",
@@ -426,24 +505,35 @@
    "kind": "official",
    "at": "https://www.canada.ca/en/health-canada/services/substance-use/alcohol/about.html",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
+  },
+  {
+   "title": "Alcohol",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.ccsa.ca/en/guidance-tools-resources/substances/alcohol",
+   "kept": 1,
+   "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "F8",
-   "F7",
+   "F9",
+   "F6",
    "F1"
   ],
   "direct": "Yes",
   "but": [
-   "F6"
+   "F8"
   ],
   "how": [
    [
-    "F8",
-    "F7"
+    "F9"
+   ],
+   [
+    "F6",
+    "F7",
+    "F8"
    ],
    [
     "DA",
@@ -453,61 +543,57 @@
   ],
   "unanswered": ""
  },
- "dropped": [
-  {
-   "try": 2,
-   "part": "how2",
-   "text": "Alcohol dependence usually develops after many years of heavy drinking, sometimes starting with social drinking that becomes harder to control.",
-   "rests_on": [
-    {
-     "label": "F7",
-     "ref": "hse_signs-patterns",
-     "where": "How alcohol dependence develops",
-     "quote": "Alcohol dependence usually develops after many years of heavy drinking. Sometimes it begins with social drinking. This becomes more frequent, until you can no longer control your drinking.",
-     "sha": "3ddc7da8af1976d5"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it repeats 8 words of the short answer (“usually develops after many years of heavy drinking”): each line of How adds something the short answer does not already say"
-  }
- ],
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.7441,
-   "but": 0.8744,
-   "how1": 0.8074,
-   "how3": 0.8034,
-   "how4": 0.8604
+   "short": 0.8696,
+   "but": 0.8753,
+   "how1": 0.9313,
+   "how2": 0.1687,
+   "how3": 0.0772
   },
   "scores_quotes_alone": {
-   "short": 0.5109,
-   "but": 0.7604,
-   "how1": 0.7043,
-   "how3": 0.5543,
-   "how4": 0.814
+   "short": 0.6086,
+   "but": 0.7651,
+   "how1": 0.8967,
+   "how2": 0.2451,
+   "how3": 0.1766
   }
  },
  "tries": [
   {
-   "try": 2,
+   "try": 1,
    "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Yes. The body can need and crave alcohol, causing severe illness when it is not present. This usually develops after many years of heavy drinking.",
+     "text": "Yes, alcohol has properties that can cause dependence. This can be physical or psychological, making it hard to stop drinking.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "hse_signs-patterns",
+       "where": "Why it is hard to stop",
+       "quote": "It can be very difficult to give up when you are dependent on alcohol. But it is possible to stop drinking. There are 2 main types of dependence which make it hard to stop: physical dependence; psychological dependence",
+       "sha": "b0e7df4bc54d9687"
+      },
+      {
+       "label": "F9",
+       "ref": "ccsa_alcohol",
+       "where": "What Is Alcohol?",
+       "quote": "the consumption of alcohol carries a risk of adverse health and social consequences related to its intoxicating, toxic and dependence-producing properties.",
+       "sha": "bfd652cb69efa996"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "This dependence typically develops over many years of heavy drinking, sometimes starting from social drinking that becomes increasingly frequent.",
      "rests_on": [
       {
        "label": "F8",
-       "ref": "hse_signs-patterns",
-       "where": "Why it is hard to stop / Physical dependence",
-       "quote": "Physical dependence is when your body needs and craves alcohol. It can mean you feel very ill when you do not have alcohol.",
-       "sha": "9c3e3e1b3ba8795c"
-      },
-      {
-       "label": "F7",
        "ref": "hse_signs-patterns",
        "where": "How alcohol dependence develops",
        "quote": "Alcohol dependence usually develops after many years of heavy drinking. Sometimes it begins with social drinking. This becomes more frequent, until you can no longer control your drinking.",
@@ -516,41 +602,53 @@
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "uses stronger term 'severe illness' not stated in the passage (passage says 'feel very ill')"
+     "said": "it is about something else than the short answer"
     },
     {
-     "part": "but",
-     "text": "It is not possible to tell if or when someone will become dependent because everyone's situation is different.",
+     "part": "how1",
+     "text": "Drinking alcohol carries a risk of health and social consequences because it has properties that can cause dependence.",
      "rests_on": [
       {
-       "label": "F6",
-       "ref": "hse_signs-patterns",
-       "where": "Top of the page",
-       "quote": "It's not possible to tell if and when someone will become dependent on alcohol. Everyone’s situation is different.",
-       "sha": "b4e9f72135bfd186"
+       "label": "F9",
+       "ref": "ccsa_alcohol",
+       "where": "What Is Alcohol?",
+       "quote": "the consumption of alcohol carries a risk of adverse health and social consequences related to its intoxicating, toxic and dependence-producing properties.",
+       "sha": "bfd652cb69efa996"
       }
      ],
      "ok": true
     },
     {
-     "part": "how1",
-     "text": "Physical dependence means the body needs and craves alcohol, which can make a person feel very ill when they do not have it.",
+     "part": "how2",
+     "text": "Physical dependence involves the body needing and craving alcohol, which can cause shaking, nausea, sweating, seizures, anxiety, and insomnia when not consumed. Dependence is split into physical and psychological types.",
      "rests_on": [
+      {
+       "label": "F6",
+       "ref": "hse_signs-patterns",
+       "where": "Why it is hard to stop",
+       "quote": "It can be very difficult to give up when you are dependent on alcohol. But it is possible to stop drinking. There are 2 main types of dependence which make it hard to stop: physical dependence; psychological dependence",
+       "sha": "b0e7df4bc54d9687"
+      },
+      {
+       "label": "F7",
+       "ref": "hse_signs-patterns",
+       "where": "Why it is hard to stop / Physical dependence",
+       "quote": "Physical dependence is when your body needs and craves alcohol. It can mean you feel very ill when you do not have alcohol. Symptoms of physical dependence include: shaking hands (tremor); feeling sick (nausea); sweating; seizures (fits); anxiety; insomnia",
+       "sha": "9c3e3e1b3ba8795c"
+      },
       {
        "label": "F8",
        "ref": "hse_signs-patterns",
-       "where": "Why it is hard to stop / Physical dependence",
-       "quote": "Physical dependence is when your body needs and craves alcohol. It can mean you feel very ill when you do not have alcohol.",
-       "sha": "9c3e3e1b3ba8795c"
+       "where": "How alcohol dependence develops",
+       "quote": "Alcohol dependence usually develops after many years of heavy drinking. Sometimes it begins with social drinking. This becomes more frequent, until you can no longer control your drinking.",
+       "sha": "3ddc7da8af1976d5"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "repeats information already given in sentence 1, violating the editor's guidance to say each thing once"
+     "ok": true
     },
     {
      "part": "how3",
-     "text": "Craving is a strong urge to drink that reflects the brain's drive to use alcohol, and it is present in young adults with problematic use.",
+     "text": "Alcohol is linked to lasting changes in brain circuits involved in craving. Changes in how brain cells communicate through the NMDA receptor [a docking point on brain cells] contribute to dependence and the risk of relapse.",
      "rests_on": [
       {
        "label": "DA",
@@ -562,25 +660,16 @@
       {
        "label": "F1",
        "ref": "sampedropiquero_2026",
-       "where": "Introduction › Alcohol Craving and Withdrawal: Core Mechanisms of Relapse Vulnerability",
-       "quote": "Craving refers to a strong urge or desire to consume alcohol and reflects motivational processes underlying substance use behavior",
-       "sha": "8533f773e4b60f25"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "adds phrase 'brain's drive to use alcohol' which is not in the passages and does not explicitly state craving is present in young adults with problematic use"
-    },
-    {
-     "part": "how4",
-     "text": "Craving is not limited to people with alcohol use disorder; it is also present in young people who are not dependent on alcohol.",
-     "rests_on": [
+       "where": "Discussion › Neurobiological Processes Associated With Alcohol Use and Acute Exercise",
+       "quote": "At the neurochemical level, alcohol has been linked to persistent adaptations in mesolimbic dopaminergic circuits involved in incentive salience and craving",
+       "sha": "fec5575b6231c3e0"
+      },
       {
        "label": "F2",
        "ref": "sampedropiquero_2026",
-       "where": "Introduction › Alcohol Craving and Withdrawal: Core Mechanisms of Relapse Vulnerability",
-       "quote": "Importantly, craving is not restricted to clinical populations and is also present in young non‐dependent drinkers, where it is associated with patterns of alcohol consumption",
-       "sha": "8533f773e4b60f25"
+       "where": "Discussion › Neurobiological Processes Associated With Alcohol Use and Acute Exercise",
+       "quote": "In addition, NMDA receptor‐mediated glutamatergic transmission contributes to synaptic adaptations underlying dependence and relapse vulnerability.",
+       "sha": "fec5575b6231c3e0"
       }
      ],
      "ok": true
@@ -589,97 +678,107 @@
   },
   {
    "try": 3,
-   "why": "a rule was broken: written again",
+   "why": "the last draft: no answer",
    "parts": [
     {
      "part": "short",
-     "text": "Yes. Alcohol dependence is when the body needs and craves alcohol, which can mean feeling very ill when not having it. It usually develops after many years of heavy drinking.",
+     "text": "Yes. Alcohol has dependence-producing properties. It causes physical and psychological dependence, making it hard to stop drinking.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "ccsa_alcohol",
+       "where": "What Is Alcohol?",
+       "quote": "the consumption of alcohol carries a risk of adverse health and social consequences related to its intoxicating, toxic and dependence-producing properties.",
+       "sha": "bfd652cb69efa996"
+      },
+      {
+       "label": "F6",
+       "ref": "hse_signs-patterns",
+       "where": "Why it is hard to stop",
+       "quote": "It can be very difficult to give up when you are dependent on alcohol. But it is possible to stop drinking. There are 2 main types of dependence which make it hard to stop: physical dependence; psychological dependence",
+       "sha": "b0e7df4bc54d9687"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "Claims that alcohol \"causes\" physical and psychological dependence, which is stronger than the passages that only note dependence‑producing properties and that dependence makes quitting hard."
+    },
+    {
+     "part": "but",
+     "text": "Dependence usually develops after many years of heavy drinking, sometimes starting from social drinking that becomes frequent.",
      "rests_on": [
       {
        "label": "F8",
        "ref": "hse_signs-patterns",
-       "where": "Why it is hard to stop / Physical dependence",
-       "quote": "Physical dependence is when your body needs and craves alcohol. It can mean you feel very ill when you do not have alcohol.",
-       "sha": "9c3e3e1b3ba8795c"
-      },
-      {
-       "label": "F7",
-       "ref": "hse_signs-patterns",
        "where": "How alcohol dependence develops",
        "quote": "Alcohol dependence usually develops after many years of heavy drinking. Sometimes it begins with social drinking. This becomes more frequent, until you can no longer control your drinking.",
        "sha": "3ddc7da8af1976d5"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "It is not possible to tell if and when someone will become dependent on alcohol because everyone's situation is different.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "hse_signs-patterns",
-       "where": "Top of the page",
-       "quote": "It's not possible to tell if and when someone will become dependent on alcohol. Everyone’s situation is different.",
-       "sha": "b4e9f72135bfd186"
       }
      ],
      "ok": true
     },
     {
      "part": "how1",
-     "text": "Physical dependence is when the body needs and craves alcohol, which can mean feeling very ill when not having alcohol.",
+     "text": "Alcohol carries a risk of bad health and social results because it has dependence-producing properties.",
      "rests_on": [
       {
-       "label": "F8",
-       "ref": "hse_signs-patterns",
-       "where": "Why it is hard to stop / Physical dependence",
-       "quote": "Physical dependence is when your body needs and craves alcohol. It can mean you feel very ill when you do not have alcohol.",
-       "sha": "9c3e3e1b3ba8795c"
+       "label": "F9",
+       "ref": "ccsa_alcohol",
+       "where": "What Is Alcohol?",
+       "quote": "the consumption of alcohol carries a risk of adverse health and social consequences related to its intoxicating, toxic and dependence-producing properties.",
+       "sha": "bfd652cb69efa996"
       }
      ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 18 words of the short answer (“dependence is when the body needs and craves alcohol”): each line of How adds somethin"
+     "ok": true
     },
     {
      "part": "how2",
-     "text": "Alcohol dependence usually develops after many years of heavy drinking and sometimes begins with social drinking that becomes more frequent until drinking can no longer be controlled.",
+     "text": "Physical dependence means the body needs alcohol. Without it, people can shake, feel sick, sweat, have seizures, feel anxious, or not sleep.",
      "rests_on": [
+      {
+       "label": "F6",
+       "ref": "hse_signs-patterns",
+       "where": "Why it is hard to stop",
+       "quote": "It can be very difficult to give up when you are dependent on alcohol. But it is possible to stop drinking. There are 2 main types of dependence which make it hard to stop: physical dependence; psychological dependence",
+       "sha": "b0e7df4bc54d9687"
+      },
       {
        "label": "F7",
        "ref": "hse_signs-patterns",
-       "where": "How alcohol dependence develops",
-       "quote": "Alcohol dependence usually develops after many years of heavy drinking. Sometimes it begins with social drinking. This becomes more frequent, until you can no longer control your drinking.",
-       "sha": "3ddc7da8af1976d5"
+       "where": "Why it is hard to stop / Physical dependence",
+       "quote": "Physical dependence is when your body needs and craves alcohol. It can mean you feel very ill when you do not have alcohol. Symptoms of physical dependence include: shaking hands (tremor); feeling sick (nausea); sweating; seizures (fits); anxiety; insomnia",
+       "sha": "9c3e3e1b3ba8795c"
       }
      ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it repeats 8 words of the short answer (“usually develops after many years of heavy drinking”): each line of How adds something the short answer does not already say"
+     "ok": true
     },
     {
      "part": "how3",
-     "text": "Craving is a strong urge to consume alcohol. It is not restricted to clinical populations and is also present in young non-dependent drinkers.",
+     "text": "Alcohol changes brain circuits for craving and reward. It also changes how brain cells talk to each other, which can lead to dependence.",
      "rests_on": [
+      {
+       "label": "DA",
+       "ref": "sampedropiquero_2026",
+       "where": "Abstract",
+       "quote": "This systematic review examined the effects of brief exercise interventions on alcohol craving in young adults with problematic alcohol use or alcohol use disorder (AUD) and explored available evidence on associated neurobiological responses.",
+       "sha": "275b5588bbea05d0"
+      },
       {
        "label": "F1",
        "ref": "sampedropiquero_2026",
-       "where": "Introduction › Alcohol Craving and Withdrawal: Core Mechanisms of Relapse Vulnerability",
-       "quote": "Craving refers to a strong urge or desire to consume alcohol and reflects motivational processes underlying substance use behavior",
-       "sha": "8533f773e4b60f25"
+       "where": "Discussion › Neurobiological Processes Associated With Alcohol Use and Acute Exercise",
+       "quote": "At the neurochemical level, alcohol has been linked to persistent adaptations in mesolimbic dopaminergic circuits involved in incentive salience and craving",
+       "sha": "fec5575b6231c3e0"
       },
       {
        "label": "F2",
        "ref": "sampedropiquero_2026",
-       "where": "Introduction › Alcohol Craving and Withdrawal: Core Mechanisms of Relapse Vulnerability",
-       "quote": "Importantly, craving is not restricted to clinical populations and is also present in young non‐dependent drinkers, where it is associated with patterns of alcohol consumption",
-       "sha": "8533f773e4b60f25"
+       "where": "Discussion › Neurobiological Processes Associated With Alcohol Use and Acute Exercise",
+       "quote": "In addition, NMDA receptor‐mediated glutamatergic transmission contributes to synaptic adaptations underlying dependence and relapse vulnerability.",
+       "sha": "fec5575b6231c3e0"
       }
      ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“drinkers”)"
+     "ok": true
     }
    ]
   }
