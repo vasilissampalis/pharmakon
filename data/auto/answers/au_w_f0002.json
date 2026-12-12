@@ -15,42 +15,132 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-11",
+  "on": "2026-12-12",
   "models": {
-   "reader": "gemini:gemini-3.1-flash-lite",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "gemini:gemini-3.5-flash-lite",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.1-flash-lite",
-   "team": "team Z",
-   "reader_2": "gemini:gemini-3.1-flash-lite",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "also1_else": "gemini:gemma-4-31b-it",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "@cf/openai/gpt-oss-120b",
+   "planner": "@cf/openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "48791840589",
+  "run": "48969283660",
   "read_by": {
-   "gemini-3.1-flash-lite": 8,
-   "gemma-4-31b-it": 1
+   "gemini-3.5-flash-lite": 3,
+   "llama-4-scout-17b-16e-instruct": 2,
+   "gemini-3.1-flash-lite": 1
   },
-  "read_seconds": 69,
+  "read_seconds": 25,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
-  "neurons": 0.0,
-  "seconds": 244
+  "neurons": 940.3,
+  "seconds": 78
  },
  "status": "none",
- "why": "no draft passed: the form was wrong: no JSON",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
-  "read": "10 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "8 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 11 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8702) try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8983)"
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.02, but 0.00, how1 0.98",
+  "check": "short: NOT accepted: The passage does not mention anything about the risk of 6-APB; the statement \"Its risk is not known\" is not found in the source.; but: NOT accepted: The passage does not say that the information comes from a review rather than a study of risks; this limitation is not stated in the source.; how1: accepted"
  },
  "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "colcott_2024",
+    "type": "article-journal",
+    "title": "Side-effects of mdma-assisted psychotherapy: A systematic review and meta-analysis",
+    "author": [
+     {
+      "family": "Colcott",
+      "given": "Julia"
+     },
+     {
+      "family": "Guerin",
+      "given": "Alexandre A."
+     },
+     {
+      "family": "Carter",
+      "given": "Olivia"
+     },
+     {
+      "family": "Meikle",
+      "given": "Sally"
+     },
+     {
+      "family": "Bedi",
+      "given": "Gillinder"
+     }
+    ],
+    "container-title": "Neuropsychopharmacology",
+    "issued": {
+     "date-parts": [
+      [
+       2024
+      ]
+     ]
+    },
+    "DOI": "10.1038/s41386-024-01865-8",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-12",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-12"
+     }
+    },
+    "volume": "49",
+    "issue": "8",
+    "page": "1208-1226",
+    "PMCID": "PMC11224236"
+   },
+   "doi": "10.1038/s41386-024-01865-8",
+   "pmcid": "PMC11224236",
+   "title": "Side-effects of mdma-assisted psychotherapy: a systematic review and meta-analysis",
+   "year": 2024,
+   "journal": "Neuropsychopharmacology : official publication of the American College of Neuropsychopharmacology",
+   "kind": "review",
+   "people": false,
+   "near": 0.618,
+   "money": [
+    "This research was supported by the Medical Research Futures Fund of Australia (MRF2010957). Open Access funding enabled and organized by CAUL and its Member Institutions.",
+    "The authors declare no competing interests."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "We conducted the first comprehensive systematic review and meta-analysis of the side effects of MDMA-AP across indications.",
+    "text": "systematic review and meta-analysis of side effects of MDMA-assisted psychotherapy across psychiatric indications"
+   },
+   "findings": [
+    {
+     "passage": 35,
+     "where": "Discussion",
+     "quote": "For Phase 3 studies, participants undergoing MDMA-AP had higher odds of experiencing any TEAE as well as thirteen different types of TEAEs compared with placebo. These were largely transient and mild to moderate in severity.",
+     "text": "For Phase 3 studies, participants undergoing MDMA-AP had higher odds of experiencing any TEAE as well as thirteen different types of TEAEs compared with placebo, and these were largely transient and mild to moderate in severity.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 37,
+     "where": "Discussion",
+     "quote": "No differences between MDMA-AP and control groups were observed in the odds of experiencing AESIs related to suicide risk or cardiac function, however, these are likely rare adverse events that were unlikely to reach significance in the meta-analysis.",
+     "text": "No differences between MDMA-AP and control groups were observed in the odds of experiencing AESIs related to suicide risk or cardiac function.",
+     "id": "F2",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "A"
+  },
   {
    "read": "full",
    "ref": {
@@ -77,10 +167,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-11",
+     "verified_on": "2026-12-12",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-11"
+      "checked_on": "2026-12-12"
      },
      "online_first_year": 2020
     },
@@ -101,137 +191,18 @@
     "Declaration of conflicting interests: The author declared no potential conflicts of interest with respect to the research, authorship, and/or publication of this article.",
     "Funding: The author received no financial support for the research, authorship, and/or publication of this article."
    ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "This review examines the existing literature on a host of entactogenic drugs, which may prove to be useful alternatives in the future, paying particularly close attention to any neurotoxic risks",
-    "text": "A review of existing literature on entactogenic drugs as potential alternatives to MDMA."
-   },
+   "design": null,
    "findings": [
     {
-     "passage": 53,
+     "passage": 54,
      "where": "Benzofurans",
-     "quote": "the subjective effects of the benzofurans are often likened to those of MDMA, and are reported to produce the same feelings of openness, inner peace and ability for non-judgmental reflection",
-     "text": "People who use benzofurans report subjective effects similar to MDMA, including feelings of openness, inner peace, and the ability for non-judgmental reflection.",
-     "id": "F1",
-     "second_hand": ""
-    },
-    {
-     "passage": 55,
-     "where": "Benzofurans",
-     "quote": "Some users actually claim to prefer the effects of 6-APB because of the increased empathy, lower degree of stimulation and increased duration of effects produced by this compound compared with MDMA.",
-     "text": "Some people who use 6-APB prefer its effects over MDMA due to increased empathy, lower stimulation, and a longer duration of effects.",
-     "id": "F2",
-     "second_hand": ""
-    },
-    {
-     "passage": 53,
-     "where": "Benzofurans",
-     "quote": "As with most MDMA-like entactogens, negative side effects worsen as the dose is increased, and users report more problems",
-     "text": "For people who use MDMA-like entactogens, negative side effects and reported problems increase as the dose is increased.",
+     "quote": "users report the effects of 6-APB as having a slightly more psychedelic character than MDMA, particularly at higher doses",
+     "text": "People who use 6-APB report it has a slightly more psychedelic character than MDMA, particularly at higher doses.",
      "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 89,
-     "where": "Discussion",
-     "quote": "The benzofurans are perhaps the most enigmatic compounds in this review, since none of them have been tested for their neurotoxic potential, their clinical effects or their precise mechanism of action.",
-     "text": "The neurotoxic potential, clinical effects, and precise mechanism of action for benzofurans have not been tested.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
-   "tag": "A"
-  },
-  {
-   "read": "full",
-   "ref": {
-    "id": "kangaslampi_2024",
-    "type": "article-journal",
-    "title": "MDMA-assisted psychotherapy for PTSD in adolescents: Rationale, potential, risks, and considerations",
-    "author": [
-     {
-      "family": "Kangaslampi",
-      "given": "Samuli"
-     },
-     {
-      "family": "Zijlmans",
-      "given": "Josjan"
-     }
-    ],
-    "container-title": "European Child & Adolescent Psychiatry",
-    "issued": {
-     "date-parts": [
-      [
-       2024
-      ]
-     ]
-    },
-    "DOI": "10.1007/s00787-023-02310-9",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-11",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-12-11"
-     },
-     "online_first_year": 2023
-    },
-    "volume": "33",
-    "issue": "11",
-    "page": "3753-3764",
-    "PMCID": "PMC11588940"
-   },
-   "doi": "10.1007/s00787-023-02310-9",
-   "pmcid": "PMC11588940",
-   "title": "MDMA-assisted psychotherapy for PTSD in adolescents: rationale, potential, risks, and considerations",
-   "year": 2024,
-   "journal": "European child & adolescent psychiatry",
-   "kind": "review",
-   "people": true,
-   "near": 0.555,
-   "money": [
-    "Open access funding provided by Tampere University (including Tampere University Hospital). SK was funded by a personal grant from the Jenny and Antti Wihuri Foundation for some of this work. JZ declares no specific funding."
-   ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "We present a rationale for considering MDMA-AP for treating PTSD among adolescents. Evidence suggests that as an adjunct to therapy, MDMA may reduce avoidance and enable trauma processing",
-    "text": "A research paper discussing the rationale, potential, and risks of MDMA-assisted psychotherapy for adolescents with PTSD."
-   },
-   "findings": [
-    {
-     "passage": 33,
-     "where": "Potential risks particular to adolescents",
-     "quote": "although dependence is very rare, MDMA has some misuse potential among both adults and adolescents. Among adolescents with substance use disorders, there are further indications that those with PTSD are more likely to use MDMA illicitly",
-     "text": "While dependence is very rare, MDMA has some potential for use outside of clinical settings among both adults and adolescents, and adolescents with PTSD may be more likely to use MDMA illicitly.",
-     "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 30,
-     "where": "Potential risks particular to adolescents",
-     "quote": "common side effects such as muscle tightness, sweating, headaches, or nausea significantly more or less problematic for adolescents than for adults, provided adequate pre-screening for risk factors such as cardiovascular disease is in place.",
-     "text": "Common side effects of MDMA include muscle tightness, sweating, headaches, or nausea, provided that adequate pre-screening for cardiovascular disease is conducted.",
-     "id": "F5",
-     "second_hand": ""
-    }
-   ],
-   "limits": [
-    {
-     "passage": 30,
-     "where": "Potential risks particular to adolescents",
-     "quote": "to our knowledge, human research with MDMA has never been carried out in adolescents.",
-     "text": "Human research involving MDMA has not been conducted in adolescents.",
-     "id": "L2",
-     "second_hand": ""
-    }
-   ],
+   "limits": [],
    "tag": "B"
   },
   {
@@ -260,14 +231,14 @@
       [
        2026,
        12,
-       11
+       12
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-11"
+     "verified_on": "2026-12-12"
     },
     "publisher": "Government of Canada"
    },
@@ -285,27 +256,27 @@
    "design": null,
    "findings": [
     {
-     "passage": 3,
-     "where": "About MDMA",
-     "quote": "MDMA is short for 3,4-methylenedioxymethamphetamine. It is made and sold illegally. MDMA has stimulant properties like amphetamine. It can also cause hallucinations.",
-     "text": "MDMA is a stimulant that can also cause hallucinations.",
-     "id": "F6",
-     "second_hand": ""
-    },
-    {
-     "passage": 1,
-     "where": "Top of the page",
-     "quote": "You may believe that MDMA is a ‘safe’ drug, but it can have harmful short- and long-term effects. It is even possible to die from complications that arise from using it.",
-     "text": "MDMA can have harmful short- and long-term effects, and it is possible to die from complications arising from its use.",
-     "id": "F7",
+     "passage": 5,
+     "where": "Short-term effects of MDMA / Mental effects",
+     "quote": "increased physical energy and confidence; feelings of pleasure and well-being (euphoria); sociability, friendliness and closeness with others (empathy)",
+     "text": "People who use MDMA may experience increased physical energy and confidence, feelings of pleasure and well-being, and sociability.",
+     "id": "F4",
      "second_hand": ""
     },
     {
      "passage": 8,
      "where": "Long-term effects of MDMA / Physical effects",
-     "quote": "MDMA can increase your: heart rate; blood pressure Repeatedly using MDMA can also lead to: kidney or liver damage; reduced interest in sex; damaged brain cells and memory problems",
-     "text": "MDMA increases heart rate and blood pressure, and repeated use can lead to kidney or liver damage, reduced interest in sex, and damaged brain cells.",
-     "id": "F8",
+     "quote": "kidney or liver damage; reduced interest in sex; damaged brain cells and memory problems; chronic exhaustion, fatigue and muscle aches; decreased appetite and nausea, vomiting and weight loss",
+     "text": "Repeatedly using MDMA can lead to kidney or liver damage, reduced interest in sex, damaged brain cells and memory problems, chronic exhaustion, fatigue and muscle aches, and decreased appetite and nausea, vomiting and weight loss.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 10,
+     "where": "Risks related to MDMA use",
+     "quote": "If you have a cardiac disease, the short-term effects of MDMA such as increased blood pressure and heart rate could be potentially harmful. They may cause strokes.",
+     "text": "People who use MDMA and have cardiac disease may be at risk of strokes due to increased blood pressure and heart rate.",
+     "id": "F6",
      "second_hand": ""
     }
    ],
@@ -313,9 +284,9 @@
     {
      "passage": 12,
      "where": "Therapeutic uses",
-     "quote": "Currently, there are no approved therapeutic products containing MDMA in Canada.",
-     "text": "There are currently no approved therapeutic products containing MDMA in Canada.",
-     "id": "L3",
+     "quote": "These studies use medical-grade MDMA in clinically supervised settings.",
+     "text": "The therapeutic use of MDMA has only been studied in clinically supervised settings using medical-grade MDMA.",
+     "id": "L1",
      "second_hand": ""
     }
    ],
@@ -345,14 +316,14 @@
       [
        2026,
        12,
-       11
+       12
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-11"
+     "verified_on": "2026-12-12"
     }
    },
    "title": "MDA",
@@ -373,7 +344,7 @@
      "where": "What is MDA? / What’s the difference between MDA and MDMA (ecstasy)?",
      "quote": "MDA tends to last longer, feel stronger, and cause more psychedelic effects compared to MDMA. MDA is also less predictable than MDMA, and its effects can vary widely from person to person.",
      "text": "Compared to MDMA, MDA tends to last longer, feel stronger, cause more psychedelic effects, and is less predictable with effects that vary widely between people.",
-     "id": "F9",
+     "id": "F7",
      "second_hand": ""
     },
     {
@@ -381,7 +352,7 @@
      "where": "Effects of MDA",
      "quote": "MDA can affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of the drug",
      "text": "The effects of MDA vary based on a person's size, weight, health, tolerance, the amount taken, the strength of the drug, and whether other drugs are taken simultaneously.",
-     "id": "F10",
+     "id": "F8",
      "second_hand": ""
     }
    ],
@@ -391,7 +362,7 @@
      "where": "Long term effects",
      "quote": "The long-term effects of MDA are not as well understood as MDMA.",
      "text": "The long-term effects of MDA are not as well understood as those of MDMA.",
-     "id": "L4",
+     "id": "L2",
      "second_hand": ""
     }
    ],
@@ -400,7 +371,7 @@
  ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "risk of 6-APB",
  "wanted": [
   {
    "doi": "10.1016/j.neuropharm.2022.109375",
@@ -426,14 +397,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-28",
-   "lane": 19,
-   "status": "none",
-   "why": "the second reader did not accept the answer",
-   "short": "",
-   "complete": false
-  },
   {
    "on": "2026-11-28",
    "lane": 19,
@@ -473,6 +436,14 @@
    "why": "no draft passed: the form was wrong: no JSON",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-11",
+   "lane": 20,
+   "status": "none",
+   "why": "no draft passed: the form was wrong: no JSON",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -481,58 +452,70 @@
    "read": "full",
    "kind": "review",
    "at": "10.1038/s41386-024-01865-8",
-   "kept": 0,
-   "thrown": []
+   "kept": 2,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "In Phase 3 studies, participants undergoing MDMA-AP had increased odds of muscle tightness, decreased appetite, nausea, excessive perspiration, feeling cold, restlessness, dilated pupils, jaw clenchin",
+     "quote": "They also had increased odds of muscle tightness, decreased appetite, nausea, excessive perspiration, feeling cold, restlessness, dilated pupils, jaw clenching, uncontrolled eye movements, feeling jit",
+     "why": "a number of the sentence is not in its quote"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "The overall evidence on MDMA-AP, however, consists of a relatively limited number of studies with highly selective samples (i.e., most people volunteering for these studies were excluded from particip",
+     "why": "no sentence"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "These findings should, however, be interpreted with caution; we identified marked shortcomings in published information on side effects, including heterogeneity and weaknesses in how side effects were",
+     "why": "no sentence"
+    }
+   ]
   },
   {
    "title": "Beyond ecstasy: Alternative entactogens to 3,4-methylenedioxymethamphetamine with potential applications in psychotherapy",
    "read": "full",
    "kind": "review",
    "at": "10.1177/0269881120920420",
-   "kept": 3,
-   "thrown": []
-  },
-  {
-   "title": "A Review of 3,4-methylenedioxymethamphetamine (MDMA)-Assisted Psychotherapy",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3389/fpsyt.2019.00138",
-   "kept": 0,
+   "kept": 1,
    "thrown": [
     {
-     "kind": "finding",
-     "text": "The provided text contains no information regarding 6-APB.",
-     "quote": "Clinical MDMA and recreational ecstasy are incomparable in terms of drug purity, administration and the screening and monitoring of selected participants.",
-     "why": "a number of the sentence is not in its quote"
-    }
-   ]
-  },
-  {
-   "title": "Exploring MDMA assisted therapy in eating disorders: mechanisms, clinical evidence, and future directions",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1186/s40337-025-01409-5",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "MDMA-assisted psychotherapy for PTSD in adolescents: rationale, potential, risks, and considerations",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1007/s00787-023-02310-9",
-   "kept": 2,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "Adolescents may have an elevated risk of using MDMA beyond the clinical setting compared to older adults due to increased risk-taking, reward sensitivity, and impulsivity.",
-     "quote": "increased risk-taking, reward sensitivity, and impulsivity in adolescence may mean that the risk of misuse or wish to use MDMA beyond the clinical setting once aware of its effects could be elevated f",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+     "kind": "text",
+     "text": "A review of research papers",
+     "quote": "This review examines the existing literature on a host of entactogenic drugs, which may prove to be useful alternatives in the future, paying particularly close attention to any neurotoxic risks, neur",
+     "why": "the sentence is not carried by its quote and passage"
     },
     {
      "kind": "finding",
-     "text": "The acute physiological effects of MDMA at typical therapeutic doses of 75–125 mg in healthy adults include elevated heart rate, blood pressure, and body temperature.",
-     "quote": "the acute physiological effects of MDMA at typical doses used in therapeutic research, 75–125 mg, are well established among adult healthy volunteers and include elevated heart rate, blood pressure, a",
+     "text": "The typical dose of 6-APB is around 60–100 mg.",
+     "quote": "The typical doses are around 60–100 mg for the meta-benzofurans (6-APB and 6-MAPB) and around 50–80 mg for the para-benzofurans (5-APB and 5-MAPB).",
      "why": "it holds an amount or a time between uses"
+    },
+    {
+     "kind": "finding",
+     "text": "People who use 6-APB report a feeling of profound clear-minded calmness similar to MDMA.",
+     "quote": "users generally report a feeling of profound clear-minded calmness similar to MDMA",
+     "why": "a number of the sentence is not in its quote"
+    },
+    {
+     "kind": "finding",
+     "text": "The effects of 6-APB last around 5–8 hours, longer than MDMA's 3–6 hours.",
+     "quote": "The onset of effects is generally described as more gradual and less ‘forced’ than the onset of MDMA. The duration of the entactogenic effects is also described as being longer (around 5–8 h for all f",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The neurotoxic potential, clinical effects, and precise mechanism of action of 6-APB are not known.",
+     "quote": "none of them have been tested for their neurotoxic potential, their clinical effects or their precise mechanism of action",
+     "why": "a number of the sentence is not in its quote"
+    },
+    {
+     "kind": "limit",
+     "text": "As with most MDMA-like entactogens, negative side effects of 6-APB worsen as the dose is increased.",
+     "quote": "negative side effects worsen as the dose is increased, and users report more problems",
+     "why": "a number of the sentence is not in its quote"
     }
    ]
   },
@@ -550,7 +533,14 @@
    "kind": "official",
    "at": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/ecstasy.html",
    "kept": 3,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The page does not provide information on the specific risks for people with other pre-existing conditions.",
+     "quote": "If you have a cardiac disease, the short-term effects of MDMA such as increased blood pressure and heart rate could be potentially harmful.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "MDMA (ecstasy)",
@@ -578,25 +568,190 @@
  ],
  "plan": {
   "short": [
-   "F2",
-   "F1",
    "F3"
   ],
   "direct": "",
-  "but": [
-   "L1"
-  ],
+  "but": [],
   "how": [
    [
-    "DA",
-    "F2",
-    "F1",
     "F3"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "risk of 6-APB"
  },
- "soft": "the writer's reply was not in the form asked for",
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.0229,
+   "but": 0.0032,
+   "how1": 0.9816
+  },
+  "scores_quotes_alone": {
+   "short": 0.1276,
+   "but": 0.0038,
+   "how1": 0.8173
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "6-APB is slightly more psychedelic than MDMA, people who use it report. It is not known how risky 6-APB is.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "oeri_2021",
+       "where": "Benzofurans",
+       "quote": "users report the effects of 6-APB as having a slightly more psychedelic character than MDMA, particularly at higher doses",
+       "sha": "13539d8d16449ab3"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not mention anything about how risky 6-APB is; the claim that risk is unknown is not supported."
+    },
+    {
+     "part": "but",
+     "text": "But this is a review, not a study of its risks.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "oeri_2021",
+       "where": "Benzofurans",
+       "quote": "users report the effects of 6-APB as having a slightly more psychedelic character than MDMA, particularly at higher doses",
+       "sha": "13539d8d16449ab3"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not state that the source is a review or that it is not a study of risks; this limitation is not mentioned."
+    },
+    {
+     "part": "how1",
+     "text": "People who use 6-APB report it has a slightly more psychedelic character than MDMA, particularly at higher doses.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "oeri_2021",
+       "where": "Benzofurans",
+       "quote": "users report the effects of 6-APB as having a slightly more psychedelic character than MDMA, particularly at higher doses",
+       "sha": "13539d8d16449ab3"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "6-APB is slightly more psychedelic than MDMA, people who use it report. Its risk is not known.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "oeri_2021",
+       "where": "Benzofurans",
+       "quote": "users report the effects of 6-APB as having a slightly more psychedelic character than MDMA, particularly at higher doses",
+       "sha": "13539d8d16449ab3"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not mention the risk of 6-APB; the claim \"Its risk is not known\" is not supported."
+    },
+    {
+     "part": "but",
+     "text": "But this comes from a review, not a study of risks.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "oeri_2021",
+       "where": "Benzofurans",
+       "quote": "users report the effects of 6-APB as having a slightly more psychedelic character than MDMA, particularly at higher doses",
+       "sha": "13539d8d16449ab3"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not state that the information comes from a review rather than a study of risks; this meta‑statement is not supported."
+    },
+    {
+     "part": "how1",
+     "text": "People who use 6-APB report it has a slightly more psychedelic character than MDMA, particularly at higher doses.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "oeri_2021",
+       "where": "Benzofurans",
+       "quote": "users report the effects of 6-APB as having a slightly more psychedelic character than MDMA, particularly at higher doses",
+       "sha": "13539d8d16449ab3"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "6-APB is slightly more psychedelic than MDMA, people who use it report. Its risk is not known.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "oeri_2021",
+       "where": "Benzofurans",
+       "quote": "users report the effects of 6-APB as having a slightly more psychedelic character than MDMA, particularly at higher doses",
+       "sha": "13539d8d16449ab3"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not mention anything about the risk of 6-APB; the statement \"Its risk is not known\" is not found in the source."
+    },
+    {
+     "part": "but",
+     "text": "But this comes from a review, not a study of risks.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "oeri_2021",
+       "where": "Benzofurans",
+       "quote": "users report the effects of 6-APB as having a slightly more psychedelic character than MDMA, particularly at higher doses",
+       "sha": "13539d8d16449ab3"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not say that the information comes from a review rather than a study of risks; this limitation is not stated in the source."
+    },
+    {
+     "part": "how1",
+     "text": "People who use 6-APB report it has a slightly more psychedelic character than MDMA, particularly at higher doses.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "oeri_2021",
+       "where": "Benzofurans",
+       "quote": "users report the effects of 6-APB as having a slightly more psychedelic character than MDMA, particularly at higher doses",
+       "sha": "13539d8d16449ab3"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
  "place": {
   "home": "new:MDA-like drugs (MDEA, MDAI, benzofurans)",
   "also": [
