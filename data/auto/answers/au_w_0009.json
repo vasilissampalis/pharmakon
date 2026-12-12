@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_0009",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_0009",
  "question": "Can psychedelics ease anxiety and depression in people with cancer or another serious illness?",
@@ -18,136 +18,48 @@
   "lsd"
  ],
  "made": {
-  "on": "2026-12-06",
+  "on": "2026-12-12",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
-   "writer": "gemini:gemma-4-26b-a4b-it",
+   "reader": "gemini:gemini-3.1-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
    "checker": "groq:openai/gpt-oss-120b",
-   "planner": "gemini:gemma-4-31b-it",
+   "planner": "groq:openai/gpt-oss-120b",
    "also1": "gemini:gemini-3.5-flash-lite",
    "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemini-3.5-flash-lite"
   },
-  "run": "47712630000",
-  "read_seconds": 29,
+  "run": "48964008536",
+  "read_by": {
+   "gemini-3.1-flash-lite": 3,
+   "gemini-3.5-flash-lite": 2,
+   "gpt-oss-20b": 1
+  },
+  "read_seconds": 20,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
   "neurons": 0.0,
-  "seconds": 187
+  "seconds": 176
  },
  "status": "none",
- "why": "no draft passed: broken at try 3: short: it copies 17 words of its source in a row (“that psilocybin combined with psychotherapy may be safe …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most",
+ "why": "the answer was not accepted: a further reader (gemini-3.5-flash-lite) did not accept it: Write people with cancer, not cancer patients.",
  "gates": {
-  "read": "7 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "reader": "gemini-3.5-flash-lite could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
+  "read": "7 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "rules": "broken at try 3: short: it copies 17 words of its source in a row (“that psilocybin combined with psychotherapy may be safe …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most",
-  "writer": "try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9846)"
+  "rules": "2 How-do-we-know line(s) left out for a rule (how2: it repeats 10 words of the short answer (“with life-threatening cancer psilocybin combined with psychotherapy may improve”): each line of How adds something the short answer does not already say; how3: a word a 14-year-old would not know (“anxiolytic”): say it in everyday words, or explain it )",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.70, but 0.77, how1 0.86",
+  "check": "short: NOT accepted: a further reader (gemini-3.5-flash-lite) did not accept it: Write people with cancer, not cancer patients.; but: accepted; how1: NOT accepted: a further reader (gemini-3.5-flash-lite) did not accept it: Write people with cancer, not cancer patients.",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 1 of 3"
  },
  "sources": [
-  {
-   "read": "full",
-   "ref": {
-    "id": "breeksema_2020",
-    "type": "article-journal",
-    "title": "Psychedelic treatments for psychiatric disorders: A systematic review and thematic synthesis of patient experiences in qualitative studies",
-    "author": [
-     {
-      "family": "Breeksema",
-      "given": "Joost J."
-     },
-     {
-      "family": "Niemeijer",
-      "given": "Alistair R."
-     },
-     {
-      "family": "Krediet",
-      "given": "Erwin"
-     },
-     {
-      "family": "Vermetten",
-      "given": "Eric"
-     },
-     {
-      "family": "Schoevers",
-      "given": "Robert A."
-     }
-    ],
-    "container-title": "CNS Drugs",
-    "issued": {
-     "date-parts": [
-      [
-       2020
-      ]
-     ]
-    },
-    "DOI": "10.1007/s40263-020-00748-y",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-06",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-12-06"
-     }
-    },
-    "volume": "34",
-    "issue": "9",
-    "page": "925-946",
-    "PMCID": "PMC7447679"
-   },
-   "doi": "10.1007/s40263-020-00748-y",
-   "pmcid": "PMC7447679",
-   "title": "Psychedelic Treatments for Psychiatric Disorders: A Systematic Review and Thematic Synthesis of Patient Experiences in Qualitative Studies",
-   "year": 2020,
-   "journal": "CNS drugs",
-   "kind": "review",
-   "people": true,
-   "near": 0.827,
-   "money": [],
-   "design": {
-    "passage": 10,
-    "where": "Introduction",
-    "quote": "This article aims to address this lacuna by presenting an overview of the available qualitative research. Identifying salient themes across studies, this review presents both common and diverging elements in patients’ accounts",
-    "text": "a systematic review of qualitative studies on patient experiences with psychedelic treatments for mental disorders"
-   },
-   "findings": [
-    {
-     "passage": 65,
-     "where": "Conclusions",
-     "quote": "Our review revealed several connected therapeutic processes—seen across substances and for different disorders—that contributed to clinically significant and personally meaningful outcomes.",
-     "text": "The review identified connected therapeutic processes across different substances and disorders that led to clinically significant and personally meaningful outcomes.",
-     "id": "F1",
-     "second_hand": ""
-    },
-    {
-     "passage": 32,
-     "where": "Results › Nature of Patient Experiences › Perspectives on the Intervention › Comparisons with Other Treatments",
-     "quote": "Respondents from across the spectrum of disorders and substances compared their psychedelic treatments favorably to previously undergone conventional treatments, calling it, for example, more effective, less normative, or more rapid",
-     "text": "Patients across a spectrum of disorders and substances reported that psychedelic treatments were more effective, less normative, or more rapid than conventional treatments they had previously undergone.",
-     "id": "F2",
-     "second_hand": ""
-    }
-   ],
-   "limits": [
-    {
-     "passage": 65,
-     "where": "Conclusions",
-     "quote": "The therapeutic mediators and mechanisms through which these compounds contribute to treatment outcomes remain insufficiently understood.",
-     "text": "The specific therapeutic mediators and mechanisms that cause these treatment outcomes are not yet fully understood.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
-   "tag": "A"
-  },
   {
    "read": "full",
    "ref": {
@@ -186,10 +98,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-06",
+     "verified_on": "2026-12-12",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-06"
+      "checked_on": "2026-12-12"
      }
     },
     "volume": "23",
@@ -220,7 +132,7 @@
      "where": "CONCLUSION",
      "quote": "Ketamine, LSD, MDMA, and psilocybin consistently produced an anxiolytic effect sustained for at least 2 weeks after the therapeutic session.",
      "text": "Ketamine, LSD, MDMA, and psilocybin consistently produced an anxiolytic effect that lasted for at least 2 weeks after the therapeutic session.",
-     "id": "F3",
+     "id": "F1",
      "second_hand": ""
     },
     {
@@ -228,7 +140,7 @@
      "where": "DISCUSSION",
      "quote": "The principal finding of our review is that ketamine, LSD, MDMA, and psilocybin decrease anxiety scores and/or the negative effects of anxiety and are well-tolerated.",
      "text": "Ketamine, LSD, MDMA, and psilocybin decrease anxiety scores or the negative effects of anxiety and are well-tolerated.",
-     "id": "F4",
+     "id": "F2",
      "second_hand": ""
     }
    ],
@@ -238,8 +150,84 @@
      "where": "DISCUSSION › Safety and Tolerability of Psychedelics",
      "quote": "Although these studies show promising evidence of safe anxiety relief with psychedelics, the psychedelics were administered under controlled conditions in each of these studies. The risk for adverse effects potentially increases when the dose and context of the psychedelic are not controlled.",
      "text": "The evidence for safe anxiety relief is based on controlled conditions, and the risk of adverse effects may increase when the dose and context are not controlled.",
-     "id": "L2",
+     "id": "L1",
      "second_hand": "Although these studies show promising evidence of safe anxiety relief with psychedelics, the psychedelics were administered under controlled conditions in each of these studies."
+    }
+   ],
+   "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "wojtas_2023",
+    "type": "article-journal",
+    "title": "The possible place for psychedelics in pharmacotherapy of mental disorders",
+    "author": [
+     {
+      "family": "Wojtas",
+      "given": "Adam"
+     }
+    ],
+    "container-title": "Pharmacological Reports",
+    "issued": {
+     "date-parts": [
+      [
+       2023
+      ]
+     ]
+    },
+    "DOI": "10.1007/s43440-023-00550-9",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-12",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-12"
+     }
+    },
+    "volume": "75",
+    "issue": "6",
+    "page": "1313-1325",
+    "PMCID": "PMC10661751"
+   },
+   "doi": "10.1007/s43440-023-00550-9",
+   "pmcid": "PMC10661751",
+   "title": "The possible place for psychedelics in pharmacotherapy of mental disorders",
+   "year": 2023,
+   "journal": "Pharmacological reports : PR",
+   "kind": "review",
+   "people": true,
+   "near": 0.834,
+   "money": [
+    "No funding agency financially supported the current work."
+   ],
+   "design": {
+    "passage": 44,
+    "where": "Conclusions",
+    "quote": "The current renaissance in psychedelic drug research provides us with an alternative approach to the treatment of mental disorders. There are premises that psychedelics could help us with mood disorders, anxiety-related disorders, and addictions",
+    "text": "A review of research on the therapeutic use of psychedelics for mental disorders."
+   },
+   "findings": [
+    {
+     "passage": 35,
+     "where": "Preclinical framework and clinical applications for psychedelic drugs › Psilocybin",
+     "quote": "The measures of depression decreased by nearly 30% 1 month after psilocybin administration, and this effect was maintained at the 6-month follow-up, while the measures of anxiety decreased 1 month after the treatment and were maintained at the 3-month follow-up.",
+     "text": "In patients with terminal cancer, depression measures decreased by nearly 30% one month after psilocybin administration and were maintained at a 6-month follow-up, while anxiety measures decreased at one month and were maintained at a 3-month follow-up.",
+     "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 44,
+     "where": "Conclusions",
+     "quote": "While the preliminary results seem promising, more studies like Carhart-Harris and colleagues comparing psychedelic treatment and classically used drugs have to be conducted to judge the superiority of either of the existing paradigms.",
+     "text": "More studies comparing psychedelic treatment to classically used drugs are needed to determine if one is superior to the other.",
+     "id": "L2",
+     "second_hand": ""
     }
    ],
    "tag": "B"
@@ -266,14 +254,14 @@
       [
        2026,
        12,
-       6
+       12
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-06"
+     "verified_on": "2026-12-12"
     }
    },
    "title": "Psilocybin for Mental Health and Addiction: What You Need To Know",
@@ -294,7 +282,7 @@
      "where": "Is psilocybin effective? / Anxiety and Existential Distress in Serious Medical Illnesses",
      "quote": "A 2020 analysis of 4 small studies in 117 people, most with life-threatening cancer, concluded that psilocybin combined with psychotherapy may be safe and effective for improving anxiety, depression, and existential distress, as well as quality of life.",
      "text": "A 2020 analysis of 4 small studies in 117 people, most with life-threatening cancer, concluded that psilocybin combined with psychotherapy may be safe and effective for improving anxiety, depression, and existential distress, as well as quality of life.",
-     "id": "F5",
+     "id": "F4",
      "second_hand": "A 2020 analysis of 4 small studies in 117 people, most with life-threatening cancer, concluded that psilocybin combined with psychotherapy may be safe and effective for improving a"
     }
    ],
@@ -303,7 +291,7 @@
      "passage": 11,
      "where": "Is psilocybin effective? / Anxiety and Existential Distress in Serious Medical Illnesses",
      "quote": "Because of limitations in the design of the studies and the small number and health status of the people involved, the authors note that the conclusions may have been biased.",
-     "text": "The authors note that the conclusions may have been biased due to limitations in study design and the small number and health status of the participants.",
+     "text": "The authors note that the conclusions may have been biased due to limitations in study design, the small number of participants, and the health status of the people involved.",
      "id": "L3",
      "second_hand": ""
     }
@@ -336,14 +324,14 @@
       [
        2026,
        12,
-       6
+       12
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-06"
+     "verified_on": "2026-12-12"
     },
     "publisher": "Government of Canada"
    },
@@ -361,38 +349,37 @@
    "design": null,
    "findings": [
     {
-     "passage": 13,
-     "where": "Potential therapeutic uses of psilocybin",
-     "quote": "While some initial clinical trials have shown promising results, the evidence is currently limited.",
-     "text": "Initial clinical trials have shown promising results, but the evidence is currently limited.",
-     "id": "F6",
-     "second_hand": "While some initial clinical trials have shown promising results, the evidence is currently limited."
+     "passage": 1,
+     "where": "Top of the page",
+     "quote": "There is increasing interest in the potential therapeutic uses of magic mushrooms and of psilocybin, one of the active ingredients in magic mushrooms.",
+     "text": "There is increasing interest in the potential therapeutic uses of magic mushrooms and of psilocybin, one of the active ingredients in magic mushrooms.",
+     "id": "F5",
+     "second_hand": ""
     },
     {
      "passage": 1,
      "where": "Top of the page",
      "quote": "While clinical trials with psilocybin have shown promising results, at this time, there are no approved therapeutic products containing psilocybin in Canada or elsewhere.",
-     "text": "Although clinical trials have shown promising results, there are currently no approved therapeutic products containing psilocybin.",
-     "id": "F7",
+     "text": "While clinical trials with psilocybin have shown promising results, at this time, there are no approved therapeutic products containing psilocybin in Canada or elsewhere.",
+     "id": "F6",
      "second_hand": ""
-    }
-   ],
-   "limits": [
+    },
     {
      "passage": 13,
      "where": "Potential therapeutic uses of psilocybin",
-     "quote": "At this time, there are no approved therapeutic products containing psilocybin in Canada or elsewhere. This means that the safety, efficacy and quality of products containing psilocybin have not been assessed by Health Canada",
-     "text": "The safety, efficacy, and quality of psilocybin products have not been assessed by Health Canada because there are no approved therapeutic products.",
-     "id": "L4",
-     "second_hand": ""
+     "quote": "While some initial clinical trials have shown promising results, the evidence is currently limited.",
+     "text": "While some initial clinical trials have shown promising results, the evidence is currently limited.",
+     "id": "F7",
+     "second_hand": "While some initial clinical trials have shown promising results, the evidence is currently limited."
     }
    ],
+   "limits": [],
    "tag": "D"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "long‑term safety and optimal dosing",
  "wanted": [
   {
    "doi": "10.1176/appi.ajp.2019.19010035",
@@ -418,14 +405,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-17",
-   "lane": 18,
-   "status": "published",
-   "why": "passed every gate; read by the editor and let out on 2026-11-20",
-   "short": "Yes. In terminal cancer patients, psilocybin lowered depression and anxiety. A 2020 analysis says it may help anxiety and depression in people with life-threatening cancer.",
-   "complete": false
-  },
   {
    "on": "2026-11-23",
    "lane": 19,
@@ -465,6 +444,14 @@
    "why": "no draft passed: not accepted at try 2: a second reader did not accept short (The passages do not support this broad claim about psychedelics generally easing both anxiety and depression in people with serious illness. The cancer-related passage concerns psilocybin combined with psychotherapy and says it may help; th). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-06",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: broken at try 3: short: it copies 17 words of its source in a row (“that psilocybin combined with psychotherapy may be safe …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -481,7 +468,7 @@
    "read": "full",
    "kind": "review",
    "at": "10.1007/s40263-020-00748-y",
-   "kept": 2,
+   "kept": 0,
    "thrown": []
   },
   {
@@ -491,6 +478,21 @@
    "at": "10.31486/toj.23.0076",
    "kept": 2,
    "thrown": []
+  },
+  {
+   "title": "The possible place for psychedelics in pharmacotherapy of mental disorders",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1007/s43440-023-00550-9",
+   "kept": 1,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "In a 2016 study of cancer-diagnosed individuals, 58% of participants showed significant improvement in anxiety and 83% showed significant improvement in depression 7 weeks after psilocybin administrat",
+     "quote": "Another study conducted in 2016 examined the effects of psilocybin (0.3 mg/kg) administration on the depression and anxiety scores in cancer-diagnosed individuals and described significant improvement",
+     "why": "it says what the source set out to do or looked at, not what it found"
+    }
+   ]
   },
   {
    "title": "Psilocybin for Mental Health and Addiction: What You Need To Know",
@@ -505,22 +507,33 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/magic-mushrooms.html",
-   "kept": 2,
+   "kept": 3,
    "thrown": [
     {
      "kind": "finding",
-     "text": "Research is currently looking at the potential of psilocybin to treat mental health disorders including anxiety and depression.",
+     "text": "There is ongoing research looking at the potential of psilocybin to treat various mental health disorders such as anxiety, depression, obsessive-compulsive disorder and problematic substance use.",
      "quote": "There is ongoing research looking at the potential of psilocybin to treat various mental health disorders such as anxiety, depression, obsessive-compulsive disorder and problematic substance use.",
      "why": "it says what the source set out to do or looked at, not what it found"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "While some initial clinical trials have shown promising results, the evidence is currently limited.",
+     "why": "no sentence"
+    },
+    {
+     "kind": "limit",
+     "text": "",
+     "quote": "This means that the safety, efficacy and quality of products containing psilocybin have not been assessed by Health Canada, and they have not undergone the rigorous scientific review process required ",
+     "why": "no sentence"
     }
    ]
   }
  ],
  "plan": {
   "short": [
-   "F5",
    "F3",
-   "F6"
+   "F4"
   ],
   "direct": "Yes",
   "but": [
@@ -528,24 +541,18 @@
   ],
   "how": [
    [
-    "F5"
+    "DB",
+    "F3"
    ],
    [
-    "DB",
-    "F3",
     "F4"
    ],
    [
-    "F6",
-    "F7"
-   ],
-   [
     "DA",
-    "F1",
-    "F2"
+    "F1"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "long‑term safety and optimal dosing"
  },
  "tries": [
   {
@@ -554,17 +561,17 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes. Earlier work found that psilocybin combined with psychotherapy may be safe and effective for improving anxiety, depression, and existential distress in 117 people, most with life-threatening cancer. Other substances also consistently decreased anxiety for at least 2 weeks.",
+     "text": "Yes. In people with terminal cancer, psilocybin combined with psychotherapy may improve anxiety and depression. One analysis found these effects lasted up to six months.",
      "rests_on": [
       {
        "label": "F3",
-       "ref": "feulner_2023",
-       "where": "CONCLUSION",
-       "quote": "Ketamine, LSD, MDMA, and psilocybin consistently produced an anxiolytic effect sustained for at least 2 weeks after the therapeutic session.",
-       "sha": "a909ab11c59becc5"
+       "ref": "wojtas_2023",
+       "where": "Preclinical framework and clinical applications for psychedelic drugs › Psilocybin",
+       "quote": "The measures of depression decreased by nearly 30% 1 month after psilocybin administration, and this effect was maintained at the 6-month follow-up, while the measures of anxiety decreased 1 month after the treatment and were maintained at the 3-month follow-up.",
+       "sha": "c2073118caf74148"
       },
       {
-       "label": "F5",
+       "label": "F4",
        "ref": "nccih_psilocybin-for-mental-health-and-addicti",
        "where": "Is psilocybin effective? / Anxiety and Existential Distress in Serious Medical Illnesses",
        "quote": "A 2020 analysis of 4 small studies in 117 people, most with life-threatening cancer, concluded that psilocybin combined with psychotherapy may be safe and effective for improving anxiety, depression, and existential distress, as well as quality of life.",
@@ -573,11 +580,11 @@
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: it copies 17 words of its source in a row (“that psilocybin combined with psychotherapy may be safe …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+     "said": "a rule: it says its source found (“One analysis found”) what that source only reports from another study (F4): say that the source reports or cites that earlier work, called what the passage calls it (“an earlier meta-analysis”, “one study”), or name no finder"
     },
     {
      "part": "but",
-     "text": "The conclusions may have been biased because of the small number and health status of the people involved in the studies.",
+     "text": "Conclusions may be biased because the studies were small, had design limits, and involved people with serious health issues.",
      "rests_on": [
       {
        "label": "L3",
@@ -591,10 +598,132 @@
     },
     {
      "part": "how1",
-     "text": "In an earlier analysis of 4 small studies in 117 people, most with life-threatening cancer, psilocybin combined with psychotherapy may improve anxiety, depression, and quality of life.",
+     "text": "In people with terminal cancer, depression measures dropped by nearly 30% one month after psilocybin, staying low at six months.",
      "rests_on": [
       {
-       "label": "F5",
+       "label": "DB",
+       "ref": "wojtas_2023",
+       "where": "Conclusions",
+       "quote": "The current renaissance in psychedelic drug research provides us with an alternative approach to the treatment of mental disorders. There are premises that psychedelics could help us with mood disorders, anxiety-related disorders, and addictions",
+       "sha": "2d32f79755ecf540"
+      },
+      {
+       "label": "F3",
+       "ref": "wojtas_2023",
+       "where": "Preclinical framework and clinical applications for psychedelic drugs › Psilocybin",
+       "quote": "The measures of depression decreased by nearly 30% 1 month after psilocybin administration, and this effect was maintained at the 6-month follow-up, while the measures of anxiety decreased 1 month after the treatment and were maintained at the 3-month follow-up.",
+       "sha": "c2073118caf74148"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "In 117 people, most with life-threatening cancer, psilocybin combined with psychotherapy may improve anxiety, depression, and quality of life.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "nccih_psilocybin-for-mental-health-and-addicti",
+       "where": "Is psilocybin effective? / Anxiety and Existential Distress in Serious Medical Illnesses",
+       "quote": "A 2020 analysis of 4 small studies in 117 people, most with life-threatening cancer, concluded that psilocybin combined with psychotherapy may be safe and effective for improving anxiety, depression, and existential distress, as well as quality of life.",
+       "sha": "d6446d4fbe0e07b1"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it repeats 8 words of the short answer (“cancer psilocybin combined with psychotherapy may improve anxiety”): each line of How adds something the short answer does not already say"
+    },
+    {
+     "part": "how3",
+     "text": "Ketamine, LSD, MDMA, and psilocybin consistently reduced anxiety for at least two weeks after a therapeutic session in people with anxiety disorders.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "feulner_2023",
+       "where": "CONCLUSION",
+       "quote": "This literature review examined psychedelic use for generalized anxiety disorder, social anxiety disorder, and anxiety associated with a life-threatening disease.",
+       "sha": "a909ab11c59becc5"
+      },
+      {
+       "label": "F1",
+       "ref": "feulner_2023",
+       "where": "CONCLUSION",
+       "quote": "Ketamine, LSD, MDMA, and psilocybin consistently produced an anxiolytic effect sustained for at least 2 weeks after the therapeutic session.",
+       "sha": "a909ab11c59becc5"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. In people with terminal cancer, psilocybin combined with psychotherapy may improve anxiety and depression, with effects lasting months.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "wojtas_2023",
+       "where": "Preclinical framework and clinical applications for psychedelic drugs › Psilocybin",
+       "quote": "The measures of depression decreased by nearly 30% 1 month after psilocybin administration, and this effect was maintained at the 6-month follow-up, while the measures of anxiety decreased 1 month after the treatment and were maintained at the 3-month follow-up.",
+       "sha": "c2073118caf74148"
+      },
+      {
+       "label": "F4",
+       "ref": "nccih_psilocybin-for-mental-health-and-addicti",
+       "where": "Is psilocybin effective? / Anxiety and Existential Distress in Serious Medical Illnesses",
+       "quote": "A 2020 analysis of 4 small studies in 117 people, most with life-threatening cancer, concluded that psilocybin combined with psychotherapy may be safe and effective for improving anxiety, depression, and existential distress, as well as quality of life.",
+       "sha": "d6446d4fbe0e07b1"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The opening word “Yes” overstates the certainty of the evidence; the passages convey only a possible (may) benefit, so a more cautious answer such as “Possibly” would b"
+    },
+    {
+     "part": "but",
+     "text": "Conclusions may be biased due to small study sizes, design limits, and the health status of the people involved.",
+     "rests_on": [
+      {
+       "label": "L3",
+       "ref": "nccih_psilocybin-for-mental-health-and-addicti",
+       "where": "Is psilocybin effective? / Anxiety and Existential Distress in Serious Medical Illnesses",
+       "quote": "Because of limitations in the design of the studies and the small number and health status of the people involved, the authors note that the conclusions may have been biased.",
+       "sha": "d6446d4fbe0e07b1"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "In people with terminal cancer, depression measures dropped by nearly 30% one month after psilocybin, staying low at six months.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "wojtas_2023",
+       "where": "Conclusions",
+       "quote": "The current renaissance in psychedelic drug research provides us with an alternative approach to the treatment of mental disorders. There are premises that psychedelics could help us with mood disorders, anxiety-related disorders, and addictions",
+       "sha": "2d32f79755ecf540"
+      },
+      {
+       "label": "F3",
+       "ref": "wojtas_2023",
+       "where": "Preclinical framework and clinical applications for psychedelic drugs › Psilocybin",
+       "quote": "The measures of depression decreased by nearly 30% 1 month after psilocybin administration, and this effect was maintained at the 6-month follow-up, while the measures of anxiety decreased 1 month after the treatment and were maintained at the 3-month follow-up.",
+       "sha": "c2073118caf74148"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "An earlier analysis of 117 people, most with life-threatening cancer, found psilocybin plus psychotherapy may help existential distress and quality of life.",
+     "rests_on": [
+      {
+       "label": "F4",
        "ref": "nccih_psilocybin-for-mental-health-and-addicti",
        "where": "Is psilocybin effective? / Anxiety and Existential Distress in Serious Medical Illnesses",
        "quote": "A 2020 analysis of 4 small studies in 117 people, most with life-threatening cancer, concluded that psilocybin combined with psychotherapy may be safe and effective for improving anxiety, depression, and existential distress, as well as quality of life.",
@@ -604,123 +733,58 @@
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "Ketamine, LSD, MDMA, and psilocybin consistently produced an effect that reduced anxiety for at least 2 weeks after the session and were well-tolerated.",
+     "part": "how3",
+     "text": "Ketamine, LSD, MDMA, and psilocybin consistently reduced anxiety for at least two weeks after a session in people with various anxiety disorders.",
      "rests_on": [
       {
-       "label": "DB",
+       "label": "DA",
        "ref": "feulner_2023",
        "where": "CONCLUSION",
        "quote": "This literature review examined psychedelic use for generalized anxiety disorder, social anxiety disorder, and anxiety associated with a life-threatening disease.",
        "sha": "a909ab11c59becc5"
       },
       {
-       "label": "F3",
+       "label": "F1",
        "ref": "feulner_2023",
        "where": "CONCLUSION",
        "quote": "Ketamine, LSD, MDMA, and psilocybin consistently produced an anxiolytic effect sustained for at least 2 weeks after the therapeutic session.",
        "sha": "a909ab11c59becc5"
-      },
-      {
-       "label": "F4",
-       "ref": "feulner_2023",
-       "where": "DISCUSSION",
-       "quote": "The principal finding of our review is that ketamine, LSD, MDMA, and psilocybin decrease anxiety scores and/or the negative effects of anxiety and are well-tolerated.",
-       "sha": "2789d9c10e859a80"
       }
      ],
      "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "Earlier work found that while initial clinical trials have shown promising results, the evidence is currently limited and no approved therapeutic products containing psilocybin exist.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "healthcanada_magic-mushrooms",
-       "where": "Potential therapeutic uses of psilocybin",
-       "quote": "While some initial clinical trials have shown promising results, the evidence is currently limited.",
-       "sha": "d731ab24bbb8791c"
-      },
-      {
-       "label": "F7",
-       "ref": "healthcanada_magic-mushrooms",
-       "where": "Top of the page",
-       "quote": "While clinical trials with psilocybin have shown promising results, at this time, there are no approved therapeutic products containing psilocybin in Canada or elsewhere.",
-       "sha": "9f5df0085bece41c"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how4",
-     "text": "Across different substances and disorders, people reported that psychedelic treatments were more effective, less normative, or more rapid than conventional treatments they had previously undergone.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "breeksema_2020",
-       "where": "Introduction",
-       "quote": "This article aims to address this lacuna by presenting an overview of the available qualitative research. Identifying salient themes across studies, this review presents both common and diverging elements in patients’ accounts",
-       "sha": "d725edf373883e86"
-      },
-      {
-       "label": "F1",
-       "ref": "breeksema_2020",
-       "where": "Conclusions",
-       "quote": "Our review revealed several connected therapeutic processes—seen across substances and for different disorders—that contributed to clinically significant and personally meaningful outcomes.",
-       "sha": "a2d91cc9f8f9f21b"
-      },
-      {
-       "label": "F2",
-       "ref": "breeksema_2020",
-       "where": "Results › Nature of Patient Experiences › Perspectives on the Intervention › Comparisons with Other Treatments",
-       "quote": "Respondents from across the spectrum of disorders and substances compared their psychedelic treatments favorably to previously undergone conventional treatments, calling it, for example, more effective, less normative, or more rapid",
-       "sha": "a14b3ba3c8d8db7a"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: a vague phrase (“different substances”): name what the items name (they say: article aims address lacuna presenting overview available qualitative), or leave the line out"
     }
    ]
   },
   {
    "try": 3,
-   "why": "a rule was broken: written again",
+   "why": "the last draft: no answer",
    "parts": [
     {
      "part": "short",
-     "text": "Yes. Earlier work found that psilocybin combined with psychotherapy may be safe and effective for improving anxiety, depression, and existential distress in 117 people, most with life-threatening cancer. Other substances can also decrease anxiety.",
+     "text": "Possibly. In people with life-threatening cancer, psilocybin combined with psychotherapy may improve anxiety, depression, and quality of life.",
      "rests_on": [
       {
-       "label": "F5",
+       "label": "F3",
+       "ref": "wojtas_2023",
+       "where": "Preclinical framework and clinical applications for psychedelic drugs › Psilocybin",
+       "quote": "The measures of depression decreased by nearly 30% 1 month after psilocybin administration, and this effect was maintained at the 6-month follow-up, while the measures of anxiety decreased 1 month after the treatment and were maintained at the 3-month follow-up.",
+       "sha": "c2073118caf74148"
+      },
+      {
+       "label": "F4",
        "ref": "nccih_psilocybin-for-mental-health-and-addicti",
        "where": "Is psilocybin effective? / Anxiety and Existential Distress in Serious Medical Illnesses",
        "quote": "A 2020 analysis of 4 small studies in 117 people, most with life-threatening cancer, concluded that psilocybin combined with psychotherapy may be safe and effective for improving anxiety, depression, and existential distress, as well as quality of life.",
        "sha": "d6446d4fbe0e07b1"
-      },
-      {
-       "label": "F3",
-       "ref": "feulner_2023",
-       "where": "CONCLUSION",
-       "quote": "Ketamine, LSD, MDMA, and psilocybin consistently produced an anxiolytic effect sustained for at least 2 weeks after the therapeutic session.",
-       "sha": "a909ab11c59becc5"
-      },
-      {
-       "label": "F6",
-       "ref": "healthcanada_magic-mushrooms",
-       "where": "Potential therapeutic uses of psilocybin",
-       "quote": "While some initial clinical trials have shown promising results, the evidence is currently limited.",
-       "sha": "d731ab24bbb8791c"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: it copies 17 words of its source in a row (“that psilocybin combined with psychotherapy may be safe …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: Write people with cancer, not cancer patients."
     },
     {
      "part": "but",
-     "text": "The conclusions may have been biased because of the small number and health status of the people involved and the way the studies were designed.",
+     "text": "Conclusions may be biased due to small study sizes, design limits, and the health status of the people involved.",
      "rests_on": [
       {
        "label": "L3",
@@ -734,98 +798,125 @@
     },
     {
      "part": "how1",
-     "text": "In an earlier analysis of 4 small studies involving 117 people, mostly with life-threatening cancer, psilocybin combined with psychotherapy may improve anxiety, depression, and quality of life.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "nccih_psilocybin-for-mental-health-and-addicti",
-       "where": "Is psilocybin effective? / Anxiety and Existential Distress in Serious Medical Illnesses",
-       "quote": "A 2020 analysis of 4 small studies in 117 people, most with life-threatening cancer, concluded that psilocybin combined with psychotherapy may be safe and effective for improving anxiety, depression, and existential distress, as well as quality of life.",
-       "sha": "d6446d4fbe0e07b1"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "In clinical trials, ketamine, LSD, MDMA, and psilocybin consistently decreased anxiety scores and the negative effects of anxiety for at least 2 weeks after the session.",
+     "text": "In people with terminal cancer, depression measures dropped by nearly 30% one month after psilocybin, lasting six months.",
      "rests_on": [
       {
        "label": "DB",
-       "ref": "feulner_2023",
-       "where": "CONCLUSION",
-       "quote": "This literature review examined psychedelic use for generalized anxiety disorder, social anxiety disorder, and anxiety associated with a life-threatening disease.",
-       "sha": "a909ab11c59becc5"
+       "ref": "wojtas_2023",
+       "where": "Conclusions",
+       "quote": "The current renaissance in psychedelic drug research provides us with an alternative approach to the treatment of mental disorders. There are premises that psychedelics could help us with mood disorders, anxiety-related disorders, and addictions",
+       "sha": "2d32f79755ecf540"
       },
       {
        "label": "F3",
-       "ref": "feulner_2023",
-       "where": "CONCLUSION",
-       "quote": "Ketamine, LSD, MDMA, and psilocybin consistently produced an anxiolytic effect sustained for at least 2 weeks after the therapeutic session.",
-       "sha": "a909ab11c59becc5"
-      },
-      {
-       "label": "F4",
-       "ref": "feulner_2023",
-       "where": "DISCUSSION",
-       "quote": "The principal finding of our review is that ketamine, LSD, MDMA, and psilocybin decrease anxiety scores and/or the negative effects of anxiety and are well-tolerated.",
-       "sha": "2789d9c10e859a80"
+       "ref": "wojtas_2023",
+       "where": "Preclinical framework and clinical applications for psychedelic drugs › Psilocybin",
+       "quote": "The measures of depression decreased by nearly 30% 1 month after psilocybin administration, and this effect was maintained at the 6-month follow-up, while the measures of anxiety decreased 1 month after the treatment and were maintained at the 3-month follow-up.",
+       "sha": "c2073118caf74148"
       }
      ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "Earlier work found promising results in clinical trials, but the evidence is currently limited and there are no approved therapeutic products containing psilocybin.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "healthcanada_magic-mushrooms",
-       "where": "Potential therapeutic uses of psilocybin",
-       "quote": "While some initial clinical trials have shown promising results, the evidence is currently limited.",
-       "sha": "d731ab24bbb8791c"
-      },
-      {
-       "label": "F7",
-       "ref": "healthcanada_magic-mushrooms",
-       "where": "Top of the page",
-       "quote": "While clinical trials with psilocybin have shown promising results, at this time, there are no approved therapeutic products containing psilocybin in Canada or elsewhere.",
-       "sha": "9f5df0085bece41c"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how4",
-     "text": "People across a spectrum of disorders reported that psychedelic treatments were more effective, less normative, or more rapid than conventional treatments they had previously undergone.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "breeksema_2020",
-       "where": "Introduction",
-       "quote": "This article aims to address this lacuna by presenting an overview of the available qualitative research. Identifying salient themes across studies, this review presents both common and diverging elements in patients’ accounts",
-       "sha": "d725edf373883e86"
-      },
-      {
-       "label": "F1",
-       "ref": "breeksema_2020",
-       "where": "Conclusions",
-       "quote": "Our review revealed several connected therapeutic processes—seen across substances and for different disorders—that contributed to clinically significant and personally meaningful outcomes.",
-       "sha": "a2d91cc9f8f9f21b"
-      },
-      {
-       "label": "F2",
-       "ref": "breeksema_2020",
-       "where": "Results › Nature of Patient Experiences › Perspectives on the Intervention › Comparisons with Other Treatments",
-       "quote": "Respondents from across the spectrum of disorders and substances compared their psychedelic treatments favorably to previously undergone conventional treatments, calling it, for example, more effective, less normative, or more rapid",
-       "sha": "a14b3ba3c8d8db7a"
-      }
-     ],
-     "ok": true
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: Write people with cancer, not cancer patients."
     }
    ]
   }
  ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.7029,
+   "but": 0.7683,
+   "how1": 0.8568
+  },
+  "scores_quotes_alone": {
+   "short": 0.744,
+   "but": 0.622,
+   "how1": 0.0069
+  }
+ },
+ "dropped": [
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "In 117 people, most with life-threatening cancer, psilocybin combined with psychotherapy may improve anxiety and depression.",
+   "rests_on": [
+    {
+     "label": "F4",
+     "ref": "nccih_psilocybin-for-mental-health-and-addicti",
+     "where": "Is psilocybin effective? / Anxiety and Existential Distress in Serious Medical Illnesses",
+     "quote": "A 2020 analysis of 4 small studies in 117 people, most with life-threatening cancer, concluded that psilocybin combined with psychotherapy may be safe and effective for improving anxiety, depression, and existential distress, as well as quality of life.",
+     "sha": "d6446d4fbe0e07b1"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 10 words of the short answer (“with life-threatening cancer psilocybin combined with psychotherapy may improve”): each line of How adds something the short answer does not already say"
+  },
+  {
+   "try": 3,
+   "part": "how3",
+   "text": "Ketamine, LSD, MDMA, and psilocybin consistently produced an anxiolytic effect lasting at least two weeks after a session.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "feulner_2023",
+     "where": "CONCLUSION",
+     "quote": "This literature review examined psychedelic use for generalized anxiety disorder, social anxiety disorder, and anxiety associated with a life-threatening disease.",
+     "sha": "a909ab11c59becc5"
+    },
+    {
+     "label": "F1",
+     "ref": "feulner_2023",
+     "where": "CONCLUSION",
+     "quote": "Ketamine, LSD, MDMA, and psilocybin consistently produced an anxiolytic effect sustained for at least 2 weeks after the therapeutic session.",
+     "sha": "a909ab11c59becc5"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: a word a 14-year-old would not know (“anxiolytic”): say it in everyday words, or explain it in brackets right after it"
+  },
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "In people with terminal cancer, depression measures dropped by nearly 30% one month after psilocybin, lasting six months.",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "wojtas_2023",
+     "where": "Conclusions",
+     "quote": "The current renaissance in psychedelic drug research provides us with an alternative approach to the treatment of mental disorders. There are premises that psychedelics could help us with mood disorders, anxiety-related disorders, and addictions",
+     "sha": "2d32f79755ecf540"
+    },
+    {
+     "label": "F3",
+     "ref": "wojtas_2023",
+     "where": "Preclinical framework and clinical applications for psychedelic drugs › Psilocybin",
+     "quote": "The measures of depression decreased by nearly 30% 1 month after psilocybin administration, and this effect was maintained at the 6-month follow-up, while the measures of anxiety decreased 1 month after the treatment and were maintained at the 3-month follow-up.",
+     "sha": "c2073118caf74148"
+    }
+   ],
+   "by": "a further reader",
+   "said": "a further reader (gemini-3.5-flash-lite) did not accept it: Write people with cancer, not cancer patients."
+  }
+ ],
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    false,
+    "Write people with cancer, not cancer patients."
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    false,
+    "Write people with cancer, not cancer patients."
+   ]
+  }
+ },
  "place": {
   "home": "psilocybin",
   "also": [
