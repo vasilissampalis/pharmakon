@@ -17,107 +17,269 @@
   "psilocybin"
  ],
  "made": {
-  "on": "2026-12-11",
+  "on": "2026-12-12",
   "models": {
    "reader": "gemini:gemini-3.1-flash-lite",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "gemini:gemini-3.5-flash-lite",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.1-flash-lite",
-   "team": "team Z",
-   "reader_2": "gemini:gemini-3.1-flash-lite",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "also1_else": "gemini:gemma-4-31b-it",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemini-3.5-flash-lite"
   },
-  "run": "48740095852",
+  "run": "48961744141",
   "read_by": {
-   "gemini-3.1-flash-lite": 2,
-   "gemma-4-31b-it": 1
+   "gemini-3.1-flash-lite": 6,
+   "gpt-oss-20b": 1,
+   "gemini-3.5-flash-lite": 1
   },
-  "read_seconds": 100,
+  "read_seconds": 37,
   "from": {
-   "papers": 0,
+   "papers": 2,
    "summaries": 0,
    "official": 2
   },
   "neurons": 0.0,
-  "seconds": 413
+  "seconds": 321
  },
  "status": "none",
- "why": "no draft passed: the form was wrong: no JSON",
+ "why": "the answer was not accepted: a further reader (gemini-3.5-flash-lite) did not accept it: Fails to follow the editor's note: uses scientific terminology instead of everyday words and fails to name antidepressants specifically as cited from the review.",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
-  "time": "3 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "5 findings kept from 2 sources (0 papers read in full, 2 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9769) try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9425)"
+  "reader": "gemini-3.5-flash-lite could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
+  "read": "10 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 6 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how2: it copies 16 words of its source in a row (“combination appears generally safe and tolerable with no …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most)",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 2 of 5; gemini-3.6-flash accepted 1 of 3",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.34, but 0.97, how1 0.70, how3 0.98, how4 0.91",
+  "check": "short: NOT accepted: a further reader (gemini-3.5-flash-lite) did not accept it: Fails to follow the editor's note: uses scientific terminology instead of everyday words and fails to name antidepressants specifically as cited from the review.; but: accepted; how1: NOT accepted: The passage reports two isolated cases suggestive of serotonin syndrome, so the absolute claim “no serotonin toxicity was observed” overstates the evidence.; how3: NOT accepted: a further reader (gemini-3.5-flash-lite) did not accept it: Fails to follow the editor's note: uses scientific jargon (SSRI/SNRIs) instead of everyday words and does not specify antidepressants clearly as requested.; how4: accepted"
  },
  "sources": [
   {
-   "read": "page",
+   "read": "full",
    "ref": {
-    "id": "frank_magic-mushrooms",
-    "type": "webpage",
-    "title": "Psylocibin, Psilocin",
+    "id": "erritzoe_2024",
+    "type": "article-journal",
+    "title": "Effects of discontinuation of serotonergic antidepressants prior to psilocybin therapy versus escitalopram for major depression",
     "author": [
      {
-      "literal": "FRANK"
+      "family": "Erritzoe",
+      "given": "David"
+     },
+     {
+      "family": "Barba",
+      "given": "Tommaso"
+     },
+     {
+      "family": "Spriggs",
+      "given": "Meg J"
+     },
+     {
+      "family": "Rosas",
+      "given": "Fernando E"
+     },
+     {
+      "family": "Nutt",
+      "given": "David J"
+     },
+     {
+      "family": "Carhart-Harris",
+      "given": "Robin"
      }
     ],
+    "container-title": "Journal of Psychopharmacology",
     "issued": {
      "date-parts": [
-      []
-     ]
-    },
-    "URL": "https://www.talktofrank.com/drug/magic-mushrooms",
-    "accessed": {
-     "date-parts": [
       [
-       2026,
-       12,
-       11
+       2024
       ]
      ]
     },
+    "DOI": "10.1177/02698811241237870",
     "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-11"
-    }
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-12",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-12"
+     }
+    },
+    "volume": "38",
+    "issue": "5",
+    "page": "458-470",
+    "PMCID": "PMC11102650"
    },
-   "title": "Psylocibin, Psilocin",
-   "year": null,
-   "kind": "official",
+   "doi": "10.1177/02698811241237870",
+   "pmcid": "PMC11102650",
+   "title": "Effects of discontinuation of serotonergic antidepressants prior to psilocybin therapy versus escitalopram for major depression",
+   "year": 2024,
+   "journal": "Journal of psychopharmacology (Oxford, England)",
+   "kind": "study",
    "people": true,
-   "near": 0.67,
-   "name": "FRANK",
-   "short": "FRANK",
-   "tier": 1,
-   "address": "https://www.talktofrank.com/drug/magic-mushrooms",
+   "near": 0.724,
    "money": [],
-   "label": false,
-   "design": null,
+   "design": {
+    "passage": 2,
+    "where": "Abstract",
+    "quote": "Using data from a recent clinical trial examining the comparative efficacy the psychedelic drug psilocybin (P) combined with approximately 20 h of psychological support to a 6-week (daily) course of the SSRI escitalopram",
+    "text": "A clinical trial analysis exploring the effects of discontinuing SSRI/SNRI antidepressants prior to psilocybin therapy for major depressive disorder."
+   },
    "findings": [
     {
-     "passage": 6,
-     "where": "Mixing psylocibin, psilocin with other drugs",
-     "quote": "Mixing drugs is always risky but some mixtures are more dangerous than others. Dangerous combinations: + New Synthetic opioids; + Heroin",
-     "text": "Mixing magic mushrooms with other drugs is always risky, with new synthetic opioids and heroin being identified as dangerous combinations.",
+     "passage": 53,
+     "where": "Discussion",
+     "quote": "From a safety point of view, there is likely little risk of combining SSRI/SNRIs with classic psychedelics like psilocybin, LSD and DMT",
+     "text": "There is likely little risk of combining SSRI/SNRIs with classic psychedelics like psilocybin, LSD, and DMT.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 8,
-     "where": "Mixing psylocibin, psilocin with other drugs / How does it make people behave?",
-     "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
-     "text": "The duration of effects and how long the drug remains in the system depends on the amount taken, the person's size, and what other drugs have been taken.",
+     "passage": 53,
+     "where": "Discussion",
+     "quote": "discontinuation from serotonergic ADs has become convention in the field due to both a lack of fully established evidence for safety when combining psychedelics with SSRI/SNRIs, and previous reports that SSRI/SNRIs may reduce the acute effects of psychedelics",
+     "text": "Discontinuation of serotonergic antidepressants is standard practice because there is a lack of safety evidence and reports suggest SSRI/SNRIs may reduce the acute effects of psychedelics.",
      "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 53,
+     "where": "Discussion",
+     "quote": "A recent survey study also supported these earlier reports, suggesting that concurrent use of SSRI/SNRIs may weaken psilocybin’s effects acutely",
+     "text": "One survey study suggests that concurrent use of SSRI/SNRIs may weaken the acute effects of psilocybin.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 53,
+     "where": "Discussion",
+     "quote": "discontinuation from serotonergic ADs has become convention in the field due to both a lack of fully established evidence for safety when combining psychedelics with SSRI/SNRIs",
+     "text": "There is a lack of fully established evidence regarding the safety of combining psychedelics with SSRI/SNRIs.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "tap_2025",
+    "type": "article-journal",
+    "title": "Concomitant use of antidepressants and classic psychedelics: A scoping review",
+    "author": [
+     {
+      "family": "Tap",
+      "given": "Stephan C."
+     },
+     {
+      "family": "Thomas",
+      "given": "Kelan"
+     },
+     {
+      "family": "Páleníček",
+      "given": "Tomáš"
+     },
+     {
+      "family": "Stenbæk",
+      "given": "Dea S."
+     },
+     {
+      "family": "Oliveira-Maia",
+      "given": "Albino J."
+     },
+     {
+      "family": "van Dalfsen",
+      "given": "Jens H."
+     },
+     {
+      "family": "Schoevers",
+      "given": "Robert A."
+     }
+    ],
+    "container-title": "Journal of Psychopharmacology",
+    "issued": {
+     "date-parts": [
+      [
+       2025
+      ]
+     ]
+    },
+    "DOI": "10.1177/02698811251368360",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-12",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-12"
+     }
+    },
+    "volume": "39",
+    "issue": "10",
+    "page": "1072-1088",
+    "PMCID": "PMC12572353"
+   },
+   "doi": "10.1177/02698811251368360",
+   "pmcid": "PMC12572353",
+   "title": "Concomitant use of antidepressants and classic psychedelics: A scoping review",
+   "year": 2025,
+   "journal": "Journal of psychopharmacology (Oxford, England)",
+   "kind": "other",
+   "people": true,
+   "near": 0.736,
+   "money": [
+    "The authors declared the following potential conflicts of interest with respect to the research, authorship, and/or publication of this article: SCT, TP, DSS, AJO-M, and JvD have received research funding from EU Horizon (HORIZON-HLTH-2023-DISEASE-03, ID101137378); KT declares no competing interests. TP declares to have shares in “Psyon s.r.o.”, in “Společnost pro podporu neurovědního výzkumu s.r.o” and AVI-X Aviation Experts s.r.o, and that he founded the “PSYRES—Psychedelic Research Foundation”; has received consulting fees from GH Research and CB21-Pharma outside the submitted work; has been/was involved in Compass Pathways, MAPS, GH-Research & Ketabon clinical trials; has been/was supported by grants from the Czech Health Research Council (project NU21-04-00307 and NW24-04-00413), Czech Science Foundation (project 23-07578K, 20-25349S and 21-32608S), Ministry of the Interior of the Czech Republic (project VK01010212), Long-term conceptual development of research organization (RVO 00023752), program INTER-EXCELLENCE subprogram INTER-ACTION LUAIZ24146), ERDF-Project Brain dynamics, No. CZ.02.01.01/00/22_008/0004643, project VVI CZECRIN (LM2023049), and Charles University research program Cooperatio-Neurosciences; receives private funds via PSYRES, Psychedelic Research Foundation. DSS has received consulting fees from Clerkenwell health as a scientific advisor; payments or honoraria for lectures, keynote talks, presentations and educational events; is also a core member of the ECNP psychedelic research group and a Board member of the Ethics Committee at the Department of Psychology, University of Copenhagen; has contracts with Filament Health and Avextra, which provide GMP psilocybin for two separate clinical trials. AJO-M has been the recipient of a grant from Schuhfried GmBH for norming and validation of cognitive tests, is the institutional PI of trials involving aticaprant for major depressive disorder (EudraCT NUMBERS: 2022-000439-22, 2022-000430-42); has received consultancy fees from Bioprojet Pharma and NaturalX Health Ventures (all outside the submitted work); has received payment, honoraria, or support for attending meetings (2023) and participating in advisory boards (2023; 2024) from Janssen-Cilag Ltd; is Vice President of the Portuguese Society for Psychiatry and Mental Health; is head of the Psychiatry Working Group for the National Board of Medical Examination at the Portuguese Medical Association and Portuguese Ministry of Health; is President of the Ethics Committee for the Public Institute for Addictive Behaviors and Dependence; and is President of the Scientific Council of the Portuguese Obsessive Compulsive Disorder Foundation. JvD has received grants from Health Holland Top Sector Life Sciences & Health Top Consortia for Knowledge and Innovations (TKI) (Grant number: LSHM22041), a public-private partnership aimed at developing pharmacological treatments for major depressive disorder that includes co-funding from Janssen Pharmaceutical Companies of Johnson and Johnson, Compass Pathways, and Novartis Pharma. RAS collaborated in clinical trials sponsored by GH Research and Novartis; initiated the Netherlands Network for Hard to Treat Depression (a public–private partnership for research and implementation of novel interventions funded by Health Holland, with co-funding from J&J, Novartis, and Compass Pathways); and received a consultancy fee from Clexio Biosciences, all outside the submitted work. None of the agencies had a role in the design and conduct of the study; the collection, management, analysis, and interpretation of the data; the preparation, review, or approval of the manuscript; or the decision to submit the manuscript for publication.",
+    "Funding: The authors disclosed receipt of the following financial support for the research, authorship, and/or publication of this article: SCT, TP, DSS, AJO-M, JvD, and RAS are supported by PsyPal (HORIZON-HLTH-2023- DISEASE-03, ID101137378) funded under the EU’s research and innovation program. Payments were made to the University Medical Centre of Groningen, National Institute of Mental Health, University of Copenhagen, and the Champalimaud Foundation. This funding source had no role in study design, data collection, data analysis, data interpretation, or writing of the manuscripts."
+   ],
+   "design": null,
+   "findings": [
+    {
+     "passage": 17,
+     "where": "Results › Safety",
+     "quote": "Ten studies evaluating the safety of the concomitant use of ADs and classic psychedelics showed no signs of serotonin toxicity or syndrome",
+     "text": "Ten studies found no signs of serotonin toxicity or syndrome when antidepressants were used with classic psychedelics.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 17,
+     "where": "Results › Safety",
+     "quote": "This was observed in psilocybin studies with SSRIs (;;;), SNRIs, MAOIs, TCAs, SNRIs, and/or atypical AD, as well as LSD studies with an SSRI and MAOIs (;;).",
+     "text": "The absence of serotonin toxicity was observed across psilocybin studies with SSRIs, SNRIs, MAOIs, TCAs, and atypical antidepressants, and in LSD studies with an SSRI and MAOIs.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 37,
+     "where": "Discussion",
+     "quote": "The main findings indicate that this combination appears generally safe and tolerable with no robust evidence of increased risk for serotonin toxicity or syndrome.",
+     "text": "The combination of antidepressants and classic psychedelics appears generally safe and tolerable, with no robust evidence of increased risk for serotonin toxicity or syndrome.",
+     "id": "F6",
+     "second_hand": "The main findings indicate that this combination appears generally safe and tolerable with no robust evidence of increased risk for serotonin toxicity or syndrome."
+    }
+   ],
+   "limits": [
+    {
+     "passage": 40,
+     "where": "Discussion",
+     "quote": "Findings from this scoping review must be interpreted with caution due to a paucity of randomized controlled trials, with current evidence largely derived from case reports (;;;;), qualitative studies (;;), surveys, and/or open-label studies lacking a control group (;;;;) with highly heterogenous study populations.",
+     "text": "The evidence is limited by a lack of randomized controlled trials and reliance on case reports, qualitative studies, surveys, and open-label studies with heterogeneous populations.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
+   "tag": "B"
   },
   {
    "read": "page",
@@ -145,14 +307,14 @@
       [
        2026,
        12,
-       11
+       12
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-11"
+     "verified_on": "2026-12-12"
     }
    },
    "title": "Psilocybin (magic mushrooms)",
@@ -172,34 +334,96 @@
      "passage": 14,
      "where": "Mixing with other drugs",
      "quote": "Magic mushrooms and monoamine oxidase inhibitors (MAOIs) - an antidepressant: may have a risk of harmful reactions.",
-     "text": "Mixing magic mushrooms and monoamine oxidase inhibitors (MAOIs), which are antidepressants, may have a risk of harmful reactions.",
-     "id": "F3",
+     "text": "Mixing magic mushrooms with monoamine oxidase inhibitors (MAOIs), which are a type of antidepressant, may carry a risk of harmful reactions.",
+     "id": "F7",
+     "second_hand": ""
+    },
+    {
+     "passage": 13,
+     "where": "Mixing with other drugs",
+     "quote": "Mixing magic mushrooms with other drugs can have unpredictable effects and increase the risk of harm. Mixing means using more than one drug (including alcohol or medications) at the same time, or one after another.",
+     "text": "Mixing magic mushrooms with other medications can lead to unpredictable effects and an increased risk of harm.",
+     "id": "F8",
      "second_hand": ""
     },
     {
      "passage": 14,
      "where": "Mixing with other drugs",
      "quote": "Magic mushrooms and tramadol: increased risk of seizure.",
-     "text": "Mixing magic mushrooms and tramadol increases the risk of seizure.",
-     "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 13,
-     "where": "Mixing with other drugs",
-     "quote": "Mixing magic mushrooms with other drugs can have unpredictable effects and increase the risk of harm. Mixing means using more than one drug (including alcohol or medications)",
-     "text": "Mixing magic mushrooms with other drugs, including medications, can have unpredictable effects and increase the risk of harm.",
-     "id": "F5",
+     "text": "Combining magic mushrooms with tramadol is associated with an increased risk of seizure.",
+     "id": "F9",
      "second_hand": ""
     }
    ],
    "limits": [],
-   "tag": "B"
+   "tag": "C"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "healthcanada_magic-mushrooms",
+    "type": "webpage",
+    "title": "Psilocybin and psilocin (Magic mushrooms)",
+    "author": [
+     {
+      "literal": "Health Canada"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2026,
+       10,
+       20
+      ]
+     ]
+    },
+    "URL": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/magic-mushrooms.html",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       12
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-12"
+    },
+    "publisher": "Government of Canada"
+   },
+   "title": "Psilocybin and psilocin (Magic mushrooms)",
+   "year": 2026,
+   "kind": "official",
+   "people": true,
+   "near": 0.65,
+   "name": "Health Canada",
+   "short": "Health Canada",
+   "tier": 1,
+   "address": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/magic-mushrooms.html",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 11,
+     "where": "Risks related to use of magic mushrooms",
+     "quote": "For individuals predisposed to or with existing psychiatric conditions, there may be an elevated risk of side effects.",
+     "text": "People with existing psychiatric conditions or those predisposed to them may face an increased risk of side effects when using magic mushrooms.",
+     "id": "F10",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "D"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "effects of non‑antidepressant psychiatric medicines",
  "wanted": [
   {
    "doi": "10.1124/pharmrev.120.000056",
@@ -225,14 +449,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-17",
-   "lane": 18,
-   "status": "none",
-   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
-   "short": "",
-   "complete": false
-  },
   {
    "on": "2026-11-24",
    "lane": 19,
@@ -272,6 +488,14 @@
    "why": "no draft passed: not accepted at try 2: a second reader did not accept short (it does not answer the question itself (Sentence 1 gives a general safety impression for some antidepressants, which the passages support, and notes that not all are safe, aligning with the MAOI risk noted in sentence 2. Sentence 2 and 3 directly reflect the passage about MAOI ri)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-11",
+   "lane": 20,
+   "status": "none",
+   "why": "no draft passed: the form was wrong: no JSON",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -280,42 +504,36 @@
    "read": "full",
    "kind": "study",
    "at": "10.1177/02698811241237870",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 3,
+   "thrown": []
   },
   {
    "title": "Concomitant use of antidepressants and classic psychedelics: A scoping review",
    "read": "full",
    "kind": "other",
    "at": "10.1177/02698811251368360",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
-  },
-  {
-   "title": "Depression and Long-Term Prescription Opioid Use and Opioid Use Disorder: Implications for Pain Management in Cancer",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1007/s11864-022-00954-4",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
-  },
-  {
-   "title": "Psilocybin in pharmacotherapy of obsessive-compulsive disorder",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1007/s43440-024-00633-1",
-   "kept": 0,
-   "thrown": []
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "Scoping review of concomitant use of antidepressants and classic psychedelics in humans",
+     "quote": "Concomitant use of antidepressants and classic psychedelics: A scoping review (2025), Journal of psychopharmacology (Oxford, England).",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "Specific dose-response relationships between antidepressant classes and classic psychedelics are poorly understood and need controlled studies.",
+     "quote": "The complex interplay between specific dosages of ADs and classic psychedelics remains poorly understood, necessitating controlled studies to elucidate specific dose-response relationships and the dis",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "Psylocibin, Psilocin",
    "read": "page",
    "kind": "official",
    "at": "https://www.talktofrank.com/drug/magic-mushrooms",
-   "kept": 2,
+   "kept": 0,
    "thrown": []
   },
   {
@@ -325,30 +543,553 @@
    "at": "https://adf.org.au/drug-facts/psilocybin/",
    "kept": 3,
    "thrown": []
+  },
+  {
+   "title": "Psilocybin and psilocin (Magic mushrooms)",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/magic-mushrooms.html",
+   "kept": 1,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "The association between existing psychiatric conditions and the risk of side effects from magic mushrooms is currently being evaluated.",
+     "quote": "This association is still being evaluated.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The link between psychiatric conditions and the risk of side effects from magic mushrooms is not yet fully understood.",
+     "quote": "This association is still being evaluated.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
+  },
+  {
+   "title": "Psychedelics in Psychiatry: Neuroplastic, Immunomodulatory, and Neurotransmitter Mechanisms",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.1124/pharmrev.120.000056",
+   "kept": 0,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "A review of neurobiological therapeutic mechanisms of psychedelic compounds in psychiatry.",
+     "quote": "Here, we discuss the main known neurobiological therapeutic mechanisms of psychedelics, which are thought to be mediated by the effects of these compounds on the serotonergic and glutamatergic systems",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
+  },
+  {
+   "title": "Therapeutic effects of classic serotonergic psychedelics: A systematic review of modern-era clinical studies",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.1111/acps.13249",
+   "kept": 0,
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "A systematic review of 16 modern-era clinical studies on serotonergic psychedelic-assisted therapy for various mental health conditions.",
+     "quote": "To conduct a systematic review of modern-era (post-millennium) clinical studies assessing the therapeutic effects of serotonergic psychedelics drugs for mental health conditions.",
+     "why": "a number of the sentence is not in its quote"
+    }
+   ]
+  },
+  {
+   "title": "Rapid-acting antidepressants",
+   "read": "summary",
+   "kind": "review",
+   "at": "10.1016/bs.apha.2019.03.002",
+   "kept": 0,
+   "thrown": []
   }
  ],
  "plan": {
   "short": [
    "F3",
-   "F5",
-   "F4",
-   "F1"
+   "F5"
   ],
-  "direct": "Yes",
-  "but": [],
+  "direct": "It can",
+  "but": [
+   "L1"
+  ],
   "how": [
    [
-    "F3",
     "F5",
-    "F4"
+    "F6"
    ],
    [
-    "F1"
+    "F3",
+    "F2"
+   ],
+   [
+    "F7",
+    "F8"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "effects of non‑antidepressant psychiatric medicines"
  },
- "soft": "the writer's reply was not in the form asked for",
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how2",
+   "text": "A survey suggests concurrent use of SSRI or SNRI antidepressants may weaken the acute effects of psilocybin, which is why stopping them is standard practice.",
+   "rests_on": [
+    {
+     "label": "F3",
+     "ref": "erritzoe_2024",
+     "where": "Discussion",
+     "quote": "A recent survey study also supported these earlier reports, suggesting that concurrent use of SSRI/SNRIs may weaken psilocybin’s effects acutely",
+     "sha": "bd4dfc96f11f6f0a"
+    },
+    {
+     "label": "F2",
+     "ref": "erritzoe_2024",
+     "where": "Discussion",
+     "quote": "discontinuation from serotonergic ADs has become convention in the field due to both a lack of fully established evidence for safety when combining psychedelics with SSRI/SNRIs, and previous reports that SSRI/SNRIs may reduce the acute effects of psychedelics",
+     "sha": "bd4dfc96f11f6f0a"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 8 words of the short answer (“antidepressants may weaken the acute effects of psilocybin”): each line of How adds something the short answer does not already say"
+  },
+  {
+   "try": 1,
+   "part": "how3",
+   "text": "Mixing magic mushrooms with MAOIs may carry a risk of harmful reactions, and mixing with other medications can lead to unpredictable effects and increased risk of harm.",
+   "rests_on": [
+    {
+     "label": "F7",
+     "ref": "adf_psilocybin",
+     "where": "Mixing with other drugs",
+     "quote": "Magic mushrooms and monoamine oxidase inhibitors (MAOIs) - an antidepressant: may have a risk of harmful reactions.",
+     "sha": "83279f38987e9bd0"
+    },
+    {
+     "label": "F8",
+     "ref": "adf_psilocybin",
+     "where": "Mixing with other drugs",
+     "quote": "Mixing magic mushrooms with other drugs can have unpredictable effects and increase the risk of harm. Mixing means using more than one drug (including alcohol or medications) at the same time, or one after another.",
+     "sha": "b876fe559e6511c5"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 12 words of the short answer (“mixing magic mushrooms with maois may carry a risk”): each line of How adds something the short answer does not already say"
+  },
+  {
+   "try": 2,
+   "part": "how2",
+   "text": "Earlier work found the combination appears generally safe and tolerable, with no robust evidence of increased risk for serotonin toxicity.",
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "tap_2025",
+     "where": "Discussion",
+     "quote": "The main findings indicate that this combination appears generally safe and tolerable with no robust evidence of increased risk for serotonin toxicity or syndrome.",
+     "sha": "b088f7e70913016c"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it copies 16 words of its source in a row (“combination appears generally safe and tolerable with no …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "Earlier work found the combination appears generally safe and tolerable, with no robust evidence of increased risk for serotonin toxicity.",
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "tap_2025",
+     "where": "Discussion",
+     "quote": "The main findings indicate that this combination appears generally safe and tolerable with no robust evidence of increased risk for serotonin toxicity or syndrome.",
+     "sha": "b088f7e70913016c"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it copies 16 words of its source in a row (“combination appears generally safe and tolerable with no …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+  },
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "In psilocybin and LSD studies with various antidepressants, no serotonin toxicity was observed.",
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "tap_2025",
+     "where": "Results › Safety",
+     "quote": "This was observed in psilocybin studies with SSRIs (;;;), SNRIs, MAOIs, TCAs, SNRIs, and/or atypical AD, as well as LSD studies with an SSRI and MAOIs (;;).",
+     "sha": "50799c401c023861"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage reports two isolated cases suggestive of serotonin syndrome, so the absolute claim “no serotonin toxicity was observed” overstates the evidence."
+  },
+  {
+   "try": 3,
+   "part": "how3",
+   "text": "A survey suggests concurrent use of SSRI/SNRIs may weaken psilocybin’s acute effects, so discontinuation is standard practice.",
+   "rests_on": [
+    {
+     "label": "F3",
+     "ref": "erritzoe_2024",
+     "where": "Discussion",
+     "quote": "A recent survey study also supported these earlier reports, suggesting that concurrent use of SSRI/SNRIs may weaken psilocybin’s effects acutely",
+     "sha": "bd4dfc96f11f6f0a"
+    },
+    {
+     "label": "F2",
+     "ref": "erritzoe_2024",
+     "where": "Discussion",
+     "quote": "discontinuation from serotonergic ADs has become convention in the field due to both a lack of fully established evidence for safety when combining psychedelics with SSRI/SNRIs, and previous reports that SSRI/SNRIs may reduce the acute effects of psychedelics",
+     "sha": "bd4dfc96f11f6f0a"
+    }
+   ],
+   "by": "a further reader",
+   "said": "a further reader (gemini-3.5-flash-lite) did not accept it: Fails to follow the editor's note: uses scientific jargon (SSRI/SNRIs) instead of everyday words and does not specify antidepressants clearly as requested."
+  }
+ ],
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    false,
+    "Fails to follow the editor's note: uses scientific terminology instead of everyday words and fails to name antidepressants specifically as cited from the review."
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    false,
+    "Fails to follow the editor's note regarding everyday words and fails to explicitly name antidepressants as instructed."
+   ],
+   "how3": [
+    false,
+    "Fails to follow the editor's note: uses scientific jargon (SSRI/SNRIs) instead of everyday words and does not specify antidepressants clearly as requested."
+   ],
+   "how4": [
+    true,
+    ""
+   ]
+  },
+  "gemini:gemini-3.6-flash": {
+   "short": [
+    false,
+    "The passages state that SSRI/SNRIs specifically (rather than all antidepressants broadly) may weaken psilocybin's acute effects, and the sentence fails to name the specific drug classes (SSRIs/SNRIs) or attribute the finding to the review a"
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    false,
+    "The passage notes that while ten studies showed no signs of serotonin toxicity, other reports, surveys, and case studies did indicate occurrences or symptoms suggestive of serotonin toxicity/syndrome."
+   ]
+  }
+ },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.3401,
+   "but": 0.9745,
+   "how1": 0.6987,
+   "how3": 0.9796,
+   "how4": 0.9063
+  },
+  "scores_quotes_alone": {
+   "short": 0.0115,
+   "but": 0.7086,
+   "how1": 0.0352,
+   "how3": 0.472,
+   "how4": 0.5794
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "It can. Antidepressants may weaken the acute effects of psilocybin, and mixing magic mushrooms with MAOIs may carry a risk of harmful reactions.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "erritzoe_2024",
+       "where": "Discussion",
+       "quote": "A recent survey study also supported these earlier reports, suggesting that concurrent use of SSRI/SNRIs may weaken psilocybin’s effects acutely",
+       "sha": "bd4dfc96f11f6f0a"
+      },
+      {
+       "label": "F5",
+       "ref": "tap_2025",
+       "where": "Results › Safety",
+       "quote": "This was observed in psilocybin studies with SSRIs (;;;), SNRIs, MAOIs, TCAs, SNRIs, and/or atypical AD, as well as LSD studies with an SSRI and MAOIs (;;).",
+       "sha": "50799c401c023861"
+      },
+      {
+       "label": "F7",
+       "ref": "adf_psilocybin",
+       "where": "Mixing with other drugs",
+       "quote": "Magic mushrooms and monoamine oxidase inhibitors (MAOIs) - an antidepressant: may have a risk of harmful reactions.",
+       "sha": "83279f38987e9bd0"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passages state that SSRI/SNRIs specifically (rather than all antidepressants broadly) may weaken psilocybin's acute effects, and the sentence fails to name the specific drug classes (SSRIs/SNRIs) or attribute the finding to the review a"
+    },
+    {
+     "part": "but",
+     "text": "There is a lack of fully established evidence regarding the safety of combining psychedelics with SSRI or SNRI antidepressants.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "erritzoe_2024",
+       "where": "Discussion",
+       "quote": "discontinuation from serotonergic ADs has become convention in the field due to both a lack of fully established evidence for safety when combining psychedelics with SSRI/SNRIs",
+       "sha": "bd4dfc96f11f6f0a"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "In psilocybin and LSD studies with various antidepressants, no serotonin toxicity was observed, and the combination appears generally safe and tolerable.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "tap_2025",
+       "where": "Results › Safety",
+       "quote": "This was observed in psilocybin studies with SSRIs (;;;), SNRIs, MAOIs, TCAs, SNRIs, and/or atypical AD, as well as LSD studies with an SSRI and MAOIs (;;).",
+       "sha": "50799c401c023861"
+      },
+      {
+       "label": "F6",
+       "ref": "tap_2025",
+       "where": "Discussion",
+       "quote": "The main findings indicate that this combination appears generally safe and tolerable with no robust evidence of increased risk for serotonin toxicity or syndrome.",
+       "sha": "b088f7e70913016c"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage notes that while ten studies showed no signs of serotonin toxicity, other reports, surveys, and case studies did indicate occurrences or symptoms suggestive of serotonin toxicity/syndrome."
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "It can. SSRIs and SNRIs may weaken the acute effects of psilocybin. No serotonin toxicity was seen in studies mixing these drugs with psilocybin or LSD.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "erritzoe_2024",
+       "where": "Discussion",
+       "quote": "A recent survey study also supported these earlier reports, suggesting that concurrent use of SSRI/SNRIs may weaken psilocybin’s effects acutely",
+       "sha": "bd4dfc96f11f6f0a"
+      },
+      {
+       "label": "F5",
+       "ref": "tap_2025",
+       "where": "Results › Safety",
+       "quote": "This was observed in psilocybin studies with SSRIs (;;;), SNRIs, MAOIs, TCAs, SNRIs, and/or atypical AD, as well as LSD studies with an SSRI and MAOIs (;;).",
+       "sha": "50799c401c023861"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "the checker gave no clear verdict"
+    },
+    {
+     "part": "but",
+     "text": "There is a lack of fully established evidence regarding the safety of combining psychedelics with SSRIs or SNRIs.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "erritzoe_2024",
+       "where": "Discussion",
+       "quote": "discontinuation from serotonergic ADs has become convention in the field due to both a lack of fully established evidence for safety when combining psychedelics with SSRI/SNRIs",
+       "sha": "bd4dfc96f11f6f0a"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "the checker gave no clear verdict"
+    },
+    {
+     "part": "how1",
+     "text": "In psilocybin and LSD studies, no serotonin toxicity was observed when combined with SSRIs, SNRIs, MAOIs, TCAs, or atypical antidepressants.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "tap_2025",
+       "where": "Results › Safety",
+       "quote": "This was observed in psilocybin studies with SSRIs (;;;), SNRIs, MAOIs, TCAs, SNRIs, and/or atypical AD, as well as LSD studies with an SSRI and MAOIs (;;).",
+       "sha": "50799c401c023861"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "the checker gave no clear verdict"
+    },
+    {
+     "part": "how3",
+     "text": "A survey suggests concurrent use of SSRIs or SNRIs may weaken psilocybin’s acute effects, which is why stopping them is standard practice.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "erritzoe_2024",
+       "where": "Discussion",
+       "quote": "A recent survey study also supported these earlier reports, suggesting that concurrent use of SSRI/SNRIs may weaken psilocybin’s effects acutely",
+       "sha": "bd4dfc96f11f6f0a"
+      },
+      {
+       "label": "F2",
+       "ref": "erritzoe_2024",
+       "where": "Discussion",
+       "quote": "discontinuation from serotonergic ADs has become convention in the field due to both a lack of fully established evidence for safety when combining psychedelics with SSRI/SNRIs, and previous reports that SSRI/SNRIs may reduce the acute effects of psychedelics",
+       "sha": "bd4dfc96f11f6f0a"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "the checker gave no clear verdict"
+    },
+    {
+     "part": "how4",
+     "text": "Mixing magic mushrooms with MAOIs may carry a risk of harmful reactions, and mixing with other medications can lead to unpredictable effects.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "adf_psilocybin",
+       "where": "Mixing with other drugs",
+       "quote": "Magic mushrooms and monoamine oxidase inhibitors (MAOIs) - an antidepressant: may have a risk of harmful reactions.",
+       "sha": "83279f38987e9bd0"
+      },
+      {
+       "label": "F8",
+       "ref": "adf_psilocybin",
+       "where": "Mixing with other drugs",
+       "quote": "Mixing magic mushrooms with other drugs can have unpredictable effects and increase the risk of harm. Mixing means using more than one drug (including alcohol or medications) at the same time, or one after another.",
+       "sha": "b876fe559e6511c5"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "the checker gave no clear verdict"
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "It can. Antidepressants may weaken the acute effects of psilocybin, but no robust evidence shows increased risk of serotonin toxicity.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "erritzoe_2024",
+       "where": "Discussion",
+       "quote": "A recent survey study also supported these earlier reports, suggesting that concurrent use of SSRI/SNRIs may weaken psilocybin’s effects acutely",
+       "sha": "bd4dfc96f11f6f0a"
+      },
+      {
+       "label": "F5",
+       "ref": "tap_2025",
+       "where": "Results › Safety",
+       "quote": "This was observed in psilocybin studies with SSRIs (;;;), SNRIs, MAOIs, TCAs, SNRIs, and/or atypical AD, as well as LSD studies with an SSRI and MAOIs (;;).",
+       "sha": "50799c401c023861"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: Fails to follow the editor's note: uses scientific terminology instead of everyday words and fails to name antidepressants specifically as cited from the review."
+    },
+    {
+     "part": "but",
+     "text": "There is a lack of fully established evidence regarding the safety of combining psychedelics with SSRI/SNRIs.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "erritzoe_2024",
+       "where": "Discussion",
+       "quote": "discontinuation from serotonergic ADs has become convention in the field due to both a lack of fully established evidence for safety when combining psychedelics with SSRI/SNRIs",
+       "sha": "bd4dfc96f11f6f0a"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "In psilocybin and LSD studies with various antidepressants, no serotonin toxicity was observed.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "tap_2025",
+       "where": "Results › Safety",
+       "quote": "This was observed in psilocybin studies with SSRIs (;;;), SNRIs, MAOIs, TCAs, SNRIs, and/or atypical AD, as well as LSD studies with an SSRI and MAOIs (;;).",
+       "sha": "50799c401c023861"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage reports two isolated cases suggestive of serotonin syndrome, so the absolute claim “no serotonin toxicity was observed” overstates the evidence."
+    },
+    {
+     "part": "how3",
+     "text": "A survey suggests concurrent use of SSRI/SNRIs may weaken psilocybin’s acute effects, so discontinuation is standard practice.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "erritzoe_2024",
+       "where": "Discussion",
+       "quote": "A recent survey study also supported these earlier reports, suggesting that concurrent use of SSRI/SNRIs may weaken psilocybin’s effects acutely",
+       "sha": "bd4dfc96f11f6f0a"
+      },
+      {
+       "label": "F2",
+       "ref": "erritzoe_2024",
+       "where": "Discussion",
+       "quote": "discontinuation from serotonergic ADs has become convention in the field due to both a lack of fully established evidence for safety when combining psychedelics with SSRI/SNRIs, and previous reports that SSRI/SNRIs may reduce the acute effects of psychedelics",
+       "sha": "bd4dfc96f11f6f0a"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: Fails to follow the editor's note: uses scientific jargon (SSRI/SNRIs) instead of everyday words and does not specify antidepressants clearly as requested."
+    },
+    {
+     "part": "how4",
+     "text": "Mixing magic mushrooms with MAOIs may carry a risk of harmful reactions, and mixing with other medications can lead to unpredictable effects.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "adf_psilocybin",
+       "where": "Mixing with other drugs",
+       "quote": "Magic mushrooms and monoamine oxidase inhibitors (MAOIs) - an antidepressant: may have a risk of harmful reactions.",
+       "sha": "83279f38987e9bd0"
+      },
+      {
+       "label": "F8",
+       "ref": "adf_psilocybin",
+       "where": "Mixing with other drugs",
+       "quote": "Mixing magic mushrooms with other drugs can have unpredictable effects and increase the risk of harm. Mixing means using more than one drug (including alcohol or medications) at the same time, or one after another.",
+       "sha": "b876fe559e6511c5"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
  "place": {
   "home": "interactions",
   "also": [

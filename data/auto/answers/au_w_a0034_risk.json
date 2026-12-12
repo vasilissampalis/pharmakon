@@ -15,39 +15,41 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-11",
+  "on": "2026-12-12",
   "models": {
-   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "checker": "@cf/openai/gpt-oss-120b",
-   "planner": "@cf/openai/gpt-oss-120b",
-   "team": "team B",
-   "reader_2": "groq:openai/gpt-oss-20b",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
+   "reader": "openrouter:openai/gpt-oss-120b",
+   "writer": "openrouter:anthropic/claude-haiku-5.5",
+   "checker": "openrouter:openai/gpt-6-luna",
+   "planner": "openrouter:openai/gpt-oss-120b",
+   "team": "team R",
+   "reader_2": "gemini:gemma-4-31b-it",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "groq:qwen/qwen3.8-27b"
   },
-  "run": "48721491067",
+  "run": "48961744141",
   "read_by": {
-   "gemini-3.5-flash-lite": 1,
-   "gemini-3.1-flash-lite": 1,
-   "llama-4-scout-17b-16e-instruct": 1
+   "gpt-oss-20b": 1,
+   "gpt-oss-120b": 1,
+   "gemini-3.1-flash-lite": 1
   },
-  "read_seconds": 14,
+  "read_seconds": 18,
   "from": {
    "papers": 3,
    "summaries": 0,
    "official": 0
   },
-  "neurons": 424.1,
-  "seconds": 46
+  "neurons": 105.7,
+  "seconds": 74
  },
  "status": "none",
  "why": "about dying: written, but it does not meet the stricter bar for such an answer (no further reader read it; its short holds words that can be read as saying a danger is small or absent (“rare”); a reader found that its lead can be read as saying a danger is small or absent): no answer yet",
  "gates": {
-  "read": "8 findings kept from 3 sources (3 papers read in full, 0 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "7 findings kept from 3 sources (3 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "1 review(s) or meta-analyses, 0 single studies in people, 1 case report(s) (which do not count), 1 other paper(s), 0 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how3: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.96, but 0.98, how1 0.99, how2 0.89",
-  "check": "every sentence kept was accepted by the second reader (@cf/openai/gpt-oss-120b); it also found that the short answer answers the question and that the But is about that answer",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it repeats 8 words of the short answer (“side effects were tiredness belly pain and nausea”): each line of How adds something the short answer does not already say)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.78, but 0.41, how1 0.86, how2 0.92, how3 0.69",
+  "check": "every sentence kept was accepted by the second reader (openrouter:openai/gpt-6-luna); 1 How-do-we-know line(s) dropped; it also found that the short answer answers the question and that the But is about that answer",
+  "but": "the writer's But was not accepted (The passage says the compounds’ combined effects on the central nervous system are insufficiently understood, but it does not state that the central nervous sys): the code wrote the But itself, from what this answer rests on",
   "checked": "set beside the checked claims of the same page: nothing against them",
   "stakes": "about dying: the stricter bar for such an answer: NOT met: no further reader read it; its short holds words that can be read as saying a danger is small or absent (“rare”); a reader found that its lead can be read as saying a danger is small or absent"
  },
@@ -82,10 +84,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-11",
+     "verified_on": "2026-12-12",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-11"
+      "checked_on": "2026-12-12"
      }
     },
     "volume": "32",
@@ -102,29 +104,34 @@
    "people": true,
    "near": 0.872,
    "money": [],
-   "design": null,
+   "design": {
+    "passage": 2,
+    "where": "Abstract",
+    "quote": "Four cases of Amanita muscaria consumption and subsequent intoxication have been documented in Lithuania in 2023.",
+    "text": "Systematic review of case reports on Amanita muscaria intoxication"
+   },
    "findings": [
     {
-     "passage": 11,
-     "where": "Discussion",
-     "quote": "Amanita muscaria also contains ibotenic acid, a metabolic precursor to muscimol. While ibotenic acid itself is not classified as a psychoactive compound, both muscimol and ibotenic acid exhibit toxic properties.",
-     "text": "Both muscimol and ibotenic acid exhibit toxic properties.",
+     "passage": 8,
+     "where": "Case reports",
+     "quote": "Historically, the majority of Amanita muscaria intoxication cases were attributed to misidentification or confusion with other mushroom species. However, in 2023, all four reported poisoning incidents in Lithuania resulted from intentional consumption of Amanita muscaria for recreational purposes.",
+     "text": "In 2023, all four documented poisoning incidents in Lithuania were caused by intentional recreational consumption of Amanita muscaria.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "The mushroom contains muscimol, a compound that induces euphoria, altered perception, and hallucinations, and its precursor, ibotenic acid, converts to muscimol when dried or heated, reducing toxicity while preserving psychoactive effects.",
-     "text": "The mushroom contains muscimol which induces euphoria, altered perception, and hallucinations, while its precursor, ibotenic acid, converts to muscimol when dried or heated, reducing toxicity while preserving psychoactive effects.",
+     "passage": 10,
+     "where": "Discussion",
+     "quote": "Recently, an increasing number of European countries have begun to impose restrictions on Amanita muscaria. In Lithuania, the mushroom has been classified as a controlled substance under the List of Narcotic and Psychotropic Substances, with the ban taking effect at the beginning of 2025.",
+     "text": "Several European countries, including Lithuania, have classified Amanita muscaria as a controlled substance, with bans effective from 2025.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 11,
-     "where": "Discussion",
-     "quote": "By acting on the cerebral cortex, thalamus, hippocampus, and cerebellum, muscimol mimics the inhibitory effects of GABAA, resulting in euphoria, dizziness, heightened sensory perception, coordination impairment, and visual hallucinations.",
-     "text": "Muscimol acts on the cerebral cortex, thalamus, hippocampus, and cerebellum to mimic the inhibitory effects of GABAA, resulting in euphoria, dizziness, heightened sensory perception, coordination impairment, and visual hallucinations.",
+     "passage": 15,
+     "where": "Conclusion",
+     "quote": "The increasing accessibility and largely unregulated status of Amanita muscaria raise significant public health concerns, particularly regarding the spread of misinformation. Unlike psilocybin, which is currently undergoing clinical investigation for its potential therapeutic applications, Amanita muscaria remains largely unstudied in a medical context and presents notable toxicity risks.",
+     "text": "Amanita muscaria remains largely unstudied medically and poses notable toxicity risks due to its unregulated availability.",
      "id": "F3",
      "second_hand": ""
     }
@@ -133,8 +140,8 @@
     {
      "passage": 11,
      "where": "Discussion",
-     "quote": "However, their combined effects on the central nervous system remain insufficiently understood.",
-     "text": "The combined effects of several bioactive compounds identified in Amanita muscaria on the central nervous system remain insufficiently understood.",
+     "quote": "Several bioactive compounds have been identified in Amanita muscaria, including muscarone, choline, acetylcholine, betaine, muscarine, hyoscyamine, atropine, scopolamine, and bufotenine. However, their combined effects on the central nervous system remain insufficiently understood.",
+     "text": "The combined effects of the various bioactive compounds in Amanita muscaria on the central nervous system are insufficiently understood.",
      "id": "L1",
      "second_hand": ""
     }
@@ -183,10 +190,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-11",
+     "verified_on": "2026-12-12",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-11"
+      "checked_on": "2026-12-12"
      }
     },
     "volume": "11",
@@ -209,24 +216,16 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "After analysing 5600 comments, 684 people were included in the study, who, in social media groups such as Facebook, stated the purpose of consuming the mushroom (n = 250), the form of mushroom they were taking (n = 198) or the adverse symptoms they experienced (n = 236).",
-    "text": "A study of 684 people who discussed their consumption of Amanita muscaria in social media groups."
+    "quote": "After analysing 5600 comments, 684 people were included in the study, who, in social media groups such as Facebook, stated the purpose of consuming the mushroom",
+    "text": "Observational survey of social‑media comments from 684 people"
    },
    "findings": [
     {
      "passage": 10,
      "where": "3. Results › 3.3. Adverse Effects Related to the Consumption of Amanita muscaria",
-     "quote": "The responses of 236 people (77 women—38.9% and 121 Men—61.1%) who indicated that they had experienced adverse effects related to the consumption of Amanita muscaria were also analysed. The most common such symptoms include lethargy, abdominal pain and nausea.",
-     "text": "In one survey of 236 people, the most common adverse effects reported from consuming Amanita muscaria were lethargy, abdominal pain, and nausea.",
+     "quote": "The most common such symptoms include lethargy, abdominal pain and nausea.",
+     "text": "The most common adverse symptoms reported were lethargy, abdominal pain and nausea.",
      "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 11,
-     "where": "3. Results › 3.3. Adverse Effects Related to the Consumption of Amanita muscaria",
-     "quote": "In the study group of women, the main adverse effects included headache, while in men, nausea, vomiting, abdominal pain and drowsiness were among the main adverse effects.",
-     "text": "In one survey, women reported headaches as the main adverse effect, while men reported nausea, vomiting, abdominal pain, and drowsiness.",
-     "id": "F5",
      "second_hand": ""
     }
    ],
@@ -234,8 +233,8 @@
     {
      "passage": 14,
      "where": "5. Conclusions",
-     "quote": "The focus these days should be on carrying out detailed research related to Amanita muscaria. This applies both to the individual parts of Amanita muscaria and to the forms of this mushroom consumed by the proponents.",
-     "text": "Detailed research is still needed regarding the individual parts of the mushroom and the specific forms consumed.",
+     "quote": "This will make it possible to identify which elements are responsible for the occurrence of clinical symptoms and to guard against possible consequences associated with their accumulation.",
+     "text": "The specific elements of Amanita muscaria that cause clinical symptoms have not yet been identified.",
      "id": "L2",
      "second_hand": ""
     }
@@ -288,10 +287,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-11",
+     "verified_on": "2026-12-12",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-11"
+      "checked_on": "2026-12-12"
      }
     },
     "volume": "17",
@@ -310,39 +309,44 @@
    "money": [
     "This work was supported by the European Union–NextGenerationEU through the National Recovery and Resilience Plan of the Republic of Bulgaria [project No. BG-RRP-2.004-0009-C02, Research Group 3.1.1. Natura4Health, which is part of the MUVE-TEAM project No. BG-RRP-2.004-0009-C02]."
    ],
-   "design": null,
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "This work provides an integrative review of the biochemical composition, toxicodynamics, and clinical manifestations associated with A. muscaria exposure, with particular emphasis on the pharmacological actions of its principal constituents, ibotenic acid and muscimol. The review is complemented by two contemporaneous cases of severe intoxication in elderly individuals",
+    "text": "A literature review and two case reports of acute mushroom intoxication in elderly individuals."
+   },
    "findings": [
     {
-     "passage": 10,
-     "where": "3. Acute Poisoning and Toxicodynamics of A. muscaria",
-     "quote": "Fatal intoxications with ibotenic acid and muscimol are exceedingly rare",
-     "text": "Fatal intoxications with ibotenic acid and muscimol are exceedingly rare.",
+     "passage": 29,
+     "where": "5. Discussion",
+     "quote": "Reported adverse effects were primarily lethargy, abdominal pain, and nausea.",
+     "text": "In one survey of people who use Amanita muscaria, the most commonly reported adverse effects were lethargy, abdominal pain, and nausea.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 29,
+     "where": "5. Discussion",
+     "quote": "Seasonal variations significantly affect toxicity, with spring and summer specimens containing up to ten times more toxins than autumnal mushrooms.",
+     "text": "Spring and summer specimens of the mushroom contain up to ten times more toxins than autumnal mushrooms.",
      "id": "F6",
      "second_hand": ""
     },
     {
-     "passage": 29,
-     "where": "5. Discussion",
-     "quote": "Intoxications often result from intentional ingestion for suicidal or psychoactive purposes",
-     "text": "Intoxications often result from intentional ingestion for suicidal or psychoactive purposes.",
+     "passage": 10,
+     "where": "3. Acute Poisoning and Toxicodynamics of A. muscaria",
+     "quote": "Fatal intoxications with ibotenic acid and muscimol are exceedingly rare, as both mycotoxins exhibit lethal effects only at substantially high doses.",
+     "text": "Fatal intoxications are exceedingly rare because the mycotoxins only exhibit lethal effects at substantially high doses.",
      "id": "F7",
-     "second_hand": ""
-    },
-    {
-     "passage": 29,
-     "where": "5. Discussion",
-     "quote": "Reported adverse effects were primarily lethargy, abdominal pain, and nausea",
-     "text": "Reported adverse effects were primarily lethargy, abdominal pain, and nausea.",
-     "id": "F8",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 29,
+     "passage": 33,
      "where": "5. Discussion",
-     "quote": "Given that processing affects bioactive compound content, further study is needed to determine its impact on clinical outcomes",
-     "text": "The impact of processing on clinical outcomes is not yet known.",
+     "quote": "Even in the absence of reliable patient-reported information, additional clinical cases, ideally supported by toxicochemical analysis, are necessary to reinforce Vendramin and Brvar’s (2014) conclusions.",
+     "text": "Additional clinical cases supported by toxicochemical analysis are necessary to confirm the clinical differences between Amanita muscaria and Amanita pantherina.",
      "id": "L3",
      "second_hand": ""
     }
@@ -353,91 +357,124 @@
  "parts": [
   {
    "part": "short",
-   "text": "Amanita muscaria has toxic properties and can cause lethargy, abdominal pain, and nausea. Fatal intoxications are rare.",
+   "text": "The most common side effects reported are lethargy, abdominal pain and nausea. It carries notable toxicity risks, and fatal poisoning is exceedingly rare because its toxins are lethal only at substantially high doses. It remains largely unstudied medically.",
    "uses": [
-    "F1",
+    "F3",
     "F4",
-    "F6"
+    "F7"
    ],
    "rests_on": [
     {
-     "label": "F1",
+     "label": "F3",
      "ref": "savickait_2025",
-     "where": "Discussion",
-     "quote": "Amanita muscaria also contains ibotenic acid, a metabolic precursor to muscimol. While ibotenic acid itself is not classified as a psychoactive compound, both muscimol and ibotenic acid exhibit toxic properties.",
-     "sha": "0f916a019dff4410"
+     "where": "Conclusion",
+     "quote": "The increasing accessibility and largely unregulated status of Amanita muscaria raise significant public health concerns, particularly regarding the spread of misinformation. Unlike psilocybin, which is currently undergoing clinical investigation for its potential therapeutic applications, Amanita muscaria remains largely unstudied in a medical context and presents notable toxicity risks.",
+     "sha": "b9ac32917c06d9f4"
     },
     {
      "label": "F4",
      "ref": "ordak_2023",
      "where": "3. Results › 3.3. Adverse Effects Related to the Consumption of Amanita muscaria",
-     "quote": "The responses of 236 people (77 women—38.9% and 121 Men—61.1%) who indicated that they had experienced adverse effects related to the consumption of Amanita muscaria were also analysed. The most common such symptoms include lethargy, abdominal pain and nausea.",
+     "quote": "The most common such symptoms include lethargy, abdominal pain and nausea.",
      "sha": "ed7f1673a917e4fa"
     },
     {
-     "label": "F6",
+     "label": "F7",
      "ref": "stoevagrigorova_2025",
      "where": "3. Acute Poisoning and Toxicodynamics of A. muscaria",
-     "quote": "Fatal intoxications with ibotenic acid and muscimol are exceedingly rare",
+     "quote": "Fatal intoxications with ibotenic acid and muscimol are exceedingly rare, as both mycotoxins exhibit lethal effects only at substantially high doses.",
      "sha": "b2b60063142086ed"
     }
    ]
   },
   {
    "part": "but",
-   "text": "The combined effects on the central nervous system are not well understood.",
+   "text": "This rests on 1 review, 1 case report and 1 other paper.",
    "uses": [
-    "L1"
+    "DA",
+    "DB",
+    "DC"
    ],
+   "fixed": true,
    "rests_on": [
     {
-     "label": "L1",
+     "label": "DA",
      "ref": "savickait_2025",
-     "where": "Discussion",
-     "quote": "However, their combined effects on the central nervous system remain insufficiently understood.",
-     "sha": "0f916a019dff4410"
+     "where": "Abstract",
+     "quote": "Four cases of Amanita muscaria consumption and subsequent intoxication have been documented in Lithuania in 2023.",
+     "sha": "70979a68a8da48e8"
+    },
+    {
+     "label": "DB",
+     "ref": "ordak_2023",
+     "where": "Abstract",
+     "quote": "After analysing 5600 comments, 684 people were included in the study, who, in social media groups such as Facebook, stated the purpose of consuming the mushroom",
+     "sha": "d3822157aa8aef11"
+    },
+    {
+     "label": "DC",
+     "ref": "stoevagrigorova_2025",
+     "where": "Abstract",
+     "quote": "This work provides an integrative review of the biochemical composition, toxicodynamics, and clinical manifestations associated with A. muscaria exposure, with particular emphasis on the pharmacological actions of its principal constituents, ibotenic acid and muscimol. The review is complemented by two contemporaneous cases of severe intoxication in elderly individuals",
+     "sha": "dbfb7cad8c375612"
     }
    ]
   },
   {
    "part": "how1",
-   "text": "Fatal intoxications with ibotenic acid and muscimol are exceedingly rare.",
+   "text": "In four cases documented in Lithuania in 2023, all four poisonings came from intentional recreational use, not from mistaking it for another mushroom.",
    "uses": [
+    "DA",
+    "F1"
+   ],
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "savickait_2025",
+     "where": "Abstract",
+     "quote": "Four cases of Amanita muscaria consumption and subsequent intoxication have been documented in Lithuania in 2023.",
+     "sha": "70979a68a8da48e8"
+    },
+    {
+     "label": "F1",
+     "ref": "savickait_2025",
+     "where": "Case reports",
+     "quote": "Historically, the majority of Amanita muscaria intoxication cases were attributed to misidentification or confusion with other mushroom species. However, in 2023, all four reported poisoning incidents in Lithuania resulted from intentional consumption of Amanita muscaria for recreational purposes.",
+     "sha": "375a216fc99561ba"
+    }
+   ],
+   "quote": "in 2023, all four reported poisoning incidents in Lithuania resulted from intentional consumption of Amanita",
+   "quote_ref": "savickait_2025"
+  },
+  {
+   "part": "how3",
+   "text": "In a review that also describes two severe poisonings in elderly people, spring and summer mushrooms can contain up to ten times more toxins than autumn ones.",
+   "uses": [
+    "DC",
     "F6"
    ],
    "rests_on": [
     {
+     "label": "DC",
+     "ref": "stoevagrigorova_2025",
+     "where": "Abstract",
+     "quote": "This work provides an integrative review of the biochemical composition, toxicodynamics, and clinical manifestations associated with A. muscaria exposure, with particular emphasis on the pharmacological actions of its principal constituents, ibotenic acid and muscimol. The review is complemented by two contemporaneous cases of severe intoxication in elderly individuals",
+     "sha": "dbfb7cad8c375612"
+    },
+    {
      "label": "F6",
      "ref": "stoevagrigorova_2025",
-     "where": "3. Acute Poisoning and Toxicodynamics of A. muscaria",
-     "quote": "Fatal intoxications with ibotenic acid and muscimol are exceedingly rare",
-     "sha": "b2b60063142086ed"
+     "where": "5. Discussion",
+     "quote": "Seasonal variations significantly affect toxicity, with spring and summer specimens containing up to ten times more toxins than autumnal mushrooms.",
+     "sha": "4134c09da63c009a"
     }
    ],
-   "quote": "Fatal intoxications with ibotenic acid and muscimol are exceedingly rare",
+   "quote": "with spring and summer specimens containing up to ten times more toxins than autumnal mushrooms",
    "quote_ref": "stoevagrigorova_2025"
-  },
-  {
-   "part": "how2",
-   "text": "In a survey of 236 people, lethargy, abdominal pain, and nausea were common adverse effects.",
-   "uses": [
-    "F4"
-   ],
-   "rests_on": [
-    {
-     "label": "F4",
-     "ref": "ordak_2023",
-     "where": "3. Results › 3.3. Adverse Effects Related to the Consumption of Amanita muscaria",
-     "quote": "The responses of 236 people (77 women—38.9% and 121 Men—61.1%) who indicated that they had experienced adverse effects related to the consumption of Amanita muscaria were also analysed. The most common such symptoms include lethargy, abdominal pain and nausea.",
-     "sha": "ed7f1673a917e4fa"
-    }
-   ],
-   "quote": "The most common such symptoms include lethargy, abdominal pain and nausea",
-   "quote_ref": "ordak_2023"
   }
  ],
- "complete": true,
- "missing": "",
+ "complete": false,
+ "missing": "how common poisoning is overall, who is most at risk, and long-term harms",
  "wanted": [
   {
    "doi": "10.1017/s0953756203007305",
@@ -472,6 +509,14 @@
    "why": "about dying: written, but it does not meet the stricter bar for such an answer (no further reader read it; its short holds words that can be read as saying a danger is small or absent (“rare”); a reader found that its lead can be read as saying a danger is small or absent): no answer yet",
    "short": "Amanita muscaria can cause harm, including lethargy, abdominal pain, and nausea. Fatal harm is rare.",
    "complete": true
+  },
+  {
+   "on": "2026-12-11",
+   "lane": 20,
+   "status": "none",
+   "why": "about dying: written, but it does not meet the stricter bar for such an answer (no further reader read it; its short holds words that can be read as saying a danger is small or absent (“rare”); a reader found that its lead can be read as saying a danger is small or absent): no answer yet",
+   "short": "Amanita muscaria has toxic properties and can cause lethargy, abdominal pain, and nausea. Fatal intoxications are rare.",
+   "complete": true
   }
  ],
  "facet": {
@@ -485,22 +530,22 @@
    "kind": "other",
    "at": "10.15388/amed.2025.32.1.23",
    "kept": 3,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "Four documented cases of Amanita muscaria consumption and intoxication in Lithuania in 2023 along with a systematic search of 27 publications.",
-     "quote": "Four cases of Amanita muscaria consumption and subsequent intoxication have been documented in Lithuania in 2023. To further investigate this topic, a systematic search was conducted using the PubMed ",
-     "why": "a number of the sentence is not in its quote"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Reasons, Form of Ingestion and Side Effects Associated with Consumption of Amanita muscaria",
    "read": "full",
    "kind": "other",
    "at": "10.3390/toxics11040383",
-   "kept": 2,
-   "thrown": []
+   "kept": 1,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Women mainly experienced headaches, whereas men mainly experienced nausea, vomiting, abdominal pain and drowsiness.",
+     "quote": "In the study group of women, the main adverse effects included headache, while in men, nausea, vomiting, abdominal pain and drowsiness were among the main adverse effects.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Acute <i>Amanita muscaria</i> Toxicity: A Literature Review and Two Case Reports in Elderly Spouses Following Home Preparation",
@@ -508,33 +553,15 @@
    "kind": "review",
    "at": "10.3390/toxins17120570",
    "kept": 3,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "A literature review and two case reports",
-     "quote": "This work provides an integrative review of the biochemical composition, toxicodynamics, and clinical manifestations associated with A. muscaria exposure",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "finding",
-     "text": "A single A. muscaria fruiting body typically contains approximately 6 mg muscimol and up to 70 mg ibotenic acid.",
-     "quote": "Active compound content is variable, but a single A. muscaria fruiting body (50–70 g fresh weight) typically contains approximately 6 mg muscimol and up to 70 mg ibotenic acid",
-     "why": "it holds an amount or a time between uses"
-    },
-    {
-     "kind": "limit",
-     "text": "More clinical cases with toxicochemical analysis are needed to confirm the findings.",
-     "quote": "Even in the absence of reliable patient-reported information, additional clinical cases, ideally supported by toxicochemical analysis, are necessary",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "F1",
+   "F3",
    "F4",
-   "F6"
+   "F1",
+   "F7"
   ],
   "direct": "",
   "but": [
@@ -542,35 +569,122 @@
   ],
   "how": [
    [
+    "DC",
+    "F5",
     "F6",
-    "F8"
+    "F7"
    ],
    [
-    "F4",
-    "F5"
-   ],
-   [
+    "DA",
+    "F3",
     "F1"
+   ],
+   [
+    "DB",
+    "F4"
    ]
   ],
-  "unanswered": "risk factors beyond gender and intentional use are not detailed"
+  "unanswered": "identification of particular high‑risk groups"
  },
  "dropped": [
   {
    "try": 1,
-   "part": "how3",
-   "text": "Muscimol and ibotenic acid exhibit toxic properties.",
+   "part": "how2",
+   "text": "In a review of 2 case reports and past reports, the most common side effects in people who use it were tiredness, stomach pain and feeling sick. Deaths from ibotenic acid and muscimol, the mushroom's active chemicals, happen only at very high doses.",
    "rests_on": [
     {
-     "label": "F1",
-     "ref": "savickait_2025",
-     "where": "Discussion",
-     "quote": "Amanita muscaria also contains ibotenic acid, a metabolic precursor to muscimol. While ibotenic acid itself is not classified as a psychoactive compound, both muscimol and ibotenic acid exhibit toxic properties.",
-     "sha": "0f916a019dff4410"
+     "label": "DC",
+     "ref": "stoevagrigorova_2025",
+     "where": "Abstract",
+     "quote": "This work provides an integrative review of the biochemical composition, toxicodynamics, and clinical manifestations associated with A. muscaria exposure, with particular emphasis on the pharmacological actions of its principal constituents, ibotenic acid and muscimol. The review is complemented by two contemporaneous cases of severe intoxication in elderly individuals",
+     "sha": "dbfb7cad8c375612"
+    },
+    {
+     "label": "F5",
+     "ref": "stoevagrigorova_2025",
+     "where": "5. Discussion",
+     "quote": "Reported adverse effects were primarily lethargy, abdominal pain, and nausea.",
+     "sha": "4134c09da63c009a"
+    },
+    {
+     "label": "F7",
+     "ref": "stoevagrigorova_2025",
+     "where": "3. Acute Poisoning and Toxicodynamics of A. muscaria",
+     "quote": "Fatal intoxications with ibotenic acid and muscimol are exceedingly rare, as both mycotoxins exhibit lethal effects only at substantially high doses.",
+     "sha": "b2b60063142086ed"
     }
    ],
    "by": "a rule",
-   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+   "said": "a rule: too long (43 words); a number that is not in the paper's words it rests on (2)"
+  },
+  {
+   "try": 2,
+   "part": "how1",
+   "text": "Among people who use the mushroom, the most common side effects were tiredness, belly pain and nausea. Spring and summer mushrooms can contain up to ten times more toxins than autumn ones.",
+   "rests_on": [
+    {
+     "label": "DC",
+     "ref": "stoevagrigorova_2025",
+     "where": "Abstract",
+     "quote": "This work provides an integrative review of the biochemical composition, toxicodynamics, and clinical manifestations associated with A. muscaria exposure, with particular emphasis on the pharmacological actions of its principal constituents, ibotenic acid and muscimol. The review is complemented by two contemporaneous cases of severe intoxication in elderly individuals",
+     "sha": "dbfb7cad8c375612"
+    },
+    {
+     "label": "F5",
+     "ref": "stoevagrigorova_2025",
+     "where": "5. Discussion",
+     "quote": "Reported adverse effects were primarily lethargy, abdominal pain, and nausea.",
+     "sha": "4134c09da63c009a"
+    },
+    {
+     "label": "F6",
+     "ref": "stoevagrigorova_2025",
+     "where": "5. Discussion",
+     "quote": "Seasonal variations significantly affect toxicity, with spring and summer specimens containing up to ten times more toxins than autumnal mushrooms.",
+     "sha": "4134c09da63c009a"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 8 words of the short answer (“side effects were tiredness belly pain and nausea”): each line of How adds something the short answer does not already say"
+  },
+  {
+   "try": 3,
+   "part": "but",
+   "text": "The combined effects of its many active compounds on the central nervous system (the brain and spinal cord) are not fully understood.",
+   "rests_on": [
+    {
+     "label": "L1",
+     "ref": "savickait_2025",
+     "where": "Discussion",
+     "quote": "Several bioactive compounds have been identified in Amanita muscaria, including muscarone, choline, acetylcholine, betaine, muscarine, hyoscyamine, atropine, scopolamine, and bufotenine. However, their combined effects on the central nervous system remain insufficiently understood.",
+     "sha": "0f916a019dff4410"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage says the compounds’ combined effects on the central nervous system are insufficiently understood, but it does not state that the central nervous system is the brain and spinal cord."
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "In 684 people in social media groups who said they took it on purpose, the most common adverse symptoms were lethargy, abdominal pain and nausea.",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "ordak_2023",
+     "where": "Abstract",
+     "quote": "After analysing 5600 comments, 684 people were included in the study, who, in social media groups such as Facebook, stated the purpose of consuming the mushroom",
+     "sha": "d3822157aa8aef11"
+    },
+    {
+     "label": "F4",
+     "ref": "ordak_2023",
+     "where": "3. Results › 3.3. Adverse Effects Related to the Consumption of Amanita muscaria",
+     "quote": "The most common such symptoms include lethargy, abdominal pain and nausea.",
+     "sha": "ed7f1673a917e4fa"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The 684 people were the total included in the study; the passage says 250 stated their purpose for consuming the mushroom, while 236 reported adverse symptoms."
   }
  ],
  "panel_gap": [],
@@ -578,18 +692,226 @@
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.963,
-   "but": 0.9833,
-   "how1": 0.9888,
-   "how2": 0.8891
+   "short": 0.781,
+   "but": 0.4111,
+   "how1": 0.8608,
+   "how2": 0.9153,
+   "how3": 0.6861
   },
   "scores_quotes_alone": {
-   "short": 0.7581,
-   "but": 0.9843,
-   "how1": 0.6898,
-   "how2": 0.9823
+   "short": 0.9221,
+   "but": 0.066,
+   "how1": 0.9328,
+   "how2": 0.964,
+   "how3": 0.4657
   }
  },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes, it can cause harm. The most common side effects people report are feeling very tired, stomach pain and feeling sick. Serious poisoning is possible, but deaths are very rare.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "ordak_2023",
+       "where": "3. Results › 3.3. Adverse Effects Related to the Consumption of Amanita muscaria",
+       "quote": "The most common such symptoms include lethargy, abdominal pain and nausea.",
+       "sha": "ed7f1673a917e4fa"
+      },
+      {
+       "label": "F3",
+       "ref": "savickait_2025",
+       "where": "Conclusion",
+       "quote": "The increasing accessibility and largely unregulated status of Amanita muscaria raise significant public health concerns, particularly regarding the spread of misinformation. Unlike psilocybin, which is currently undergoing clinical investigation for its potential therapeutic applications, Amanita muscaria remains largely unstudied in a medical context and presents notable toxicity risks.",
+       "sha": "b9ac32917c06d9f4"
+      },
+      {
+       "label": "F7",
+       "ref": "stoevagrigorova_2025",
+       "where": "3. Acute Poisoning and Toxicodynamics of A. muscaria",
+       "quote": "Fatal intoxications with ibotenic acid and muscimol are exceedingly rare, as both mycotoxins exhibit lethal effects only at substantially high doses.",
+       "sha": "b2b60063142086ed"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The symptom ranking comes from 236 people who reported adverse effects, but the sentence presents it as what people generally report."
+    },
+    {
+     "part": "but",
+     "text": "The combined effects of the mushroom's many active compounds on the brain and nerves are not well understood.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "savickait_2025",
+       "where": "Discussion",
+       "quote": "Several bioactive compounds have been identified in Amanita muscaria, including muscarone, choline, acetylcholine, betaine, muscarine, hyoscyamine, atropine, scopolamine, and bufotenine. However, their combined effects on the central nervous system remain insufficiently understood.",
+       "sha": "0f916a019dff4410"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "In a survey of 684 people in social media groups, the most common side effects were tiredness, stomach pain and feeling sick.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "ordak_2023",
+       "where": "Abstract",
+       "quote": "After analysing 5600 comments, 684 people were included in the study, who, in social media groups such as Facebook, stated the purpose of consuming the mushroom",
+       "sha": "d3822157aa8aef11"
+      },
+      {
+       "label": "F4",
+       "ref": "ordak_2023",
+       "where": "3. Results › 3.3. Adverse Effects Related to the Consumption of Amanita muscaria",
+       "quote": "The most common such symptoms include lethargy, abdominal pain and nausea.",
+       "sha": "ed7f1673a917e4fa"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The side-effect ranking is reported for 236 people who experienced adverse effects, not all 684 people included in the study."
+    },
+    {
+     "part": "how3",
+     "text": "Mushrooms picked in spring and summer can contain up to ten times more toxins than those picked in autumn, so the danger changes with the season.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "stoevagrigorova_2025",
+       "where": "5. Discussion",
+       "quote": "Seasonal variations significantly affect toxicity, with spring and summer specimens containing up to ten times more toxins than autumnal mushrooms.",
+       "sha": "4134c09da63c009a"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "In Lithuania in 2023, all four recorded poisonings came from people who took it on purpose to get high, not from mistaking it for another mushroom.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "savickait_2025",
+       "where": "Abstract",
+       "quote": "Four cases of Amanita muscaria consumption and subsequent intoxication have been documented in Lithuania in 2023.",
+       "sha": "70979a68a8da48e8"
+      },
+      {
+       "label": "F1",
+       "ref": "savickait_2025",
+       "where": "Case reports",
+       "quote": "Historically, the majority of Amanita muscaria intoxication cases were attributed to misidentification or confusion with other mushroom species. However, in 2023, all four reported poisoning incidents in Lithuania resulted from intentional consumption of Amanita muscaria for recreational purposes.",
+       "sha": "375a216fc99561ba"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "The main harms are stomach and mood-related effects, and poisoning when people take it on purpose. Among the most common reported side effects were tiredness, belly pain and nausea. In 2023, all four poisonings in Lithuania came from people taking it on purpose to get high.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "savickait_2025",
+       "where": "Conclusion",
+       "quote": "The increasing accessibility and largely unregulated status of Amanita muscaria raise significant public health concerns, particularly regarding the spread of misinformation. Unlike psilocybin, which is currently undergoing clinical investigation for its potential therapeutic applications, Amanita muscaria remains largely unstudied in a medical context and presents notable toxicity risks.",
+       "sha": "b9ac32917c06d9f4"
+      },
+      {
+       "label": "F4",
+       "ref": "ordak_2023",
+       "where": "3. Results › 3.3. Adverse Effects Related to the Consumption of Amanita muscaria",
+       "quote": "The most common such symptoms include lethargy, abdominal pain and nausea.",
+       "sha": "ed7f1673a917e4fa"
+      },
+      {
+       "label": "F1",
+       "ref": "savickait_2025",
+       "where": "Case reports",
+       "quote": "Historically, the majority of Amanita muscaria intoxication cases were attributed to misidentification or confusion with other mushroom species. However, in 2023, all four reported poisoning incidents in Lithuania resulted from intentional consumption of Amanita muscaria for recreational purposes.",
+       "sha": "375a216fc99561ba"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages do not establish that stomach and mood-related effects are the main harms; the symptoms passage lists lethargy, abdominal pain and nausea. The Lithuania passage supports intentional recreational poisonings, but not the broader "
+    },
+    {
+     "part": "but",
+     "text": "The combined effects of the mushroom's many active compounds on the brain and nerves are not well understood.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "savickait_2025",
+       "where": "Discussion",
+       "quote": "Several bioactive compounds have been identified in Amanita muscaria, including muscarone, choline, acetylcholine, betaine, muscarine, hyoscyamine, atropine, scopolamine, and bufotenine. However, their combined effects on the central nervous system remain insufficiently understood.",
+       "sha": "0f916a019dff4410"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (Sentence 1 directly describes claimed risks. Sentence 2 concerns how well the combined effects of compounds are understood; it does not limit the risk claims in sentence 1.)"
+    },
+    {
+     "part": "how2",
+     "text": "Fatal poisonings are exceedingly rare, because the toxins only kill at very high amounts.",
+     "rests_on": [
+      {
+       "label": "DC",
+       "ref": "stoevagrigorova_2025",
+       "where": "Abstract",
+       "quote": "This work provides an integrative review of the biochemical composition, toxicodynamics, and clinical manifestations associated with A. muscaria exposure, with particular emphasis on the pharmacological actions of its principal constituents, ibotenic acid and muscimol. The review is complemented by two contemporaneous cases of severe intoxication in elderly individuals",
+       "sha": "dbfb7cad8c375612"
+      },
+      {
+       "label": "F7",
+       "ref": "stoevagrigorova_2025",
+       "where": "3. Acute Poisoning and Toxicodynamics of A. muscaria",
+       "quote": "Fatal intoxications with ibotenic acid and muscimol are exceedingly rare, as both mycotoxins exhibit lethal effects only at substantially high doses.",
+       "sha": "b2b60063142086ed"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "In a survey of 684 people in social media groups, the most common side effects reported were tiredness, belly pain and nausea.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "ordak_2023",
+       "where": "Abstract",
+       "quote": "After analysing 5600 comments, 684 people were included in the study, who, in social media groups such as Facebook, stated the purpose of consuming the mushroom",
+       "sha": "d3822157aa8aef11"
+      },
+      {
+       "label": "F4",
+       "ref": "ordak_2023",
+       "where": "3. Results › 3.3. Adverse Effects Related to the Consumption of Amanita muscaria",
+       "quote": "The most common such symptoms include lethargy, abdominal pain and nausea.",
+       "sha": "ed7f1673a917e4fa"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The most common symptoms are reported for the 236 people who experienced adverse effects, not for all 684 people included in the survey."
+    }
+   ]
+  }
+ ],
  "stakes": "dying",
  "with_checked": {
   "differs": [],
