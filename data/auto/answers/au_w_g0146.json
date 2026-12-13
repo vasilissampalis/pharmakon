@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_g0146",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_g0146",
  "question": "Do people build up a tolerance to nicotine?",
@@ -17,44 +17,44 @@
   "nicotine"
  ],
  "made": {
-  "on": "2026-12-04",
+  "on": "2026-12-13",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
+   "reader": "groq:openai/gpt-oss-20b",
    "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "groq:openai/gpt-oss-120b",
-   "planner": "@cf/openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "checker": "gemini:gemini-3.5-flash-lite",
+   "planner": "gemini:gemma-4-31b-it",
+   "also1": "gemini:gemini-3.6-flash",
+   "team": "team L",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "47310248382",
+  "run": "49070149628",
   "read_by": {
-   "gemini-3.5-flash-lite": 6,
-   "gemini-3.1-flash-lite": 3,
-   "gpt-oss-20b": 1
+   "gpt-oss-20b": 1,
+   "gemma-4-31b-it": 1
   },
-  "read_seconds": 25,
+  "read_seconds": 100,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
-  "neurons": 66.6,
-  "seconds": 151
+  "neurons": 0.0,
+  "seconds": 318
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 2: a second reader did not accept short (a further reader (gemini-3.6-flash) did not accept it: The passages do not mention \"effects on the brain\" (they mention the neurological system and neurostimulatory effects), and the first passage cuts off before completing the thought.); but (a further reader (gemini-3.6-flash) did not accept it: The sentence leaves out the condition \"with new exposure to nicotine\" and specifies general \"Tolerance\" rather than \"tolerance to nicotine\".). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept but (a further reader (gemini-3.6-flash) did not accept it: the passage states that 'The risk is greater', which in context refers to the risk of initiation of nicotine addiction, not specifically the 'risk of building tolerance'.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "read": "4 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-20b read from there",
+  "time": "3 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
+  "read": "4 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "rules": "broken at try 3: but: words that are not person-first (“smoker”); how2: it copies 21 words of its source in a row (“the risk is greater when nicotine is taken …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.74, but 0.91, how1 0.12, how3 0.78",
-  "check": "not accepted at try 2: a second reader did not accept short (a further reader (gemini-3.6-flash) did not accept it: The passages do not mention \"effects on the brain\" (they mention the neurological system and neurostimulatory effects), and the first passage cuts off before completing the thought.); but (a further reader (gemini-3.6-flash) did not accept it: The sentence leaves out the condition \"with new exposure to nicotine\" and specifies general \"Tolerance\" rather than \"tolerance to nicotine\".). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
-  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 4 of 4; gemini-3.6-flash accepted 0 of 4"
+  "rules": "broken at try 3: but: words that are not person-first (“smoker”); how1: words that are not person-first (“smokers”); how2: it repeats 10 words of the short answer (“people who use nicotine can develop a tolerance to”): each line of How adds something the short answer does not already say",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.88, but 0.81, how3 0.98",
+  "check": "not accepted at try 2: a second reader did not accept but (a further reader (gemini-3.6-flash) did not accept it: the passage states that 'The risk is greater', which in context refers to the risk of initiation of nicotine addiction, not specifically the 'risk of building tolerance'.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.6-flash accepted 1 of 3"
  },
  "sources": [
   {
@@ -91,10 +91,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-04",
+     "verified_on": "2026-12-13",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-04"
+      "checked_on": "2026-12-13"
      }
     },
     "PMCID": "PMC10733894"
@@ -114,7 +114,7 @@
      "passage": 1,
      "where": "Abstract",
      "quote": "The user has the potential to develop a tolerance to the neurostimulatory and",
-     "text": "People who use nicotine have the potential to develop a tolerance to its neurostimulatory effects.",
+     "text": "People who use nicotine can develop a tolerance to its neurostimulatory effects.",
      "id": "F1",
      "second_hand": ""
     }
@@ -160,10 +160,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-04",
+     "verified_on": "2026-12-13",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-04"
+      "checked_on": "2026-12-13"
      }
     },
     "volume": "80",
@@ -183,13 +183,18 @@
     "BD attended a tobacco cessation meeting in 2018, sponsored by Novartis Pharma SA and provided training for pulmonologists sponsored by Chiesi and Novartis in 2019 on e-cigarette and smoking cessation.",
     "AL declares that she has no competing interest."
    ],
-   "design": null,
+   "design": {
+    "passage": 2,
+    "where": "Abstract",
+    "quote": "Analyses of nicotine administration protocols and safety were conducted after reviewing Medline and Science Direct databases performing a search using the words [transdermal nicotine] AND [non-smoker] AND selected diseases.",
+    "text": "A systematic review of transdermal nicotine use in non-smokers."
+   },
    "findings": [
     {
      "passage": 55,
      "where": "Discussion › Summary of the main results › Risk of initiation of nicotine addiction",
      "quote": "Nicotine tolerance appears quickly with the repetition of nicotine intake and produces a desensitization and a multiplication of the number of nicotinic receptors.",
-     "text": "Nicotine tolerance appears quickly with the repetition of nicotine intake and produces a desensitization and a multiplication of the number of nicotinic receptors.",
+     "text": "Nicotine tolerance appears quickly with the repetition of nicotine intake and produces a multiplication of the number of nicotinic receptors and desensitization.",
      "id": "F2",
      "second_hand": ""
     },
@@ -197,7 +202,7 @@
      "passage": 56,
      "where": "Discussion › Summary of the main results › Risk of initiation of nicotine addiction",
      "quote": "with new exposure to nicotine, tolerance to nicotine appears much faster in a former smoker than in a never smoker.",
-     "text": "With new exposure to nicotine, tolerance to nicotine appears much faster in a former smoker than in a never smoker.",
+     "text": "Tolerance to nicotine appears much faster in a former smoker than in a never smoker upon new exposure to nicotine.",
      "id": "F3",
      "second_hand": ""
     },
@@ -205,17 +210,17 @@
      "passage": 56,
      "where": "Discussion › Summary of the main results › Risk of initiation of nicotine addiction",
      "quote": "The risk is greater when nicotine is taken in a form which induces sudden peaks of nicotine, as with cigarette puffs.",
-     "text": "The risk is greater when nicotine is taken in a form which induces sudden peaks of nicotine, as with cigarette puffs.",
+     "text": "The risk of tolerance is greater when nicotine is taken in a form that induces sudden peaks of nicotine, such as cigarette puffs.",
      "id": "F4",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 64,
+     "passage": 65,
      "where": "Discussion › Strengths and limitations of the study",
-     "quote": "The number of non-smokers who received nicotine in the 33 studies is only 609.",
-     "text": "The number of non-smokers who received nicotine in the 33 studies is only 609.",
+     "quote": "These safety parameters were poorly or not described in some studies.",
+     "text": "Safety parameters were poorly described or not described in some studies.",
      "id": "L1",
      "second_hand": ""
     }
@@ -266,6 +271,14 @@
    "why": "no draft passed: the form was wrong: no JSON",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-04",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (a further reader (gemini-3.6-flash) did not accept it: The passages do not mention \"effects on the brain\" (they mention the neurological system and neurostimulatory effects), and the first passage cuts off before completing the thought.); but (a further reader (gemini-3.6-flash) did not accept it: The sentence leaves out the condition \"with new exposure to nicotine\" and specifies general \"Tolerance\" rather than \"tolerance to nicotine\".). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -290,28 +303,16 @@
    "kind": "review",
    "at": "10.1016/j.resmer.2021.100844",
    "kept": 3,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "A systematic review of transdermal nicotine in non-smokers",
-     "quote": "Transdermal nicotine in non-smokers: A systematic review to design COVID-19 clinical trials",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "limit",
-     "text": "Safety parameters including dose, gradual increase of dose, adaptation of the dose to improve the tolerance, duration of the treatment and the decrease of the dose at the end of the treatment were poo",
-     "quote": "These safety parameters were poorly or not described in some studies.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   },
   {
-   "title": "up and up nicotine",
+   "title": "Nicotine",
    "read": "page",
    "kind": "official",
-   "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c0c667b8-7384-4970-8f27-f108192c3256",
+   "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=634fbc8f-a0ab-4de6-9b01-623b4a4e2375",
    "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   },
   {
    "title": "Quitting Smoking With Complementary Health Approaches: What You Need To Know",
@@ -319,7 +320,8 @@
    "kind": "official",
    "at": "https://www.nccih.nih.gov/health/quitting-smoking",
    "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   },
   {
    "title": "Smoking Cessation: Fast Facts",
@@ -327,60 +329,22 @@
    "kind": "official",
    "at": "https://www.cdc.gov/tobacco/php/data-statistics/smoking-cessation/index.html",
    "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Advice if you’ve tried to stop smoking before",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www2.hse.ie/living-well/quit-smoking/get-help-to-quit/advice-if-youve-tried-before/",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Want to Quit Smoking? FDA-Approved and FDA-Cleared Cessation Products Can Help",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.fda.gov/consumers/consumer-updates/want-quit-smoking-fda-approved-and-fda-cleared-cessation-products-can-help",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Stopping smoking for your mental health",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.nhs.uk/live-well/quit-smoking/stopping-smoking-mental-health-benefits/",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Cigarette Smoking",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www.cdc.gov/tobacco/about/index.html",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Contact the Quit team to stop smoking",
-   "read": "page",
-   "kind": "official",
-   "at": "https://www2.hse.ie/living-well/quit-smoking/contact/",
-   "kept": 0,
-   "thrown": []
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   }
  ],
  "plan": {
   "short": [
-   "F2",
-   "F1"
+   "F1",
+   "F2"
   ],
   "direct": "Yes",
   "but": [
-   "F3"
+   "F4"
   ],
   "how": [
    [
+    "DB",
     "F2",
     "F3",
     "F4"
@@ -394,8 +358,31 @@
  "dropped": [
   {
    "try": 1,
+   "part": "how1",
+   "text": "In non-smokers, repeated nicotine intake leads to tolerance, which involves the brain making more nicotine receptors and becoming less sensitive to them.",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "dautzenberg_2021",
+     "where": "Abstract",
+     "quote": "Analyses of nicotine administration protocols and safety were conducted after reviewing Medline and Science Direct databases performing a search using the words [transdermal nicotine] AND [non-smoker] AND selected diseases.",
+     "sha": "d538d2e1a3c152ac"
+    },
+    {
+     "label": "F2",
+     "ref": "dautzenberg_2021",
+     "where": "Discussion › Summary of the main results › Risk of initiation of nicotine addiction",
+     "quote": "Nicotine tolerance appears quickly with the repetition of nicotine intake and produces a desensitization and a multiplication of the number of nicotinic receptors.",
+     "sha": "1440dc3daae4e734"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: words that are not person-first (“smokers”)"
+  },
+  {
+   "try": 1,
    "part": "how2",
-   "text": "Tolerance develops much faster in former smokers than in people who never smoked when they start using nicotine again.",
+   "text": "Tolerance appears much faster in former smokers than in people who have never smoked when they are exposed to nicotine again.",
    "rests_on": [
     {
      "label": "F3",
@@ -410,8 +397,31 @@
   },
   {
    "try": 2,
+   "part": "how1",
+   "text": "In non-smokers, repeated nicotine intake leads to tolerance, which involves the brain making more nicotine receptors and becoming less sensitive to them.",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "dautzenberg_2021",
+     "where": "Abstract",
+     "quote": "Analyses of nicotine administration protocols and safety were conducted after reviewing Medline and Science Direct databases performing a search using the words [transdermal nicotine] AND [non-smoker] AND selected diseases.",
+     "sha": "d538d2e1a3c152ac"
+    },
+    {
+     "label": "F2",
+     "ref": "dautzenberg_2021",
+     "where": "Discussion › Summary of the main results › Risk of initiation of nicotine addiction",
+     "quote": "Nicotine tolerance appears quickly with the repetition of nicotine intake and produces a desensitization and a multiplication of the number of nicotinic receptors.",
+     "sha": "1440dc3daae4e734"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: words that are not person-first (“smokers”)"
+  },
+  {
+   "try": 2,
    "part": "how2",
-   "text": "When people who smoked before start using nicotine again, tolerance builds much faster than in people who never smoked.",
+   "text": "Tolerance appears much faster in former smokers than in people who have never smoked when they are exposed to nicotine again.",
    "rests_on": [
     {
      "label": "F3",
@@ -422,23 +432,7 @@
     }
    ],
    "by": "a rule",
-   "said": "a rule: a way of taking compared for strength (“smoked before start using nicotine again, tolerance builds much faster”)"
-  },
-  {
-   "try": 2,
-   "part": "how4",
-   "text": "People who use nicotine have the potential to develop a tolerance to its effects on the central nervous system.",
-   "rests_on": [
-    {
-     "label": "F1",
-     "ref": "singh_2023",
-     "where": "Abstract",
-     "quote": "The user has the potential to develop a tolerance to the neurostimulatory and",
-     "sha": "a2bfca08f205eb9f"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it repeats 8 words of the short answer (“develop a tolerance to its effects on the”): each line of How adds something the short answer does not already say"
+   "said": "a rule: words that are not person-first (“smokers”)"
   }
  ],
  "panel_gap": [],
@@ -446,16 +440,14 @@
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.737,
-   "but": 0.9106,
-   "how1": 0.1151,
-   "how3": 0.7826
+   "short": 0.884,
+   "but": 0.8122,
+   "how3": 0.9812
   },
   "scores_quotes_alone": {
-   "short": 0.8223,
-   "but": 0.7924,
-   "how1": 0.5906,
-   "how3": 0.0383
+   "short": 0.9234,
+   "but": 0.0295,
+   "how3": 0.8023
   }
  },
  "tries": [
@@ -465,7 +457,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes. Nicotine tolerance appears quickly with repeated use, causing the body to need more to feel the same effect.",
+     "text": "Yes. People who use nicotine can build up a tolerance to its stimulating effects. This happens quickly when nicotine is taken repeatedly.",
      "rests_on": [
       {
        "label": "F1",
@@ -482,41 +474,11 @@
        "sha": "1440dc3daae4e734"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "Passage does not state that tolerance causes the body to need more to feel the same effect"
+     "ok": true
     },
     {
      "part": "but",
-     "text": "Tolerance builds much faster in people who smoked before than in people who never smoked.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "dautzenberg_2021",
-       "where": "Discussion › Summary of the main results › Risk of initiation of nicotine addiction",
-       "quote": "with new exposure to nicotine, tolerance to nicotine appears much faster in a former smoker than in a never smoker.",
-       "sha": "a30041d646190f62"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Repeated nicotine use causes the brain to become less sensitive and grow more nicotine receptors.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "dautzenberg_2021",
-       "where": "Discussion › Summary of the main results › Risk of initiation of nicotine addiction",
-       "quote": "Nicotine tolerance appears quickly with the repetition of nicotine intake and produces a desensitization and a multiplication of the number of nicotinic receptors.",
-       "sha": "1440dc3daae4e734"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "The risk of building tolerance is greater when nicotine is taken in a form that causes sudden peaks, like cigarette puffs.",
+     "text": "The risk of tolerance is greater when nicotine is taken in a form that causes sudden peaks, such as cigarette puffs.",
      "rests_on": [
       {
        "label": "F4",
@@ -526,11 +488,13 @@
        "sha": "a30041d646190f62"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer"
     },
     {
-     "part": "how4",
-     "text": "People who use nicotine can develop a tolerance to its stimulating effects on the nervous system.",
+     "part": "how3",
+     "text": "People who use nicotine can develop a tolerance to its effects on the central nervous system.",
      "rests_on": [
       {
        "label": "F1",
@@ -550,84 +514,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes. People who use nicotine can develop a tolerance to its effects on the brain, which appears quickly with repeated use.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "singh_2023",
-       "where": "Abstract",
-       "quote": "The user has the potential to develop a tolerance to the neurostimulatory and",
-       "sha": "a2bfca08f205eb9f"
-      },
-      {
-       "label": "F2",
-       "ref": "dautzenberg_2021",
-       "where": "Discussion › Summary of the main results › Risk of initiation of nicotine addiction",
-       "quote": "Nicotine tolerance appears quickly with the repetition of nicotine intake and produces a desensitization and a multiplication of the number of nicotinic receptors.",
-       "sha": "1440dc3daae4e734"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The passages do not mention \"effects on the brain\" (they mention the neurological system and neurostimulatory effects), and the first passage cuts off before completing the thought."
-    },
-    {
-     "part": "but",
-     "text": "Tolerance develops much faster in people who smoked before than in people who never smoked.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "dautzenberg_2021",
-       "where": "Discussion › Summary of the main results › Risk of initiation of nicotine addiction",
-       "quote": "with new exposure to nicotine, tolerance to nicotine appears much faster in a former smoker than in a never smoker.",
-       "sha": "a30041d646190f62"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The sentence leaves out the condition \"with new exposure to nicotine\" and specifies general \"Tolerance\" rather than \"tolerance to nicotine\"."
-    },
-    {
-     "part": "how1",
-     "text": "Repeated nicotine use leads to tolerance, causing the brain to become less sensitive and grow more nicotine receptors.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "dautzenberg_2021",
-       "where": "Discussion › Summary of the main results › Risk of initiation of nicotine addiction",
-       "quote": "Nicotine tolerance appears quickly with the repetition of nicotine intake and produces a desensitization and a multiplication of the number of nicotinic receptors.",
-       "sha": "1440dc3daae4e734"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage states that nicotine tolerance produces desensitization and multiplication of nicotinic receptors, but it does not state that it causes \"the brain to become less sensitive\"."
-    },
-    {
-     "part": "how3",
-     "text": "The risk of building tolerance is greater when nicotine is taken in a form that causes sudden peaks, like cigarette puffs.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "dautzenberg_2021",
-       "where": "Discussion › Summary of the main results › Risk of initiation of nicotine addiction",
-       "quote": "The risk is greater when nicotine is taken in a form which induces sudden peaks of nicotine, as with cigarette puffs.",
-       "sha": "a30041d646190f62"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage states \"The risk is greater\", but it does not specify that it is \"The risk of building tolerance\" (the section is titled \"Risk of initiation of nicotine addiction\")."
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes. Nicotine tolerance appears quickly with repeated intake, causing the body to need more to feel the same stimulating effects.",
+     "text": "Yes. People who use nicotine can build up a tolerance to its stimulating effects. This happens quickly when nicotine is taken repeatedly.",
      "rests_on": [
       {
        "label": "F1",
@@ -648,7 +535,66 @@
     },
     {
      "part": "but",
-     "text": "With new exposure to nicotine, tolerance appears much faster in a former smoker than in a never smoker.",
+     "text": "The risk of building tolerance is greater when nicotine is taken in a form that causes sudden peaks, such as cigarette puffs.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "dautzenberg_2021",
+       "where": "Discussion › Summary of the main results › Risk of initiation of nicotine addiction",
+       "quote": "The risk is greater when nicotine is taken in a form which induces sudden peaks of nicotine, as with cigarette puffs.",
+       "sha": "a30041d646190f62"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: the passage states that 'The risk is greater', which in context refers to the risk of initiation of nicotine addiction, not specifically the 'risk of building tolerance'."
+    },
+    {
+     "part": "how3",
+     "text": "People who use nicotine can develop a tolerance to its effects on the central nervous system.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "singh_2023",
+       "where": "Abstract",
+       "quote": "The user has the potential to develop a tolerance to the neurostimulatory and",
+       "sha": "a2bfca08f205eb9f"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: the passage text refers to stimulating the 'neurological system' and tolerance to 'neurostimulatory' effects; it does not state 'effects on the central nervous system' (that phrase only appears in the title of the paper)."
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. People who use nicotine can develop a tolerance to its stimulating effects. This happens quickly when nicotine is taken repeatedly.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "singh_2023",
+       "where": "Abstract",
+       "quote": "The user has the potential to develop a tolerance to the neurostimulatory and",
+       "sha": "a2bfca08f205eb9f"
+      },
+      {
+       "label": "F2",
+       "ref": "dautzenberg_2021",
+       "where": "Discussion › Summary of the main results › Risk of initiation of nicotine addiction",
+       "quote": "Nicotine tolerance appears quickly with the repetition of nicotine intake and produces a desensitization and a multiplication of the number of nicotinic receptors.",
+       "sha": "1440dc3daae4e734"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "Tolerance appears much faster in a former smoker than in a never smoker upon new exposure to nicotine.",
      "rests_on": [
       {
        "label": "F3",
@@ -664,8 +610,15 @@
     },
     {
      "part": "how1",
-     "text": "Repeated nicotine intake causes a desensitization and a multiplication of the number of nicotinic receptors.",
+     "text": "In non-smokers, repeated nicotine intake causes the brain to make more nicotine receptors and become less sensitive to the drug.",
      "rests_on": [
+      {
+       "label": "DB",
+       "ref": "dautzenberg_2021",
+       "where": "Abstract",
+       "quote": "Analyses of nicotine administration protocols and safety were conducted after reviewing Medline and Science Direct databases performing a search using the words [transdermal nicotine] AND [non-smoker] AND selected diseases.",
+       "sha": "d538d2e1a3c152ac"
+      },
       {
        "label": "F2",
        "ref": "dautzenberg_2021",
@@ -674,27 +627,13 @@
        "sha": "1440dc3daae4e734"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“smokers”)"
     },
     {
      "part": "how2",
-     "text": "The risk is greater when nicotine is taken in a form which induces sudden peaks of nicotine, as with cigarette puffs.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "dautzenberg_2021",
-       "where": "Discussion › Summary of the main results › Risk of initiation of nicotine addiction",
-       "quote": "The risk is greater when nicotine is taken in a form which induces sudden peaks of nicotine, as with cigarette puffs.",
-       "sha": "a30041d646190f62"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it copies 21 words of its source in a row (“the risk is greater when nicotine is taken …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
-    },
-    {
-     "part": "how3",
-     "text": "People who use nicotine have the potential to develop a tolerance to its neurostimulatory effects.",
+     "text": "People who use nicotine can develop a tolerance to its effects on the central nervous system.",
      "rests_on": [
       {
        "label": "F1",
@@ -704,46 +643,26 @@
        "sha": "a2bfca08f205eb9f"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it repeats 10 words of the short answer (“people who use nicotine can develop a tolerance to”): each line of How adds something the short answer does not already say"
     }
    ]
   }
  ],
  "panel": {
-  "gemini:gemini-3.5-flash-lite": {
-   "short": [
-    true,
-    ""
-   ],
-   "but": [
-    true,
-    ""
-   ],
-   "how1": [
-    true,
-    ""
-   ],
-   "how3": [
-    true,
-    ""
-   ]
-  },
   "gemini:gemini-3.6-flash": {
    "short": [
-    false,
-    "The passages do not mention \"effects on the brain\" (they mention the neurological system and neurostimulatory effects), and the first passage cuts off before completing the thought."
+    true,
+    ""
    ],
    "but": [
     false,
-    "The sentence leaves out the condition \"with new exposure to nicotine\" and specifies general \"Tolerance\" rather than \"tolerance to nicotine\"."
-   ],
-   "how1": [
-    false,
-    "The passage states that nicotine tolerance produces desensitization and multiplication of nicotinic receptors, but it does not state that it causes \"the brain to become less sensitive\"."
+    "the passage states that 'The risk is greater', which in context refers to the risk of initiation of nicotine addiction, not specifically the 'risk of building tolerance'."
    ],
    "how3": [
     false,
-    "The passage states \"The risk is greater\", but it does not specify that it is \"The risk of building tolerance\" (the section is titled \"Risk of initiation of nicotine addiction\")."
+    "the passage text refers to stimulating the 'neurological system' and tolerance to 'neurostimulatory' effects; it does not state 'effects on the central nervous system' (that phrase only appears in the title of the paper)."
    ]
   }
  },
