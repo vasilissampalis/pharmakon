@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_g0183",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_g0183",
  "question": "Do people build up a tolerance to ibogaine?",
@@ -15,35 +15,37 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-04",
+  "on": "2026-12-13",
   "models": {
    "reader": "gemini:gemma-4-31b-it",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "gemini:gemini-3.5-flash-lite",
+   "writer": "gemini:gemma-4-26b-a4b-it",
+   "checker": "groq:openai/gpt-oss-120b",
    "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.6-flash",
-   "team": "team L",
-   "reader_2": "groq:openai/gpt-oss-20b",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team K",
+   "reader_2": "gemini:gemini-3.5-flash-lite",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "47336249792",
-  "read_seconds": 35,
+  "run": "49088789807",
+  "read_seconds": 100,
   "from": {
    "papers": 1,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 174
+  "seconds": 240
  },
  "status": "none",
- "why": "no draft passed: broken at try 3: short: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself",
+ "why": "no draft passed: broken at try 2: short: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words",
  "gates": {
+  "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
   "read": "1 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “It can, in animals”: The passages discuss ibogaine’s effects on self-administration and how long beneficial effects lasted; they do not say that people or animals build tolerance. | the But “Only animal studies”: it is about something else than the short answer (Sentence 1 shifts t",
-  "rules": "broken at try 3: short: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
+  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9289) try 3: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9246)",
+  "rules": "broken at try 2: short: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words"
  },
  "sources": [
   {
@@ -100,10 +102,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-04",
+     "verified_on": "2026-12-13",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-04"
+      "checked_on": "2026-12-13"
      }
     },
     "volume": "38",
@@ -118,9 +120,7 @@
    "kind": "review",
    "people": false,
    "near": 0.649,
-   "money": [
-    "BL is a consultant to Negev Labs and ParowBIO. Hadassah BrainLabs Center for Psychedelic Research is supported in part by Negev Labs. All other authors have nothing to disclose."
-   ],
+   "money": [],
    "design": {
     "passage": 1,
     "where": "Abstract",
@@ -129,7 +129,7 @@
    },
    "findings": [
     {
-     "passage": 14,
+     "passage": 15,
      "where": "Diseases of white matter potentially treatable with ibogaine › Opioid use disorder",
      "quote": "Ibogaine also modulates the analgesic effects and tolerance to morphine and reduces symptoms of opioid withdrawal",
      "text": "Ibogaine modulates the analgesic effects and tolerance to morphine.",
@@ -201,6 +201,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-04",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: broken at try 3: short: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -266,98 +274,18 @@
    "at": "10.3390/ph19030397",
    "kept": 0,
    "thrown": [],
-   "fault": "its full text could not be fetched (HTTPError)"
+   "fault": "it was not read: the time this run has for reading was over"
   }
  ],
  "plan": "the planner gave no plan that could be used: the writer chose the items itself",
  "tries": [
-  {
-   "try": 1,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Not known. The sources do not say whether people build up a tolerance to ibogaine.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "calvey_2026",
-       "where": "Abstract",
-       "quote": "Ibogaine has multi-receptor actions, but the neurobiological mechanisms underlying such putative effects are unknown.",
-       "sha": "299426d5d83adb85"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
-    },
-    {
-     "part": "but",
-     "text": "The neurobiological mechanisms behind ibogaine's effects are unknown.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "calvey_2026",
-       "where": "Abstract",
-       "quote": "Ibogaine has multi-receptor actions, but the neurobiological mechanisms underlying such putative effects are unknown.",
-       "sha": "299426d5d83adb85"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Ibogaine modulates the pain-relieving effects and tolerance to morphine.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "calvey_2026",
-       "where": "Diseases of white matter potentially treatable with ibogaine › Opioid use disorder",
-       "quote": "Ibogaine also modulates the analgesic effects and tolerance to morphine and reduces symptoms of opioid withdrawal",
-       "sha": "c5fc68dd6248a16a"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
   {
    "try": 2,
    "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Not known. The sources do not say if people build up a tolerance to ibogaine.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "calvey_2026",
-       "where": "Abstract",
-       "quote": "Ibogaine has multi-receptor actions, but the neurobiological mechanisms underlying such putative effects are unknown.",
-       "sha": "299426d5d83adb85"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
-    },
-    {
-     "part": "but",
-     "text": "The neurobiological mechanisms behind ibogaine's effects are unknown.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "calvey_2026",
-       "where": "Abstract",
-       "quote": "Ibogaine has multi-receptor actions, but the neurobiological mechanisms underlying such putative effects are unknown.",
-       "sha": "299426d5d83adb85"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Ibogaine changes how morphine works and how the body gets used to it.",
+     "text": "Ibogaine can change how much morphine works and how much tolerance [the body's reduced response to a drug] people build up to it.",
      "rests_on": [
       {
        "label": "F1",
@@ -367,33 +295,13 @@
        "sha": "c5fc68dd6248a16a"
       }
      ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Not known. The sources do not say if people build up a tolerance to ibogaine.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "calvey_2026",
-       "where": "Abstract",
-       "quote": "Ibogaine has multi-receptor actions, but the neurobiological mechanisms underlying such putative effects are unknown.",
-       "sha": "299426d5d83adb85"
-      }
-     ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: it says what the sources do not say: only a part of each source was read. Let the But be a finding that says for whom or under what conditions the answer holds, or a limit a source states itself"
+     "said": "a rule: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words"
     },
     {
      "part": "but",
-     "text": "The neurobiological mechanisms behind ibogaine's effects are unknown.",
+     "text": "As of 2026, the biological processes that cause these effects are unknown.",
      "rests_on": [
       {
        "label": "L1",
@@ -407,7 +315,7 @@
     },
     {
      "part": "how1",
-     "text": "Ibogaine changes how morphine works and how the body gets used to it.",
+     "text": "A review of literature found that ibogaine modulates the pain-killing effects and tolerance to morphine.",
      "rests_on": [
       {
        "label": "F1",
