@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_g0152",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_g0152",
  "question": "How does modafinil work in the brain?",
@@ -15,207 +15,164 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-08",
+  "on": "2026-12-13",
   "models": {
    "reader": "gemini:gemini-3.5-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
    "checker": "groq:openai/gpt-oss-120b",
-   "planner": "groq:openai/gpt-oss-120b",
+   "planner": "gemini:gemma-4-31b-it",
    "also1": "gemini:gemini-3.5-flash-lite",
    "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "team": "team K",
+   "reader_2": "gemini:gemini-3.5-flash-lite",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "writer_2": "groq:qwen/qwen3.8-27b",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemma-4-31b-it",
+   "writer_first": "gemini:gemma-4-26b-a4b-it"
   },
-  "run": "47963379963",
-  "read_by": {
-   "gpt-oss-20b": 1,
-   "gemini-3.5-flash-lite": 1
-  },
-  "read_seconds": 22,
+  "run": "49072882546",
+  "read_seconds": 100,
   "from": {
-   "papers": 2,
+   "papers": 1,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 148
+  "seconds": 360
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 2: a second reader did not accept short (our own checker does not find it in the words it rests on (0.04): say only what those words say, in their own measure); but (it is about something else than the short answer (All five sentences are directly supported by the supplied passages without adding unsupported claims or stronger causal language. Sentence 1 accurately reflects dopamine reuptake inhibition and the reported increases in norepinephrine and g)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Modafinil blocks the dopamine transporter, increasing dopamine levels, and increases norepinephrine and glutamate levels in the brain.”: The passages report norepinephrine and glutamate increases in specific brain regions, and say the glutamate increase may be secondary to elevated",
-  "rules": "broken at try 3: short: a word a 14-year-old would not know (“reuptake”): say it in everyday words, or explain it in brackets right after it; how1: a word a 14-year-old would not know (“reuptake”): say it in everyday words, or explain it in brackets right after it; how3: it repeats 8 words of the short answer (“raises norepinephrine in the prefrontal cortex and hypothalamus”): each line of How adds something the short answer does not already say; but: it says “caused”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.04, but 0.05, how1 0.42, how2 0.97, how3 0.96",
-  "check": "not accepted at try 2: a second reader did not accept short (our own checker does not find it in the words it rests on (0.04): say only what those words say, in their own measure); but (it is about something else than the short answer (All five sentences are directly supported by the supplied passages without adding unsupported claims or stronger causal language. Sentence 1 accurately reflects dopamine reuptake inhibition and the reported increases in norepinephrine and g)). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
+  "time": "2 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
+  "read": "3 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "rules": "2 How-do-we-know line(s) left out for a rule (how1: a word a 14-year-old would not know (“catecholamine”): say it in everyday words, or explain it in brackets right after it; how3: a word a 14-year-old would not know (“reuptake”): say it in everyday words, or explain it in brackets right after it)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.23, but 0.38, how2 0.50",
+  "check": "short: NOT accepted: The sentence claims that modafinil \"stops dopamine from being cleared,\" which is a stronger assertion than the passages, which only report DAT inhibition leading to increased dopamine levels.; but: NOT accepted: it is about something else than the short answer (Sentence 1 attempts to answer how modafinil works but overstates the mechanism; sentence 2 correctly reflects the passage’s uncertainty about NET involvement; sentence 3 accurately reflects the passage’s report of increased dopamine after D); how2: accepted",
+  "writer": "try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 10005) gemma-4-26b-a4b-it gave no answer in the form asked for: qwen3.8-27b wrote from there."
  },
  "sources": [
   {
    "read": "full",
    "ref": {
-    "id": "hashemian_2020",
+    "id": "hersey_2021",
     "type": "article-journal",
-    "title": "A review on modafinil: The characteristics, function, and use in critical care",
+    "title": "Psychostimulant use disorder, an unmet therapeutic goal: Can modafinil narrow the gap?",
     "author": [
      {
-      "family": "Hashemian",
-      "given": "Seyed MohammadReza"
+      "family": "Hersey",
+      "given": "Melinda"
      },
      {
-      "family": "Farhadi",
-      "given": "Tayebeh"
+      "family": "Bacon",
+      "given": "Amanda K."
+     },
+     {
+      "family": "Bailey",
+      "given": "Lydia G."
+     },
+     {
+      "family": "Coggiano",
+      "given": "Mark A."
+     },
+     {
+      "family": "Newman",
+      "given": "Amy H."
+     },
+     {
+      "family": "Leggio",
+      "given": "Lorenzo"
+     },
+     {
+      "family": "Tanda",
+      "given": "Gianluigi"
      }
     ],
-    "container-title": "Journal of Drug Assessment",
+    "container-title": "Frontiers in Neuroscience",
     "issued": {
      "date-parts": [
       [
-       2020
+       2021
       ]
      ]
     },
-    "DOI": "10.1080/21556660.2020.1745209",
+    "DOI": "10.3389/fnins.2021.656475",
     "verification": {
      "status": "metadata-verified",
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-08",
+     "verified_on": "2026-12-13",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-08"
+      "checked_on": "2026-12-13"
      }
     },
-    "volume": "9",
-    "issue": "1",
-    "page": "82-86",
-    "PMCID": "PMC7170336"
+    "volume": "15",
+    "number": "656475",
+    "PMCID": "PMC8187604"
    },
-   "doi": "10.1080/21556660.2020.1745209",
-   "pmcid": "PMC7170336",
-   "title": "A review on modafinil: the characteristics, function, and use in critical care",
-   "year": 2020,
-   "journal": "Journal of drug assessment",
+   "doi": "10.3389/fnins.2021.656475",
+   "pmcid": "PMC8187604",
+   "title": "Psychostimulant Use Disorder, an Unmet Therapeutic Goal: Can Modafinil Narrow the Gap?",
+   "year": 2021,
+   "journal": "Frontiers in neuroscience",
    "kind": "review",
-   "people": false,
-   "near": 0.873,
-   "money": [],
-   "design": null,
+   "people": true,
+   "near": 0.735,
+   "money": [
+    "The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest. The reviewer TK declared a past co-authorship with one of the authors, AN, to the handling editor."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "In this review, we highlight clinical and preclinical research on MOD and its R-enantiomer, R-MOD, as potential medications for PSUD.",
+    "text": "A review of clinical and preclinical research on modafinil and its R-enantiomer"
+   },
    "findings": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "In vitro studies have demonstrated that binding of modafinil to the dopamine reuptake pump can prevent the reuptake of dopamine, resulting in a boost in extracellular dopamine.",
-     "text": "Modafinil binds to the dopamine reuptake pump, preventing dopamine reuptake and increasing extracellular dopamine.",
+     "passage": 9,
+     "where": "Modafinil Pharmacology Related to PSUD",
+     "quote": "Thus, the main mechanism of action for MOD appears predominantly driven by actions at neural membrane DATs to stimulate catecholamine neurotransmission.",
+     "text": "The main mechanism of action for modafinil appears predominantly driven by actions at neural membrane dopamine transporters to stimulate catecholamine neurotransmission.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 29,
-     "where": "Modafinil tolerance",
-     "quote": "In addition to dopamine, as one of the main chemicals influencing modafinil tolerance, modafinil can change norepinephrine levels in the brain, but not by adequate to induce addiction or euphoria.",
-     "text": "Modafinil also alters norepinephrine levels in the brain, but not enough to cause addiction or euphoria.",
+     "passage": 9,
+     "where": "Modafinil Pharmacology Related to PSUD",
+     "quote": "Further, as a result of the DAT inhibition induced by administration of MOD or R-MOD, increased brain DA levels can be observed in several dopaminergic nerve terminal regions",
+     "text": "Increased brain dopamine levels can be observed in several dopaminergic nerve terminal regions as a result of dopamine transporter inhibition induced by administration of modafinil or R-modafinil.",
      "id": "F2",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "A"
-  },
-  {
-   "read": "full",
-   "ref": {
-    "id": "wisor_2013",
-    "type": "article-journal",
-    "title": "Modafinil as a catecholaminergic agent: Empirical evidence and unanswered questions",
-    "author": [
-     {
-      "family": "Wisor",
-      "given": "Jonathan"
-     }
-    ],
-    "container-title": "Frontiers in Neurology",
-    "issued": {
-     "date-parts": [
-      [
-       2013
-      ]
-     ]
-    },
-    "DOI": "10.3389/fneur.2013.00139",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-08",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-12-08"
-     }
-    },
-    "volume": "4",
-    "PMCID": "PMC3791559"
-   },
-   "doi": "10.3389/fneur.2013.00139",
-   "pmcid": "PMC3791559",
-   "title": "Modafinil as a catecholaminergic agent: empirical evidence and unanswered questions",
-   "year": 2013,
-   "journal": "Frontiers in neurology",
-   "kind": "review",
-   "people": false,
-   "near": 0.797,
-   "money": [
-    "The author declares that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.",
-    "Assistance with the initial literature search for this article was provided by Nancy Holland, Ph.D., of Synchrony Medical Communications, West Chester, PA, USA under the direction of the author. Funding for this support was provided by Teva Pharmaceuticals, North Wales, PA, USA."
-   ],
-   "design": null,
-   "findings": [
-    {
-     "passage": 12,
-     "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
-     "quote": "Additionally, modafinil elevates NE concentrations in both the prefrontal cortex and the hypothalamus.",
-     "text": "Modafinil elevates norepinephrine concentrations in both the prefrontal cortex and the hypothalamus.",
-     "id": "F3",
-     "second_hand": ""
-    },
-    {
-     "passage": 13,
-     "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
-     "quote": "Modafinil precipitates a decrease in concentrations of gamma-aminobutyric acid (GABA) in microdialyzates from various brain areas.",
-     "text": "Modafinil precipitates a decrease in concentrations of gamma-aminobutyric acid in microdialyzates from various brain areas.",
-     "id": "F4",
      "second_hand": ""
     },
     {
      "passage": 14,
-     "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
-     "quote": "Modafinil promotes an increase in extracellular glutamate concentrations in the striatum and the hippocampus.",
-     "text": "Modafinil promotes an increase in extracellular glutamate concentrations in the striatum and the hippocampus.",
-     "id": "F5",
+     "where": "Modafinil Pharmacology Related to PSUD › Modafinil Interactions With Sleep and Wakefulness Activities",
+     "quote": "The mechanism is suspected to be linked to the inhibition of monoamine transport by plasma membrane transporters like DAT.",
+     "text": "The molecular mechanism by which modafinil imposes wakefulness is suspected to be linked to the inhibition of monoamine transport by plasma membrane transporters like the dopamine transporter.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 15,
-     "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
-     "quote": "Still, though it is one thing to argue that these responses are secondary to elevated dopaminergic tone, it is another to ascertain that they are. To do so, one would have to show that each of these hypothesized secondary responses is abolished in DAT-deficient animals and in wild-type animals treated with a panel of DA-receptor antagonists.",
-     "text": "It still needs to be ascertained whether adrenergic, GABAergic, and glutamatergic responses are secondary to elevated dopaminergic tone by showing that each response is abolished in DAT-deficient animals and in wild-type animals treated with a panel of dopamine-receptor antagonists.",
+     "passage": 14,
+     "where": "Modafinil Pharmacology Related to PSUD › Modafinil Interactions With Sleep and Wakefulness Activities",
+     "quote": "While it is still unclear if NET blockade is the mechanism of action related to MOD stim",
+     "text": "It is still unclear if norepinephrine transporter blockade is the mechanism of action related to modafinil stimulation.",
      "id": "L1",
-     "second_hand": ""
+     "second_hand": "While it is still unclear if NET blockade is the mechanism of action related to MOD stimulation of brain NE levels, some studies have suggested that NET inhibition is less efficaci"
     }
    ],
-   "tag": "B"
+   "tag": "A"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "exact contribution of each neurotransmitter to wakefulness",
+ "missing": "",
  "wanted": [
   {
    "doi": "10.1021/acschemneuro.7b00374",
@@ -258,14 +215,6 @@
    "complete": false
   },
   {
-   "on": "2026-11-27",
-   "lane": 19,
-   "status": "none",
-   "why": "no draft passed: the form was wrong: no JSON",
-   "short": "",
-   "complete": false
-  },
-  {
    "on": "2026-11-28",
    "lane": 19,
    "status": "none",
@@ -288,6 +237,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-08",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 2: a second reader did not accept short (our own checker does not find it in the words it rests on (0.04): say only what those words say, in their own measure); but (it is about something else than the short answer (All five sentences are directly supported by the supplied passages without adding unsupported claims or stronger causal language. Sentence 1 accurately reflects dopamine reuptake inhibition and the reported increases in norepinephrine and g)). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -296,39 +253,30 @@
    "read": "full",
    "kind": "review",
    "at": "10.1080/21556660.2020.1745209",
-   "kept": 2,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "Review paper on modafinil in critical care",
-     "quote": "In critically ill patients, sleep is generally interrupted. ... The exact mechanism of action of modafinil is unclear.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "limit",
-     "text": "The precise mechanism by which modafinil increases extracellular dopamine remains unclear.",
-     "quote": "The exact mechanism of action of modafinil is unclear.",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "Long‑term use of modafinil may lead to tolerance and potential abuse due to dopamine transporter blockade, as shown in animal and human studies.",
-     "quote": "First, it has been reported that modafinil blocks dopamine transporter in animals and human brain resulted in inhibition of dopamine reuptake. Inhibition of dopamine reuptake increases the extracellul",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   },
   {
    "title": "Modafinil as a catecholaminergic agent: empirical evidence and unanswered questions",
    "read": "full",
    "kind": "review",
    "at": "10.3389/fneur.2013.00139",
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
+  },
+  {
+   "title": "Psychostimulant Use Disorder, an Unmet Therapeutic Goal: Can Modafinil Narrow the Gap?",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3389/fnins.2021.656475",
    "kept": 3,
    "thrown": [
     {
-     "kind": "text",
-     "text": "review of empirical evidence regarding modafinil as a catecholaminergic agent",
-     "quote": "Modafinil as a catecholaminergic agent: empirical evidence and unanswered questions (2013), Frontiers in neurology.",
+     "kind": "finding",
+     "text": "The pharmacological wake-promoting effects of modafinil administration were abolished in dopamine transporter knockout mice.",
+     "quote": "Thus, the pharmacological wake-promoting effects of modafinil administration were abolished in those mutant mice.",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
@@ -337,9 +285,8 @@
  "plan": {
   "short": [
    "F1",
-   "F3",
-   "F4",
-   "F5"
+   "F2",
+   "F3"
   ],
   "direct": "",
   "but": [
@@ -347,232 +294,175 @@
   ],
   "how": [
    [
+    "DA",
     "F1",
-    "F2"
-   ],
-   [
-    "F3",
-    "F4",
-    "F5"
+    "F2",
+    "F3"
    ]
   ],
-  "unanswered": "exact contribution of each neurotransmitter to wakefulness"
+  "unanswered": ""
+ },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how1",
+   "text": "A review of clinical and preclinical research on modafinil and its R-enantiomer [a version of the molecule] looked at its potential as a medication.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "hersey_2021",
+     "where": "Abstract",
+     "quote": "In this review, we highlight clinical and preclinical research on MOD and its R-enantiomer, R-MOD, as potential medications for PSUD.",
+     "sha": "ae00b053e93233cd"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it says what a source did or looked at, not what it found: state the result itself, with who was studied and how it was measured where the items say it; it rests only on what kind of source that is (DA): a line of How, like the short answer, gives what a source FOUND, so it rests on a findin"
+  },
+  {
+   "try": 1,
+   "part": "how2",
+   "text": "The main way modafinil works appears to be by acting on dopamine transporters in the brain to stimulate the release of catecholamines [a group of brain chemicals].",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "hersey_2021",
+     "where": "Modafinil Pharmacology Related to PSUD",
+     "quote": "Thus, the main mechanism of action for MOD appears predominantly driven by actions at neural membrane DATs to stimulate catecholamine neurotransmission.",
+     "sha": "20fdbb8e4792885f"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: a word a 14-year-old would not know (“catecholamines”): say it in everyday words, or explain it in brackets right after it"
+  },
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "In clinical and preclinical research, modafinil's main action appears driven by blocking dopamine transporters to boost catecholamine signaling.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "hersey_2021",
+     "where": "Abstract",
+     "quote": "In this review, we highlight clinical and preclinical research on MOD and its R-enantiomer, R-MOD, as potential medications for PSUD.",
+     "sha": "ae00b053e93233cd"
+    },
+    {
+     "label": "F1",
+     "ref": "hersey_2021",
+     "where": "Modafinil Pharmacology Related to PSUD",
+     "quote": "Thus, the main mechanism of action for MOD appears predominantly driven by actions at neural membrane DATs to stimulate catecholamine neurotransmission.",
+     "sha": "20fdbb8e4792885f"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: a word a 14-year-old would not know (“catecholamine”): say it in everyday words, or explain it in brackets right after it"
+  },
+  {
+   "try": 3,
+   "part": "how3",
+   "text": "The link to wakefulness is suspected to come from stopping the reuptake of monoamines by plasma membrane transporters like the dopamine transporter.",
+   "rests_on": [
+    {
+     "label": "F3",
+     "ref": "hersey_2021",
+     "where": "Modafinil Pharmacology Related to PSUD › Modafinil Interactions With Sleep and Wakefulness Activities",
+     "quote": "The mechanism is suspected to be linked to the inhibition of monoamine transport by plasma membrane transporters like DAT.",
+     "sha": "bb2cfcd477bc3fab"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: a word a 14-year-old would not know (“reuptake”): say it in everyday words, or explain it in brackets right after it"
+  }
+ ],
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.2283,
+   "but": 0.3754,
+   "how2": 0.5022
+  },
+  "scores_quotes_alone": {
+   "short": 0.0718,
+   "but": 0.4588,
+   "how2": 0.0828
+  }
  },
  "tries": [
   {
    "try": 1,
-   "why": "a rule was broken: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Modafinil blocks the dopamine reuptake pump, raising dopamine. It also raises norepinephrine in the prefrontal cortex and hypothalamus, and glutamate in the striatum and hippocampus.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "hashemian_2020",
-       "where": "Abstract",
-       "quote": "In vitro studies have demonstrated that binding of modafinil to the dopamine reuptake pump can prevent the reuptake of dopamine, resulting in a boost in extracellular dopamine.",
-       "sha": "0ae9b24bf7156379"
-      },
-      {
-       "label": "F3",
-       "ref": "wisor_2013",
-       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
-       "quote": "Additionally, modafinil elevates NE concentrations in both the prefrontal cortex and the hypothalamus.",
-       "sha": "b5449f55c9fbe9ea"
-      },
-      {
-       "label": "F5",
-       "ref": "wisor_2013",
-       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
-       "quote": "Modafinil promotes an increase in extracellular glutamate concentrations in the striatum and the hippocampus.",
-       "sha": "dbe791bb6440ebff"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: a word a 14-year-old would not know (“reuptake”): say it in everyday words, or explain it in brackets right after it"
-    },
-    {
-     "part": "but",
-     "text": "It is not yet known if the norepinephrine and glutamate changes are caused by the dopamine increase, as this has not been tested in animals without dopamine transporters.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "wisor_2013",
-       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
-       "quote": "Still, though it is one thing to argue that these responses are secondary to elevated dopaminergic tone, it is another to ascertain that they are. To do so, one would have to show that each of these hypothesized secondary responses is abolished in DAT-deficient animals and in wild-type animals treated with a panel of DA-receptor antagonists.",
-       "sha": "589c85c250d1322a"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says “caused”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
-    },
-    {
-     "part": "how1",
-     "text": "In lab studies, modafinil binds to the dopamine reuptake pump, stopping dopamine from being recycled and increasing dopamine outside brain cells.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "hashemian_2020",
-       "where": "Abstract",
-       "quote": "In vitro studies have demonstrated that binding of modafinil to the dopamine reuptake pump can prevent the reuptake of dopamine, resulting in a boost in extracellular dopamine.",
-       "sha": "0ae9b24bf7156379"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: a word a 14-year-old would not know (“reuptake”): say it in everyday words, or explain it in brackets right after it"
-    },
-    {
-     "part": "how2",
-     "text": "Modafinil also changes norepinephrine levels in the brain, but not enough to cause addiction or euphoria.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "hashemian_2020",
-       "where": "Modafinil tolerance",
-       "quote": "In addition to dopamine, as one of the main chemicals influencing modafinil tolerance, modafinil can change norepinephrine levels in the brain, but not by adequate to induce addiction or euphoria.",
-       "sha": "5fa7d0983cdd9a25"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "Modafinil raises norepinephrine in the prefrontal cortex and hypothalamus, lowers GABA in various brain areas, and raises glutamate in the striatum and hippocampus.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "wisor_2013",
-       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
-       "quote": "Additionally, modafinil elevates NE concentrations in both the prefrontal cortex and the hypothalamus.",
-       "sha": "b5449f55c9fbe9ea"
-      },
-      {
-       "label": "F4",
-       "ref": "wisor_2013",
-       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
-       "quote": "Modafinil precipitates a decrease in concentrations of gamma-aminobutyric acid (GABA) in microdialyzates from various brain areas.",
-       "sha": "c524fd5ecf1ed671"
-      },
-      {
-       "label": "F5",
-       "ref": "wisor_2013",
-       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
-       "quote": "Modafinil promotes an increase in extracellular glutamate concentrations in the striatum and the hippocampus.",
-       "sha": "dbe791bb6440ebff"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it repeats 8 words of the short answer (“raises norepinephrine in the prefrontal cortex and hypothalamus”): each line of How adds something the short answer does not already say"
-    }
-   ]
-  },
-  {
-   "try": 2,
    "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Modafinil stops dopamine from being cleared, raising its level. It also raises norepinephrine in the prefrontal cortex and hypothalamus, and glutamate in the striatum and hippocampus.",
+     "text": "Modafinil appears to work by blocking dopamine transporters [proteins that move dopamine] in the brain. This action increases dopamine levels in several areas of the brain.",
      "rests_on": [
       {
        "label": "F1",
-       "ref": "hashemian_2020",
-       "where": "Abstract",
-       "quote": "In vitro studies have demonstrated that binding of modafinil to the dopamine reuptake pump can prevent the reuptake of dopamine, resulting in a boost in extracellular dopamine.",
-       "sha": "0ae9b24bf7156379"
+       "ref": "hersey_2021",
+       "where": "Modafinil Pharmacology Related to PSUD",
+       "quote": "Thus, the main mechanism of action for MOD appears predominantly driven by actions at neural membrane DATs to stimulate catecholamine neurotransmission.",
+       "sha": "20fdbb8e4792885f"
+      },
+      {
+       "label": "F2",
+       "ref": "hersey_2021",
+       "where": "Modafinil Pharmacology Related to PSUD",
+       "quote": "Further, as a result of the DAT inhibition induced by administration of MOD or R-MOD, increased brain DA levels can be observed in several dopaminergic nerve terminal regions",
+       "sha": "20fdbb8e4792885f"
       },
       {
        "label": "F3",
-       "ref": "wisor_2013",
-       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
-       "quote": "Additionally, modafinil elevates NE concentrations in both the prefrontal cortex and the hypothalamus.",
-       "sha": "b5449f55c9fbe9ea"
-      },
-      {
-       "label": "F4",
-       "ref": "wisor_2013",
-       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
-       "quote": "Modafinil precipitates a decrease in concentrations of gamma-aminobutyric acid (GABA) in microdialyzates from various brain areas.",
-       "sha": "c524fd5ecf1ed671"
-      },
-      {
-       "label": "F5",
-       "ref": "wisor_2013",
-       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
-       "quote": "Modafinil promotes an increase in extracellular glutamate concentrations in the striatum and the hippocampus.",
-       "sha": "dbe791bb6440ebff"
+       "ref": "hersey_2021",
+       "where": "Modafinil Pharmacology Related to PSUD › Modafinil Interactions With Sleep and Wakefulness Activities",
+       "quote": "The mechanism is suspected to be linked to the inhibition of monoamine transport by plasma membrane transporters like DAT.",
+       "sha": "bb2cfcd477bc3fab"
       }
      ],
-     "ok": false,
-     "by": "our own checker",
-     "said": "our own checker does not find it in the words it rests on (0.04): say only what those words say, in their own measure"
+     "ok": true
     },
     {
      "part": "but",
-     "text": "It is not yet known if the norepinephrine and glutamate changes happen because of the dopamine rise.",
+     "text": "Earlier work found it is still unclear if blocking norepinephrine transporters [proteins that move norepinephrine] is the way modafinil stimulates brain norepinephrine levels.",
      "rests_on": [
       {
        "label": "L1",
-       "ref": "wisor_2013",
-       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
-       "quote": "Still, though it is one thing to argue that these responses are secondary to elevated dopaminergic tone, it is another to ascertain that they are. To do so, one would have to show that each of these hypothesized secondary responses is abolished in DAT-deficient animals and in wild-type animals treated with a panel of DA-receptor antagonists.",
-       "sha": "589c85c250d1322a"
+       "ref": "hersey_2021",
+       "where": "Modafinil Pharmacology Related to PSUD › Modafinil Interactions With Sleep and Wakefulness Activities",
+       "quote": "While it is still unclear if NET blockade is the mechanism of action related to MOD stim",
+       "sha": "bb2cfcd477bc3fab"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "it is about something else than the short answer (All five sentences are directly supported by the supplied passages without adding unsupported claims or stronger causal language. Sentence 1 accurately reflects dopamine reuptake inhibition and the reported increases in norepinephrine and g)"
-    },
-    {
-     "part": "how1",
-     "text": "In lab tests, modafinil binds to the pump that clears dopamine, keeping more of it in the brain.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "hashemian_2020",
-       "where": "Abstract",
-       "quote": "In vitro studies have demonstrated that binding of modafinil to the dopamine reuptake pump can prevent the reuptake of dopamine, resulting in a boost in extracellular dopamine.",
-       "sha": "0ae9b24bf7156379"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "Modafinil also changes norepinephrine levels, but not enough to cause addiction or euphoria.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "hashemian_2020",
-       "where": "Modafinil tolerance",
-       "quote": "In addition to dopamine, as one of the main chemicals influencing modafinil tolerance, modafinil can change norepinephrine levels in the brain, but not by adequate to induce addiction or euphoria.",
-       "sha": "5fa7d0983cdd9a25"
-      }
-     ],
-     "ok": true
+     "said": "The sentence adds the phrase 'Earlier work found' which is not stated in the passages; the passages only express current uncertainty, not an attribution to earlier work."
     },
     {
      "part": "how3",
-     "text": "Modafinil lowers gamma-aminobutyric acid in various brain areas and raises glutamate in the striatum and hippocampus.",
+     "text": "Increased brain dopamine levels can be seen in several nerve terminal regions when modafinil or R-modafinil is used to block dopamine transporters.",
      "rests_on": [
       {
-       "label": "F4",
-       "ref": "wisor_2013",
-       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
-       "quote": "Modafinil precipitates a decrease in concentrations of gamma-aminobutyric acid (GABA) in microdialyzates from various brain areas.",
-       "sha": "c524fd5ecf1ed671"
-      },
+       "label": "F2",
+       "ref": "hersey_2021",
+       "where": "Modafinil Pharmacology Related to PSUD",
+       "quote": "Further, as a result of the DAT inhibition induced by administration of MOD or R-MOD, increased brain DA levels can be observed in several dopaminergic nerve terminal regions",
+       "sha": "20fdbb8e4792885f"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "The way modafinil causes wakefulness is suspected to be linked to blocking the transport of monoamines [brain chemicals] by transporters in the cell membrane.",
+     "rests_on": [
       {
-       "label": "F5",
-       "ref": "wisor_2013",
-       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
-       "quote": "Modafinil promotes an increase in extracellular glutamate concentrations in the striatum and the hippocampus.",
-       "sha": "dbe791bb6440ebff"
+       "label": "F3",
+       "ref": "hersey_2021",
+       "where": "Modafinil Pharmacology Related to PSUD › Modafinil Interactions With Sleep and Wakefulness Activities",
+       "quote": "The mechanism is suspected to be linked to the inhibition of monoamine transport by plasma membrane transporters like DAT.",
+       "sha": "bb2cfcd477bc3fab"
       }
      ],
      "ok": true
@@ -581,136 +471,71 @@
   },
   {
    "try": 3,
-   "why": "a rule was broken: written again",
+   "why": "the last draft: no answer",
    "parts": [
     {
      "part": "short",
-     "text": "Modafinil blocks the dopamine reuptake pump, raising dopamine. It also raises norepinephrine in the prefrontal cortex and hypothalamus, and glutamate in the striatum and hippocampus.",
+     "text": "Modafinil appears to work by blocking dopamine transporters on brain cells. This stops dopamine from being cleared, so more of it stays in the brain to send signals.",
      "rests_on": [
       {
        "label": "F1",
-       "ref": "hashemian_2020",
-       "where": "Abstract",
-       "quote": "In vitro studies have demonstrated that binding of modafinil to the dopamine reuptake pump can prevent the reuptake of dopamine, resulting in a boost in extracellular dopamine.",
-       "sha": "0ae9b24bf7156379"
+       "ref": "hersey_2021",
+       "where": "Modafinil Pharmacology Related to PSUD",
+       "quote": "Thus, the main mechanism of action for MOD appears predominantly driven by actions at neural membrane DATs to stimulate catecholamine neurotransmission.",
+       "sha": "20fdbb8e4792885f"
+      },
+      {
+       "label": "F2",
+       "ref": "hersey_2021",
+       "where": "Modafinil Pharmacology Related to PSUD",
+       "quote": "Further, as a result of the DAT inhibition induced by administration of MOD or R-MOD, increased brain DA levels can be observed in several dopaminergic nerve terminal regions",
+       "sha": "20fdbb8e4792885f"
       },
       {
        "label": "F3",
-       "ref": "wisor_2013",
-       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
-       "quote": "Additionally, modafinil elevates NE concentrations in both the prefrontal cortex and the hypothalamus.",
-       "sha": "b5449f55c9fbe9ea"
-      },
-      {
-       "label": "F5",
-       "ref": "wisor_2013",
-       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
-       "quote": "Modafinil promotes an increase in extracellular glutamate concentrations in the striatum and the hippocampus.",
-       "sha": "dbe791bb6440ebff"
+       "ref": "hersey_2021",
+       "where": "Modafinil Pharmacology Related to PSUD › Modafinil Interactions With Sleep and Wakefulness Activities",
+       "quote": "The mechanism is suspected to be linked to the inhibition of monoamine transport by plasma membrane transporters like DAT.",
+       "sha": "bb2cfcd477bc3fab"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: a word a 14-year-old would not know (“reuptake”): say it in everyday words, or explain it in brackets right after it"
+     "by": "the second reader",
+     "said": "The sentence claims that modafinil \"stops dopamine from being cleared,\" which is a stronger assertion than the passages, which only report DAT inhibition leading to increased dopamine levels."
     },
     {
      "part": "but",
-     "text": "It is not yet known if the norepinephrine and glutamate changes are caused by the dopamine increase.",
+     "text": "It is still unclear if blocking norepinephrine transporters is the mechanism behind modafinil's stimulant effects.",
      "rests_on": [
       {
        "label": "L1",
-       "ref": "wisor_2013",
-       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
-       "quote": "Still, though it is one thing to argue that these responses are secondary to elevated dopaminergic tone, it is another to ascertain that they are. To do so, one would have to show that each of these hypothesized secondary responses is abolished in DAT-deficient animals and in wild-type animals treated with a panel of DA-receptor antagonists.",
-       "sha": "589c85c250d1322a"
+       "ref": "hersey_2021",
+       "where": "Modafinil Pharmacology Related to PSUD › Modafinil Interactions With Sleep and Wakefulness Activities",
+       "quote": "While it is still unclear if NET blockade is the mechanism of action related to MOD stim",
+       "sha": "bb2cfcd477bc3fab"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: it says “caused”, and the words it rests on carry no such word: say what the source says, in its own measure, or leave the word out"
-    },
-    {
-     "part": "how1",
-     "text": "In lab studies, modafinil binds to the dopamine reuptake pump, preventing reuptake and increasing dopamine outside cells.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "hashemian_2020",
-       "where": "Abstract",
-       "quote": "In vitro studies have demonstrated that binding of modafinil to the dopamine reuptake pump can prevent the reuptake of dopamine, resulting in a boost in extracellular dopamine.",
-       "sha": "0ae9b24bf7156379"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: a word a 14-year-old would not know (“reuptake”): say it in everyday words, or explain it in brackets right after it"
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (Sentence 1 attempts to answer how modafinil works but overstates the mechanism; sentence 2 correctly reflects the passage’s uncertainty about NET involvement; sentence 3 accurately reflects the passage’s report of increased dopamine after D)"
     },
     {
      "part": "how2",
-     "text": "Modafinil changes norepinephrine levels in the brain, but not enough to cause addiction or euphoria.",
+     "text": "Blocking these transporters leads to higher dopamine levels in several brain regions where dopamine nerve endings are found.",
      "rests_on": [
       {
        "label": "F2",
-       "ref": "hashemian_2020",
-       "where": "Modafinil tolerance",
-       "quote": "In addition to dopamine, as one of the main chemicals influencing modafinil tolerance, modafinil can change norepinephrine levels in the brain, but not by adequate to induce addiction or euphoria.",
-       "sha": "5fa7d0983cdd9a25"
+       "ref": "hersey_2021",
+       "where": "Modafinil Pharmacology Related to PSUD",
+       "quote": "Further, as a result of the DAT inhibition induced by administration of MOD or R-MOD, increased brain DA levels can be observed in several dopaminergic nerve terminal regions",
+       "sha": "20fdbb8e4792885f"
       }
      ],
      "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "Modafinil raises norepinephrine in the prefrontal cortex and hypothalamus, lowers GABA in various brain areas, and raises glutamate in the striatum and hippocampus.",
-     "rests_on": [
-      {
-       "label": "F3",
-       "ref": "wisor_2013",
-       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
-       "quote": "Additionally, modafinil elevates NE concentrations in both the prefrontal cortex and the hypothalamus.",
-       "sha": "b5449f55c9fbe9ea"
-      },
-      {
-       "label": "F4",
-       "ref": "wisor_2013",
-       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
-       "quote": "Modafinil precipitates a decrease in concentrations of gamma-aminobutyric acid (GABA) in microdialyzates from various brain areas.",
-       "sha": "c524fd5ecf1ed671"
-      },
-      {
-       "label": "F5",
-       "ref": "wisor_2013",
-       "where": "Putative Non-Dopaminergic Effects of Modafinil In vivo may be Secondary to DAT Binding",
-       "quote": "Modafinil promotes an increase in extracellular glutamate concentrations in the striatum and the hippocampus.",
-       "sha": "dbe791bb6440ebff"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: it repeats 8 words of the short answer (“raises norepinephrine in the prefrontal cortex and hypothalamus”): each line of How adds something the short answer does not already say"
     }
    ]
   }
  ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.0408,
-   "but": 0.0546,
-   "how1": 0.4164,
-   "how2": 0.975,
-   "how3": 0.9551
-  },
-  "scores_quotes_alone": {
-   "short": 0.3763,
-   "but": 0.054,
-   "how1": 0.2319,
-   "how2": 0.8859,
-   "how3": 0.714
-  }
- },
  "place": {
   "home": "new:Modafinil and armodafinil",
   "also": [],
