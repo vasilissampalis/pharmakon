@@ -15,37 +15,39 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-12",
+  "on": "2026-12-13",
   "models": {
-   "reader": "groq:openai/gpt-oss-20b",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "gemini:gemini-3.5-flash-lite",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.1-flash-lite",
-   "team": "team Z",
-   "reader_2": "gemini:gemini-3.1-flash-lite",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "also1_else": "gemini:gemma-4-31b-it",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "@cf/openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "48973590363",
-  "read_seconds": 100,
+  "run": "49043817488",
+  "read_by": {
+   "gemini-3.5-flash-lite": 1,
+   "llama-4-scout-17b-16e-instruct": 1
+  },
+  "read_seconds": 19,
   "from": {
-   "papers": 1,
+   "papers": 2,
    "summaries": 0,
    "official": 0
   },
-  "neurons": 0.0,
-  "seconds": 245
+  "neurons": 879.8,
+  "seconds": 116
  },
  "status": "none",
- "why": "no draft passed: the form was wrong: no JSON",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept but (passage does not state 'mostly in the UK' nor that use with other drugs was 'often'). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-20b read from there",
-  "time": "3 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "3 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8348) try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8429)"
+  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.96, but 0.57, how1 0.66, how2 0.97, how3 0.54",
+  "check": "not accepted at try 2: a second reader did not accept but (passage does not state 'mostly in the UK' nor that use with other drugs was 'often'). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+  "mended": "the item that holds a number of a sentence was added to what the sentence rests on: how1 + F2 (third)",
+  "rules": "broken at try 3: but: a clinical word where an everyday one exists (“intoxication”): say it plainly"
  },
  "sources": [
   {
@@ -82,10 +84,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-12",
+     "verified_on": "2026-12-13",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-12"
+      "checked_on": "2026-12-13"
      },
      "online_first_year": 2025
     },
@@ -109,7 +111,7 @@
      "passage": 48,
      "where": "Results › Causes/mechanisms of death",
      "quote": "The overwhelming majority (33/35) of cases were ascribed to acute drug toxicity/intoxication: 14 to either diphenidine or MXP alone; 15 to either diphenidine or MXP with other drugs, including 1 case where both molecules were implicated; and 4 cases to other drugs.",
-     "text": "Most deaths (33 of 35) were caused by acute drug toxicity, with 14 due to diphenidine or MXP alone and 15 due to diphenidine or MXP with other drugs.",
+     "text": "The overwhelming majority of 33 out of 35 cases were ascribed to acute drug toxicity or intoxication, including 14 cases ascribed to either diphenidine or MXP alone.",
      "id": "F1",
      "second_hand": ""
     },
@@ -117,35 +119,124 @@
      "passage": 61,
      "where": "Discussion › Cause of death and toxicology",
      "quote": "MXP and diphenidine were implicated on their own in about one-third of cases; this suggests that they are relatively toxic.",
-     "text": "Diphenidine and MXP alone were implicated in about one‑third of deaths, indicating a relatively high toxicity.",
+     "text": "MXP and diphenidine were implicated on their own in about one-third of cases, which suggests that they are relatively toxic.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 62,
+     "passage": 61,
      "where": "Discussion › Cause of death and toxicology",
-     "quote": "These are much lower levels than in the non‑fatal cases, supporting the argument that these molecules have high toxicity profiles.",
-     "text": "The low fatal blood concentrations support that diphenidine and MXP have high toxicity profiles.",
+     "quote": "The ratio for these two dissociative molecules combined (0.414) is on a par with that for ketamine (0.411) – perhaps suggesting a similar level of toxicity.",
+     "text": "The ratio for these two dissociative molecules combined is 0.414, which is on a par with that for ketamine at 0.411 and perhaps suggests a similar level of toxicity.",
      "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "deac_2020",
+    "type": "article-journal",
+    "title": "A review on the importance of genotyping and phenotyping in fluoropyrimidine treatment",
+    "author": [
+     {
+      "family": "Deac",
+      "given": "Andrada-Larisa"
+     },
+     {
+      "family": "Burz",
+      "given": "Claudia Cristina"
+     },
+     {
+      "family": "Bocșe",
+      "given": "Horea Florin"
+     },
+     {
+      "family": "Bocșan",
+      "given": "Ioana Corina"
+     },
+     {
+      "family": "Buzoianu",
+      "given": "Anca-Dana"
+     }
+    ],
+    "container-title": "Medicine and Pharmacy Reports",
+    "issued": {
+     "date-parts": [
+      [
+       2020
+      ]
+     ]
+    },
+    "DOI": "10.15386/mpr-1564",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-13",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-13"
+     }
+    },
+    "volume": "93",
+    "issue": "3",
+    "page": "223-230",
+    "PMCID": "PMC7418836"
+   },
+   "doi": "10.15386/mpr-1564",
+   "pmcid": "PMC7418836",
+   "title": "A review on the importance of genotyping and phenotyping in fluoropyrimidine treatment",
+   "year": 2020,
+   "journal": "Medicine and pharmacy reports",
+   "kind": "review",
+   "people": true,
+   "near": 0.534,
+   "money": [],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Fluoropyrimidines, after more than 50 years from their discovery, are still the treatment of many types of cancer",
+    "text": "A review on fluoropyrimidine treatment"
+   },
+   "findings": [
+    {
+     "passage": 17,
+     "where": "5-Fluorouracil: history, metabolic pathways and toxicity",
+     "quote": "DPD deficiency can be detected in 39–61% of patients with severe toxicity",
+     "text": "DPD deficiency is detected in 39-61% of patients with severe toxicity.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 17,
+     "where": "5-Fluorouracil: history, metabolic pathways and toxicity",
+     "quote": "The complete deficit can be very rare, 0.1–0.5% in the general population and partial deficiency can be found in 3–10% in Caucasian population",
+     "text": "Complete DPD deficiency is very rare, at 0.1-0.5% in the general population, and partial deficiency is found in 3-10% of the Caucasian population.",
+     "id": "F5",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 21,
-     "where": "Introduction › Pharmacological and toxicological effects",
-     "quote": "There is little by way of toxicological information on these molecules, other than from case reports on the acute toxicity of diphenidine and MXP; these are summarised in the: 11–13) report.",
-     "text": "Toxicological information is limited to case reports on diphenidine and MXP.",
+     "passage": 48,
+     "where": "Discussion",
+     "quote": "Even if the pre-testing is not recommended due to the small incidence of the DPD deficiency",
+     "text": "Pre-testing is not recommended due to the small incidence of DPD deficiency.",
      "id": "L1",
      "second_hand": ""
     }
    ],
-   "tag": "A"
+   "tag": "B"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "what it is like",
+ "missing": "description of subjective effects or what diphenidine feels like",
  "wanted": [
   {
    "doi": "10.1177/1078155219865597",
@@ -171,14 +262,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-21",
-   "lane": 19,
-   "status": "none",
-   "why": "the second reader did not accept the answer",
-   "short": "",
-   "complete": false
-  },
   {
    "on": "2026-11-28",
    "lane": 19,
@@ -218,6 +301,14 @@
    "why": "no draft passed: the form was wrong: no JSON",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-12",
+   "lane": 20,
+   "status": "none",
+   "why": "no draft passed: the form was wrong: no JSON",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -230,15 +321,15 @@
    "thrown": [
     {
      "kind": "text",
-     "text": "Systematic review and case series of diarylethylamine deaths in the UK",
-     "quote": "Diarylethylamine drugs possess dissociative properties. These emerged as drugs of misuse, with reports of strong addictive potential, high tolerance and compulsive intake.",
-     "why": "the sentence is not carried by its quote and passage"
+     "text": "A systematic review and case series report on deaths related to the use of diarylethylamines with a focus on the United Kingdom",
+     "quote": "Deaths related to the use of diarylethylamines, with a focus on the United Kingdom: A systematic review and case series report (2026)",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     },
     {
-     "kind": "finding",
-     "text": "Fatal diphenidine blood levels were 0.57 and 5.1 mg/L in two cases, much lower than non‑fatal levels (2–262 ng/ml).",
-     "quote": "The range of diphenidine blood toxicology levels in 14 Swedish non‑fatal intoxications was 2–262 ng/ml; this is a very broad range. However, the present study was able to narrow this range by reportin",
-     "why": "it holds an amount or a time between uses"
+     "kind": "limit",
+     "text": "",
+     "quote": "There is little by way of toxicological information on these molecules, other than from case reports on the acute toxicity of diphenidine and MXP; these are summarised in the: 11–13) report.",
+     "why": "no sentence"
     }
    ]
   },
@@ -247,94 +338,320 @@
    "read": "full",
    "kind": "review",
    "at": "10.15386/mpr-1564",
-   "kept": 0,
+   "kept": 2,
    "thrown": [
     {
-     "kind": "text",
-     "text": "Review paper on genotyping and phenotyping in fluoropyrimidine treatment",
-     "quote": "Fluoropyrimidines, after more than 50 years from their discovery, are still the treatment of many types of cancer, and it is estimated that two million patients receive fluoropyrimidine therapy annual",
-     "why": "the sentence is not carried by its quote and passage"
+     "kind": "finding",
+     "text": "Toxicity associated with fluoropyrimidines affects 30-40% of patients and some can be lethal.",
+     "quote": "the toxicity associated with fluoropyrimidines affects 30–40% of patients and some adverse effects can be lethal",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
-  },
-  {
-   "title": "Individualized Dosing of Fluoropyrimidine-Based Chemotherapy to Prevent Severe Fluoropyrimidine-Related Toxicity: What Are the Options?",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1002/cpt.2069",
-   "kept": 0,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "Review article on individualized dosing of fluoropyrimidine-based chemotherapy",
-     "quote": "Fluoropyrimidines are widely used in the treatment of several types of solid tumors.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
-  },
-  {
-   "title": "DPYD Genotyping, Fluoropyrimidine Dosage and Toxicity: An Umbrella Review of Systematic Reviews",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3390/ph18050727",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
-  },
-  {
-   "title": "Ethnic Diversity of DPD Activity and the DPYD Gene: Review of the Literature",
-   "read": "full",
-   "kind": "review",
-   "at": "10.2147/pgpm.s337147",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
-  },
-  {
-   "title": "Delayed Presentation of DPD Deficiency in Colorectal Cancer",
-   "read": "full",
-   "kind": "review",
-   "at": "10.6004/jadpro.2014.5.3.5",
-   "kept": 0,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "Case report of a colorectal cancer patient with delayed capecitabine toxicity due to DPD deficiency",
-     "quote": "Mr. D., a 55-year-old male, presented to the medical oncology service with a diagnosis of stage III adenocarcinoma of the sigmoid colon.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
-  },
-  {
-   "title": "Pretreatment serum uracil concentration as a predictor of severe and fatal fluoropyrimidine-associated toxicity",
-   "read": "full",
-   "kind": "study",
-   "at": "10.1038/bjc.2017.94",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
   }
  ],
  "plan": {
   "short": [
    "F2",
-   "F1",
    "F3"
   ],
   "direct": "",
   "but": [
-   "L1"
+   "F1"
   ],
   "how": [
    [
-    "F2",
     "F1",
+    "F2",
     "F3"
    ]
   ],
-  "unanswered": "what it is like"
+  "unanswered": "description of subjective effects or what diphenidine feels like"
  },
- "soft": "the writer's reply was not in the form asked for",
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.9564,
+   "but": 0.5735,
+   "how1": 0.6595,
+   "how2": 0.9665,
+   "how3": 0.5366
+  },
+  "scores_quotes_alone": {
+   "short": 0.944,
+   "but": 0.2701,
+   "how1": 0.8725,
+   "how2": 0.785,
+   "how3": 0.2786
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Diphenidine is relatively toxic, similar to ketamine.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "corkery_2026",
+       "where": "Discussion › Cause of death and toxicology",
+       "quote": "MXP and diphenidine were implicated on their own in about one-third of cases; this suggests that they are relatively toxic.",
+       "sha": "b7d084bcc4e26cee"
+      },
+      {
+       "label": "F3",
+       "ref": "corkery_2026",
+       "where": "Discussion › Cause of death and toxicology",
+       "quote": "The ratio for these two dissociative molecules combined (0.414) is on a par with that for ketamine (0.411) – perhaps suggesting a similar level of toxicity.",
+       "sha": "b7d084bcc4e26cee"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "states a definitive similarity to ketamine, while the passage only suggests a possible similarity"
+    },
+    {
+     "part": "but",
+     "text": "It was implicated in deaths from acute toxicity, often with other drugs.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "corkery_2026",
+       "where": "Results › Causes/mechanisms of death",
+       "quote": "The overwhelming majority (33/35) of cases were ascribed to acute drug toxicity/intoxication: 14 to either diphenidine or MXP alone; 15 to either diphenidine or MXP with other drugs, including 1 case where both molecules were implicated; and 4 cases to other drugs.",
+       "sha": "4ccdcc6ff87ea105"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "In 35 UK cases, diphenidine or MXP alone caused 14 deaths from acute toxicity.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "corkery_2026",
+       "where": "Results › Causes/mechanisms of death",
+       "quote": "The overwhelming majority (33/35) of cases were ascribed to acute drug toxicity/intoxication: 14 to either diphenidine or MXP alone; 15 to either diphenidine or MXP with other drugs, including 1 case where both molecules were implicated; and 4 cases to other drugs.",
+       "sha": "4ccdcc6ff87ea105"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "MXP and diphenidine were implicated alone in about one-third of cases.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "corkery_2026",
+       "where": "Discussion › Cause of death and toxicology",
+       "quote": "MXP and diphenidine were implicated on their own in about one-third of cases; this suggests that they are relatively toxic.",
+       "sha": "b7d084bcc4e26cee"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Their toxicity ratio is similar to ketamine's.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "corkery_2026",
+       "where": "Discussion › Cause of death and toxicology",
+       "quote": "The ratio for these two dissociative molecules combined (0.414) is on a par with that for ketamine (0.411) – perhaps suggesting a similar level of toxicity.",
+       "sha": "b7d084bcc4e26cee"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Diphenidine can be toxic, and its toxicity may be similar to ketamine's.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "corkery_2026",
+       "where": "Discussion › Cause of death and toxicology",
+       "quote": "MXP and diphenidine were implicated on their own in about one-third of cases; this suggests that they are relatively toxic.",
+       "sha": "b7d084bcc4e26cee"
+      },
+      {
+       "label": "F3",
+       "ref": "corkery_2026",
+       "where": "Discussion › Cause of death and toxicology",
+       "quote": "The ratio for these two dissociative molecules combined (0.414) is on a par with that for ketamine (0.411) – perhaps suggesting a similar level of toxicity.",
+       "sha": "b7d084bcc4e26cee"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "This is based on 35 cases, mostly in the UK, where it was often used with other drugs.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "corkery_2026",
+       "where": "Results › Causes/mechanisms of death",
+       "quote": "The overwhelming majority (33/35) of cases were ascribed to acute drug toxicity/intoxication: 14 to either diphenidine or MXP alone; 15 to either diphenidine or MXP with other drugs, including 1 case where both molecules were implicated; and 4 cases to other drugs.",
+       "sha": "4ccdcc6ff87ea105"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "passage does not state 'mostly in the UK' nor that use with other drugs was 'often'"
+    },
+    {
+     "part": "how1",
+     "text": "In 35 UK cases, diphenidine and MXP were implicated on their own in about one-third.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "corkery_2026",
+       "where": "Results › Causes/mechanisms of death",
+       "quote": "The overwhelming majority (33/35) of cases were ascribed to acute drug toxicity/intoxication: 14 to either diphenidine or MXP alone; 15 to either diphenidine or MXP with other drugs, including 1 case where both molecules were implicated; and 4 cases to other drugs.",
+       "sha": "4ccdcc6ff87ea105"
+      },
+      {
+       "label": "F2",
+       "ref": "corkery_2026",
+       "where": "Discussion › Cause of death and toxicology",
+       "quote": "MXP and diphenidine were implicated on their own in about one-third of cases; this suggests that they are relatively toxic.",
+       "sha": "b7d084bcc4e26cee"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Diphenidine's toxicity ratio is similar to ketamine's, at 0.414.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "corkery_2026",
+       "where": "Discussion › Cause of death and toxicology",
+       "quote": "The ratio for these two dissociative molecules combined (0.414) is on a par with that for ketamine (0.411) – perhaps suggesting a similar level of toxicity.",
+       "sha": "b7d084bcc4e26cee"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "the 0.414 ratio refers to MXP and diphenidine combined, not diphenidine alone"
+    },
+    {
+     "part": "how3",
+     "text": "MXP and diphenidine were relatively toxic, causing deaths in about one-third of cases.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "corkery_2026",
+       "where": "Discussion › Cause of death and toxicology",
+       "quote": "MXP and diphenidine were implicated on their own in about one-third of cases; this suggests that they are relatively toxic.",
+       "sha": "b7d084bcc4e26cee"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Diphenidine is relatively toxic, similar to ketamine. It can cause death.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "corkery_2026",
+       "where": "Discussion › Cause of death and toxicology",
+       "quote": "MXP and diphenidine were implicated on their own in about one-third of cases; this suggests that they are relatively toxic.",
+       "sha": "b7d084bcc4e26cee"
+      },
+      {
+       "label": "F3",
+       "ref": "corkery_2026",
+       "where": "Discussion › Cause of death and toxicology",
+       "quote": "The ratio for these two dissociative molecules combined (0.414) is on a par with that for ketamine (0.411) – perhaps suggesting a similar level of toxicity.",
+       "sha": "b7d084bcc4e26cee"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "This holds for cases of acute drug toxicity or intoxication, often with other drugs.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "corkery_2026",
+       "where": "Results › Causes/mechanisms of death",
+       "quote": "The overwhelming majority (33/35) of cases were ascribed to acute drug toxicity/intoxication: 14 to either diphenidine or MXP alone; 15 to either diphenidine or MXP with other drugs, including 1 case where both molecules were implicated; and 4 cases to other drugs.",
+       "sha": "4ccdcc6ff87ea105"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a clinical word where an everyday one exists (“intoxication”): say it plainly"
+    },
+    {
+     "part": "how1",
+     "text": "In 35 cases, diphenidine or MXP alone caused 14 deaths.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "corkery_2026",
+       "where": "Results › Causes/mechanisms of death",
+       "quote": "The overwhelming majority (33/35) of cases were ascribed to acute drug toxicity/intoxication: 14 to either diphenidine or MXP alone; 15 to either diphenidine or MXP with other drugs, including 1 case where both molecules were implicated; and 4 cases to other drugs.",
+       "sha": "4ccdcc6ff87ea105"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Diphenidine and MXP were implicated alone in about one-third of cases.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "corkery_2026",
+       "where": "Discussion › Cause of death and toxicology",
+       "quote": "MXP and diphenidine were implicated on their own in about one-third of cases; this suggests that they are relatively toxic.",
+       "sha": "b7d084bcc4e26cee"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "The toxicity ratio of diphenidine and MXP is similar to ketamine's.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "corkery_2026",
+       "where": "Discussion › Cause of death and toxicology",
+       "quote": "The ratio for these two dissociative molecules combined (0.414) is on a par with that for ketamine (0.411) – perhaps suggesting a similar level of toxicity.",
+       "sha": "b7d084bcc4e26cee"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
  "place": {
   "home": "new:Diarylethylamines (diphenidine, MXP)",
   "also": [],
