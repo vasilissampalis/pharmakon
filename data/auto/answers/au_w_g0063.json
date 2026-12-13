@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_g0063",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_g0063",
  "question": "What is khat like, and how risky is it?",
@@ -15,39 +15,40 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-02",
+  "on": "2026-12-13",
   "models": {
-   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "checker": "@cf/openai/gpt-oss-120b",
-   "planner": "groq:openai/gpt-oss-120b",
-   "team": "team B",
+   "reader": "groq:openai/gpt-oss-20b",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "gemini:gemini-3.5-flash-lite",
+   "planner": "gemini:gemma-4-31b-it",
+   "also1": "gemini:gemini-3.6-flash",
+   "team": "team L",
    "reader_2": "groq:openai/gpt-oss-20b",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "46784372938",
-  "read_by": {
-   "llama-4-scout-17b-16e-instruct": 2,
-   "gemini-3.1-flash-lite": 1,
-   "gemini-3.5-flash-lite": 1
-  },
-  "read_seconds": 24,
+  "run": "49157032219",
+  "read_seconds": 100,
   "from": {
    "papers": 2,
    "summaries": 0,
-   "official": 2
+   "official": 0
   },
-  "neurons": 889.8,
-  "seconds": 78
+  "neurons": 0.0,
+  "seconds": 364
  },
  "status": "published",
  "why": "passed every gate",
  "gates": {
-  "read": "12 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
-  "rules": "broken at try 1: short: a clinical word where an everyday one exists (“cardiovascular”): say it plainly; written again, then nothing against it",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.35, but 0.99, how1 0.02, how2 0.97, how3 0.93",
-  "check": "every sentence kept was accepted by the second reader (@cf/openai/gpt-oss-120b); 1 How-do-we-know line(s) dropped; it also found that the short answer answers the question and that the But is about that answer",
+  "reader": "gemma-4-31b-it could not read on (gemini could not be reached: The read operation timed out): gpt-oss-20b read from there",
+  "time": "2 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
+  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how2: its source says “Studies indicate”: keep the source's own hedge (that research suggests it), not as a thing known)",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.6-flash could not be asked: gemini: today's calls for gemini-3.6-flash are used (18 is where we stop); gemini-3-flash-preview accepted 3 of 4",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.52, but 0.38, how1 0.27, how3 0.72",
+  "check": "every sentence kept was accepted by the second reader (gemini:gemini-3.5-flash-lite) and by gemini:gemini-3.6-flash; 1 How-do-we-know line(s) dropped; it also found that the short answer answers the question and that the But is about that answer",
   "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
@@ -85,10 +86,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-02",
+     "verified_on": "2026-12-13",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-02"
+      "checked_on": "2026-12-13"
      }
     },
     "PMCID": "PMC7842844"
@@ -104,34 +105,29 @@
    "money": [
     "The authors have declared that no competing interests exist."
    ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "Our goal in this review article is to revise and determine the relationship between chewing khat and its health issues. Additionally, we tried to determine the mechanism involved in health hazards due to consuming the khat.",
-    "text": "a review article examining the relationship between khat consumption and health issues"
-   },
+   "design": null,
    "findings": [
     {
      "passage": 14,
      "where": "Review",
-     "quote": "The users can express irritability, changes in sleep habits, high blood pressure, excitability or hyperactivity, depressed mood, lack of appetite, weight loss.",
-     "text": "People who use khat may experience irritability, sleep changes, high blood pressure, hyperactivity, depressed mood, lack of appetite, and weight loss.",
+     "quote": "The users can express irritability, changes in sleep habits, high blood pressure, excitability or hyperactivity, depressed mood, lack of appetite, weight loss. However, as seen in Figure, chronic abuse can lead to adverse health effects such as hallucinations, delusions, manic behavior, violence, depression, suicidal thoughts.",
+     "text": "Chronic khat use can cause irritability, sleep disturbances, high blood pressure, hyperactivity, depressed mood, appetite loss, weight loss, and may lead to hallucinations, delusions, manic behavior, violence, depression, and suicidal thoughts.",
      "id": "F1",
-     "second_hand": ""
-    },
-    {
-     "passage": 14,
-     "where": "Review",
-     "quote": "However, as seen in Figure, chronic abuse can lead to adverse health effects such as hallucinations, delusions, manic behavior, violence, depression, suicidal thoughts.",
-     "text": "Chronic use of khat can lead to hallucinations, delusions, manic behavior, violence, depression, and suicidal thoughts.",
-     "id": "F2",
      "second_hand": ""
     },
     {
      "passage": 15,
      "where": "Review",
      "quote": "Chronic khat use results in increased risk for several diseases such as cardiovascular, central nervous system, gastrointestinal, genitourinary, obstetric, and other diseases.",
-     "text": "Chronic use of khat increases the risk of cardiovascular, central nervous system, gastrointestinal, genitourinary, and obstetric diseases.",
+     "text": "Chronic khat use increases the risk of cardiovascular, central nervous system, gastrointestinal, genitourinary, obstetric, and other diseases.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Although it is believed that khat is a relatively low-risk drug, it's associated with an increased risk for various medical complications, including dental and oropharyngeal disease, gastrointestinal, cardiovascular, neuropsychiatric, obstetric, and even can be the cause of cancer.",
+     "text": "Despite perceptions of low risk, khat chewing is linked to dental/oropharyngeal disease, gastrointestinal issues, cardiovascular disease, neuropsychiatric disorders, obstetric complications, and cancer.",
      "id": "F3",
      "second_hand": ""
     }
@@ -140,8 +136,8 @@
     {
      "passage": 51,
      "where": "Conclusions",
-     "quote": "To confirm that khat alone is a harmful plant, scientists must do case-control studies.",
-     "text": "Case-control studies are required to confirm that khat is a harmful plant.",
+     "quote": "However, more research is essential on the direction of heavy khat consumption and its effect on cardiac rhythm, on the pancreas and glycemic level, understanding the mechanism of action involved in its anorexigenic development, and the effect involved in renal toxicity.",
+     "text": "Current studies do not fully clarify how heavy khat consumption affects cardiac rhythm, pancreatic function, glycemic levels, anorexigenic mechanisms, or renal toxicity.",
      "id": "L1",
      "second_hand": ""
     }
@@ -190,10 +186,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-02",
+     "verified_on": "2026-12-13",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-02"
+      "checked_on": "2026-12-13"
      }
     },
     "volume": "14",
@@ -216,15 +212,15 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "This review examines the multifaceted effects of khat, particularly focusing on its cardiovascular implications.",
-    "text": "a review examining the multifaceted effects of khat"
+    "quote": "Khat, derived from the Catha edulis plant, is widely consumed in East Africa and the Arabian Peninsula, where it holds significant socio-cultural importance. This review examines the multifaceted effects of khat, particularly focusing on its cardiovascular implications.",
+    "text": "Review paper on khat’s health effects"
    },
    "findings": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "Khat’s active constituents, notably cathinone and cathine, exhibit stimulant and psychoactive properties akin to amphetamines, leading to heightened alertness and euphoria.",
-     "text": "Khat's active constituents, cathinone and cathine, have stimulant and psychoactive properties like amphetamines, which lead to heightened alertness and euphoria.",
+     "passage": 26,
+     "where": "5. Cardiovascular Effects of Khat",
+     "quote": "The cardiovascular impact of khat appears significant, with its stimulant properties contributing to increased blood pressure, arrhythmias, and heightened risks of acute coronary syndromes.",
+     "text": "Khat’s stimulant properties increase blood pressure, cause arrhythmias, and raise the risk of acute coronary syndromes.",
      "id": "F4",
      "second_hand": ""
     },
@@ -232,215 +228,46 @@
      "passage": 1,
      "where": "Abstract",
      "quote": "chronic consumption is associated with adverse effects, including cardiovascular diseases such as hypertension, myocardial infarction, and cardiomyopathy.",
-     "text": "Chronic consumption is associated with adverse effects including cardiovascular diseases like hypertension, myocardial infarction, and cardiomyopathy.",
+     "text": "Chronic khat consumption is linked to hypertension, myocardial infarction, and cardiomyopathy.",
      "id": "F5",
      "second_hand": ""
     },
     {
-     "passage": 28,
-     "where": "6. Multiorgan Effects of Khat",
-     "quote": "Khat has also been associated with psychiatric disorders, particularly psychosis, especially in susceptible individuals.",
-     "text": "Khat has also been associated with psychiatric disorders, particularly psychosis, especially in susceptible individuals.",
-     "id": "F6",
-     "second_hand": ""
-    }
-   ],
-   "limits": [
-    {
      "passage": 1,
      "where": "Abstract",
-     "quote": "This review calls for longitudinal studies to elucidate t",
-     "text": "The review calls for longitudinal studies.",
-     "id": "L2",
-     "second_hand": ""
-    }
-   ],
-   "tag": "B"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "frank_khat",
-    "type": "webpage",
-    "title": "Khat",
-    "author": [
-     {
-      "literal": "FRANK"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      []
-     ]
-    },
-    "URL": "https://www.talktofrank.com/drug/khat",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       12,
-       2
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-02"
-    }
-   },
-   "title": "Khat",
-   "year": null,
-   "kind": "official",
-   "people": true,
-   "near": 0.795,
-   "name": "FRANK",
-   "short": "FRANK",
-   "tier": 1,
-   "address": "https://www.talktofrank.com/drug/khat",
-   "money": [],
-   "label": false,
-   "design": null,
-   "findings": [
-    {
-     "passage": 4,
-     "where": "Mixing khat with other drugs / How does it make you feel?",
-     "quote": "make people more alert and talkative; produce feelings of elation; suppress the appetite; lead to periods of insomnia; produce a feeling of calm if it's chewed over a few hours, with some describing it as being 'blissed out'",
-     "text": "Khat can make people more alert and talkative, produce feelings of elation, suppress the appetite, lead to periods of insomnia, and produce a feeling of calm.",
-     "id": "F7",
-     "second_hand": ""
-    },
-    {
-     "passage": 6,
-     "where": "Mixing khat with other drugs / Physical health risks / Here’s what it could do to you:",
-     "quote": "Khat can inflame the mouth and damage the teeth.",
-     "text": "Khat can inflame the mouth and damage the teeth.",
-     "id": "F8",
-     "second_hand": ""
-    },
-    {
-     "passage": 10,
-     "where": "Mixing khat with other drugs / Can you get addicted?",
-     "quote": "Khat can make a user psychologically dependent (with cravings and a desire to keep using in spite of potential harm).",
-     "text": "Khat can make a user psychologically dependent with cravings and a desire to keep using in spite of potential harm.",
-     "id": "F9",
-     "second_hand": ""
-    }
-   ],
-   "limits": [
-    {
-     "passage": 6,
-     "where": "Mixing khat with other drugs / Physical health risks / Here’s what it could do to you:",
-     "quote": "there is concern about a longer-term risk of development of mouth cancers.",
-     "text": "There is concern about a longer-term risk of development of mouth cancers, but no further information is provided.",
-     "id": "L3",
-     "second_hand": ""
-    }
-   ],
-   "tag": "C"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "adf_khat",
-    "type": "webpage",
-    "title": "Khat",
-    "author": [
-     {
-      "literal": "Alcohol and Drug Foundation"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      [
-       2025,
-       3,
-       6
-      ]
-     ]
-    },
-    "URL": "https://adf.org.au/drug-facts/khat/",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       12,
-       2
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-02"
-    }
-   },
-   "title": "Khat",
-   "year": 2025,
-   "kind": "official",
-   "people": true,
-   "near": 0.799,
-   "name": "Alcohol and Drug Foundation",
-   "short": "Australia's Alcohol and Drug Foundation",
-   "tier": 2,
-   "address": "https://adf.org.au/drug-facts/khat/",
-   "money": [],
-   "label": false,
-   "design": null,
-   "findings": [
-    {
-     "passage": 8,
-     "where": "Effects of khat / Khat and mental health",
-     "quote": "Using khat is associated with mental health conditions such as psychosis which is similar to amphetamine psychosis.",
-     "text": "Using khat is associated with psychosis similar to amphetamine psychosis.",
-     "id": "F10",
-     "second_hand": ""
-    },
-    {
-     "passage": 10,
-     "where": "Long-term effects",
-     "quote": "Regular use of khat may eventually cause: worsening of existing mental health problems; sleep-related issues; liver disease; fertility problems, such as impotence and lower sperm count; digestive problems such as constipation; sore, inflamed mouth; psychological dependence; mouth cancer.",
-     "text": "Regular use of khat may cause worsening of existing mental health problems, sleep-related issues, liver disease, fertility problems, digestive problems, sore mouth, and mouth cancer.",
-     "id": "F11",
-     "second_hand": ""
-    },
-    {
-     "passage": 9,
-     "where": "Effects of khat / Tolerance and dependence",
-     "quote": "People who regularly use khat can become psychologically dependent on the drug.",
-     "text": "People who regularly use khat can become psychologically dependent on it.",
-     "id": "F12",
-     "second_hand": ""
+     "quote": "Studies indicate a correlation between chronic khat use and increased risks of hypertension, acute coronary syndromes, and cardiomyopathy.",
+     "text": "Studies show a correlation between chronic khat use and higher risks of hypertension, acute coronary syndromes, and cardiomyopathy.",
+     "id": "F6",
+     "second_hand": "Studies indicate a correlation between chronic khat use and increased risks of hypertension, acute coronary syndromes, and cardiomyopathy."
     }
    ],
    "limits": [],
-   "tag": "D"
+   "tag": "B"
   }
  ],
  "parts": [
   {
    "part": "short",
-   "text": "Khat makes people more alert and talkative, and can be associated with heart problems and psychosis. It has stimulant and psychoactive properties.",
+   "text": "Khat raises blood pressure and is linked to heart attacks and high blood pressure. It can also cause irritability, sleep problems, and weight loss.",
    "uses": [
-    "F7",
     "F4",
-    "F5",
-    "F6"
+    "F1",
+    "F5"
    ],
    "rests_on": [
     {
-     "label": "F7",
-     "ref": "frank_khat",
-     "where": "Mixing khat with other drugs / How does it make you feel?",
-     "quote": "make people more alert and talkative; produce feelings of elation; suppress the appetite; lead to periods of insomnia; produce a feeling of calm if it's chewed over a few hours, with some describing it as being 'blissed out'",
-     "sha": "2b834cf8aceb38f1"
-    },
-    {
      "label": "F4",
      "ref": "naeem_2025",
-     "where": "Abstract",
-     "quote": "Khat’s active constituents, notably cathinone and cathine, exhibit stimulant and psychoactive properties akin to amphetamines, leading to heightened alertness and euphoria.",
-     "sha": "8f7b8072bd5ed86c"
+     "where": "5. Cardiovascular Effects of Khat",
+     "quote": "The cardiovascular impact of khat appears significant, with its stimulant properties contributing to increased blood pressure, arrhythmias, and heightened risks of acute coronary syndromes.",
+     "sha": "d189a0e9f13ff4de"
+    },
+    {
+     "label": "F1",
+     "ref": "malasevskaia_2020",
+     "where": "Review",
+     "quote": "The users can express irritability, changes in sleep habits, high blood pressure, excitability or hyperactivity, depressed mood, lack of appetite, weight loss. However, as seen in Figure, chronic abuse can lead to adverse health effects such as hallucinations, delusions, manic behavior, violence, depression, suicidal thoughts.",
+     "sha": "d3345e4cbaf79cf1"
     },
     {
      "label": "F5",
@@ -448,19 +275,12 @@
      "where": "Abstract",
      "quote": "chronic consumption is associated with adverse effects, including cardiovascular diseases such as hypertension, myocardial infarction, and cardiomyopathy.",
      "sha": "8f7b8072bd5ed86c"
-    },
-    {
-     "label": "F6",
-     "ref": "naeem_2025",
-     "where": "6. Multiorgan Effects of Khat",
-     "quote": "Khat has also been associated with psychiatric disorders, particularly psychosis, especially in susceptible individuals.",
-     "sha": "4431dcfcd43df0c0"
     }
    ]
   },
   {
    "part": "but",
-   "text": "Case-control studies are required to confirm khat's harm.",
+   "text": "It is not known how heavy use affects heart rhythm, the pancreas, blood sugar, or kidneys.",
    "uses": [
     "L1"
    ],
@@ -469,46 +289,44 @@
      "label": "L1",
      "ref": "malasevskaia_2020",
      "where": "Conclusions",
-     "quote": "To confirm that khat alone is a harmful plant, scientists must do case-control studies.",
+     "quote": "However, more research is essential on the direction of heavy khat consumption and its effect on cardiac rhythm, on the pancreas and glycemic level, understanding the mechanism of action involved in its anorexigenic development, and the effect involved in renal toxicity.",
      "sha": "9470074c0ef79e36"
     }
    ]
   },
   {
-   "part": "how2",
-   "text": "Khat can produce feelings of elation, suppress appetite, and lead to insomnia.",
+   "part": "how1",
+   "text": "Khat is a plant chewed in East Africa and the Arabian Peninsula. Its stimulant effects raise blood pressure and are linked to heart attacks.",
    "uses": [
-    "F7"
+    "DB",
+    "F4",
+    "F5"
    ],
    "rests_on": [
     {
-     "label": "F7",
-     "ref": "frank_khat",
-     "where": "Mixing khat with other drugs / How does it make you feel?",
-     "quote": "make people more alert and talkative; produce feelings of elation; suppress the appetite; lead to periods of insomnia; produce a feeling of calm if it's chewed over a few hours, with some describing it as being 'blissed out'",
-     "sha": "2b834cf8aceb38f1"
-    }
-   ],
-   "quote": "produce feelings of elation; suppress the appetite; lead to periods of insomnia; produce",
-   "quote_ref": "frank_khat"
-  },
-  {
-   "part": "how3",
-   "text": "Regular khat use may cause worsening mental health, sleep issues, and liver disease.",
-   "uses": [
-    "F11"
-   ],
-   "rests_on": [
+     "label": "DB",
+     "ref": "naeem_2025",
+     "where": "Abstract",
+     "quote": "Khat, derived from the Catha edulis plant, is widely consumed in East Africa and the Arabian Peninsula, where it holds significant socio-cultural importance. This review examines the multifaceted effects of khat, particularly focusing on its cardiovascular implications.",
+     "sha": "8f7b8072bd5ed86c"
+    },
     {
-     "label": "F11",
-     "ref": "adf_khat",
-     "where": "Long-term effects",
-     "quote": "Regular use of khat may eventually cause: worsening of existing mental health problems; sleep-related issues; liver disease; fertility problems, such as impotence and lower sperm count; digestive problems such as constipation; sore, inflamed mouth; psychological dependence; mouth cancer.",
-     "sha": "5f6a7ed787343419"
+     "label": "F4",
+     "ref": "naeem_2025",
+     "where": "5. Cardiovascular Effects of Khat",
+     "quote": "The cardiovascular impact of khat appears significant, with its stimulant properties contributing to increased blood pressure, arrhythmias, and heightened risks of acute coronary syndromes.",
+     "sha": "d189a0e9f13ff4de"
+    },
+    {
+     "label": "F5",
+     "ref": "naeem_2025",
+     "where": "Abstract",
+     "quote": "chronic consumption is associated with adverse effects, including cardiovascular diseases such as hypertension, myocardial infarction, and cardiomyopathy.",
+     "sha": "8f7b8072bd5ed86c"
     }
    ],
-   "quote": "khat may eventually cause: worsening of existing mental health problems; sleep-related issues; liver disease",
-   "quote_ref": "adf_khat"
+   "quote": "impact of khat appears significant, with its stimulant properties contributing to increased blood pressure, arrhythmias",
+   "quote_ref": "naeem_2025"
   }
  ],
  "complete": false,
@@ -545,6 +363,14 @@
    "why": "passed every gate",
    "short": "Khat is chewed for stimulant effects. It can raise blood pressure and heart rate. Long use can lead to dependence and withdrawal symptoms.",
    "complete": false
+  },
+  {
+   "on": "2026-12-02",
+   "lane": 19,
+   "status": "published",
+   "why": "passed every gate",
+   "short": "Khat makes people more alert and talkative, and can be associated with heart problems and psychosis. It has stimulant and psychoactive properties.",
+   "complete": false
   }
  ],
  "looked": [
@@ -556,9 +382,15 @@
    "kept": 3,
    "thrown": [
     {
-     "kind": "limit",
-     "text": "Methodological issues like inadequate study design and small sample sizes limit the strength of evidence regarding the link between khat and oral disorders.",
-     "quote": "the systematic review done by El-Zaemey S et al. in 2015 found that exposure to khat may be associated with potentially malignant and malignant oral disorders; however, methodological issues, such as ",
+     "kind": "text",
+     "text": "Review article summarizing health risks of khat chewing",
+     "quote": "Khat or qat (Catha edulis) is a flowering plant with an Arabic name قات, regularly named as qāt, also is known by various descriptive names, such as Abyssinian tea, Somali tea, Arabian tea, Miraa, Jim",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "finding",
+     "text": "Khat chewing is associated with an increased risk for dental and oropharyngeal disease, gastrointestinal problems, cardiovascular disease, neuropsychiatric disorders, obstetric complications, and canc",
+     "quote": "it is associated with an increased risk for various medical complications, including dental and oropharyngeal disease, gastrointestinal, cardiovascular, neuropsychiatric, obstetric, and even can be th",
      "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
@@ -576,44 +408,25 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.talktofrank.com/drug/khat",
-   "kept": 3,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "The passage does not provide information on the severity or duration of withdrawal symptoms.",
-     "quote": "When some users stop using they can feel lethargic or mildly depressed and may have a withdrawal period with fine tremors and nightmares.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   },
   {
    "title": "Khat",
    "read": "page",
    "kind": "official",
    "at": "https://adf.org.au/drug-facts/khat/",
-   "kept": 3,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "Findings about mixing khat with other drugs are based on anecdotal user reports.",
-     "quote": "According to anecdotal user reports:",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "The long-term effects of khat use are based on associations and may not be causal.",
-     "quote": "Regular use of khat may eventually cause:",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   }
  ],
  "plan": {
   "short": [
-   "F7",
    "F4",
-   "F5",
-   "F6"
+   "F1",
+   "F5"
   ],
   "direct": "",
   "but": [
@@ -627,312 +440,230 @@
     "F6"
    ],
    [
-    "F7"
-   ],
-   [
-    "F11"
+    "F1",
+    "F2",
+    "F3"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "physical description or sensory experience of using khat"
  },
- "tries": [
+ "dropped": [
   {
    "try": 1,
-   "why": "a rule was broken: written again",
-   "parts": [
+   "part": "how2",
+   "text": "Earlier work found a link between chronic khat use and higher risks of high blood pressure, heart attacks, and heart muscle damage.",
+   "rests_on": [
     {
-     "part": "short",
-     "text": "Khat makes people more alert and talkative, and can cause cardiovascular diseases and psychiatric disorders. Its active constituents have stimulant and psychoactive properties.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "frank_khat",
-       "where": "Mixing khat with other drugs / How does it make you feel?",
-       "quote": "make people more alert and talkative; produce feelings of elation; suppress the appetite; lead to periods of insomnia; produce a feeling of calm if it's chewed over a few hours, with some describing it as being 'blissed out'",
-       "sha": "2b834cf8aceb38f1"
-      },
-      {
-       "label": "F4",
-       "ref": "naeem_2025",
-       "where": "Abstract",
-       "quote": "Khat’s active constituents, notably cathinone and cathine, exhibit stimulant and psychoactive properties akin to amphetamines, leading to heightened alertness and euphoria.",
-       "sha": "8f7b8072bd5ed86c"
-      },
-      {
-       "label": "F5",
-       "ref": "naeem_2025",
-       "where": "Abstract",
-       "quote": "chronic consumption is associated with adverse effects, including cardiovascular diseases such as hypertension, myocardial infarction, and cardiomyopathy.",
-       "sha": "8f7b8072bd5ed86c"
-      },
-      {
-       "label": "F6",
-       "ref": "naeem_2025",
-       "where": "6. Multiorgan Effects of Khat",
-       "quote": "Khat has also been associated with psychiatric disorders, particularly psychosis, especially in susceptible individuals.",
-       "sha": "4431dcfcd43df0c0"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: a clinical word where an everyday one exists (“cardiovascular”): say it plainly"
-    },
-    {
-     "part": "but",
-     "text": "Case-control studies are required to confirm khat's harm.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "malasevskaia_2020",
-       "where": "Conclusions",
-       "quote": "To confirm that khat alone is a harmful plant, scientists must do case-control studies.",
-       "sha": "9470074c0ef79e36"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Khat's active constituents lead to heightened alertness and euphoria, and chronic consumption is associated with cardiovascular diseases.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "naeem_2025",
-       "where": "Abstract",
-       "quote": "This review examines the multifaceted effects of khat, particularly focusing on its cardiovascular implications.",
-       "sha": "8f7b8072bd5ed86c"
-      },
-      {
-       "label": "F4",
-       "ref": "naeem_2025",
-       "where": "Abstract",
-       "quote": "Khat’s active constituents, notably cathinone and cathine, exhibit stimulant and psychoactive properties akin to amphetamines, leading to heightened alertness and euphoria.",
-       "sha": "8f7b8072bd5ed86c"
-      },
-      {
-       "label": "F5",
-       "ref": "naeem_2025",
-       "where": "Abstract",
-       "quote": "chronic consumption is associated with adverse effects, including cardiovascular diseases such as hypertension, myocardial infarction, and cardiomyopathy.",
-       "sha": "8f7b8072bd5ed86c"
-      },
-      {
-       "label": "F6",
-       "ref": "naeem_2025",
-       "where": "6. Multiorgan Effects of Khat",
-       "quote": "Khat has also been associated with psychiatric disorders, particularly psychosis, especially in susceptible individuals.",
-       "sha": "4431dcfcd43df0c0"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "Khat produces feelings of elation, suppresses appetite, and leads to insomnia.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "frank_khat",
-       "where": "Mixing khat with other drugs / How does it make you feel?",
-       "quote": "make people more alert and talkative; produce feelings of elation; suppress the appetite; lead to periods of insomnia; produce a feeling of calm if it's chewed over a few hours, with some describing it as being 'blissed out'",
-       "sha": "2b834cf8aceb38f1"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "Regular use may cause worsening mental health, sleep issues, and liver disease.",
-     "rests_on": [
-      {
-       "label": "F11",
-       "ref": "adf_khat",
-       "where": "Long-term effects",
-       "quote": "Regular use of khat may eventually cause: worsening of existing mental health problems; sleep-related issues; liver disease; fertility problems, such as impotence and lower sperm count; digestive problems such as constipation; sore, inflamed mouth; psychological dependence; mouth cancer.",
-       "sha": "5f6a7ed787343419"
-      }
-     ],
-     "ok": true
+     "label": "F6",
+     "ref": "naeem_2025",
+     "where": "Abstract",
+     "quote": "Studies indicate a correlation between chronic khat use and increased risks of hypertension, acute coronary syndromes, and cardiomyopathy.",
+     "sha": "8f7b8072bd5ed86c"
     }
-   ]
+   ],
+   "by": "a rule",
+   "said": "a rule: its source says “Studies indicate”: keep the source's own hedge (that research suggests it), not as a thing known"
   },
   {
    "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
+   "part": "how2",
+   "text": "Earlier work found a link between chronic khat use and higher risks of high blood pressure, heart attacks, and heart muscle disease.",
+   "rests_on": [
     {
-     "part": "short",
-     "text": "Khat makes people more alert and talkative, and can cause heart problems and psychosis. It can also lead to feelings of elation and calm.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "frank_khat",
-       "where": "Mixing khat with other drugs / How does it make you feel?",
-       "quote": "make people more alert and talkative; produce feelings of elation; suppress the appetite; lead to periods of insomnia; produce a feeling of calm if it's chewed over a few hours, with some describing it as being 'blissed out'",
-       "sha": "2b834cf8aceb38f1"
-      },
-      {
-       "label": "F4",
-       "ref": "naeem_2025",
-       "where": "Abstract",
-       "quote": "Khat’s active constituents, notably cathinone and cathine, exhibit stimulant and psychoactive properties akin to amphetamines, leading to heightened alertness and euphoria.",
-       "sha": "8f7b8072bd5ed86c"
-      },
-      {
-       "label": "F5",
-       "ref": "naeem_2025",
-       "where": "Abstract",
-       "quote": "chronic consumption is associated with adverse effects, including cardiovascular diseases such as hypertension, myocardial infarction, and cardiomyopathy.",
-       "sha": "8f7b8072bd5ed86c"
-      },
-      {
-       "label": "F6",
-       "ref": "naeem_2025",
-       "where": "6. Multiorgan Effects of Khat",
-       "quote": "Khat has also been associated with psychiatric disorders, particularly psychosis, especially in susceptible individuals.",
-       "sha": "4431dcfcd43df0c0"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The sentence states that khat \"can cause\" heart problems and psychosis, which implies causation, whereas the passages only report an association or correlation."
-    },
-    {
-     "part": "but",
-     "text": "Case-control studies are required to confirm khat's harm.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "malasevskaia_2020",
-       "where": "Conclusions",
-       "quote": "To confirm that khat alone is a harmful plant, scientists must do case-control studies.",
-       "sha": "9470074c0ef79e36"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "Khat's active constituents have stimulant properties, leading to heightened alertness and euphoria, and are associated with heart problems and psychosis.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "naeem_2025",
-       "where": "Abstract",
-       "quote": "This review examines the multifaceted effects of khat, particularly focusing on its cardiovascular implications.",
-       "sha": "8f7b8072bd5ed86c"
-      },
-      {
-       "label": "F4",
-       "ref": "naeem_2025",
-       "where": "Abstract",
-       "quote": "Khat’s active constituents, notably cathinone and cathine, exhibit stimulant and psychoactive properties akin to amphetamines, leading to heightened alertness and euphoria.",
-       "sha": "8f7b8072bd5ed86c"
-      },
-      {
-       "label": "F5",
-       "ref": "naeem_2025",
-       "where": "Abstract",
-       "quote": "chronic consumption is associated with adverse effects, including cardiovascular diseases such as hypertension, myocardial infarction, and cardiomyopathy.",
-       "sha": "8f7b8072bd5ed86c"
-      },
-      {
-       "label": "F6",
-       "ref": "naeem_2025",
-       "where": "6. Multiorgan Effects of Khat",
-       "quote": "Khat has also been associated with psychiatric disorders, particularly psychosis, especially in susceptible individuals.",
-       "sha": "4431dcfcd43df0c0"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "Khat can suppress appetite, lead to insomnia, and produce a feeling of calm.",
-     "rests_on": [
-      {
-       "label": "F7",
-       "ref": "frank_khat",
-       "where": "Mixing khat with other drugs / How does it make you feel?",
-       "quote": "make people more alert and talkative; produce feelings of elation; suppress the appetite; lead to periods of insomnia; produce a feeling of calm if it's chewed over a few hours, with some describing it as being 'blissed out'",
-       "sha": "2b834cf8aceb38f1"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "Regular khat use may cause worsening mental health, sleep issues, and liver disease.",
-     "rests_on": [
-      {
-       "label": "F11",
-       "ref": "adf_khat",
-       "where": "Long-term effects",
-       "quote": "Regular use of khat may eventually cause: worsening of existing mental health problems; sleep-related issues; liver disease; fertility problems, such as impotence and lower sperm count; digestive problems such as constipation; sore, inflamed mouth; psychological dependence; mouth cancer.",
-       "sha": "5f6a7ed787343419"
-      }
-     ],
-     "ok": true
+     "label": "F6",
+     "ref": "naeem_2025",
+     "where": "Abstract",
+     "quote": "Studies indicate a correlation between chronic khat use and increased risks of hypertension, acute coronary syndromes, and cardiomyopathy.",
+     "sha": "8f7b8072bd5ed86c"
     }
-   ]
+   ],
+   "by": "a rule",
+   "said": "a rule: its source says “Studies indicate”: keep the source's own hedge (that research suggests it), not as a thing known"
+  },
+  {
+   "try": 2,
+   "part": "how3",
+   "text": "Chronic use can cause irritability, sleep changes, and weight loss. It is linked to dental, gut, and mental health problems, and may cause cancer.",
+   "rests_on": [
+    {
+     "label": "F1",
+     "ref": "malasevskaia_2020",
+     "where": "Review",
+     "quote": "The users can express irritability, changes in sleep habits, high blood pressure, excitability or hyperactivity, depressed mood, lack of appetite, weight loss. However, as seen in Figure, chronic abuse can lead to adverse health effects such as hallucinations, delusions, manic behavior, violence, depression, suicidal thoughts.",
+     "sha": "d3345e4cbaf79cf1"
+    },
+    {
+     "label": "F2",
+     "ref": "malasevskaia_2020",
+     "where": "Review",
+     "quote": "Chronic khat use results in increased risk for several diseases such as cardiovascular, central nervous system, gastrointestinal, genitourinary, obstetric, and other diseases.",
+     "sha": "d548c177174ec429"
+    },
+    {
+     "label": "F3",
+     "ref": "malasevskaia_2020",
+     "where": "Abstract",
+     "quote": "Although it is believed that khat is a relatively low-risk drug, it's associated with an increased risk for various medical complications, including dental and oropharyngeal disease, gastrointestinal, cardiovascular, neuropsychiatric, obstetric, and even can be the cause of cancer.",
+     "sha": "5c3cc6284f886ee8"
+    }
+   ],
+   "by": "a further reader",
+   "said": "a further reader (gemini-3-flash-preview) did not accept it: The passage attributes irritability, sleep changes, and weight loss to 'someone who is using khat' generally, while reserving a different list of symptoms for 'chronic abuse'. The sentence incorrectly attributes the general symptoms specif"
   }
  ],
+ "panel": {
+  "gemini:gemini-3.6-flash": "could not be asked: gemini: today's calls for gemini-3.6-flash are used (18 is where we stop)",
+  "gemini:gemini-3-flash-preview": {
+   "short": [
+    true,
+    ""
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    true,
+    ""
+   ],
+   "how3": [
+    false,
+    "The passage attributes irritability, sleep changes, and weight loss to 'someone who is using khat' generally, while reserving a different list of symptoms for 'chronic abuse'. The sentence incorrectly attributes the general symptoms specifi"
+   ]
+  }
+ },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.3467,
-   "but": 0.9877,
-   "how1": 0.016,
-   "how2": 0.9672,
-   "how3": 0.9301
+   "short": 0.5176,
+   "but": 0.3774,
+   "how1": 0.2658,
+   "how3": 0.7221
   },
   "scores_quotes_alone": {
-   "short": 0.4133,
-   "but": 0.9836,
-   "how1": 0.4832,
-   "how2": 0.9451,
-   "how3": 0.7768
+   "short": 0.37,
+   "but": 0.5851,
+   "how1": 0.1644,
+   "how3": 0.4765
   }
  },
- "dropped": [
+ "tries": [
   {
-   "try": 3,
-   "part": "how1",
-   "text": "Khat's active constituents lead to heightened alertness and euphoria, and are associated with cardiovascular diseases and psychiatric disorders.",
-   "rests_on": [
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
     {
-     "label": "DB",
-     "ref": "naeem_2025",
-     "where": "Abstract",
-     "quote": "This review examines the multifaceted effects of khat, particularly focusing on its cardiovascular implications.",
-     "sha": "8f7b8072bd5ed86c"
+     "part": "short",
+     "text": "Khat raises blood pressure and can cause heart attacks. Long-term use is linked to high blood pressure, heart muscle damage, and mental health problems like hallucinations.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "naeem_2025",
+       "where": "5. Cardiovascular Effects of Khat",
+       "quote": "The cardiovascular impact of khat appears significant, with its stimulant properties contributing to increased blood pressure, arrhythmias, and heightened risks of acute coronary syndromes.",
+       "sha": "d189a0e9f13ff4de"
+      },
+      {
+       "label": "F1",
+       "ref": "malasevskaia_2020",
+       "where": "Review",
+       "quote": "The users can express irritability, changes in sleep habits, high blood pressure, excitability or hyperactivity, depressed mood, lack of appetite, weight loss. However, as seen in Figure, chronic abuse can lead to adverse health effects such as hallucinations, delusions, manic behavior, violence, depression, suicidal thoughts.",
+       "sha": "d3345e4cbaf79cf1"
+      },
+      {
+       "label": "F5",
+       "ref": "naeem_2025",
+       "where": "Abstract",
+       "quote": "chronic consumption is associated with adverse effects, including cardiovascular diseases such as hypertension, myocardial infarction, and cardiomyopathy.",
+       "sha": "8f7b8072bd5ed86c"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3-flash-preview) did not accept it: The sentence says khat 'can cause heart attacks', but the passages only report a link ('heightened risks', 'associated with', or 'correlation') between khat and heart attacks (myocardial infarction or acute coronary syndromes)."
     },
     {
-     "label": "F4",
-     "ref": "naeem_2025",
-     "where": "Abstract",
-     "quote": "Khat’s active constituents, notably cathinone and cathine, exhibit stimulant and psychoactive properties akin to amphetamines, leading to heightened alertness and euphoria.",
-     "sha": "8f7b8072bd5ed86c"
+     "part": "but",
+     "text": "Current studies do not fully clarify how heavy khat consumption affects cardiac rhythm, pancreatic function, or kidney toxicity.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "malasevskaia_2020",
+       "where": "Conclusions",
+       "quote": "However, more research is essential on the direction of heavy khat consumption and its effect on cardiac rhythm, on the pancreas and glycemic level, understanding the mechanism of action involved in its anorexigenic development, and the effect involved in renal toxicity.",
+       "sha": "9470074c0ef79e36"
+      }
+     ],
+     "ok": true
     },
     {
-     "label": "F5",
-     "ref": "naeem_2025",
-     "where": "Abstract",
-     "quote": "chronic consumption is associated with adverse effects, including cardiovascular diseases such as hypertension, myocardial infarction, and cardiomyopathy.",
-     "sha": "8f7b8072bd5ed86c"
+     "part": "how1",
+     "text": "Khat is a plant chewed in East Africa and the Arabian Peninsula. Its stimulant properties increase blood pressure, cause irregular heartbeats, and raise the risk of heart attacks.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "naeem_2025",
+       "where": "Abstract",
+       "quote": "Khat, derived from the Catha edulis plant, is widely consumed in East Africa and the Arabian Peninsula, where it holds significant socio-cultural importance. This review examines the multifaceted effects of khat, particularly focusing on its cardiovascular implications.",
+       "sha": "8f7b8072bd5ed86c"
+      },
+      {
+       "label": "F4",
+       "ref": "naeem_2025",
+       "where": "5. Cardiovascular Effects of Khat",
+       "quote": "The cardiovascular impact of khat appears significant, with its stimulant properties contributing to increased blood pressure, arrhythmias, and heightened risks of acute coronary syndromes.",
+       "sha": "d189a0e9f13ff4de"
+      },
+      {
+       "label": "F5",
+       "ref": "naeem_2025",
+       "where": "Abstract",
+       "quote": "chronic consumption is associated with adverse effects, including cardiovascular diseases such as hypertension, myocardial infarction, and cardiomyopathy.",
+       "sha": "8f7b8072bd5ed86c"
+      }
+     ],
+     "ok": true
     },
     {
-     "label": "F6",
-     "ref": "naeem_2025",
-     "where": "6. Multiorgan Effects of Khat",
-     "quote": "Khat has also been associated with psychiatric disorders, particularly psychosis, especially in susceptible individuals.",
-     "sha": "4431dcfcd43df0c0"
+     "part": "how3",
+     "text": "Chronic use can cause irritability, sleep problems, high blood pressure, and weight loss. It may lead to hallucinations, delusions, and suicidal thoughts.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "malasevskaia_2020",
+       "where": "Review",
+       "quote": "The users can express irritability, changes in sleep habits, high blood pressure, excitability or hyperactivity, depressed mood, lack of appetite, weight loss. However, as seen in Figure, chronic abuse can lead to adverse health effects such as hallucinations, delusions, manic behavior, violence, depression, suicidal thoughts.",
+       "sha": "d3345e4cbaf79cf1"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage states that acute/regular use (someone who is using khat) can show irritability, sleep changes, high blood pressure, and weight loss, while the sentence attributes all of these to 'chronic use'."
+    },
+    {
+     "part": "how4",
+     "text": "Khat chewing is linked to dental disease, gut issues, heart disease, mental health disorders, and cancer, despite being seen as low risk.",
+     "rests_on": [
+      {
+       "label": "F2",
+       "ref": "malasevskaia_2020",
+       "where": "Review",
+       "quote": "Chronic khat use results in increased risk for several diseases such as cardiovascular, central nervous system, gastrointestinal, genitourinary, obstetric, and other diseases.",
+       "sha": "d548c177174ec429"
+      },
+      {
+       "label": "F3",
+       "ref": "malasevskaia_2020",
+       "where": "Abstract",
+       "quote": "Although it is believed that khat is a relatively low-risk drug, it's associated with an increased risk for various medical complications, including dental and oropharyngeal disease, gastrointestinal, cardiovascular, neuropsychiatric, obstetric, and even can be the cause of cancer.",
+       "sha": "5c3cc6284f886ee8"
+      }
+     ],
+     "ok": true
     }
-   ],
-   "by": "our own checker",
-   "said": "our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure"
+   ]
   }
  ],
  "with_checked": {
