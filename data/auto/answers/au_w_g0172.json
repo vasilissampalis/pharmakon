@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_g0172",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_g0172",
  "question": "How do barbiturates work in the brain?",
@@ -15,22 +15,25 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-04",
+  "on": "2026-12-13",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
+   "reader": "gemini:gemini-3.5-flash-lite",
    "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "gemini:gemini-3.5-flash-lite",
+   "checker": "groq:openai/gpt-oss-120b",
    "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.1-flash-lite",
-   "team": "team Z",
-   "reader_2": "gemini:gemini-3.1-flash-lite",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "also1_else": "gemini:gemma-4-31b-it"
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team K",
+   "reader_2": "gemini:gemini-3.5-flash-lite",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "groq:qwen/qwen3.8-27b",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "47320221899",
+  "run": "49083099821",
   "read_seconds": 100,
   "from": {
-   "papers": 0,
+   "papers": 1,
    "summaries": 0,
    "official": 0
   },
@@ -38,12 +41,104 @@
   "seconds": 100
  },
  "status": "none",
- "why": "no source that can be read gave a finding for this question (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
+ "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
  "gates": {
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
   "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "read": "1 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 0 official page(s), 0 paper(s) read in summary only"
  },
- "sources": [],
+ "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "zhu_2018",
+    "type": "article-journal",
+    "title": "Structure of a human synaptic GABAA receptor",
+    "author": [
+     {
+      "family": "Zhu",
+      "given": "Shaotong"
+     },
+     {
+      "family": "Noviello",
+      "given": "Colleen M."
+     },
+     {
+      "family": "Teng",
+      "given": "Jinfeng"
+     },
+     {
+      "family": "Walsh",
+      "given": "Richard M.",
+      "suffix": "Jr"
+     },
+     {
+      "family": "Kim",
+      "given": "Jeong Joo"
+     },
+     {
+      "family": "Hibbs",
+      "given": "Ryan E."
+     }
+    ],
+    "container-title": "Nature",
+    "issued": {
+     "date-parts": [
+      [
+       2018
+      ]
+     ]
+    },
+    "DOI": "10.1038/s41586-018-0255-3",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-13",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-13"
+     }
+    },
+    "volume": "559",
+    "issue": "7712",
+    "page": "67-72",
+    "PMCID": "PMC6220708"
+   },
+   "doi": "10.1038/s41586-018-0255-3",
+   "pmcid": "PMC6220708",
+   "title": "Structure of a human synaptic GABAA receptor",
+   "year": 2018,
+   "journal": "Nature",
+   "kind": "other",
+   "people": true,
+   "near": 0.597,
+   "money": [
+    "We thank D. Cawley for antibody production, X. Bai for EM discussion, P. Emsley for guidance in glycosylation tools in Coot, W. Costello for initial construct screening and all members of the Hibbs Lab for discussion. Single-particle cryo-EM data were collected at the University of Texas Southwestern Medical Center Cryo-Electron Microscopy Facility, which is supported by the CPRIT Core Facility Support Award RP170644. We thank D. Nicastro and D. Stoddard for support in facility access and data acquisition. R.W. acknowledges support from the Sara and Frank McKnight Fund for Biochemical Research and the NIH (T32GM008203). R.E.H. is supported by a McKnight Scholar Award, The Welch Foundation (I-1812) and the NIH (DA037492, DA042072, and NS095899).",
+    "Author Information: The authors declare no competing financial interests. Readers are welcome to comment on the online version of the paper."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "We present high resolution cryo-electron microscopy structures of the human α1β2γ2 GABA-A receptor, the predominant isoform in the adult brain.",
+    "text": "structural study of the human synaptic GABA-A receptor using cryo-electron microscopy"
+   },
+   "findings": [
+    {
+     "passage": 21,
+     "where": "The transmembrane region",
+     "quote": "Previous studies indicate the TMD of GABA-A receptors contains a number of solvent-accessible cavities that form the binding sites of numerous drugs and compounds, including barbiturates, anesthetics, neurosteroids and ethanol,",
+     "text": "Previous studies indicate that the transmembrane domain of GABA-A receptors contains solvent-accessible cavities forming binding sites for barbiturates, anesthetics, neurosteroids, and ethanol.",
+     "id": "F1",
+     "second_hand": "Previous studies indicate the TMD of GABA-A receptors contains a number of solvent-accessible cavities that form the binding sites of numerous drugs and compounds, including barbit"
+    }
+   ],
+   "limits": [],
+   "tag": "A"
+  }
+ ],
  "parts": [],
  "complete": false,
  "missing": "",
@@ -79,6 +174,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-04",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question (1 source(s) could not be fetched just now, 1 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -87,6 +190,14 @@
    "read": "full",
    "kind": "other",
    "at": "10.1038/s41586-018-0255-3",
+   "kept": 1,
+   "thrown": []
+  },
+  {
+   "title": "The GABA hypothesis of the pathogenesis of hepatic encephalopathy: current status",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1007/978-3-642-72631-6_56",
    "kept": 0,
    "thrown": [],
    "fault": "it was not read: the time this run has for reading was over"
