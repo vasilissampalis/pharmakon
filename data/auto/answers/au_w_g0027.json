@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_g0027",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_g0027",
  "question": "Is LSA (morning glory seeds, Hawaiian baby woodrose) addictive?",
@@ -15,41 +15,42 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-07",
+  "on": "2026-12-13",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "groq:openai/gpt-oss-120b",
+   "reader": "gemini:gemma-4-31b-it",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "@cf/openai/gpt-oss-120b",
    "planner": "gemini:gemma-4-31b-it",
    "also1": "gemini:gemini-3.5-flash-lite",
    "also2": "gemini:gemini-3.6-flash",
    "team": "team K",
    "reader_2": "gemini:gemini-3.5-flash-lite",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "writer_2": "groq:qwen/qwen3.8-27b",
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
    "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "gemini:gemma-4-31b-it",
    "writer_first": "gemini:gemma-4-26b-a4b-it"
   },
-  "run": "47762328146",
-  "read_seconds": 23,
+  "run": "49045684379",
+  "read_by": {
+   "llama-4-scout-17b-16e-instruct": 2,
+   "gpt-oss-20b": 1
+  },
+  "read_seconds": 21,
   "from": {
-   "papers": 1,
+   "papers": 2,
    "summaries": 0,
    "official": 0
   },
-  "neurons": 0.0,
-  "seconds": 140
+  "neurons": 273.4,
+  "seconds": 152
  },
  "status": "none",
- "why": "no draft passed: broken at try 3: how1: a number that is not in the paper's words it rests on (17)",
+ "why": "no draft passed: broken at try 3: short: words that are not person-first (“abuse”); but: its source says “subjective and neuro-pharmacological effects”: that is what people perceived or said of themselves, not what was measured. Keep the word (“perceived”), or say that people said so",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
-  "read": "2 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “No. LSA seems less likely to make people addicted than LSD because it causes more stomach upset and milder mind-altering effects.”: the word it opens with (“No”) is not the answer the passages bear out: The passages state that LSA has a lower potential for abuse/addiction, not that",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9374) gemma-4-26b-a4b-it gave no answer in the form asked for: qwen3.8-27b wrote from there.",
-  "rules": "broken at try 3: how1: a number that is not in the paper's words it rests on (17)"
+  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "rules": "broken at try 3: short: words that are not person-first (“abuse”); but: its source says “subjective and neuro-pharmacological effects”: that is what people perceived or said of themselves, not what was measured. Keep the word (“perceived”), or say that people said so",
+  "writer": "try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9168) gemma-4-26b-a4b-it gave no answer in the form asked for: llama-3.3-70b-instruct-fp8-fast wrote from there."
  },
  "sources": [
   {
@@ -106,10 +107,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-07",
+     "verified_on": "2026-12-13",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-07"
+      "checked_on": "2026-12-13"
      }
     },
     "volume": "13",
@@ -132,24 +133,32 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "A systematic review was conducted across PubMed, Google Scholar, and Web of Science up to December 2023, using keywords such as “ergine,” “lysergic acid amide,” and “legal high.” Studies were included if they reported original human data on the physical, neurobiological, psychological, or social effects of LSA; seventeen studies were included.",
-    "text": "a systematic review of scientific literature focusing on human data regarding LSA"
+    "quote": "A systematic review was conducted across PubMed, Google Scholar, and Web of Science up to December 2023, using keywords such as “ergine,” “lysergic acid amide,” and “legal high.”",
+    "text": "systematic review of human studies"
    },
    "findings": [
     {
-     "passage": 30,
-     "where": "5. Conclusions",
-     "quote": "LSA appears to have a lower potential for abuse compared to LSD, primarily due to its milder psychotomimetic effects and more pronounced autonomic side effects.",
-     "text": "LSA appears to have a lower potential for abuse compared to LSD, primarily due to its milder psychotomimetic effects and more pronounced autonomic side effects.",
+     "passage": 16,
+     "where": "3. Results › 3.2. Patient Sample and Intoxication Effects",
+     "quote": "Approximately 27 patients (12.3%) required medical attention after LSA use, with no overdoses recorded.",
+     "text": "12.3% of people who used LSA required medical attention.",
      "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 25,
      "where": "4. Discussion",
-     "quote": "Despite its similarities to LSD, LSA appears to have a lower potential for abuse due to its more pronounced autonomic effects, such as gastrointestinal disturbances, and its relatively mild psychotomimetic effects.",
-     "text": "Despite its similarities to LSD, LSA appears to have a lower potential for abuse due to its more pronounced autonomic effects, such as gastrointestinal disturbances, and its relatively mild psychotomimetic effects.",
+     "quote": "LSA appears to have a lower potential for abuse due to its more pronounced autonomic effects, such as gastrointestinal disturbances, and its relatively mild psychotomimetic effects.",
+     "text": "LSA has a lower potential for abuse compared to LSD.",
      "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 30,
+     "where": "5. Conclusions",
+     "quote": "LSA appears to have a lower potential for abuse compared to LSD, primarily due to its milder psychotomimetic effects and more pronounced autonomic side effects.",
+     "text": "LSA has a lower potential for abuse compared to LSD.",
+     "id": "F3",
      "second_hand": ""
     }
    ],
@@ -157,13 +166,124 @@
     {
      "passage": 15,
      "where": "3. Results › 3.1. Sources and Concentrations of LSA",
-     "quote": "These findings underscore the lack of standardization in LSA preparations, complicating both recreational use and clinical investigation.",
-     "text": "There is a lack of standardization in LSA preparations that complicates both recreational use and clinical investigation.",
+     "quote": "Unlike LSD, whose dose–response curve is well established, LSA remains unpredictable, posing challenges for any potential therapeutic application.",
+     "text": "The dose-response curve of LSA is not well established.",
      "id": "L1",
      "second_hand": ""
     }
    ],
    "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "graziano_2017",
+    "type": "article-journal",
+    "title": "Herbal highs: Review on psychoactive effects and neuropharmacology",
+    "author": [
+     {
+      "family": "Graziano",
+      "given": "Silvia"
+     },
+     {
+      "family": "Orsolini",
+      "given": "Laura"
+     },
+     {
+      "family": "Rotolo",
+      "given": "Maria Concetta"
+     },
+     {
+      "family": "Tittarelli",
+      "given": "Roberta"
+     },
+     {
+      "family": "Schifano",
+      "given": "Fabrizio"
+     },
+     {
+      "family": "Pichini",
+      "given": "Simona"
+     }
+    ],
+    "container-title": "Current Neuropharmacology",
+    "issued": {
+     "date-parts": [
+      [
+       2017
+      ]
+     ]
+    },
+    "DOI": "10.2174/1570159x14666161031144427",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-13",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-13"
+     }
+    },
+    "volume": "15",
+    "issue": "5",
+    "PMCID": "PMC5771051"
+   },
+   "doi": "10.2174/1570159x14666161031144427",
+   "pmcid": "PMC5771051",
+   "title": "Herbal Highs: Review on Psychoactive Effects and Neuropharmacology",
+   "year": 2017,
+   "journal": "Current neuropharmacology",
+   "kind": "review",
+   "people": true,
+   "near": 0.379,
+   "money": [
+    "ACKNOWLEDGEMENTSThe authors would like to thank Manuela Pellegrini and Emilia Marchei for their assistance during the preparation of the manuscript."
+   ],
+   "design": {
+    "passage": 2,
+    "where": "Abstract",
+    "quote": "We reviewed psychoactive effects and neuropharmacology of the most used “herbal highs” with characterized active principles, with studies reporting mechanisms of action, pharmacological and subjective effects, eventual secondary effects including intoxications and/or fatalities",
+    "text": "Review of psychoactive effects and neuropharmacology of herbal highs"
+   },
+   "findings": [
+    {
+     "passage": 25,
+     "where": "RESULTS › Argyreia nervosa, Ipomea violacea and Rivea corymbosa: The Plants with Hallucinogenic Seeds",
+     "quote": "The ingestion of seeds could lead to serious psychotic adverse effects, like dissociative reactions and schizophrenic relapses.",
+     "text": "Ingestion of LSA-containing seeds can lead to serious psychotic adverse effects, like dissociative reactions and schizophrenic relapses.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 25,
+     "where": "RESULTS › Argyreia nervosa, Ipomea violacea and Rivea corymbosa: The Plants with Hallucinogenic Seeds",
+     "quote": "LSA has psychomimetic effects (mind alterations, hallucinatory perceptions and state of awareness) similar but 50-100 times less powerful to LSD, that persist for about 4-8 hours.",
+     "text": "LSA has psychomimetic effects similar to but 50-100 times less powerful than LSD, lasting about 4-8 hours.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 69,
+     "where": "Conclusion",
+     "quote": "For certain herbals chronic administration provides evidence for an addiction potential with cognitive impairments, which suggest its classification as a harmful drug;",
+     "text": "Chronic administration of some herbal highs provides evidence for addiction potential with cognitive impairments.",
+     "id": "F6",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 68,
+     "where": "Conclusion",
+     "quote": "This review demonstrates that even if psychoactive plants have been known and used from ancient times, there is still limited information regarding subjective and neuro-pharmacological effects and consequent eventual toxicity when plants are used alone or in combination with “classical” drugs of abuse.",
+     "text": "There is still limited information on the subjective, neuro-pharmacological effects, and toxicity of psychoactive plants.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
+   "tag": "B"
   }
  ],
  "parts": [],
@@ -211,6 +331,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-07",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: broken at try 3: how1: a number that is not in the paper's words it rests on (17)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -219,8 +347,15 @@
    "read": "full",
    "kind": "review",
    "at": "10.3390/pharmacy13040098",
-   "kept": 2,
-   "thrown": []
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Severe adverse outcomes of LSA use include psychosis, and posterior reversible encephalopathy syndrome (PRES).",
+     "quote": "Severe cases included a suicide following agitation and psychosis and a case of posterior reversible encephalopathy syndrome (PRES) likely induced by LSA.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "Psychoactive Substances of Natural Origin: Toxicological Aspects, Therapeutic Properties and Analysis in Biological Samples",
@@ -235,132 +370,125 @@
    "read": "full",
    "kind": "review",
    "at": "10.2174/1570159x14666161031144427",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Psychedelics as a potential treatment for tobacco use disorder: a systematic review",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1007/s44192-024-00095-0",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Effect of Kuberaksha Patra Churna, Vriddhadaru Mula Churna and Kandughna Taila in Shlipada (Manifested filariasis)",
-   "read": "full",
-   "kind": "other",
-   "at": "10.4103/0974-8520.100324",
-   "kept": 0,
-   "thrown": []
-  },
-  {
-   "title": "Evaluation of botanical powders and extracts from Nigerian plants as protectants of maize grains against maize weevil, Sitophilus zeamais (Motschulsky) [Coleoptera: Curculionidae]",
-   "read": "full",
-   "kind": "other",
-   "at": "10.1016/j.bcab.2020.101702",
-   "kept": 0,
-   "thrown": []
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "For some herbal highs, studies on addiction potential and related aspects are lacking.",
+     "quote": "For some others taking into consideration only the recent trends of abuse, studies investigating these aspects are lacking.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   }
  ],
  "plan": {
   "short": [
-   "F1",
    "F2"
   ],
   "direct": "No",
   "but": [
-   "L1"
+   "L2"
   ],
   "how": [
    [
     "DA",
-    "F1",
     "F2"
+   ],
+   [
+    "DB",
+    "F5",
+    "F6"
    ]
   ],
   "unanswered": ""
  },
  "tries": [
   {
-   "try": 2,
+   "try": 1,
    "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Not known. LSA appears to have a lower potential for abuse than LSD, mainly because it causes more stomach upset and milder mind-altering effects.",
+     "text": "No, LSA appears to have a lower potential for addiction compared to LSD. This is due to its more pronounced effects on the gut and its relatively mild effects on the mind.",
      "rests_on": [
-      {
-       "label": "F1",
-       "ref": "castro_2025",
-       "where": "5. Conclusions",
-       "quote": "LSA appears to have a lower potential for abuse compared to LSD, primarily due to its milder psychotomimetic effects and more pronounced autonomic side effects.",
-       "sha": "0d79d65fc03c74e5"
-      },
       {
        "label": "F2",
        "ref": "castro_2025",
        "where": "4. Discussion",
-       "quote": "Despite its similarities to LSD, LSA appears to have a lower potential for abuse due to its more pronounced autonomic effects, such as gastrointestinal disturbances, and its relatively mild psychotomimetic effects.",
+       "quote": "LSA appears to have a lower potential for abuse due to its more pronounced autonomic effects, such as gastrointestinal disturbances, and its relatively mild psychotomimetic effects.",
        "sha": "2185d7f36f824f01"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“abuse”)"
-    },
-    {
-     "part": "but",
-     "text": "LSA preparations are not standardized, which complicates both recreational use and clinical investigation.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "castro_2025",
-       "where": "3. Results › 3.1. Sources and Concentrations of LSA",
-       "quote": "These findings underscore the lack of standardization in LSA preparations, complicating both recreational use and clinical investigation.",
-       "sha": "5624fccbb18cdfa6"
       }
      ],
      "ok": true
     },
     {
+     "part": "but",
+     "text": "There is still limited information on the effects and toxicity of psychoactive plants when they are used alone or with other drugs.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "graziano_2017",
+       "where": "Conclusion",
+       "quote": "This review demonstrates that even if psychoactive plants have been known and used from ancient times, there is still limited information regarding subjective and neuro-pharmacological effects and consequent eventual toxicity when plants are used alone or in combination with “classical” drugs of abuse.",
+       "sha": "820c06e0836daf17"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: its source says “subjective and neuro-pharmacological effects”: that is what people perceived or said of themselves, not what was measured. Keep the word (“perceived”), or say that people said so"
+    },
+    {
      "part": "how1",
-     "text": "In a review of seventeen studies with human data, LSA showed a lower potential for abuse than LSD.",
+     "text": "In a systematic review of human studies, LSA appeared to have a lower potential for addiction than LSD because of its more pronounced effects on the gut and milder effects on the mind.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "castro_2025",
        "where": "Abstract",
-       "quote": "A systematic review was conducted across PubMed, Google Scholar, and Web of Science up to December 2023, using keywords such as “ergine,” “lysergic acid amide,” and “legal high.” Studies were included if they reported original human data on the physical, neurobiological, psychological, or social effects of LSA; seventeen studies were included.",
+       "quote": "A systematic review was conducted across PubMed, Google Scholar, and Web of Science up to December 2023, using keywords such as “ergine,” “lysergic acid amide,” and “legal high.”",
        "sha": "092098331ffb11e1"
       },
-      {
-       "label": "F1",
-       "ref": "castro_2025",
-       "where": "5. Conclusions",
-       "quote": "LSA appears to have a lower potential for abuse compared to LSD, primarily due to its milder psychotomimetic effects and more pronounced autonomic side effects.",
-       "sha": "0d79d65fc03c74e5"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: words that are not person-first (“abuse”)"
-    },
-    {
-     "part": "how2",
-     "text": "This lower potential is linked to more pronounced autonomic effects, such as gastrointestinal disturbances, and milder psychotomimetic effects.",
-     "rests_on": [
       {
        "label": "F2",
        "ref": "castro_2025",
        "where": "4. Discussion",
-       "quote": "Despite its similarities to LSD, LSA appears to have a lower potential for abuse due to its more pronounced autonomic effects, such as gastrointestinal disturbances, and its relatively mild psychotomimetic effects.",
+       "quote": "LSA appears to have a lower potential for abuse due to its more pronounced autonomic effects, such as gastrointestinal disturbances, and its relatively mild psychotomimetic effects.",
        "sha": "2185d7f36f824f01"
       }
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: a word a 14-year-old would not know (“psychotomimetic”): say it in everyday words, or explain it in brackets right after it"
+     "said": "a rule: it repeats 8 words of the short answer (“its more pronounced effects on the gut and”): each line of How adds something the short answer does not already say"
+    },
+    {
+     "part": "how2",
+     "text": "LSA has mind-altering effects similar to LSD but is 50 to 100 times less powerful. For certain herbal highs, using them regularly provides evidence for addiction potential and cognitive impairments.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "graziano_2017",
+       "where": "Abstract",
+       "quote": "We reviewed psychoactive effects and neuropharmacology of the most used “herbal highs” with characterized active principles, with studies reporting mechanisms of action, pharmacological and subjective effects, eventual secondary effects including intoxications and/or fatalities",
+       "sha": "df58c20c86ddc773"
+      },
+      {
+       "label": "F5",
+       "ref": "graziano_2017",
+       "where": "RESULTS › Argyreia nervosa, Ipomea violacea and Rivea corymbosa: The Plants with Hallucinogenic Seeds",
+       "quote": "LSA has psychomimetic effects (mind alterations, hallucinatory perceptions and state of awareness) similar but 50-100 times less powerful to LSD, that persist for about 4-8 hours.",
+       "sha": "fb8d1a9e5bf7ab6e"
+      },
+      {
+       "label": "F6",
+       "ref": "graziano_2017",
+       "where": "Conclusion",
+       "quote": "For certain herbals chronic administration provides evidence for an addiction potential with cognitive impairments, which suggest its classification as a harmful drug;",
+       "sha": "914ecb1172c9e71a"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: its source says “subjective effects”: that is what people perceived or said of themselves, not what was measured. Keep the word (“perceived”), or say that people said so"
     }
    ]
   },
@@ -370,68 +498,77 @@
    "parts": [
     {
      "part": "short",
-     "text": "Not known. LSA appears to have a lower potential for addiction than LSD, mainly because it causes more stomach upset and milder mind-altering effects.",
+     "text": "No, LSA has a lower potential for abuse. Its effects are mild.",
      "rests_on": [
-      {
-       "label": "F1",
-       "ref": "castro_2025",
-       "where": "5. Conclusions",
-       "quote": "LSA appears to have a lower potential for abuse compared to LSD, primarily due to its milder psychotomimetic effects and more pronounced autonomic side effects.",
-       "sha": "0d79d65fc03c74e5"
-      },
       {
        "label": "F2",
        "ref": "castro_2025",
        "where": "4. Discussion",
-       "quote": "Despite its similarities to LSD, LSA appears to have a lower potential for abuse due to its more pronounced autonomic effects, such as gastrointestinal disturbances, and its relatively mild psychotomimetic effects.",
-       "sha": "2185d7f36f824f01"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "LSA preparations are not standardized, which makes it hard to know exactly what people are taking or how strong it is.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "castro_2025",
-       "where": "3. Results › 3.1. Sources and Concentrations of LSA",
-       "quote": "These findings underscore the lack of standardization in LSA preparations, complicating both recreational use and clinical investigation.",
-       "sha": "5624fccbb18cdfa6"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how1",
-     "text": "In a review of 17 studies with human data, LSA was linked to more stomach problems and milder mind-altering effects than LSD.",
-     "rests_on": [
-      {
-       "label": "DA",
-       "ref": "castro_2025",
-       "where": "Abstract",
-       "quote": "A systematic review was conducted across PubMed, Google Scholar, and Web of Science up to December 2023, using keywords such as “ergine,” “lysergic acid amide,” and “legal high.” Studies were included if they reported original human data on the physical, neurobiological, psychological, or social effects of LSA; seventeen studies were included.",
-       "sha": "092098331ffb11e1"
-      },
-      {
-       "label": "F1",
-       "ref": "castro_2025",
-       "where": "5. Conclusions",
-       "quote": "LSA appears to have a lower potential for abuse compared to LSD, primarily due to its milder psychotomimetic effects and more pronounced autonomic side effects.",
-       "sha": "0d79d65fc03c74e5"
-      },
-      {
-       "label": "F2",
-       "ref": "castro_2025",
-       "where": "4. Discussion",
-       "quote": "Despite its similarities to LSD, LSA appears to have a lower potential for abuse due to its more pronounced autonomic effects, such as gastrointestinal disturbances, and its relatively mild psychotomimetic effects.",
+       "quote": "LSA appears to have a lower potential for abuse due to its more pronounced autonomic effects, such as gastrointestinal disturbances, and its relatively mild psychotomimetic effects.",
        "sha": "2185d7f36f824f01"
       }
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: a number that is not in the paper's words it rests on (17)"
+     "said": "a rule: words that are not person-first (“abuse”)"
+    },
+    {
+     "part": "but",
+     "text": "There is still limited information on its effects.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "graziano_2017",
+       "where": "Conclusion",
+       "quote": "This review demonstrates that even if psychoactive plants have been known and used from ancient times, there is still limited information regarding subjective and neuro-pharmacological effects and consequent eventual toxicity when plants are used alone or in combination with “classical” drugs of abuse.",
+       "sha": "820c06e0836daf17"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: its source says “subjective and neuro-pharmacological effects”: that is what people perceived or said of themselves, not what was measured. Keep the word (“perceived”), or say that people said so"
+    },
+    {
+     "part": "how1",
+     "text": "In human studies, LSA has more pronounced autonomic effects.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "castro_2025",
+       "where": "Abstract",
+       "quote": "A systematic review was conducted across PubMed, Google Scholar, and Web of Science up to December 2023, using keywords such as “ergine,” “lysergic acid amide,” and “legal high.”",
+       "sha": "092098331ffb11e1"
+      },
+      {
+       "label": "F2",
+       "ref": "castro_2025",
+       "where": "4. Discussion",
+       "quote": "LSA appears to have a lower potential for abuse due to its more pronounced autonomic effects, such as gastrointestinal disturbances, and its relatively mild psychotomimetic effects.",
+       "sha": "2185d7f36f824f01"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "In reviews of herbal highs, chronic use shows addiction potential.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "graziano_2017",
+       "where": "Abstract",
+       "quote": "We reviewed psychoactive effects and neuropharmacology of the most used “herbal highs” with characterized active principles, with studies reporting mechanisms of action, pharmacological and subjective effects, eventual secondary effects including intoxications and/or fatalities",
+       "sha": "df58c20c86ddc773"
+      },
+      {
+       "label": "F6",
+       "ref": "graziano_2017",
+       "where": "Conclusion",
+       "quote": "For certain herbals chronic administration provides evidence for an addiction potential with cognitive impairments, which suggest its classification as a harmful drug;",
+       "sha": "914ecb1172c9e71a"
+      }
+     ],
+     "ok": true
     }
    ]
   }
