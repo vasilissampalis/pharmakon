@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_g0197",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_g0197",
  "question": "How does PCP work in the brain?",
@@ -17,44 +17,38 @@
   "pcp"
  ],
  "made": {
-  "on": "2026-12-08",
+  "on": "2026-12-13",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "@cf/openai/gpt-oss-120b",
-   "planner": "groq:openai/gpt-oss-120b",
+   "reader": "gemini:gemma-4-31b-it",
+   "writer": "gemini:gemma-4-26b-a4b-it",
+   "checker": "groq:openai/gpt-oss-120b",
+   "planner": "gemini:gemma-4-31b-it",
    "also1": "gemini:gemini-3.5-flash-lite",
    "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "team": "team K",
+   "reader_2": "gemini:gemini-3.5-flash-lite",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
    "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "47967711080",
-  "read_by": {
-   "gemini-3.5-flash-lite": 2,
-   "gpt-oss-20b": 1,
-   "gemini-3.1-flash-lite": 1
-  },
-  "read_seconds": 63,
+  "run": "49096054420",
+  "read_seconds": 20,
   "from": {
    "papers": 2,
    "summaries": 0,
-   "official": 2
+   "official": 1
   },
-  "neurons": 557.7,
-  "seconds": 214
+  "neurons": 0.0,
+  "seconds": 385
  },
  "status": "none",
- "why": "the answer was not accepted: our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure",
+ "why": "no draft passed: not accepted at try 1: a second reader did not accept short (Includes the bracketed explanation \"[switches on brain cells that glutamate turns on]\" which is not stated in any passage.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "read": "9 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “PCP blocks NMDA receptors, which stop the inflow of calcium. It also blocks other brain signals at high doses.”: a further reader (gemini-3.6-flash) did not accept it: The passages do not state that NMDA receptors stop the inflow of calcium (blocking them blocks calcium inflow) nor",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.02, but 0.22, how1 0.22, how2 0.12, how3 0.83, how4 0.76",
-  "check": "short: NOT accepted: our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure; but: NOT accepted: Adds an inference ('suggesting it may not act directly there') not stated in the passage; the passage only reports little influence on firing.; how1: accepted; how2: accepted; how3: accepted; how4: accepted",
-  "rules": "2 How-do-we-know line(s) left out for a rule (how1: a word a 14-year-old would not know (“antagonist”): say it in everyday words, or explain it in brackets right after it; how2: a word a 14-year-old would not know (“GABAergic”): say it in everyday words, or explain it in brackets right after it)"
+  "read": "6 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how2: it repeats 11 words of the short answer (“the nmda receptor switches on brain cells that glutamate”): each line of How adds something the short answer does not already say)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.05, but 0.17, how1 0.85, how3 0.06",
+  "check": "not accepted at try 1: a second reader did not accept short (Includes the bracketed explanation \"[switches on brain cells that glutamate turns on]\" which is not stated in any passage.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+  "writer": "try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9326) try 3: no JSON (how the reply ended: length; reasoned 0 characters, wrote 10176)"
  },
  "sources": [
   {
@@ -95,10 +89,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-08",
+     "verified_on": "2026-12-13",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-08"
+      "checked_on": "2026-12-13"
      }
     },
     "volume": "10",
@@ -117,39 +111,44 @@
    "money": [
     "The authors declare no competing interests."
    ],
-   "design": null,
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "In this review, we summarize studies on the behavioral and metabolic effects of PCP and the cellular and circuitary targets of PCP in the PFC and hippocampus (HIP).",
+    "text": "a review of studies on the behavioral and metabolic effects of PCP and its cellular and circuitary targets in rodents"
+   },
    "findings": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "Phencyclidine (PCP), a noncompetitive N-methyl-D-aspartate receptor (NMDAR) antagonist, rapidly induces both positive and negative symptoms of SZ as well as stable SZ-related cognitive impairment in rodents.",
-     "text": "PCP rapidly induces both positive and negative symptoms of schizophrenia and stable cognitive impairment in rodents.",
+     "passage": 4,
+     "where": "Effects of PCP on psychological behaviors",
+     "quote": "At low concentrations (lower than the anesthetic dose), PCP binds to corresponding sites on the ion channels of NMDA receptors (NMDARs) and blocks Ca2+ inflow",
+     "text": "At low concentrations, PCP binds to ion channels of NMDA receptors and blocks the inflow of calcium.",
      "id": "F1",
-     "second_hand": ""
-    },
-    {
-     "passage": 20,
-     "where": "Neuronal targets of PCP",
-     "quote": "systemic administration of PCP (i.p.) produces sustained, tonic, and mild excitation rather than epileptiform firing of mPFC neurons in freely moving rats",
-     "text": "Systemic administration of PCP causes sustained, tonic excitation of medial prefrontal cortex neurons in freely moving rats.",
-     "id": "F2",
      "second_hand": ""
     },
     {
      "passage": 29,
      "where": "Circuitary targets of PCP › Ventral HIP-PFC pathway",
-     "quote": "Taken together, these findings support the hypothesis that PCP preferentially inhibits GABAergic neurons in the vHIP, which in turn leads to disinhibition of hippocampal pyramidal cells as well as excessive and pathological activation of vHIP-PFC projections.",
-     "text": "PCP preferentially inhibits GABAergic neurons in the ventral hippocampus, leading to disinhibition of hippocampal pyramidal cells and excessive activation of ventral HIP–PFC projections.",
+     "quote": "PCP preferentially inhibits GABAergic neurons in the vHIP, which in turn leads to disinhibition of hippocampal pyramidal cells as well as excessive and pathological activation of vHIP-PFC projections.",
+     "text": "PCP preferentially inhibits GABAergic neurons in the ventral hippocampus, leading to the disinhibition of hippocampal pyramidal cells and the pathological activation of ventral hippocampus-prefrontal cortex projections.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 4,
+     "where": "Effects of PCP on psychological behaviors",
+     "quote": "at high concentrations (anesthetic doses), it also blocks receptors of many other transmitter systems, including the norepinephrine, serotonin, and dopamine systems, as well as voltage-dependent sodium channels, potassium channels",
+     "text": "At high anesthetic doses, PCP blocks receptors for norepinephrine, serotonin, and dopamine, as well as voltage-dependent sodium and potassium channels.",
      "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 28,
-     "where": "Circuitary targets of PCP › Ventral HIP-PFC pathway",
-     "quote": "microiontophoretic application of PCP directly into the PFC exerts little influence on the spontaneous firing activity of PFC neurons",
-     "text": "Microiontophoretic application of PCP into the PFC has little influence on spontaneous firing, suggesting PCP may not directly affect PFC neurons.",
+     "passage": 23,
+     "where": "Circuitary targets of PCP",
+     "quote": "There are several hypotheses regarding the mechanism by which PCP decreases NMDAR function and triggers subsequent changes.",
+     "text": "There are multiple hypotheses regarding how PCP decreases NMDAR function and triggers subsequent changes.",
      "id": "L1",
      "second_hand": ""
     }
@@ -194,10 +193,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-08",
+     "verified_on": "2026-12-13",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-08"
+      "checked_on": "2026-12-13"
      }
     },
     "volume": "42",
@@ -220,22 +219,22 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "This multidisciplinary review examines the pharmacology/direct effects on consciousness, effectiveness in depression and acute suicidality, and safety of these fast‐acting NMDA antagonists.",
-    "text": "a multidisciplinary review of NMDA receptor antagonists for depression"
+    "text": "a multidisciplinary review of the pharmacology, effectiveness, and safety of NMDA receptor antagonists"
    },
    "findings": [
-    {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "At subanesthetic doses, the two drugs, along with their older congener, phencyclidine (PCP), induce a transient, altered mental state by blocking the N‐methyl‐D‐aspartate (NMDA) receptor for glutamate, the primary excitatory neurotransmitter in the mammalian central nervous system.",
-     "text": "At subanesthetic doses, phencyclidine (PCP) induces a transient, altered mental state by blocking the N-methyl-D-aspartate (NMDA) receptor for glutamate.",
-     "id": "F4",
-     "second_hand": ""
-    },
     {
      "passage": 3,
      "where": "INTRODUCTION",
      "quote": "All three drugs share a chemically related structure, have similar direct effects on consciousness, and have a primary mechanism of action as fast‐acting antagonists of the NMDA receptor.",
-     "text": "Phencyclidine (PCP) has a primary mechanism of action as a fast-acting antagonist of the NMDA receptor.",
+     "text": "PCP acts primarily as a fast-acting antagonist of the NMDA receptor.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "At subanesthetic doses, the two drugs, along with their older congener, phencyclidine (PCP), induce a transient, altered mental state by blocking the N‐methyl‐D‐aspartate (NMDA) receptor for glutamate",
+     "text": "At subanesthetic doses, PCP induces a transient, altered mental state by blocking the NMDA receptor for glutamate.",
      "id": "F5",
      "second_hand": ""
     }
@@ -245,7 +244,7 @@
      "passage": 11,
      "where": "PHARMACOLOGY › Effects on consciousness",
      "quote": "Direct effects of PCP, an even more potent NMDA antagonist than ketamine, were less systematically measured since it was primarily an illicit street drug in the late 1960s and 1970s.",
-     "text": "Direct effects of PCP were less systematically measured since it was primarily an illicit street drug in the late 1960s and 1970s.",
+     "text": "Direct effects of PCP were less systematically measured because it was primarily an illicit street drug.",
      "id": "L2",
      "second_hand": ""
     }
@@ -278,14 +277,14 @@
       [
        2026,
        12,
-       8
+       13
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-08"
+     "verified_on": "2026-12-13"
     },
     "publisher": "Government of Canada"
    },
@@ -313,84 +312,11 @@
    ],
    "limits": [],
    "tag": "C"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "frank_pcp",
-    "type": "webpage",
-    "title": "PCP",
-    "author": [
-     {
-      "literal": "FRANK"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      []
-     ]
-    },
-    "URL": "https://www.talktofrank.com/drug/pcp",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       12,
-       8
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-08"
-    }
-   },
-   "title": "PCP",
-   "year": null,
-   "kind": "official",
-   "people": true,
-   "near": 0.63,
-   "name": "FRANK",
-   "short": "FRANK",
-   "tier": 1,
-   "address": "https://www.talktofrank.com/drug/pcp",
-   "money": [],
-   "label": false,
-   "design": null,
-   "findings": [
-    {
-     "passage": 4,
-     "where": "Mixing PCP with other drugs / How does it make you feel?",
-     "quote": "PCP is an anaesthetic and painkiller, which means that it can produce dreamlike and ‘floaty’ or numb feelings.",
-     "text": "PCP is an anaesthetic and painkiller that can produce dreamlike, floaty, or numb feelings.",
-     "id": "F7",
-     "second_hand": ""
-    },
-    {
-     "passage": 6,
-     "where": "Mixing PCP with other drugs / Physical health risks",
-     "quote": "PCP is an anaesthetic and was designed to stop people feeling pain during operations.",
-     "text": "PCP is an anaesthetic designed to stop people from feeling pain during operations.",
-     "id": "F8",
-     "second_hand": ""
-    },
-    {
-     "passage": 4,
-     "where": "Mixing PCP with other drugs / How does it make you feel?",
-     "quote": "It can change how you see reality. You can have hallucinations and see and hear things that aren’t there.",
-     "text": "PCP can change how people see reality and cause hallucinations where they see and hear things that are not there.",
-     "id": "F9",
-     "second_hand": ""
-    }
-   ],
-   "limits": [],
-   "tag": "D"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "involvement of other receptors such as dopamine or sigma",
+ "missing": "",
  "wanted": [
   {
    "doi": "10.1176/ajp.148.10.1301",
@@ -439,6 +365,14 @@
    "why": "the answer was not accepted: a further reader (gemini-3.6-flash) did not accept it: The passages do not state that NMDA receptors stop the inflow of calcium (blocking them blocks calcium inflow) nor do they mention 'other brain signals'.",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-08",
+   "lane": 19,
+   "status": "none",
+   "why": "the answer was not accepted: our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -448,20 +382,7 @@
    "kind": "review",
    "at": "10.1038/s41537-024-00485-x",
    "kept": 3,
-   "thrown": [
-    {
-     "kind": "text",
-     "text": "Review of animal models studying PCP effects on schizophrenia-like symptoms",
-     "quote": "Phencyclidine (PCP), a noncompetitive N-methyl-D-aspartate receptor (NMDAR) antagonist, rapidly induces both positive and negative symptoms of SZ as well as stable SZ-related cognitive impairment in r",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "Direct injection of PCP into the medial prefrontal cortex does not activate neurons there, indicating the effect is not due to local action.",
-     "quote": "Direct injection of PCP into the local mPFC does not activate neurons in this region",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Safety and effectiveness of NMDA receptor antagonists for depression: A multidisciplinary review",
@@ -484,15 +405,15 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.talktofrank.com/drug/pcp",
-   "kept": 3,
+   "kept": 0,
    "thrown": []
   }
  ],
  "plan": {
   "short": [
+   "F4",
    "F5",
-   "F2",
-   "F3"
+   "F1"
   ],
   "direct": "",
   "but": [
@@ -500,41 +421,69 @@
   ],
   "how": [
    [
-    "F5",
-    "F4"
-   ],
-   [
-    "F2",
-    "F3"
-   ],
-   [
     "F6"
    ],
    [
-    "F9"
+    "DB",
+    "F4",
+    "F5"
+   ],
+   [
+    "DA",
+    "F1",
+    "F2",
+    "F3"
    ]
   ],
-  "unanswered": "involvement of other receptors such as dopamine or sigma"
+  "unanswered": ""
  },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how2",
+   "text": "In a multidisciplinary review, PCP was found to act primarily as a fast-acting blocker of the NMDA receptor [switches on brain cells that glutamate turns on].",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "moore_2022",
+     "where": "Abstract",
+     "quote": "This multidisciplinary review examines the pharmacology/direct effects on consciousness, effectiveness in depression and acute suicidality, and safety of these fast‐acting NMDA antagonists.",
+     "sha": "5d87d56d4d29eef2"
+    },
+    {
+     "label": "F4",
+     "ref": "moore_2022",
+     "where": "INTRODUCTION",
+     "quote": "All three drugs share a chemically related structure, have similar direct effects on consciousness, and have a primary mechanism of action as fast‐acting antagonists of the NMDA receptor.",
+     "sha": "9502cad5d887a1c7"
+    },
+    {
+     "label": "F5",
+     "ref": "moore_2022",
+     "where": "Abstract",
+     "quote": "At subanesthetic doses, the two drugs, along with their older congener, phencyclidine (PCP), induce a transient, altered mental state by blocking the N‐methyl‐D‐aspartate (NMDA) receptor for glutamate",
+     "sha": "5d87d56d4d29eef2"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 11 words of the short answer (“the nmda receptor switches on brain cells that glutamate”): each line of How adds something the short answer does not already say"
+  }
+ ],
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.0221,
-   "but": 0.2159,
-   "how1": 0.2214,
-   "how2": 0.1238,
-   "how3": 0.835,
-   "how4": 0.7629
+   "short": 0.0464,
+   "but": 0.1678,
+   "how1": 0.8547,
+   "how3": 0.0608
   },
   "scores_quotes_alone": {
-   "short": 0.0684,
-   "but": 0.0507,
-   "how1": 0.0724,
-   "how2": 0.2285,
-   "how3": 0.8734,
-   "how4": 0.5347
+   "short": 0.2944,
+   "but": 0.1569,
+   "how1": 0.8407,
+   "how3": 0.1789
   }
  },
  "tries": [
@@ -544,169 +493,50 @@
    "parts": [
     {
      "part": "short",
-     "text": "PCP blocks NMDA receptors, which are switches on brain cells that glutamate turns on. In rats, this causes constant firing in the prefrontal cortex and over-activity in the hippocampus.",
+     "text": "PCP works primarily by blocking the NMDA receptor [switches on brain cells that glutamate turns on]. At low doses, it blocks calcium from flowing into these cells, which can cause a temporary, altered mental state.",
      "rests_on": [
       {
-       "label": "F5",
-       "ref": "moore_2022",
-       "where": "INTRODUCTION",
-       "quote": "All three drugs share a chemically related structure, have similar direct effects on consciousness, and have a primary mechanism of action as fast‐acting antagonists of the NMDA receptor.",
-       "sha": "9502cad5d887a1c7"
-      },
-      {
-       "label": "F2",
+       "label": "F1",
        "ref": "li_2024",
-       "where": "Neuronal targets of PCP",
-       "quote": "systemic administration of PCP (i.p.) produces sustained, tonic, and mild excitation rather than epileptiform firing of mPFC neurons in freely moving rats",
-       "sha": "76d7648a821df17c"
-      },
-      {
-       "label": "F3",
-       "ref": "li_2024",
-       "where": "Circuitary targets of PCP › Ventral HIP-PFC pathway",
-       "quote": "Taken together, these findings support the hypothesis that PCP preferentially inhibits GABAergic neurons in the vHIP, which in turn leads to disinhibition of hippocampal pyramidal cells as well as excessive and pathological activation of vHIP-PFC projections.",
-       "sha": "72ba92846fb08477"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage does not describe NMDA receptors as \"switches on brain cells that glutamate turns on\" and does not state that PCP causes \"constant firing\" in prefrontal cortex; it reports only sustained tonic mild excitation."
-    },
-    {
-     "part": "but",
-     "text": "Directly applying PCP to the prefrontal cortex in rats had little effect on neuron firing, so it may not act directly on those cells.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "li_2024",
-       "where": "Circuitary targets of PCP › Ventral HIP-PFC pathway",
-       "quote": "microiontophoretic application of PCP directly into the PFC exerts little influence on the spontaneous firing activity of PFC neurons",
-       "sha": "50341cb9b773debc"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage reports little effect of direct PCP application on PFC firing, but does not state the conclusion \"may not act directly on those cells\"; that speculative inference is not in the source."
-    },
-    {
-     "part": "how1",
-     "text": "PCP works as a fast-acting blocker of NMDA receptors, the main excitatory switches in the brain.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "moore_2022",
-       "where": "INTRODUCTION",
-       "quote": "All three drugs share a chemically related structure, have similar direct effects on consciousness, and have a primary mechanism of action as fast‐acting antagonists of the NMDA receptor.",
-       "sha": "9502cad5d887a1c7"
+       "where": "Effects of PCP on psychological behaviors",
+       "quote": "At low concentrations (lower than the anesthetic dose), PCP binds to corresponding sites on the ion channels of NMDA receptors (NMDARs) and blocks Ca2+ inflow",
+       "sha": "e8d49c9e88ff1eb0"
       },
       {
        "label": "F4",
        "ref": "moore_2022",
+       "where": "INTRODUCTION",
+       "quote": "All three drugs share a chemically related structure, have similar direct effects on consciousness, and have a primary mechanism of action as fast‐acting antagonists of the NMDA receptor.",
+       "sha": "9502cad5d887a1c7"
+      },
+      {
+       "label": "F5",
+       "ref": "moore_2022",
        "where": "Abstract",
-       "quote": "At subanesthetic doses, the two drugs, along with their older congener, phencyclidine (PCP), induce a transient, altered mental state by blocking the N‐methyl‐D‐aspartate (NMDA) receptor for glutamate, the primary excitatory neurotransmitter in the mammalian central nervous system.",
+       "quote": "At subanesthetic doses, the two drugs, along with their older congener, phencyclidine (PCP), induce a transient, altered mental state by blocking the N‐methyl‐D‐aspartate (NMDA) receptor for glutamate",
        "sha": "5d87d56d4d29eef2"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "While the passage calls PCP a fast‑acting NMDA antagonist, it does not label NMDA receptors as \"the main excitatory switches in the brain\"."
-    },
-    {
-     "part": "how2",
-     "text": "In rats, PCP caused constant, mild firing in the prefrontal cortex and over-activated the link between the hippocampus and prefrontal cortex.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "li_2024",
-       "where": "Neuronal targets of PCP",
-       "quote": "systemic administration of PCP (i.p.) produces sustained, tonic, and mild excitation rather than epileptiform firing of mPFC neurons in freely moving rats",
-       "sha": "76d7648a821df17c"
-      },
-      {
-       "label": "F3",
-       "ref": "li_2024",
-       "where": "Circuitary targets of PCP › Ventral HIP-PFC pathway",
-       "quote": "Taken together, these findings support the hypothesis that PCP preferentially inhibits GABAergic neurons in the vHIP, which in turn leads to disinhibition of hippocampal pyramidal cells as well as excessive and pathological activation of vHIP-PFC projections.",
-       "sha": "72ba92846fb08477"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage mentions \"mild excitation\" (not \"constant\" firing) of PFC neurons and over‑activation of the hippocampus‑PFC pathway, but the claim of \"constant\" firing is not supported."
-    },
-    {
-     "part": "how3",
-     "text": "When smoked or snorted, PCP enters the bloodstream and brain quickly, causing immediate effects.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "healthcanada_pcp",
-       "where": "Short-term effects of PCP",
-       "quote": "If you smoke or snort it, PCP enters your bloodstream and brain rapidly causing immediate effects.",
-       "sha": "160e3f6eb2a52699"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how4",
-     "text": "PCP can change how people see reality and cause hallucinations where they see and hear things that are not there.",
-     "rests_on": [
-      {
-       "label": "F9",
-       "ref": "frank_pcp",
-       "where": "Mixing PCP with other drugs / How does it make you feel?",
-       "quote": "It can change how you see reality. You can have hallucinations and see and hear things that aren’t there.",
-       "sha": "542c851ad38ccf15"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "PCP blocks NMDA receptors, the main excitatory docking points for glutamate. In rats, this causes sustained, mild excitation in the prefrontal cortex.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "moore_2022",
-       "where": "INTRODUCTION",
-       "quote": "All three drugs share a chemically related structure, have similar direct effects on consciousness, and have a primary mechanism of action as fast‐acting antagonists of the NMDA receptor.",
-       "sha": "9502cad5d887a1c7"
-      },
-      {
-       "label": "F2",
-       "ref": "li_2024",
-       "where": "Neuronal targets of PCP",
-       "quote": "systemic administration of PCP (i.p.) produces sustained, tonic, and mild excitation rather than epileptiform firing of mPFC neurons in freely moving rats",
-       "sha": "76d7648a821df17c"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "Adds claim that NMDA receptors are the main excitatory docking points for glutamate, which is not stated in the passages."
+     "said": "Includes the bracketed explanation \"[switches on brain cells that glutamate turns on]\" which is not stated in any passage."
     },
     {
      "part": "but",
-     "text": "Direct application of PCP into the prefrontal cortex had little influence on the spontaneous firing of neurons there.",
+     "text": "As of 2024, there are several different ideas about how blocking these receptors triggers later changes in the brain.",
      "rests_on": [
       {
        "label": "L1",
        "ref": "li_2024",
-       "where": "Circuitary targets of PCP › Ventral HIP-PFC pathway",
-       "quote": "microiontophoretic application of PCP directly into the PFC exerts little influence on the spontaneous firing activity of PFC neurons",
-       "sha": "50341cb9b773debc"
+       "where": "Circuitary targets of PCP",
+       "quote": "There are several hypotheses regarding the mechanism by which PCP decreases NMDAR function and triggers subsequent changes.",
+       "sha": "12f285f175f3cca2"
       }
      ],
      "ok": true
     },
     {
-     "part": "how3",
+     "part": "how1",
      "text": "When smoked or snorted, PCP enters the bloodstream and brain rapidly to cause immediate effects.",
      "rests_on": [
       {
@@ -720,185 +550,46 @@
      "ok": true
     },
     {
-     "part": "how4",
-     "text": "PCP can change how people see reality and cause hallucinations where they see and hear things that are not there.",
+     "part": "how3",
+     "text": "In studies on rodents, low doses of PCP block calcium from entering cells through NMDA receptors, while high doses also block receptors for dopamine, serotonin, and norepinephrine.",
      "rests_on": [
       {
-       "label": "F9",
-       "ref": "frank_pcp",
-       "where": "Mixing PCP with other drugs / How does it make you feel?",
-       "quote": "It can change how you see reality. You can have hallucinations and see and hear things that aren’t there.",
-       "sha": "542c851ad38ccf15"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 3,
-   "why": "the last draft: no answer",
-   "parts": [
-    {
-     "part": "short",
-     "text": "PCP blocks NMDA receptors, which are docking points for glutamate. In rats, this causes sustained excitation in the prefrontal cortex and disinhibition in the hippocampus.",
-     "rests_on": [
+       "label": "DA",
+       "ref": "li_2024",
+       "where": "Abstract",
+       "quote": "In this review, we summarize studies on the behavioral and metabolic effects of PCP and the cellular and circuitary targets of PCP in the PFC and hippocampus (HIP).",
+       "sha": "ee508de75b136866"
+      },
       {
-       "label": "F5",
-       "ref": "moore_2022",
-       "where": "INTRODUCTION",
-       "quote": "All three drugs share a chemically related structure, have similar direct effects on consciousness, and have a primary mechanism of action as fast‐acting antagonists of the NMDA receptor.",
-       "sha": "9502cad5d887a1c7"
+       "label": "F1",
+       "ref": "li_2024",
+       "where": "Effects of PCP on psychological behaviors",
+       "quote": "At low concentrations (lower than the anesthetic dose), PCP binds to corresponding sites on the ion channels of NMDA receptors (NMDARs) and blocks Ca2+ inflow",
+       "sha": "e8d49c9e88ff1eb0"
       },
       {
        "label": "F2",
        "ref": "li_2024",
-       "where": "Neuronal targets of PCP",
-       "quote": "systemic administration of PCP (i.p.) produces sustained, tonic, and mild excitation rather than epileptiform firing of mPFC neurons in freely moving rats",
-       "sha": "76d7648a821df17c"
+       "where": "Circuitary targets of PCP › Ventral HIP-PFC pathway",
+       "quote": "PCP preferentially inhibits GABAergic neurons in the vHIP, which in turn leads to disinhibition of hippocampal pyramidal cells as well as excessive and pathological activation of vHIP-PFC projections.",
+       "sha": "72ba92846fb08477"
       },
       {
        "label": "F3",
        "ref": "li_2024",
-       "where": "Circuitary targets of PCP › Ventral HIP-PFC pathway",
-       "quote": "Taken together, these findings support the hypothesis that PCP preferentially inhibits GABAergic neurons in the vHIP, which in turn leads to disinhibition of hippocampal pyramidal cells as well as excessive and pathological activation of vHIP-PFC projections.",
-       "sha": "72ba92846fb08477"
-      }
-     ],
-     "ok": false,
-     "by": "our own checker",
-     "said": "our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure"
-    },
-    {
-     "part": "but",
-     "text": "Direct application of PCP to the prefrontal cortex in rats had little effect on neuron firing, suggesting it may not act directly there.",
-     "rests_on": [
-      {
-       "label": "L1",
-       "ref": "li_2024",
-       "where": "Circuitary targets of PCP › Ventral HIP-PFC pathway",
-       "quote": "microiontophoretic application of PCP directly into the PFC exerts little influence on the spontaneous firing activity of PFC neurons",
-       "sha": "50341cb9b773debc"
+       "where": "Effects of PCP on psychological behaviors",
+       "quote": "at high concentrations (anesthetic doses), it also blocks receptors of many other transmitter systems, including the norepinephrine, serotonin, and dopamine systems, as well as voltage-dependent sodium channels, potassium channels",
+       "sha": "e8d49c9e88ff1eb0"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "Adds an inference ('suggesting it may not act directly there') not stated in the passage; the passage only reports little influence on firing."
-    },
-    {
-     "part": "how1",
-     "text": "PCP acts as a fast-acting blocker of NMDA receptors, the docking points for glutamate, the main excitatory signal in the brain.",
-     "rests_on": [
-      {
-       "label": "F5",
-       "ref": "moore_2022",
-       "where": "INTRODUCTION",
-       "quote": "All three drugs share a chemically related structure, have similar direct effects on consciousness, and have a primary mechanism of action as fast‐acting antagonists of the NMDA receptor.",
-       "sha": "9502cad5d887a1c7"
-      },
-      {
-       "label": "F4",
-       "ref": "moore_2022",
-       "where": "Abstract",
-       "quote": "At subanesthetic doses, the two drugs, along with their older congener, phencyclidine (PCP), induce a transient, altered mental state by blocking the N‐methyl‐D‐aspartate (NMDA) receptor for glutamate, the primary excitatory neurotransmitter in the mammalian central nervous system.",
-       "sha": "5d87d56d4d29eef2"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "In freely moving rats, PCP caused sustained, mild excitation of prefrontal cortex neurons and excessive activation of hippocampal connections to the prefrontal cortex.",
-     "rests_on": [
-      {
-       "label": "F2",
-       "ref": "li_2024",
-       "where": "Neuronal targets of PCP",
-       "quote": "systemic administration of PCP (i.p.) produces sustained, tonic, and mild excitation rather than epileptiform firing of mPFC neurons in freely moving rats",
-       "sha": "76d7648a821df17c"
-      },
-      {
-       "label": "F3",
-       "ref": "li_2024",
-       "where": "Circuitary targets of PCP › Ventral HIP-PFC pathway",
-       "quote": "Taken together, these findings support the hypothesis that PCP preferentially inhibits GABAergic neurons in the vHIP, which in turn leads to disinhibition of hippocampal pyramidal cells as well as excessive and pathological activation of vHIP-PFC projections.",
-       "sha": "72ba92846fb08477"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "When smoked or snorted, PCP enters the bloodstream and brain rapidly, causing immediate effects.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "healthcanada_pcp",
-       "where": "Short-term effects of PCP",
-       "quote": "If you smoke or snort it, PCP enters your bloodstream and brain rapidly causing immediate effects.",
-       "sha": "160e3f6eb2a52699"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how4",
-     "text": "PCP can change how people see reality and cause hallucinations where they see and hear things that are not there.",
-     "rests_on": [
-      {
-       "label": "F9",
-       "ref": "frank_pcp",
-       "where": "Mixing PCP with other drugs / How does it make you feel?",
-       "quote": "It can change how you see reality. You can have hallucinations and see and hear things that aren’t there.",
-       "sha": "542c851ad38ccf15"
-      }
-     ],
-     "ok": true
+     "said": "Adds the condition \"In studies on rodents\" which is not mentioned in the cited passages."
     }
    ]
   }
  ],
- "dropped": [
-  {
-   "try": 2,
-   "part": "how1",
-   "text": "PCP acts as a fast-acting antagonist of the NMDA receptor, blocking the primary excitatory neurotransmitter in the brain.",
-   "rests_on": [
-    {
-     "label": "F5",
-     "ref": "moore_2022",
-     "where": "INTRODUCTION",
-     "quote": "All three drugs share a chemically related structure, have similar direct effects on consciousness, and have a primary mechanism of action as fast‐acting antagonists of the NMDA receptor.",
-     "sha": "9502cad5d887a1c7"
-    },
-    {
-     "label": "F4",
-     "ref": "moore_2022",
-     "where": "Abstract",
-     "quote": "At subanesthetic doses, the two drugs, along with their older congener, phencyclidine (PCP), induce a transient, altered mental state by blocking the N‐methyl‐D‐aspartate (NMDA) receptor for glutamate, the primary excitatory neurotransmitter in the mammalian central nervous system.",
-     "sha": "5d87d56d4d29eef2"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: a word a 14-year-old would not know (“antagonist”): say it in everyday words, or explain it in brackets right after it"
-  },
-  {
-   "try": 2,
-   "part": "how2",
-   "text": "In rats, PCP inhibits GABAergic neurons in the ventral hippocampus, leading to excessive activation of connections to the prefrontal cortex.",
-   "rests_on": [
-    {
-     "label": "F3",
-     "ref": "li_2024",
-     "where": "Circuitary targets of PCP › Ventral HIP-PFC pathway",
-     "quote": "Taken together, these findings support the hypothesis that PCP preferentially inhibits GABAergic neurons in the vHIP, which in turn leads to disinhibition of hippocampal pyramidal cells as well as excessive and pathological activation of vHIP-PFC projections.",
-     "sha": "72ba92846fb08477"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: a word a 14-year-old would not know (“GABAergic”): say it in everyday words, or explain it in brackets right after it"
-  }
- ],
+ "soft": "the writer's reply was not in the form asked for",
  "place": {
   "home": "pcp",
   "also": [],
