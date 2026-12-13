@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_g0169",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_g0169",
  "question": "Do people build up a tolerance to salvia?",
@@ -17,38 +17,142 @@
   "salvia-divinorum"
  ],
  "made": {
-  "on": "2026-12-04",
+  "on": "2026-12-13",
   "models": {
-   "reader": "groq:openai/gpt-oss-20b",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "gemini:gemini-3.5-flash-lite",
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "groq:openai/gpt-oss-120b",
    "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.1-flash-lite",
-   "team": "team Z",
-   "reader_2": "gemini:gemini-3.1-flash-lite",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also1_else": "gemini:gemma-4-31b-it",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team K",
+   "reader_2": "gemini:gemini-3.5-flash-lite",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "writer_2": "groq:qwen/qwen3.8-27b",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemma-4-31b-it",
+   "writer_first": "gemini:gemma-4-26b-a4b-it"
   },
-  "run": "47318254926",
+  "run": "49080596152",
+  "read_by": {
+   "gemini-3.5-flash-lite": 7,
+   "gemma-4-31b-it": 1
+  },
   "read_seconds": 100,
   "from": {
-   "papers": 0,
+   "papers": 1,
    "summaries": 0,
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 100
+  "seconds": 250
  },
  "status": "none",
- "why": "no source that can be read gave a finding for this question (4 source(s) could not be fetched just now, 4 of them for want of time: tried again in the next run)",
+ "why": "no draft passed: not accepted at try 2: a second reader did not accept short (the word it opens with (“Yes”) is not the answer the passages bear out: The passage only reports that some individuals in an anonymous web survey said they needed increasing amounts, which suggests possible tachyphylaxis but does not establ); but (The passage does not state that the survey is not a controlled test; that claim is added by the sentence.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-20b read from there",
-  "time": "4 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.5-flash-lite read from there",
+  "time": "2 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
+  "read": "2 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8519) gemma-4-26b-a4b-it gave no answer in the form asked for: qwen3.8-27b wrote from there.",
+  "rules": "broken at try 3: how1: it repeats 9 words of the short answer (“in one anonymous web survey people said they needed”): each line of How adds something the short answer does not already say; short: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.95, but 0.16, how1 0.96",
+  "check": "not accepted at try 2: a second reader did not accept short (the word it opens with (“Yes”) is not the answer the passages bear out: The passage only reports that some individuals in an anonymous web survey said they needed increasing amounts, which suggests possible tachyphylaxis but does not establ); but (The passage does not state that the survey is not a controlled test; that claim is added by the sentence.). Say only what the items say, answer the question itself, and let the But be a limit of that answer."
  },
- "sources": [],
+ "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "britodacosta_2021",
+    "type": "article-journal",
+    "title": "Pharmacokinetics and pharmacodynamics of salvinorin a and salvia divinorum: Clinical and forensic aspects",
+    "author": [
+     {
+      "family": "Brito-da-Costa",
+      "given": "Andreia Machado"
+     },
+     {
+      "family": "Dias-da-Silva",
+      "given": "Diana"
+     },
+     {
+      "family": "Gomes",
+      "given": "Nelson G. M."
+     },
+     {
+      "family": "Dinis-Oliveira",
+      "given": "Ricardo Jorge"
+     },
+     {
+      "family": "Madureira-Carvalho",
+      "given": "Áurea"
+     }
+    ],
+    "container-title": "Pharmaceuticals",
+    "issued": {
+     "date-parts": [
+      [
+       2021
+      ]
+     ]
+    },
+    "DOI": "10.3390/ph14020116",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-13",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-13"
+     }
+    },
+    "volume": "14",
+    "issue": "2",
+    "number": "116",
+    "PMCID": "PMC7913753"
+   },
+   "doi": "10.3390/ph14020116",
+   "pmcid": "PMC7913753",
+   "title": "Pharmacokinetics and Pharmacodynamics of Salvinorin A and Salvia divinorum: Clinical and Forensic Aspects",
+   "year": 2021,
+   "journal": "Pharmaceuticals (Basel, Switzerland)",
+   "kind": "review",
+   "people": true,
+   "near": 0.526,
+   "money": [
+    "This research was funded by IINFACTS-IUCS, grant number BD/CBAS/CESPU/03/2020. Additionally, the work was supported by UIDB/50006/2020 and UIDB/04378/2020 with funding from FCT/MCTES. N.G.M.G. and D.D.-d.-S. are also indebted to national funds through FCT/MCTES, under the framework of the projects CEECIND/03037/2017 and POCI-01-0145-FEDER-029584, respectively.",
+    "The authors declare no conflict of interest."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "The aim of this work is to comprehensively review and discuss the toxicokinetics and toxicodynamics of S. divinorum and salvinorin A, highlighting their psychological, physiological, and toxic effects.",
+    "text": "a review of the toxicokinetics and toxicodynamics of S. divinorum and salvinorin A"
+   },
+   "findings": [
+    {
+     "passage": 95,
+     "where": "12. Abuse Potential, Dependence, and Tolerance › 12.1. Effects in Humans",
+     "quote": "Additionally, individuals stated they required increasing amounts of S. divinorum to achieve the desired effects, this being suggestive of the development of tachyphylaxis.",
+     "text": "Individuals stated they required increasing amounts of S. divinorum to achieve the desired effects, which suggests the development of tachyphylaxis according to one anonymous web-based survey.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 95,
+     "where": "12. Abuse Potential, Dependence, and Tolerance › 12.1. Effects in Humans",
+     "quote": "Little evidence of dependence on S. divinorum was disclosed in one anonymous web-based survey, but withdrawal symptoms (e.g., anxiety, irritability, uneasiness, nausea, and vomiting) and strong craving for S. divinorum were reported after discontinuation of chronic consumption of Salvia",
+     "text": "Little evidence of dependence was disclosed in one anonymous web-based survey, but withdrawal symptoms and strong craving were reported after discontinuation of chronic consumption.",
+     "id": "F2",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "A"
+  }
+ ],
  "parts": [],
  "complete": false,
  "missing": "",
@@ -86,6 +190,14 @@
    "why": "no draft passed: broken at try 3: short: its source gives this as a reputation or a belief (“anecdotal”), and the sentence says it as what the drug does: say that it is a reputation, a traditional use or a belief, as the source does, or leave it out; how1: its source gives this as a reputation or a belief (“anecdotal”), and the sentence says it as what the drug does: say that it is a reputation, a traditional use or a belief, as the source does, or leave it out",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-04",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question (4 source(s) could not be fetched just now, 4 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -110,9 +222,8 @@
    "read": "full",
    "kind": "review",
    "at": "10.3390/ph14020116",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 2,
+   "thrown": []
   },
   {
    "title": "Cutting-Edge Search for Safer Opioid Pain Relief: Retrospective Review of Salvinorin A and Its Analogs",
@@ -120,8 +231,40 @@
    "kind": "review",
    "at": "10.3389/fpsyt.2019.00157",
    "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "The translational potential of salvinorin A: systematic review and meta-analysis of preclinical studies",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1038/s41398-025-03638-3",
+   "kept": 0,
    "thrown": [],
    "fault": "it was not read: the time this run has for reading was over"
+  },
+  {
+   "title": "Emerging Psychotropic Drug for the Treatment of Trigeminal Pain: Salvinorin A",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3390/ph17121619",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Salvinorin A, a kappa-opioid receptor agonist hallucinogen: pharmacology and potential template for novel pharmacotherapeutic agents in neuropsychiatric disorders",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3389/fphar.2015.00190",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Kappa Opioids, Salvinorin A and Major Depressive Disorder",
+   "read": "full",
+   "kind": "review",
+   "at": "10.2174/1570159x13666150727220944",
+   "kept": 0,
+   "thrown": []
   },
   {
    "title": "Salvia",
@@ -138,11 +281,146 @@
    "kind": "official",
    "at": "https://www.talktofrank.com/drug/salvia",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
   }
  ],
- "soft": "a source could not be fetched",
+ "plan": {
+  "short": [
+   "F1"
+  ],
+  "direct": "Yes",
+  "but": [
+   "F1"
+  ],
+  "how": [
+   [
+    "DA",
+    "F1"
+   ]
+  ],
+  "unanswered": ""
+ },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.9523,
+   "but": 0.162,
+   "how1": 0.9581
+  },
+  "scores_quotes_alone": {
+   "short": 0.012,
+   "but": 0.0061,
+   "how1": 0.0119
+  }
+ },
+ "tries": [
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. In one anonymous web survey, people said they needed more salvia to get the same effect.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "britodacosta_2021",
+       "where": "12. Abuse Potential, Dependence, and Tolerance › 12.1. Effects in Humans",
+       "quote": "Additionally, individuals stated they required increasing amounts of S. divinorum to achieve the desired effects, this being suggestive of the development of tachyphylaxis.",
+       "sha": "a2ef022d550f3761"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The passage only reports that some individuals in an anonymous web survey said they needed increasing amounts, which suggests possible tachyphylaxis but does not establ"
+    },
+    {
+     "part": "but",
+     "text": "This comes from one anonymous web survey, so it is a report of what people said, not a controlled test.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "britodacosta_2021",
+       "where": "12. Abuse Potential, Dependence, and Tolerance › 12.1. Effects in Humans",
+       "quote": "Additionally, individuals stated they required increasing amounts of S. divinorum to achieve the desired effects, this being suggestive of the development of tachyphylaxis.",
+       "sha": "a2ef022d550f3761"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage does not state that the survey is not a controlled test; that claim is added by the sentence."
+    },
+    {
+     "part": "how1",
+     "text": "In one anonymous web survey, people said they needed increasing amounts of salvia to achieve the desired effects.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "britodacosta_2021",
+       "where": "12. Abuse Potential, Dependence, and Tolerance › 12.1. Effects in Humans",
+       "quote": "Additionally, individuals stated they required increasing amounts of S. divinorum to achieve the desired effects, this being suggestive of the development of tachyphylaxis.",
+       "sha": "a2ef022d550f3761"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "In one anonymous web survey, people said they needed more salvia to get the same effect. This suggests tolerance may develop, but it is not proven.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "britodacosta_2021",
+       "where": "12. Abuse Potential, Dependence, and Tolerance › 12.1. Effects in Humans",
+       "quote": "Additionally, individuals stated they required increasing amounts of S. divinorum to achieve the desired effects, this being suggestive of the development of tachyphylaxis.",
+       "sha": "a2ef022d550f3761"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: the question can be answered with yes or no: begin the short answer with Yes, No, It can, Sometimes, It depends or Not known, then say why in plain words"
+    },
+    {
+     "part": "but",
+     "text": "This comes from one anonymous web survey where people reported their own experiences, not from a controlled test.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "britodacosta_2021",
+       "where": "12. Abuse Potential, Dependence, and Tolerance › 12.1. Effects in Humans",
+       "quote": "Additionally, individuals stated they required increasing amounts of S. divinorum to achieve the desired effects, this being suggestive of the development of tachyphylaxis.",
+       "sha": "a2ef022d550f3761"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "In one anonymous web survey, people said they needed increasing amounts of salvia to achieve the desired effects.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "britodacosta_2021",
+       "where": "12. Abuse Potential, Dependence, and Tolerance › 12.1. Effects in Humans",
+       "quote": "Additionally, individuals stated they required increasing amounts of S. divinorum to achieve the desired effects, this being suggestive of the development of tachyphylaxis.",
+       "sha": "a2ef022d550f3761"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it repeats 9 words of the short answer (“in one anonymous web survey people said they needed”): each line of How adds something the short answer does not already say"
+    }
+   ]
+  }
+ ],
  "place": {
   "home": "salvia-divinorum",
   "also": [],
