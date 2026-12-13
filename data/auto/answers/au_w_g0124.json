@@ -17,22 +17,21 @@
  "made": {
   "on": "2026-12-13",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
-   "writer": "gemini:gemma-4-26b-a4b-it",
-   "checker": "groq:openai/gpt-oss-120b",
+   "reader": "groq:openai/gpt-oss-20b",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "gemini:gemini-3.5-flash-lite",
    "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team K",
-   "reader_2": "gemini:gemini-3.5-flash-lite",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "writer_2": "groq:qwen/qwen3.8-27b",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "also1": "gemini:gemini-3.6-flash",
+   "team": "team L",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemma-4-31b-it"
   },
-  "run": "49060410215",
+  "run": "49061250341",
   "read_seconds": 100,
   "from": {
-   "papers": 2,
+   "papers": 1,
    "summaries": 0,
    "official": 0
   },
@@ -42,9 +41,10 @@
  "status": "none",
  "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (2 source(s) could not be fetched just now, 2 of them for want of time: tried again in the next run)",
  "gates": {
+  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-20b read from there",
   "time": "2 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "6 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 2 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only"
+  "read": "3 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 1 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only"
  },
  "sources": [
   {
@@ -103,15 +103,15 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "We present a case of a young adult who presented to the emergency department (ED) with HDSA.",
-    "text": "Case report of a young adult"
+    "quote": "Nutmeg intoxication is an uncommon precipitant of hyperactive delirium with severe agitation (HDSA) with anticholinergic properties that require a high index of suspicion for diagnosis.",
+    "text": "Case report of nutmeg intoxication"
    },
    "findings": [
     {
-     "passage": 8,
+     "passage": 7,
      "where": "Discussion",
-     "quote": "Symptoms associated with nutmeg intoxication span a range of acuity and body systems: central nervous system (agitation, hallucinations) drowsiness, dizziness, blurred vision)",
-     "text": "Nutmeg intoxication symptoms include central nervous system effects such as agitation, hallucinations, drowsiness, dizziness, and blurred vision.",
+     "quote": "We present a case of nutmeg intoxication associated with altered mental status, severe agitation, fever, and violence toward others requiring sedation and endotracheal intubation for both patient and staff safety.",
+     "text": "Nutmeg intoxication can cause severe agitation that may require sedation and endotracheal intubation.",
      "id": "F1",
      "second_hand": ""
     },
@@ -119,15 +119,15 @@
      "passage": 11,
      "where": "Discussion",
      "quote": "Only two known cases of fatality associated with nutmeg have ever been reported.",
-     "text": "Only two cases of fatality associated with nutmeg have been reported.",
+     "text": "Only two fatal cases of nutmeg intoxication have been reported.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 13,
-     "where": "Conclusions",
-     "quote": "Despite low mortality and general complete recovery from nutmeg intoxication, it is essential for healthcare providers to be suspicious of potential nutmeg intoxication",
-     "text": "Nutmeg intoxication is associated with low mortality and general complete recovery.",
+     "passage": 8,
+     "where": "Discussion",
+     "quote": "Symptoms associated with nutmeg intoxication span a range of acuity and body systems: central nervous system (agitation, hallucinations) drowsiness, dizziness, blurred vision), gastrointestinal (nausea, vomiting, diarrhea), and cardiovascular (tachycardia, hypertension, hypotension).",
+     "text": "Nutmeg intoxication produces a spectrum of symptoms including CNS agitation, hallucinations, drowsiness, dizziness, blurred vision, nausea, vomiting, diarrhea, tachycardia, hypertension, and hypotension.",
      "id": "F3",
      "second_hand": ""
     }
@@ -143,109 +143,6 @@
     }
    ],
    "tag": "A"
-  },
-  {
-   "read": "full",
-   "ref": {
-    "id": "ichibayashi_2024",
-    "type": "article-journal",
-    "title": "Nutmeg poisoning with electrolyte abnormalities: A case report",
-    "author": [
-     {
-      "family": "Ichibayashi",
-      "given": "Ryo"
-     },
-     {
-      "family": "Sato",
-      "given": "Takanobu"
-     },
-     {
-      "family": "Ohashi",
-      "given": "Ryogo"
-     },
-     {
-      "family": "Konishi",
-      "given": "Katsuya"
-     }
-    ],
-    "container-title": "Cureus",
-    "issued": {
-     "date-parts": [
-      [
-       2024
-      ]
-     ]
-    },
-    "DOI": "10.7759/cureus.71840",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-13",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-12-13"
-     }
-    },
-    "PMCID": "PMC11571034"
-   },
-   "doi": "10.7759/cureus.71840",
-   "pmcid": "PMC11571034",
-   "title": "Nutmeg Poisoning With Electrolyte Abnormalities: A Case Report",
-   "year": 2024,
-   "journal": "Cureus",
-   "kind": "case",
-   "people": true,
-   "near": 0.76,
-   "money": [
-    "Human subjects: Consent was obtained or waived by all participants in this study.",
-    "Conflicts of interest: In compliance with the ICMJE uniform disclosure form, all authors declare the following:",
-    "Payment/services info: All authors have declared that no financial support was received from any organization for the submitted work."
-   ],
-   "design": {
-    "passage": 1,
-    "where": "Abstract",
-    "quote": "This report describes the case of a 33-year-old woman who accidentally ingested a toxic amount of nutmeg while cooking.",
-    "text": "Case report of a 33-year-old woman"
-   },
-   "findings": [
-    {
-     "passage": 9,
-     "where": "Discussion",
-     "quote": "Metabolites of myristicin and elemicin in nutmeg are amphetamine derivatives, which have neurostimulant effects causing excitement and coma.",
-     "text": "Amphetamine derivatives from metabolites of elemicin and myristicin in nutmeg have neurostimulant effects that can cause coma and excitement.",
-     "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "Excessive consumption can lead to toxicity, causing psychiatric and anticholinergic symptoms such as tachycardia, dizziness, dry mouth, tremors, and nausea.",
-     "text": "Excessive consumption of nutmeg can cause toxicity, resulting in anticholinergic and psychiatric symptoms including nausea, tremors, dry mouth, dizziness, and tachycardia.",
-     "id": "F5",
-     "second_hand": ""
-    },
-    {
-     "passage": 8,
-     "where": "Discussion",
-     "quote": "Symptoms typically begin three hours post ingestion and subside within 48 hours.",
-     "text": "Symptoms of nutmeg poisoning typically start three hours after ingestion and end within 48 hours.",
-     "id": "F6",
-     "second_hand": ""
-    }
-   ],
-   "limits": [
-    {
-     "passage": 9,
-     "where": "Discussion",
-     "quote": "This contradiction indicates the insufficient elucidation of the pharmacological action of nutmeg.",
-     "text": "The pharmacological action of nutmeg has not been sufficiently elucidated.",
-     "id": "L2",
-     "second_hand": ""
-    }
-   ],
-   "tag": "B"
   }
  ],
  "parts": [],
@@ -292,6 +189,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-13",
+   "lane": 20,
+   "status": "none",
+   "why": "not enough sources: an answer needs one review or meta-analysis read in full, or one official page, or two of: a study in people, a review read in summary, a page of a government-paid service (2 source(s) could not be fetched just now, 2 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -310,8 +215,26 @@
    "kind": "review",
    "at": "10.1002/fsn3.71053",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": [
+    {
+     "kind": "text",
+     "text": "Review paper on the therapeutic potential of nutmeg",
+     "quote": "With the advancement of scientific knowledge and global awareness, a trend of utilizing natural resources, such as herbal and medicinal plants, for disease prevention and treatment.",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "finding",
+     "text": "In rats, consuming 20 g of nutmeg causes severe tissue deterioration and elevated serum glucose levels.",
+     "quote": "However, it should be consumed in a safe dosage range, as M. fragrans at high dose, like 20 g, causes severe tissue deterioration and elevated serum glucose levels.",
+     "why": "it holds an amount or a time between uses"
+    },
+    {
+     "kind": "limit",
+     "text": "The safety data are based on animal studies and may not directly translate to humans.",
+     "quote": "Thus, mace extract can treat gastrointestinal disorders (Suthisamphat et al.). However, it should be consumed in a safe dosage range, as M. fragrans at high dose, like 20 g, causes severe tissue deter",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Nutmeg Intoxication: A Case Report",
@@ -322,8 +245,8 @@
    "thrown": [
     {
      "kind": "finding",
-     "text": "In one study, all 22 participants experienced intoxication after ingesting 10 g of nutmeg powder, which is approximately two teaspoons of powdered nutmeg or three-fourths tablespoon of grated nutmeg.",
-     "quote": "Another study demonstrated intoxication of all participants (n=22) after ingestion of 10 g of nutmeg powder which is equivalent to approximately two teaspoons of powdered nutmeg or three-fourths table",
+     "text": "Ingesting 5 g of nutmeg, about 1–2 mg of myristicin per kilogram body weight, has been reported to cause intoxication.",
+     "quote": "Several cases of intoxication have been reported after a 5 g nutmeg ingestion which corresponds to 1-2 mg of myristicin per kilogram body weight.",
      "why": "it holds an amount or a time between uses"
     }
    ]
@@ -333,15 +256,9 @@
    "read": "full",
    "kind": "case",
    "at": "10.7759/cureus.71840",
-   "kept": 3,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "Nutmeg poisoning can occur with the ingestion of 5 g or more, causing mental symptoms like restlessness, hallucinations, and anxiety.",
-     "quote": "Nutmeg poisoning can occur with ingestion of 5 g or more, leading to mental symptoms such as anxiety, hallucinations, and restlessness due to myristicin and other compounds in nutmeg.",
-     "why": "it holds an amount or a time between uses"
-    }
-   ]
+   "kept": 0,
+   "thrown": [],
+   "fault": "it was not read: the time this run has for reading was over"
   }
  ],
  "soft": "a source could not be fetched",
