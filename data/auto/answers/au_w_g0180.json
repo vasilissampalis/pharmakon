@@ -19,34 +19,35 @@
  "made": {
   "on": "2026-12-13",
   "models": {
-   "reader": "gemini:gemini-3.1-flash-lite",
-   "writer": "gemini:gemma-4-26b-a4b-it",
+   "reader": "gemini:gemma-4-31b-it",
+   "writer": "groq:qwen/qwen3.8-27b",
    "checker": "gemini:gemini-3.5-flash-lite",
    "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3.1-flash-lite",
-   "team": "team Z",
-   "reader_2": "gemini:gemini-3.1-flash-lite",
+   "also1": "gemini:gemini-3.6-flash",
+   "team": "team L",
+   "reader_2": "groq:openai/gpt-oss-20b",
    "reader_3": "openrouter:openai/gpt-oss-120b",
-   "also1_else": "gemini:gemma-4-31b-it",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "also1_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "49086107359",
-  "read_seconds": 83,
+  "run": "49087018751",
+  "read_seconds": 25,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
   "neurons": 0.0,
-  "seconds": 292
+  "seconds": 223
  },
  "status": "none",
- "why": "no draft passed: the form was wrong: no JSON",
+ "why": "the answer was not accepted: a further reader (gemini-3.6-flash) did not accept it: The passage states that caffeine use in general appears to be associated with irregular heartbeat, not specifically large amounts.",
  "gates": {
-  "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
   "read": "10 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8654) try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 8941)"
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.42, but 0.48, how1 0.95, how2 0.42, how4 0.90",
+  "check": "short: NOT accepted: a further reader (gemini-3.6-flash) did not accept it: The passage states that caffeine use in general appears to be associated with irregular heartbeat, not specifically large amounts.; but: NOT accepted: a further reader (gemini-3.6-flash) did not accept it: The passage states that future research should focus on elucidating these consequences, but it does not explicitly state that they are not yet known.; how1: accepted; how2: NOT accepted: a further reader (gemini-3.6-flash) did not accept it: The sentence states caffeine use 'is associated' with irregular heartbeats, whereas the passage states it 'appears to be associated', making the sentence more certain than the passage.; how4: NOT accepted: a further reader (gemini-3.6-flash) did not accept it: The sentence leaves out the word 'eventually' ('may eventually contribute to') from the passage.",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how3: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out)",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.6-flash accepted 1 of 5"
  },
  "sources": [
   {
@@ -445,6 +446,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-13",
+   "lane": 20,
+   "status": "none",
+   "why": "no draft passed: the form was wrong: no JSON",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -520,7 +529,429 @@
   ],
   "unanswered": ""
  },
- "soft": "the writer's reply was not in the form asked for",
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.4216,
+   "but": 0.4838,
+   "how1": 0.9461,
+   "how2": 0.4181,
+   "how4": 0.8973
+  },
+  "scores_quotes_alone": {
+   "short": 0.3651,
+   "but": 0.567,
+   "how1": 0.7826,
+   "how2": 0.2339,
+   "how4": 0.6664
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "It depends. Healthy adults may see no long-term harm from moderate daily use, but large amounts may link to bone loss, heart rhythm changes, and anxiety.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "adf_caffeine",
+       "where": "Long-term effects",
+       "quote": "Regular use of caffeine (such as more than 4 cups of coffee a day) may eventually contribute to: anxiety; difficulty sleeping; ulcers; osteoporosis in post-menopausal women; irritability; headaches; dizziness and ringing in the ears; muscle tremor; weakness and fatigue",
+       "sha": "bb76467b4ac9aa00"
+      },
+      {
+       "label": "F8",
+       "ref": "camh_caffeine",
+       "where": "What are the long-term effects of using it?",
+       "quote": "Long-term use of large amounts of caffeine (e.g., four cups of coffee a day) may be associated with loss of bone density, increasing the risk of osteoporosis.",
+       "sha": "d29c5af54e724cec"
+      },
+      {
+       "label": "F9",
+       "ref": "camh_caffeine",
+       "where": "What are the long-term effects of using it?",
+       "quote": "Caffeine use appears to be associated with irregular heartbeat and may raise cholesterol levels, but there is no firm evidence that caffeine causes heart disease.",
+       "sha": "d29c5af54e724cec"
+      },
+      {
+       "label": "F10",
+       "ref": "camh_caffeine",
+       "where": "What are the long-term effects of using it?",
+       "quote": "Healthy adults do not appear to suffer any long-term effects from consuming moderate doses of caffeine daily.",
+       "sha": "d29c5af54e724cec"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages do not mention bone loss specifically in relation to anxiety or generalize heart rhythm changes in that specific conjunction for healthy adults, and 'osteoporosis in post-menopausal women' is left out."
+    },
+    {
+     "part": "but",
+     "text": "The long-term health consequences of chronic high-dose caffeine consumption are not yet known and require future research.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "socias_2026",
+       "where": "Conclusion",
+       "quote": "Future research should focus on optimizing therapeutic strategies for severe poisoning, identifying new biomarkers for early detection, and elucidating the long-term health consequences of chronic high-dose caffeine consumption.",
+       "sha": "7479941a1f66dc4e"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how1",
+     "text": "Long-term use of large amounts of caffeine may be linked to loss of bone density and a higher risk of osteoporosis.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "camh_caffeine",
+       "where": "What are the long-term effects of using it?",
+       "quote": "Long-term use of large amounts of caffeine (e.g., four cups of coffee a day) may be associated with loss of bone density, increasing the risk of osteoporosis.",
+       "sha": "d29c5af54e724cec"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Long-term caffeine use is associated with irregular heartbeats and potentially higher cholesterol levels, though it is not proven to cause heart disease.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "camh_caffeine",
+       "where": "What are the long-term effects of using it?",
+       "quote": "Caffeine use appears to be associated with irregular heartbeat and may raise cholesterol levels, but there is no firm evidence that caffeine causes heart disease.",
+       "sha": "d29c5af54e724cec"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Healthy adults do not seem to experience long-term negative effects from daily moderate caffeine consumption.",
+     "rests_on": [
+      {
+       "label": "F10",
+       "ref": "camh_caffeine",
+       "where": "What are the long-term effects of using it?",
+       "quote": "Healthy adults do not appear to suffer any long-term effects from consuming moderate doses of caffeine daily.",
+       "sha": "d29c5af54e724cec"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "Regular use of more than 4 cups of coffee a day may contribute to anxiety, sleep trouble, ulcers, and muscle tremor.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "adf_caffeine",
+       "where": "Long-term effects",
+       "quote": "Regular use of caffeine (such as more than 4 cups of coffee a day) may eventually contribute to: anxiety; difficulty sleeping; ulcers; osteoporosis in post-menopausal women; irritability; headaches; dizziness and ringing in the ears; muscle tremor; weakness and fatigue",
+       "sha": "bb76467b4ac9aa00"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "It depends. Healthy adults may see no long-term harm from moderate daily use, but large amounts may link to bone loss, heart rhythm changes, and anxiety.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "adf_caffeine",
+       "where": "Long-term effects",
+       "quote": "Regular use of caffeine (such as more than 4 cups of coffee a day) may eventually contribute to: anxiety; difficulty sleeping; ulcers; osteoporosis in post-menopausal women; irritability; headaches; dizziness and ringing in the ears; muscle tremor; weakness and fatigue",
+       "sha": "bb76467b4ac9aa00"
+      },
+      {
+       "label": "F8",
+       "ref": "camh_caffeine",
+       "where": "What are the long-term effects of using it?",
+       "quote": "Long-term use of large amounts of caffeine (e.g., four cups of coffee a day) may be associated with loss of bone density, increasing the risk of osteoporosis.",
+       "sha": "d29c5af54e724cec"
+      },
+      {
+       "label": "F9",
+       "ref": "camh_caffeine",
+       "where": "What are the long-term effects of using it?",
+       "quote": "Caffeine use appears to be associated with irregular heartbeat and may raise cholesterol levels, but there is no firm evidence that caffeine causes heart disease.",
+       "sha": "d29c5af54e724cec"
+      },
+      {
+       "label": "F10",
+       "ref": "camh_caffeine",
+       "where": "What are the long-term effects of using it?",
+       "quote": "Healthy adults do not appear to suffer any long-term effects from consuming moderate doses of caffeine daily.",
+       "sha": "d29c5af54e724cec"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passages do not state that large amounts may link to anxiety or heart rhythm changes specifically for healthy adults in the way combined, or mention anxiety linked from the CAMH passage in connection with moderate daily use as stated."
+    },
+    {
+     "part": "but",
+     "text": "The long-term health consequences of chronic high-dose caffeine consumption are not yet known and require future research.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "socias_2026",
+       "where": "Conclusion",
+       "quote": "Future research should focus on optimizing therapeutic strategies for severe poisoning, identifying new biomarkers for early detection, and elucidating the long-term health consequences of chronic high-dose caffeine consumption.",
+       "sha": "7479941a1f66dc4e"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (The passages indicate that long-term effects vary depending on consumption amounts and frequency, making 'It depends' a fair opening.)"
+    },
+    {
+     "part": "how1",
+     "text": "Long-term use of large amounts of caffeine may be linked to loss of bone density and a higher risk of osteoporosis.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "camh_caffeine",
+       "where": "What are the long-term effects of using it?",
+       "quote": "Long-term use of large amounts of caffeine (e.g., four cups of coffee a day) may be associated with loss of bone density, increasing the risk of osteoporosis.",
+       "sha": "d29c5af54e724cec"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Caffeine use appears associated with irregular heartbeat and may raise cholesterol levels, but there is no firm evidence it causes heart disease.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "camh_caffeine",
+       "where": "What are the long-term effects of using it?",
+       "quote": "Caffeine use appears to be associated with irregular heartbeat and may raise cholesterol levels, but there is no firm evidence that caffeine causes heart disease.",
+       "sha": "d29c5af54e724cec"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "Regular use of more than 4 cups of coffee a day may contribute to anxiety, difficulty sleeping, ulcers, and osteoporosis in post-menopausal women.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "adf_caffeine",
+       "where": "Long-term effects",
+       "quote": "Regular use of caffeine (such as more than 4 cups of coffee a day) may eventually contribute to: anxiety; difficulty sleeping; ulcers; osteoporosis in post-menopausal women; irritability; headaches; dizziness and ringing in the ears; muscle tremor; weakness and fatigue",
+       "sha": "bb76467b4ac9aa00"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "It depends. Healthy adults do not seem to have long-term negative effects from moderate daily use, but large amounts may link to bone loss and irregular heartbeats.",
+     "rests_on": [
+      {
+       "label": "F10",
+       "ref": "camh_caffeine",
+       "where": "What are the long-term effects of using it?",
+       "quote": "Healthy adults do not appear to suffer any long-term effects from consuming moderate doses of caffeine daily.",
+       "sha": "d29c5af54e724cec"
+      },
+      {
+       "label": "F8",
+       "ref": "camh_caffeine",
+       "where": "What are the long-term effects of using it?",
+       "quote": "Long-term use of large amounts of caffeine (e.g., four cups of coffee a day) may be associated with loss of bone density, increasing the risk of osteoporosis.",
+       "sha": "d29c5af54e724cec"
+      },
+      {
+       "label": "F9",
+       "ref": "camh_caffeine",
+       "where": "What are the long-term effects of using it?",
+       "quote": "Caffeine use appears to be associated with irregular heartbeat and may raise cholesterol levels, but there is no firm evidence that caffeine causes heart disease.",
+       "sha": "d29c5af54e724cec"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage states that caffeine use in general appears to be associated with irregular heartbeat, not specifically large amounts."
+    },
+    {
+     "part": "but",
+     "text": "The long-term health consequences of chronic high-dose caffeine consumption are not yet known and require future research.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "socias_2026",
+       "where": "Conclusion",
+       "quote": "Future research should focus on optimizing therapeutic strategies for severe poisoning, identifying new biomarkers for early detection, and elucidating the long-term health consequences of chronic high-dose caffeine consumption.",
+       "sha": "7479941a1f66dc4e"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage states that future research should focus on elucidating these consequences, but it does not explicitly state that they are not yet known."
+    },
+    {
+     "part": "how1",
+     "text": "Long-term use of large amounts of caffeine may be linked to a loss of bone density and a higher risk of osteoporosis.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "camh_caffeine",
+       "where": "What are the long-term effects of using it?",
+       "quote": "Long-term use of large amounts of caffeine (e.g., four cups of coffee a day) may be associated with loss of bone density, increasing the risk of osteoporosis.",
+       "sha": "d29c5af54e724cec"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Long-term caffeine use is associated with irregular heartbeats and potentially higher cholesterol levels, though it is not proven to cause heart disease.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "camh_caffeine",
+       "where": "What are the long-term effects of using it?",
+       "quote": "Caffeine use appears to be associated with irregular heartbeat and may raise cholesterol levels, but there is no firm evidence that caffeine causes heart disease.",
+       "sha": "d29c5af54e724cec"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The sentence states caffeine use 'is associated' with irregular heartbeats, whereas the passage states it 'appears to be associated', making the sentence more certain than the passage."
+    },
+    {
+     "part": "how4",
+     "text": "Regular use of more than 4 cups of coffee a day may contribute to anxiety, difficulty sleeping, ulcers, and irritability.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "adf_caffeine",
+       "where": "Long-term effects",
+       "quote": "Regular use of caffeine (such as more than 4 cups of coffee a day) may eventually contribute to: anxiety; difficulty sleeping; ulcers; osteoporosis in post-menopausal women; irritability; headaches; dizziness and ringing in the ears; muscle tremor; weakness and fatigue",
+       "sha": "bb76467b4ac9aa00"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The sentence leaves out the word 'eventually' ('may eventually contribute to') from the passage."
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "try": 2,
+   "part": "how3",
+   "text": "Healthy adults do not appear to suffer any long-term effects from consuming moderate doses of caffeine daily.",
+   "rests_on": [
+    {
+     "label": "F10",
+     "ref": "camh_caffeine",
+     "where": "What are the long-term effects of using it?",
+     "quote": "Healthy adults do not appear to suffer any long-term effects from consuming moderate doses of caffeine daily.",
+     "sha": "d29c5af54e724cec"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it copies 18 words of its source in a row (“healthy adults do not appear to suffer any …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+  },
+  {
+   "try": 3,
+   "part": "how3",
+   "text": "Healthy adults do not seem to experience long-term negative effects from daily moderate caffeine consumption.",
+   "rests_on": [
+    {
+     "label": "F10",
+     "ref": "camh_caffeine",
+     "where": "What are the long-term effects of using it?",
+     "quote": "Healthy adults do not appear to suffer any long-term effects from consuming moderate doses of caffeine daily.",
+     "sha": "d29c5af54e724cec"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out"
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "Long-term caffeine use is associated with irregular heartbeats and potentially higher cholesterol levels, though it is not proven to cause heart disease.",
+   "rests_on": [
+    {
+     "label": "F9",
+     "ref": "camh_caffeine",
+     "where": "What are the long-term effects of using it?",
+     "quote": "Caffeine use appears to be associated with irregular heartbeat and may raise cholesterol levels, but there is no firm evidence that caffeine causes heart disease.",
+     "sha": "d29c5af54e724cec"
+    }
+   ],
+   "by": "a further reader",
+   "said": "a further reader (gemini-3.6-flash) did not accept it: The sentence states caffeine use 'is associated' with irregular heartbeats, whereas the passage states it 'appears to be associated', making the sentence more certain than the passage."
+  },
+  {
+   "try": 3,
+   "part": "how4",
+   "text": "Regular use of more than 4 cups of coffee a day may contribute to anxiety, difficulty sleeping, ulcers, and irritability.",
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "adf_caffeine",
+     "where": "Long-term effects",
+     "quote": "Regular use of caffeine (such as more than 4 cups of coffee a day) may eventually contribute to: anxiety; difficulty sleeping; ulcers; osteoporosis in post-menopausal women; irritability; headaches; dizziness and ringing in the ears; muscle tremor; weakness and fatigue",
+     "sha": "bb76467b4ac9aa00"
+    }
+   ],
+   "by": "a further reader",
+   "said": "a further reader (gemini-3.6-flash) did not accept it: The sentence leaves out the word 'eventually' ('may eventually contribute to') from the passage."
+  }
+ ],
+ "panel": {
+  "gemini:gemini-3.6-flash": {
+   "short": [
+    false,
+    "The passage states that caffeine use in general appears to be associated with irregular heartbeat, not specifically large amounts."
+   ],
+   "but": [
+    false,
+    "The passage states that future research should focus on elucidating these consequences, but it does not explicitly state that they are not yet known."
+   ],
+   "how1": [
+    true,
+    ""
+   ],
+   "how2": [
+    false,
+    "The sentence states caffeine use 'is associated' with irregular heartbeats, whereas the passage states it 'appears to be associated', making the sentence more certain than the passage."
+   ],
+   "how4": [
+    false,
+    "The sentence leaves out the word 'eventually' ('may eventually contribute to') from the passage."
+   ]
+  }
+ },
  "place": {
   "home": "caffeine",
   "also": [],
