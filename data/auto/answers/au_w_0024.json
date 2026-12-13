@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_0024",
- "lane": 9,
+ "lane": 20,
  "kind": "answer",
  "from": "w_0024",
  "question": "Can you get addicted to ketamine?",
@@ -17,30 +17,39 @@
   "ketamine"
  ],
  "made": {
-  "on": "2026-11-16",
+  "on": "2026-12-13",
   "models": {
-   "reader": "groq:openai/gpt-oss-20b",
-   "writer": "groq:qwen/qwen3.8-27b",
+   "reader": "gemini:gemma-4-31b-it",
+   "writer": "gemini:gemma-4-26b-a4b-it",
    "checker": "groq:openai/gpt-oss-120b",
-   "planner": "groq:openai/gpt-oss-120b",
-   "team": "team C"
+   "planner": "gemini:gemma-4-31b-it",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team K",
+   "reader_2": "gemini:gemini-3.5-flash-lite",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "43911563250",
+  "run": "49108264171",
+  "read_seconds": 24,
   "from": {
-   "papers": 1,
+   "papers": 2,
    "summaries": 0,
-   "official": 2
+   "official": 1
   },
-  "neurons": 0.0
+  "neurons": 0.0,
+  "seconds": 388
  },
  "status": "published",
  "why": "passed every gate",
  "gates": {
-  "read": "9 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 2 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
-  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b); it also found that the short answer answers the question and that the But is about that answer",
-  "rules": "broken at try 2: but: words that are not person-first (“misuse”); written again, then nothing against it",
-  "but": "the writer's But was not accepted (passage does not state that history of drug use increases risk of dependence, only risk of abuse/misuse): the code wrote the But itself, from what this answer rests on"
+  "read": "9 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how4: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how4: it repeats 11 words of the short answer (“reports over the past decade show a concerning increase”): each line of How adds s)",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 4 of 5; gemini-3.6-flash accepted 4 of 5",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.96, but 0.96, how1 0.75, how2 0.88, how3 0.10",
+  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash; 1 How-do-we-know line(s) dropped; it also found that the short answer answers the question and that the But is about that answer",
+  "checked": "set beside the checked claims of the same page: nothing against them; 1 sentence(s) say what a checked claim says"
  },
  "sources": [
   {
@@ -77,10 +86,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-11-16",
+     "verified_on": "2026-12-13",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-11-16"
+      "checked_on": "2026-12-13"
      }
     },
     "volume": "18",
@@ -100,27 +109,122 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "There has been limited evidence synthesis examining treatment of ketamine use disorder. We aimed to conduct a systematic review to assess the efficacy and tolerability of pharmacological interventions in the management of ketamine use disorder.",
-    "text": "Systematic review of pharmacological interventions for ketamine use disorder"
+    "quote": "We aimed to conduct a systematic review to assess the efficacy and tolerability of pharmacological interventions in the management of ketamine use disorder.",
+    "text": "a systematic review of pharmacological interventions for ketamine use disorder"
    },
    "findings": [
     {
      "passage": 5,
      "where": "Text",
      "quote": "Recreational use and dependence have been consistently described with a number of reports over the past decade highlighting a concerning increase in the prevalence of ketamine use disorder.",
-     "text": "People who use ketamine can develop dependence, and reports over the past decade have consistently described this dependence.",
-     "id": "F1"
-    },
-    {
-     "passage": 5,
-     "where": "Text",
-     "quote": "In 2019, in the United States, self‑reported past‑year nonmedical use was reported to reach a peak prevalence of 0.9%.",
-     "text": "In one survey of people who use ketamine in the United States, 0.9% reported past‑year nonmedical use.",
-     "id": "F2"
+     "text": "Recreational use and dependence have been consistently described, with reports over the past decade showing a concerning increase in the prevalence of ketamine use disorder.",
+     "id": "F1",
+     "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 31,
+     "where": "DISCUSSION",
+     "quote": "Only very low-quality evidence of efficacy and tolerability was available for any pharmacological intervention in the treatment of ketamine use disorder.",
+     "text": "The evidence available for pharmacological treatment of ketamine use disorder is of very low quality.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "hakami_2026",
+    "type": "article-journal",
+    "title": "Treating addiction with an addictive drug: The ketamine paradox revisited",
+    "author": [
+     {
+      "family": "Hakami",
+      "given": "Alqassem Y."
+     }
+    ],
+    "container-title": "Frontiers in Psychiatry",
+    "issued": {
+     "date-parts": [
+      [
+       2026
+      ]
+     ]
+    },
+    "DOI": "10.3389/fpsyt.2026.1866092",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-13",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-13"
+     }
+    },
+    "volume": "17",
+    "number": "1866092",
+    "PMCID": "PMC13391515"
+   },
+   "doi": "10.3389/fpsyt.2026.1866092",
+   "pmcid": "PMC13391515",
+   "title": "Treating addiction with an addictive drug: the ketamine paradox revisited",
+   "year": 2026,
+   "journal": "Frontiers in psychiatry",
+   "kind": "review",
+   "people": true,
+   "near": 0.844,
+   "money": [
+    "The author(s) declared that financial support was not received for this work and/or its publication.",
+    "The author(s) declared that this work was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest."
+   ],
+   "design": {
+    "passage": 2,
+    "where": "Abstract",
+    "quote": "This review critically evaluates ketamine’s therapeutic potential for SUDs while examining its neurobiological mechanisms, clinical efficacy, and risk of misuse within a unified risk–benefit framework.",
+    "text": "A review of ketamine's therapeutic potential and risks for substance use disorders."
+   },
+   "findings": [
+    {
+     "passage": 76,
+     "where": "Conclusion",
+     "quote": "Yet its dissociative and reinforcing properties confer a clear risk of abuse.",
+     "text": "The dissociative and reinforcing properties of ketamine create a clear risk of people who use ketamine developing a dependency.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 69,
+     "where": "Abuse risks and safety concerns › Psychological dependence on ketamine: a comparative view of therapeutic vs. recreational use › Patterns in recreational/non−medical use › Withdrawal/abstinence symptoms",
+     "quote": "Among people with ketamine use disorder, common abstinence symptoms include craving, low mood, anxiety, irritability, and other psychological complaints.",
+     "text": "People who use ketamine and have a ketamine use disorder commonly experience craving, low mood, anxiety, irritability, and other psychological complaints when they stop using the drug.",
+     "id": "F3",
+     "second_hand": ""
+    },
+    {
+     "passage": 63,
+     "where": "Abuse risks and safety concerns › Psychological dependence on ketamine: a comparative view of therapeutic vs. recreational use",
+     "quote": "Psychological dependence on ketamine differs markedly between supervised medical treatment and non−medical, recreational use. Key contrasts include drug liking/craving, dose escalation, compulsive patterns, and withdrawal−like experiences.",
+     "text": "Psychological dependence on ketamine manifests differently in supervised medical treatment compared to non-medical, recreational use, with key differences in drug liking, craving, dose escalation, compulsive patterns, and withdrawal-like experiences.",
+     "id": "F4",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 76,
+     "where": "Conclusion",
+     "quote": "Notably, existing SUD trials have not reported illicit transition, diversion, or ketamine use disorder when delivered under rigorous clinical protocols",
+     "text": "Existing clinical trials have not reported cases of ketamine use disorder when the drug is administered under rigorous clinical protocols.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
+   "tag": "B"
   },
   {
    "read": "page",
@@ -147,15 +251,15 @@
      "date-parts": [
       [
        2026,
-       11,
-       16
+       12,
+       13
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-16"
+     "verified_on": "2026-12-13"
     },
     "publisher": "Government of Canada"
    },
@@ -175,223 +279,39 @@
     {
      "passage": 10,
      "where": "Substance use disorders and withdrawal",
-     "quote": "Ketamine can be addictive. If you use it regularly your body may become tolerant of the drug's effects. This means you need to take more and more to feel the same effects. If you stop abruptly after frequent use you can experience withdrawal syndrome. This includes symptoms such as: craving; sweating; headaches",
-     "text": "Ketamine can be addictive, and regular use can lead to tolerance and withdrawal symptoms such as craving, sweating, and headaches.",
-     "id": "F6"
+     "quote": "Ketamine can be addictive. If you use it regularly your body may become tolerant of the drug's effects. This means you need to take more and more to feel the same effects.",
+     "text": "Ketamine can be addictive, and regular use can lead to tolerance where more of the drug is needed to feel the same effects.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 10,
+     "where": "Substance use disorders and withdrawal",
+     "quote": "If you stop abruptly after frequent use you can experience withdrawal syndrome. This includes symptoms such as: craving; sweating; headaches",
+     "text": "Stopping ketamine abruptly after frequent use can cause withdrawal syndrome, which includes symptoms like craving, sweating, and headaches.",
+     "id": "F6",
+     "second_hand": ""
     }
    ],
    "limits": [],
    "tag": "C"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "label_ketamine-hydrochloride",
-    "type": "webpage",
-    "title": "Ketalar (ketamine hydrochloride)",
-    "author": [
-     {
-      "literal": "Henry Schein, Inc"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      [
-       2026,
-       11,
-       2
-      ]
-     ]
-    },
-    "URL": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46dab560-8ecd-4d92-8c92-6baa2310b09b",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       11,
-       16
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-11-16"
-    },
-    "publisher": "DailyMed",
-    "genre": "Drug label"
-   },
-   "title": "Ketalar (ketamine hydrochloride)",
-   "year": 2026,
-   "kind": "official",
-   "people": true,
-   "near": 0.722,
-   "name": "U.S. Food and Drug Administration",
-   "short": "the US label for ketamine",
-   "tier": 1,
-   "address": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46dab560-8ecd-4d92-8c92-6baa2310b09b",
-   "money": [],
-   "label": true,
-   "design": null,
-   "findings": [
-    {
-     "passage": 17,
-     "where": "Drug abuse and dependence",
-     "quote": "Physical dependence has been reported with prolonged use of ketamine.",
-     "text": "People who use ketamine can develop physical dependence after prolonged use.",
-     "id": "F7"
-    },
-    {
-     "passage": 18,
-     "where": "Drug abuse and dependence",
-     "quote": "Withdrawal symptoms have been reported after the discontinuation of frequently used (more than weekly), large doses of ketamine for long periods of time.",
-     "text": "People who use ketamine may experience withdrawal symptoms when they stop taking large doses that they have used frequently.",
-     "id": "F8"
-    },
-    {
-     "passage": 18,
-     "where": "Drug abuse and dependence",
-     "quote": "Reported symptoms of withdrawal associated with daily intake of large doses of ketamine include craving, fatigue, poor appetite, and anxiety.",
-     "text": "People who use ketamine daily at large doses may feel craving, fatigue, poor appetite, and anxiety when they stop.",
-     "id": "F9"
-    }
-   ],
-   "limits": [
-    {
-     "passage": 17,
-     "where": "Drug abuse and dependence",
-     "quote": "Individuals with a history of drug abuse or dependence may be at greater risk for abuse and misuse of KETALAR.",
-     "text": "The risk of dependence may be higher in people who have a history of drug abuse or dependence.",
-     "id": "L2"
-    }
-   ],
-   "tag": "D"
   }
  ],
  "parts": [
   {
    "part": "short",
-   "text": "Yes. Health Canada says ketamine can be addictive. The US label for ketamine says people can develop physical dependence after prolonged use.",
+   "text": "Yes, ketamine can be addictive. Reports over the past decade show a concerning increase in the number of people with ketamine use disorder.",
    "uses": [
-    "F6",
-    "F7"
-   ],
-   "rests_on": [
-    {
-     "label": "F6",
-     "ref": "healthcanada_ketamine",
-     "where": "Substance use disorders and withdrawal",
-     "quote": "Ketamine can be addictive. If you use it regularly your body may become tolerant of the drug's effects. This means you need to take more and more to feel the same effects. If you stop abruptly after frequent use you can experience withdrawal syndrome. This includes symptoms such as: craving; sweating; headaches",
-     "sha": "8c938ea049e1516d"
-    },
-    {
-     "label": "F7",
-     "ref": "label_ketamine-hydrochloride",
-     "where": "Drug abuse and dependence",
-     "quote": "Physical dependence has been reported with prolonged use of ketamine.",
-     "sha": "b768d10f95f1543c"
-    }
-   ]
-  },
-  {
-   "part": "but",
-   "text": "This rests on 1 review and 2 official pages.",
-   "uses": [
-    "DA",
-    "F6",
-    "F7"
-   ],
-   "fixed": true,
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "roberts_2024",
-     "where": "Abstract",
-     "quote": "There has been limited evidence synthesis examining treatment of ketamine use disorder. We aimed to conduct a systematic review to assess the efficacy and tolerability of pharmacological interventions in the management of ketamine use disorder.",
-     "sha": "7f8a7cb165116475"
-    },
-    {
-     "label": "F6",
-     "ref": "healthcanada_ketamine",
-     "where": "Substance use disorders and withdrawal",
-     "quote": "Ketamine can be addictive. If you use it regularly your body may become tolerant of the drug's effects. This means you need to take more and more to feel the same effects. If you stop abruptly after frequent use you can experience withdrawal syndrome. This includes symptoms such as: craving; sweating; headaches",
-     "sha": "8c938ea049e1516d"
-    },
-    {
-     "label": "F7",
-     "ref": "label_ketamine-hydrochloride",
-     "where": "Drug abuse and dependence",
-     "quote": "Physical dependence has been reported with prolonged use of ketamine.",
-     "sha": "b768d10f95f1543c"
-    }
-   ]
-  },
-  {
-   "part": "how1",
-   "text": "Health Canada says regular use can lead to tolerance and withdrawal symptoms like craving, sweating, and headaches.",
-   "uses": [
-    "F6"
-   ],
-   "rests_on": [
-    {
-     "label": "F6",
-     "ref": "healthcanada_ketamine",
-     "where": "Substance use disorders and withdrawal",
-     "quote": "Ketamine can be addictive. If you use it regularly your body may become tolerant of the drug's effects. This means you need to take more and more to feel the same effects. If you stop abruptly after frequent use you can experience withdrawal syndrome. This includes symptoms such as: craving; sweating; headaches",
-     "sha": "8c938ea049e1516d"
-    }
-   ],
-   "quote": "This includes symptoms such as: craving; sweating; headaches",
-   "quote_ref": "healthcanada_ketamine"
-  },
-  {
-   "part": "how2",
-   "text": "The US label for ketamine says withdrawal symptoms may happen after stopping large doses used frequently, including craving and anxiety.",
-   "uses": [
-    "F7",
-    "F8",
-    "F9"
-   ],
-   "rests_on": [
-    {
-     "label": "F7",
-     "ref": "label_ketamine-hydrochloride",
-     "where": "Drug abuse and dependence",
-     "quote": "Physical dependence has been reported with prolonged use of ketamine.",
-     "sha": "b768d10f95f1543c"
-    },
-    {
-     "label": "F8",
-     "ref": "label_ketamine-hydrochloride",
-     "where": "Drug abuse and dependence",
-     "quote": "Withdrawal symptoms have been reported after the discontinuation of frequently used (more than weekly), large doses of ketamine for long periods of time.",
-     "sha": "a54ee9ca3e57b5c8"
-    },
-    {
-     "label": "F9",
-     "ref": "label_ketamine-hydrochloride",
-     "where": "Drug abuse and dependence",
-     "quote": "Reported symptoms of withdrawal associated with daily intake of large doses of ketamine include craving, fatigue, poor appetite, and anxiety.",
-     "sha": "a54ee9ca3e57b5c8"
-    }
-   ],
-   "quote": "Withdrawal symptoms have been reported after the discontinuation of frequently used",
-   "quote_ref": "label_ketamine-hydrochloride"
-  },
-  {
-   "part": "how3",
-   "text": "A 2024 review of treatments for ketamine use disorder says reports over the past decade consistently describe dependence.",
-   "uses": [
-    "DA",
+    "F5",
     "F1"
    ],
    "rests_on": [
     {
-     "label": "DA",
-     "ref": "roberts_2024",
-     "where": "Abstract",
-     "quote": "There has been limited evidence synthesis examining treatment of ketamine use disorder. We aimed to conduct a systematic review to assess the efficacy and tolerability of pharmacological interventions in the management of ketamine use disorder.",
-     "sha": "7f8a7cb165116475"
+     "label": "F5",
+     "ref": "healthcanada_ketamine",
+     "where": "Substance use disorders and withdrawal",
+     "quote": "Ketamine can be addictive. If you use it regularly your body may become tolerant of the drug's effects. This means you need to take more and more to feel the same effects.",
+     "sha": "8c938ea049e1516d"
     },
     {
      "label": "F1",
@@ -400,9 +320,59 @@
      "quote": "Recreational use and dependence have been consistently described with a number of reports over the past decade highlighting a concerning increase in the prevalence of ketamine use disorder.",
      "sha": "4220148af9145f1e"
     }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "Existing substance use disorder trials have not reported cases of ketamine use disorder when the drug is administered under rigorous clinical protocols.",
+   "uses": [
+    "L2"
    ],
-   "quote": "dependence have been consistently described with a number of reports over the past decade",
-   "quote_ref": "roberts_2024"
+   "rests_on": [
+    {
+     "label": "L2",
+     "ref": "hakami_2026",
+     "where": "Conclusion",
+     "quote": "Notably, existing SUD trials have not reported illicit transition, diversion, or ketamine use disorder when delivered under rigorous clinical protocols",
+     "sha": "63da7b22ab1f314a"
+    }
+   ]
+  },
+  {
+   "part": "how1",
+   "text": "Regular use of ketamine can lead to tolerance, where more of the drug is needed to feel the same effects.",
+   "uses": [
+    "F5"
+   ],
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "healthcanada_ketamine",
+     "where": "Substance use disorders and withdrawal",
+     "quote": "Ketamine can be addictive. If you use it regularly your body may become tolerant of the drug's effects. This means you need to take more and more to feel the same effects.",
+     "sha": "8c938ea049e1516d"
+    }
+   ],
+   "quote": "This means you need to take more and more to feel the same effects",
+   "quote_ref": "healthcanada_ketamine"
+  },
+  {
+   "part": "how2",
+   "text": "Stopping ketamine abruptly after frequent use can cause withdrawal symptoms like craving, sweating, and headaches.",
+   "uses": [
+    "F6"
+   ],
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "healthcanada_ketamine",
+     "where": "Substance use disorders and withdrawal",
+     "quote": "If you stop abruptly after frequent use you can experience withdrawal syndrome. This includes symptoms such as: craving; sweating; headaches",
+     "sha": "8c938ea049e1516d"
+    }
+   ],
+   "quote": "If you stop abruptly after frequent use you can experience withdrawal syndrome",
+   "quote_ref": "healthcanada_ketamine"
   }
  ],
  "complete": false,
@@ -412,7 +382,7 @@
    "doi": "10.1016/j.brainresbull.2016.05.016",
    "apa": "Liu, Y., Lin, D., Wu, B., & Zhou, W. (2016). Ketamine abuse potential and use disorder. Brain Research Bulletin, 126, 68–73. https://doi.org/10.1016/j.brainresbull.2016.05.016",
    "near": 0.813,
-   "why": "a review or meta-analysis in people; nearness to the question 0.81; cited 170 times; its full text is not open",
+   "why": "a review or meta-analysis in people; nearness to the question 0.81; cited 177 times; its full text is not open",
    "file": "liu_2016_j_brainresbull_2016_05_016.pdf"
   },
   {
@@ -432,14 +402,6 @@
  ],
  "person": null,
  "history": [
-  {
-   "on": "2026-11-15",
-   "lane": null,
-   "status": "published",
-   "why": "passed every gate",
-   "short": "Yes, people who use ketamine recreationally can develop psychological dependence and experience cravings, low mood, anxiety, and other withdrawal symptoms, showing an addiction risk.",
-   "complete": false
-  },
   {
    "on": "2026-11-16",
    "lane": 4,
@@ -479,6 +441,14 @@
    "why": "passed every gate",
    "short": "Yes. Health Canada says ketamine can be addictive. People who use it can develop dependence and withdrawal symptoms when they stop.",
    "complete": false
+  },
+  {
+   "on": "2026-11-16",
+   "lane": 9,
+   "status": "published",
+   "why": "passed every gate",
+   "short": "Yes. Health Canada says ketamine can be addictive. The US label for ketamine says people can develop physical dependence after prolonged use.",
+   "complete": false
   }
  ],
  "looked": [
@@ -487,21 +457,8 @@
    "read": "full",
    "kind": "review",
    "at": "10.1097/adm.0000000000001340",
-   "kept": 2,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "The evidence that people who use ketamine can develop dependence is based on very low‑quality studies.",
-     "quote": "Only very low‑quality evidence of efficacy and tolerability was available for any pharmacological intervention in the treatment of ketamine use disorder.",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "There were no randomized trials, and apart from one small controlled study with serious methodological concerns, all published articles were uncontrolled, with the majority of evidence confined to cas",
-     "why": "no sentence"
-    }
-   ]
+   "kept": 1,
+   "thrown": []
   },
   {
    "title": "Treating addiction with an addictive drug: the ketamine paradox revisited",
@@ -516,35 +473,22 @@
    "read": "page",
    "kind": "official",
    "at": "https://www.canada.ca/en/health-canada/services/substance-use/controlled-illegal-drugs/ketamine.html",
-   "kept": 1,
+   "kept": 2,
    "thrown": []
   },
   {
-   "title": "Ketalar (ketamine hydrochloride)",
+   "title": "Ketamine",
    "read": "page",
    "kind": "official",
-   "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46dab560-8ecd-4d92-8c92-6baa2310b09b",
+   "at": "https://www.talktofrank.com/drug/ketamine",
    "kept": 3,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "People who use ketamine over a long time may develop tolerance, needing higher doses for the same effect.",
-     "quote": "Tolerance has been reported with prolonged use of ketamine.",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "The evidence of dependence comes from reports of prolonged use, not from controlled studies of short-term use.",
-     "quote": "Physical dependence has been reported with prolonged use of ketamine.",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "F6",
-   "F7"
+   "F5",
+   "F1"
   ],
   "direct": "Yes",
   "but": [
@@ -552,31 +496,302 @@
   ],
   "how": [
    [
+    "F5",
     "F6"
+   ],
+   [
+    "DB",
+    "F2",
+    "F3",
+    "F4"
+   ],
+   [
+    "DA",
+    "F1"
    ],
    [
     "F7",
     "F8",
     "F9"
-   ],
-   [
-    "DA",
-    "F1"
    ]
   ],
   "unanswered": ""
+ },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how3",
+   "text": "The drug's ability to make people feel disconnected and its reinforcing properties create a risk of dependency. People with a use disorder may experience craving, low mood, and anxiety when they stop. Psychological dependence differs between medical treatment and recreational use.",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "hakami_2026",
+     "where": "Abstract",
+     "quote": "This review critically evaluates ketamine’s therapeutic potential for SUDs while examining its neurobiological mechanisms, clinical efficacy, and risk of misuse within a unified risk–benefit framework.",
+     "sha": "c80321e5f5b7a827"
+    },
+    {
+     "label": "F2",
+     "ref": "hakami_2026",
+     "where": "Conclusion",
+     "quote": "Yet its dissociative and reinforcing properties confer a clear risk of abuse.",
+     "sha": "63da7b22ab1f314a"
+    },
+    {
+     "label": "F3",
+     "ref": "hakami_2026",
+     "where": "Abuse risks and safety concerns › Psychological dependence on ketamine: a comparative view of therapeutic vs. recreational use › Patterns in recreational/non−medical use › Withdrawal/abstinence symptoms",
+     "quote": "Among people with ketamine use disorder, common abstinence symptoms include craving, low mood, anxiety, irritability, and other psychological complaints.",
+     "sha": "297adfd30e7494b4"
+    },
+    {
+     "label": "F4",
+     "ref": "hakami_2026",
+     "where": "Abuse risks and safety concerns › Psychological dependence on ketamine: a comparative view of therapeutic vs. recreational use",
+     "quote": "Psychological dependence on ketamine differs markedly between supervised medical treatment and non−medical, recreational use. Key contrasts include drug liking/craving, dose escalation, compulsive patterns, and withdrawal−like experiences.",
+     "sha": "c5ae4906c02a3a6f"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: too long (41 words)"
+  },
+  {
+   "try": 1,
+   "part": "how4",
+   "text": "Reports over the past decade show a concerning increase in the prevalence of ketamine use disorder.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "roberts_2024",
+     "where": "Abstract",
+     "quote": "We aimed to conduct a systematic review to assess the efficacy and tolerability of pharmacological interventions in the management of ketamine use disorder.",
+     "sha": "7f8a7cb165116475"
+    },
+    {
+     "label": "F1",
+     "ref": "roberts_2024",
+     "where": "Text",
+     "quote": "Recreational use and dependence have been consistently described with a number of reports over the past decade highlighting a concerning increase in the prevalence of ketamine use disorder.",
+     "sha": "4220148af9145f1e"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 11 words of the short answer (“reports over the past decade show a concerning increase”): each line of How adds somet"
+  },
+  {
+   "try": 2,
+   "part": "how4",
+   "text": "Reports over the past decade show a concerning increase in the prevalence of ketamine use disorder.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "roberts_2024",
+     "where": "Abstract",
+     "quote": "We aimed to conduct a systematic review to assess the efficacy and tolerability of pharmacological interventions in the management of ketamine use disorder.",
+     "sha": "7f8a7cb165116475"
+    },
+    {
+     "label": "F1",
+     "ref": "roberts_2024",
+     "where": "Text",
+     "quote": "Recreational use and dependence have been consistently described with a number of reports over the past decade highlighting a concerning increase in the prevalence of ketamine use disorder.",
+     "sha": "4220148af9145f1e"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 11 words of the short answer (“reports over the past decade show a concerning increase”): each line of How adds somet"
+  },
+  {
+   "try": 2,
+   "part": "how3",
+   "text": "The drug's ability to make people feel disconnected and its reinforcing properties create a clear risk of people developing a dependency.",
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "hakami_2026",
+     "where": "Abstract",
+     "quote": "This review critically evaluates ketamine’s therapeutic potential for SUDs while examining its neurobiological mechanisms, clinical efficacy, and risk of misuse within a unified risk–benefit framework.",
+     "sha": "c80321e5f5b7a827"
+    },
+    {
+     "label": "F2",
+     "ref": "hakami_2026",
+     "where": "Conclusion",
+     "quote": "Yet its dissociative and reinforcing properties confer a clear risk of abuse.",
+     "sha": "63da7b22ab1f314a"
+    },
+    {
+     "label": "F3",
+     "ref": "hakami_2026",
+     "where": "Abuse risks and safety concerns › Psychological dependence on ketamine: a comparative view of therapeutic vs. recreational use › Patterns in recreational/non−medical use › Withdrawal/abstinence symptoms",
+     "quote": "Among people with ketamine use disorder, common abstinence symptoms include craving, low mood, anxiety, irritability, and other psychological complaints.",
+     "sha": "297adfd30e7494b4"
+    },
+    {
+     "label": "F4",
+     "ref": "hakami_2026",
+     "where": "Abuse risks and safety concerns › Psychological dependence on ketamine: a comparative view of therapeutic vs. recreational use",
+     "quote": "Psychological dependence on ketamine differs markedly between supervised medical treatment and non−medical, recreational use. Key contrasts include drug liking/craving, dose escalation, compulsive patterns, and withdrawal−like experiences.",
+     "sha": "c5ae4906c02a3a6f"
+    }
+   ],
+   "by": "a further reader",
+   "said": "a further reader (gemini-3.5-flash-lite) did not accept it: The passages mention 'dissociative and reinforcing properties confer a clear risk of abuse', but do not state that this creates a risk of dependency via 'the drug's ability to make people feel disconnected'."
+  }
+ ],
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    true,
+    ""
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    true,
+    ""
+   ],
+   "how2": [
+    true,
+    ""
+   ],
+   "how3": [
+    false,
+    "The passages mention 'dissociative and reinforcing properties confer a clear risk of abuse', but do not state that this creates a risk of dependency via 'the drug's ability to make people feel disconnected'."
+   ]
+  },
+  "gemini:gemini-3.6-flash": {
+   "short": [
+    true,
+    ""
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    true,
+    ""
+   ],
+   "how2": [
+    true,
+    ""
+   ],
+   "how3": [
+    false,
+    "The passage states that ketamine's dissociative and reinforcing properties confer a clear risk of abuse, not a clear risk of developing a dependency, nor do the passages define dissociative properties as the ability to make people feel disc"
+   ]
+  }
+ },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.9566,
+   "but": 0.9552,
+   "how1": 0.7542,
+   "how2": 0.8791,
+   "how3": 0.0991
+  },
+  "scores_quotes_alone": {
+   "short": 0.9083,
+   "but": 0.7918,
+   "how1": 0.8261,
+   "how2": 0.8708,
+   "how3": 0.2874
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes, ketamine can be addictive. Reports over the past decade show a concerning increase in the number of people with ketamine use disorder.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "roberts_2024",
+       "where": "Text",
+       "quote": "Recreational use and dependence have been consistently described with a number of reports over the past decade highlighting a concerning increase in the prevalence of ketamine use disorder.",
+       "sha": "4220148af9145f1e"
+      },
+      {
+       "label": "F5",
+       "ref": "healthcanada_ketamine",
+       "where": "Substance use disorders and withdrawal",
+       "quote": "Ketamine can be addictive. If you use it regularly your body may become tolerant of the drug's effects. This means you need to take more and more to feel the same effects.",
+       "sha": "8c938ea049e1516d"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage reports a concerning increase in the 'prevalence' of ketamine use disorder, not the absolute 'number of people' with the disorder."
+    },
+    {
+     "part": "but",
+     "text": "Existing clinical trials have not reported cases of ketamine use disorder when the drug is administered under rigorous clinical protocols.",
+     "rests_on": [
+      {
+       "label": "L2",
+       "ref": "hakami_2026",
+       "where": "Conclusion",
+       "quote": "Notably, existing SUD trials have not reported illicit transition, diversion, or ketamine use disorder when delivered under rigorous clinical protocols",
+       "sha": "63da7b22ab1f314a"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage specifically states this for 'existing SUD trials' (substance use disorder trials), not all 'existing clinical trials'."
+    },
+    {
+     "part": "how1",
+     "text": "Regular use can lead to tolerance, where more of the drug is needed to feel the same effects.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "healthcanada_ketamine",
+       "where": "Substance use disorders and withdrawal",
+       "quote": "Ketamine can be addictive. If you use it regularly your body may become tolerant of the drug's effects. This means you need to take more and more to feel the same effects.",
+       "sha": "8c938ea049e1516d"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Stopping ketamine abruptly after frequent use can cause withdrawal symptoms like craving, sweating, and headaches.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "healthcanada_ketamine",
+       "where": "Substance use disorders and withdrawal",
+       "quote": "If you stop abruptly after frequent use you can experience withdrawal syndrome. This includes symptoms such as: craving; sweating; headaches",
+       "sha": "8c938ea049e1516d"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "with_checked": {
+  "differs": [],
+  "same": [
+   {
+    "part": "how1",
+    "claim": "cl_ket_motivations"
+   }
+  ]
  },
  "place": {
   "home": "ketamine",
   "also": [],
   "cls": null,
   "why": "it names a drug that has a page"
- },
- "second_look": {
-  "on": "2026-12-05",
-  "lane": 19,
-  "status": "none",
-  "why": "no source that can be read gave a finding for this question (6 source(s) could not be fetched just now, 6 of them for want of time: tried again in the next run)",
-  "short": ""
  }
 }
