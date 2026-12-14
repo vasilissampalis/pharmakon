@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_g0035",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_g0035",
  "question": "Do people build up a tolerance to prescription opioids like oxycodone?",
@@ -17,46 +17,228 @@
   "prescription-opioids"
  ],
  "made": {
-  "on": "2026-12-01",
+  "on": "2026-12-14",
   "models": {
-   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "groq:openai/gpt-oss-120b",
+   "reader": "gemini:gemini-3.5-flash-lite",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "@cf/openai/gpt-oss-120b",
    "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team H",
+   "team": "team B",
    "reader_2": "groq:openai/gpt-oss-20b",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "reader_first": "@cf/meta/llama-4-scout-17b-16e-instruct"
   },
-  "run": "46646523479",
+  "run": "49184610930",
   "read_by": {
-   "llama-4-scout-17b-16e-instruct": 3,
-   "gemini-3.5-flash-lite": 1
+   "gemini-3.5-flash-lite": 4,
+   "llama-4-scout-17b-16e-instruct": 3
   },
-  "read_seconds": 39,
+  "read_seconds": 68,
   "from": {
-   "papers": 0,
+   "papers": 2,
    "summaries": 0,
    "official": 2
   },
-  "neurons": 282.9,
-  "seconds": 162
+  "neurons": 947.6,
+  "seconds": 110
  },
  "status": "published",
  "why": "passed every gate",
  "gates": {
-  "read": "8 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 8 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how2: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how2: it repeats 8 words of the short answer (“medication for the same pain relief over time”): each line of How adds something th)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.81, but 0.93, how1 0.98",
-  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash",
-  "but": "the writer's But was not accepted (it is about something else than the short answer): the code wrote the But itself, from what this answer rests on",
+  "reader": "llama-4-scout-17b-16e-instruct could not read on (the model service could not be reached: The read operation timed out): gemini-3.5-flash-lite read from there",
+  "read": "12 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 6 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how2: it copies 16 words of its source in a row (“tolerance is a physiological state characterized by a …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.87, but 0.96, how1 0.96, how3 0.94, how4 0.98",
+  "check": "every sentence kept was accepted by the second reader (@cf/openai/gpt-oss-120b); it also found that the short answer answers the question and that the But is about that answer",
   "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "gudin_2016",
+    "type": "article-journal",
+    "title": "Oxycodone DETERx®: A novel abuse-deterrent, extended-release analgesic option for the treatment of patients with chronic pain",
+    "author": [
+     {
+      "family": "Gudin",
+      "given": "Jeff"
+     }
+    ],
+    "container-title": "Pain and Therapy",
+    "issued": {
+     "date-parts": [
+      [
+       2016
+      ]
+     ]
+    },
+    "DOI": "10.1007/s40122-016-0062-1",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-14",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-14"
+     }
+    },
+    "volume": "5",
+    "issue": "2",
+    "page": "171-186",
+    "PMCID": "PMC5130912"
+   },
+   "doi": "10.1007/s40122-016-0062-1",
+   "pmcid": "PMC5130912",
+   "title": "Oxycodone DETERx®: A Novel Abuse-Deterrent, Extended-Release Analgesic Option for the Treatment of Patients with Chronic Pain",
+   "year": 2016,
+   "journal": "Pain and therapy",
+   "kind": "review",
+   "people": true,
+   "near": 0.678,
+   "money": [],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Oxycodone DETERx® (Xtampza® ER, Collegium Pharmaceutical, Inc.) is a novel abuse-deterrent, ER formulation developed to deter common methods of manipulation.",
+    "text": "A research paper on oxycodone DETERx"
+   },
+   "findings": [
+    {
+     "passage": 18,
+     "where": "Dosing Considerations and Options",
+     "quote": "Patients who have developed tolerance to opioids of comparable potency may be prescribed doses of oxycodone DETERx greater than 36 mg or a total daily dose greater than 72 mg",
+     "text": "People can develop tolerance to prescription opioids like oxycodone.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 30,
+     "where": "Abuse Deterrence › Category 3 Abuse-Deterrence Studies: Human Abuse Potential",
+     "quote": "Intranasal administration of crushed oxycodone DETERx was associated with significantly lower mean drug liking (Fig.) and “take drug again” scores compared with crushed intranasal IR oxycodone (p < 0.0001 for both)",
+     "text": "Oxycodone DETERx has physicochemical properties that may reduce abuse via the intranasal route.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 36,
+     "where": "Conclusions",
+     "quote": "Oxycodone DETERx offers a novel formulation approach to abuse deterrence that provides a differentiated product profile.",
+     "text": "Oxycodone DETERx is designed to deter abuse.",
+     "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "lebioda_2026",
+    "type": "article-journal",
+    "title": "Oxycodone at the crossroads of pain management, misuse, and toxicological investigation",
+    "author": [
+     {
+      "family": "Ślebioda",
+      "given": "Dawid"
+     },
+     {
+      "family": "Ślęczka",
+      "given": "Marta Alicja"
+     },
+     {
+      "family": "Skowron",
+      "given": "Izabela"
+     },
+     {
+      "family": "Stanclik",
+      "given": "Małgorzata"
+     },
+     {
+      "family": "Mikłuszka",
+      "given": "Magdalena"
+     },
+     {
+      "family": "Chłopaś-Konowałek",
+      "given": "Agnieszka"
+     }
+    ],
+    "container-title": "Metabolites",
+    "issued": {
+     "date-parts": [
+      [
+       2026
+      ]
+     ]
+    },
+    "DOI": "10.3390/metabo16100719",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-14",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-14"
+     }
+    },
+    "volume": "16",
+    "issue": "10",
+    "number": "719",
+    "PMCID": "PMC13707071"
+   },
+   "doi": "10.3390/metabo16100719",
+   "pmcid": "PMC13707071",
+   "title": "Oxycodone at the Crossroads of Pain Management, Misuse, and Toxicological Investigation",
+   "year": 2026,
+   "journal": "Metabolites",
+   "kind": "review",
+   "people": true,
+   "near": 0.696,
+   "money": [
+    "The authors declare no conflicts of interest.",
+    "This research received no external funding."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "This narrative review examines oxycodone at the intersection of pain management, non-medical use, and toxicological investigation",
+    "text": "a narrative review examining oxycodone"
+   },
+   "findings": [
+    {
+     "passage": 184,
+     "where": "5. Conclusions",
+     "quote": "In addition, people who use oxycodone develop tolerance over time. This leads to an increase in the dose taken.",
+     "text": "People who use oxycodone develop tolerance over time, which leads to an increase in the dose taken.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 67,
+     "where": "3. Results › 3.3. The Non-Medical Use of Oxycodone",
+     "quote": "It has been established that oxycodone carries extreme risks, including the rapid development of tolerance (a condition in which the body becomes accustomed to the use of a medicine, thereby requiring an increase in the dose to achieve the desired effect)",
+     "text": "Oxycodone carries extreme risks, including the rapid development of tolerance, which is a condition in which the body becomes accustomed to the use of a medicine, thereby requiring an increase in the dose to achieve the desired effect.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 90,
+     "where": "3. Results › 3.3. The Non-Medical Use of Oxycodone › 3.3.1. The Mechanism of Oxycodone Addiction",
+     "quote": "It has been established that repeated oxycodone intake often results in neuroadaptations, including tolerance and dependence, which can subsequently increase the use of more potent opioids",
+     "text": "Repeated oxycodone intake often results in neuroadaptations, including tolerance and dependence, which can subsequently increase the use of more potent opioids.",
+     "id": "F6",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "B"
+  },
   {
    "read": "page",
    "ref": {
@@ -73,24 +255,24 @@
       [
        2026,
        11,
-       5
+       30
       ]
      ]
     },
-    "URL": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aa7ac2bf-d9ed-445d-b394-4d3fe39780ca",
+    "URL": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0a6b0659-6816-4f44-81bd-9bac4da5380d",
     "accessed": {
      "date-parts": [
       [
        2026,
        12,
-       1
+       14
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-01"
+     "verified_on": "2026-12-14"
     },
     "publisher": "DailyMed",
     "genre": "Drug label"
@@ -103,37 +285,46 @@
    "name": "U.S. Food and Drug Administration",
    "short": "the US label for oxycodone",
    "tier": 1,
-   "address": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aa7ac2bf-d9ed-445d-b394-4d3fe39780ca",
+   "address": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0a6b0659-6816-4f44-81bd-9bac4da5380d",
    "money": [],
    "label": true,
    "design": null,
    "findings": [
     {
-     "passage": 53,
-     "where": "Drug abuse and dependence",
-     "quote": "Both tolerance and physical dependence can develop during use of opioid therapy.",
-     "text": "Both tolerance and physical dependence can develop during the use of opioid therapy.",
-     "id": "F4",
-     "second_hand": ""
-    },
-    {
-     "passage": 53,
+     "passage": 58,
      "where": "Drug abuse and dependence",
      "quote": "Tolerance is a physiological state characterized by a reduced response to a drug after repeated administration (i.e., a higher dose of a drug is required to produce the same effect that was once obtained at a lower dose).",
-     "text": "Tolerance is a physiological state where a reduced response to a drug occurs after repeated administration, meaning a higher dose is required to produce the same effect previously obtained at a lower dose.",
-     "id": "F5",
+     "text": "Tolerance can develop during use of opioid therapy, requiring a higher dose to produce the same effect.",
+     "id": "F7",
      "second_hand": ""
     },
     {
-     "passage": 50,
+     "passage": 55,
      "where": "Drug abuse and dependence",
      "quote": "Abuse of and addiction to opioids in some individuals may not be accompanied by concurrent tolerance and symptoms of physical dependence.",
-     "text": "Abuse of and addiction to opioids in some individuals may not be accompanied by concurrent tolerance and symptoms of physical dependence.",
-     "id": "F6",
+     "text": "Not everyone who abuses or is addicted to opioids develops tolerance or physical dependence.",
+     "id": "F8",
+     "second_hand": ""
+    },
+    {
+     "passage": 56,
+     "where": "Drug abuse and dependence",
+     "quote": "Patients at high risk of Oxycodone Hydrochloride Oral Solution abuse include those with a history of prolonged use any opioid, including products containing oxycodone, those with a history of drug or alcohol abuse, or those who use Oxycodone Hydrochloride Oral Solution in combination with other abused drugs.",
+     "text": "People with a history of prolonged opioid use, drug or alcohol abuse, or using oxycodone with other abused drugs are at higher risk of oxycodone abuse.",
+     "id": "F9",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 87,
+     "where": "Adverse reactions",
+     "quote": "In all patients for whom dosing information was available (n = 191) from the open-label and double-blind studies involving another formulation of immediate-release oxycodone, the following adverse events were recorded in oxycodone treated patients with an incidence ≥ 3%.",
+     "text": "The studies only included 191 patients with dosing information available, which may not be representative of all patients.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "C"
   },
   {
@@ -162,14 +353,14 @@
       [
        2026,
        12,
-       1
+       14
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-01"
+     "verified_on": "2026-12-14"
     }
    },
    "title": "About Prescription Opioids",
@@ -189,16 +380,24 @@
      "passage": 4,
      "where": "Side effects of opioids",
      "quote": "Tolerance—meaning you might need to take more of the medication for the same pain relief;",
-     "text": "People who take prescription opioids may need to take more of the medication for the same pain relief over time.",
-     "id": "F7",
+     "text": "People who take prescription opioids might need to take more of the medication for the same pain relief.",
+     "id": "F10",
      "second_hand": ""
     },
     {
-     "passage": 1,
-     "where": "What to know",
-     "quote": "Anyone who takes prescription opioids can become addicted to them.",
-     "text": "Anyone who takes prescription opioids can become addicted to them, which relates to building up a tolerance.",
-     "id": "F8",
+     "passage": 7,
+     "where": "Opioid use disorder and the risk of overdose",
+     "quote": "Anyone taking prescription opioids is at risk for unintentional overdose or death and can become addicted regardless of race, sex, income level, or social class.",
+     "text": "Anyone taking prescription opioids is at risk for becoming addicted.",
+     "id": "F11",
+     "second_hand": ""
+    },
+    {
+     "passage": 4,
+     "where": "Side effects of opioids",
+     "quote": "Side effects and risks of opioids cannot be avoided.",
+     "text": "Side effects and risks of opioids, including tolerance, cannot be avoided.",
+     "id": "F12",
      "second_hand": ""
     }
    ],
@@ -209,78 +408,113 @@
  "parts": [
   {
    "part": "short",
-   "text": "Yes. People who take prescription opioids like oxycodone can build up a tolerance, meaning they need more medication for the same pain relief over time.",
+   "text": "Yes, people can develop tolerance to prescription opioids like oxycodone. Tolerance can develop during use of opioid therapy.",
    "uses": [
-    "F4",
+    "F5",
     "F7"
    ],
    "rests_on": [
     {
-     "label": "F4",
-     "ref": "label_oxycodone-hydrochloride",
-     "where": "Drug abuse and dependence",
-     "quote": "Both tolerance and physical dependence can develop during use of opioid therapy.",
-     "sha": "f1bec50a1394f81f"
+     "label": "F5",
+     "ref": "lebioda_2026",
+     "where": "3. Results › 3.3. The Non-Medical Use of Oxycodone",
+     "quote": "It has been established that oxycodone carries extreme risks, including the rapid development of tolerance (a condition in which the body becomes accustomed to the use of a medicine, thereby requiring an increase in the dose to achieve the desired effect)",
+     "sha": "99605b9befd0f0d5"
     },
     {
      "label": "F7",
-     "ref": "cdc_prescription-opioids",
-     "where": "Side effects of opioids",
-     "quote": "Tolerance—meaning you might need to take more of the medication for the same pain relief;",
-     "sha": "87a80ab606ce8316"
+     "ref": "label_oxycodone-hydrochloride",
+     "where": "Drug abuse and dependence",
+     "quote": "Tolerance is a physiological state characterized by a reduced response to a drug after repeated administration (i.e., a higher dose of a drug is required to produce the same effect that was once obtained at a lower dose).",
+     "sha": "5b74d0b78e51e0f3"
     }
    ]
   },
   {
    "part": "but",
-   "text": "This rests on 2 official pages.",
+   "text": "Not everyone who uses opioids develops tolerance or physical dependence.",
    "uses": [
-    "F4",
-    "F7"
+    "F8"
    ],
-   "fixed": true,
    "rests_on": [
     {
-     "label": "F4",
+     "label": "F8",
      "ref": "label_oxycodone-hydrochloride",
      "where": "Drug abuse and dependence",
-     "quote": "Both tolerance and physical dependence can develop during use of opioid therapy.",
-     "sha": "f1bec50a1394f81f"
-    },
-    {
-     "label": "F7",
-     "ref": "cdc_prescription-opioids",
-     "where": "Side effects of opioids",
-     "quote": "Tolerance—meaning you might need to take more of the medication for the same pain relief;",
-     "sha": "87a80ab606ce8316"
+     "quote": "Abuse of and addiction to opioids in some individuals may not be accompanied by concurrent tolerance and symptoms of physical dependence.",
+     "sha": "389435f61a6badb9"
     }
    ]
   },
   {
    "part": "how1",
-   "text": "Tolerance is a state where the body responds less to a drug after repeated use, requiring a higher dose for the same effect.",
+   "text": "Oxycodone carries extreme risks, including rapid development of tolerance, in people who use it.",
    "uses": [
-    "F4",
+    "DB",
     "F5"
    ],
    "rests_on": [
     {
-     "label": "F4",
-     "ref": "label_oxycodone-hydrochloride",
-     "where": "Drug abuse and dependence",
-     "quote": "Both tolerance and physical dependence can develop during use of opioid therapy.",
-     "sha": "f1bec50a1394f81f"
+     "label": "DB",
+     "ref": "lebioda_2026",
+     "where": "Abstract",
+     "quote": "This narrative review examines oxycodone at the intersection of pain management, non-medical use, and toxicological investigation",
+     "sha": "d51e10213544347a"
     },
     {
      "label": "F5",
-     "ref": "label_oxycodone-hydrochloride",
-     "where": "Drug abuse and dependence",
-     "quote": "Tolerance is a physiological state characterized by a reduced response to a drug after repeated administration (i.e., a higher dose of a drug is required to produce the same effect that was once obtained at a lower dose).",
-     "sha": "f1bec50a1394f81f"
+     "ref": "lebioda_2026",
+     "where": "3. Results › 3.3. The Non-Medical Use of Oxycodone",
+     "quote": "It has been established that oxycodone carries extreme risks, including the rapid development of tolerance (a condition in which the body becomes accustomed to the use of a medicine, thereby requiring an increase in the dose to achieve the desired effect)",
+     "sha": "99605b9befd0f0d5"
     }
    ],
-   "quote": "Tolerance is a physiological state characterized by a reduced response to a drug after repeated",
-   "quote_ref": "label_oxycodone-hydrochloride"
+   "quote": "It has been established that oxycodone carries extreme risks, including the rapid development of tolerance",
+   "quote_ref": "lebioda_2026"
+  },
+  {
+   "part": "how3",
+   "text": "People who take prescription opioids might need to take more of the medication for the same pain relief.",
+   "uses": [
+    "F10"
+   ],
+   "rests_on": [
+    {
+     "label": "F10",
+     "ref": "cdc_prescription-opioids",
+     "where": "Side effects of opioids",
+     "quote": "Tolerance—meaning you might need to take more of the medication for the same pain relief;",
+     "sha": "87a80ab606ce8316"
+    }
+   ],
+   "quote": "Tolerance-meaning you might need to take more of the medication for the same pain relief",
+   "quote_ref": "cdc_prescription-opioids"
+  },
+  {
+   "part": "how4",
+   "text": "Patients who have developed tolerance to opioids may be prescribed higher doses of oxycodone.",
+   "uses": [
+    "DA",
+    "F1"
+   ],
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "gudin_2016",
+     "where": "Abstract",
+     "quote": "Oxycodone DETERx® (Xtampza® ER, Collegium Pharmaceutical, Inc.) is a novel abuse-deterrent, ER formulation developed to deter common methods of manipulation.",
+     "sha": "51c8ec8cdcd01202"
+    },
+    {
+     "label": "F1",
+     "ref": "gudin_2016",
+     "where": "Dosing Considerations and Options",
+     "quote": "Patients who have developed tolerance to opioids of comparable potency may be prescribed doses of oxycodone DETERx greater than 36 mg or a total daily dose greater than 72 mg",
+     "sha": "2bc082224b74457f"
+    }
+   ],
+   "quote": "Patients who have developed tolerance to opioids of comparable potency may be prescribed doses",
+   "quote_ref": "gudin_2016"
   }
  ],
  "complete": false,
@@ -325,6 +559,14 @@
    "why": "passed every reader that could be asked, but a further reader of its team could not be (gemini-3.6-flash): it is worked on again by itself when that reader can be asked",
    "short": "Yes. People who use oxycodone develop tolerance, meaning a higher dose is needed to get the same effect.",
    "complete": false
+  },
+  {
+   "on": "2026-12-01",
+   "lane": 19,
+   "status": "published",
+   "why": "passed every gate",
+   "short": "Yes. People who take prescription opioids like oxycodone can build up a tolerance, meaning they need more medication for the same pain relief over time.",
+   "complete": false
   }
  ],
  "looked": [
@@ -333,80 +575,92 @@
    "read": "full",
    "kind": "review",
    "at": "10.3389/fpsyt.2023.1229439",
-   "kept": 2,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "People who use opioids find oxycodone more desirable than methadone or morphine.",
-     "quote": "In opioid-dependent subjects, oxycodone is generally identified as the more desirable drug compared with substances such as methadone or morphine.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "limit",
-     "text": "The reasons for the differences in the effects of oxycodone, morphine, and heroin are not yet clear.",
-     "quote": "It is not yet clear how we can explain these differences, however one of the key features may be differences in pharmacodynamic and pharmacokinetic properties, as described here.",
-     "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "The review only discusses preclinical studies and does not provide a comprehensive analysis of human studies.",
-     "quote": "Interestingly, as reported in the present review in the field of dependence, some differences may be observed between morphine, heroin, and oxycodone regarding brain oxygen changes following administr",
-     "why": "the sentence is not carried by its quote and passage"
-    }
-   ]
+   "kept": 0,
+   "thrown": []
   },
   {
    "title": "A Bibliometric Analysis of Publications on Oxycodone from 1998 to 2017",
    "read": "full",
    "kind": "review",
    "at": "10.1155/2019/9096201",
-   "kept": 1,
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Oxycodone DETERx®: A Novel Abuse-Deterrent, Extended-Release Analgesic Option for the Treatment of Patients with Chronic Pain",
+   "read": "full",
+   "kind": "review",
+   "at": "10.1007/s40122-016-0062-1",
+   "kept": 3,
    "thrown": [
     {
-     "kind": "text",
-     "text": "bibliometric analysis of publications",
-     "quote": "A bibliometric analysis of publications on Oxycodone from 1998 to 2017",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
      "kind": "finding",
-     "text": "Reviews and meta-analyses on oxycodone were published.",
-     "quote": "The top10 articles on oxycodone research mainly concentrated in the period from 1999 to 2009. Among these articles, 8 of them are reviews and 2 of those are systematic review or meta-analysis.",
-     "why": "it says what the source set out to do or looked at, not what it found"
-    },
-    {
-     "kind": "finding",
-     "text": "Use of opioid analgesics, including oxycodone, varies by region.",
-     "quote": "According to some literatures, use of opioid analgesics has increased, but remains low in Africa, Asia, Central America, the Caribbean, South America, and eastern and Southeastern Europe",
+     "text": "Oxycodone DETERx has physicochemical properties that may reduce abuse via certain routes.",
+     "quote": "The mean maximum (peak) effect (E max) for drug liking was significantly lower for chewed and intact oxycodone DETERx than for crushed IR oxycodone (p < 0.0001 for both; Fig.)",
      "why": "the sentence is not carried by its quote and passage"
     },
     {
      "kind": "limit",
-     "text": "The study only analyzed publications, not other types of research.",
-     "quote": "compared to other fields, such as anesthesiology, respiratory and nanomedicine research, the number of papers and the degree of emphasis on oxycodone research are far low",
+     "text": "The safety of certain inactive ingredients in oxycodone DETERx has not been studied at doses exceeding 288 mg per day.",
+     "quote": "The maximum daily dose of oxycodone DETERx is 288 mg per day (eight 36-mg capsules, equivalent to 320 mg oxycodone HCl per day), as the safety of certain inactive ingredients in oxycodone DETERx in do",
+     "why": "it holds an amount or a time between uses"
+    },
+    {
+     "kind": "limit",
+     "text": "The study only included patients with persistent moderate-to-severe chronic low-back pain.",
+     "quote": "After a screening period, patients were titrated to a stable and tolerated dose of oxycodone DETERx between 18 and 72 mg twice daily in an open-label fashion during the first 6 weeks of the study.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
   },
   {
+   "title": "Advances in the clinical application of oxycodone in the perioperative period",
+   "read": "full",
+   "kind": "review",
+   "at": "10.12998/wjcc.v10.i16.5156",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Oxycodone at the Crossroads of Pain Management, Misuse, and Toxicological Investigation",
+   "read": "full",
+   "kind": "review",
+   "at": "10.3390/metabo16100719",
+   "kept": 3,
+   "thrown": []
+  },
+  {
    "title": "Oxycodone Hydrochloride",
    "read": "page",
    "kind": "official",
-   "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=aa7ac2bf-d9ed-445d-b394-4d3fe39780ca",
+   "at": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0a6b0659-6816-4f44-81bd-9bac4da5380d",
    "kept": 3,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The studies did not specifically assess the risk of tolerance in patients with impaired renal function.",
+     "quote": "Oxycodone is known to be substantially excreted by the kidney, and the risk of adverse reactions to this drug may be greater in patients with impaired renal function.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "About Prescription Opioids",
    "read": "page",
    "kind": "official",
    "at": "https://www.cdc.gov/overdose-prevention/about/prescription-opioids.html",
-   "kept": 2,
+   "kept": 3,
    "thrown": [
     {
      "kind": "limit",
-     "text": "The risk factors for overdose may not be the same for all populations not listed here.",
+     "text": "Certain factors may increase the risk of overdose, but it is not known if these factors also affect the development of tolerance.",
      "quote": "Having a history of overdose or a substance use disorder (SUD); Having sleep apnea or other sleep-disordered breathing; Taking higher dosages of opioids (e.g., ≥50 MME/day); Returning to a high dose a",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The page does not provide specific information on how often tolerance occurs or how long it lasts.",
+     "quote": "Remember, your doctor is a partner in your pain treatment plan.",
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
@@ -414,88 +668,159 @@
  ],
  "plan": {
   "short": [
-   "F4",
+   "F5",
    "F7"
   ],
   "direct": "Yes",
   "but": [
-   "F6"
+   "F8"
   ],
   "how": [
    [
+    "DB",
+    "F5",
     "F4",
-    "F5"
+    "F6"
    ],
    [
     "F7"
+   ],
+   [
+    "F10"
+   ],
+   [
+    "DA",
+    "F1"
    ]
   ],
   "unanswered": ""
  },
- "dropped": [
+ "tries": [
   {
    "try": 1,
-   "part": "how2",
-   "text": "People who take prescription opioids may need to take more of the medication for the same pain relief over time.",
-   "rests_on": [
+   "why": "a rule was broken: written again",
+   "parts": [
     {
-     "label": "F7",
-     "ref": "cdc_prescription-opioids",
-     "where": "Side effects of opioids",
-     "quote": "Tolerance—meaning you might need to take more of the medication for the same pain relief;",
-     "sha": "87a80ab606ce8316"
+     "part": "short",
+     "text": "Yes, people can develop tolerance to prescription opioids like oxycodone. Tolerance can develop during use of opioid therapy.",
+     "rests_on": [
+      {
+       "label": "F5",
+       "ref": "lebioda_2026",
+       "where": "3. Results › 3.3. The Non-Medical Use of Oxycodone",
+       "quote": "It has been established that oxycodone carries extreme risks, including the rapid development of tolerance (a condition in which the body becomes accustomed to the use of a medicine, thereby requiring an increase in the dose to achieve the desired effect)",
+       "sha": "99605b9befd0f0d5"
+      },
+      {
+       "label": "F7",
+       "ref": "label_oxycodone-hydrochloride",
+       "where": "Drug abuse and dependence",
+       "quote": "Tolerance is a physiological state characterized by a reduced response to a drug after repeated administration (i.e., a higher dose of a drug is required to produce the same effect that was once obtained at a lower dose).",
+       "sha": "5b74d0b78e51e0f3"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "but",
+     "text": "Not everyone who abuses or is addicted to opioids develops tolerance.",
+     "rests_on": [
+      {
+       "label": "F8",
+       "ref": "label_oxycodone-hydrochloride",
+       "where": "Drug abuse and dependence",
+       "quote": "Abuse of and addiction to opioids in some individuals may not be accompanied by concurrent tolerance and symptoms of physical dependence.",
+       "sha": "389435f61a6badb9"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: words that are not person-first (“abuses”)"
+    },
+    {
+     "part": "how1",
+     "text": "Oxycodone carries extreme risks, including the rapid development of tolerance.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "lebioda_2026",
+       "where": "Abstract",
+       "quote": "This narrative review examines oxycodone at the intersection of pain management, non-medical use, and toxicological investigation",
+       "sha": "d51e10213544347a"
+      },
+      {
+       "label": "F5",
+       "ref": "lebioda_2026",
+       "where": "3. Results › 3.3. The Non-Medical Use of Oxycodone",
+       "quote": "It has been established that oxycodone carries extreme risks, including the rapid development of tolerance (a condition in which the body becomes accustomed to the use of a medicine, thereby requiring an increase in the dose to achieve the desired effect)",
+       "sha": "99605b9befd0f0d5"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Tolerance can develop during use of opioid therapy, requiring a higher dose to produce the same effect.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "label_oxycodone-hydrochloride",
+       "where": "Drug abuse and dependence",
+       "quote": "Tolerance is a physiological state characterized by a reduced response to a drug after repeated administration (i.e., a higher dose of a drug is required to produce the same effect that was once obtained at a lower dose).",
+       "sha": "5b74d0b78e51e0f3"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: it repeats 8 words of the short answer (“tolerance can develop during use of opioid therapy”): each line of How adds something the short answer does not already say"
+    },
+    {
+     "part": "how3",
+     "text": "People who use oxycodone develop tolerance over time, which leads to an increase in the dose taken.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "lebioda_2026",
+       "where": "5. Conclusions",
+       "quote": "In addition, people who use oxycodone develop tolerance over time. This leads to an increase in the dose taken.",
+       "sha": "4d9a78b7fea888f1"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how4",
+     "text": "People who take prescription opioids might need to take more of the medication for the same pain relief.",
+     "rests_on": [
+      {
+       "label": "F10",
+       "ref": "cdc_prescription-opioids",
+       "where": "Side effects of opioids",
+       "quote": "Tolerance—meaning you might need to take more of the medication for the same pain relief;",
+       "sha": "87a80ab606ce8316"
+      }
+     ],
+     "ok": true
     }
-   ],
-   "by": "a rule",
-   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 11 words of the short answer (“more of the medication for the same pain relief”): each line of How adds something the"
-  },
+   ]
+  }
+ ],
+ "dropped": [
   {
    "try": 2,
    "part": "how2",
-   "text": "People who take prescription opioids may need to take more of the medication for the same pain relief over time.",
+   "text": "Tolerance is a physiological state characterized by a reduced response to a drug after repeated administration.",
    "rests_on": [
     {
      "label": "F7",
-     "ref": "cdc_prescription-opioids",
-     "where": "Side effects of opioids",
-     "quote": "Tolerance—meaning you might need to take more of the medication for the same pain relief;",
-     "sha": "87a80ab606ce8316"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 11 words of the short answer (“more of the medication for the same pain relief”): each line of How adds something the"
-  },
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "People who take prescription opioids may need to take more of the medication for the same pain relief over time.",
-   "rests_on": [
-    {
-     "label": "F7",
-     "ref": "cdc_prescription-opioids",
-     "where": "Side effects of opioids",
-     "quote": "Tolerance—meaning you might need to take more of the medication for the same pain relief;",
-     "sha": "87a80ab606ce8316"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; it repeats 8 words of the short answer (“medication for the same pain relief over time”): each line of How adds something the sh"
-  },
-  {
-   "try": 3,
-   "part": "but",
-   "text": "In some individuals, addiction to opioids may not be accompanied by tolerance or physical dependence.",
-   "rests_on": [
-    {
-     "label": "F6",
      "ref": "label_oxycodone-hydrochloride",
      "where": "Drug abuse and dependence",
-     "quote": "Abuse of and addiction to opioids in some individuals may not be accompanied by concurrent tolerance and symptoms of physical dependence.",
-     "sha": "944a456db9cc31d4"
+     "quote": "Tolerance is a physiological state characterized by a reduced response to a drug after repeated administration (i.e., a higher dose of a drug is required to produce the same effect that was once obtained at a lower dose).",
+     "sha": "5b74d0b78e51e0f3"
     }
    ],
-   "by": "the second reader",
-   "said": "it is about something else than the short answer"
+   "by": "a rule",
+   "said": "a rule: it copies 16 words of its source in a row (“tolerance is a physiological state characterized by a …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
   }
  ],
  "panel_gap": [],
@@ -503,146 +828,20 @@
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.8089,
-   "but": 0.9348,
-   "how1": 0.9777
+   "short": 0.8671,
+   "but": 0.9614,
+   "how1": 0.965,
+   "how3": 0.943,
+   "how4": 0.9844
   },
   "scores_quotes_alone": {
-   "short": 0.4527,
-   "but": 0.8087,
-   "how1": 0.8365
+   "short": 0.4784,
+   "but": 0.93,
+   "how1": 0.9604,
+   "how3": 0.8151,
+   "how4": 0.9674
   }
  },
- "tries": [
-  {
-   "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes. People who take prescription opioids like oxycodone can build up a tolerance, meaning they need more of the medication for the same pain relief over time.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "label_oxycodone-hydrochloride",
-       "where": "Drug abuse and dependence",
-       "quote": "Both tolerance and physical dependence can develop during use of opioid therapy.",
-       "sha": "f1bec50a1394f81f"
-      },
-      {
-       "label": "F7",
-       "ref": "cdc_prescription-opioids",
-       "where": "Side effects of opioids",
-       "quote": "Tolerance—meaning you might need to take more of the medication for the same pain relief;",
-       "sha": "87a80ab606ce8316"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "In some individuals, addiction to opioids may not be accompanied by tolerance or physical dependence.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "label_oxycodone-hydrochloride",
-       "where": "Drug abuse and dependence",
-       "quote": "Abuse of and addiction to opioids in some individuals may not be accompanied by concurrent tolerance and symptoms of physical dependence.",
-       "sha": "944a456db9cc31d4"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer"
-    },
-    {
-     "part": "how1",
-     "text": "Tolerance is a state where the body responds less to a drug after repeated use, so a higher dose is needed for the same effect.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "label_oxycodone-hydrochloride",
-       "where": "Drug abuse and dependence",
-       "quote": "Both tolerance and physical dependence can develop during use of opioid therapy.",
-       "sha": "f1bec50a1394f81f"
-      },
-      {
-       "label": "F5",
-       "ref": "label_oxycodone-hydrochloride",
-       "where": "Drug abuse and dependence",
-       "quote": "Tolerance is a physiological state characterized by a reduced response to a drug after repeated administration (i.e., a higher dose of a drug is required to produce the same effect that was once obtained at a lower dose).",
-       "sha": "f1bec50a1394f81f"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  },
-  {
-   "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
-   "parts": [
-    {
-     "part": "short",
-     "text": "Yes. People who take prescription opioids like oxycodone can build up a tolerance, meaning they need more of the medication for the same pain relief over time.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "label_oxycodone-hydrochloride",
-       "where": "Drug abuse and dependence",
-       "quote": "Both tolerance and physical dependence can develop during use of opioid therapy.",
-       "sha": "f1bec50a1394f81f"
-      },
-      {
-       "label": "F7",
-       "ref": "cdc_prescription-opioids",
-       "where": "Side effects of opioids",
-       "quote": "Tolerance—meaning you might need to take more of the medication for the same pain relief;",
-       "sha": "87a80ab606ce8316"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "but",
-     "text": "In some individuals, addiction to opioids may not be accompanied by tolerance or physical dependence.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "label_oxycodone-hydrochloride",
-       "where": "Drug abuse and dependence",
-       "quote": "Abuse of and addiction to opioids in some individuals may not be accompanied by concurrent tolerance and symptoms of physical dependence.",
-       "sha": "944a456db9cc31d4"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "it is about something else than the short answer (Sentence 2 talks about the relationship between addiction and tolerance/dependence, which is a different issue than sentence 1’s claim that people can develop tolerance to prescription opioids; it does not function as a limitation or doubt )"
-    },
-    {
-     "part": "how1",
-     "text": "Tolerance is a state where the body responds less to a drug after repeated use, so a higher dose is needed for the same effect.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "label_oxycodone-hydrochloride",
-       "where": "Drug abuse and dependence",
-       "quote": "Both tolerance and physical dependence can develop during use of opioid therapy.",
-       "sha": "f1bec50a1394f81f"
-      },
-      {
-       "label": "F5",
-       "ref": "label_oxycodone-hydrochloride",
-       "where": "Drug abuse and dependence",
-       "quote": "Tolerance is a physiological state characterized by a reduced response to a drug after repeated administration (i.e., a higher dose of a drug is required to produce the same effect that was once obtained at a lower dose).",
-       "sha": "f1bec50a1394f81f"
-      }
-     ],
-     "ok": true
-    }
-   ]
-  }
- ],
  "with_checked": {
   "differs": [],
   "same": []
