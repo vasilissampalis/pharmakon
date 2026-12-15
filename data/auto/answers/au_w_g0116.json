@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_g0116",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_g0116",
  "question": "What is etomidate like, and how risky is it?",
@@ -15,38 +15,504 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-03",
+  "on": "2026-12-15",
   "models": {
-   "reader": "gemini:gemma-4-31b-it",
+   "reader": "gemini:gemini-3.1-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "gemini:gemini-3.5-flash-lite",
-   "planner": "gemini:gemma-4-31b-it",
-   "also1": "gemini:gemini-3-flash-preview",
-   "team": "team L",
-   "reader_2": "groq:openai/gpt-oss-20b",
-   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "checker": "@cf/openai/gpt-oss-120b",
+   "planner": "groq:openai/gpt-oss-120b",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
+   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
    "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also1_else": "gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemini-3.5-flash-lite"
   },
-  "run": "47170734726",
-  "read_seconds": 100,
+  "run": "49617497836",
+  "read_by": {
+   "gemini-3.1-flash-lite": 2,
+   "gpt-oss-20b": 1
+  },
+  "read_seconds": 18,
   "from": {
-   "papers": 0,
+   "papers": 2,
    "summaries": 0,
-   "official": 0
+   "official": 1
   },
-  "neurons": 0.0,
-  "seconds": 100
+  "neurons": 678.8,
+  "seconds": 179
  },
  "status": "none",
- "why": "no source that can be read gave a finding for this question (5 source(s) could not be fetched just now, 5 of them for want of time: tried again in the next run)",
+ "why": "about dying: written, but it does not meet the stricter bar for such an answer (no further reader read it): no answer yet",
  "gates": {
-  "time": "5 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "0 findings kept from 0 sources (0 papers read in full, 0 official pages, 0 papers read in summary); 0 thrown away (the quote was not in the passage, or a number was not in the quote)"
+  "reader": "gemini-3.5-flash-lite could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
+  "read": "9 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.05, but 0.98, how1 0.58, how2 0.06, how3 0.09",
+  "check": "every sentence kept was accepted by the second reader (@cf/openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash",
+  "but": "the writer's But was not accepted (it is about something else than the short answer (All five sentences are fully supported by the provided passages; each claim is directly stated in the cited te): the code wrote the But itself, from what this answer rests on",
+  "rules": "nothing against it",
+  "checked": "set beside the checked claims of the same page: nothing against them",
+  "stakes": "about dying: the stricter bar for such an answer: NOT met: no further reader read it"
  },
- "sources": [],
- "parts": [],
- "complete": false,
+ "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "valk_2021",
+    "type": "article-journal",
+    "title": "Etomidate and its analogs: A review of pharmacokinetics and pharmacodynamics",
+    "author": [
+     {
+      "family": "Valk",
+      "given": "Beatrijs I."
+     },
+     {
+      "family": "Struys",
+      "given": "Michel M. R. F."
+     }
+    ],
+    "container-title": "Clinical Pharmacokinetics",
+    "issued": {
+     "date-parts": [
+      [
+       2021
+      ]
+     ]
+    },
+    "DOI": "10.1007/s40262-021-01038-6",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-15",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-15"
+     }
+    },
+    "volume": "60",
+    "issue": "10",
+    "page": "1253-1269",
+    "PMCID": "PMC8505283"
+   },
+   "doi": "10.1007/s40262-021-01038-6",
+   "pmcid": "PMC8505283",
+   "title": "Etomidate and its Analogs: A Review of Pharmacokinetics and Pharmacodynamics",
+   "year": 2021,
+   "journal": "Clinical pharmacokinetics",
+   "kind": "review",
+   "people": true,
+   "near": 0.813,
+   "money": [],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "Etomidate is a hypnotic agent that is used for the induction of anesthesia. It produces its effect by acting as a positive allosteric modulator on the γ-aminobutyric acid type A receptor and thus enhancing the effect of the inhibitory neurotransmitter γ-aminobutyric acid.",
+    "text": "Review paper on etomidate pharmacokinetics and pharmacodynamics"
+   },
+   "findings": [
+    {
+     "passage": 3,
+     "where": "Introduction",
+     "quote": "It has no analgesic effect. A major advantage of etomidate is that it barely impacts the cardiovascular system. It produces minimal changes in systemic blood pressure and heart rate, which makes it an excellent drug to use in patients who are hemodynamically unstable, who have cardiac disease, or even those in hemorrhagic shock.",
+     "text": "Etomidate produces minimal changes in blood pressure and heart rate, making it suitable for patients who are hemodynamically unstable or have cardiac disease.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 3,
+     "where": "Introduction",
+     "quote": "Other favorable properties of etomidate are that it causes little respiratory depression and no histamine release.",
+     "text": "Etomidate causes little respiratory depression and does not release histamine.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "However, etomidate suppresses the adrenocortical axis by the inhibition of the enzyme 11β-hydroxylase. This makes the drug unsuitable for administration by a prolonged infusion. It also makes the drug unsuitable for administration to critically ill patients.",
+     "text": "Etomidate suppresses the adrenocortical axis, making it unsuitable for prolonged infusion or use in critically ill patients.",
+     "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Because of the decrease in popularity of etomidate, few modern extensive pharmacokinetic or pharmacodynamic studies exist.",
+     "text": "There are few modern extensive pharmacokinetic or pharmacodynamic studies on etomidate.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
+   "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "urman_2017",
+    "type": "article-journal",
+    "title": "Etomidate derivatives: Novel pharmaceutical agents in anesthesia",
+    "author": [
+     {
+      "family": "Urman",
+      "given": "RichardD"
+     },
+     {
+      "family": "Malapero",
+      "given": "RaymondJ"
+     },
+     {
+      "family": "Zaccagnino",
+      "given": "MichaelP"
+     },
+     {
+      "family": "Brovman",
+      "given": "EthanY"
+     },
+     {
+      "family": "Kaye",
+      "given": "AlanDavid"
+     }
+    ],
+    "container-title": "Journal of Anaesthesiology Clinical Pharmacology",
+    "issued": {
+     "date-parts": [
+      [
+       2017
+      ]
+     ]
+    },
+    "DOI": "10.4103/0970-9185.222521",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-15",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-15"
+     }
+    },
+    "volume": "33",
+    "issue": "4",
+    "page": "429",
+    "PMCID": "PMC5791251"
+   },
+   "doi": "10.4103/0970-9185.222521",
+   "pmcid": "PMC5791251",
+   "title": "Etomidate derivatives: Novel pharmaceutical agents in anesthesia",
+   "year": 2017,
+   "journal": "Journal of anaesthesiology, clinical pharmacology",
+   "kind": "review",
+   "people": false,
+   "near": 0.793,
+   "money": [
+    "Nil.",
+    "There are no conflicts of interest."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "This review focuses on novel etomidate derivatives with an emphasis on pharmacological properties which afford improved safety profile and potentially desirable clinical effects.",
+    "text": "a review of novel etomidate derivatives and their pharmacological properties"
+   },
+   "findings": [
+    {
+     "passage": 3,
+     "where": "Pharmacological Properties",
+     "quote": "Most significantly, etomidate causes adrenocortical suppression by inhibition of 11 beta-hydroxylase, which can negatively impact outcomes of critically-ill patients.",
+     "text": "Etomidate causes adrenocortical suppression by inhibiting the 11 beta-hydroxylase enzyme, which can negatively impact the outcomes of critically-ill patients.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 3,
+     "where": "Pharmacological Properties",
+     "quote": "Negative properties of etomidate include lack of analgesic properties, provocation of postoperative nausea, reduced seizure thresholds, propylene glycol-mediated pain on intravenous (IV) injection, and extrapyramidal disinhibitory effects, which explain myoclonus often seen after administration.",
+     "text": "Negative properties of etomidate include a lack of analgesic properties, provocation of postoperative nausea, reduced seizure thresholds, pain on intravenous injection, and extrapyramidal disinhibitory effects that explain myoclonus.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 2,
+     "where": "Introduction",
+     "quote": "Etomidate is a short-acting agent that is known for its cardiovascular stability with induction, and is frequently cited for its role in sedation and anesthetic induction.",
+     "text": "Etomidate is a short-acting agent known for its cardiovascular stability during induction and is frequently used for sedation and anesthetic induction.",
+     "id": "F6",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 4,
+     "where": "Novel Etomidate Derivatives › Carboetomidate",
+     "quote": "Other potential benefits of carboetomidate over etomidate are its inhibition of the 5-HT3 receptor in rat models.",
+     "text": "The potential benefits of carboetomidate regarding 5-HT3 receptor inhibition were observed in rat models.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
+   "tag": "B"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "frank_etomidate",
+    "type": "webpage",
+    "title": "Etomidate",
+    "author": [
+     {
+      "literal": "FRANK"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      []
+     ]
+    },
+    "URL": "https://www.talktofrank.com/drug/etomidate",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       15
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-15"
+    }
+   },
+   "title": "Etomidate",
+   "year": null,
+   "kind": "official",
+   "people": true,
+   "near": 0.832,
+   "name": "FRANK",
+   "short": "FRANK",
+   "tier": 1,
+   "address": "https://www.talktofrank.com/drug/etomidate",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 9,
+     "where": "Mixing etomidate with other drugs / Other risks",
+     "quote": "There is a risk that users could overdose and fall unconscious. Deaths caused by etomidate are rare but have occurred. There is also risk of injury from falls and it can put you at risk of being assaulted.",
+     "text": "People who use etomidate risk overdosing, falling unconscious, sustaining injuries from falls, being assaulted, and in rare cases, death.",
+     "id": "F7",
+     "second_hand": ""
+    },
+    {
+     "passage": 8,
+     "where": "Mixing etomidate with other drugs / Physical health risks",
+     "quote": "Etomidate can reduce production of cortisol, which is an important hormone to help manage stress, energy and keep healthy. It might cause reductions in blood pressure, so you could feel lightheaded or even faint.",
+     "text": "Etomidate can lower blood pressure and reduce the production of cortisol, a hormone essential for managing energy and stress.",
+     "id": "F8",
+     "second_hand": ""
+    },
+    {
+     "passage": 6,
+     "where": "Mixing etomidate with other drugs / Is it dangerous to mix with other drugs?",
+     "quote": "There is a greater risk of overdose and death if you mix etomidate with other drugs that slow down your breathing such as opioids, benzodiazepines, ketamine or pregabalin.",
+     "text": "Mixing etomidate with drugs that slow breathing, such as opioids, benzodiazepines, ketamine, or pregabalin, increases the risk of overdose and death.",
+     "id": "F9",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
+   "tag": "C"
+  }
+ ],
+ "parts": [
+  {
+   "part": "short",
+   "text": "Etomidate is a short-acting medicine that keeps the heart steady but can cause muscle jerks and nausea. People who use it risk falling unconscious, injury, or death.",
+   "uses": [
+    "F6",
+    "F5",
+    "F7"
+   ],
+   "rests_on": [
+    {
+     "label": "F6",
+     "ref": "urman_2017",
+     "where": "Introduction",
+     "quote": "Etomidate is a short-acting agent that is known for its cardiovascular stability with induction, and is frequently cited for its role in sedation and anesthetic induction.",
+     "sha": "e320095bb7538330"
+    },
+    {
+     "label": "F5",
+     "ref": "urman_2017",
+     "where": "Pharmacological Properties",
+     "quote": "Negative properties of etomidate include lack of analgesic properties, provocation of postoperative nausea, reduced seizure thresholds, propylene glycol-mediated pain on intravenous (IV) injection, and extrapyramidal disinhibitory effects, which explain myoclonus often seen after administration.",
+     "sha": "898e64bb7a66b5bb"
+    },
+    {
+     "label": "F7",
+     "ref": "frank_etomidate",
+     "where": "Mixing etomidate with other drugs / Other risks",
+     "quote": "There is a risk that users could overdose and fall unconscious. Deaths caused by etomidate are rare but have occurred. There is also risk of injury from falls and it can put you at risk of being assaulted.",
+     "sha": "c616e802522414e4"
+    }
+   ]
+  },
+  {
+   "part": "but",
+   "text": "This rests on 2 reviews and 1 official page.",
+   "uses": [
+    "DA",
+    "DB",
+    "F7"
+   ],
+   "fixed": true,
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "valk_2021",
+     "where": "Abstract",
+     "quote": "Etomidate is a hypnotic agent that is used for the induction of anesthesia. It produces its effect by acting as a positive allosteric modulator on the γ-aminobutyric acid type A receptor and thus enhancing the effect of the inhibitory neurotransmitter γ-aminobutyric acid.",
+     "sha": "68f7cab5163ca659"
+    },
+    {
+     "label": "DB",
+     "ref": "urman_2017",
+     "where": "Abstract",
+     "quote": "This review focuses on novel etomidate derivatives with an emphasis on pharmacological properties which afford improved safety profile and potentially desirable clinical effects.",
+     "sha": "1f7c2251b91162aa"
+    },
+    {
+     "label": "F7",
+     "ref": "frank_etomidate",
+     "where": "Mixing etomidate with other drugs / Other risks",
+     "quote": "There is a risk that users could overdose and fall unconscious. Deaths caused by etomidate are rare but have occurred. There is also risk of injury from falls and it can put you at risk of being assaulted.",
+     "sha": "c616e802522414e4"
+    }
+   ]
+  },
+  {
+   "part": "how1",
+   "text": "People who use etomidate risk overdosing, falling unconscious, injuries from falls, assault, and rare deaths. Mixing it with breathing-slowing drugs increases overdose and death risk.",
+   "uses": [
+    "F7",
+    "F9"
+   ],
+   "rests_on": [
+    {
+     "label": "F7",
+     "ref": "frank_etomidate",
+     "where": "Mixing etomidate with other drugs / Other risks",
+     "quote": "There is a risk that users could overdose and fall unconscious. Deaths caused by etomidate are rare but have occurred. There is also risk of injury from falls and it can put you at risk of being assaulted.",
+     "sha": "c616e802522414e4"
+    },
+    {
+     "label": "F9",
+     "ref": "frank_etomidate",
+     "where": "Mixing etomidate with other drugs / Is it dangerous to mix with other drugs?",
+     "quote": "There is a greater risk of overdose and death if you mix etomidate with other drugs that slow down your breathing such as opioids, benzodiazepines, ketamine or pregabalin.",
+     "sha": "9c7f8cd0a87dcf7f"
+    }
+   ],
+   "quote": "There is also risk of injury from falls and it can put you at risk",
+   "quote_ref": "frank_etomidate"
+  },
+  {
+   "part": "how2",
+   "text": "Etomidate acts on brain cells to enhance a calming chemical. It barely changes blood pressure or heart rate, causes little breathing trouble, and blocks a hormone-making enzyme.",
+   "uses": [
+    "DA",
+    "F1",
+    "F2",
+    "F3"
+   ],
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "valk_2021",
+     "where": "Abstract",
+     "quote": "Etomidate is a hypnotic agent that is used for the induction of anesthesia. It produces its effect by acting as a positive allosteric modulator on the γ-aminobutyric acid type A receptor and thus enhancing the effect of the inhibitory neurotransmitter γ-aminobutyric acid.",
+     "sha": "68f7cab5163ca659"
+    },
+    {
+     "label": "F1",
+     "ref": "valk_2021",
+     "where": "Introduction",
+     "quote": "It has no analgesic effect. A major advantage of etomidate is that it barely impacts the cardiovascular system. It produces minimal changes in systemic blood pressure and heart rate, which makes it an excellent drug to use in patients who are hemodynamically unstable, who have cardiac disease, or even those in hemorrhagic shock.",
+     "sha": "09083134c6a43733"
+    },
+    {
+     "label": "F2",
+     "ref": "valk_2021",
+     "where": "Introduction",
+     "quote": "Other favorable properties of etomidate are that it causes little respiratory depression and no histamine release.",
+     "sha": "09083134c6a43733"
+    },
+    {
+     "label": "F3",
+     "ref": "valk_2021",
+     "where": "Abstract",
+     "quote": "However, etomidate suppresses the adrenocortical axis by the inhibition of the enzyme 11β-hydroxylase. This makes the drug unsuitable for administration by a prolonged infusion. It also makes the drug unsuitable for administration to critically ill patients.",
+     "sha": "68f7cab5163ca659"
+    }
+   ],
+   "quote": "produces minimal changes in systemic blood pressure and heart rate, which makes it an excellent",
+   "quote_ref": "valk_2021"
+  },
+  {
+   "part": "how3",
+   "text": "Etomidate is short-acting and keeps the heart stable. It lacks pain relief, causes nausea, lowers seizure thresholds, hurts on injection, and blocks a hormone-making enzyme.",
+   "uses": [
+    "DB",
+    "F6",
+    "F5",
+    "F4"
+   ],
+   "rests_on": [
+    {
+     "label": "DB",
+     "ref": "urman_2017",
+     "where": "Abstract",
+     "quote": "This review focuses on novel etomidate derivatives with an emphasis on pharmacological properties which afford improved safety profile and potentially desirable clinical effects.",
+     "sha": "1f7c2251b91162aa"
+    },
+    {
+     "label": "F6",
+     "ref": "urman_2017",
+     "where": "Introduction",
+     "quote": "Etomidate is a short-acting agent that is known for its cardiovascular stability with induction, and is frequently cited for its role in sedation and anesthetic induction.",
+     "sha": "e320095bb7538330"
+    },
+    {
+     "label": "F5",
+     "ref": "urman_2017",
+     "where": "Pharmacological Properties",
+     "quote": "Negative properties of etomidate include lack of analgesic properties, provocation of postoperative nausea, reduced seizure thresholds, propylene glycol-mediated pain on intravenous (IV) injection, and extrapyramidal disinhibitory effects, which explain myoclonus often seen after administration.",
+     "sha": "898e64bb7a66b5bb"
+    },
+    {
+     "label": "F4",
+     "ref": "urman_2017",
+     "where": "Pharmacological Properties",
+     "quote": "Most significantly, etomidate causes adrenocortical suppression by inhibition of 11 beta-hydroxylase, which can negatively impact outcomes of critically-ill patients.",
+     "sha": "898e64bb7a66b5bb"
+    }
+   ],
+   "quote": "Etomidate is a short-acting agent that is known for its cardiovascular stability with induction",
+   "quote_ref": "urman_2017"
+  }
+ ],
+ "complete": true,
  "missing": "",
  "wanted": [
   {
@@ -80,6 +546,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-03",
+   "lane": 19,
+   "status": "none",
+   "why": "no source that can be read gave a finding for this question (5 source(s) could not be fetched just now, 5 of them for want of time: tried again in the next run)",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -88,48 +562,398 @@
    "read": "full",
    "kind": "review",
    "at": "10.1007/s40262-021-01038-6",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Premedication with CNS depressants such as fentanyl, benzodiazepines, or magnesium can reduce or prevent myoclonic movements during etomidate induction.",
+     "quote": "These movements can be reduced or prevented by pre‑medication of the patients receiving etomidate with CNS depressant effects. These include opiates (fentanyl, remifentanil), benzodiazepines, dexmedet",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    }
+   ]
   },
   {
    "title": "Etomidate derivatives: Novel pharmaceutical agents in anesthesia",
    "read": "full",
    "kind": "review",
    "at": "10.4103/0970-9185.222521",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
-  },
-  {
-   "title": "Recent progress in the development of etomidate analogues",
-   "read": "full",
-   "kind": "review",
-   "at": "10.3389/fphar.2025.1614865",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
-  },
-  {
-   "title": "Etomidate versus propofol for sedation in gastrointestinal endoscopy: A systematic review and meta-analysis of outcomes",
-   "read": "full",
-   "kind": "review",
-   "at": "10.1097/md.0000000000032876",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "A study on CPMM was conducted in beagle dogs rather than humans.",
+     "quote": "A recent in vivo CPMM study in beagle dogs confirmed quicker recovery times than those of etomidate, as well as comparable adrenocortical activity profiles to propofol after prolonged infusions.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Etomidate",
    "read": "page",
    "kind": "official",
    "at": "https://www.talktofrank.com/drug/etomidate",
-   "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "kept": 3,
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Etomidate is a sedative that can cause feelings of drowsiness, lightheadedness, confusion, and unsteadiness, while also preventing the feeling of pain.",
+     "quote": "Etomidate is a medicine that makes you feel sedated so you don’t feel pain. You might feel light headed or drowsy. Other effects can include confusion and unsteadiness.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   }
  ],
- "soft": "a source could not be fetched",
+ "plan": {
+  "short": [
+   "F6",
+   "F5",
+   "F7"
+  ],
+  "direct": "",
+  "but": [
+   "L1"
+  ],
+  "how": [
+   [
+    "F7",
+    "F8",
+    "F9"
+   ],
+   [
+    "DA",
+    "F1",
+    "F2",
+    "F3"
+   ],
+   [
+    "DB",
+    "F6",
+    "F5",
+    "F4"
+   ]
+  ],
+  "unanswered": "exact incidence rates of adverse events"
+ },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.0546,
+   "but": 0.9816,
+   "how1": 0.5792,
+   "how2": 0.0617,
+   "how3": 0.0857
+  },
+  "scores_quotes_alone": {
+   "short": 0.0509,
+   "but": 0.9448,
+   "how1": 0.6154,
+   "how2": 0.0743,
+   "how3": 0.1169
+  }
+ },
+ "tries": [
+  {
+   "try": 1,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Etomidate is a short-acting medicine that keeps the heart steady but causes muscle jerks and nausea. It can cause overdose, falls, or death, especially when mixed with other drugs.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "urman_2017",
+       "where": "Introduction",
+       "quote": "Etomidate is a short-acting agent that is known for its cardiovascular stability with induction, and is frequently cited for its role in sedation and anesthetic induction.",
+       "sha": "e320095bb7538330"
+      },
+      {
+       "label": "F5",
+       "ref": "urman_2017",
+       "where": "Pharmacological Properties",
+       "quote": "Negative properties of etomidate include lack of analgesic properties, provocation of postoperative nausea, reduced seizure thresholds, propylene glycol-mediated pain on intravenous (IV) injection, and extrapyramidal disinhibitory effects, which explain myoclonus often seen after administration.",
+       "sha": "898e64bb7a66b5bb"
+      },
+      {
+       "label": "F7",
+       "ref": "frank_etomidate",
+       "where": "Mixing etomidate with other drugs / Other risks",
+       "quote": "There is a risk that users could overdose and fall unconscious. Deaths caused by etomidate are rare but have occurred. There is also risk of injury from falls and it can put you at risk of being assaulted.",
+       "sha": "c616e802522414e4"
+      }
+     ],
+     "ok": false,
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.03): say only what those words say, in their own measure"
+    },
+    {
+     "part": "but",
+     "text": "Few modern extensive studies exist on how etomidate works in the body because its use has decreased.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "valk_2021",
+       "where": "Abstract",
+       "quote": "Because of the decrease in popularity of etomidate, few modern extensive pharmacokinetic or pharmacodynamic studies exist.",
+       "sha": "68f7cab5163ca659"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (All five sentences are fully backed by the cited passages: each claim appears verbatim or with equivalent wording, the subjects and numbers match, and no claim is stronger than the source material. Sentence 1 directly describes etomidate’s )"
+    },
+    {
+     "part": "how1",
+     "text": "People who use etomidate risk overdosing, falling unconscious, getting hurt from falls, being assaulted, and rarely dying. Mixing it with opioids or benzodiazepines raises the risk of overdose and death.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "frank_etomidate",
+       "where": "Mixing etomidate with other drugs / Other risks",
+       "quote": "There is a risk that users could overdose and fall unconscious. Deaths caused by etomidate are rare but have occurred. There is also risk of injury from falls and it can put you at risk of being assaulted.",
+       "sha": "c616e802522414e4"
+      },
+      {
+       "label": "F9",
+       "ref": "frank_etomidate",
+       "where": "Mixing etomidate with other drugs / Is it dangerous to mix with other drugs?",
+       "quote": "There is a greater risk of overdose and death if you mix etomidate with other drugs that slow down your breathing such as opioids, benzodiazepines, ketamine or pregabalin.",
+       "sha": "9c7f8cd0a87dcf7f"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Etomidate is a hypnotic that boosts a calming brain chemical. It barely changes blood pressure or heart rate, causes little breathing trouble, and does not release histamine.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "valk_2021",
+       "where": "Abstract",
+       "quote": "Etomidate is a hypnotic agent that is used for the induction of anesthesia. It produces its effect by acting as a positive allosteric modulator on the γ-aminobutyric acid type A receptor and thus enhancing the effect of the inhibitory neurotransmitter γ-aminobutyric acid.",
+       "sha": "68f7cab5163ca659"
+      },
+      {
+       "label": "F1",
+       "ref": "valk_2021",
+       "where": "Introduction",
+       "quote": "It has no analgesic effect. A major advantage of etomidate is that it barely impacts the cardiovascular system. It produces minimal changes in systemic blood pressure and heart rate, which makes it an excellent drug to use in patients who are hemodynamically unstable, who have cardiac disease, or even those in hemorrhagic shock.",
+       "sha": "09083134c6a43733"
+      },
+      {
+       "label": "F2",
+       "ref": "valk_2021",
+       "where": "Introduction",
+       "quote": "Other favorable properties of etomidate are that it causes little respiratory depression and no histamine release.",
+       "sha": "09083134c6a43733"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Etomidate is a short-acting agent known for keeping the heart stable during anesthesia. It lacks pain relief, causes nausea, lowers seizure thresholds, and causes muscle jerks.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "urman_2017",
+       "where": "Abstract",
+       "quote": "This review focuses on novel etomidate derivatives with an emphasis on pharmacological properties which afford improved safety profile and potentially desirable clinical effects.",
+       "sha": "1f7c2251b91162aa"
+      },
+      {
+       "label": "F6",
+       "ref": "urman_2017",
+       "where": "Introduction",
+       "quote": "Etomidate is a short-acting agent that is known for its cardiovascular stability with induction, and is frequently cited for its role in sedation and anesthetic induction.",
+       "sha": "e320095bb7538330"
+      },
+      {
+       "label": "F5",
+       "ref": "urman_2017",
+       "where": "Pharmacological Properties",
+       "quote": "Negative properties of etomidate include lack of analgesic properties, provocation of postoperative nausea, reduced seizure thresholds, propylene glycol-mediated pain on intravenous (IV) injection, and extrapyramidal disinhibitory effects, which explain myoclonus often seen after administration.",
+       "sha": "898e64bb7a66b5bb"
+      }
+     ],
+     "ok": false,
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.01): say only what those words say, in their own measure"
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Etomidate is a short-acting medicine that keeps the heart steady but causes muscle jerks and nausea. It can cause overdose, fainting, or death, especially when mixed with other drugs.",
+     "rests_on": [
+      {
+       "label": "F6",
+       "ref": "urman_2017",
+       "where": "Introduction",
+       "quote": "Etomidate is a short-acting agent that is known for its cardiovascular stability with induction, and is frequently cited for its role in sedation and anesthetic induction.",
+       "sha": "e320095bb7538330"
+      },
+      {
+       "label": "F5",
+       "ref": "urman_2017",
+       "where": "Pharmacological Properties",
+       "quote": "Negative properties of etomidate include lack of analgesic properties, provocation of postoperative nausea, reduced seizure thresholds, propylene glycol-mediated pain on intravenous (IV) injection, and extrapyramidal disinhibitory effects, which explain myoclonus often seen after administration.",
+       "sha": "898e64bb7a66b5bb"
+      },
+      {
+       "label": "F7",
+       "ref": "frank_etomidate",
+       "where": "Mixing etomidate with other drugs / Other risks",
+       "quote": "There is a risk that users could overdose and fall unconscious. Deaths caused by etomidate are rare but have occurred. There is also risk of injury from falls and it can put you at risk of being assaulted.",
+       "sha": "c616e802522414e4"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The claim that overdose, fainting, or death are especially likely when mixed with other drugs is not stated in the provided passages."
+    },
+    {
+     "part": "but",
+     "text": "Few modern extensive studies exist on etomidate because its popularity has decreased.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "valk_2021",
+       "where": "Abstract",
+       "quote": "Because of the decrease in popularity of etomidate, few modern extensive pharmacokinetic or pharmacodynamic studies exist.",
+       "sha": "68f7cab5163ca659"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer"
+    },
+    {
+     "part": "how1",
+     "text": "People who use etomidate risk overdosing, falling unconscious, injuries from falls, assault, and rare deaths. Mixing it with opioids or benzodiazepines increases the risk of overdose and death.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "frank_etomidate",
+       "where": "Mixing etomidate with other drugs / Other risks",
+       "quote": "There is a risk that users could overdose and fall unconscious. Deaths caused by etomidate are rare but have occurred. There is also risk of injury from falls and it can put you at risk of being assaulted.",
+       "sha": "c616e802522414e4"
+      },
+      {
+       "label": "F9",
+       "ref": "frank_etomidate",
+       "where": "Mixing etomidate with other drugs / Is it dangerous to mix with other drugs?",
+       "quote": "There is a greater risk of overdose and death if you mix etomidate with other drugs that slow down your breathing such as opioids, benzodiazepines, ketamine or pregabalin.",
+       "sha": "9c7f8cd0a87dcf7f"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Etomidate barely changes blood pressure or heart rate and causes little breathing slowdown. It blocks a hormone-making enzyme, which can harm critically ill patients.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "valk_2021",
+       "where": "Abstract",
+       "quote": "Etomidate is a hypnotic agent that is used for the induction of anesthesia. It produces its effect by acting as a positive allosteric modulator on the γ-aminobutyric acid type A receptor and thus enhancing the effect of the inhibitory neurotransmitter γ-aminobutyric acid.",
+       "sha": "68f7cab5163ca659"
+      },
+      {
+       "label": "F1",
+       "ref": "valk_2021",
+       "where": "Introduction",
+       "quote": "It has no analgesic effect. A major advantage of etomidate is that it barely impacts the cardiovascular system. It produces minimal changes in systemic blood pressure and heart rate, which makes it an excellent drug to use in patients who are hemodynamically unstable, who have cardiac disease, or even those in hemorrhagic shock.",
+       "sha": "09083134c6a43733"
+      },
+      {
+       "label": "F2",
+       "ref": "valk_2021",
+       "where": "Introduction",
+       "quote": "Other favorable properties of etomidate are that it causes little respiratory depression and no histamine release.",
+       "sha": "09083134c6a43733"
+      },
+      {
+       "label": "F3",
+       "ref": "valk_2021",
+       "where": "Abstract",
+       "quote": "However, etomidate suppresses the adrenocortical axis by the inhibition of the enzyme 11β-hydroxylase. This makes the drug unsuitable for administration by a prolonged infusion. It also makes the drug unsuitable for administration to critically ill patients.",
+       "sha": "68f7cab5163ca659"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "Etomidate is short-acting and keeps the heart stable. It causes muscle jerks, nausea, and pain when injected, and it lowers the point where seizures start.",
+     "rests_on": [
+      {
+       "label": "DB",
+       "ref": "urman_2017",
+       "where": "Abstract",
+       "quote": "This review focuses on novel etomidate derivatives with an emphasis on pharmacological properties which afford improved safety profile and potentially desirable clinical effects.",
+       "sha": "1f7c2251b91162aa"
+      },
+      {
+       "label": "F6",
+       "ref": "urman_2017",
+       "where": "Introduction",
+       "quote": "Etomidate is a short-acting agent that is known for its cardiovascular stability with induction, and is frequently cited for its role in sedation and anesthetic induction.",
+       "sha": "e320095bb7538330"
+      },
+      {
+       "label": "F5",
+       "ref": "urman_2017",
+       "where": "Pharmacological Properties",
+       "quote": "Negative properties of etomidate include lack of analgesic properties, provocation of postoperative nausea, reduced seizure thresholds, propylene glycol-mediated pain on intravenous (IV) injection, and extrapyramidal disinhibitory effects, which explain myoclonus often seen after administration.",
+       "sha": "898e64bb7a66b5bb"
+      },
+      {
+       "label": "F4",
+       "ref": "urman_2017",
+       "where": "Pharmacological Properties",
+       "quote": "Most significantly, etomidate causes adrenocortical suppression by inhibition of 11 beta-hydroxylase, which can negatively impact outcomes of critically-ill patients.",
+       "sha": "898e64bb7a66b5bb"
+      }
+     ],
+     "ok": false,
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.04): say only what those words say, in their own measure"
+    }
+   ]
+  }
+ ],
+ "dropped": [
+  {
+   "try": 3,
+   "part": "but",
+   "text": "Few modern extensive studies exist on etomidate because its popularity has decreased.",
+   "rests_on": [
+    {
+     "label": "L1",
+     "ref": "valk_2021",
+     "where": "Abstract",
+     "quote": "Because of the decrease in popularity of etomidate, few modern extensive pharmacokinetic or pharmacodynamic studies exist.",
+     "sha": "68f7cab5163ca659"
+    }
+   ],
+   "by": "the second reader",
+   "said": "it is about something else than the short answer (All five sentences are fully supported by the provided passages; each claim is directly stated in the cited text. Sentence 1 accurately describes etomidate’s short‑acting nature, cardiovascular stability, and the listed risks, thus answerin)"
+  }
+ ],
+ "stakes": "dying",
+ "with_checked": {
+  "differs": [],
+  "same": []
+ },
  "place": {
   "home": "new:Etomidate",
   "also": [],
