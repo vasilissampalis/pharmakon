@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_g0131",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_g0131",
  "question": "What do 4-FA and 2-FA feel like, and how long do they last?",
@@ -15,46 +15,161 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-04",
+  "on": "2026-12-15",
   "models": {
-   "reader": "groq:openai/gpt-oss-20b",
+   "reader": "gemini:gemini-3.5-flash-lite",
    "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "groq:openai/gpt-oss-120b",
-   "planner": "groq:openai/gpt-oss-120b",
+   "checker": "@cf/openai/gpt-oss-120b",
+   "planner": "@cf/openai/gpt-oss-120b",
    "also1": "gemini:gemini-3.5-flash-lite",
    "also2": "gemini:gemini-3.6-flash",
    "team": "team I",
    "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
    "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
    "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
-   "reader_first": "gemini:gemini-3.5-flash-lite"
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
   },
-  "run": "47304209068",
+  "run": "49619551894",
   "read_by": {
-   "gpt-oss-20b": 2,
-   "gemini-3.1-flash-lite": 1,
-   "gemini-3.5-flash-lite": 1
+   "gemini-3.5-flash-lite": 1,
+   "gpt-oss-20b": 1,
+   "gemini-3.1-flash-lite": 1
   },
-  "read_seconds": 55,
+  "read_seconds": 9,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 0
   },
-  "neurons": 0.0,
-  "seconds": 119
+  "neurons": 458.5,
+  "seconds": 104
  },
  "status": "none",
- "why": "no draft passed: broken at try 3: short: timing between uses (“11 hours after taking”); how2: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how2: timing between uses (“11 hours after taking”); short: the source says “up to 12”: that is the most it found, not the size. Say “up to” or “as much as”, as the source does; how2: the source says “up to 12”: that is the most it found, not the size. Say “up to” or “as much as”, as the source does",
+ "why": "the answer was not accepted: our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure",
  "gates": {
-  "reader": "gemini-3.5-flash-lite could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-20b read from there",
-  "read": "4 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 11 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "0 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 1 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "mended": "the item that holds a number of a sentence was added to what the sentence rests on: short + DB (12)",
-  "rules": "broken at try 3: short: timing between uses (“11 hours after taking”); how2: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how2: timing between uses (“11 hours after taking”); short: the source says “up to 12”: that is the most it found, not the size. Say “up to” or “as much as”, as the source does; how2: the source says “up to 12”: that is the most it found, not the size. Say “up to” or “as much as”, as the source does"
+  "read": "5 findings kept from 2 sources (2 papers read in full, 0 official pages, 0 papers read in summary); 4 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "sources": "0 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 2 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.24, but 0.52, how1 0.89, how2 0.02, how3 0.99",
+  "check": "short: NOT accepted: it does not answer the question itself (Sentence 1 describes the subjective effects and duration of 4‑FA but does not mention 2‑FA, so it does not fully answer the question about both substances. Sentence 2 concerns the sample size and statistical power of the high‑dose arm of th); but: NOT accepted: it is about something else than the short answer (Sentence 1 describes the subjective effects and duration of 4‑FA but does not mention 2‑FA, so it does not fully answer the question about both substances. Sentence 2 concerns the sample size and statistical power of the high‑dose arm of th); how1: accepted; how2: NOT accepted: our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure; how3: accepted",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how2: timing between uses (“11 hours after taking”))"
  },
  "sources": [
+  {
+   "read": "full",
+   "ref": {
+    "id": "desousafernandesperna_2018",
+    "type": "article-journal",
+    "title": "Safety profile and neurocognitive function following acute 4-fluoroamphetamine (4-FA) administration in humans",
+    "author": [
+     {
+      "family": "de Sousa Fernandes Perna",
+      "given": "Elizabeth B."
+     },
+     {
+      "family": "Theunissen",
+      "given": "Eef L."
+     },
+     {
+      "family": "Dolder",
+      "given": "Patrick C."
+     },
+     {
+      "family": "Mason",
+      "given": "Natasha L."
+     },
+     {
+      "family": "Hutten",
+      "given": "Nadia R. P. W."
+     },
+     {
+      "family": "Toennes",
+      "given": "Stefan W."
+     },
+     {
+      "family": "Kuypers",
+      "given": "Kim P. C."
+     },
+     {
+      "family": "Ramaekers",
+      "given": "Johannes G."
+     }
+    ],
+    "container-title": "Frontiers in Pharmacology",
+    "issued": {
+     "date-parts": [
+      [
+       2018
+      ]
+     ]
+    },
+    "DOI": "10.3389/fphar.2018.00713",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-15",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-15"
+     }
+    },
+    "volume": "9",
+    "number": "713",
+    "PMCID": "PMC6052735"
+   },
+   "doi": "10.3389/fphar.2018.00713",
+   "pmcid": "PMC6052735",
+   "title": "Safety Profile and Neurocognitive Function Following Acute 4-Fluoroamphetamine (4-FA) Administration in Humans",
+   "year": 2018,
+   "journal": "Frontiers in pharmacology",
+   "kind": "other",
+   "people": true,
+   "near": 0.617,
+   "money": [
+    "The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.",
+    "Funding. Financial support for this study was provided by the European Commission [HOME/2014/JDRU/AG/DRUG/7082, Predicting Risk of Emerging Drugs with In silico and Clinical Toxicology (PREDICT)].",
+    "The authors thank Cees van Leeuwen and Lizzy Vuurman for medical supervision, Johannes Reckweg, Lukas Basedow, Drew Puxty, and Ignas Oppewal for helping with data acquisition, and the DSMB members (Wim Riedel, Therese van Amelsvoort, Jan Schepers, and Robbert-Jan Verkes) for evaluating the data and providing advice."
+   ],
+   "design": null,
+   "findings": [
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Effects of 4-FA on mood and neurocognitive function were most distinct at 1 h post drug and included significant elevations of vigor, friendliness, elation, arousal, positive mood, as well as improvements in attention and motor performance.",
+     "text": "Effects of 4-FA on mood and neurocognitive function were most distinct at 1 h post drug, including significant elevations of vigor, friendliness, elation, arousal, positive mood, and improvements in attention and motor performance.",
+     "id": "F1",
+     "second_hand": ""
+    },
+    {
+     "passage": 32,
+     "where": "Discussion",
+     "quote": "Most of these feelings had returned to baseline at 4 h post drug. After this point, feelings of confusion and fatigue increased and the latter even pertained up until 11 h post drug.",
+     "text": "Most of these positive feelings had returned to baseline at 4 h post drug, after which feelings of confusion and fatigue increased, with fatigue lasting up until 11 h post drug.",
+     "id": "F2",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Overall, 4-FA produced a strong elevation in blood pressure up until 4–5 h after administration that was followed by a sustained increase in heart rate.",
+     "text": "4-FA produced a strong elevation in blood pressure up until 4 to 5 h after administration, which was followed by a sustained increase in heart rate.",
+     "id": "F3",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 21,
+     "where": "Results › Missing Data",
+     "quote": "Data collected after the high-dose lacked statistical power due to the low sample size but were still included in data presentations below to provide descriptive statistics of potential 4-FA effects after the high dose.",
+     "text": "Data collected after the high dose lacked statistical power due to the low sample size.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
+   "tag": "A"
+  },
   {
    "read": "full",
    "ref": {
@@ -101,10 +216,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-04",
+     "verified_on": "2026-12-15",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-04"
+      "checked_on": "2026-12-15"
      }
     },
     "volume": "3",
@@ -135,7 +250,7 @@
      "where": "Abstract",
      "quote": "4‐Fluoroamphetamine (4‐FA) is an amphetamine‐type stimulant, with effects comparable to amphetamine and 3,4‐methylenedioxymethamphetamine (MDMA).",
      "text": "4-Fluoroamphetamine is an amphetamine-type stimulant with effects comparable to amphetamine and MDMA.",
-     "id": "F1",
+     "id": "F4",
      "second_hand": ""
     },
     {
@@ -143,129 +258,17 @@
      "where": "DISCUSSION",
      "quote": "4‐FA‐intoxicated patients in the ED present with a significantly lower heart rate, higher systolic blood pressure, and more frequent headache, compared to MDMA and amphetamine.",
      "text": "Patients intoxicated with 4-FA present with a significantly lower heart rate, higher systolic blood pressure, and more frequent headache compared to those intoxicated with MDMA and amphetamine.",
-     "id": "F2",
+     "id": "F5",
      "second_hand": ""
     }
    ],
    "limits": [],
-   "tag": "A"
-  },
-  {
-   "read": "full",
-   "ref": {
-    "id": "kuypers_2018",
-    "type": "article-journal",
-    "title": "Drug liking and wanting, not impulsive action or reflection is increased by 4-fluoroamphetamine",
-    "author": [
-     {
-      "family": "Kuypers",
-      "given": "K. P. C."
-     },
-     {
-      "family": "de Sousa Fernandes Perna",
-      "given": "E. B."
-     },
-     {
-      "family": "Dolder",
-      "given": "P. C."
-     },
-     {
-      "family": "Toennes",
-      "given": "S. W."
-     },
-     {
-      "family": "Theunissen",
-      "given": "E. L."
-     },
-     {
-      "family": "Mason",
-      "given": "N. L."
-     },
-     {
-      "family": "Hutten",
-      "given": "N. R. P. W."
-     },
-     {
-      "family": "Ramaekers",
-      "given": "J. G."
-     }
-    ],
-    "container-title": "Psychopharmacology",
-    "issued": {
-     "date-parts": [
-      [
-       2018
-      ]
-     ]
-    },
-    "DOI": "10.1007/s00213-018-4931-7",
-    "verification": {
-     "status": "metadata-verified",
-     "metadata_source": "crossref",
-     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
-     "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-04",
-     "retraction_check": {
-      "status": "clear",
-      "checked_on": "2026-12-04"
-     }
-    },
-    "volume": "235",
-    "issue": "8",
-    "page": "2349-2356",
-    "PMCID": "PMC6061712"
-   },
-   "doi": "10.1007/s00213-018-4931-7",
-   "pmcid": "PMC6061712",
-   "title": "Drug liking and wanting, not impulsive action or reflection is increased by 4-fluoroamphetamine",
-   "year": 2018,
-   "journal": "Psychopharmacology",
-   "kind": "study",
-   "people": true,
-   "near": 0.513,
-   "money": [
-    "AcknowledgementsThe authors would like to thank Cees van Leeuwen and Lizzy Vuurman for medical supervision; Johannes Reckweg, Lukas Basedow, Drew Puxty, and Ignas Oppewal for helping with data acquisition; and the DSMB members (Wim Riedel, Therese van Amelsvoort, Jan Schepers, and Robbert-Jan Verkes) for evaluating the data and providing advice."
-   ],
-   "design": {
-    "passage": 2,
-    "where": "Abstract",
-    "quote": "A placebo-controlled 2-way crossover study in 12 healthy poly-drug using participants was conducted to test subjective and behavioral effects of 4-FA (100 mg).",
-    "text": "A placebo-controlled crossover study in 12 healthy poly-drug using participants testing 100 mg of 4-FA."
-   },
-   "findings": [
-    {
-     "passage": 34,
-     "where": "Discussion",
-     "quote": "The liking, wanting, and good drug effects were absent 11 h after drug intake.",
-     "text": "The drug liking, drug wanting, and good drug effects were absent 11 h after drug intake.",
-     "id": "F3",
-     "second_hand": ""
-    },
-    {
-     "passage": 31,
-     "where": "Results › Drug experience questionnaires › Profile of mood states",
-     "quote": "Post-hoc analyses showed that this was a quadratic effect (F1,10 = 2.19; p = 0.02; ƞp2 = 0.43) with the highest rating showing at T3 for 4-FA compared to the other time-points and placebo; this effect was probably driven by the statistically significant increased levels of fatigue and confusion, two of the sub-scales included in this composite scale bad drug effect which were the highest at this time-point.",
-     "text": "The highest rating for bad drug effect occurred at T3 and was probably driven by statistically significant increased levels of fatigue and confusion.",
-     "id": "F4",
-     "second_hand": ""
-    }
-   ],
-   "limits": [
-    {
-     "passage": 37,
-     "where": "Discussion",
-     "quote": "Furthermore, additional repetitions of self-rated liking and wanting are needed to know whether these feelings are present when for example bad drug effects are high and good drug effects are low, a few hours after drug intake, as this could push the individual to repeated drug use.",
-     "text": "Additional repetitions of self-rated liking and wanting are needed to know whether these feelings are present when bad drug effects are high and good drug effects are low a few hours after drug intake.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
    "tag": "B"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "effects and duration of 2-FA",
+ "missing": "subjective effects of 2‑FA",
  "wanted": [],
  "person": null,
  "history": [
@@ -292,6 +295,14 @@
    "why": "no source that can be read gave a finding for this question (4 source(s) could not be fetched just now, 4 of them for want of time: tried again in the next run)",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-04",
+   "lane": 19,
+   "status": "none",
+   "why": "no draft passed: broken at try 3: short: timing between uses (“11 hours after taking”); how2: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; how2: timing between uses (“11 hours after taking”); short: the source says “up to 12”: that is the most it found, not the size. Say “up to” or “as much as”, as the source does; how2: the source says “up to 12”: that is the most it found, not the size. Say “up to” or “as much as”, as the source does",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -300,42 +311,12 @@
    "read": "full",
    "kind": "other",
    "at": "10.3389/fphar.2018.00713",
-   "kept": 0,
+   "kept": 3,
    "thrown": [
     {
-     "kind": "finding",
-     "text": "Serum concentrations of 4‑FA peak between 1 and 2 h after a single 100 mg dose.",
-     "quote": "Mean (SE) concentrations of 4-FA during the 12-h time window are shown in Figure. Increments in serum concentrations peaked between 1 and 2 h after administration.",
-     "why": "a number of the sentence is not in its quote"
-    },
-    {
-     "kind": "finding",
-     "text": "Mood elevation peaks at about 1 h and largely returns to baseline by 4 h after a single 100 mg dose.",
-     "quote": "The effects of 4-FA on mood were most distinct at 1 h post drug and included significant elevations of vigor, friendliness, elation, arousal, and positive mood. Most of these feelings had returned to ",
-     "why": "a number of the sentence is not in its quote"
-    },
-    {
-     "kind": "finding",
-     "text": "Negative feelings such as confusion and fatigue rise after 4 h and can persist up to 11 h after a single 100 mg dose.",
-     "quote": "After this point, feelings of confusion and fatigue increased and the latter even pertained up until 11 h post drug.",
-     "why": "a number of the sentence is not in its quote"
-    },
-    {
-     "kind": "finding",
-     "text": "Serum 4‑FA concentrations remain above baseline even at 12 h after a single 100 mg dose.",
-     "quote": "4-FA concentrations slowly decreased over time and but were higher than baseline at 12 h after administration.",
-     "why": "a number of the sentence is not in its quote"
-    },
-    {
-     "kind": "limit",
-     "text": "The study’s conclusions are based mainly on a small sample of 12 participants who received only the 100 mg dose; data for the 150 mg dose are limited.",
-     "quote": "Only five participants received the 150 mg dose of 4-FA. Datasets collected after the high-dose lacked statistical power due to the low sample size but were still included in data presentations below ",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    },
-    {
-     "kind": "limit",
-     "text": "The study could not assess the safety or subjective effects of higher doses of 4‑FA because the 150 mg condition was cancelled.",
-     "quote": "The DSMB advised to cancel the highest dose condition to avoid any serious cardiovascular adverse events.",
+     "kind": "text",
+     "text": "A placebo controlled, within subject, phase 1 trial of 4-fluoroamphetamine (4-FA) administered to healthy volunteers.",
+     "quote": "The study was set-up as a placebo controlled, within subject, phase 1 trial as it was the first to administer 4-FA to humans under controlled conditions.",
      "why": "a number of the sentence is not in its quote"
     }
    ]
@@ -375,33 +356,12 @@
      "why": "the sentence is not carried by its quote and passage"
     }
    ]
-  },
-  {
-   "title": "Drug liking and wanting, not impulsive action or reflection is increased by 4-fluoroamphetamine",
-   "read": "full",
-   "kind": "study",
-   "at": "10.1007/s00213-018-4931-7",
-   "kept": 2,
-   "thrown": [
-    {
-     "kind": "finding",
-     "text": "Administration of 100 mg of 4-FA leads to an increase in self-ratings of drug liking, drug wanting, and good drug effect 1 h after administration, alongside a peak in bad drug effect 4 h after intake.",
-     "quote": "As expected, findings showed an absence of 4-FA effects on impulsive reflection and action and an increase in self-ratings of drug liking, drug wanting and good drug effect, 1 h after administration a",
-     "why": "a number of the sentence is not in its quote"
-    },
-    {
-     "kind": "limit",
-     "text": "The current picture is limited and might change with an increased sample size, participants with poor baseline impulse control and attention capacity, and different 4-FA doses.",
-     "quote": "While the findings of the present study suggest that a single dose of 4-FA (100 mg) does not lead to either impulsive action or reflection, or to liking and wanting of the drug when the peak effects h",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
   }
  ],
  "plan": {
   "short": [
    "F1",
-   "F3"
+   "F2"
   ],
   "direct": "",
   "but": [
@@ -409,172 +369,183 @@
   ],
   "how": [
    [
-    "DA",
-    "F1"
+    "F1",
+    "F2"
    ],
    [
-    "DB",
-    "F3"
+    "F4"
    ]
   ],
-  "unanswered": "effects and duration of 2-FA"
+  "unanswered": "subjective effects of 2‑FA"
+ },
+ "panel_gap": [],
+ "own": {
+  "model": "pharmakon-check-0",
+  "threshold": 0.05,
+  "scores": {
+   "short": 0.244,
+   "but": 0.5246,
+   "how1": 0.889,
+   "how2": 0.0197,
+   "how3": 0.9862
+  },
+  "scores_quotes_alone": {
+   "short": 0.253,
+   "but": 0.9775,
+   "how1": 0.9494,
+   "how2": 0.4295,
+   "how3": 0.9765
+  }
  },
  "tries": [
   {
    "try": 1,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "4-FA feels like amphetamine or MDMA. In 12 people, the good feelings were gone 11 hours after taking it.",
+     "text": "4-FA feels like high energy, friendliness, and alertness. These feelings fade by 4 hours, leaving confusion and fatigue that can last until 11 hours.",
      "rests_on": [
       {
        "label": "F1",
-       "ref": "gresnigt_2022",
+       "ref": "desousafernandesperna_2018",
        "where": "Abstract",
-       "quote": "4‐Fluoroamphetamine (4‐FA) is an amphetamine‐type stimulant, with effects comparable to amphetamine and 3,4‐methylenedioxymethamphetamine (MDMA).",
-       "sha": "13185ddd4c5ee7d8"
+       "quote": "Effects of 4-FA on mood and neurocognitive function were most distinct at 1 h post drug and included significant elevations of vigor, friendliness, elation, arousal, positive mood, as well as improvements in attention and motor performance.",
+       "sha": "6ee07bb0292148fb"
       },
       {
-       "label": "F3",
-       "ref": "kuypers_2018",
+       "label": "F2",
+       "ref": "desousafernandesperna_2018",
        "where": "Discussion",
-       "quote": "The liking, wanting, and good drug effects were absent 11 h after drug intake.",
-       "sha": "7d8af05fb010c989"
-      },
-      {
-       "label": "DB",
-       "ref": "kuypers_2018",
-       "where": "Abstract",
-       "quote": "A placebo-controlled 2-way crossover study in 12 healthy poly-drug using participants was conducted to test subjective and behavioral effects of 4-FA (100 mg).",
-       "sha": "88e725778ad2325d"
+       "quote": "Most of these feelings had returned to baseline at 4 h post drug. After this point, feelings of confusion and fatigue increased and the latter even pertained up until 11 h post drug.",
+       "sha": "7a3fd56e998d8f64"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: timing between uses (“11 hours after taking”); the source says “up to 12”: that is the most it found, not the size. Say “up to” or “as much as”, as the source does"
+     "by": "the second reader",
+     "said": "it does not answer the question itself"
     },
     {
      "part": "but",
-     "text": "It is not known if people still want the drug when bad effects are high a few hours after taking it.",
+     "text": "The study had too few people taking the higher dose to be sure about the results.",
      "rests_on": [
       {
        "label": "L1",
-       "ref": "kuypers_2018",
-       "where": "Discussion",
-       "quote": "Furthermore, additional repetitions of self-rated liking and wanting are needed to know whether these feelings are present when for example bad drug effects are high and good drug effects are low, a few hours after drug intake, as this could push the individual to repeated drug use.",
-       "sha": "f2235d5ff52f7444"
+       "ref": "desousafernandesperna_2018",
+       "where": "Results › Missing Data",
+       "quote": "Data collected after the high-dose lacked statistical power due to the low sample size but were still included in data presentations below to provide descriptive statistics of potential 4-FA effects after the high dose.",
+       "sha": "e4881bea3715964f"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer"
     },
     {
      "part": "how1",
-     "text": "In adults at an Amsterdam hospital, 4-FA is a stimulant with effects comparable to amphetamine and MDMA.",
+     "text": "One hour after taking 4-FA, people felt more energetic, friendly, and alert, with better attention and movement skills.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "gresnigt_2022",
-       "where": "Abstract",
-       "quote": "Between November 2015 and March 2020, all self‐reported 4‐FA, MDMA, and amphetamine‐intoxicated adult patients that presented at the ED of an inner‐city hospital in Amsterdam, were retrospectively analyzed",
-       "sha": "8b8f74965a5acc89"
-      },
-      {
        "label": "F1",
-       "ref": "gresnigt_2022",
+       "ref": "desousafernandesperna_2018",
        "where": "Abstract",
-       "quote": "4‐Fluoroamphetamine (4‐FA) is an amphetamine‐type stimulant, with effects comparable to amphetamine and 3,4‐methylenedioxymethamphetamine (MDMA).",
-       "sha": "13185ddd4c5ee7d8"
+       "quote": "Effects of 4-FA on mood and neurocognitive function were most distinct at 1 h post drug and included significant elevations of vigor, friendliness, elation, arousal, positive mood, as well as improvements in attention and motor performance.",
+       "sha": "6ee07bb0292148fb"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "In 12 healthy adults, the drug liking, wanting, and good effects were absent 11 hours after taking 100 mg.",
+     "text": "By 4 hours, most positive feelings were gone. Confusion and fatigue then increased, with fatigue lasting up to 11 hours.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "kuypers_2018",
-       "where": "Abstract",
-       "quote": "A placebo-controlled 2-way crossover study in 12 healthy poly-drug using participants was conducted to test subjective and behavioral effects of 4-FA (100 mg).",
-       "sha": "88e725778ad2325d"
-      },
-      {
-       "label": "F3",
-       "ref": "kuypers_2018",
+       "label": "F2",
+       "ref": "desousafernandesperna_2018",
        "where": "Discussion",
-       "quote": "The liking, wanting, and good drug effects were absent 11 h after drug intake.",
-       "sha": "7d8af05fb010c989"
+       "quote": "Most of these feelings had returned to baseline at 4 h post drug. After this point, feelings of confusion and fatigue increased and the latter even pertained up until 11 h post drug.",
+       "sha": "7a3fd56e998d8f64"
       }
      ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: an amount of a drug (“100 mg”); timing between uses (“11 hours after taking”); the source says “up to 12”: that is the most it found, not the size. Say “up to” or “as much as”, as the source does"
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "4-FA is a stimulant with effects similar to amphetamine and MDMA.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "gresnigt_2022",
+       "where": "Abstract",
+       "quote": "4‐Fluoroamphetamine (4‐FA) is an amphetamine‐type stimulant, with effects comparable to amphetamine and 3,4‐methylenedioxymethamphetamine (MDMA).",
+       "sha": "13185ddd4c5ee7d8"
+      }
+     ],
+     "ok": true
     }
    ]
   },
   {
    "try": 2,
-   "why": "a rule was broken: written again",
+   "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "4-FA feels like amphetamine or MDMA. In 12 people, good feelings were gone up to 11 hours after taking it.",
+     "text": "4-FA feels like high energy and good mood for about 4 hours, then confusion and fatigue can last until 11 hours. 2-FA is not covered.",
      "rests_on": [
       {
        "label": "F1",
-       "ref": "gresnigt_2022",
+       "ref": "desousafernandesperna_2018",
        "where": "Abstract",
-       "quote": "4‐Fluoroamphetamine (4‐FA) is an amphetamine‐type stimulant, with effects comparable to amphetamine and 3,4‐methylenedioxymethamphetamine (MDMA).",
-       "sha": "13185ddd4c5ee7d8"
+       "quote": "Effects of 4-FA on mood and neurocognitive function were most distinct at 1 h post drug and included significant elevations of vigor, friendliness, elation, arousal, positive mood, as well as improvements in attention and motor performance.",
+       "sha": "6ee07bb0292148fb"
       },
       {
-       "label": "F3",
-       "ref": "kuypers_2018",
+       "label": "F2",
+       "ref": "desousafernandesperna_2018",
        "where": "Discussion",
-       "quote": "The liking, wanting, and good drug effects were absent 11 h after drug intake.",
-       "sha": "7d8af05fb010c989"
-      },
-      {
-       "label": "DB",
-       "ref": "kuypers_2018",
-       "where": "Abstract",
-       "quote": "A placebo-controlled 2-way crossover study in 12 healthy poly-drug using participants was conducted to test subjective and behavioral effects of 4-FA (100 mg).",
-       "sha": "88e725778ad2325d"
+       "quote": "Most of these feelings had returned to baseline at 4 h post drug. After this point, feelings of confusion and fatigue increased and the latter even pertained up until 11 h post drug.",
+       "sha": "7a3fd56e998d8f64"
       }
      ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: timing between uses (“11 hours after taking”); the source says “up to 12”: that is the most it found, not the size. Say “up to” or “as much as”, as the source does"
+     "ok": true
     },
     {
      "part": "but",
-     "text": "It is not known if people still want the drug when bad effects are high and good effects are low.",
+     "text": "The study had few people, so the results for the higher dose are not strong enough to be sure.",
      "rests_on": [
       {
        "label": "L1",
-       "ref": "kuypers_2018",
-       "where": "Discussion",
-       "quote": "Furthermore, additional repetitions of self-rated liking and wanting are needed to know whether these feelings are present when for example bad drug effects are high and good drug effects are low, a few hours after drug intake, as this could push the individual to repeated drug use.",
-       "sha": "f2235d5ff52f7444"
+       "ref": "desousafernandesperna_2018",
+       "where": "Results › Missing Data",
+       "quote": "Data collected after the high-dose lacked statistical power due to the low sample size but were still included in data presentations below to provide descriptive statistics of potential 4-FA effects after the high dose.",
+       "sha": "e4881bea3715964f"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer"
+    },
+    {
+     "part": "how1",
+     "text": "In the study, people felt more energetic, friendly, and alert one hour after taking 4-FA, with better attention and movement.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "desousafernandesperna_2018",
+       "where": "Abstract",
+       "quote": "Effects of 4-FA on mood and neurocognitive function were most distinct at 1 h post drug and included significant elevations of vigor, friendliness, elation, arousal, positive mood, as well as improvements in attention and motor performance.",
+       "sha": "6ee07bb0292148fb"
       }
      ],
      "ok": true
     },
     {
-     "part": "how1",
-     "text": "In adults at an Amsterdam hospital, 4-FA is a stimulant with effects comparable to amphetamine and MDMA.",
+     "part": "how3",
+     "text": "4-FA is a stimulant that works like amphetamine and MDMA.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "gresnigt_2022",
-       "where": "Abstract",
-       "quote": "Between November 2015 and March 2020, all self‐reported 4‐FA, MDMA, and amphetamine‐intoxicated adult patients that presented at the ED of an inner‐city hospital in Amsterdam, were retrospectively analyzed",
-       "sha": "8b8f74965a5acc89"
-      },
-      {
-       "label": "F1",
+       "label": "F4",
        "ref": "gresnigt_2022",
        "where": "Abstract",
        "quote": "4‐Fluoroamphetamine (4‐FA) is an amphetamine‐type stimulant, with effects comparable to amphetamine and 3,4‐methylenedioxymethamphetamine (MDMA).",
@@ -582,125 +553,131 @@
       }
      ],
      "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "In 12 healthy adults, drug liking and wanting were absent up to 11 hours after taking 4-FA.",
-     "rests_on": [
-      {
-       "label": "DB",
-       "ref": "kuypers_2018",
-       "where": "Abstract",
-       "quote": "A placebo-controlled 2-way crossover study in 12 healthy poly-drug using participants was conducted to test subjective and behavioral effects of 4-FA (100 mg).",
-       "sha": "88e725778ad2325d"
-      },
-      {
-       "label": "F3",
-       "ref": "kuypers_2018",
-       "where": "Discussion",
-       "quote": "The liking, wanting, and good drug effects were absent 11 h after drug intake.",
-       "sha": "7d8af05fb010c989"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: timing between uses (“11 hours after taking”); the source says “up to 12”: that is the most it found, not the size. Say “up to” or “as much as”, as the source does"
     }
    ]
   },
   {
    "try": 3,
-   "why": "a rule was broken: written again",
+   "why": "the last draft: no answer",
    "parts": [
     {
      "part": "short",
-     "text": "4-FA feels like amphetamine or MDMA. In 12 people, good feelings were gone up to 11 hours after taking it.",
+     "text": "4-FA feels like high energy and good mood for about 4 hours. After that, confusion and fatigue can last until 11 hours.",
      "rests_on": [
       {
        "label": "F1",
-       "ref": "gresnigt_2022",
+       "ref": "desousafernandesperna_2018",
        "where": "Abstract",
-       "quote": "4‐Fluoroamphetamine (4‐FA) is an amphetamine‐type stimulant, with effects comparable to amphetamine and 3,4‐methylenedioxymethamphetamine (MDMA).",
-       "sha": "13185ddd4c5ee7d8"
+       "quote": "Effects of 4-FA on mood and neurocognitive function were most distinct at 1 h post drug and included significant elevations of vigor, friendliness, elation, arousal, positive mood, as well as improvements in attention and motor performance.",
+       "sha": "6ee07bb0292148fb"
       },
       {
-       "label": "F3",
-       "ref": "kuypers_2018",
+       "label": "F2",
+       "ref": "desousafernandesperna_2018",
        "where": "Discussion",
-       "quote": "The liking, wanting, and good drug effects were absent 11 h after drug intake.",
-       "sha": "7d8af05fb010c989"
-      },
-      {
-       "label": "DB",
-       "ref": "kuypers_2018",
-       "where": "Abstract",
-       "quote": "A placebo-controlled 2-way crossover study in 12 healthy poly-drug using participants was conducted to test subjective and behavioral effects of 4-FA (100 mg).",
-       "sha": "88e725778ad2325d"
+       "quote": "Most of these feelings had returned to baseline at 4 h post drug. After this point, feelings of confusion and fatigue increased and the latter even pertained up until 11 h post drug.",
+       "sha": "7a3fd56e998d8f64"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: timing between uses (“11 hours after taking”); the source says “up to 12”: that is the most it found, not the size. Say “up to” or “as much as”, as the source does"
+     "by": "the second reader",
+     "said": "it does not answer the question itself (Sentence 1 describes the subjective effects and duration of 4‑FA but does not mention 2‑FA, so it does not fully answer the question about both substances. Sentence 2 concerns the sample size and statistical power of the high‑dose arm of th)"
     },
     {
      "part": "but",
-     "text": "It is not known if people still want the drug when bad effects are high and good effects are low.",
+     "text": "The study had few people, so the results for the higher dose are not statistically strong.",
      "rests_on": [
       {
        "label": "L1",
-       "ref": "kuypers_2018",
-       "where": "Discussion",
-       "quote": "Furthermore, additional repetitions of self-rated liking and wanting are needed to know whether these feelings are present when for example bad drug effects are high and good drug effects are low, a few hours after drug intake, as this could push the individual to repeated drug use.",
-       "sha": "f2235d5ff52f7444"
+       "ref": "desousafernandesperna_2018",
+       "where": "Results › Missing Data",
+       "quote": "Data collected after the high-dose lacked statistical power due to the low sample size but were still included in data presentations below to provide descriptive statistics of potential 4-FA effects after the high dose.",
+       "sha": "e4881bea3715964f"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (Sentence 1 describes the subjective effects and duration of 4‑FA but does not mention 2‑FA, so it does not fully answer the question about both substances. Sentence 2 concerns the sample size and statistical power of the high‑dose arm of th)"
     },
     {
      "part": "how1",
-     "text": "In adults at an Amsterdam hospital, 4-FA is a stimulant with effects comparable to amphetamine and MDMA.",
+     "text": "In the study, people felt more energetic, friendly, and alert one hour after taking 4-FA.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "gresnigt_2022",
-       "where": "Abstract",
-       "quote": "Between November 2015 and March 2020, all self‐reported 4‐FA, MDMA, and amphetamine‐intoxicated adult patients that presented at the ED of an inner‐city hospital in Amsterdam, were retrospectively analyzed",
-       "sha": "8b8f74965a5acc89"
-      },
-      {
        "label": "F1",
-       "ref": "gresnigt_2022",
+       "ref": "desousafernandesperna_2018",
        "where": "Abstract",
-       "quote": "4‐Fluoroamphetamine (4‐FA) is an amphetamine‐type stimulant, with effects comparable to amphetamine and 3,4‐methylenedioxymethamphetamine (MDMA).",
-       "sha": "13185ddd4c5ee7d8"
+       "quote": "Effects of 4-FA on mood and neurocognitive function were most distinct at 1 h post drug and included significant elevations of vigor, friendliness, elation, arousal, positive mood, as well as improvements in attention and motor performance.",
+       "sha": "6ee07bb0292148fb"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "In 12 healthy adults, the good feelings from 4-FA were absent up to 11 hours after taking it.",
+     "text": "Most of these feelings faded by 4 hours, but confusion and fatigue increased and lasted until 11 hours.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "kuypers_2018",
-       "where": "Abstract",
-       "quote": "A placebo-controlled 2-way crossover study in 12 healthy poly-drug using participants was conducted to test subjective and behavioral effects of 4-FA (100 mg).",
-       "sha": "88e725778ad2325d"
-      },
-      {
-       "label": "F3",
-       "ref": "kuypers_2018",
+       "label": "F2",
+       "ref": "desousafernandesperna_2018",
        "where": "Discussion",
-       "quote": "The liking, wanting, and good drug effects were absent 11 h after drug intake.",
-       "sha": "7d8af05fb010c989"
+       "quote": "Most of these feelings had returned to baseline at 4 h post drug. After this point, feelings of confusion and fatigue increased and the latter even pertained up until 11 h post drug.",
+       "sha": "7a3fd56e998d8f64"
       }
      ],
      "ok": false,
-     "by": "a rule",
-     "said": "a rule: it adds nothing: most of its words are already in the short answer or in a line before it; give what this source found that is not said yet, or leave the line out; timing between uses (“11 hours after taking”); the source says “up to 12”: that is the most it found, not the size. Say “up to” "
+     "by": "our own checker",
+     "said": "our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure"
+    },
+    {
+     "part": "how3",
+     "text": "4-FA is a stimulant with effects similar to amphetamine and MDMA.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "gresnigt_2022",
+       "where": "Abstract",
+       "quote": "4‐Fluoroamphetamine (4‐FA) is an amphetamine‐type stimulant, with effects comparable to amphetamine and 3,4‐methylenedioxymethamphetamine (MDMA).",
+       "sha": "13185ddd4c5ee7d8"
+      }
+     ],
+     "ok": true
     }
    ]
+  }
+ ],
+ "dropped": [
+  {
+   "try": 2,
+   "part": "how2",
+   "text": "Most good feelings were gone by 4 hours, but confusion and tiredness increased and lasted until 11 hours after taking it.",
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "desousafernandesperna_2018",
+     "where": "Discussion",
+     "quote": "Most of these feelings had returned to baseline at 4 h post drug. After this point, feelings of confusion and fatigue increased and the latter even pertained up until 11 h post drug.",
+     "sha": "7a3fd56e998d8f64"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: timing between uses (“11 hours after taking”)"
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "Most of these feelings faded by 4 hours, but confusion and fatigue increased and lasted until 11 hours.",
+   "rests_on": [
+    {
+     "label": "F2",
+     "ref": "desousafernandesperna_2018",
+     "where": "Discussion",
+     "quote": "Most of these feelings had returned to baseline at 4 h post drug. After this point, feelings of confusion and fatigue increased and the latter even pertained up until 11 h post drug.",
+     "sha": "7a3fd56e998d8f64"
+    }
+   ],
+   "by": "our own checker",
+   "said": "our own checker does not find it in the words it rests on (0.02): say only what those words say, in their own measure"
   }
  ],
  "place": {

@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_g0133",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_g0133",
  "question": "What are PMA and PMMA like, and how risky are they?",
@@ -15,44 +15,32 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-03",
+  "on": "2026-12-15",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "groq:openai/gpt-oss-120b",
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "@cf/openai/gpt-oss-120b",
    "planner": "@cf/openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3-flash-preview",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "also2_else": "gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "47185909731",
-  "read_by": {
-   "gemini-3.5-flash-lite": 2,
-   "gemini-3.1-flash-lite": 1
-  },
-  "read_seconds": 26,
+  "run": "49619551894",
+  "read_seconds": 20,
   "from": {
-   "papers": 1,
+   "papers": 2,
    "summaries": 0,
    "official": 1
   },
-  "neurons": 122.3,
-  "seconds": 177
+  "neurons": 728.4,
+  "seconds": 48
  },
  "status": "none",
- "why": "about dying: written, but it does not meet the stricter bar for such an answer (its short answer rests on no official body's page and on no review read in full; no further reader read it): no answer yet",
+ "why": "no draft passed: broken at try 3: but: its source says “research indicates”: keep the source's own hedge (that research suggests it), not as a thing known",
  "gates": {
   "read": "9 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
-  "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
-  "rules": "1 How-do-we-know line(s) left out for a rule (how3: it says “is known to”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.37, but 0.26, how1 0.78, how2 0.90, how4 0.78",
-  "check": "every sentence kept was accepted by the second reader (groq:openai/gpt-oss-120b) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3-flash-preview",
-  "but": "the writer's But was not accepted (The passages do not state that the information comes from a review of dental use rather than drug‑use studies.): the code wrote the But itself, from what this answer rests on",
-  "checked": "set beside the checked claims of the same page: nothing against them",
-  "stakes": "about dying: the stricter bar for such an answer: NOT met: its short answer rests on no official body's page and on no review read in full; no further reader read it"
+  "sources": "2 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
+  "rules": "broken at try 3: but: its source says “research indicates”: keep the source's own hedge (that research suggests it), not as a thing known"
  },
  "sources": [
   {
@@ -81,10 +69,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-03",
+     "verified_on": "2026-12-15",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-03"
+      "checked_on": "2026-12-15"
      }
     },
     "volume": "12",
@@ -106,46 +94,151 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "The present article comprehensively reviews various aspects and properties of PMMA biomaterials, mainly for prosthodontic applications. In addition, recent updates and modifications to enhance the physical and mechanical properties of PMMA are also discussed.",
-    "text": "a review of the properties and applications of polymethyl methacrylate (PMMA) in prosthodontics"
+    "quote": "Polymethyl methacrylate (PMMA) is commonly used for prosthetic dental applications, including the fabrication of artificial teeth, denture bases, dentures, obturators, orthodontic retainers, temporary or provisional crowns, and for the repair of dental prostheses.",
+    "text": "A research paper on PMMA"
    },
    "findings": [
     {
-     "passage": 28,
-     "where": "5. Properties of PMMA › 5.4. Chemical Properties of PMMA",
-     "quote": "The main concern remains the presence of residual monomers, which are released from the materials and jeopardize various properties, including the biocompatibility.",
-     "text": "The presence of residual monomers released from PMMA materials is a concern because it can jeopardize properties including biocompatibility.",
+     "passage": 6,
+     "where": "2. Historical Background and Development",
+     "quote": "PMMA absorbs water, which may compromise its physical and mechanical properties while in use and make it vulnerable to failure under cyclic loading.",
+     "text": "PMMA absorbs water, which may compromise its physical and mechanical properties.",
      "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 28,
      "where": "5. Properties of PMMA › 5.4. Chemical Properties of PMMA",
-     "quote": "A number of shortcomings, such as the unfavourable thermal properties (low thermal conductivity or diffusivity, high coefficient of thermal expansion), brittleness, monomer leaching, and discoloration, still require improvement and further investigations.",
-     "text": "Shortcomings of PMMA include unfavourable thermal properties, brittleness, monomer leaching, and discoloration.",
+     "quote": "The main concern remains the presence of residual monomers, which are released from the materials and jeopardize various properties, including the biocompatibility.",
+     "text": "The presence of residual monomers in PMMA can jeopardize its biocompatibility.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 19,
-     "where": "5. Properties of PMMA",
-     "quote": "the PMMA used for denture base materials should be biocompatible and should not cause any irritation, toxicity, or mutagenicity to the oral tissues.",
-     "text": "PMMA used for denture base materials should be biocompatible and not cause irritation, toxicity, or mutagenicity to oral tissues.",
+     "passage": 28,
+     "where": "5. Properties of PMMA › 5.4. Chemical Properties of PMMA",
+     "quote": "Although heat-cured PMMA has demonstrated good mechanical strength and durability, fractured dentures are commonly reported in dental clinics, mainly due to poor impact strength, brittleness, and careless handling or accidental falls.",
+     "text": "Fractured dentures are commonly reported in dental clinics due to poor impact strength and brittleness of PMMA.",
      "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 6,
-     "where": "2. Historical Background and Development",
-     "quote": "PMMA is not an ideal material due to discrepancies in its physical and mechanical characteristics. For instance, PMMA absorbs water, which may compromise its physical and mechanical properties while in use and make it vulnerable to failure under cyclic loading.",
-     "text": "PMMA is not an ideal material because it absorbs water, which can compromise its physical and mechanical properties and lead to failure under cyclic loading.",
+     "passage": 28,
+     "where": "5. Properties of PMMA › 5.4. Chemical Properties of PMMA",
+     "quote": "A number of shortcomings, such as the unfavourable thermal properties (low thermal conductivity or diffusivity, high coefficient of thermal expansion), brittleness, monomer leaching, and discoloration, still require improvement and further investigations.",
+     "text": "The paper identifies several shortcomings of PMMA, including unfavourable thermal properties, brittleness, monomer leaching, and discoloration, that still require improvement.",
      "id": "L1",
      "second_hand": ""
     }
    ],
    "tag": "A"
+  },
+  {
+   "read": "full",
+   "ref": {
+    "id": "damascena_2022",
+    "type": "article-journal",
+    "title": "Neutrophil activated by the famous and potent PMA (phorbol myristate acetate)",
+    "author": [
+     {
+      "family": "Damascena",
+      "given": "Hylane Luiz"
+     },
+     {
+      "family": "Silveira",
+      "given": "Wendy Ann Assis"
+     },
+     {
+      "family": "Castro",
+      "given": "Mariana S."
+     },
+     {
+      "family": "Fontes",
+      "given": "Wagner"
+     }
+    ],
+    "container-title": "Cells",
+    "issued": {
+     "date-parts": [
+      [
+       2022
+      ]
+     ]
+    },
+    "DOI": "10.3390/cells11182889",
+    "verification": {
+     "status": "metadata-verified",
+     "metadata_source": "crossref",
+     "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
+     "verified_by": "the system (scripts/auto)",
+     "verified_on": "2026-12-15",
+     "retraction_check": {
+      "status": "clear",
+      "checked_on": "2026-12-15"
+     }
+    },
+    "volume": "11",
+    "issue": "18",
+    "number": "2889",
+    "PMCID": "PMC9496763"
+   },
+   "doi": "10.3390/cells11182889",
+   "pmcid": "PMC9496763",
+   "title": "Neutrophil Activated by the Famous and Potent PMA (Phorbol Myristate Acetate)",
+   "year": 2022,
+   "journal": "Cells",
+   "kind": "review",
+   "people": false,
+   "near": 0.583,
+   "money": [
+    "The authors declare no conflict of interest.",
+    "This research was funded by CNPq (Conselho Nacional de Desenvolvimento Científico e Tecnológico), CAPES (Coordenação de Aperfeiçoamento de Pessoal de Nível Superior), FAP-DF (Fundação de Apoio à Pesquisa do Distrito Federal), FINEP (Financiadora de Estudos e Projetos), FINATEC (Fundação de Empreendimentos Científicos e Tecnológicos) and UnB (University of Brasilia)."
+   ],
+   "design": {
+    "passage": 1,
+    "where": "Abstract",
+    "quote": "This review will briefly outline the major signaling pathways in PMA-activated neutrophils.",
+    "text": "research paper on PMA and neutrophils"
+   },
+   "findings": [
+    {
+     "passage": 5,
+     "where": "1. Introduction",
+     "quote": "PMA remarkably induces pathways similar to other stimuli, with the participation of PKC, myeloperoxidase (MPO) and neutrophil elastase (NE).",
+     "text": "PMA induces pathways similar to other stimuli in neutrophils with the participation of PKC, myeloperoxidase and neutrophil elastase.",
+     "id": "F4",
+     "second_hand": ""
+    },
+    {
+     "passage": 15,
+     "where": "2. Neutrophils Are Activated by PMA › 2.4. Crosstalk between Adhesion/Migration and NADPH Oxidase",
+     "quote": "PMA promotes actin polymerization, supporting the rearrangement of the cytoskeleton, which is important for the assembly of the NADPH oxidase complex.",
+     "text": "PMA promotes actin polymerization and rearrangement of the cytoskeleton important for the assembly of the NADPH oxidase complex.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 42,
+     "where": "5. Conclusions",
+     "quote": "PMA crosses the cell membrane independently of receptors and activates PKC α, β and δ.",
+     "text": "PMA activates PKC α, β and δ in neutrophils.",
+     "id": "F6",
+     "second_hand": ""
+    }
+   ],
+   "limits": [
+    {
+     "passage": 33,
+     "where": "4. Neutrophil Extracellular Trap (NET) Formation › 4.1. Protein Arginine Deiminase 4 (PAD4)",
+     "quote": "Other evidence in the literature shows further divergence whether NETs induced by PMA are citrullination-dependent or independent.",
+     "text": "There is divergence in the literature on whether NETs induced by PMA are citrullination-dependent or independent.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
+   "tag": "B"
   },
   {
    "read": "page",
@@ -173,14 +266,14 @@
       [
        2026,
        12,
-       3
+       15
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-03"
+     "verified_on": "2026-12-15"
     }
    },
    "title": "PMA and PMMA",
@@ -197,157 +290,46 @@
    "design": null,
    "findings": [
     {
-     "passage": 2,
-     "where": "What are PMA and PMMA? / What does PMA/PMMA look like?",
-     "quote": "PMA/PMMA looks like, and is often sold as MDMA (ecstasy). Which means they are often found in tablet or capsule form and will come in different colours and sizes with different pictures, symbols or logos.",
-     "text": "PMA and PMMA look like MDMA and are often sold as it, usually appearing in tablet or capsule form with various colours, sizes, pictures, symbols, or logos.",
+     "passage": 5,
+     "where": "Effects of PMA and PMMA",
+     "quote": "Effects may include: moderate stimulation; seeing colours and shapes; heightened senses (sight, hearing and touch); dizziness; dry mouth and dehydration; increased bodily temperature; teeth grinding; increased sweating; increased heartbeat and blood pressure; irregular eye movements; muscle spasms; decreased appetite; nausea and vomiting.",
+     "text": "Effects of PMA/PMMA may include moderate stimulation, seeing colours and shapes, heightened senses, dizziness, dry mouth, dehydration, increased bodily temperature, and increased heartbeat and blood pressure.",
      "id": "F7",
+     "second_hand": ""
+    },
+    {
+     "passage": 8,
+     "where": "Overdose / Coming down",
+     "quote": "In the days after using PMA/PMMA, you may experience: difficulty concentrating; anxiety, irritability and depression; restless sleep and exhaustion; loss of appetite; paranoia (feeling suspicious and frightened).",
+     "text": "In the days after using PMA/PMMA, people may experience difficulty concentrating, anxiety, irritability, depression, restless sleep, exhaustion, loss of appetite, and paranoia.",
+     "id": "F8",
      "second_hand": ""
     },
     {
      "passage": 5,
      "where": "Effects of PMA and PMMA",
-     "quote": "Effects may include: moderate stimulation; seeing colours and shapes; heightened senses (sight, hearing and touch); dizziness; dry mouth and dehydration; increased bodily temperature; teeth grinding; increased sweating; increased heartbeat and blood pressure; irregular eye movements; muscle spasms; decreased appetite; nausea and vomiting.",
-     "text": "Effects of PMA and PMMA may include moderate stimulation, seeing colours and shapes, heightened senses, dizziness, dry mouth, dehydration, increased bodily temperature, teeth grinding, increased sweating, increased heartbeat and blood pressure, irregular eye movements, muscle spasms, decreased appetite, nausea, and vomiting.",
-     "id": "F8",
-     "second_hand": ""
-    },
-    {
-     "passage": 12,
-     "where": "Reducing harm",
-     "quote": "Avoid taking higher does of PMA/PMMA. This has been known to be lethal.",
-     "text": "Taking higher doses of PMA and PMMA is known to be lethal.",
+     "quote": "PMA and PMMA affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of the drug (varies from batch to batch); the environment (where the drug is taken)",
+     "text": "PMA/PMMA affects people differently based on their size, weight, health, experience with the drug, other drugs taken, amount taken, drug strength, and environment.",
      "id": "F9",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 9,
+     "where": "Long term effects",
+     "quote": "The long-term effects of PMA and PMMA have not yet been established but some research indicates they may have similar long-term effects to ecstasy.",
+     "text": "The long-term effects of PMA/PMMA have not yet been established.",
+     "id": "L3",
+     "second_hand": "The long-term effects of PMA and PMMA have not yet been established but some research indicates they may have similar long-term effects to ecstasy."
+    }
+   ],
    "tag": "C"
   }
  ],
- "parts": [
-  {
-   "part": "short",
-   "text": "PMA and PMMA look like MDMA tablets. They can cause high body temperature, fast heartbeat, and vomiting. Higher doses can be lethal.",
-   "uses": [
-    "F7",
-    "F8",
-    "F9"
-   ],
-   "rests_on": [
-    {
-     "label": "F7",
-     "ref": "adf_pma-and-pmma",
-     "where": "What are PMA and PMMA? / What does PMA/PMMA look like?",
-     "quote": "PMA/PMMA looks like, and is often sold as MDMA (ecstasy). Which means they are often found in tablet or capsule form and will come in different colours and sizes with different pictures, symbols or logos.",
-     "sha": "cf49f214cecc349c"
-    },
-    {
-     "label": "F8",
-     "ref": "adf_pma-and-pmma",
-     "where": "Effects of PMA and PMMA",
-     "quote": "Effects may include: moderate stimulation; seeing colours and shapes; heightened senses (sight, hearing and touch); dizziness; dry mouth and dehydration; increased bodily temperature; teeth grinding; increased sweating; increased heartbeat and blood pressure; irregular eye movements; muscle spasms; decreased appetite; nausea and vomiting.",
-     "sha": "f3059eed4e544ab1"
-    },
-    {
-     "label": "F9",
-     "ref": "adf_pma-and-pmma",
-     "where": "Reducing harm",
-     "quote": "Avoid taking higher does of PMA/PMMA. This has been known to be lethal.",
-     "sha": "090cefa6fecb9000"
-    }
-   ]
-  },
-  {
-   "part": "but",
-   "text": "This rests on 1 review and 1 official page.",
-   "uses": [
-    "DA",
-    "F7"
-   ],
-   "fixed": true,
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "zafar_2020",
-     "where": "Abstract",
-     "quote": "The present article comprehensively reviews various aspects and properties of PMMA biomaterials, mainly for prosthodontic applications. In addition, recent updates and modifications to enhance the physical and mechanical properties of PMMA are also discussed.",
-     "sha": "34dca4a3397f1e13"
-    },
-    {
-     "label": "F7",
-     "ref": "adf_pma-and-pmma",
-     "where": "What are PMA and PMMA? / What does PMA/PMMA look like?",
-     "quote": "PMA/PMMA looks like, and is often sold as MDMA (ecstasy). Which means they are often found in tablet or capsule form and will come in different colours and sizes with different pictures, symbols or logos.",
-     "sha": "cf49f214cecc349c"
-    }
-   ]
-  },
-  {
-   "part": "how1",
-   "text": "PMA and PMMA are often sold as MDMA in tablets or capsules with various colours, sizes, and logos.",
-   "uses": [
-    "F7"
-   ],
-   "rests_on": [
-    {
-     "label": "F7",
-     "ref": "adf_pma-and-pmma",
-     "where": "What are PMA and PMMA? / What does PMA/PMMA look like?",
-     "quote": "PMA/PMMA looks like, and is often sold as MDMA (ecstasy). Which means they are often found in tablet or capsule form and will come in different colours and sizes with different pictures, symbols or logos.",
-     "sha": "cf49f214cecc349c"
-    }
-   ],
-   "quote": "form and will come in different colours and sizes with different pictures, symbols or logos",
-   "quote_ref": "adf_pma-and-pmma"
-  },
-  {
-   "part": "how2",
-   "text": "Effects may include seeing colours, dizziness, dry mouth, increased body temperature, teeth grinding, and vomiting.",
-   "uses": [
-    "F8"
-   ],
-   "rests_on": [
-    {
-     "label": "F8",
-     "ref": "adf_pma-and-pmma",
-     "where": "Effects of PMA and PMMA",
-     "quote": "Effects may include: moderate stimulation; seeing colours and shapes; heightened senses (sight, hearing and touch); dizziness; dry mouth and dehydration; increased bodily temperature; teeth grinding; increased sweating; increased heartbeat and blood pressure; irregular eye movements; muscle spasms; decreased appetite; nausea and vomiting.",
-     "sha": "f3059eed4e544ab1"
-    }
-   ],
-   "quote": "dizziness; dry mouth and dehydration; increased bodily temperature; teeth grinding; increased sweating; increased heartbeat",
-   "quote_ref": "adf_pma-and-pmma"
-  },
-  {
-   "part": "how4",
-   "text": "In dental materials, leftover monomers from PMMA can be released, which may harm how well the body accepts it.",
-   "uses": [
-    "DA",
-    "F1"
-   ],
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "zafar_2020",
-     "where": "Abstract",
-     "quote": "The present article comprehensively reviews various aspects and properties of PMMA biomaterials, mainly for prosthodontic applications. In addition, recent updates and modifications to enhance the physical and mechanical properties of PMMA are also discussed.",
-     "sha": "34dca4a3397f1e13"
-    },
-    {
-     "label": "F1",
-     "ref": "zafar_2020",
-     "where": "5. Properties of PMMA › 5.4. Chemical Properties of PMMA",
-     "quote": "The main concern remains the presence of residual monomers, which are released from the materials and jeopardize various properties, including the biocompatibility.",
-     "sha": "ba03635fe49bbce1"
-    }
-   ],
-   "quote": "The main concern remains the presence of residual monomers, which are released from the materials",
-   "quote_ref": "zafar_2020"
-  }
- ],
- "complete": true,
- "missing": "",
+ "parts": [],
+ "complete": false,
+ "missing": "exact rates of severe toxicity or death",
  "wanted": [
   {
    "doi": "10.1615/jlongtermeffmedimplants.v15.i6.60",
@@ -388,6 +370,14 @@
    "why": "no draft passed: the form was wrong: no JSON",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-03",
+   "lane": 19,
+   "status": "none",
+   "why": "about dying: written, but it does not meet the stricter bar for such an answer (its short answer rests on no official body's page and on no review read in full; no further reader read it): no answer yet",
+   "short": "PMA and PMMA look like MDMA tablets. They can cause high body temperature, fast heartbeat, and vomiting. Higher doses can be lethal.",
+   "complete": true
   }
  ],
  "looked": [
@@ -397,7 +387,20 @@
    "kind": "review",
    "at": "10.3390/polym12102299",
    "kept": 3,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "PMMA used for denture base materials should be biocompatible.",
+     "quote": "The PMMA used for denture base materials should be biocompatible and should not cause any irritation, toxicity, or mutagenicity to the oral tissues.",
+     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
+    },
+    {
+     "kind": "limit",
+     "text": "The paper notes that there are ongoing efforts to improve PMMA's properties, implying that current properties may not be optimal.",
+     "quote": "Currently, a number of researchers are focused on mechanical reinforcement and chemical modification of PMMA to overcome its drawbacks and improve its properties, which have been reviewed in this arti",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Neutrophil Activated by the Famous and Potent PMA (Phorbol Myristate Acetate)",
@@ -405,20 +408,7 @@
    "kind": "review",
    "at": "10.3390/cells11182889",
    "kept": 3,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "Neutrophil pathways activated by PMA have been well studied, but there are aspects that are not clear.",
-     "why": "no sentence"
-    },
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "The regulatory crosstalk between ROS production and cytoskeleton remodeling still requires further investigation, as these processes might be hubs for integrative responses of the neutrophil.",
-     "why": "no sentence"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "PMA and PMMA",
@@ -429,9 +419,9 @@
    "thrown": [
     {
      "kind": "limit",
-     "text": "",
-     "quote": "The long-term effects of PMA and PMMA have not yet been established but some research indicates they may have similar long-term effects to ecstasy.",
-     "why": "no sentence"
+     "text": "The effects of PMA/PMMA vary and depend on multiple factors, making it difficult to predict how it will affect a particular person.",
+     "quote": "PMA and PMMA affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength",
+     "why": "the sentence is not carried by its quote and passage"
     }
    ]
   }
@@ -443,7 +433,9 @@
    "F9"
   ],
   "direct": "",
-  "but": [],
+  "but": [
+   "L3"
+  ],
   "how": [
    [
     "F7",
@@ -451,170 +443,68 @@
     "F9"
    ],
    [
-    "DA",
-    "F1"
-   ],
-   [
-    "DB",
-    "F4"
+    "F4",
+    "F5",
+    "F6"
    ]
   ],
-  "unanswered": "prevalence and legal status"
- },
- "dropped": [
-  {
-   "try": 1,
-   "part": "how3",
-   "text": "Taking higher doses of PMA and PMMA is known to be lethal.",
-   "rests_on": [
-    {
-     "label": "F9",
-     "ref": "adf_pma-and-pmma",
-     "where": "Reducing harm",
-     "quote": "Avoid taking higher does of PMA/PMMA. This has been known to be lethal.",
-     "sha": "090cefa6fecb9000"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it says “is known to”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so"
-  },
-  {
-   "try": 2,
-   "part": "how3",
-   "text": "Taking higher doses of PMA and PMMA is known to be lethal.",
-   "rests_on": [
-    {
-     "label": "F9",
-     "ref": "adf_pma-and-pmma",
-     "where": "Reducing harm",
-     "quote": "Avoid taking higher does of PMA/PMMA. This has been known to be lethal.",
-     "sha": "090cefa6fecb9000"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it says “is known to”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so"
-  },
-  {
-   "try": 3,
-   "part": "how3",
-   "text": "Taking higher doses of PMA and PMMA is known to be lethal.",
-   "rests_on": [
-    {
-     "label": "F9",
-     "ref": "adf_pma-and-pmma",
-     "where": "Reducing harm",
-     "quote": "Avoid taking higher does of PMA/PMMA. This has been known to be lethal.",
-     "sha": "090cefa6fecb9000"
-    }
-   ],
-   "by": "a rule",
-   "said": "a rule: it says “is known to”, and the words it rests on do not: say it as the source does (“can”, “may”, “has been reported”), or rest it on the item that says so"
-  },
-  {
-   "try": 3,
-   "part": "but",
-   "text": "The information on PMMA comes from a review of its use in dental materials, not from studies of people taking it as a drug.",
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "zafar_2020",
-     "where": "Abstract",
-     "quote": "The present article comprehensively reviews various aspects and properties of PMMA biomaterials, mainly for prosthodontic applications. In addition, recent updates and modifications to enhance the physical and mechanical properties of PMMA are also discussed.",
-     "sha": "34dca4a3397f1e13"
-    }
-   ],
-   "by": "the second reader",
-   "said": "The passages do not state that the information comes from a review of dental use rather than drug‑use studies."
-  }
- ],
- "panel_gap": [],
- "own": {
-  "model": "pharmakon-check-0",
-  "threshold": 0.05,
-  "scores": {
-   "short": 0.3674,
-   "but": 0.2642,
-   "how1": 0.7829,
-   "how2": 0.8983,
-   "how4": 0.7811
-  },
-  "scores_quotes_alone": {
-   "short": 0.4422,
-   "but": 0.0421,
-   "how1": 0.7177,
-   "how2": 0.6371,
-   "how4": 0.1769
-  }
+  "unanswered": "exact rates of severe toxicity or death"
  },
  "tries": [
   {
    "try": 1,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "PMA and PMMA look like MDMA tablets. They cause body heat, sweating, and heart racing. Higher doses can kill.",
+     "text": "PMA and PMMA cause stimulation, seeing colors, and heightened senses, and later, anxiety and depression. They affect people differently.",
      "rests_on": [
       {
        "label": "F7",
-       "ref": "adf_pma-and-pmma",
-       "where": "What are PMA and PMMA? / What does PMA/PMMA look like?",
-       "quote": "PMA/PMMA looks like, and is often sold as MDMA (ecstasy). Which means they are often found in tablet or capsule form and will come in different colours and sizes with different pictures, symbols or logos.",
-       "sha": "cf49f214cecc349c"
-      },
-      {
-       "label": "F8",
        "ref": "adf_pma-and-pmma",
        "where": "Effects of PMA and PMMA",
        "quote": "Effects may include: moderate stimulation; seeing colours and shapes; heightened senses (sight, hearing and touch); dizziness; dry mouth and dehydration; increased bodily temperature; teeth grinding; increased sweating; increased heartbeat and blood pressure; irregular eye movements; muscle spasms; decreased appetite; nausea and vomiting.",
        "sha": "f3059eed4e544ab1"
       },
       {
+       "label": "F8",
+       "ref": "adf_pma-and-pmma",
+       "where": "Overdose / Coming down",
+       "quote": "In the days after using PMA/PMMA, you may experience: difficulty concentrating; anxiety, irritability and depression; restless sleep and exhaustion; loss of appetite; paranoia (feeling suspicious and frightened).",
+       "sha": "81a9c9dc9c168af3"
+      },
+      {
        "label": "F9",
        "ref": "adf_pma-and-pmma",
-       "where": "Reducing harm",
-       "quote": "Avoid taking higher does of PMA/PMMA. This has been known to be lethal.",
-       "sha": "090cefa6fecb9000"
+       "where": "Effects of PMA and PMMA",
+       "quote": "PMA and PMMA affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of the drug (varies from batch to batch); the environment (where the drug is taken)",
+       "sha": "f3059eed4e544ab1"
       }
      ],
      "ok": true
     },
     {
      "part": "but",
-     "text": "The information on PMA comes from a review of lab research, not from people taking it.",
+     "text": "The long-term effects are not yet established.",
      "rests_on": [
       {
-       "label": "DB",
-       "ref": "damascena_2022",
-       "where": "Abstract",
-       "quote": "This review will briefly outline the major signaling pathways in PMA-activated neutrophils. PMA is widely used to understand neutrophil pathways and formation of NETs.",
-       "sha": "996853ab921d74c1"
+       "label": "L3",
+       "ref": "adf_pma-and-pmma",
+       "where": "Long term effects",
+       "quote": "The long-term effects of PMA and PMMA have not yet been established but some research indicates they may have similar long-term effects to ecstasy.",
+       "sha": "31a27ea87ab84e97"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passage does not state that the information is not from people taking PMA"
+     "by": "a rule",
+     "said": "a rule: its source says “research indicates”: keep the source's own hedge (that research suggests it), not as a thing known"
     },
     {
      "part": "how1",
-     "text": "PMA and PMMA are often sold as MDMA in tablets or capsules with various colours and logos.",
+     "text": "Effects include moderate stimulation, seeing colors and shapes, and increased heartbeat.",
      "rests_on": [
       {
        "label": "F7",
-       "ref": "adf_pma-and-pmma",
-       "where": "What are PMA and PMMA? / What does PMA/PMMA look like?",
-       "quote": "PMA/PMMA looks like, and is often sold as MDMA (ecstasy). Which means they are often found in tablet or capsule form and will come in different colours and sizes with different pictures, symbols or logos.",
-       "sha": "cf49f214cecc349c"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "Effects include seeing colours, dry mouth, high body temperature, fast heartbeat, and muscle spasms.",
-     "rests_on": [
-      {
-       "label": "F8",
        "ref": "adf_pma-and-pmma",
        "where": "Effects of PMA and PMMA",
        "quote": "Effects may include: moderate stimulation; seeing colours and shapes; heightened senses (sight, hearing and touch); dizziness; dry mouth and dehydration; increased bodily temperature; teeth grinding; increased sweating; increased heartbeat and blood pressure; irregular eye movements; muscle spasms; decreased appetite; nausea and vomiting.",
@@ -624,22 +514,29 @@
      "ok": true
     },
     {
-     "part": "how4",
-     "text": "PMMA is a plastic used in dentistry; leftover chemicals from it can harm how well the body accepts it.",
+     "part": "how2",
+     "text": "In the days after use, people may experience anxiety, irritability, and depression.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "zafar_2020",
-       "where": "Abstract",
-       "quote": "The present article comprehensively reviews various aspects and properties of PMMA biomaterials, mainly for prosthodontic applications. In addition, recent updates and modifications to enhance the physical and mechanical properties of PMMA are also discussed.",
-       "sha": "34dca4a3397f1e13"
-      },
+       "label": "F8",
+       "ref": "adf_pma-and-pmma",
+       "where": "Overdose / Coming down",
+       "quote": "In the days after using PMA/PMMA, you may experience: difficulty concentrating; anxiety, irritability and depression; restless sleep and exhaustion; loss of appetite; paranoia (feeling suspicious and frightened).",
+       "sha": "81a9c9dc9c168af3"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "PMA induces pathways similar to other stimuli in neutrophils.",
+     "rests_on": [
       {
-       "label": "F1",
-       "ref": "zafar_2020",
-       "where": "5. Properties of PMMA › 5.4. Chemical Properties of PMMA",
-       "quote": "The main concern remains the presence of residual monomers, which are released from the materials and jeopardize various properties, including the biocompatibility.",
-       "sha": "ba03635fe49bbce1"
+       "label": "F4",
+       "ref": "damascena_2022",
+       "where": "1. Introduction",
+       "quote": "PMA remarkably induces pathways similar to other stimuli, with the participation of PKC, myeloperoxidase (MPO) and neutrophil elastase (NE).",
+       "sha": "71543c1196697064"
       }
      ],
      "ok": true
@@ -648,99 +545,182 @@
   },
   {
    "try": 2,
-   "why": "the short answer or the But was not accepted: written again",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "PMA and PMMA look like MDMA tablets. They can cause high body temperature, heart racing, and vomiting. Higher doses can kill.",
+     "text": "PMA and PMMA cause stimulation, seeing colors, and heightened senses, but also dizziness, dry mouth, and increased heartbeat. They affect people differently based on size, weight, and health.",
      "rests_on": [
       {
        "label": "F7",
-       "ref": "adf_pma-and-pmma",
-       "where": "What are PMA and PMMA? / What does PMA/PMMA look like?",
-       "quote": "PMA/PMMA looks like, and is often sold as MDMA (ecstasy). Which means they are often found in tablet or capsule form and will come in different colours and sizes with different pictures, symbols or logos.",
-       "sha": "cf49f214cecc349c"
-      },
-      {
-       "label": "F8",
        "ref": "adf_pma-and-pmma",
        "where": "Effects of PMA and PMMA",
        "quote": "Effects may include: moderate stimulation; seeing colours and shapes; heightened senses (sight, hearing and touch); dizziness; dry mouth and dehydration; increased bodily temperature; teeth grinding; increased sweating; increased heartbeat and blood pressure; irregular eye movements; muscle spasms; decreased appetite; nausea and vomiting.",
        "sha": "f3059eed4e544ab1"
       },
       {
+       "label": "F8",
+       "ref": "adf_pma-and-pmma",
+       "where": "Overdose / Coming down",
+       "quote": "In the days after using PMA/PMMA, you may experience: difficulty concentrating; anxiety, irritability and depression; restless sleep and exhaustion; loss of appetite; paranoia (feeling suspicious and frightened).",
+       "sha": "81a9c9dc9c168af3"
+      },
+      {
        "label": "F9",
        "ref": "adf_pma-and-pmma",
-       "where": "Reducing harm",
-       "quote": "Avoid taking higher does of PMA/PMMA. This has been known to be lethal.",
-       "sha": "090cefa6fecb9000"
+       "where": "Effects of PMA and PMMA",
+       "quote": "PMA and PMMA affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of the drug (varies from batch to batch); the environment (where the drug is taken)",
+       "sha": "f3059eed4e544ab1"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passages do not mention \"heart racing\" and use \"increased bodily temperature\" instead of \"high body temperature\"; the wording is not an exact match."
+     "ok": true
     },
     {
      "part": "but",
-     "text": "The information comes from a drug foundation page, not from studies of people who took the drugs.",
+     "text": "The long-term effects of PMA and PMMA have not yet been established, but some research indicates they may have similar long-term effects to ecstasy.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "zafar_2020",
-       "where": "Abstract",
-       "quote": "The present article comprehensively reviews various aspects and properties of PMMA biomaterials, mainly for prosthodontic applications. In addition, recent updates and modifications to enhance the physical and mechanical properties of PMMA are also discussed.",
-       "sha": "34dca4a3397f1e13"
+       "label": "L3",
+       "ref": "adf_pma-and-pmma",
+       "where": "Long term effects",
+       "quote": "The long-term effects of PMA and PMMA have not yet been established but some research indicates they may have similar long-term effects to ecstasy.",
+       "sha": "31a27ea87ab84e97"
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "The passages provided are about prosthodontic applications of PMMA and do not discuss the source of information or studies of people who took the drugs."
+     "by": "a rule",
+     "said": "a rule: it copies 26 words of its source in a row (“the long term effects of pma and pmma …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
     },
     {
      "part": "how1",
-     "text": "PMA and PMMA are often sold as MDMA in tablets or capsules with various colours, sizes, and logos.",
+     "text": "Effects of PMA/PMMA include moderate stimulation, seeing colors and shapes, and heightened senses, as well as dizziness, dry mouth, and increased heartbeat.",
      "rests_on": [
       {
        "label": "F7",
        "ref": "adf_pma-and-pmma",
-       "where": "What are PMA and PMMA? / What does PMA/PMMA look like?",
-       "quote": "PMA/PMMA looks like, and is often sold as MDMA (ecstasy). Which means they are often found in tablet or capsule form and will come in different colours and sizes with different pictures, symbols or logos.",
-       "sha": "cf49f214cecc349c"
+       "where": "Effects of PMA and PMMA",
+       "quote": "Effects may include: moderate stimulation; seeing colours and shapes; heightened senses (sight, hearing and touch); dizziness; dry mouth and dehydration; increased bodily temperature; teeth grinding; increased sweating; increased heartbeat and blood pressure; irregular eye movements; muscle spasms; decreased appetite; nausea and vomiting.",
+       "sha": "f3059eed4e544ab1"
       }
      ],
      "ok": true
     },
     {
      "part": "how2",
-     "text": "Effects may include seeing colours, dizziness, dry mouth, high body temperature, teeth grinding, and vomiting.",
+     "text": "In the days after using PMA/PMMA, people may experience difficulty concentrating, anxiety, and depression.",
      "rests_on": [
       {
        "label": "F8",
        "ref": "adf_pma-and-pmma",
+       "where": "Overdose / Coming down",
+       "quote": "In the days after using PMA/PMMA, you may experience: difficulty concentrating; anxiety, irritability and depression; restless sleep and exhaustion; loss of appetite; paranoia (feeling suspicious and frightened).",
+       "sha": "81a9c9dc9c168af3"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "PMA induces pathways similar to other stimuli in neutrophils, promoting actin polymerization and activating PKC.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "damascena_2022",
+       "where": "1. Introduction",
+       "quote": "PMA remarkably induces pathways similar to other stimuli, with the participation of PKC, myeloperoxidase (MPO) and neutrophil elastase (NE).",
+       "sha": "71543c1196697064"
+      },
+      {
+       "label": "F5",
+       "ref": "damascena_2022",
+       "where": "2. Neutrophils Are Activated by PMA › 2.4. Crosstalk between Adhesion/Migration and NADPH Oxidase",
+       "quote": "PMA promotes actin polymerization, supporting the rearrangement of the cytoskeleton, which is important for the assembly of the NADPH oxidase complex.",
+       "sha": "490db67039164924"
+      },
+      {
+       "label": "F6",
+       "ref": "damascena_2022",
+       "where": "5. Conclusions",
+       "quote": "PMA crosses the cell membrane independently of receptors and activates PKC α, β and δ.",
+       "sha": "a7605764ed83bce2"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "a rule was broken: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "PMA and PMMA cause stimulation, seeing colors, and heightened senses, and can lead to anxiety and depression later. Effects vary by person.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "adf_pma-and-pmma",
        "where": "Effects of PMA and PMMA",
        "quote": "Effects may include: moderate stimulation; seeing colours and shapes; heightened senses (sight, hearing and touch); dizziness; dry mouth and dehydration; increased bodily temperature; teeth grinding; increased sweating; increased heartbeat and blood pressure; irregular eye movements; muscle spasms; decreased appetite; nausea and vomiting.",
+       "sha": "f3059eed4e544ab1"
+      },
+      {
+       "label": "F8",
+       "ref": "adf_pma-and-pmma",
+       "where": "Overdose / Coming down",
+       "quote": "In the days after using PMA/PMMA, you may experience: difficulty concentrating; anxiety, irritability and depression; restless sleep and exhaustion; loss of appetite; paranoia (feeling suspicious and frightened).",
+       "sha": "81a9c9dc9c168af3"
+      },
+      {
+       "label": "F9",
+       "ref": "adf_pma-and-pmma",
+       "where": "Effects of PMA and PMMA",
+       "quote": "PMA and PMMA affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of the drug (varies from batch to batch); the environment (where the drug is taken)",
        "sha": "f3059eed4e544ab1"
       }
      ],
      "ok": true
     },
     {
-     "part": "how4",
-     "text": "In dental materials, leftover chemicals from PMMA can come out and affect how well the body accepts it.",
+     "part": "but",
+     "text": "Long-term effects are not known.",
      "rests_on": [
       {
-       "label": "DA",
-       "ref": "zafar_2020",
-       "where": "Abstract",
-       "quote": "The present article comprehensively reviews various aspects and properties of PMMA biomaterials, mainly for prosthodontic applications. In addition, recent updates and modifications to enhance the physical and mechanical properties of PMMA are also discussed.",
-       "sha": "34dca4a3397f1e13"
-      },
+       "label": "L3",
+       "ref": "adf_pma-and-pmma",
+       "where": "Long term effects",
+       "quote": "The long-term effects of PMA and PMMA have not yet been established but some research indicates they may have similar long-term effects to ecstasy.",
+       "sha": "31a27ea87ab84e97"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: its source says “research indicates”: keep the source's own hedge (that research suggests it), not as a thing known"
+    },
+    {
+     "part": "how1",
+     "text": "PMA and PMMA affect people differently based on size, weight, and health.",
+     "rests_on": [
       {
-       "label": "F1",
-       "ref": "zafar_2020",
-       "where": "5. Properties of PMMA › 5.4. Chemical Properties of PMMA",
-       "quote": "The main concern remains the presence of residual monomers, which are released from the materials and jeopardize various properties, including the biocompatibility.",
-       "sha": "ba03635fe49bbce1"
+       "label": "F9",
+       "ref": "adf_pma-and-pmma",
+       "where": "Effects of PMA and PMMA",
+       "quote": "PMA and PMMA affect everyone differently, based on: size, weight and health; whether the person is used to taking it; whether other drugs are taken around the same time; the amount taken; the strength of the drug (varies from batch to batch); the environment (where the drug is taken)",
+       "sha": "f3059eed4e544ab1"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "PMA induces pathways in neutrophils with PKC and myeloperoxidase.",
+     "rests_on": [
+      {
+       "label": "F4",
+       "ref": "damascena_2022",
+       "where": "1. Introduction",
+       "quote": "PMA remarkably induces pathways similar to other stimuli, with the participation of PKC, myeloperoxidase (MPO) and neutrophil elastase (NE).",
+       "sha": "71543c1196697064"
       }
      ],
      "ok": true
@@ -748,11 +728,6 @@
    ]
   }
  ],
- "stakes": "dying",
- "with_checked": {
-  "differs": [],
-  "same": []
- },
  "place": {
   "home": "new:PMA and PMMA",
   "also": [],
