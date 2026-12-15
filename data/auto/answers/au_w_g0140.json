@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_g0140",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_g0140",
  "question": "Do people build up a tolerance to NBOMes (N-bombs)?",
@@ -15,44 +15,39 @@
  ],
  "drugs": [],
  "made": {
-  "on": "2026-12-04",
+  "on": "2026-12-15",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "groq:openai/gpt-oss-120b",
-   "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "@cf/openai/gpt-oss-120b",
+   "planner": "@cf/openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "47308649526",
+  "run": "49621556744",
   "read_by": {
-   "gemini-3.1-flash-lite": 2,
    "gemini-3.5-flash-lite": 2,
-   "gpt-oss-20b": 1
+   "llama-4-scout-17b-16e-instruct": 2,
+   "gemini-3.1-flash-lite": 1
   },
-  "read_seconds": 8,
+  "read_seconds": 20,
   "from": {
    "papers": 1,
    "summaries": 0,
    "official": 1
   },
-  "neurons": 0.0,
-  "seconds": 147
+  "neurons": 1056.8,
+  "seconds": 110
  },
  "status": "none",
- "why": "the answer was not accepted: a further reader (gemini-3.5-flash-lite) did not accept it: Plagiarizes/copies wording directly from the source instead of using own plain words.",
+ "why": "the second reader did not accept the answer",
  "gates": {
-  "read": "6 findings kept from 2 sources (1 papers read in full, 1 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "6 findings kept from 2 sources (1 papers read in full, 1 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes, tolerance to NBOMes develops rapidly. Using them several days in a row makes the drug much less effective or, in some cases, stop working entirely.”: Sentence copies source wording (more than 15 words) rather than paraphrasing.",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.87, but 0.91, how1 0.97, how2 0.29",
-  "check": "short: NOT accepted: a further reader (gemini-3.5-flash-lite) did not accept it: Plagiarizes/copies wording directly from the source instead of using own plain words.; but: NOT accepted: a further reader (gemini-3.5-flash-lite) did not accept it: Plagiarizes/copies wording directly from the source instead of using own plain words.; how1: NOT accepted: sentence copies the source wording verbatim, which the editor's rule forbids; how2: NOT accepted: a further reader (gemini-3.5-flash-lite) did not accept it: Plagiarizes/copies wording directly from the source instead of using own plain words.",
-  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 0 of 4"
+  "rules": "1 How-do-we-know line(s) left out for a rule (how1: it repeats 9 words of the short answer (“several days in a row makes them less effective”): each line of How adds something the short answer does not already say)",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.85, but 0.97, how2 0.99",
+  "check": "short: NOT accepted: the checker gave no clear verdict; but: NOT accepted: the checker gave no clear verdict; how2: NOT accepted: the checker gave no clear verdict"
  },
  "sources": [
   {
@@ -85,10 +80,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-04",
+     "verified_on": "2026-12-15",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-04"
+      "checked_on": "2026-12-15"
      }
     },
     "volume": "25",
@@ -112,35 +107,44 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "In this review, the current state of preclinical research on the mechanism of action, neurotoxicity, and behavioral impact of psychedelics is summarized.",
-    "text": "a review of preclinical research on the mechanism of action, neurotoxicity, and behavioral impact of psychedelics"
+    "text": "a review of research on psychedelics"
    },
    "findings": [
     {
-     "passage": 1,
-     "where": "Abstract",
-     "quote": "Chronic administration of NBOMes elicited rapid development of tolerance, genotoxicity, and activation of microglia.",
-     "text": "Chronic administration of NBOMes elicited rapid development of tolerance, genotoxicity, and activation of microglia.",
+     "passage": 21,
+     "where": "4. NBOMes › 4.4. The Consequences of Repeated Exposure to NBOMes",
+     "quote": "Repeated administration of 25B-NBOMe completely suppressed its effect on cortical glutamatergic and dopaminergic neurotransmission and significantly reduced the effect it induced on extracellular serotonin levels.",
+     "text": "Repeated administration of 25B-NBOMe induced tolerance, suppressing its effects on neurotransmission in mice.",
      "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 21,
      "where": "4. NBOMes › 4.4. The Consequences of Repeated Exposure to NBOMes",
-     "quote": "As stated before, frequent exposure to psychedelic drugs leads to rapid induction of tolerance, originating from the downregulation of the 5-HT2A receptor. This was also reported for 25I-NBOMe in rats and 25B-NBOMe in mice.",
-     "text": "Frequent exposure to psychedelic drugs leads to rapid induction of tolerance, originating from the downregulation of the 5-HT2A receptor, which was reported for 25I-NBOMe in rats and 25B-NBOMe in mice.",
+     "quote": "This effect was more robust than the one elicited by 25I-NBOMe.",
+     "text": "The tolerance induced by 25B-NBOMe was more robust than that of 25I-NBOMe in mice.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 21,
-     "where": "4. NBOMes › 4.4. The Consequences of Repeated Exposure to NBOMes",
-     "quote": "Repeated administration of 25B-NBOMe completely suppressed its effect on cortical glutamatergic and dopaminergic neurotransmission and significantly reduced the effect it induced on extracellular serotonin levels.",
-     "text": "Repeated administration of 25B-NBOMe completely suppressed its effect on cortical glutamatergic and dopaminergic neurotransmission and significantly reduced the effect it induced on extracellular serotonin levels.",
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "Chronic administration of NBOMes elicited rapid development of tolerance, genotoxicity, and activation of microglia.",
+     "text": "Chronic administration of NBOMes leads to rapid development of tolerance.",
      "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 11,
+     "where": "4. NBOMes › 4.1. The Effects of NBOMes on Behavior Observed in Rodents",
+     "quote": "Some studies suggest the potentially addictive properties of the NBOMes.",
+     "text": "The studies on the addictive properties of NBOMes had mixed results.",
+     "id": "L1",
+     "second_hand": "Some studies suggest the potentially addictive properties of the NBOMes."
+    }
+   ],
    "tag": "A"
   },
   {
@@ -169,14 +173,14 @@
       [
        2026,
        12,
-       4
+       15
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-04"
+     "verified_on": "2026-12-15"
     }
    },
    "title": "NBOMes",
@@ -195,29 +199,38 @@
     {
      "passage": 20,
      "where": "Reducing harm / Tolerance",
-     "quote": "Tolerance to some psychedelics, including NBOMes, develops rapidly. Using NBOMes several days in a row makes the drug much less effective or in some cases stop working entirely.",
-     "text": "Tolerance to NBOMes develops rapidly, and using them several days in a row makes the drug much less effective or sometimes causes it to stop working entirely.",
+     "quote": "Tolerance to some psychedelics, including NBOMes, develops rapidly.",
+     "text": "Tolerance to NBOMes develops rapidly.",
      "id": "F4",
      "second_hand": ""
     },
     {
      "passage": 20,
      "where": "Reducing harm / Tolerance",
-     "quote": "Tolerance to one psychedelic can also affect others. For example, using NBOMes will reduce the effects of psilocybin (known as cross-tolerance).",
-     "text": "Using NBOMes can cause cross-tolerance, which reduces the effects of other psychedelics like psilocybin.",
+     "quote": "Using NBOMes several days in a row makes the drug much less effective or in some cases stop working entirely.",
+     "text": "Using NBOMes several days in a row makes the drug much less effective or in some cases stop working entirely.",
      "id": "F5",
      "second_hand": ""
     },
     {
      "passage": 20,
      "where": "Reducing harm / Tolerance",
-     "quote": "Tolerance will return to normal after a few days of not using psychedelics.",
-     "text": "Tolerance to NBOMes returns to normal after a few days of not using psychedelics.",
+     "quote": "Tolerance to one psychedelic can also affect others. For example, using NBOMes will reduce the effects of psilocybin (known as cross-tolerance).",
+     "text": "Tolerance to one psychedelic can affect others, for example, using NBOMes reduces the effects of psilocybin.",
      "id": "F6",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 17,
+     "where": "Reducing harm / Long-term effects",
+     "quote": "There is limited evidence on the long-term effects of NBOMes.",
+     "text": "There is limited evidence on the long-term effects of NBOMes.",
+     "id": "L2",
+     "second_hand": ""
+    }
+   ],
    "tag": "B"
   }
  ],
@@ -240,6 +253,14 @@
    "lane": 19,
    "status": "none",
    "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
+  },
+  {
+   "on": "2026-12-04",
+   "lane": 19,
+   "status": "none",
+   "why": "the answer was not accepted: a further reader (gemini-3.5-flash-lite) did not accept it: Plagiarizes/copies wording directly from the source instead of using own plain words.",
    "short": "",
    "complete": false
   }
@@ -282,7 +303,14 @@
    "kind": "official",
    "at": "https://adf.org.au/drug-facts/nbomes/",
    "kept": 3,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The evidence is based on references 8, 21, and 22, but the passages do not specify what these references are.",
+     "quote": "Tolerance to some psychedelics, including NBOMes, develops rapidly. Using NBOMes several days in a row makes the drug much less effective or in some cases stop working entirely.8, 21, 22",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "N-BOMes",
@@ -295,40 +323,132 @@
  ],
  "plan": {
   "short": [
-   "F4",
-   "F1"
+   "F5",
+   "F3"
   ],
   "direct": "Yes",
   "but": [
-   "F6"
+   "L2"
   ],
   "how": [
    [
-    "F4",
-    "F6"
+    "F5",
+    "F4"
    ],
    [
     "DA",
-    "F1"
+    "F3"
    ]
   ],
   "unanswered": ""
  },
+ "dropped": [
+  {
+   "try": 1,
+   "part": "how1",
+   "text": "Using NBOMes several days in a row makes them less effective or stop working entirely.",
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "adf_nbomes",
+     "where": "Reducing harm / Tolerance",
+     "quote": "Using NBOMes several days in a row makes the drug much less effective or in some cases stop working entirely.",
+     "sha": "2754551ba2516703"
+    },
+    {
+     "label": "F4",
+     "ref": "adf_nbomes",
+     "where": "Reducing harm / Tolerance",
+     "quote": "Tolerance to some psychedelics, including NBOMes, develops rapidly.",
+     "sha": "2754551ba2516703"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 9 words of the short answer (“several days in a row makes them less effective”): each line of How adds something the short answer does not already say"
+  },
+  {
+   "try": 2,
+   "part": "how1",
+   "text": "Using NBOMes several days in a row makes them less effective or stop working entirely.",
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "adf_nbomes",
+     "where": "Reducing harm / Tolerance",
+     "quote": "Using NBOMes several days in a row makes the drug much less effective or in some cases stop working entirely.",
+     "sha": "2754551ba2516703"
+    },
+    {
+     "label": "F4",
+     "ref": "adf_nbomes",
+     "where": "Reducing harm / Tolerance",
+     "quote": "Tolerance to some psychedelics, including NBOMes, develops rapidly.",
+     "sha": "2754551ba2516703"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 9 words of the short answer (“several days in a row makes them less effective”): each line of How adds something the short answer does not already say"
+  },
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "Using NBOMes several days in a row makes them less effective or stop working entirely.",
+   "rests_on": [
+    {
+     "label": "F5",
+     "ref": "adf_nbomes",
+     "where": "Reducing harm / Tolerance",
+     "quote": "Using NBOMes several days in a row makes the drug much less effective or in some cases stop working entirely.",
+     "sha": "2754551ba2516703"
+    },
+    {
+     "label": "F4",
+     "ref": "adf_nbomes",
+     "where": "Reducing harm / Tolerance",
+     "quote": "Tolerance to some psychedelics, including NBOMes, develops rapidly.",
+     "sha": "2754551ba2516703"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it repeats 9 words of the short answer (“several days in a row makes them less effective”): each line of How adds something the short answer does not already say"
+  },
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "Chronic administration of NBOMes leads to rapid development of tolerance.",
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "wojtas_2023",
+     "where": "Abstract",
+     "quote": "In this review, the current state of preclinical research on the mechanism of action, neurotoxicity, and behavioral impact of psychedelics is summarized.",
+     "sha": "335be1e8fdc93526"
+    },
+    {
+     "label": "F3",
+     "ref": "wojtas_2023",
+     "where": "Abstract",
+     "quote": "Chronic administration of NBOMes elicited rapid development of tolerance, genotoxicity, and activation of microglia.",
+     "sha": "335be1e8fdc93526"
+    }
+   ],
+   "by": "the second reader",
+   "said": "the checker gave no clear verdict"
+  }
+ ],
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.8691,
-   "but": 0.9059,
-   "how1": 0.9728,
-   "how2": 0.2927
+   "short": 0.8526,
+   "but": 0.9737,
+   "how2": 0.9864
   },
   "scores_quotes_alone": {
-   "short": 0.5393,
-   "but": 0.8195,
-   "how1": 0.659,
-   "how2": 0.0523
+   "short": 0.7975,
+   "but": 0.9174,
+   "how2": 0.9885
   }
  },
  "tries": [
@@ -338,17 +458,17 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, people build up tolerance to NBOMes quickly. Taking them on consecutive days makes the drug work much less or stop working at all.",
+     "text": "Yes, people build up a tolerance to NBOMes quickly. Using them several days in a row makes them less effective.",
      "rests_on": [
       {
-       "label": "F4",
+       "label": "F5",
        "ref": "adf_nbomes",
        "where": "Reducing harm / Tolerance",
-       "quote": "Tolerance to some psychedelics, including NBOMes, develops rapidly. Using NBOMes several days in a row makes the drug much less effective or in some cases stop working entirely.",
+       "quote": "Using NBOMes several days in a row makes the drug much less effective or in some cases stop working entirely.",
        "sha": "2754551ba2516703"
       },
       {
-       "label": "F1",
+       "label": "F3",
        "ref": "wojtas_2023",
        "where": "Abstract",
        "quote": "Chronic administration of NBOMes elicited rapid development of tolerance, genotoxicity, and activation of microglia.",
@@ -359,14 +479,14 @@
     },
     {
      "part": "but",
-     "text": "Tolerance goes back to normal after a few days of not using psychedelics.",
+     "text": "There is limited evidence on the long-term effects of NBOMes.",
      "rests_on": [
       {
-       "label": "F6",
+       "label": "L2",
        "ref": "adf_nbomes",
-       "where": "Reducing harm / Tolerance",
-       "quote": "Tolerance will return to normal after a few days of not using psychedelics.",
-       "sha": "2754551ba2516703"
+       "where": "Reducing harm / Long-term effects",
+       "quote": "There is limited evidence on the long-term effects of NBOMes.",
+       "sha": "d8ee5cfd3b421504"
       }
      ],
      "ok": false,
@@ -374,40 +494,8 @@
      "said": "Sentence copies the source wording verbatim, violating the editor's rule against copying source sentences."
     },
     {
-     "part": "how1",
-     "text": "Using NBOMes several days in a row makes the drug much less effective or sometimes causes it to stop working entirely.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "adf_nbomes",
-       "where": "Reducing harm / Tolerance",
-       "quote": "Tolerance to some psychedelics, including NBOMes, develops rapidly. Using NBOMes several days in a row makes the drug much less effective or in some cases stop working entirely.",
-       "sha": "2754551ba2516703"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "Sentence largely reproduces the source sentence with only minor wording changes, breaching the editor's prohibition on copying source sentences."
-    },
-    {
      "part": "how2",
-     "text": "Tolerance returns to normal after a few days of not using psychedelics.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "adf_nbomes",
-       "where": "Reducing harm / Tolerance",
-       "quote": "Tolerance will return to normal after a few days of not using psychedelics.",
-       "sha": "2754551ba2516703"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "Sentence is essentially a copy of the source sentence, which is not allowed per the editor's note."
-    },
-    {
-     "part": "how3",
-     "text": "In preclinical research, giving NBOMes repeatedly led to a fast build-up of tolerance, damage to DNA, and activation of immune cells in the brain.",
+     "text": "Chronic administration of NBOMes leads to rapid development of tolerance.",
      "rests_on": [
       {
        "label": "DA",
@@ -417,7 +505,7 @@
        "sha": "335be1e8fdc93526"
       },
       {
-       "label": "F1",
+       "label": "F3",
        "ref": "wojtas_2023",
        "where": "Abstract",
        "quote": "Chronic administration of NBOMes elicited rapid development of tolerance, genotoxicity, and activation of microglia.",
@@ -434,76 +522,44 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, people build up tolerance to NBOMes quickly. Taking them on consecutive days makes the drug work much less or stop working at all.",
+     "text": "Yes, people build up a tolerance to NBOMes quickly. Using them several days in a row makes them less effective.",
      "rests_on": [
       {
-       "label": "F4",
+       "label": "F5",
        "ref": "adf_nbomes",
        "where": "Reducing harm / Tolerance",
-       "quote": "Tolerance to some psychedelics, including NBOMes, develops rapidly. Using NBOMes several days in a row makes the drug much less effective or in some cases stop working entirely.",
+       "quote": "Using NBOMes several days in a row makes the drug much less effective or in some cases stop working entirely.",
        "sha": "2754551ba2516703"
       },
       {
-       "label": "F1",
+       "label": "F3",
        "ref": "wojtas_2023",
        "where": "Abstract",
        "quote": "Chronic administration of NBOMes elicited rapid development of tolerance, genotoxicity, and activation of microglia.",
        "sha": "335be1e8fdc93526"
       }
      ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: Copies the phrase 'makes the drug much less' verbatim from the source."
-    },
-    {
-     "part": "but",
-     "text": "This effect goes away after a few days without using any psychedelics.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "adf_nbomes",
-       "where": "Reducing harm / Tolerance",
-       "quote": "Tolerance will return to normal after a few days of not using psychedelics.",
-       "sha": "2754551ba2516703"
-      }
-     ],
      "ok": true
     },
     {
-     "part": "how1",
-     "text": "Using NBOMes on consecutive days makes the drug much less effective or stop working entirely.",
+     "part": "but",
+     "text": "There is limited evidence on the long-term effects of NBOMes.",
      "rests_on": [
       {
-       "label": "F4",
+       "label": "L2",
        "ref": "adf_nbomes",
-       "where": "Reducing harm / Tolerance",
-       "quote": "Tolerance to some psychedelics, including NBOMes, develops rapidly. Using NBOMes several days in a row makes the drug much less effective or in some cases stop working entirely.",
-       "sha": "2754551ba2516703"
+       "where": "Reducing harm / Long-term effects",
+       "quote": "There is limited evidence on the long-term effects of NBOMes.",
+       "sha": "d8ee5cfd3b421504"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "Sentence copies the source wording almost verbatim, violating the editor's rule against reproducing source sentences."
+     "said": "Sentence copies the source wording verbatim, violating the editor's rule against copying source sentences."
     },
     {
      "part": "how2",
-     "text": "Tolerance returns to normal after a few days of not using psychedelics.",
-     "rests_on": [
-      {
-       "label": "F6",
-       "ref": "adf_nbomes",
-       "where": "Reducing harm / Tolerance",
-       "quote": "Tolerance will return to normal after a few days of not using psychedelics.",
-       "sha": "2754551ba2516703"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "Sentence copies the source wording almost verbatim, violating the editor's rule against reproducing source sentences."
-    },
-    {
-     "part": "how3",
-     "text": "In preclinical research, repeated NBOME use caused rapid tolerance, DNA damage, and immune cell activation.",
+     "text": "Chronic administration of NBOMes leads to rapid development of tolerance.",
      "rests_on": [
       {
        "label": "DA",
@@ -513,16 +569,14 @@
        "sha": "335be1e8fdc93526"
       },
       {
-       "label": "F1",
+       "label": "F3",
        "ref": "wojtas_2023",
        "where": "Abstract",
        "quote": "Chronic administration of NBOMes elicited rapid development of tolerance, genotoxicity, and activation of microglia.",
        "sha": "335be1e8fdc93526"
       }
      ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "The passage mentions \"genotoxicity\" and \"activation of microglia\"; it does not explicitly state \"DNA damage\" or \"immune cell activation\", so the sentence adds information not directly present in the passages."
+     "ok": true
     }
    ]
   },
@@ -532,17 +586,17 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, people build up tolerance to NBOMes quickly. Using them on consecutive days makes the drug work much less or stop working at all.",
+     "text": "Yes, people build up a tolerance to NBOMes quickly. Using them several days in a row makes them less effective.",
      "rests_on": [
       {
-       "label": "F4",
+       "label": "F5",
        "ref": "adf_nbomes",
        "where": "Reducing harm / Tolerance",
-       "quote": "Tolerance to some psychedelics, including NBOMes, develops rapidly. Using NBOMes several days in a row makes the drug much less effective or in some cases stop working entirely.",
+       "quote": "Using NBOMes several days in a row makes the drug much less effective or in some cases stop working entirely.",
        "sha": "2754551ba2516703"
       },
       {
-       "label": "F1",
+       "label": "F3",
        "ref": "wojtas_2023",
        "where": "Abstract",
        "quote": "Chronic administration of NBOMes elicited rapid development of tolerance, genotoxicity, and activation of microglia.",
@@ -550,51 +604,28 @@
       }
      ],
      "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: Plagiarizes/copies wording directly from the source instead of using own plain words."
+     "by": "the second reader",
+     "said": "the checker gave no clear verdict"
     },
     {
      "part": "but",
-     "text": "Tolerance goes back to normal after a few days of not using psychedelics.",
+     "text": "There is limited evidence on the long-term effects of NBOMes.",
      "rests_on": [
       {
-       "label": "F6",
+       "label": "L2",
        "ref": "adf_nbomes",
-       "where": "Reducing harm / Tolerance",
-       "quote": "Tolerance will return to normal after a few days of not using psychedelics.",
-       "sha": "2754551ba2516703"
-      }
-     ],
-     "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: Plagiarizes/copies wording directly from the source instead of using own plain words."
-    },
-    {
-     "part": "how1",
-     "text": "Using NBOMes several days in a row makes the drug much less effective or sometimes causes it to stop working entirely.",
-     "rests_on": [
-      {
-       "label": "F4",
-       "ref": "adf_nbomes",
-       "where": "Reducing harm / Tolerance",
-       "quote": "Tolerance to some psychedelics, including NBOMes, develops rapidly. Using NBOMes several days in a row makes the drug much less effective or in some cases stop working entirely.",
-       "sha": "2754551ba2516703"
-      },
-      {
-       "label": "F6",
-       "ref": "adf_nbomes",
-       "where": "Reducing harm / Tolerance",
-       "quote": "Tolerance will return to normal after a few days of not using psychedelics.",
-       "sha": "2754551ba2516703"
+       "where": "Reducing harm / Long-term effects",
+       "quote": "There is limited evidence on the long-term effects of NBOMes.",
+       "sha": "d8ee5cfd3b421504"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "sentence copies the source wording verbatim, which the editor's rule forbids"
+     "said": "the checker gave no clear verdict"
     },
     {
      "part": "how2",
-     "text": "In preclinical research, chronic use of NBOMes led to rapid tolerance, DNA damage, and activation of immune cells in the brain.",
+     "text": "Chronic administration of NBOMes leads to rapid development of tolerance.",
      "rests_on": [
       {
        "label": "DA",
@@ -604,7 +635,7 @@
        "sha": "335be1e8fdc93526"
       },
       {
-       "label": "F1",
+       "label": "F3",
        "ref": "wojtas_2023",
        "where": "Abstract",
        "quote": "Chronic administration of NBOMes elicited rapid development of tolerance, genotoxicity, and activation of microglia.",
@@ -612,78 +643,10 @@
       }
      ],
      "ok": false,
-     "by": "a further reader",
-     "said": "a further reader (gemini-3.5-flash-lite) did not accept it: Plagiarizes/copies wording directly from the source instead of using own plain words."
+     "by": "the second reader",
+     "said": "the checker gave no clear verdict"
     }
    ]
-  }
- ],
- "panel": {
-  "gemini:gemini-3.5-flash-lite": {
-   "short": [
-    false,
-    "Plagiarizes/copies wording directly from the source instead of using own plain words."
-   ],
-   "but": [
-    false,
-    "Plagiarizes/copies wording directly from the source instead of using own plain words."
-   ],
-   "how1": [
-    false,
-    "Plagiarizes/copies wording directly from the source instead of using own plain words."
-   ],
-   "how2": [
-    false,
-    "Plagiarizes/copies wording directly from the source instead of using own plain words."
-   ]
-  }
- },
- "dropped": [
-  {
-   "try": 3,
-   "part": "how1",
-   "text": "Using NBOMes several days in a row makes the drug much less effective or sometimes causes it to stop working entirely.",
-   "rests_on": [
-    {
-     "label": "F4",
-     "ref": "adf_nbomes",
-     "where": "Reducing harm / Tolerance",
-     "quote": "Tolerance to some psychedelics, including NBOMes, develops rapidly. Using NBOMes several days in a row makes the drug much less effective or in some cases stop working entirely.",
-     "sha": "2754551ba2516703"
-    },
-    {
-     "label": "F6",
-     "ref": "adf_nbomes",
-     "where": "Reducing harm / Tolerance",
-     "quote": "Tolerance will return to normal after a few days of not using psychedelics.",
-     "sha": "2754551ba2516703"
-    }
-   ],
-   "by": "the second reader",
-   "said": "sentence copies the source wording verbatim, which the editor's rule forbids"
-  },
-  {
-   "try": 3,
-   "part": "how2",
-   "text": "In preclinical research, chronic use of NBOMes led to rapid tolerance, DNA damage, and activation of immune cells in the brain.",
-   "rests_on": [
-    {
-     "label": "DA",
-     "ref": "wojtas_2023",
-     "where": "Abstract",
-     "quote": "In this review, the current state of preclinical research on the mechanism of action, neurotoxicity, and behavioral impact of psychedelics is summarized.",
-     "sha": "335be1e8fdc93526"
-    },
-    {
-     "label": "F1",
-     "ref": "wojtas_2023",
-     "where": "Abstract",
-     "quote": "Chronic administration of NBOMes elicited rapid development of tolerance, genotoxicity, and activation of microglia.",
-     "sha": "335be1e8fdc93526"
-    }
-   ],
-   "by": "a further reader",
-   "said": "a further reader (gemini-3.5-flash-lite) did not accept it: Plagiarizes/copies wording directly from the source instead of using own plain words."
   }
  ],
  "place": {
