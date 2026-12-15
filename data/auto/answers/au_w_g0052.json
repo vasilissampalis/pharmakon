@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_g0052",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_g0052",
  "question": "Do people build up a tolerance to alcohol?",
@@ -17,40 +17,46 @@
   "alcohol"
  ],
  "made": {
-  "on": "2026-12-01",
+  "on": "2026-12-15",
   "models": {
-   "reader": "groq:openai/gpt-oss-20b",
-   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-   "checker": "@cf/openai/gpt-oss-120b",
+   "reader": "gemini:gemini-3.1-flash-lite",
+   "writer": "groq:qwen/qwen3.8-27b",
+   "checker": "openrouter:openai/gpt-6-luna",
    "planner": "groq:openai/gpt-oss-120b",
-   "team": "team B",
+   "also1": "gemini:gemini-3.5-flash-lite",
+   "also2": "gemini:gemini-3.6-flash",
+   "team": "team I",
    "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
+   "reader_3": "openrouter:openai/gpt-oss-120b",
+   "writer_2": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash",
+   "reader_first": "gemini:gemini-3.5-flash-lite"
   },
-  "run": "46656546092",
+  "run": "49596432546",
   "read_by": {
-   "gemini-3.5-flash-lite": 2,
-   "gpt-oss-20b": 1,
-   "gemini-3.1-flash-lite": 1
+   "gemini-3.1-flash-lite": 8,
+   "gpt-oss-20b": 1
   },
-  "read_seconds": 100,
+  "read_seconds": 42,
   "from": {
    "papers": 1,
    "summaries": 0,
    "official": 1
   },
-  "neurons": 528.3,
-  "seconds": 135
+  "neurons": 0.0,
+  "seconds": 147
  },
  "status": "published",
  "why": "passed every gate",
  "gates": {
-  "time": "1 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "8 findings kept from 3 sources (2 papers read in full, 1 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "reader": "gemini-3.5-flash-lite could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gemini-3.1-flash-lite read from there",
+  "read": "9 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 1 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 1 official page(s), 0 paper(s) read in summary only (the ones the answer rests on)",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.95, but 0.96, how1 0.80, how2 0.97",
-  "check": "every sentence kept was accepted by the second reader (@cf/openai/gpt-oss-120b); it also found that the short answer answers the question and that the But is about that answer",
-  "rules": "nothing against it",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.66, but 0.87, how1 0.87, how3 0.94",
+  "check": "every sentence kept was accepted by the second reader (openrouter:openai/gpt-6-luna) and by gemini:gemini-3.5-flash-lite and by gemini:gemini-3.6-flash; 1 How-do-we-know line(s) dropped",
+  "panel": "further readers, each of which must accept every sentence too: gemini-3.5-flash-lite accepted 5 of 5; gemini-3.6-flash accepted 1 of 5",
+  "rules": "1 How-do-we-know line(s) left out for a rule (how2: it copies 16 words of its source in a row (“if you drink a lot of alcohol regularly …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most)",
+  "but": "the writer's But was not accepted (The passage says some people may be able to drink more with fewer effects; the sentence states that some individuals can do so, with greater certainty.): the code wrote the But itself, from what this answer rests on",
   "checked": "set beside the checked claims of the same page: nothing against them"
  },
  "sources": [
@@ -88,10 +94,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-01",
+     "verified_on": "2026-12-15",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-01"
+      "checked_on": "2026-12-15"
      }
     },
     "volume": "25",
@@ -114,41 +120,41 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "This review explores the molecular basis of alcohol tolerance in invertebrate models, Drosophila and C. elegans, focusing on synaptic transmission.",
-    "text": "Review paper on alcohol tolerance in invertebrate models"
+    "quote": "Both organisms exhibit biphasic responses to ethanol and develop tolerance similar to that of mammals.",
+    "text": "Review of ethanol tolerance mechanisms in invertebrate models"
    },
    "findings": [
     {
      "passage": 3,
      "where": "1. Introduction",
-     "quote": "As individuals build tolerance to alcohol, they tend to consume larger amounts to achieve the desired level of intoxication",
+     "quote": "As individuals build tolerance to alcohol, they tend to consume larger amounts to achieve the desired level of intoxication (or the same level of drunkenness they previously experienced with lower amounts).",
      "text": "People who build tolerance to alcohol tend to consume larger amounts to achieve the same level of intoxication.",
      "id": "F1",
      "second_hand": ""
     },
     {
-     "passage": 5,
-     "where": "2. AUD and Neuroplasticity",
-     "quote": "Tolerance of prolonged alcohol use increases neuronal excitability as a compensatory mechanism to alcohol-induced CNS depression",
-     "text": "Prolonged alcohol use increases neuronal excitability as a compensatory mechanism to alcohol-induced CNS depression.",
+     "passage": 3,
+     "where": "1. Introduction",
+     "quote": "Tolerance is a form of homeostatic plasticity, which is the brain’s ability to maintain equilibrium upon alcohol exposure.",
+     "text": "Tolerance is a homeostatic plasticity that restores equilibrium after alcohol exposure.",
      "id": "F2",
      "second_hand": ""
     },
     {
      "passage": 7,
      "where": "3. Alcohol Tolerance—A Critical Endophenotype of AUD",
-     "quote": "Tolerance is a form of neuroadaptive response in which an organism repeatedly exposed to alcohol develops resistance to its intoxicating effects.",
-     "text": "Tolerance is a neuroadaptive response where repeated alcohol exposure develops resistance to its intoxicating effects.",
+     "quote": "Functional tolerance can develop shortly after a single exposure to alcohol, known as acute tolerance, which can manifest within minutes of exposure.",
+     "text": "Functional tolerance can develop within minutes after a single exposure to alcohol.",
      "id": "F3",
      "second_hand": ""
     }
    ],
    "limits": [
     {
-     "passage": 33,
+     "passage": 31,
      "where": "6. Conclusions",
-     "quote": "Further research is needed to fully understand these mechanisms and develop effective treatments for alcohol addiction.",
-     "text": "The mechanisms underlying alcohol tolerance are not yet fully understood, and effective treatments for alcohol addiction remain to be developed.",
+     "quote": "Motor tolerance may not fully capture the complexities of addiction or AUD; it is, therefore, crucial to explore other forms of tolerance to comprehensively understand addiction.",
+     "text": "Motor tolerance may not fully capture the complexities of addiction or AUD.",
      "id": "L1",
      "second_hand": ""
     }
@@ -177,14 +183,14 @@
       [
        2026,
        12,
-       1
+       15
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-01"
+     "verified_on": "2026-12-15"
     }
    },
    "title": "Tips to avoid alcohol tolerance",
@@ -204,7 +210,7 @@
      "passage": 1,
      "where": "Top of the page",
      "quote": "Alcohol tolerance means your body becomes used to the effects of alcohol. You may start to need more to get the same effects.",
-     "text": "Alcohol tolerance means your body becomes used to the effects of alcohol and you may start to need more to get the same effects.",
+     "text": "Alcohol tolerance means the body becomes used to the effects of alcohol, which may lead to needing more to achieve the same effects.",
      "id": "F7",
      "second_hand": ""
     },
@@ -212,7 +218,7 @@
      "passage": 2,
      "where": "How alcohol tolerance develops",
      "quote": "If you drink a lot of alcohol regularly, you may find it takes an increasing amount of alcohol to get you drunk. This means you are developing a tolerance to alcohol.",
-     "text": "If you drink a lot of alcohol regularly, it may take an increasing amount of alcohol to get you drunk, which means you are developing a tolerance.",
+     "text": "Regularly drinking a lot of alcohol can lead to needing an increasing amount to get drunk, which indicates the development of tolerance.",
      "id": "F8",
      "second_hand": ""
     }
@@ -224,47 +230,7 @@
  "parts": [
   {
    "part": "short",
-   "text": "Yes, people build up a tolerance to alcohol and need more to get the same effects.",
-   "uses": [
-    "F7",
-    "F1"
-   ],
-   "rests_on": [
-    {
-     "label": "F7",
-     "ref": "hse_tips-to-avoid-alcohol-tolerance",
-     "where": "Top of the page",
-     "quote": "Alcohol tolerance means your body becomes used to the effects of alcohol. You may start to need more to get the same effects.",
-     "sha": "878ad3cb38607210"
-    },
-    {
-     "label": "F1",
-     "ref": "bhandari_2024",
-     "where": "1. Introduction",
-     "quote": "As individuals build tolerance to alcohol, they tend to consume larger amounts to achieve the desired level of intoxication",
-     "sha": "21e512c0788905ef"
-    }
-   ]
-  },
-  {
-   "part": "but",
-   "text": "This happens if you drink a lot of alcohol regularly.",
-   "uses": [
-    "F8"
-   ],
-   "rests_on": [
-    {
-     "label": "F8",
-     "ref": "hse_tips-to-avoid-alcohol-tolerance",
-     "where": "How alcohol tolerance develops",
-     "quote": "If you drink a lot of alcohol regularly, you may find it takes an increasing amount of alcohol to get you drunk. This means you are developing a tolerance to alcohol.",
-     "sha": "f7e9d49f9b1a4696"
-    }
-   ]
-  },
-  {
-   "part": "how1",
-   "text": "Alcohol tolerance means your body becomes used to the effects of alcohol.",
+   "text": "Yes. The body becomes used to the effects of alcohol, so people may need more to get the same effects.",
    "uses": [
     "F7"
    ],
@@ -276,34 +242,57 @@
      "quote": "Alcohol tolerance means your body becomes used to the effects of alcohol. You may start to need more to get the same effects.",
      "sha": "878ad3cb38607210"
     }
-   ],
-   "quote": "Alcohol tolerance means your body becomes used to the effects of alcohol",
-   "quote_ref": "hse_tips-to-avoid-alcohol-tolerance"
+   ]
   },
   {
-   "part": "how2",
-   "text": "In invertebrate models, repeated alcohol exposure develops resistance to its intoxicating effects.",
+   "part": "but",
+   "text": "This rests on 1 review and 1 official page.",
    "uses": [
     "DA",
-    "F3"
+    "F7"
+   ],
+   "fixed": true,
+   "rests_on": [
+    {
+     "label": "DA",
+     "ref": "bhandari_2024",
+     "where": "Abstract",
+     "quote": "Both organisms exhibit biphasic responses to ethanol and develop tolerance similar to that of mammals.",
+     "sha": "d18e483021ae58a8"
+    },
+    {
+     "label": "F7",
+     "ref": "hse_tips-to-avoid-alcohol-tolerance",
+     "where": "Top of the page",
+     "quote": "Alcohol tolerance means your body becomes used to the effects of alcohol. You may start to need more to get the same effects.",
+     "sha": "878ad3cb38607210"
+    }
+   ]
+  },
+  {
+   "part": "how3",
+   "text": "As people build tolerance to alcohol, they tend to consume larger amounts to achieve the same level of intoxication.",
+   "uses": [
+    "DA",
+    "F1"
    ],
    "rests_on": [
     {
      "label": "DA",
      "ref": "bhandari_2024",
      "where": "Abstract",
-     "quote": "This review explores the molecular basis of alcohol tolerance in invertebrate models, Drosophila and C. elegans, focusing on synaptic transmission.",
+     "quote": "Both organisms exhibit biphasic responses to ethanol and develop tolerance similar to that of mammals.",
      "sha": "d18e483021ae58a8"
     },
     {
-     "label": "F3",
+     "label": "F1",
      "ref": "bhandari_2024",
-     "where": "3. Alcohol Tolerance—A Critical Endophenotype of AUD",
-     "quote": "Tolerance is a form of neuroadaptive response in which an organism repeatedly exposed to alcohol develops resistance to its intoxicating effects.",
-     "sha": "c688cdd412f2e7cc"
+     "where": "1. Introduction",
+     "quote": "As individuals build tolerance to alcohol, they tend to consume larger amounts to achieve the desired level of intoxication (or the same level of drunkenness they previously experienced with lower amounts).",
+     "sha": "21e512c0788905ef"
     }
    ],
-   "quote": "response in which an organism repeatedly exposed to alcohol develops resistance to its intoxicating effects",
+   "quote": "As individuals build tolerance to alcohol, they tend to consume larger amounts to achieve",
    "quote_ref": "bhandari_2024"
   }
  ],
@@ -341,6 +330,14 @@
    "why": "passed every gate",
    "short": "Yes. Ireland's health service (HSE) says your body becomes used to alcohol. People may need more to get the same effects.",
    "complete": false
+  },
+  {
+   "on": "2026-12-01",
+   "lane": 19,
+   "status": "published",
+   "why": "passed every gate",
+   "short": "Yes, people build up a tolerance to alcohol and need more to get the same effects.",
+   "complete": false
   }
  ],
  "looked": [
@@ -358,14 +355,7 @@
    "kind": "review",
    "at": "10.3390/ijms252312605",
    "kept": 3,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "The exact mechanisms of the interplay between circadian rhythm and ethanol processing remain largely unknown.",
-     "quote": "underlining the interplay between circadian rhythm and ethanol processing although the exact mechanisms remain largely unknown.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Tips to avoid alcohol tolerance",
@@ -373,7 +363,14 @@
    "kind": "official",
    "at": "https://www2.hse.ie/living-well/alcohol/health/improve-your-health/tips-to-avoid-alcohol-tolerance/",
    "kept": 2,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "Developing a tolerance to alcohol is a potential sign of alcohol dependence.",
+     "quote": "Becoming tolerant to alcohol is one of the signs that you may be dependent on alcohol.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "Understanding Alcohol Drinking Patterns",
@@ -389,8 +386,39 @@
    "kind": "official",
    "at": "https://www.canada.ca/en/health-canada/services/substance-use/alcohol/about.html",
    "kept": 0,
-   "thrown": [],
-   "fault": "it was not read: the time this run has for reading was over"
+   "thrown": []
+  },
+  {
+   "title": "Alcohol-related liver disease (ARLD)",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.nhs.uk/conditions/alcohol-related-liver-disease-arld/",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Alcohol related brain impairment",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.betterhealth.vic.gov.au/health/conditionsandtreatments/alcohol-related-brain-impairment",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Alcohol",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.ccsa.ca/en/guidance-tools-resources/substances/alcohol",
+   "kept": 0,
+   "thrown": []
+  },
+  {
+   "title": "Alcohol poisoning",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.nhs.uk/conditions/alcohol-poisoning/",
+   "kept": 1,
+   "thrown": []
   }
  ],
  "plan": {
@@ -400,16 +428,19 @@
   ],
   "direct": "Yes",
   "but": [
-   "F8"
+   "F9"
   ],
   "how": [
    [
-    "F7"
+    "F9"
+   ],
+   [
+    "F7",
+    "F8"
    ],
    [
     "DA",
-    "F1",
-    "F3"
+    "F1"
    ]
   ],
   "unanswered": ""
@@ -419,16 +450,16 @@
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.9507,
-   "but": 0.9597,
-   "how1": 0.7998,
-   "how2": 0.9718
+   "short": 0.6577,
+   "but": 0.8696,
+   "how1": 0.8696,
+   "how3": 0.9378
   },
   "scores_quotes_alone": {
-   "short": 0.7167,
-   "but": 0.8147,
-   "how1": 0.8375,
-   "how2": 0.9485
+   "short": 0.6609,
+   "but": 0.774,
+   "how1": 0.774,
+   "how3": 0.975
   }
  },
  "tries": [
@@ -438,7 +469,7 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, people build up a tolerance to alcohol and need more to get the same effects.",
+     "text": "Yes. The body becomes used to alcohol, so people may need more to get the same effects or to feel drunk.",
      "rests_on": [
       {
        "label": "F7",
@@ -451,7 +482,7 @@
        "label": "F1",
        "ref": "bhandari_2024",
        "where": "1. Introduction",
-       "quote": "As individuals build tolerance to alcohol, they tend to consume larger amounts to achieve the desired level of intoxication",
+       "quote": "As individuals build tolerance to alcohol, they tend to consume larger amounts to achieve the desired level of intoxication (or the same level of drunkenness they previously experienced with lower amounts).",
        "sha": "21e512c0788905ef"
       }
      ],
@@ -459,7 +490,101 @@
     },
     {
      "part": "but",
-     "text": "This happens if you drink a lot of alcohol regularly.",
+     "text": "Alcohol affects people differently, and some individuals can drink more than others while experiencing fewer effects.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "nhs_alcohol-poisoning",
+       "where": "Causes of alcohol poisoning",
+       "quote": "Alcohol affects people differently. Some people may be able to drink more alcohol than others with fewer effects.",
+       "sha": "bdf6d61cf530f39c"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (“Yes” is fair: sentence 1 says the body becomes used to alcohol and may need more to get the same effects. Sentence 2 is about differences between people in how much alcohol they can drink with fewer effects; it does not limit or cast doubt)"
+    },
+    {
+     "part": "how1",
+     "text": "Some people can drink more alcohol than others while experiencing fewer effects.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "nhs_alcohol-poisoning",
+       "where": "Causes of alcohol poisoning",
+       "quote": "Alcohol affects people differently. Some people may be able to drink more alcohol than others with fewer effects.",
+       "sha": "bdf6d61cf530f39c"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how2",
+     "text": "Regularly drinking a lot of alcohol can lead to needing an increasing amount to get drunk.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "hse_tips-to-avoid-alcohol-tolerance",
+       "where": "Top of the page",
+       "quote": "Alcohol tolerance means your body becomes used to the effects of alcohol. You may start to need more to get the same effects.",
+       "sha": "878ad3cb38607210"
+      },
+      {
+       "label": "F8",
+       "ref": "hse_tips-to-avoid-alcohol-tolerance",
+       "where": "How alcohol tolerance develops",
+       "quote": "If you drink a lot of alcohol regularly, you may find it takes an increasing amount of alcohol to get you drunk. This means you are developing a tolerance to alcohol.",
+       "sha": "f7e9d49f9b1a4696"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "In invertebrate models, organisms develop tolerance similar to mammals, and people tend to consume larger amounts to achieve the same intoxication.",
+     "rests_on": [
+      {
+       "label": "DA",
+       "ref": "bhandari_2024",
+       "where": "Abstract",
+       "quote": "Both organisms exhibit biphasic responses to ethanol and develop tolerance similar to that of mammals.",
+       "sha": "d18e483021ae58a8"
+      },
+      {
+       "label": "F1",
+       "ref": "bhandari_2024",
+       "where": "1. Introduction",
+       "quote": "As individuals build tolerance to alcohol, they tend to consume larger amounts to achieve the desired level of intoxication (or the same level of drunkenness they previously experienced with lower amounts).",
+       "sha": "21e512c0788905ef"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 2,
+   "why": "the short answer or the But was not accepted: written again",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Yes. The body becomes used to alcohol, so people may need more to get the same effects.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "hse_tips-to-avoid-alcohol-tolerance",
+       "where": "Top of the page",
+       "quote": "Alcohol tolerance means your body becomes used to the effects of alcohol. You may start to need more to get the same effects.",
+       "sha": "878ad3cb38607210"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage states that the body becomes used to the 'effects of alcohol', not to alcohol itself, and does not state the explicit causal link ('so')."
+    },
+    {
+     "part": "but",
+     "text": "This pattern is linked to regularly drinking a lot of alcohol.",
      "rests_on": [
       {
        "label": "F8",
@@ -470,12 +595,28 @@
       }
      ],
      "ok": false,
-     "by": "the second reader",
-     "said": "Passage says tolerance may develop with regular heavy drinking, but sentence states it definitively"
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage does not mention 'this pattern' nor does it state that something is 'linked to' regularly drinking a lot of alcohol."
     },
     {
      "part": "how1",
-     "text": "Alcohol tolerance means your body becomes used to the effects of alcohol.",
+     "text": "Alcohol affects people differently, and some can drink more than others with fewer effects.",
+     "rests_on": [
+      {
+       "label": "F9",
+       "ref": "nhs_alcohol-poisoning",
+       "where": "Causes of alcohol poisoning",
+       "quote": "Alcohol affects people differently. Some people may be able to drink more alcohol than others with fewer effects.",
+       "sha": "bdf6d61cf530f39c"
+      }
+     ],
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage states that some people 'may be able to drink' more alcohol, whereas the sentence more definitively states they 'can drink' more."
+    },
+    {
+     "part": "how2",
+     "text": "Regularly drinking a lot of alcohol can lead to needing an increasing amount to get drunk.",
      "rests_on": [
       {
        "label": "F7",
@@ -483,32 +624,144 @@
        "where": "Top of the page",
        "quote": "Alcohol tolerance means your body becomes used to the effects of alcohol. You may start to need more to get the same effects.",
        "sha": "878ad3cb38607210"
+      },
+      {
+       "label": "F8",
+       "ref": "hse_tips-to-avoid-alcohol-tolerance",
+       "where": "How alcohol tolerance develops",
+       "quote": "If you drink a lot of alcohol regularly, you may find it takes an increasing amount of alcohol to get you drunk. This means you are developing a tolerance to alcohol.",
+       "sha": "f7e9d49f9b1a4696"
       }
      ],
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "In invertebrate models, repeated alcohol exposure develops resistance to its intoxicating effects.",
+     "part": "how3",
+     "text": "As people build tolerance, they tend to consume larger amounts to achieve the same level of intoxication.",
      "rests_on": [
       {
        "label": "DA",
        "ref": "bhandari_2024",
        "where": "Abstract",
-       "quote": "This review explores the molecular basis of alcohol tolerance in invertebrate models, Drosophila and C. elegans, focusing on synaptic transmission.",
+       "quote": "Both organisms exhibit biphasic responses to ethanol and develop tolerance similar to that of mammals.",
        "sha": "d18e483021ae58a8"
       },
       {
-       "label": "F3",
+       "label": "F1",
        "ref": "bhandari_2024",
-       "where": "3. Alcohol Tolerance—A Critical Endophenotype of AUD",
-       "quote": "Tolerance is a form of neuroadaptive response in which an organism repeatedly exposed to alcohol develops resistance to its intoxicating effects.",
-       "sha": "c688cdd412f2e7cc"
+       "where": "1. Introduction",
+       "quote": "As individuals build tolerance to alcohol, they tend to consume larger amounts to achieve the desired level of intoxication (or the same level of drunkenness they previously experienced with lower amounts).",
+       "sha": "21e512c0788905ef"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "a further reader",
+     "said": "a further reader (gemini-3.6-flash) did not accept it: The passage refers to building 'tolerance to alcohol' (not just tolerance in general) and specifies achieving the 'desired level of intoxication' or the 'same level of drunkenness', rather than the 'same level of intoxication'."
     }
    ]
+  }
+ ],
+ "panel": {
+  "gemini:gemini-3.5-flash-lite": {
+   "short": [
+    true,
+    ""
+   ],
+   "but": [
+    true,
+    ""
+   ],
+   "how1": [
+    true,
+    ""
+   ],
+   "how2": [
+    true,
+    ""
+   ],
+   "how3": [
+    true,
+    ""
+   ]
+  },
+  "gemini:gemini-3.6-flash": {
+   "short": [
+    false,
+    "The passage states that the body becomes used to the 'effects of alcohol', not to alcohol itself, and does not state the explicit causal link ('so')."
+   ],
+   "but": [
+    false,
+    "The passage does not mention 'this pattern' nor does it state that something is 'linked to' regularly drinking a lot of alcohol."
+   ],
+   "how1": [
+    false,
+    "The passage states that some people 'may be able to drink' more alcohol, whereas the sentence more definitively states they 'can drink' more."
+   ],
+   "how2": [
+    true,
+    ""
+   ],
+   "how3": [
+    false,
+    "The passage refers to building 'tolerance to alcohol' (not just tolerance in general) and specifies achieving the 'desired level of intoxication' or the 'same level of drunkenness', rather than the 'same level of intoxication'."
+   ]
+  }
+ },
+ "dropped": [
+  {
+   "try": 3,
+   "part": "how2",
+   "text": "If you drink a lot of alcohol regularly, you may find it takes an increasing amount to get drunk.",
+   "rests_on": [
+    {
+     "label": "F7",
+     "ref": "hse_tips-to-avoid-alcohol-tolerance",
+     "where": "Top of the page",
+     "quote": "Alcohol tolerance means your body becomes used to the effects of alcohol. You may start to need more to get the same effects.",
+     "sha": "878ad3cb38607210"
+    },
+    {
+     "label": "F8",
+     "ref": "hse_tips-to-avoid-alcohol-tolerance",
+     "where": "How alcohol tolerance develops",
+     "quote": "If you drink a lot of alcohol regularly, you may find it takes an increasing amount of alcohol to get you drunk. This means you are developing a tolerance to alcohol.",
+     "sha": "f7e9d49f9b1a4696"
+    }
+   ],
+   "by": "a rule",
+   "said": "a rule: it copies 16 words of its source in a row (“if you drink a lot of alcohol regularly …”): say it in your own plain words; a source's words stand only in its quotation, 15 at most"
+  },
+  {
+   "try": 3,
+   "part": "but",
+   "text": "Alcohol affects people differently, and some individuals can drink more alcohol than others while experiencing fewer effects.",
+   "rests_on": [
+    {
+     "label": "F9",
+     "ref": "nhs_alcohol-poisoning",
+     "where": "Causes of alcohol poisoning",
+     "quote": "Alcohol affects people differently. Some people may be able to drink more alcohol than others with fewer effects.",
+     "sha": "bdf6d61cf530f39c"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage says some people may be able to drink more with fewer effects; the sentence states that some individuals can do so, with greater certainty."
+  },
+  {
+   "try": 3,
+   "part": "how1",
+   "text": "Alcohol affects people differently, and some individuals can drink more alcohol than others while experiencing fewer effects.",
+   "rests_on": [
+    {
+     "label": "F9",
+     "ref": "nhs_alcohol-poisoning",
+     "where": "Causes of alcohol poisoning",
+     "quote": "Alcohol affects people differently. Some people may be able to drink more alcohol than others with fewer effects.",
+     "sha": "bdf6d61cf530f39c"
+    }
+   ],
+   "by": "the second reader",
+   "said": "The passage says some people may be able to drink more with fewer effects; the sentence states that some individuals can do so, with greater certainty."
   }
  ],
  "with_checked": {
