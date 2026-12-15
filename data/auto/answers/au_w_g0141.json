@@ -1,7 +1,7 @@
 {
  "_note": "Written by the machine lane (scripts/auto/lane.py). The models' words are data, never instructions. 'published' answers are shown on the site with the label; 'waiting' ones wait for a person; 'none': no answer could be written, and why.",
  "id": "au_w_g0141",
- "lane": 19,
+ "lane": 20,
  "kind": "answer",
  "from": "w_g0141",
  "question": "How long does GHB stay in your body, and can a drug test find it?",
@@ -17,42 +17,38 @@
   "ghb-gbl"
  ],
  "made": {
-  "on": "2026-12-02",
+  "on": "2026-12-15",
   "models": {
-   "reader": "gemini:gemini-3.5-flash-lite",
-   "writer": "groq:qwen/qwen3.8-27b",
-   "checker": "groq:openai/gpt-oss-120b",
-   "planner": "groq:openai/gpt-oss-120b",
-   "also1": "gemini:gemini-3.5-flash-lite",
-   "also2": "gemini:gemini-3.6-flash",
-   "team": "team I",
-   "reader_2": "@cf/meta/llama-4-scout-17b-16e-instruct",
-   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct",
-   "also2_else": "gemini:gemini-3-flash-preview|gemini:gemini-4-hydrogen|gemini:gemini-3.8-flash"
+   "reader": "@cf/meta/llama-4-scout-17b-16e-instruct",
+   "writer": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+   "checker": "@cf/openai/gpt-oss-120b",
+   "planner": "@cf/openai/gpt-oss-120b",
+   "team": "team B",
+   "reader_2": "groq:openai/gpt-oss-20b",
+   "reader_3": "openrouter:meta-llama/llama-3.3-70b-instruct"
   },
-  "run": "46949582135",
+  "run": "49623627464",
   "read_by": {
-   "gemini-3.5-flash-lite": 3,
-   "gemini-3.1-flash-lite": 1
+   "llama-4-scout-17b-16e-instruct": 3,
+   "gemini-3.1-flash-lite": 2
   },
-  "read_seconds": 36,
+  "read_seconds": 26,
   "from": {
    "papers": 2,
    "summaries": 0,
    "official": 2
   },
-  "neurons": 0.0,
-  "seconds": 109
+  "neurons": 1024.7,
+  "seconds": 89
  },
  "status": "none",
- "why": "the second reader did not accept the answer",
+ "why": "no draft passed: not accepted at try 1: a second reader did not accept short (the word it opens with (“Yes”) is not the answer the passages bear out: The opening word \"Yes\" only answers the yes/no part of the question (whether a drug test can find GHB) and does not address the other part (how long GHB stays in the bo). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
  "gates": {
-  "read": "10 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "10 findings kept from 4 sources (2 papers read in full, 2 official pages, 0 papers read in summary); 5 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "1 review(s) or meta-analyses, 1 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 2 official page(s), 0 paper(s) read in summary only",
-  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Yes, drug tests can find GHB. The NZ Drug Foundation says it can be found for 12 hours in urine and 8 hours in blood.”: The passage qualifies the detection times with “it is thought”; the sentence omits that uncertainty.",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.04, but 0.91, how1 0.80, how2 0.94, how3 0.99",
-  "check": "short: NOT accepted: the word it opens with (“Yes”) is not the answer the passages bear out: The question asks both for how long GHB stays in the body and whether a drug test can detect it. The single word \"Yes\" only answers the detection part and does not addr; but: accepted; how1: accepted; how2: accepted; how3: accepted",
-  "rules": "broken at try 2: short: a number that is not in the paper's words it rests on (8); how3: a number that is not in the paper's words it rests on (12, 8): it stands in [F6]; name that item too among the ones this sentence rests on if the sentence is about that same study, or leave the number out"
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.72, but 0.97, how1 0.90, how2 0.98, how3 0.86",
+  "check": "not accepted at try 1: a second reader did not accept short (the word it opens with (“Yes”) is not the answer the passages bear out: The opening word \"Yes\" only answers the yes/no part of the question (whether a drug test can find GHB) and does not address the other part (how long GHB stays in the bo). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+  "rules": "broken at try 3: short: a number that is not in the paper's words it rests on (12, 8): it stands in [F5]; name that item too among the ones this sentence rests on if the sentence is about that same study, or leave the number out; how1: a number that is not in the paper's words it rests on (12, 8): it stands in [F5]; name that item too among the ones this sentence rests on if the sentence is about that same study, or leave the number out"
  },
  "sources": [
   {
@@ -89,10 +85,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-02",
+     "verified_on": "2026-12-15",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-02"
+      "checked_on": "2026-12-15"
      }
     },
     "volume": "Volume 13",
@@ -112,35 +108,44 @@
     "passage": 1,
     "where": "Abstract",
     "quote": "This narrative review summarizes GHB pharmacology, current patterns of use, potential harms and management of GHB toxicity and withdrawal.",
-    "text": "a narrative review summarizing GHB pharmacology, current patterns of use, potential harms and management of GHB toxicity and withdrawal"
+    "text": "a narrative review of GHB pharmacology, patterns of use, harms, and management"
    },
    "findings": [
     {
      "passage": 9,
      "where": "Pharmacology",
      "quote": "The elimination half-life of GHB is short at around 40 minutes, and follows first-order kinetics at moderate doses.",
-     "text": "The elimination half-life of GHB is short at around 40 minutes, following first-order kinetics at moderate doses.",
+     "text": "The elimination half-life of GHB is approximately 40 minutes.",
      "id": "F1",
      "second_hand": ""
     },
     {
      "passage": 39,
      "where": "Identifying GHB Use and Laboratory Analysis",
-     "quote": "The short half-life of GHB can result in under-detection. Therefore, timing of sample collection is important and should be done with vigilance, noting recommendations that whole blood samples be collected within eight hours and urine samples collected within twelve hours following known or suspected exposure.",
-     "text": "The short half-life of GHB can result in under-detection, and it is recommended that whole blood samples be collected within eight hours and urine samples within twelve hours following known or suspected exposure.",
+     "quote": "The short half-life of GHB can result in under-detection. Therefore, timing of sample collection is important and should be done with vigilance, noting recommendations that whole blood samples be collected within eight hours and urine samples collected within twelve hours",
+     "text": "Because of its short half-life, it is recommended that whole blood samples be collected within eight hours and urine samples within twelve hours of suspected exposure to detect GHB.",
      "id": "F2",
      "second_hand": ""
     },
     {
-     "passage": 9,
-     "where": "Pharmacology",
-     "quote": "When ingested, it is rapidly absorbed orally, with onset of action within 15 to 30 minutes, and peak serum concentrations occurring between 25 minutes and one hour after ingestion.",
-     "text": "When ingested, GHB is rapidly absorbed orally, with an onset of action within 15 to 30 minutes, and peak serum concentrations occurring between 25 minutes and one hour after ingestion.",
+     "passage": 38,
+     "where": "Identifying GHB Use and Laboratory Analysis",
+     "quote": "Drug testing for GHB is more typically undertaken in forensic circumstances rather than in the acute or treatment setting. The lack of inclusion in routine testing in the latter may in part be related to the challenges in its detection in assays.",
+     "text": "Drug testing for GHB is usually done in forensic settings rather than in acute or treatment settings due to challenges in detecting it.",
      "id": "F3",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 40,
+     "where": "Identifying GHB Use and Laboratory Analysis",
+     "quote": "The interpretation of GHB concentrations is further compounded by its presence as an endogenous molecule, giving rise to the importance of ensuring appropriate cut-off concentrations in its reporting to avoid false-positive results.",
+     "text": "Because GHB is an endogenous molecule, appropriate cut-off concentrations must be used to prevent false-positive results.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "A"
   },
   {
@@ -185,10 +190,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-02",
+     "verified_on": "2026-12-15",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-02"
+      "checked_on": "2026-12-15"
      }
     },
     "volume": "17",
@@ -211,107 +216,37 @@
    "design": {
     "passage": 1,
     "where": "Abstract",
-    "quote": "In this study, a randomised, placebo‐controlled trial involving 30 healthy volunteers was conducted. Urine samples were collected at regular intervals over 5 days post‐administration.",
-    "text": "a randomised, placebo-controlled trial involving 30 healthy volunteers"
+    "quote": "a randomised, placebo‐controlled trial involving 30 healthy volunteers",
+    "text": "a randomised, placebo‐controlled trial"
    },
    "findings": [
     {
-     "passage": 32,
-     "where": "Discussion › Analyte Selection › GHB‐Pentose",
-     "quote": "Among the investigated biomarkers, GHB‐pentose demonstrated the highest half‐life and longest detectability, with a notably slow decline and significant concentration differences between GHB and placebo groups for up to 72 h post‐intake.",
-     "text": "GHB-pentose has the longest detectability and shows significant concentration differences between GHB and placebo groups for up to 72 hours after intake.",
-     "id": "F4",
-     "second_hand": ""
-    },
-    {
      "passage": 53,
      "where": "Conclusion",
-     "quote": "Once a suitable reference standard is available, it may be possible, for the first time, to reliably detect GHB intake up to 1 or 2 days after administration",
-     "text": "Once a suitable reference standard is available, it may be possible to reliably detect GHB intake up to 1 or 2 days after administration.",
-     "id": "F5",
+     "quote": "it may be possible, for the first time, to reliably detect GHB intake up to 1 or 2 days after administration",
+     "text": "GHB intake can be reliably detected up to 1 or 2 days after administration.",
+     "id": "F4",
      "second_hand": ""
     },
     {
      "passage": 40,
      "where": "Discussion › Analyte Selection › 3,4‐Dihydroxybutyric Acid",
-     "quote": "In this study, 3,4‐DHB remained significantly elevated relative to placebo for up to 12 h post‐intake, surpassing the 6‐h detection window observed for GHB.",
-     "text": "In this study, 3,4-DHB remained significantly elevated for up to 12 hours after intake, which is longer than the 6-hour detection window observed for GHB.",
+     "quote": "3,4‐DHB remained significantly elevated relative to placebo for up to 12 h post‐intake",
+     "text": "3,4‐DHB can be detected for up to 12 hours after intake.",
+     "id": "F5",
+     "second_hand": ""
+    },
+    {
+     "passage": 1,
+     "where": "Abstract",
+     "quote": "With structural confirmation and further validation, it may allow reliable detection for at least 24 h after intake",
+     "text": "GHB‐pentose may allow reliable detection for at least 24 hours after intake.",
      "id": "F6",
      "second_hand": ""
     }
    ],
-   "limits": [
-    {
-     "passage": 53,
-     "where": "Conclusion",
-     "quote": "The results support the potential of a biomarker to improve GHB detection in forensic investigations while also underscoring the need for structural confirmation and further validation.",
-     "text": "The findings require structural confirmation and further validation to improve GHB detection.",
-     "id": "L1",
-     "second_hand": ""
-    }
-   ],
-   "tag": "B"
-  },
-  {
-   "read": "page",
-   "ref": {
-    "id": "adf_ghb",
-    "type": "webpage",
-    "title": "GHB",
-    "author": [
-     {
-      "literal": "Alcohol and Drug Foundation"
-     }
-    ],
-    "issued": {
-     "date-parts": [
-      [
-       2025,
-       5,
-       21
-      ]
-     ]
-    },
-    "URL": "https://adf.org.au/drug-facts/ghb/",
-    "accessed": {
-     "date-parts": [
-      [
-       2026,
-       12,
-       2
-      ]
-     ]
-    },
-    "verification": {
-     "status": "made by code",
-     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-02"
-    }
-   },
-   "title": "GHB",
-   "year": 2025,
-   "kind": "official",
-   "people": true,
-   "near": 0.731,
-   "name": "Alcohol and Drug Foundation",
-   "short": "Australia's Alcohol and Drug Foundation",
-   "tier": 2,
-   "address": "https://adf.org.au/drug-facts/ghb/",
-   "money": [],
-   "label": false,
-   "design": null,
-   "findings": [
-    {
-     "passage": 13,
-     "where": "Reducing harm",
-     "quote": "GHB can build up in your body, so even if the effects feel like they’re wearing off, the drug is still active in your system.",
-     "text": "GHB can build up in your body, so even if the effects feel like they are wearing off, the drug is still active in your system.",
-     "id": "F7",
-     "second_hand": ""
-    }
-   ],
    "limits": [],
-   "tag": "C"
+   "tag": "B"
   },
   {
    "read": "page",
@@ -335,14 +270,14 @@
       [
        2026,
        12,
-       2
+       15
       ]
      ]
     },
     "verification": {
      "status": "made by code",
      "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
-     "verified_on": "2026-12-02"
+     "verified_on": "2026-12-15"
     }
    },
    "title": "GHB & GBL",
@@ -362,7 +297,15 @@
      "passage": 7,
      "where": "Mixing GHB & GBL with other drugs / How long will it be detectable?",
      "quote": "GHB and GBL will typically show up in a urine sample for 24 hours afterwards.",
-     "text": "GHB typically shows up in a urine sample for 24 hours afterwards.",
+     "text": "GHB and GBL will typically show up in a urine sample for 24 hours afterwards.",
+     "id": "F7",
+     "second_hand": ""
+    },
+    {
+     "passage": 7,
+     "where": "Mixing GHB & GBL with other drugs / How long will it be detectable?",
+     "quote": "How long a drug can be detected for depends on how much is taken and which testing kit is used.",
+     "text": "The detectability of GHB and GBL depends on the amount taken and the testing kit used.",
      "id": "F8",
      "second_hand": ""
     },
@@ -370,16 +313,8 @@
      "passage": 5,
      "where": "Mixing GHB & GBL with other drugs / How does it make people behave?",
      "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
-     "text": "How long the effects last and the drug stays in your system depends on how much you have taken, your size, and what other drugs you may have also taken.",
+     "text": "The duration GHB stays in the system depends on the amount taken, body size, and other drugs taken.",
      "id": "F9",
-     "second_hand": ""
-    },
-    {
-     "passage": 7,
-     "where": "Mixing GHB & GBL with other drugs / How long will it be detectable?",
-     "quote": "How long a drug can be detected for depends on how much is taken and which testing kit is used.",
-     "text": "How long a drug can be detected for depends on how much is taken and which testing kit is used.",
-     "id": "F10",
      "second_hand": ""
     }
    ],
@@ -388,11 +323,68 @@
      "passage": 7,
      "where": "Mixing GHB & GBL with other drugs / How long will it be detectable?",
      "quote": "This is only a general guide.",
-     "text": "This detection duration is only a general guide.",
+     "text": "The information on detectability is only a general guide.",
      "id": "L2",
      "second_hand": ""
     }
    ],
+   "tag": "C"
+  },
+  {
+   "read": "page",
+   "ref": {
+    "id": "camh_ghb",
+    "type": "webpage",
+    "title": "20142 GHB",
+    "author": [
+     {
+      "literal": "Centre for Addiction and Mental Health"
+     }
+    ],
+    "issued": {
+     "date-parts": [
+      []
+     ]
+    },
+    "URL": "https://www.camh.ca/en/health-info/mental-illness-and-addiction-index/ghb",
+    "accessed": {
+     "date-parts": [
+      [
+       2026,
+       12,
+       15
+      ]
+     ]
+    },
+    "verification": {
+     "status": "made by code",
+     "metadata_source": "the page itself (title, date) and data/auto/official/sources.json (the body's name)",
+     "verified_on": "2026-12-15"
+    }
+   },
+   "title": "20142 GHB",
+   "year": null,
+   "kind": "official",
+   "people": true,
+   "near": 0.694,
+   "name": "Centre for Addiction and Mental Health",
+   "short": "Canada's Centre for Addiction and Mental Health, a teaching hospital",
+   "tier": 2,
+   "address": "https://www.camh.ca/en/health-info/mental-illness-and-addiction-index/ghb",
+   "money": [],
+   "label": false,
+   "design": null,
+   "findings": [
+    {
+     "passage": 7,
+     "where": "How long does the feeling last?",
+     "quote": "The effects of GHB can generally be felt 10 to 20 minutes after you take it, and can last up to four hours, depending on the dose.",
+     "text": "The effects of GHB generally begin 10 to 20 minutes after ingestion and can last up to four hours depending on the dose.",
+     "id": "F10",
+     "second_hand": ""
+    }
+   ],
+   "limits": [],
    "tag": "D"
   }
  ],
@@ -431,6 +423,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-02",
+   "lane": 19,
+   "status": "none",
+   "why": "the second reader did not accept the answer",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -440,14 +440,7 @@
    "kind": "review",
    "at": "10.2147/sar.s315720",
    "kept": 3,
-   "thrown": [
-    {
-     "kind": "limit",
-     "text": "",
-     "quote": "Metabolomic profiling, the identification and quantification of multiple GHB metabolites, may prolong the detection window, but further investigation of this technique is needed.",
-     "why": "no sentence"
-    }
-   ]
+   "thrown": []
   },
   {
    "title": "Prolonged Detection of GHB Intake in Urine: Are We Finally There?",
@@ -455,18 +448,37 @@
    "kind": "study",
    "at": "10.1002/dta.3956",
    "kept": 3,
-   "thrown": []
+   "thrown": [
+    {
+     "kind": "finding",
+     "text": "GHB‐pentose can be detected for up to 72 hours after intake.",
+     "quote": "with a notably slow decline and significant concentration differences between GHB and placebo groups for up to 72 h post‐intake",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "This was the first study of its kind, and more research is needed to confirm the findings.",
+     "quote": "To the best of our knowledge, this was the first randomised, placebo‐controlled trial specifically designed to investigate GHB conjugates as potential biomarkers of exogenous GHB intake",
+     "why": "the sentence is not carried by its quote and passage"
+    },
+    {
+     "kind": "limit",
+     "text": "The study's findings are limited by the lack of a suitable reference standard for GHB‐pentose.",
+     "quote": "Once a suitable reference standard is available",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
   },
   {
    "title": "GHB",
    "read": "page",
    "kind": "official",
    "at": "https://adf.org.au/drug-facts/ghb/",
-   "kept": 1,
+   "kept": 0,
    "thrown": [
     {
      "kind": "finding",
-     "text": "Effects of GHB begin within 10 to 15 minutes after taking it, with peak effects occurring around 30 to 60 minutes and lasting from 1.5 to 4 hours.",
+     "text": "Effects of GHB begin within 10 to 15 minutes after taking it, peak effects occur around 30-60 minutes, and last from 1.5 to 4 hours.",
      "quote": "Effects of GHB begin within 10 to 15 minutes after taking it, with peak effects occurring around 30-60 minutes and lasting from 1.5 to 4 hours.",
      "why": "it holds an amount or a time between uses"
     }
@@ -478,30 +490,44 @@
    "kind": "official",
    "at": "https://www.talktofrank.com/drug/ghb",
    "kept": 3,
+   "thrown": [
+    {
+     "kind": "limit",
+     "text": "The long-term effects of GHB and GBL on the brain are not yet known.",
+     "quote": "We don’t yet know what the effects are on the brain from taking these drugs repeatedly.",
+     "why": "the sentence is not carried by its quote and passage"
+    }
+   ]
+  },
+  {
+   "title": "20142 GHB",
+   "read": "page",
+   "kind": "official",
+   "at": "https://www.camh.ca/en/health-info/mental-illness-and-addiction-index/ghb",
+   "kept": 1,
    "thrown": []
   }
  ],
  "plan": {
   "short": [
-   "F1",
    "F2",
-   "F8"
+   "F3"
   ],
   "direct": "Yes",
   "but": [
-   "L2"
+   "F8"
   ],
   "how": [
    [
-    "F8",
-    "F9"
+    "F2",
+    "F3"
    ],
    [
-    "F1",
-    "F2"
+    "F7",
+    "F8"
    ],
    [
-    "F5"
+    "F4"
    ]
   ],
   "unanswered": ""
@@ -511,18 +537,18 @@
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.0431,
-   "but": 0.9055,
-   "how1": 0.7996,
-   "how2": 0.9384,
-   "how3": 0.9862
+   "short": 0.7203,
+   "but": 0.9721,
+   "how1": 0.8958,
+   "how2": 0.9813,
+   "how3": 0.8593
   },
   "scores_quotes_alone": {
-   "short": 0.5922,
-   "but": 0.0093,
-   "how1": 0.6105,
-   "how2": 0.8112,
-   "how3": 0.789
+   "short": 0.4804,
+   "but": 0.9384,
+   "how1": 0.5426,
+   "how2": 0.962,
+   "how3": 0.4739
   }
  },
  "tries": [
@@ -532,43 +558,36 @@
    "parts": [
     {
      "part": "short",
-     "text": "Yes, drug tests can find GHB. It typically shows up in urine for 24 hours, and blood samples are best taken within eight hours.",
+     "text": "Yes, GHB can be found in a drug test, but only for a short time.",
      "rests_on": [
-      {
-       "label": "F1",
-       "ref": "tay_2022",
-       "where": "Pharmacology",
-       "quote": "The elimination half-life of GHB is short at around 40 minutes, and follows first-order kinetics at moderate doses.",
-       "sha": "5b974f12c3b55418"
-      },
       {
        "label": "F2",
        "ref": "tay_2022",
        "where": "Identifying GHB Use and Laboratory Analysis",
-       "quote": "The short half-life of GHB can result in under-detection. Therefore, timing of sample collection is important and should be done with vigilance, noting recommendations that whole blood samples be collected within eight hours and urine samples collected within twelve hours following known or suspected exposure.",
+       "quote": "The short half-life of GHB can result in under-detection. Therefore, timing of sample collection is important and should be done with vigilance, noting recommendations that whole blood samples be collected within eight hours and urine samples collected within twelve hours",
        "sha": "7f7c071df49f1db7"
       },
       {
-       "label": "F8",
-       "ref": "frank_ghb",
-       "where": "Mixing GHB & GBL with other drugs / How long will it be detectable?",
-       "quote": "GHB and GBL will typically show up in a urine sample for 24 hours afterwards.",
-       "sha": "f902f38eddf5df02"
+       "label": "F3",
+       "ref": "tay_2022",
+       "where": "Identifying GHB Use and Laboratory Analysis",
+       "quote": "Drug testing for GHB is more typically undertaken in forensic circumstances rather than in the acute or treatment setting. The lack of inclusion in routine testing in the latter may in part be related to the challenges in its detection in assays.",
+       "sha": "55f4ada119b9511d"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The opening word \"Yes\" only affirms that a drug test can detect GHB; it does not address the other part of the question about how long GHB stays in the body, so it is n"
+     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The opening word \"Yes\" only answers the yes/no part of the question (whether a drug test can find GHB) and does not address the other part (how long GHB stays in the bo"
     },
     {
      "part": "but",
-     "text": "This detection time is only a general guide.",
+     "text": "Detectability depends on the amount taken and the testing kit used.",
      "rests_on": [
       {
-       "label": "L2",
+       "label": "F8",
        "ref": "frank_ghb",
        "where": "Mixing GHB & GBL with other drugs / How long will it be detectable?",
-       "quote": "This is only a general guide.",
+       "quote": "How long a drug can be detected for depends on how much is taken and which testing kit is used.",
        "sha": "f902f38eddf5df02"
       }
      ],
@@ -576,59 +595,49 @@
     },
     {
      "part": "how1",
-     "text": "GHB typically shows up in a urine sample for 24 hours afterwards. How long it stays depends on how much was taken, body size, and other drugs.",
+     "text": "Whole blood samples must be collected within eight hours and urine samples within twelve hours to detect GHB.",
      "rests_on": [
-      {
-       "label": "F8",
-       "ref": "frank_ghb",
-       "where": "Mixing GHB & GBL with other drugs / How long will it be detectable?",
-       "quote": "GHB and GBL will typically show up in a urine sample for 24 hours afterwards.",
-       "sha": "f902f38eddf5df02"
-      },
-      {
-       "label": "F9",
-       "ref": "frank_ghb",
-       "where": "Mixing GHB & GBL with other drugs / How does it make people behave?",
-       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
-       "sha": "81554a84da7221ca"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "GHB leaves the body quickly, with a half-life of about 40 minutes. This short time can lead to missed detections if samples are not taken soon.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "tay_2022",
-       "where": "Pharmacology",
-       "quote": "The elimination half-life of GHB is short at around 40 minutes, and follows first-order kinetics at moderate doses.",
-       "sha": "5b974f12c3b55418"
-      },
       {
        "label": "F2",
        "ref": "tay_2022",
        "where": "Identifying GHB Use and Laboratory Analysis",
-       "quote": "The short half-life of GHB can result in under-detection. Therefore, timing of sample collection is important and should be done with vigilance, noting recommendations that whole blood samples be collected within eight hours and urine samples collected within twelve hours following known or suspected exposure.",
+       "quote": "The short half-life of GHB can result in under-detection. Therefore, timing of sample collection is important and should be done with vigilance, noting recommendations that whole blood samples be collected within eight hours and urine samples collected within twelve hours",
        "sha": "7f7c071df49f1db7"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage gives a recommendation (\"should be collected within…\"), but the sentence uses the stronger word \"must\", which is not supported."
+    },
+    {
+     "part": "how2",
+     "text": "GHB and GBL typically show up in a urine sample for 24 hours afterwards.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "frank_ghb",
+       "where": "Mixing GHB & GBL with other drugs / How long will it be detectable?",
+       "quote": "GHB and GBL will typically show up in a urine sample for 24 hours afterwards.",
+       "sha": "f902f38eddf5df02"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "Once a suitable reference standard is available, it may be possible to reliably detect GHB intake up to 1 or 2 days after administration.",
+     "text": "GHB intake can be reliably detected up to 1 or 2 days after administration.",
      "rests_on": [
       {
-       "label": "F5",
+       "label": "F4",
        "ref": "faldborg_2025",
        "where": "Conclusion",
-       "quote": "Once a suitable reference standard is available, it may be possible, for the first time, to reliably detect GHB intake up to 1 or 2 days after administration",
+       "quote": "it may be possible, for the first time, to reliably detect GHB intake up to 1 or 2 days after administration",
        "sha": "092747fee22c784c"
       }
      ],
-     "ok": true
+     "ok": false,
+     "by": "the second reader",
+     "said": "The passage says it \"may be possible\" to reliably detect GHB up to 1–2 days, whereas the sentence states it \"can be reliably detected\", which is a stronger claim not supported by the source."
     }
    ]
   },
@@ -638,61 +647,77 @@
    "parts": [
     {
      "part": "short",
-     "text": "GHB stays in the body briefly, with a half-life of about 40 minutes. It can be found in urine for 24 hours and in blood for 8 hours.",
+     "text": "GHB stays in the body for a short time and can be detected in whole blood for up to 8 hours and in urine for up to 12 hours, and a drug test can find it.",
      "rests_on": [
-      {
-       "label": "F1",
-       "ref": "tay_2022",
-       "where": "Pharmacology",
-       "quote": "The elimination half-life of GHB is short at around 40 minutes, and follows first-order kinetics at moderate doses.",
-       "sha": "5b974f12c3b55418"
-      },
       {
        "label": "F2",
        "ref": "tay_2022",
        "where": "Identifying GHB Use and Laboratory Analysis",
-       "quote": "The short half-life of GHB can result in under-detection. Therefore, timing of sample collection is important and should be done with vigilance, noting recommendations that whole blood samples be collected within eight hours and urine samples collected within twelve hours following known or suspected exposure.",
+       "quote": "The short half-life of GHB can result in under-detection. Therefore, timing of sample collection is important and should be done with vigilance, noting recommendations that whole blood samples be collected within eight hours and urine samples collected within twelve hours",
        "sha": "7f7c071df49f1db7"
       },
       {
-       "label": "F8",
-       "ref": "frank_ghb",
-       "where": "Mixing GHB & GBL with other drugs / How long will it be detectable?",
-       "quote": "GHB and GBL will typically show up in a urine sample for 24 hours afterwards.",
-       "sha": "f902f38eddf5df02"
+       "label": "F3",
+       "ref": "tay_2022",
+       "where": "Identifying GHB Use and Laboratory Analysis",
+       "quote": "Drug testing for GHB is more typically undertaken in forensic circumstances rather than in the acute or treatment setting. The lack of inclusion in routine testing in the latter may in part be related to the challenges in its detection in assays.",
+       "sha": "55f4ada119b9511d"
       }
      ],
      "ok": false,
      "by": "a rule",
-     "said": "a rule: a number that is not in the paper's words it rests on (8)"
+     "said": "a rule: a number that is not in the paper's words it rests on (12, 8): it stands in [F5]; name that item too among the ones this sentence rests on if the sentence is about that same study, or leave the number out"
     },
     {
      "part": "but",
-     "text": "These times are only a general guide; how long it stays depends on dose, size, and other drugs taken.",
+     "text": "The detectability of GHB depends on the amount taken and the testing kit used.",
      "rests_on": [
       {
-       "label": "L2",
+       "label": "F8",
        "ref": "frank_ghb",
        "where": "Mixing GHB & GBL with other drugs / How long will it be detectable?",
-       "quote": "This is only a general guide.",
+       "quote": "How long a drug can be detected for depends on how much is taken and which testing kit is used.",
        "sha": "f902f38eddf5df02"
-      },
-      {
-       "label": "F9",
-       "ref": "frank_ghb",
-       "where": "Mixing GHB & GBL with other drugs / How does it make people behave?",
-       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
-       "sha": "81554a84da7221ca"
       }
      ],
      "ok": true
     },
     {
      "part": "how1",
-     "text": "GHB typically shows up in a urine sample for 24 hours after use.",
+     "text": "Whole blood samples should be collected within 8 hours and urine samples within 12 hours to detect GHB.",
      "rests_on": [
       {
-       "label": "F8",
+       "label": "F2",
+       "ref": "tay_2022",
+       "where": "Identifying GHB Use and Laboratory Analysis",
+       "quote": "The short half-life of GHB can result in under-detection. Therefore, timing of sample collection is important and should be done with vigilance, noting recommendations that whole blood samples be collected within eight hours and urine samples collected within twelve hours",
+       "sha": "7f7c071df49f1db7"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a number that is not in the paper's words it rests on (12, 8): it stands in [F5]; name that item too among the ones this sentence rests on if the sentence is about that same study, or leave the number out"
+    },
+    {
+     "part": "how2",
+     "text": "GHB is usually detected in forensic settings due to challenges in detecting it.",
+     "rests_on": [
+      {
+       "label": "F3",
+       "ref": "tay_2022",
+       "where": "Identifying GHB Use and Laboratory Analysis",
+       "quote": "Drug testing for GHB is more typically undertaken in forensic circumstances rather than in the acute or treatment setting. The lack of inclusion in routine testing in the latter may in part be related to the challenges in its detection in assays.",
+       "sha": "55f4ada119b9511d"
+      }
+     ],
+     "ok": true
+    },
+    {
+     "part": "how3",
+     "text": "GHB can be detected in urine for up to 24 hours.",
+     "rests_on": [
+      {
+       "label": "F7",
        "ref": "frank_ghb",
        "where": "Mixing GHB & GBL with other drugs / How long will it be detectable?",
        "quote": "GHB and GBL will typically show up in a urine sample for 24 hours afterwards.",
@@ -702,51 +727,14 @@
      "ok": true
     },
     {
-     "part": "how2",
-     "text": "The time it stays in the system depends on how much was taken, body size, and other drugs used.",
-     "rests_on": [
-      {
-       "label": "F9",
-       "ref": "frank_ghb",
-       "where": "Mixing GHB & GBL with other drugs / How does it make people behave?",
-       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
-       "sha": "81554a84da7221ca"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how3",
-     "text": "GHB has a short half-life of about 40 minutes, so blood samples should be taken within 8 hours and urine within 12 hours.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "tay_2022",
-       "where": "Pharmacology",
-       "quote": "The elimination half-life of GHB is short at around 40 minutes, and follows first-order kinetics at moderate doses.",
-       "sha": "5b974f12c3b55418"
-      },
-      {
-       "label": "F2",
-       "ref": "tay_2022",
-       "where": "Identifying GHB Use and Laboratory Analysis",
-       "quote": "The short half-life of GHB can result in under-detection. Therefore, timing of sample collection is important and should be done with vigilance, noting recommendations that whole blood samples be collected within eight hours and urine samples collected within twelve hours following known or suspected exposure.",
-       "sha": "7f7c071df49f1db7"
-      }
-     ],
-     "ok": false,
-     "by": "a rule",
-     "said": "a rule: a number that is not in the paper's words it rests on (12, 8): it stands in [F6]; name that item too among the ones this sentence rests on if the sentence is about that same study, or leave the number out"
-    },
-    {
      "part": "how4",
-     "text": "With a suitable reference standard, it may be possible to reliably detect GHB in urine up to 1 or 2 days after use.",
+     "text": "GHB intake can be reliably detected up to 1 or 2 days after administration.",
      "rests_on": [
       {
-       "label": "F5",
+       "label": "F4",
        "ref": "faldborg_2025",
        "where": "Conclusion",
-       "quote": "Once a suitable reference standard is available, it may be possible, for the first time, to reliably detect GHB intake up to 1 or 2 days after administration",
+       "quote": "it may be possible, for the first time, to reliably detect GHB intake up to 1 or 2 days after administration",
        "sha": "092747fee22c784c"
       }
      ],
@@ -756,47 +744,40 @@
   },
   {
    "try": 3,
-   "why": "the last draft: no answer",
+   "why": "a rule was broken: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Yes, drug tests can find GHB. It typically shows up in urine for 24 hours, and blood samples are best taken within eight hours.",
+     "text": "Yes, GHB can be found in blood and urine, within 8 and 12 hours.",
      "rests_on": [
-      {
-       "label": "F1",
-       "ref": "tay_2022",
-       "where": "Pharmacology",
-       "quote": "The elimination half-life of GHB is short at around 40 minutes, and follows first-order kinetics at moderate doses.",
-       "sha": "5b974f12c3b55418"
-      },
       {
        "label": "F2",
        "ref": "tay_2022",
        "where": "Identifying GHB Use and Laboratory Analysis",
-       "quote": "The short half-life of GHB can result in under-detection. Therefore, timing of sample collection is important and should be done with vigilance, noting recommendations that whole blood samples be collected within eight hours and urine samples collected within twelve hours following known or suspected exposure.",
+       "quote": "The short half-life of GHB can result in under-detection. Therefore, timing of sample collection is important and should be done with vigilance, noting recommendations that whole blood samples be collected within eight hours and urine samples collected within twelve hours",
        "sha": "7f7c071df49f1db7"
       },
+      {
+       "label": "F3",
+       "ref": "tay_2022",
+       "where": "Identifying GHB Use and Laboratory Analysis",
+       "quote": "Drug testing for GHB is more typically undertaken in forensic circumstances rather than in the acute or treatment setting. The lack of inclusion in routine testing in the latter may in part be related to the challenges in its detection in assays.",
+       "sha": "55f4ada119b9511d"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a number that is not in the paper's words it rests on (12, 8): it stands in [F5]; name that item too among the ones this sentence rests on if the sentence is about that same study, or leave the number out"
+    },
+    {
+     "part": "but",
+     "text": "Detectability depends on amount taken and testing kit used.",
+     "rests_on": [
       {
        "label": "F8",
        "ref": "frank_ghb",
        "where": "Mixing GHB & GBL with other drugs / How long will it be detectable?",
-       "quote": "GHB and GBL will typically show up in a urine sample for 24 hours afterwards.",
-       "sha": "f902f38eddf5df02"
-      }
-     ],
-     "ok": false,
-     "by": "the second reader",
-     "said": "the word it opens with (“Yes”) is not the answer the passages bear out: The question asks both for how long GHB stays in the body and whether a drug test can detect it. The single word \"Yes\" only answers the detection part and does not addr"
-    },
-    {
-     "part": "but",
-     "text": "This detection duration is only a general guide.",
-     "rests_on": [
-      {
-       "label": "L2",
-       "ref": "frank_ghb",
-       "where": "Mixing GHB & GBL with other drugs / How long will it be detectable?",
-       "quote": "This is only a general guide.",
+       "quote": "How long a drug can be detected for depends on how much is taken and which testing kit is used.",
        "sha": "f902f38eddf5df02"
       }
      ],
@@ -804,55 +785,43 @@
     },
     {
      "part": "how1",
-     "text": "GHB typically shows up in a urine sample for 24 hours afterwards. How long it stays depends on how much was taken, body size, and other drugs.",
+     "text": "Whole blood and urine samples must be collected within 8 and 12 hours to detect GHB.",
      "rests_on": [
-      {
-       "label": "F8",
-       "ref": "frank_ghb",
-       "where": "Mixing GHB & GBL with other drugs / How long will it be detectable?",
-       "quote": "GHB and GBL will typically show up in a urine sample for 24 hours afterwards.",
-       "sha": "f902f38eddf5df02"
-      },
-      {
-       "label": "F9",
-       "ref": "frank_ghb",
-       "where": "Mixing GHB & GBL with other drugs / How does it make people behave?",
-       "quote": "How long the effects last and the drug stays in your system depends on how much you’ve taken, your size and what other drugs you may have also taken.",
-       "sha": "81554a84da7221ca"
-      }
-     ],
-     "ok": true
-    },
-    {
-     "part": "how2",
-     "text": "GHB has a short elimination half-life of around 40 minutes. This can lead to under-detection, so whole blood samples should be collected within eight hours.",
-     "rests_on": [
-      {
-       "label": "F1",
-       "ref": "tay_2022",
-       "where": "Pharmacology",
-       "quote": "The elimination half-life of GHB is short at around 40 minutes, and follows first-order kinetics at moderate doses.",
-       "sha": "5b974f12c3b55418"
-      },
       {
        "label": "F2",
        "ref": "tay_2022",
        "where": "Identifying GHB Use and Laboratory Analysis",
-       "quote": "The short half-life of GHB can result in under-detection. Therefore, timing of sample collection is important and should be done with vigilance, noting recommendations that whole blood samples be collected within eight hours and urine samples collected within twelve hours following known or suspected exposure.",
+       "quote": "The short half-life of GHB can result in under-detection. Therefore, timing of sample collection is important and should be done with vigilance, noting recommendations that whole blood samples be collected within eight hours and urine samples collected within twelve hours",
        "sha": "7f7c071df49f1db7"
+      }
+     ],
+     "ok": false,
+     "by": "a rule",
+     "said": "a rule: a number that is not in the paper's words it rests on (12, 8): it stands in [F5]; name that item too among the ones this sentence rests on if the sentence is about that same study, or leave the number out"
+    },
+    {
+     "part": "how2",
+     "text": "GHB typically shows up in urine for 24 hours.",
+     "rests_on": [
+      {
+       "label": "F7",
+       "ref": "frank_ghb",
+       "where": "Mixing GHB & GBL with other drugs / How long will it be detectable?",
+       "quote": "GHB and GBL will typically show up in a urine sample for 24 hours afterwards.",
+       "sha": "f902f38eddf5df02"
       }
      ],
      "ok": true
     },
     {
      "part": "how3",
-     "text": "Once a suitable reference standard is available, it may be possible to reliably detect GHB intake up to 1 or 2 days after administration.",
+     "text": "GHB intake can be detected up to 1 or 2 days after administration.",
      "rests_on": [
       {
-       "label": "F5",
+       "label": "F4",
        "ref": "faldborg_2025",
        "where": "Conclusion",
-       "quote": "Once a suitable reference standard is available, it may be possible, for the first time, to reliably detect GHB intake up to 1 or 2 days after administration",
+       "quote": "it may be possible, for the first time, to reliably detect GHB intake up to 1 or 2 days after administration",
        "sha": "092747fee22c784c"
       }
      ],
