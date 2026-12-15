@@ -17,20 +17,22 @@
   "pcp"
  ],
  "made": {
-  "on": "2026-12-13",
+  "on": "2026-12-15",
   "models": {
    "reader": "groq:openai/gpt-oss-20b",
-   "writer": "gemini:gemma-4-26b-a4b-it",
+   "writer": "groq:qwen/qwen3.8-27b",
    "checker": "gemini:gemini-3.5-flash-lite",
    "planner": "gemini:gemma-4-31b-it",
    "also1": "gemini:gemini-3.1-flash-lite",
    "team": "team Z",
    "reader_2": "gemini:gemini-3.1-flash-lite",
    "reader_3": "openrouter:openai/gpt-oss-120b",
+   "writer_2": "groq:qwen/qwen3.8-27b",
    "also1_else": "gemini:gemma-4-31b-it",
-   "reader_first": "gemini:gemma-4-31b-it"
+   "reader_first": "gemini:gemma-4-31b-it",
+   "writer_first": "gemini:gemma-4-26b-a4b-it"
   },
-  "run": "49092235680",
+  "run": "49650248601",
   "read_seconds": 100,
   "from": {
    "papers": 1,
@@ -38,18 +40,20 @@
    "official": 0
   },
   "neurons": 0.0,
-  "seconds": 336
+  "seconds": 265
  },
  "status": "none",
- "why": "no draft passed: not accepted at try 1: a second reader did not accept short (The passage assigns anxiety and suicidal thoughts to PCP/PCP-analogues as chronic effects, and impairment of attention and recall, psychosis, and hallucinogen-persisting perception disorder to ketamine, but the sentence groups all of these ); but (The passage does not state that this information comes from a review of existing literature rather than new clinical trials, though the paper's title mentions a literature review.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+ "why": "the second reader did not accept the answer",
  "gates": {
   "reader": "gemma-4-31b-it could not read on (gemini answered 503: [{ \"error\": { \"code\": 503, \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually t): gpt-oss-20b read from there",
   "time": "2 source(s) were not read: the time this run has for reading one question (100 seconds) was over",
-  "read": "1 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 3 thrown away (the quote was not in the passage, or a number was not in the quote)",
+  "read": "1 findings kept from 1 sources (1 papers read in full, 0 official pages, 0 papers read in summary); 2 thrown away (the quote was not in the passage, or a number was not in the quote)",
   "sources": "1 review(s) or meta-analyses, 0 single studies in people, 0 case report(s) (which do not count), 0 other paper(s), 0 official page(s), 0 paper(s) read in summary only",
-  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.19, but 0.09, how1 0.71",
-  "check": "not accepted at try 1: a second reader did not accept short (The passage assigns anxiety and suicidal thoughts to PCP/PCP-analogues as chronic effects, and impairment of attention and recall, psychosis, and hallucinogen-persisting perception disorder to ketamine, but the sentence groups all of these ); but (The passage does not state that this information comes from a review of existing literature rather than new clinical trials, though the paper's title mentions a literature review.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
-  "writer": "try 2: no JSON (how the reply ended: length; reasoned 0 characters, wrote 10411) try 3: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9578)"
+  "told": "the writer was told what the readers said of the last draft that was not accepted: the short answer “Withdrawal from PCP [phencyclidine] and similar drugs can include anxiety, suicidal thoughts, trouble paying attention or remembering things, psychosis [a loss of contact with reality], and hallucinogen-persisting percep”: The passage assigns anxiety and suicidal thoughts to PCP/PC",
+  "writer": "try 1: no JSON (how the reply ended: length; reasoned 0 characters, wrote 9962) gemma-4-26b-a4b-it gave no answer in the form asked for: qwen3.8-27b wrote from there.",
+  "rules": "1 How-do-we-know line(s) say only what the short answer says: kept in the record, never shown",
+  "own": "our own checker (pharmakon-check-0, at least 0.05): short 0.99, but 0.99, how1 0.99",
+  "check": "short: NOT accepted: it does not answer the question itself (Sentence 1 is not a direct answer to the question 'What is withdrawal from PCP like?' because it merely states that withdrawal signs and symptoms have been discussed, rather than describing what the withdrawal is actually like.); but: NOT accepted: it is about something else than the short answer (Sentence 1 is not a direct answer to the question 'What is withdrawal from PCP like?' because it merely states that withdrawal signs and symptoms have been discussed, rather than describing what the withdrawal is actually like.); how1: accepted"
  },
  "sources": [
   {
@@ -102,10 +106,10 @@
      "metadata_source": "crossref",
      "metadata_route": "Crossref's API, read by scripts/auto/papers.py",
      "verified_by": "the system (scripts/auto)",
-     "verified_on": "2026-12-13",
+     "verified_on": "2026-12-15",
      "retraction_check": {
       "status": "clear",
-      "checked_on": "2026-12-13"
+      "checked_on": "2026-12-15"
      }
     },
     "volume": "17",
@@ -130,19 +134,28 @@
     {
      "passage": 20,
      "where": "1. Introduction › 1.2. About 3-Methoxy-Phencyclidine › 1.2.3. The Effects of Other PCP-Derivatives and Novel Dissociative Compounds",
-     "quote": "The development of addiction with withdrawal signs and symptoms has been discussed for both PCP/PCP-analogues and ketamine, while more specific chronic effects may include anxiety disorders and suicidal thoughts for PCP/PCP-analogues and impairment of attention and recall, psychosis, and hallucinogen-persisting perception disorder for ketamine.",
-     "text": "Withdrawal from PCP and its analogues can include signs and symptoms such as anxiety, suicidal thoughts, impaired attention and recall, psychosis, and hallucinogen‑persisting perception disorder.",
+     "quote": "The development of addiction with withdrawal signs and symptoms has been discussed for both PCP/PCP‑analogues and ketamine,",
+     "text": "Withdrawal signs and symptoms have been discussed for PCP and PCP‑analogues.",
      "id": "F1",
      "second_hand": ""
     }
    ],
-   "limits": [],
+   "limits": [
+    {
+     "passage": 21,
+     "where": "1. Introduction › 1.3. Limitations and ‘Unmet Needs’",
+     "quote": "once the acute symptoms of intoxication are remitted, patients are usually discharged from the hospital within a few days, and information on what happens afterward is missing.",
+     "text": "Information on the course of withdrawal after discharge is missing.",
+     "id": "L1",
+     "second_hand": ""
+    }
+   ],
    "tag": "A"
   }
  ],
  "parts": [],
  "complete": false,
- "missing": "",
+ "missing": "The specific signs and symptoms of PCP withdrawal",
  "wanted": [
   {
    "doi": "10.1016/j.neuint.2007.06.019",
@@ -199,6 +212,14 @@
    "why": "the second reader did not accept the answer",
    "short": "",
    "complete": false
+  },
+  {
+   "on": "2026-12-13",
+   "lane": 20,
+   "status": "none",
+   "why": "no draft passed: not accepted at try 1: a second reader did not accept short (The passage assigns anxiety and suicidal thoughts to PCP/PCP-analogues as chronic effects, and impairment of attention and recall, psychosis, and hallucinogen-persisting perception disorder to ketamine, but the sentence groups all of these ); but (The passage does not state that this information comes from a review of existing literature rather than new clinical trials, though the paper's title mentions a literature review.). Say only what the items say, answer the question itself, and let the But be a limit of that answer.",
+   "short": "",
+   "complete": false
   }
  ],
  "looked": [
@@ -212,20 +233,14 @@
     {
      "kind": "text",
      "text": "Literature review and case report on 3‑MeO‑PCP",
-     "quote": "3-Methoxy-Phencyclidine (3-MeO-PCP), a non-competitive antagonist of glutamate N-methyl-D-aspartate (NMDA) receptors, belongs to the phencyclidine-like subfamily of arylcyclohexylamines and has gained",
+     "quote": "3‑MeO‑PCP is usually consumed through sniffing, followed by oral intake.",
      "why": "the sentence is not carried by its quote and passage"
     },
     {
      "kind": "limit",
-     "text": "The reported withdrawal signs may be confounded by concurrent use of other substances, making it difficult to attribute them solely to PCP.",
-     "quote": "Further, because of the pharmacodynamic/kinetic interactions between compounds, the concurrent intake of several substances (primarily alcohol and stimulants like amphetamines and cocaine, followed by",
+     "text": "Specific withdrawal symptoms and their frequency are not detailed.",
+     "quote": "The development of addiction with withdrawal signs and symptoms has been discussed for both PCP/PCP‑analogues and ketamine,",
      "why": "the sentence is not carried by its quote and passage"
-    },
-    {
-     "kind": "limit",
-     "text": "There is limited information on the course and duration of PCP withdrawal after hospital discharge.",
-     "quote": "Once the acute symptoms of intoxication are remitted, patients are usually discharged from the hospital within a few days, and information on what happens afterward is missing.",
-     "why": "its quote does not stand in a passage that was shown (or is shorter than 3 words or 20 letters)"
     }
    ]
   },
@@ -261,86 +276,137 @@
    "F1"
   ],
   "direct": "",
-  "but": [],
+  "but": [
+   "L1"
+  ],
   "how": [
    [
     "F1"
    ]
   ],
-  "unanswered": ""
+  "unanswered": "The specific signs and symptoms of PCP withdrawal"
  },
  "panel_gap": [],
  "own": {
   "model": "pharmakon-check-0",
   "threshold": 0.05,
   "scores": {
-   "short": 0.1898,
-   "but": 0.0853,
-   "how1": 0.7135
+   "short": 0.9872,
+   "but": 0.9854,
+   "how1": 0.9894
   },
   "scores_quotes_alone": {
-   "short": 0.2459,
-   "but": 0.056,
-   "how1": 0.1546
+   "short": 0.9798,
+   "but": 0.7862,
+   "how1": 0.9822
   }
  },
  "tries": [
   {
-   "try": 1,
+   "try": 2,
    "why": "the short answer or the But was not accepted: written again",
    "parts": [
     {
      "part": "short",
-     "text": "Withdrawal from PCP [phencyclidine] and similar drugs can include anxiety, suicidal thoughts, trouble paying attention or remembering things, psychosis [a loss of contact with reality], and hallucinogen-persisting perception disorder [seeing or hearing things long after use].",
+     "text": "Withdrawal signs and symptoms have been discussed for PCP and similar drugs.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "pepe_2024",
        "where": "1. Introduction › 1.2. About 3-Methoxy-Phencyclidine › 1.2.3. The Effects of Other PCP-Derivatives and Novel Dissociative Compounds",
-       "quote": "The development of addiction with withdrawal signs and symptoms has been discussed for both PCP/PCP-analogues and ketamine, while more specific chronic effects may include anxiety disorders and suicidal thoughts for PCP/PCP-analogues and impairment of attention and recall, psychosis, and hallucinogen-persisting perception disorder for ketamine.",
+       "quote": "The development of addiction with withdrawal signs and symptoms has been discussed for both PCP/PCP‑analogues and ketamine,",
        "sha": "e8666ad99d35c3b4"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage assigns anxiety and suicidal thoughts to PCP/PCP-analogues as chronic effects, and impairment of attention and recall, psychosis, and hallucinogen-persisting perception disorder to ketamine, but the sentence groups all of these "
+     "said": "it does not answer the question itself"
     },
     {
      "part": "but",
-     "text": "This information comes from a review of existing literature rather than new clinical trials.",
+     "text": "Information on what happens after people leave the hospital is missing.",
      "rests_on": [
       {
-       "label": "F1",
+       "label": "L1",
        "ref": "pepe_2024",
-       "where": "1. Introduction › 1.2. About 3-Methoxy-Phencyclidine › 1.2.3. The Effects of Other PCP-Derivatives and Novel Dissociative Compounds",
-       "quote": "The development of addiction with withdrawal signs and symptoms has been discussed for both PCP/PCP-analogues and ketamine, while more specific chronic effects may include anxiety disorders and suicidal thoughts for PCP/PCP-analogues and impairment of attention and recall, psychosis, and hallucinogen-persisting perception disorder for ketamine.",
-       "sha": "e8666ad99d35c3b4"
+       "where": "1. Introduction › 1.3. Limitations and ‘Unmet Needs’",
+       "quote": "once the acute symptoms of intoxication are remitted, patients are usually discharged from the hospital within a few days, and information on what happens afterward is missing.",
+       "sha": "81264752f3deeedc"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage does not state that this information comes from a review of existing literature rather than new clinical trials, though the paper's title mentions a literature review."
+     "said": "it is about something else than the short answer"
     },
     {
      "part": "how1",
-     "text": "A review of literature noted that withdrawal signs and symptoms can include anxiety, suicidal thoughts, impaired attention and recall, psychosis, and hallucinogen-persisting perception disorder.",
+     "text": "Withdrawal signs and symptoms have been discussed for PCP and PCP-analogues.",
      "rests_on": [
       {
        "label": "F1",
        "ref": "pepe_2024",
        "where": "1. Introduction › 1.2. About 3-Methoxy-Phencyclidine › 1.2.3. The Effects of Other PCP-Derivatives and Novel Dissociative Compounds",
-       "quote": "The development of addiction with withdrawal signs and symptoms has been discussed for both PCP/PCP-analogues and ketamine, while more specific chronic effects may include anxiety disorders and suicidal thoughts for PCP/PCP-analogues and impairment of attention and recall, psychosis, and hallucinogen-persisting perception disorder for ketamine.",
+       "quote": "The development of addiction with withdrawal signs and symptoms has been discussed for both PCP/PCP‑analogues and ketamine,",
+       "sha": "e8666ad99d35c3b4"
+      }
+     ],
+     "ok": true
+    }
+   ]
+  },
+  {
+   "try": 3,
+   "why": "the last draft: no answer",
+   "parts": [
+    {
+     "part": "short",
+     "text": "Withdrawal signs and symptoms have been discussed for PCP and similar drugs.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "pepe_2024",
+       "where": "1. Introduction › 1.2. About 3-Methoxy-Phencyclidine › 1.2.3. The Effects of Other PCP-Derivatives and Novel Dissociative Compounds",
+       "quote": "The development of addiction with withdrawal signs and symptoms has been discussed for both PCP/PCP‑analogues and ketamine,",
        "sha": "e8666ad99d35c3b4"
       }
      ],
      "ok": false,
      "by": "the second reader",
-     "said": "The passage discusses withdrawal signs and symptoms generally for PCP and ketamine, but associates the specific list of effects (attention, recall, psychosis, hallucinogen-persisting perception disorder) with chronic effects of ketamine rat"
+     "said": "it does not answer the question itself (Sentence 1 is not a direct answer to the question 'What is withdrawal from PCP like?' because it merely states that withdrawal signs and symptoms have been discussed, rather than describing what the withdrawal is actually like.)"
+    },
+    {
+     "part": "but",
+     "text": "Information on what happens after patients are discharged from hospital is missing.",
+     "rests_on": [
+      {
+       "label": "L1",
+       "ref": "pepe_2024",
+       "where": "1. Introduction › 1.3. Limitations and ‘Unmet Needs’",
+       "quote": "once the acute symptoms of intoxication are remitted, patients are usually discharged from the hospital within a few days, and information on what happens afterward is missing.",
+       "sha": "81264752f3deeedc"
+      }
+     ],
+     "ok": false,
+     "by": "the second reader",
+     "said": "it is about something else than the short answer (Sentence 1 is not a direct answer to the question 'What is withdrawal from PCP like?' because it merely states that withdrawal signs and symptoms have been discussed, rather than describing what the withdrawal is actually like.)"
+    },
+    {
+     "part": "how1",
+     "text": "Withdrawal signs and symptoms have been discussed for PCP and PCP-analogues.",
+     "rests_on": [
+      {
+       "label": "F1",
+       "ref": "pepe_2024",
+       "where": "1. Introduction › 1.2. About 3-Methoxy-Phencyclidine › 1.2.3. The Effects of Other PCP-Derivatives and Novel Dissociative Compounds",
+       "quote": "The development of addiction with withdrawal signs and symptoms has been discussed for both PCP/PCP‑analogues and ketamine,",
+       "sha": "e8666ad99d35c3b4"
+      }
+     ],
+     "ok": true
     }
    ]
   }
  ],
- "soft": "the writer's reply was not in the form asked for",
  "place": {
   "home": "pcp",
   "also": [],
