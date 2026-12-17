@@ -16,3 +16,7 @@
 - Harvey Discussion P6 calls the breath alcohol histogram Figure 3; it is Figure 4. Not used.
 
 Checks: anchor check 20/20 clean; schema valid; 4 slim cards pass check_card.py. No patch; no existing answer covered these myths.
+
+## Fix pass after checker 1261 (2026-12-18)
+All 11 corrections carried through statement, plain, magnitude, limits, lines and cards. Cutting down: 4.2% to 7.2% of heavy smokers cut down, by at least half in two cohorts and to a lower band in the third. COVID-19: the heaviness analysis covered 114,080 people who had ever smoked; the infection result now reads "not clearly linked"; the genetic part is described as White British only. Beer goggles: landscapes (P = 0.050) and same-sex faces are kept as slightly lower ratings; dropped the closing-time result, the tablet and the funding sentence. Hackshaw: dropped "generally healthy".
+New anchors: hackshaw Discussion P6 (second-hand smoke among never smokers); clift Methods > Study design P2 (England, 1 January to 18 August 2020); clift Discussion P6 (selective testing); maynard METHODS > Materials P1 (40 faces, 20 landscapes, 7-point scale); maynard DISCUSSION P1 (same-sex caution); harvey Method > Materials P2 (photographs); harvey Introduction P2 (second-hand meta-analysis, 16 studies, n = 1811).
