@@ -16,3 +16,7 @@
 ## Checks
 Anchor check 29/29 clean; schema valid; 4 cards pass check_card.py; no patch needed (no existing answer covers these myths).
 For the editor: add the three answers to the myths list in `data/site/pages.json` and add reference entries.
+
+## Fix pass after checker 1313 (2026-12-18)
+All corrections are carried through. Pneumococcal: "case-control" (not "nested"); the question asks about a link; short line 29 words. Testosterone: the review is described by its search only; "two small studies"; the plain speaks of how common, not cause. LSD: the dose is called relatively high for microdosing; no gap implied; side effects and dropouts come first. Cards: 3 new (pneumonia and other forms; a third to all; hormone checks). Heroin keeps one card, because no second fact about heroin is carried.
+New anchors: devries Discussion P3; coluzzi Methods P1-P2; mueller Methods > Study Design P1, Procedures P2-P3 with Study Medication P1, Discussion P8-P9.
