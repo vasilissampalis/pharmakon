@@ -45,8 +45,28 @@ def packet(e):
     p = packet0(e)
     pages = L.page_texts(textdir, e["reference"], e.get("page", ""))
     have = p["packet"] + "\n" + p.get("packet_layout", "")
+    if pages and p["quote_found"] and pages[0][0] == 0 and not WHOLE:
+        # (h26, 17 December 2026) PMC HTML: the whole text cut at 12,000 characters lost the Results and Discussion. Add, after the
+        # paragraph, each other paragraph or table row (with its table's title) that holds a number the paragraph lacks.
+        miss = L.missing_numbers(e["extracted"], have)
+        if miss:
+            ls = pages[0][1].split("\n"); add, seen = [], set(p["packet"].split("\n"))
+            for m in miss:
+                num = re.sub(r"[^\d.]", "", str(m)).strip(".")
+                if not num: continue
+                for k, x in enumerate(ls):
+                    if x in seen or not re.search(r"(?<![\d.])" + re.escape(num) + r"(?![\d])", x): continue
+                    if not (x.startswith("[P") or "|" in x or x.startswith("[TABLE")): continue
+                    if "|" in x and not x.startswith("[P"):
+                        t0 = next((ls[j] for j in range(k, -1, -1) if ls[j].startswith("[TABLE]")), "")
+                        if t0 and t0 not in seen: add.append(t0); seen.add(t0)
+                    add.append(x); seen.add(x)
+            if add:
+                p["packet"] = (p["packet"] + "\n\n[other passages of the paper holding the anchor's numbers]\n" + "\n".join(add))[:20000]
+                p["packet_scope"] = "PMC HTML: the paragraph with its neighbours, and the paper's other paragraphs or table rows that hold the anchor's numbers"
+        return p
     if pages and p["quote_found"] and (WHOLE or L.missing_numbers(e["extracted"], have)):
-        p["packet"] = "\n\n".join(f"[page {n}]\n{t}" for n, t, _ in pages)[:12000]
+        p["packet"] ="\n\n".join(f"[page {n}]\n{t}" for n, t, _ in pages)[:12000]
         p["packet_scope"] = "whole cited page(s): the paragraph alone lacked some of the anchor's numbers"
         if re.search(r"(?i)table|figure|fig\.", e.get("locator", "")):
             p["packet_layout"] = "\n\n".join(f"[page {n}]\n{lt}" for n, _, lt in pages)[:12000]
