@@ -31,3 +31,10 @@ non-neighbouring sections (music 2; physicians 1, 4, 10) narrowed to the paragra
 81% of the 647, Methods setting, Introduction on what the programmes do, response to positive tests). Hudgins anchor 6's locator
 now names Table 2. Plain lines: "misuse or use disorder"; the 81 in 100 is of the 647. Removed heroin card replaced by one on the
 four who left after naltrexone's side effects. Anchor check: 12 unchecked anchors, 0 to fix.
+
+## Fix pass after the editor's reads (2026-12-17)
+
+Music: t = 1.72 with p < 0.05 does not fit 15 people (about p = 0.054 one-tailed, editors' calculation); statement and magnitude now say
+only the randomization test is significant as printed. Youth: the Discussion's 25% of young adults against the table's 26.1% named.
+Physicians: the repeat-positive card names its group (126 among the 647). No new anchors (anchor 6 of the youth answer and anchor 6 of
+the music answer already carry the figures).
