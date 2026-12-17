@@ -1039,3 +1039,12 @@ page states the same in public terms. The project's history is in the GitHub rep
   the opioid system, LSD and pain, CBD and liver enzymes, the alcohol harm paradox, teen drinking's fall, coca leaf, hepatitis C reinfection and
   more. Writers 1171-1180; checkers 1181-1194; the editor read ALL 30 in full against the papers (editor-sample.md, editor-full-A to D: 60 problems
   found and fixed, none changing a direction; the CBD answer's grade raise removed); final re-check 1195. Packets fixed twice for PMC texts.
+- 2.38.6 (18 December, small hours): batch h27, 30 checked myth answers from 32 open-access papers (round papers-2026-12-17b): astronauts and
+  sleeping pills, NFL players and opioids, truck drivers and speed, cash for people without homes, managed alcohol, child removal and overdose,
+  ketamine and the pull of alcohol and cocaine, ibogaine and veterans, ayahuasca and grief, polonium in smoke, quitting unaided, roll-your-own,
+  the 27 club, Bronze Age drugs in hair, centenarians, lawyers' drinking, the women-men drinking gap, sport and young people's drinking,
+  treatment in prison, deaths after release, older adults' overdoses, sleeping pills and death, red wine headaches, alcohol and sex, people born
+  painless, dancing and pain, catnip and mosquitoes, an octopus on MDMA, flies kept from mating, how magic mushrooms evolved. Writers 1201-1210;
+  checkers 1211-1220; re-checks 1221-1222; the editor's sample (12 problems in 6) and full reads of the other 24 (55 problems), all applied by
+  the editor's readers; final re-checks 1223-1224. shohat-ophir_2012's correction checked in PubMed (editor.md). v65_packets.py now also takes
+  the editor's readers' anchors.
