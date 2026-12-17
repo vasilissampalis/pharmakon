@@ -1058,3 +1058,13 @@ page states the same in public terms. The project's history is in the GitHub rep
   1271-1272; the editor's full reads of all 30 (A-E, 53 problems, 3 new anchors); final re-checks 1273-1274. New: an anchor may cite a paper's
   published abstract in PubMed ("PubMed abstract", v65_lib); two reference ids aligned with the study keys (rioufranca_2010,
   ribouletzemouli_2024).
+- 2.38.8 (18 December): batch h29, 23 checked myth answers and one patched answer from 24 open-access papers (round papers-2026-12-18b):
+  ketamine hidden under anaesthesia, needle exchanges and street syringes, paracetamol and warmth for others' joy, US and English dentists, the
+  emergency doctor on shift and long-term opioids, overdose death rates by race, opioids and pneumococcal disease, opioids and testosterone, LSD
+  for ADHD, the year after an overdose, care homes refusing patients on addiction treatment, a supervised injection site and treatment entry,
+  treatment by video, take-home methadone, psilocybin and arrests, a first psychedelic and later drinking, teens, psychedelics and psychosis,
+  side-effect reporting in psilocybin trials, nature connection, meth and the lungs' arteries, untrained naloxone rescuers (and benzodiazepine
+  use after naloxone training, a patch to cl_opi_naloxone_risk_compensation), drug law reform and use, college students' drug disorders.
+  Writers 1301-1308; checkers 1311-1318; re-checks 1321-1322 (writer 1307's anchors, which it had marked from its checker's verdicts by hand,
+  set back and checked blind: editor.md); the editor's full reads A-D (61 problems, 6 new anchors); final re-checks 1323-1324. Reference ids
+  devries_2020 and doesimkins_2014 aligned with the study keys.
