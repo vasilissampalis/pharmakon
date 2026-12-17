@@ -174,6 +174,12 @@ def page_texts(textdir, ref, spec, layout=True):
     """[(N, reading-order text, layout text)] for the pages an anchor cites; empty when no text was prepared."""
     d = pathlib.Path(textdir) / ref
     out = []
+    if re.search(r"(?i)\bPubMed abstract\b", str(spec)):
+        f = d / "pubmed_abstract.txt"
+        if f.exists():
+            t = f.read_text(encoding="utf-8", errors="replace")
+            return [(0, t, t)]
+        return out
     if re.search(r"(?i)\bPMC HTML\b", str(spec)):   # (h25, 17 December 2026) open-access full text from PMC: scripts/editor/v65_pmc.py
         f = d / "pmc.txt"
         if f.exists():
