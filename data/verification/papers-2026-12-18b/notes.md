@@ -111,8 +111,8 @@ surveys show links, not causes: say "linked to" unless the paper is a randomised
     those with the idiopathic form, and 69% were women. Limits: small group, registry, cross-sectional; the paper's introduction gives the
     background that methamphetamine is a recognised cause. Harm stated plainly. Section m-stimulants; pages Methamphetamine.
 21. **Do you need medical training to reverse an overdose with naloxone?** doesimkins_2014, PMC4004504. Massachusetts overdose-education and
-    naloxone programme, 2006-2010, 4,926 people who use drugs: 373 reported 599 rescues; people who had never been trained but were handed a
-    kit by someone who had did as well as trained rescuers (calling for help, rescue breathing, staying, naloxone working), and heroin use did
+    naloxone programme, 2006-2010, 4,926 people who use drugs: 373 reported 599 rescues; rescuers the programme had never trained did as well as
+    trained ones (calling for help, rescue breathing, staying, naloxone working), and heroin use did
     not rise after training. Limits: self-report, retrospective; the emergency steps are his own text (CLAUDE.md): state the finding and point
     to the emergency numbers. Section m-opioids; pages Heroin, Opioids.
 22. **Does relaxing drug laws make more people use drugs?** scheim_2020, PMC7507857. Systematic review of 114 studies of decriminalisation
