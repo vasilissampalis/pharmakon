@@ -12,3 +12,6 @@ All three myths are new answers (no existing answer on transplants, opioid-induc
 - Muller: the 1.45 to 7.5 pmol/g range is in the abstract only; the Results give 7.46 for the hippocampus.
 
 No paper added nothing. Muller's nicotine-triggered release in cells is in the statement only, kept off the lines and cards so it is not misread as a claim about smoking.
+
+## Fix pass (checker 1189)
+I followed every correction through the statements, plain paragraphs and lines. The organ discards are now worded as the authors' suggestion. The heroin lines no longer say "not real pain", and the paper's own inconsistency about change during treatment is stated. The "addiction disorder" qualifier is kept. The morphine answer now says the abstract's "identical" is about one patient, and the nerve-cell location in mice is given for the cerebellum only. Nine new anchors carry facts that the corrections took off checked anchors. The 8 anchors the checker could not find are kept unchanged for the re-check. For Glattard [5] and [6], the locate words now sit in the paragraphs that hold their numbers. The anchor check is clean. One checked anchor (Compton [9]) still says "non-drug users". It is the checker's wording, and I left it unedited because checked anchors are not edited.
