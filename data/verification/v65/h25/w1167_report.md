@@ -19,3 +19,15 @@ lifetime health-care costs, absinthe/thujone/wormwood and wastewater/benzoylecgo
 
 Disagreements with abstracts: none material. The abstract's "at least 27 ± 5 doses" matches Table 2.
 Slim cards written for all three papers (check_card clean).
+
+## Fix pass after checker 1168 (2026-12-17)
+
+All 12 corrected anchors were left as the checker wrote them. Removed details still in the text were re-anchored with 13 new
+anchors (anchor check: 13 anchors, 0 to fix): van Baal funding, Dutch inputs, unrelated-disease costs, and the cohort size
+(500 + 500) behind the euro totals; Padosch closing conclusion, competing interests, animal-experiment materials, bans
+1905/1908/1913/1923, Prestwich, the 35 mg/l EU limit and the THC hypothesis; Zuccato funding and the "lost or degraded" argument.
+The pilot study's authorship (Kröner) is dropped from the statement and grade: the text gives only initials (LUK). Absinthe
+plain now says "wormwood oil or extract". New nicotine card (health-care costs only) replaces the removed one.
+**For the editor:** the one quote of `cl_alc_absinthe_hallucinations` still sits on checked anchor 0, whose corrected extract is
+the abstract only; the quoted words are in the Conclusion, now carried by new anchor 16. I did not edit the checked anchor:
+move the quote to anchor 16 or drop it.
