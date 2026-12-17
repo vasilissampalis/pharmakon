@@ -21,3 +21,11 @@ no patch. Anchor check: 36 anchors, 0 to fix. Schema valid; three slim cards (ch
 
 Disagreements between abstracts and full texts: none material. No paper added nothing. Pages: cocaine; general, heroin,
 methadone-buprenorphine; caffeine.
+
+## Fix pass after checker 1185 (2026-12-17)
+
+Five new anchors (anchor check: 0 to fix); no checked anchor edited. Bauer: 'indefensible', 'no efficacy studies' and 'premature' each on
+its own paragraph; Table 1 counts on a new anchor naming Table 1 as printed. **For the editor:** pmc.txt's Table 1 has eight rows, 1986 to
+2006 (Siegel and ElSohly 1986 included); the checker's packet showed six. As printed: six give cocaine in the tea, six tested urine and
+all six found benzoylecgonine (Floren: negative after 24 h). Wright: 'sucrose alone' re-anchored on the abstract. Chacón: '81 matches 82'
+dropped; plain and cards say 'over a third' lost. Plain texts follow the fixed lines (Peru from 2500 BC; coca leaf use; the plant supplies it).
