@@ -49,3 +49,4 @@ named paths, never `-A`; see the sync line below).
 - Sync with `git fetch -q origin main && git merge --ff-only -q origin/main` (never pull --rebase while another writer's files are open); if the
   push is refused, `git fetch -q origin main && git merge --no-edit -q origin/main`, then push again. All agents share this one clone: commit only
   your own named files. The automatic lane also pushes to main every few minutes: that is normal.
+- notes.md names the coffee and liver cancer meta-analysis `bai_2016`; its reference id (Crossref's first author) and text folder are `lv_2016`.
