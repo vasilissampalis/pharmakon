@@ -18,3 +18,8 @@ I followed every correction through the statements, plain paragraphs and lines. 
 
 ## Re-check 1194 followed through
 Four new anchors, all on Glattard and Muller: Glattard's serum-levels paragraph 2 (the IL-8 concentration matching septic levels, in the authors' words), Glattard's Table 1 age row (11 patients with sepsis), Muller's abstract (1.45 to 7.5 pmol/g) and Muller's Methods > Animals (adult male C57BL/6 mice). The plain paragraphs now state the wide ranges of doubt for organs and no longer overstate the authors' view of morphine's role.
+
+## Editor's full read (editor-full-A) followed through
+- Organs: against donors who died of illness, the answer now says "if anything, slightly more likely", with every interval including no difference and the second analysis's lower risk for kidney and liver recipients (statement), and "at least as likely" (plain). The authors' "or at least no worse" is kept. The imprecision note now names the wide lung intervals. New anchor: [14], Sensitivity Analyses.
+- Heroin: the "not significant" sentence is now placed in a later Results paragraph, not the same one.
+- Morphine: release is now said to be shown in human cells only. The comparison group is given as Figure 6 gives it (6) and as Table 1 gives it (13), and both count gaps are in the limits. The 70% of 26 cells is now tied to M6G and morphine, not to 0.1 nM (statement and magnitude). The short line names the comparison group. how[3] keeps "or make it worse". New anchor: [23], Figure 6 legend. The status is still replicated-same-team; the editor may change it to single study.
