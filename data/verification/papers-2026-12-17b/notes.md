@@ -14,7 +14,7 @@ mouse, fly or octopus stand for people.
    pain back (Minett). Limits: Habib is one case report; Minett mostly mice plus one person; rare genes, not something to copy. The surprise:
    the body makes its own cannabis- and opioid-like painkillers, and some people are born with them turned up.
 2. **Is ecstasy's 'love drug' effect just a human party thing?** edsinger_2018, PMC13460050. Octopuses (Octopus bimaculoides) are loners, yet
-   after MDMA they spent more time near another octopus and touched it more; their serotonin transporter site that MDMA binds is like ours.
+   after MDMA they spent more time in the chamber next to another octopus; the site on their serotonin transporter that MDMA binds is like ours.
    Limits: a few animals in a lab; no amounts; says nothing about MDMA's risks in people (cl_mdma answers).
 3. **Is drinking to drown a rejection only a human thing?** shohat-ophir_2012, PMC3909676. Male fruit flies rejected by females preferred food
    laced with alcohol; mating raised a brain signal (neuropeptide F) and lowered the pull of alcohol, and turning that signal on artificially was
@@ -97,7 +97,8 @@ mouse, fly or octopus stand for people.
    more; cancer was 35% more common in the heaviest users. Limits: observational; people who need sleeping pills may be sicker in ways not
    measured; cannot prove the pills caused deaths. No amounts beyond "even a few pills a year".
 26. **Do people who live to 100 never drink?** rajpathak_2011, PMC6034120. 477 Ashkenazi Jewish people aged 95-109 living independently drank
-   alcohol daily, smoked, exercised and dieted about as often as people of their birth cohort in a national survey. Limits: survivors only,
+   alcohol daily, exercised and dieted about as often as people of their birth cohort in a national survey, and 59.6% of the men had smoked
+   (fewer than the 74.5% of men in that survey). Limits: survivors only,
    remembered habits, one community; genes may protect them; it is not a licence to drink.
 27. **Are overdoses only a young people's problem?** imtiaz_2024, PMC11301229. In Canada, overdose deaths among people aged 65 and over more
    than doubled from 2000 to 2022, and opioid overdose deaths in that age group in Ontario more than tripled. Limits: rates per million in the
