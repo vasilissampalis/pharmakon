@@ -14,3 +14,5 @@ Where abstracts or notes and the full text differ:
 - Firth, Socías, Sheehan, Kennedy: no tables in the PMC text; figures come from the running text.
 
 Every paper was used. No filter stopped any step.
+
+Fix pass after checker 1186: corrections followed through statement, plain and lines; anchors [12] and [13] of cl_can_legal_arrest_gap restated without the unit's digits (the paragraph lacked "100 000", which sent the packet to the paper's opening); two new anchors (z-scores, family-history definition); two cards added where the checker removed weak ones.
