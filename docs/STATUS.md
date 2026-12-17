@@ -1033,3 +1033,9 @@ page states the same in public terms. The project's history is in the GitHub rep
 - 2.38.4 (17 December, later): Insight's index had not been built in the deploys since the `tokenizers` package reached 1.0 (it removed
   BertWordPieceTokenizer; the deploy log said "ImportError" and the build went on with the search answering by words only). Every workflow now
   pins `"tokenizers<1"`; with 0.23.3 the index builds (807 answers, 5,031 wordings).
+- 2.38.5 (17 December, night): batch h26, 30 checked myth answers from 35 open-access papers (round papers-2026-12-17, found by the editor's
+  finder): overdose donors' organs, the body's own morphine, drinking after learning, pain sensitivity on heroin and treatment, doctors' recovery,
+  heavy drinkers not dependent, airway cells after quitting, cannabis and head-and-neck cancer, legal cannabis and the racial arrest gap, music and
+  the opioid system, LSD and pain, CBD and liver enzymes, the alcohol harm paradox, teen drinking's fall, coca leaf, hepatitis C reinfection and
+  more. Writers 1171-1180; checkers 1181-1194; the editor read ALL 30 in full against the papers (editor-sample.md, editor-full-A to D: 60 problems
+  found and fixed, none changing a direction; the CBD answer's grade raise removed); final re-check 1195. Packets fixed twice for PMC texts.
