@@ -58,6 +58,21 @@ def packet0(e):
     q = e.get("locate") or e.get("quote", "")
     for n, t, lt in pages:
         kind, s, en = L.find_quote(q, t) if q else (None, 0, 0)
+        if kind and n == 0:
+            # (h26, 17 December 2026) PMC HTML text (v65_pmc.py): one paragraph a line. The packet is the paragraph that holds the
+            # locating words with the one before and after it, and every table the locator names, whole (a character window cut tables).
+            ls = t.split("\n"); i = t[:s].count("\n")
+            out = ls[max(0, i - 1): i + 2]
+            for m in re.finditer(r"(?i)table\s+(\d+|[ivx]+)", e.get("locator", "")):
+                lab = m.group(1)
+                j = next((k for k, x in enumerate(ls) if re.match(r"\[TABLE\]\s+Table\s+" + re.escape(lab) + r"\b", x, re.I)), None)
+                if j is None: continue
+                k = j + 1
+                while k < len(ls) and not re.match(r"(\[P\d+\]|##|\[FIGURE\]|\[TABLE\] )", ls[k]): k += 1
+                out += ["", *ls[j:k]]
+            head = next((ls[k] for k in range(i, -1, -1) if ls[k].startswith("## ")), "")
+            pk = "\n".join([head] + out).strip()
+            return {"quote_found": kind, "page": n, "packet": pk[:14000], "packet_scope": "PMC HTML: the paragraph with the one before and after, and each table the locator names, whole"}
         if kind:
             bl = blocks(t)
             k = next((i for i, (b0, b1) in enumerate(bl) if b0 <= s < b1), None)
