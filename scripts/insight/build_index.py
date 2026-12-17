@@ -208,7 +208,7 @@ def encoder(): return PyEncoder()
 
 
 def tokenizer():
-    from tokenizers import BertWordPieceTokenizer
+    from tokenizers import BertWordPieceTokenizer   # needs tokenizers < 1.0 (1.0 removed it; every workflow pins "tokenizers<1", 17 December 2026)
     tok = BertWordPieceTokenizer(str(VENDOR / "vocab.txt"), lowercase=True)
     tok.enable_truncation(128)   # the page truncates at 128 tokens, [CLS] and [SEP] included; no padding
     return tok

@@ -51,7 +51,7 @@ jobs:
         run: |
           python3 -m venv .venv
           .venv/bin/pip install -q torch --index-url https://download.pytorch.org/whl/cpu
-          .venv/bin/pip install -q transformers sentencepiece protobuf numpy tokenizers onnx onnxruntime
+          .venv/bin/pip install -q transformers sentencepiece protobuf numpy "tokenizers<1" onnx onnxruntime
           .venv/bin/pip install -q lettucedetect || echo "the package for the word-marking models was not fetched"
           echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
       - name: The work, with notes

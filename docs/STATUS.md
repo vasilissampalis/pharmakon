@@ -1030,3 +1030,6 @@ page states the same in public terms. The project's history is in the GitHub rep
   absinthe and hallucinations (Padosch 2006), cocaine measured in river and sewage water (Zuccato 2005). Writers 1166-1167, checkers 1168-1169,
   re-check 1170, editor's sample (cl_coc_wastewater_estimate, every figure stands) and the editor's check of one follow-through anchor.
 - Insight's index is not built in the editor's workspace (Python package `tokenizers` missing here); the deploy run on GitHub builds it.
+- 2.38.4 (17 December, later): Insight's index had not been built in the deploys since the `tokenizers` package reached 1.0 (it removed
+  BertWordPieceTokenizer; the deploy log said "ImportError" and the build went on with the search answering by words only). Every workflow now
+  pins `"tokenizers<1"`; with 0.23.3 the index builds (807 answers, 5,031 wordings).

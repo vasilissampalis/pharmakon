@@ -57,7 +57,7 @@ jobs:
           # each fetch has its time, and what fails is written into the notes (a registry that does not answer must not hold a run for half an hour without a word)
           L="$RUNNER_TEMP/deploy.log"; echo "== packages ($(date -u +%H:%M:%S))" > "$L"
           python3 -m venv .venv
-          timeout 420 .venv/bin/pip install -q numpy tokenizers onnxruntime playwright jsonschema || echo "!! the python packages were not fetched ($?)" >> "$L"
+          timeout 420 .venv/bin/pip install -q numpy "tokenizers<1" onnxruntime playwright jsonschema || echo "!! the python packages were not fetched ($?)" >> "$L"
           echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
           timeout 300 .venv/bin/python -m playwright install chromium > /dev/null || echo "!! the browser for python was not fetched ($?)" >> "$L"
           timeout 300 npm install --no-save --no-package-lock --silent playwright > /dev/null 2>&1 || echo "!! the node package was not fetched ($?)" >> "$L"
