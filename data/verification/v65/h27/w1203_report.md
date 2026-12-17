@@ -19,3 +19,11 @@ Three new answers, read from the PMC full texts (figures and supplements not in 
   went with work conditions. Harms are the authors' background (second-hand).
 
 Slim cards: sc_barger_2014, sc_cottler_2011, sc_girotto_2014 (check_card clean). Anchor check clean (30 anchors); schema valid; validate.py 0 hard failures.
+
+## Fix pass after checker 1213 (2026-12-17)
+All corrections followed through. New anchors (8): astronauts [11] Methods > Procedures P2, [12] Discussion P4; NFL [9] Methods 2.1–2.2,
+[10] Abstract (53.4%, "current use 7%"); truck drivers [10] Results P10 (12 studies), [11] Results P11 + Table 3 (accidents under alcohol),
+[12] Discussion P4 (both measures underestimate), [13] Discussion P11 (impaired driving, call for hours and pay). NFL 13% now "at the time
+of the survey". Truck drivers: links from 12 of 36 studies, one or two each; pay only for stimulant medicines in one Australian study; "may";
+no claim about partying in short or statement. Four new cards replace 4, 6, 7, 8 (sources of opioids; Australian pay link; Thai 8 in 10;
+reports from 1 to 70 in 100). Anchor check clean; validate.py 0 hard failures.
