@@ -7,3 +7,7 @@ Three new answers, each from an open-access PMC full text. I searched all claims
 - `cl_alc_harm_paradox_deprivation` (18 anchors: 17 from Bellis 2016, 1 from Esser 2014): deprived people did not drink more (Table 1) and did not under-report more. At the same drinking level they smoked more, had more excess weight and poor diet, and binged more. The survey measured habits, not harms: the paradox itself comes from other studies and is marked second-hand. The "10.9 times" figure is taken from the Discussion text (it is drawn from Fig. 1). The pages include nicotine (two cards).
 
 Papers that added nothing: none.
+
+## Fix pass after checker 1182 (2026-12-17)
+
+I kept all 5 corrected anchors exactly as the checker wrote them. I re-anchored the dropped figures on their tables with 3 new anchors: Esser Table 2 (14.2% and 8.0%), Esser Table 1 (57.7% and 82.1%) and Bellis Table 3 (0.79). Anchor check: 3 anchors, 0 to fix. Sleep now reads as the paper says it: future work should measure it (statement, plain, how line, card). The answer on poorer drinkers no longer sums the two riskier levels, and its plain text now says "the increased-risk level", matching the fixed short line. The funding wording now follows the corrected anchor. A new nicotine card replaces the removed one: smoking, weight and bingeing are thought to add to alcohol's harm, and the survey itself measured habits.
