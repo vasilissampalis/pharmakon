@@ -21,3 +21,13 @@ polonium, unaided quitting or roll-your-own tobacco (grep of data/claims); no pa
 
 Slim cards: sc_zaga_2011, sc_chapman_2010, sc_marcilla_2014 (data/study-cards/_incoming/nicotine/). Anchor check clean (32 anchors); schema
 valid; validate.py 0 hard failures.
+
+## Fix pass (checker 1220), 2026-12-17
+
+Checker's three corrected anchors and fixed lines/cards were already applied by the editor; followed through into statement, plain and
+magnitude: fertilisers as what most cited authors stress; documents named as Philip Morris's; radiation alone does not cause the steep rise
+(review's wording); X-ray mismatch kept as editors' calculation; nicotine replacement's real-life hedge and "without help" including taxes,
+smoking rules and campaigns; aromatics lower only past the filter (higher in filters); "about three times" as an average; per-nicotine
+comparison covering filter and trap. Card 3's why now names nicotine replacement with the hedge. Weak cards replaced: quit card on the
+1980s British ex-smokers (false: "very difficult"); roll-your-own card on PAHs past the filter (7 of 11). No new anchors. Versions:
+polonium 0.2.0, quit 0.2.0, roll-your-own 0.3.0. Anchor check clean (32), schema valid, validate.py 0 hard failures.
