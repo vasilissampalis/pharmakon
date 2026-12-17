@@ -1048,3 +1048,13 @@ page states the same in public terms. The project's history is in the GitHub rep
   checkers 1211-1220; re-checks 1221-1222; the editor's sample (12 problems in 6) and full reads of the other 24 (55 problems), all applied by
   the editor's readers; final re-checks 1223-1224. shohat-ophir_2012's correction checked in PubMed (editor.md). v65_packets.py now also takes
   the editor's readers' anchors.
+- 2.38.7 (18 December): batch h28, 30 checked myth answers from 32 open-access papers (round papers-2026-12-18, found by the editor's finder):
+  very light smoking and the heart, smoking and COVID-19, beer goggles, why people misuse painkillers, punishing pregnancy, cannabis and
+  sedation, nicotine in vegetables, drug-company meals and overdose death rates, cocaine and body fat, tobacco smoke enemas, cannabis in
+  Barcelona's pharmacies, placebo in cannabis pain trials, coffee and suicide, newborn withdrawal care, the world's morphine gap, quitting after
+  lung cancer, cannabis arrests and use, legalisation and youth arrests, alcohol and atrial fibrillation, alcohol and creative puzzles, peers'
+  use overestimated, ADHD stimulants and bipolar mania, tramadol, quitting in pregnancy, sudden sniffing death, smoking bans and small bars,
+  opium and the heart, MDMA and social functioning, coffee after surgery, workplace overdoses. Writers 1251-1260; checkers 1261-1270; re-checks
+  1271-1272; the editor's full reads of all 30 (A-E, 53 problems, 3 new anchors); final re-checks 1273-1274. New: an anchor may cite a paper's
+  published abstract in PubMed ("PubMed abstract", v65_lib); two reference ids aligned with the study keys (rioufranca_2010,
+  ribouletzemouli_2024).
