@@ -4,3 +4,4 @@
 - Coffee-liver quotation moved from anchor 9 to the new anchor 12 that holds its words (Lv's conclusion paragraph).
 - Packets: two fixes to v65_packets.py for PMC HTML during this batch (whole paragraphs and named tables; the numbers' other passages instead of
   the text cut at 12,000 characters). Anchors marked not-found by checkers 1184, 1186, 1189 under the old packets were re-read in the re-checks.
+- Person-first wording: 'non-drug users' in a checked Compton anchor's extract changed by the editor to 'people who did not use drugs' (wording only; the paper's figures and meaning unchanged).
