@@ -10,3 +10,8 @@ doses a month (40,000 x 30) is marked as ours. Nothing to change.
 ## Editor's change
 cl_alc_absinthe_hallucinations: the one quotation moved from anchor 0 (corrected by checker 1168 to the abstract) to anchor 16 (Conclusion, whose
 words hold it; v65_anchorcheck clean).
+
+## Editor's check of the follow-through anchor
+cl_can_roadside_test_placebo [11] (Results > FST Performance and Officer Determinations, 2nd paragraph): 41 of 182 (22.5%), 32 impaired; 17 of 182
+(9.3%), 1 impaired; n = 128 classified impaired, 95 (74.2%) strongly and 32 (25.0%) somewhat believed THC, 127 (99.2%): all as printed; the
+editors' note (98 + 31 = 129 in the 1st paragraph; beliefs for 182 of 184) is right. Checked by the editor.

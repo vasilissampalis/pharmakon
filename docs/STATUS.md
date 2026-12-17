@@ -1020,3 +1020,13 @@ page states the same in public terms. The project's history is in the GitHub rep
 - Published: new cl_opi_stigma_policy, cl_gen_laws_research, cl_xc_real_harms, cl_aya_psychosis, cl_xc_research_safety, cl_xc_psychiatry_history, cl_sal_what_it_does, cl_n2o_harms_beyond_nerves, cl_can_legal_road_deaths; revised cl_gen_brain_disease (Volkow 2016, Heilig 2021), cl_n2o_nerve_damage (Garakani 2016).
 - Measure: Opus writers (effort high), Sonnet checkers (effort medium): about 165k agent tokens per published answer (1.81M agent tokens, 11 answers); no step stopped by a filter. Checkers 995, 996: 29 of 119 anchors corrected; re-check 997: 3 of 21.
 - Of the 180 unused rows of hart.tsv, 174 have no file in his folder: the next batch waits for him to save more.
+
+## 17 December 2026: site 2.38.3, batch h25 (open-access route)
+- His word of 17 December, 22:26: no more saved papers; expand from open-access papers or their abstracts, surprises on every subject. New route:
+  `scripts/editor/v65_pmc.py` fetches the PubMed Central full text by DOI into the scratch folder; anchors cite "PMC HTML" with section and
+  paragraph locators (the site's long-standing convention); `v65_lib.page_texts` reads it. No PDFs needed.
+- Six new checked answers from seven open-access papers (11 December round): roadside sobriety tests and placebo (Marcotte 2023), feeling high on
+  placebo cannabis (Metrik 2009, 2012), cannabis burned at funerals 2,500 years ago (Ren 2019), smokers' lifetime health-care costs (van Baal 2008),
+  absinthe and hallucinations (Padosch 2006), cocaine measured in river and sewage water (Zuccato 2005). Writers 1166-1167, checkers 1168-1169,
+  re-check 1170, editor's sample (cl_coc_wastewater_estimate, every figure stands) and the editor's check of one follow-through anchor.
+- Insight's index is not built in the editor's workspace (Python package `tokenizers` missing here); the deploy run on GitHub builds it.
