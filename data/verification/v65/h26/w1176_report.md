@@ -16,3 +16,5 @@ Where abstracts or notes and the full text differ:
 Every paper was used. No filter stopped any step.
 
 Fix pass after checker 1186: corrections followed through statement, plain and lines; anchors [12] and [13] of cl_can_legal_arrest_gap restated without the unit's digits (the paragraph lacked "100 000", which sent the packet to the paper's opening); two new anchors (z-scores, family-history definition); two cards added where the checker removed weak ones.
+
+Re-check 1193 followed through. One line for the editor: Sheehan does give the unit (Abstract, Results: "Rates were reported per 100 000"; Methods > Statistical Analysis Plan: "All values are reported as the mean number of arrests per 100 000 persons", with a space, so a search for "100,000" misses it). The event-study figures now carry no unit, as asked; a new anchor [16] carries the unit for the raw rates.
