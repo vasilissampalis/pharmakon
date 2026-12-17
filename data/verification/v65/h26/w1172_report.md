@@ -22,3 +22,12 @@ Anchor check: 38 anchors, 0 to fix. Claims valid against the schema; three slim 
   programme (stated).
 
 Pages: music general + heroin; youth prescription-opioids; doctors general. No paper added nothing.
+
+## Fix pass after checker 1184 (2026-12-17)
+
+Corrected anchors and the two fixed lines kept as the checker wrote them. Not-found anchors kept; those whose extract spanned
+non-neighbouring sections (music 2; physicians 1, 4, 10) narrowed to the paragraph their locate words sit in, the rest re-anchored:
+6 new anchors (Mallik Procedure; Hudgins Discussion 2nd paragraph for 12.6 per 100,000; McLellan Discussion 6th paragraph for the
+81% of the 647, Methods setting, Introduction on what the programmes do, response to positive tests). Hudgins anchor 6's locator
+now names Table 2. Plain lines: "misuse or use disorder"; the 81 in 100 is of the 647. Removed heroin card replaced by one on the
+four who left after naltrexone's side effects. Anchor check: 12 unchecked anchors, 0 to fix.
