@@ -1,0 +1,9 @@
+# Writer 1207, batch h27: report (2026-12-17)
+
+Three new answers, no patches (none existed; the Menorca answer leans on cl_can_ancient_ritual_smoke, objects in China, without repeating it).
+
+- **cl_gen_27_club** (general, section 10, m-stories; 7 anchors; very low; single study). Wolkewitz 2011, full text. No peak in deaths at 27 (0.57 per 100 musician-years at 27, 0.56 at 25, 0.54 at 32), but death rates two to three times the UK population's in the 20s and 30s. The paper records no causes of death: the answer says it cannot speak to drugs. The heroin-overdose remark for the 1980s is the authors' possibility, stated as such.
+- **cl_gen_bronze_age_hair** (general, section 12, m-stories; 10 anchors; very low; single study). Guerra-Doce 2023, full text. Notes.md says "about 3,000 years old"; the hair itself is radiocarbon-dated to median 779 cal BCE (Table 1), so the lines say about 2,800 years (editors' note), and the statement gives both. The paper says the hair's length points to about a year of intake, but also that segment analysis could not be done: stated as the authors' reading. The Discussion's plant-amount estimate is left out; toxicity is stated.
+- **cl_alc_centenarians_drink** (alcohol, section 10, m-everyday; pages alcohol and nicotine; 7 anchors; very low; single study). Rajpathak 2011, full text; Tables 1 to 3 are not in the PMC text, so figures come from the abstract and Results. The Results paragraph calls men's ever-smoking both higher in NHANES (74.5% vs 59.6%) and "similar" overall: the statement gives both, and no card turns on that difference. The group size for alcohol in the long-lived is not given. The paper calls itself a retrospective cohort; the card codes it cross-sectional (a comparison of recalled habits against a survey).
+
+Slim cards: sc_wolkewitz_2011, sc_guerra-doce_2023 (general), sc_rajpathak_2011 (alcohol). Anchor check clean (24 anchors), schema valid. No paper added nothing; no filter stopped a step.
