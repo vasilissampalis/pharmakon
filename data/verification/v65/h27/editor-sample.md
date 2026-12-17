@@ -127,3 +127,36 @@ stand.
 needed a fix, and three of the fixes fall on the short answer, the layer readers see first (an off-question figure, an unnamed comparison,
 a possibility stated as a finding). Most problems are minor, so the full read can be one pass per answer against the paper at the places
 the anchors name, with the short, plain and cards read first.
+
+## Applied (17 December 2026)
+
+Applied by `scripts/editor/apply_h27_sample.py` (every replacement must match once, or nothing is written). No checked anchor's text or
+locator was changed. Each changed answer got a version bump and a changelog line "Editor's sample read: …".
+
+- **cl_gen_bronze_age_hair** (0.2.2 → 0.2.3): plain "people on Bronze Age Menorca" and "are thought to get into hair from the blood";
+  statement "or, as they ask, drawing on carvings from a nearby cave, ceremonies led by shamans"; how[1] "in all three portions of the lock
+  that were tested". **New anchor [14]** (ai-located): Methods > Preparation of extracts and chemical analysis, 2nd paragraph, locate "A lock
+  of hair strands was minced with the use of scissors": one lock minced, three replicate samples taken from it.
+- **cl_benzo_hypnotic_mortality** (0.2.2 → 0.2.3): short "Not clearly. In US records, even people prescribed the fewest sleeping pills were
+  linked with about 3.6 times the risk of dying of matched patients prescribed none."; limits add that more medical care could have found
+  more cancers, which the authors doubt explains the link; how[3] adds "More check-ups could have found more cancers, which the authors doubt
+  explains it." **New anchor [12]** (ai-located): Discussion, 6th paragraph, locate "patients receiving hypnotics experienced more medical
+  care than non-users".
+- **cl_gen_born_painless** (0.2.2 → 0.2.3): statement's first sentence now says levels were raised in one woman's blood, and in mice and one
+  woman an opioid system an opioid blocker undid (in her, levels not measured); short "Not always. One painless woman had 70% more of the
+  body's own cannabis-like chemical in her blood; in another, blocking the body's own opioids brought pain back."; how_src[3] = habib_2019
+  only. Card 1 unchanged.
+- **cl_opi_nfl_players** (0.3.1 → 0.3.2): statement "12.7% lifetime non-medical use in the US general population of a comparable age (2.9
+  times; the national survey's narrower definition applies here too)"; plain "…against 2.5 in 100 of men their age in a national survey,
+  which counted misuse more narrowly." how[2] unchanged.
+- **cl_alc_women_men_gap** (0.2.1 → 0.2.2): short "Less and less. Pooling 50 population studies, men born around 1900 were 3 times as likely
+  as women to drink in risky ways; men born in the 1990s, 1.2 times."; how[0] "Drinking at all: men born around 1900 were 2.2 times as likely
+  as women, those born in the 1990s 1.1 times."; plain "…nearly closed among people born in the 1990s"; statement "narrowed …, little until
+  the cohorts born in the late 1960s and fast after them"; limits add "the risky-drinking ratio for those born 1991 to 2000 rests on 4
+  estimates from 3 studies" (anchor [8] carries it).
+- **cl_alc_flies_rejection**: nothing to apply.
+
+No card changed (none needed); no amount added. Checks: `scripts/editor/v65_anchorcheck.py` on the six w12 files, new anchors and `--all`:
+0 to fix (both new locates found exact); schema (`schema/claim.schema.json`): 0 errors; `python3 -I scripts/validate.py`: 0 hard failures.
+`scripts/check_anchor_numbers.py` reads the published claims against PDF texts, not these staged files; its number rule is the one
+`v65_anchorcheck.py` applies.
