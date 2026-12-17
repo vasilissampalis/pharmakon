@@ -1,0 +1,6 @@
+# h26 editor's notes (17 December 2026)
+- Re-check 1192 flagged 'a cohort from Hong Kong' in cl_caf_coffee_liver's statement after it corrected anchor 2: the detail stands on checked
+  anchor 3 (liu_2015, Results 4th paragraph: 'a cohort study from Hong Kong') and the paper's Table 1 row 'Ong | 2011 | Hong Kong | cohort'. No change.
+- Coffee-liver quotation moved from anchor 9 to the new anchor 12 that holds its words (Lv's conclusion paragraph).
+- Packets: two fixes to v65_packets.py for PMC HTML during this batch (whole paragraphs and named tables; the numbers' other passages instead of
+  the text cut at 12,000 characters). Anchors marked not-found by checkers 1184, 1186, 1189 under the old packets were re-read in the re-checks.
