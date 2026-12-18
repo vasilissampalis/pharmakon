@@ -9,4 +9,4 @@ Disagreements in the paper: the text labels standardized mean differences "MD", 
 
 **cl_meth_violence_victims** (macdonald_2026; 8 anchors; low; single-study; m-stimulants; methamphetamine). New answer. It leans on cl_meth_violence (perpetration, with Foulds) but does not repeat it. Excess victims are 11,709 in the abstract and results, but 13,989 in Discussion P8; not used. The paper quotes Foulds' victimisation odds as 1.89; cl_meth_violence holds 1.57 (probably another model). The risk difference for use every few months is not significant (P = 0.096); the answer says so.
 
-No filter stopped any step.
+
