@@ -55,8 +55,8 @@ but, how-points, rate and the first card's statement stand.
    Table 2; abstract p < .01 against Results p = .02). Fix: "rated themselves higher on helping and caring for others" (clear before and after adjustment:
    t = −2.00*, B = 2.77, p = .04); why "not that cannabis makes people kinder".
 
-Every figure stands against Methods > Sample ¶1, Tables 1 to 3 and Results ¶2–¶6 (146; 18–25; 67, 46%; r = .96; 68, 78; 62%/63%; 18 ng/ml in the statement
-only via the anchor; 2.77, .04, .34; 0.26, .02, .36; 1.88, .76; 1.25, .49; −1.23, .04, −.33; 3.81, .01; 1.47, .02; .65, .57; 1.75, .91; .18*, .27**, .38***,
+Every figure stands against Methods > Sample ¶1, Tables 1 to 3 and Results ¶2–¶6 (146; 18–25; 67, 46%; r = .96; 68, 78; 62%/63%;
+2.77, .04, .34; 0.26, .02, .36; 1.88, .76; 1.25, .49; −1.23, .04, −.33; 3.81, .01; 1.47, .02; .65, .57; 1.75, .91; .18*, .27**, .38***,
 .27**, −.24**; 1.13/1.34, −1.94). The q, short, but, how-points, rate and the second card stand.
 
 ## cl_lsd_reading_emotions (Dolder 2016), 0.2.1 → 0.2.2
