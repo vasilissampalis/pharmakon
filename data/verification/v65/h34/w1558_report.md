@@ -12,3 +12,11 @@ Where the paper's own text and tables disagree:
 - notes.md says carter's "self-report picked up 96%" of positive weeks: correct (sensitivity); its "test agreed 91%" is the PPV.
 
 Checks: anchor check 36 anchors, 0 to fix; claims valid against the schema; three slim cards pass `check_card.py`. Every quote field is empty (no quotation shown). No automatic filter stopped any step.
+
+## Fix pass after checker 1568 (2026-12-18)
+- Trims carried through: the test's device and laboratory, both funding lists, the alert's mistaken description and "no external funding" are gone from the statements. Nothing was re-anchored, because the answers do not need them.
+- Meth: the authors' "likely" is kept for the test-window explanation; "criminal justice settings" replaces "police or courts" in the statement and plain paragraph.
+- MDMA: the plain paragraph now says "as usual or more" and "no significant difference".
+- Police seizure: the policy is described as limiting enforcement; "the study did not measure the drug supply on the street" is added to the statement and plain paragraph; the design is named as the paper names it, "three prospective cohort studies"; the opioid figure stays unadjusted. The fentanyl-and-analogues page and its cards are removed.
+- Cards: one new meth-page card (false: test-negative weeks after reported use mostly mean exaggeration; the authors think it likely that most come from the 1-to-3-day test window). Two of the checker's fixed cards were trimmed to 25 words, with their meaning unchanged.
+- Checks: anchor check 36 of 36 clean; schema valid; validate.py has no failures in these files (its 15 hard failures are all cl_ghb_alcohol_medicine/sc_guiraud_2022).
