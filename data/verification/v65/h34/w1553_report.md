@@ -20,3 +20,15 @@ Built by `w1553_make.py`. No patch: no existing answer covers these myths (cl_ay
   definition), not in the statement or lines. Funding is not stated in the PMC text.
 
 No automatic filter stopped any step.
+
+## Fix pass after checker 1563 (2026-12-18; `w1553_fix.py`, applied once to the checked file)
+- Ayahuasca (0.1.2): the church's part in the study is now its Scientific Commission's authorization and logistic support (checked
+  anchor 1), and the recruitment help is dropped. The authors' causal reading follows corrected anchor 10, without the quotation.
+  Removed nicotine card replaced: tobacco problems were rarer still in members of more than 3 years.
+- Wine (0.2.1): ISRCTN registration and "no competing interests" dropped; "bowl" dropped; the plain says fortnights, not weeks.
+  New anchor (ai-located), pechey_2016, Methods > Design, 1st to 9th paragraphs: the eight two-week periods in a fixed order.
+- Ambulance (0.1.2): the lead now says "much lower odds of being given", and that half the odds is not half the chance (also in the plain).
+  "American Indian and Alaska Native" is used throughout. The bias-toward-the-null limit is dropped. The plain now says "about 6 in 10 of
+  people with pain 7 to 10", not "nearly 2 in 3". Removed ketamine card replaced: Black patients were not the only group with lower odds.
+- Checks: the anchor check found 0 to fix and the schema is valid. validate.py has 13 hard failures, all from cl_ghb_alcohol_medicine /
+  sc_guiraud_2022 (another writer's patch), none from my files.
