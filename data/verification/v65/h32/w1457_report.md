@@ -9,3 +9,9 @@ Three new answers, all from PMC full text (pmc.txt); no existing answer covered 
 3. `cl_gen_anticholinergic_dementia` (general, s9; coupland_2019; 10 anchors; low = low −1 risk of bias +1 dose-response, with the very-low reading stated; m-everyday; pages general). Worded as odds and as a link. The antipsychotic link lost significance in the 5-to-20-year window, and antihistamines showed no clear link. The 10% figure is the authors' estimate if the link were causal. Funding and conflicts are not in pmc.txt. Nothing advises any change to a medicine.
 
 Checks: anchor check 29/29 clean; schema valid; check_card 3/3 ok; word limits checked.
+
+## Fix pass (checker 1467), 18 December 2026
+- Statements carried through the six corrected anchors. Martin's funding and conflicts are re-anchored (new anchor, Acknowledgments); the covariates are not named in the answer. Lundgren: the "healthy immigrant effect" is gone, and the Nordic-born reasons are now the authors' speculation. The alcohol sentence now says crude rates also differed and the difference was not significant after adjustment ("ran the other way" removed). The EMCDDA sentence cites the European comparison only. Coupland: the case definition, exclusions and five controls (Selection of Cases and Controls, 2nd and 3rd paragraphs) and the confounder list (Confounding Variables, 1st paragraph) are re-anchored in 2 new anchors. The answer never said antivertigo drugs were significant "only" at one level.
+- The "for each person and their doctor" sentence is removed from the two plain paragraphs (rule 4).
+- New cards: alcohol-related deaths (general, immigrant answer; crude, with "after adjustment"); stronger link before age 80 (general, anticholinergic answer; "after adjustment").
+- Checks: anchor check clean (3 new anchors); schema valid; validate.py has no failure in my files (its 13 hard failures are all sc_dalaker_2024).
