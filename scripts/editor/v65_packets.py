@@ -121,7 +121,8 @@ for cid, (f, c) in where.items():
     for i, e in enumerate(c["evidence"]):
         if e["anchor_status"] in ("ai-checked", "senior-verified"): continue
         if not any(f"v65 writer {w})" in e.get("located_by", "") or f"reader {w} (v65 writer" in e.get("located_by", "") for w in writers) \
-                and not ("v65 editor" in e.get("located_by", "") and any(f"_w{w}." in f for w in writers)): continue
+                and not ("v65 editor" in e.get("located_by", "") and any(f"_w{w}." in f for w in writers)) \
+                and not ("v65 editor" in e.get("located_by", "") and only is not None and f"{cid}:{i}" in only): continue   # (h32) an editor's anchor on a published answer, named
         if only is not None and f"{cid}:{i}" not in only: continue
         p = packet(e)
         A.append({"n": len(A) + 1, "claim_id": cid, "claim_file": f, "anchor_index": i, "reference": e["reference"],
