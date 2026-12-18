@@ -12,9 +12,8 @@ Where the paper disagrees with itself:
 **cl_ket_ambulance_injury_pain** (new; ketamine, section 12; m-psychedelics; pages ketamine, prescription-opioids). Rests on lecornec_2024,
 10 anchors. Moderate (randomized; rated down once because the clinicians were not blinded). Status: single study.
 - The abstract gives −3.7/−3.8 after naming the ITT population. In Results these are per-protocol figures; ITT is −3.6/−3.8.
-- The abstract gives 140 men; Table 1 gives 136.
 - The text says vital signs did not differ. Table 2 shows small significant differences at 15 minutes. Both are stated.
-- The "faster" pain fall had P = .14. It is stated as not significant.
+- The "faster" pain fall: its interval (0.01 to 0.04) and its printed P = .14 do not match; both are given as printed (fix pass, checker 1569).
 - The finder's "mostly strange feelings" is not right: emergence was 24 of 49 events, with visual disturbance 21.
 - "Low addiction liability" rests on a cited animal study and is stated as such.
 
