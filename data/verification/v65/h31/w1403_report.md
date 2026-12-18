@@ -13,3 +13,16 @@ Places where the paper or the lead disagree:
 - lynch_2017: the "two-fold decrease" in wasp eggs is in the abstract only; Results give significance without the ratio.
 
 Every paper contributed.
+
+## Fix pass after checker 1413 (2026-12-18)
+
+Checker corrections (anchors 21, 28, 35 and 37) carried through. Five new anchors (ai-located, PMC HTML):
+- lynch_2017, Results > Effects of ethanol consumption during exposure to wasps, 4th paragraph: the doubled survival when alcohol was eaten 24 hours before exposure.
+- lynch_2017, Fig 3 legend (text): 6–7 replicates of about 20 larvae.
+- carroll_2026, Methods > Charting and summarizing review findings, 3rd paragraph: cross-sectional, so direction not determinable.
+- carroll_2026, Results > Community-engaged review: People who have lost an adult family member, 1st paragraph: all women who had lost an adult child.
+- carroll_2026, Conclusion, 1st paragraph and Abstract, Conclusions: evidence very poor but consistently negative.
+
+Editor's points: the liverwort question and opening are now about a THC-like compound. The insect answer says insects, "about the same" total eaten, female flies, and that the 24-fold result is for one wasp species. The homicide answer says the retracted study measured overdose rates, limits the dealer cases to the 86 with a race breakdown and adds the news caveat in plain. Card 8 now names the 40 people who were receiving medication.
+
+validate.py: its 20 hard failures are all `cl_gen_drug_busts_overdoses`, another writer's answer (kral_2025 reference and card not yet merged). None are mine.
