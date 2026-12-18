@@ -12,3 +12,9 @@ Three new answers (no existing answer covered them; `cl_opi_after_surgery` is ab
 - bicket abstract says a majority stopped because pain was controlled; reasons were reported for three procedure types only. Tables and figures are not in the PMC manuscript: only text ranges used.
 
 Checks: anchor check 31 anchors, 0 to fix; claims schema-valid; three slim cards pass check_card.py.
+
+## Fix pass after checker 1418 (2026-12-18)
+- Opioids: FDA methods dropped; storage and disposal worded as self-reported in two (storage) and five (disposal) studies, in statement, plain, magnitude, how lines and card.
+- Alcohol: brand game now "learn brand names"; price and availability left out "as causes"; advertising "the only reference they identified". New anchors (ai-located): Methods > (3) Drinkaware for education, 1st paragraph (Drinkaware described as industry-funded); Discourse of self-control and personal responsibility, 4th paragraph (all three organisations place the problem in young people). "The family, poor coping" removed.
+- Cannabis: "lighter treatment" now "more outpatient, less residential care"; earlier-research sentence and "legal status not a predictor" removed; models described as fitted within each group. Weak rule-violation card replaced: those without legal pressure started with more problems (true).
+- Anchor check 2 new anchors, 0 to fix; schema ok; validate.py shows no failure in these files (its hard failures are other answers').
