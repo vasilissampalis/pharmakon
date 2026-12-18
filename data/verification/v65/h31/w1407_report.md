@@ -12,3 +12,11 @@ Where the abstract and the paper's pages disagree:
 - lefevre_2010: no disagreement. Without beer, the mosquitoes did not prefer human odour to outdoor air at all in this set-up. This limit is stated.
 
 Checks: anchor check 34 anchors, 0 to fix; the three claims are valid against the schema; the three slim cards pass check_card.py. No papers were left unused. No automatic filter stopped any step.
+
+## Fix pass (checker 1417), 2026-12-18
+- Five corrected anchors kept as the checker wrote them. Four new anchors (ai-located) cover what the corrections cut from the beer answer: Methods > Mosquitoes, 1st paragraph (female mosquitoes, first generation of field-caught ones); Results, 4th paragraph (volunteers varied); Discussion, 7th paragraph (immune remark, a possibility drawn from other studies); Discussion, 8th paragraph (further studies). One new anchor for caffeine: 2.1, 2nd paragraph, and 2.2 (validated method, detection limit).
+- Beer: the statement now says breath carbon dioxide "did not differ significantly"; the plain answer's question and its carbon dioxide line follow the checker's fixed q and how line.
+- Caffeine: the instrument-change limit is now an editors' note that the effect is not known.
+- Antipsychotics: the abstract's 3.487 is out of the statement and the magnitude (3.587 from Table 1 only); "slightly shorter periods" restored.
+- The weak card 6 is removed and replaced on page general: some people prescribed an antipsychotic had none of the conditions searched for on record (true; 6 to 17 in 100).
+- Checks: anchor check 5 new anchors, 0 to fix; schema valid; validate.py hard failures are all other writers' (kral_2025 reference not yet added), none mine.
