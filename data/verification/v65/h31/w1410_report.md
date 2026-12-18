@@ -15,3 +15,10 @@ cited from other studies, marked second-hand and "not measured here". No amounts
 statement as study conditions.
 
 Papers that added nothing: none (one paper).
+
+## Fix pass after checker 1420 (18 December 2026)
+Applied: count of tagged foragers removed from statement, magnitude and card; 36.8% stated as the model's estimated start share (9542 visits
+observed in all); "by the tenth day" for the 28%/26% day-10 estimate in short and plain; rate and card 2 as the checker fixed them. Version
+0.2.1. No new anchors. For the editor: checked anchor 2's extracted still reads "Of 9542 observed foraging visits, at the start 36.8% went to
+0 ppb"; I did not change a checked anchor's text, but 36.8% is a model estimate (Results > Foraging visits, 1st paragraph; Methods > Data
+analysis, 2nd paragraph: percentages are back-transformed model estimates).
