@@ -22,3 +22,14 @@ editor should move it. The page list is unchanged (heroin, fentanyl-and-analogue
 
 Checks: anchor check 34 of 34 passed; the claim and the patched claim are schema-valid; the patch dry-run is clean; 3 slim cards pass
 check_card. Every paper read added something. No automatic filter stopped a step.
+
+**Fix pass after checker 1713 (18 December 2026).** Corrections carried through; checker's line, rate and card fixes kept as applied.
+- `cl_gen_good_samaritan_arrest` 0.2.0 to 0.2.1. Three new anchors: hamilton_2021 Abstract, Methods (3,109 counties); hamilton_2021
+  Abstract, Results (opioid deaths 0.90, 0.85-0.95, against states without these laws); dicksongomez_2025 Results > 1., 7th paragraph (a
+  warrant as an exception). Statement: the laws without a naloxone law now give the authors' own note and explanation (no "read
+  cautiously"); the controls say "major county characteristics and key policies"; the note on the text read was removed.
+- `cl_opi_naloxone_risk_compensation` 0.10.0 to 0.10.1 (verification back to metadata-verified). Three new anchors from elliott_2026:
+  Methods > Additional Time-varying Covariates, 1st paragraph (the overdose questions); Abstract, Results (race and ethnicity, not gender);
+  Acknowledgments (exploratory, not preregistered). The statement is unchanged.
+- The weak card on prescription-opioids was replaced by a new one: San Francisco pain patients given naloxone had 47% fewer opioid-related
+  emergency visits, a link, with groups that differed from the start. There are no doctor or midwife lines, and no advice.
