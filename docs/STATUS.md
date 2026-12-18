@@ -1079,6 +1079,15 @@ page states the same in public terms. The project's history is in the GitHub rep
   1371-1372; the editor's full reads A-E (80 problems); final re-checks 1373-1374. Editor at publishing: two grades set to very low by the
   GRADE arithmetic, an unanchored NHS clause removed, the serotonin answer's debate box written from its anchored statement; the reply
   (jauhar_2023) added to the round's list and references; four reference ids aligned with the study keys.
+- 2.38.12 (18 December): batch h33, 25 checked myth answers and one patched answer from 31 open-access papers (round papers-2026-12-18f):
+  CBD and THC's effects, "pseudoaddiction", heated tobacco (IQOS) in its maker's own data, Scotland's lower drink-drive limit, how much sleep
+  Z-drugs give, coffee withdrawal and belief, very-low-nicotine cigarettes, plain packs and menthol bans and illicit tobacco, liver transplants
+  for alcohol-related hepatitis, low-aromatic fuel and petrol sniffing, psychedelics and ketamine and brain growth in people, minimum unit
+  pricing and deaths, alcohol as a COVID cure in Iran, hand sanitiser and methanol, over-the-counter naloxone in pharmacies, varenicline and
+  mood, cannabis and opioids after injury, cancer warnings on alcohol, medicines for drinking problems, betel nut, kratom contamination,
+  medicines in rivers, alcohol hidden in food, police diversion and ethnicity in England, and jail and deaths by county (kajeepeta_2021
+  added to cl_gen_incarceration_overdose_deaths). Writers 1501-1509; checkers 1511-1519; re-checks 1521-1522; the editor's full reads A-E
+  (112 problems); final re-checks 1523-1525; three statements corrected to their re-checked anchors (editor.md).
 - 2.38.11 (18 December): batch h32, 26 checked myth answers and one patched answer from 35 open-access papers (round papers-2026-12-18e):
   drink spiking (dalaker_2024 added to cl_ghb_drink_spiking), tainted supplements, bars serving people already drunk, painkillers before
   marathons, paracetamol for back pain, open-label placebo pills, cannabis for cancer wasting, the cocaine user's brain after cutting down,
