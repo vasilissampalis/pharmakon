@@ -41,7 +41,8 @@ named paths, never `-A`; see the sync line below).
   `nicotine`, `psilocybin`, `ketamine`, `benzodiazepines`, `caffeine`, `kratom`, `alkyl-nitrites-and-inhalants`, `general`), section 12 unless the
   schema's section list fits better; `pages` = every drug page id it bears on (ids as in `data/site/questions.json`); `myth_section` = one of
   `m-addiction`, `m-stories`, `m-cannabis`, `m-psychedelics`, `m-stimulants`, `m-opioids`, `m-everyday`, `m-policy`.
-- No retraction or correction is listed for any paper of this batch (Crossref, data/auto/papers/crossref-myths-1218g.json; the finder checked PubMed).
+- No retraction is listed for any paper of this batch (Crossref, data/auto/papers/crossref-myths-1218g.json; the finder checked PubMed). One
+  erratum: agarwal_2019 (wrong column headings in two tables only; read it with the PubMed tools before citing those tables).
 - Tables come from the PMC record itself, row by row: read the whole table and its notes before citing a cell. Figures are not in the text.
 - Sync with `git fetch -q origin main && git merge --ff-only -q origin/main` (never pull --rebase while another writer's files are open); if the
   push is refused, `git fetch -q origin main && git merge --no-edit -q origin/main`, then push again. All agents share this one clone: commit only
