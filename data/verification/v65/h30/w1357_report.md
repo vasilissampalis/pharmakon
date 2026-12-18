@@ -17,3 +17,9 @@ No existing answer covered these myths (searched data/claims for sleep loss and 
 - Langley: ADHD assessed at 91 months (7.6 years) in Methods, "7.5 years" in Results.
 
 Checks: anchor check 29/29 clean; schema valid; 4 slim cards pass check_card.py (warnings only: the references are not in data/references yet).
+
+## Fix pass after checker 1367 (2026-12-18)
+Corrections carried through every answer's statement, plain, magnitude and limits. Driving: "young adults" everywhere; French road studies removed; coffee now hedged with the authors' four reasons. Tobacco: the protective-clothing hedge ("may be similar" for nicotine) is in the statement; plain now matches the new question and short answer (7 in 100 non-smoking men); "10 or more cigarettes a day" in a line and card became "the heaviest-smoking group" (amount rule). Pregnancy: Nomura, "child aged 8" and how diagnoses were made removed; low-power caveat added; plain gives 5,719 children with ADHD ratings and "suggests" a direct effect.
+New anchors (ai-located): lowrie Methods P4 (alcohol just above the Scottish limit, breathalyser); lowrie Abstract Results (2.86 against 2.34 s; abstract lane values against Table 2); thapar Discussion P1 (link not accounted for by measured confounds including parent ADHD).
+Weak cards 2 and 6 replaced: alcohol, equal self-rated impairment against worse measured driving after the sleepless night (true); nicotine, protective clothes not linked with less sickness (false).
+Checks: anchor check 3/3 new clean; schema valid; validate.py 0 hard failures.
