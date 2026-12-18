@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Writer 1603, batch h35: builds v65_w1603.json, w1603_simple.json and two slim cards (kerrgaffney_2025, doss_2025)."""
+# NOTE: first draft only, superseded by w1603_fix.py after checker 1613; do not re-run (it would overwrite checked anchors).
 import json, pathlib
 R = pathlib.Path(__file__).resolve().parents[4]
 D = "2026-12-18"
