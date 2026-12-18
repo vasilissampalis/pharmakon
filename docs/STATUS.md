@@ -1079,6 +1079,16 @@ page states the same in public terms. The project's history is in the GitHub rep
   1371-1372; the editor's full reads A-E (80 problems); final re-checks 1373-1374. Editor at publishing: two grades set to very low by the
   GRADE arithmetic, an unanchored NHS clause removed, the serotonin answer's debate box written from its anchored statement; the reply
   (jauhar_2023) added to the round's list and references; four reference ids aligned with the study keys.
+- 2.38.15 (18 December): batch h36, 17 checked myth answers and two patched answers from 30 open-access papers (round papers-2026-12-18i):
+  synthetic cannabinoids in vapes seized at English schools, the UK ban on legal highs and deaths with them found, psilocybin and lifespan in
+  mice, cocaine on fingertips from touch, toxic metals in people who use cannabis, cannabis and cancer immunotherapy (contested: the reports
+  behind the warning do not hold up as published), opioids at the end of life and survival, heart failure after stopping meth, brain and
+  hearing after overdose, rehabs and medicines for opioid addiction, cannabis and glaucoma, smoke-free laws and heart attacks, blood clots
+  after laughing gas, psilocybin in Parkinson's, methylphenidate in brain diseases, DMT for depression, cocaine in honey bees; patches:
+  bala_2014 to cl_alc_heart_heavy_days, jones_2022c to cl_mdma_lasting_depression. Six more patched answers stay at their last checked
+  published version: a final checker of their ten new anchors was stopped by an automatic filter, and by the standing rule its output is not
+  used (editor.md). Writers 1651-1659; checkers 1661-1669; re-checks 1671-1672; the editor's full reads A-E (118 problems); final re-checks
+  1673-1674.
 - 2.38.14 (18 December): batch h35, 22 checked myth answers and three patched answers from 30 open-access papers (round papers-2026-12-18h):
   benzodiazepines and zolpidem waking people from catatonia, US overdose deaths falling in 2024, fatal asthma from cannabis dust at work,
   ketamine treatment and the bladder, ayahuasca and memory, psilocybin for OCD, drug researchers' own drug use, ecstasy's risk beside GHB and
