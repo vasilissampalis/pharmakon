@@ -1089,6 +1089,13 @@ page states the same in public terms. The project's history is in the GitHub rep
   published version: a final checker of their ten new anchors was stopped by an automatic filter, and by the standing rule its output is not
   used (editor.md). Writers 1651-1659; checkers 1661-1669; re-checks 1671-1672; the editor's full reads A-E (118 problems); final re-checks
   1673-1674.
+- 2.38.16 (18 December): batch h37, round papers-2026-12-18j (24 open-access papers, 21 myths). Published: two new checked answers
+  (DXM with bupropion for depression; "tusi" or pink cocaine is mostly ketamine, not cocaine, with four Colombian cases of valve damage) and
+  checked updates to five answers (naloxone and risk-taking, benzodiazepines and dementia, psilocybin for alcohol relapse in a Swiss trial,
+  the rising age at first injection, "smart drugs" in a puzzle trial). Held: writer 1705 was stopped by an automatic filter (two answers
+  staged, unchecked); the final blind check of the full reads' 18 new anchors (checker 1723) was stopped by an automatic filter when writing
+  its output, so eight new answers stay staged and four patched answers keep their last checked published versions, waiting for the senior
+  author's word (data/verification/v65/h37/editor.md).
 - 2.38.14 (18 December): batch h35, 22 checked myth answers and three patched answers from 30 open-access papers (round papers-2026-12-18h):
   benzodiazepines and zolpidem waking people from catatonia, US overdose deaths falling in 2024, fatal asthma from cannabis dust at work,
   ketamine treatment and the bladder, ayahuasca and memory, psilocybin for OCD, drug researchers' own drug use, ecstasy's risk beside GHB and
