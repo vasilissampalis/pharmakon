@@ -1,0 +1,11 @@
+# Writer 1457, batch h32: report
+
+Three new answers, all from PMC full text (pmc.txt); no existing answer covered them (searched data/claims for EMPOWER, deprescribing, immigrant/migrant, anticholinergic, dementia). `cl_benzo_dementia` and `cl_benzo_stopping_suddenly` are related; neither is repeated.
+
+1. `cl_benzo_empower_older_stop` (benzodiazepines, s12; martin_2017; 9 anchors; very low; m-everyday; pages benzodiazepines). Post-hoc analysis of everyone who got the booklet: 35 in 100 stopped. Mild cognitive impairment made no clear difference (adjusted OR 0.79, 0.45 to 1.38; wide). Withdrawal symptoms 11.9%. The 27% stopping figure from the main trial is second-hand (that report was not read). notes.md's "stopping was done with doctors and pharmacists" is not in the paper: only 39% discussed the booklet with a doctor and 21% with a pharmacist, and the answer says so. "Canadian" rests on the Montreal ethics board and the Canadian funder: the paper does not name a recruitment region. No tapering detail or amount appears anywhere.
+
+2. `cl_gen_immigrant_drug_deaths` (general, s10; lundgren_2019; 10 anchors; very low; m-stories; pages general only). Adjusted HR 0.39 (born outside Nordic countries) and 0.46 (a parent from outside). Key limit kept everywhere: before adjustment, birthplace was NOT linked with drug-related death (1.9% against 2.5%; crude HR 0.79, 0.55 to 1.13). The Nordic-born HR 1.76 (0.98 to 3.16) is marked P<0.05 in Table 4 although its interval includes 1: it is stated as uncertain. The abstract gives n = 15 601 and Methods gives 15 061 (the analysis n, 15 012, agrees in both). notes.md suggested the heroin page: the paper measures drug deaths in general, and opioids appear only as second-hand background, so the answer is on general only.
+
+3. `cl_gen_anticholinergic_dementia` (general, s9; coupland_2019; 10 anchors; low = low −1 risk of bias +1 dose-response, with the very-low reading stated; m-everyday; pages general). Worded as odds and as a link. The antipsychotic link lost significance in the 5-to-20-year window, and antihistamines showed no clear link. The 10% figure is the authors' estimate if the link were causal. Funding and conflicts are not in pmc.txt. Nothing advises any change to a medicine.
+
+Checks: anchor check 29/29 clean; schema valid; check_card 3/3 ok; word limits checked.
