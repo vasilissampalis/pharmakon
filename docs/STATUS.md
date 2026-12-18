@@ -1079,3 +1079,13 @@ page states the same in public terms. The project's history is in the GitHub rep
   1371-1372; the editor's full reads A-E (80 problems); final re-checks 1373-1374. Editor at publishing: two grades set to very low by the
   GRADE arithmetic, an unanchored NHS clause removed, the serotonin answer's debate box written from its anchored statement; the reply
   (jauhar_2023) added to the round's list and references; four reference ids aligned with the study keys.
+- 2.38.10 (18 December): batch h31, 27 checked myth answers and one patched answer from 33 open-access papers (round papers-2026-12-18d):
+  fentanyl "lacing" of stimulants by sellers, police drug busts and nearby overdoses (kral_2025 added to cl_gen_drug_busts_overdoses, now
+  replicated by the same team), opioid makers and children, second-hand cannabis smoke and arteries (rats), vape bans and taxes and smoking,
+  heroin treatment in a Swiss prison, a liverwort's THC-like compound, alcohol and insects' parasites, drug-induced homicide laws, deaths after
+  hallucinogen hospital care, psilocybin news against the trials, painkiller rescheduling and the darknet, crack sentences and use, ADHD
+  stimulants and later cocaine or meth, ride-share apps, crashes and binges, Bihar's alcohol ban, cash for families, lottery wins, beer and
+  mosquitoes, caffeine in sport, antipsychotics without psychosis, leftover opioids after surgery, industry-funded alcohol lessons, legal
+  pressure and cannabis treatment, opioids in pregnancy and school results, legal cannabis sales and work injuries, a youth programme, bees and
+  neonicotinoids. Writers 1401-1410; checkers 1411-1420 (writer 1401's patch applied before its checks); re-checks 1421-1422; the editor's
+  full reads A-E (68 problems); final re-checks 1423-1424; two unanchored clauses removed at publishing (editor.md).
