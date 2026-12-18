@@ -10,3 +10,6 @@
 - Erratum (PMC12426791, read on PubMed): it corrects only one author's conflict-of-interest disclosure. No figure changes.
 
 Checks: anchor check 29/29 clean; schema valid (patched claim simulated too); 3 slim cards pass. The PMC texts carry no funding or conflict statements, except an award to gabay_2018's first author (cards: "not stated in the PMC text read").
+
+## Fix pass (checker 1618)
+cl_psi_smoking 0.5.1: NCT number and psilocybin amount out of statement/exposure; "registered" out of the grade notes; magnitude gives the 68 behind the cigarettes-a-day means; plain says blood pressure was not checked in the patch group. New anchors: Methods > Participants ¶1 (advertisements, unpaid); Discussion > Limitations ¶4 (contact time). MDMA plain names the offer types and the psilocybin comparison. Cards: no "proved"/"showed"; new nicotine card (rash, vivid dreams only on patches) and ketamine card (esketamine and psilocybin drug groups improved by about as much).
