@@ -1,6 +1,6 @@
 # Writer 1652, batch h36: report
 
-Two new answers. No existing answer covered either; cl_aya_depression (ayahuasca) is left as it is. Myth sections were not given in the task, so I took them from notes.md.
+Two new answers. No existing answer covered either. Myth sections were not given in the task, so I took them from notes.md.
 
 **cl_can_metals_blood** (cannabis, section 9, m-cannabis): mcgraw_2023, 12 anchors, very low certainty, single study.
 - The paper prints its adjusted estimates as "μg/L higher" (blood cadmium 1.22). The model has a log link, the intervals sit around 1, and the median blood cadmium is 0.22 μg/L. So I read them as ratios, labelled the editors' reading. The lines give no size.
