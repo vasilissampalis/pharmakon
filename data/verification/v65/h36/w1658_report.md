@@ -12,3 +12,10 @@
 
 ## Kept out
 Kept out of every line and card: amounts, blood concentrations, the tablet count, Rodda's advice to clinicians and the naloxone line. The potency figure from mice is given only in the statement.
+
+## Fix pass after checker 1668
+- Kratom 0.2.2: status back to single study. The plain paragraph and a card no longer read all 199 cases as made ill by kratom (85 of 113 assessed reported kratom use). The seller's laboratory reports are named by their four compounds.
+- Compulsory treatment 0.3.2: the causal caveat is worded as the paper gives it (about the COVID era). The plain paragraph and lines keep Taiwan's comparison group, give the veterans' shares drug-free (61 against 48 and 44 in 100), and say death rates. The heroin page and its cards are removed (the study counts all opioid deaths). New anchor: Back matter > Conflict of interest.
+- Bees 0.2.1: the plain paragraph says the reward-like effects came only at very low amounts. One new card (more sensitive to shock) replaces the removed weak card. New anchors: Subjects (Macquarie University); random assignment in the foraging-rate test; how sugar responses were tested; the stinger reflex measure; no competing interests.
+- Six new anchors in total, all ai-located; the anchor check is clean.
+- validate.py's hard failures are all h36 cards still in _incoming (not merged), mine among them.
