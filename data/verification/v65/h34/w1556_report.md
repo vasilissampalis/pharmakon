@@ -1,0 +1,9 @@
+# Writer 1556, batch h34: report
+
+**Myth 1, GHB (patch to `cl_ghb_alcohol_medicine`, 0.1.3 → 0.2.0 on apply; `patch_v65_w1556.json`, dry-run clean).** guiraud_2022, 13 anchors: more days without alcohol on sodium oxybate (43 planned, 32 by site, 28 imputed; held 6 months off medicine), but no significant difference in staying off throughout (25.3 vs 20.0) or time to first drink; sites from −16 to +130 days; 58% did not finish; one overdose and one suicidal depression judged related; no misuse events. Sponsor Laboratorio Farmaceutico CT supplied the medicine and took part in design, analysis and interpretation; one author employed by it, three by D&A Pharma (the paper does not call either the maker, so the text says "supplied"). Rating stays low; plain rewritten to lead with the trial; lines and 4 cards replace the old ones (editor merges).
+
+**Myth 2, `cl_gen_recovery_workers` (new, general, section 10, m-addiction).** goplerud_2017, 14 anchors. Very low, single-study. Disagreements inside the paper: past treatment is 1.3% of workers in one section and 10.3% (7,988 of 77,466) in another; "21% vs 25%" turnover beside "nearly identical rates"; "5 days fewer" against 9.5 vs 14.8. Its tables are not in the PMC text, so only figures in the running text are used. Among family members, the recovery group used MORE care than never-disorder people; stated.
+
+**Myth 3, `cl_coc_crack_pipes` (new, cocaine, section 11, m-policy).** prangnell_2017, 10 anchors, one quote ("has likely served to reduce health problems"). Very low, single-study; the authors' "likely" and "cannot infer causation" are both kept; the mixed-source result (1.17, p = 0.051) and pipe sharing are stated.
+
+Checks: anchor check 37 anchors, 0 to fix; both claims valid against the schema; three slim cards pass `check_card.py`. No paper added nothing. No filter stopped a step.
