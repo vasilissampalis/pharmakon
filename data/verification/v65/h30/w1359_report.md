@@ -1,8 +1,8 @@
 # Writer 1359, batch h30: report (2026-12-18)
 
-All three papers read in full from their PMC text; no existing answer covered any of the three myths (searched data/claims for SSRIs with violence, bats, combustion), so three new answers.
+All three papers read in full (PMC text); no existing answer covered these myths, so three new answers.
 
-1. `cl_gen_ssri_violence_young` (general, section 14, m-stories, page general): molero_2015, 10 anchors. Rests on Tables 2 and 3, Results and Discussion. Low, single study. Kept: within-person link 1.19 overall, clear only at 15 to 24; the 2.66 between-person figure is shown as confounding by indication; no dose-response (link with low exposure only); the young also had more accidents and alcohol emergencies; the authors' limits. No advice on medicines.
+1. `cl_gen_ssri_violence_young` (general, section 14, m-stories, page general): molero_2015, 10 anchors. Low, single study. Kept: within-person link 1.19 overall, clear only at 15 to 24; the 2.66 between-person figure is shown as confounding by indication; no dose-response (link with low exposure only); the young also had more accidents and alcohol emergencies; the authors' limits. No advice on medicines.
 2. `cl_alc_bats_flight` (alcohol, section 4, m-everyday, page alcohol): orbach_2010, 10 anchors. Very low (animal, small groups, no intervals). No amounts anywhere in the answer.
 3. `cl_alc_spontaneous_combustion_history` (alcohol, section 14, m-stories, page alcohol): smith_2025b, 9 anchors. Very low (history, no stated search method). It says plainly that the idea is discredited.
 
