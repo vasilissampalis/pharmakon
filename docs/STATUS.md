@@ -1068,3 +1068,14 @@ page states the same in public terms. The project's history is in the GitHub rep
   Writers 1301-1308; checkers 1311-1318; re-checks 1321-1322 (writer 1307's anchors, which it had marked from its checker's verdicts by hand,
   set back and checked blind: editor.md); the editor's full reads A-D (61 problems, 6 new anchors); final re-checks 1323-1324. Reference ids
   devries_2020 and doesimkins_2014 aligned with the study keys.
+- 2.38.9 (18 December): batch h30, 29 checked myth answers from 32 open-access papers (round papers-2026-12-18c): shop "magic mushroom"
+  sweets, antidepressant warnings and young people, opioid prescribing through the day, the youngest in the class and ADHD medicine, the
+  serotonin review and its published reply (contested, with a debate box), daily cannabis against daily drinking, the setting and drug choice
+  (rats), police drug-recognition experts, Study 329, women's pain relief, smoking and mental illness by genes, heroin starting age, anxiety
+  medicines in rivers and fish, cannabis and COVID-19 outcomes, how many respond to antidepressants, reboxetine's hidden trials,
+  gabapentinoids for back pain, cannabis and measured sleep, sleepless driving, green tobacco sickness, smoking in pregnancy and ADHD,
+  breastfeeding and newborn withdrawal, alcohol after weight-loss surgery, meth and being a victim of violence, SSRIs and violent crime in the
+  young, bats and alcohol, spontaneous combustion's history, mad honey, poppy seed tea. Writers 1351-1360; checkers 1361-1370; re-checks
+  1371-1372; the editor's full reads A-E (80 problems); final re-checks 1373-1374. Editor at publishing: two grades set to very low by the
+  GRADE arithmetic, an unanchored NHS clause removed, the serotonin answer's debate box written from its anchored statement; the reply
+  (jauhar_2023) added to the round's list and references; four reference ids aligned with the study keys.
