@@ -10,3 +10,13 @@
 - the discussion gives bananas 0.4 g/100 g, but the table gives 0.04.
 
 A company grant (Steigerwald) is named, as in the paper. Every paper was used.
+
+## Fix pass (checker 1512)
+All 14 corrections are carried through. There are five new anchors (ai-located):
+- `bach_2025`: Results > Sensitivity Analyses, 1st paragraph (the dependence subgroup).
+- `qeadan_2021`: 2.2 Measures, 1st paragraph (the naltrexone item is a proxy for receiving it).
+- `qeadan_2021`: Limitations, 1st paragraph (no private facilities).
+- `marot_2018`: Criteria for inclusion, 1st paragraph (the studies are observational).
+- `gorgus_2016`: Introduction, 4th paragraph (the committee is named as in the paper).
+
+Dropped from the answers: "recurrent events", "single product", and the abstract and banana discrepancies. The 4-fold comparison now stands as the editors' calculation (3.9) beside the paper's "by far". The paper itself also says "up to 4-fold" (Results > Consequences, 6th paragraph). The 162.8 mL appears in the magnitude only. Siddachari's 2 of 4 criteria are stated. Severe-hepatitis survival is given as 80 in 100. The checker's question and short line are kept (29 words).
