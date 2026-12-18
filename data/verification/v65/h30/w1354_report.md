@@ -1,0 +1,11 @@
+# Writer 1354, batch h30: report (2026-12-18)
+
+All three papers read in full from their PMC open-access text (figures and supplements not in the text; no value taken from a figure).
+
+**cl_opi_women_pain_relief** (guzikevits_2024, 12 anchors; section 10; m-opioids; pages prescription-opioids, general). Rests on Study 1 (Israel, 17,576 discharge notes; Table 1 models), Study 2 (US, 4,275, aggregate only, unadjusted) and Study 3 (vignette). Differences from the notes: the vignette's 109 participants were 96% nurses, not all nurses, and its result is borderline (P = 0.051), stated so. The extra time in the department is 0.45 h, about 27 minutes (editors' calculation); the abstract says 30 min. The gap is for pain relief of all kinds; opioid and non-opioid gaps are given separately (mild-pain subgroups not significant). The "undertreatment" reading and the stereotype mechanism are kept as the authors' argument. Earlier studies, which the authors call inconsistent, are named as a limit.
+
+**cl_nic_smoking_mental_illness_direction** (wootton_2020, 13 anchors; section 9; m-everyday; page nicotine). Odds ratios kept with their comparison worded as "more" against "less" genetically predicted smoking. The paper does not say outright what unit the ORs are per, so no unit is given. The schizophrenia data include East Asian ancestry, not European only. Reporting issue (on the card): Methods give 30% ever smokers, then 54% never, 36% former and 11% current smokers, in the same sample; the claim uses neither figure. There is no funding statement in the PMC text.
+
+**cl_opi_heroin_starting_age** (caulkins_2026, 11 anchors; section 10; m-opioids; pages heroin, prescription-opioids). The answer is about the age of starting. One sentence and one card give the prior-misuse trend (about a third before 1990 to 80 in 100 by 2010) and point to cl_opi_painkillers_to_heroin. The editor may drop that card if it overlaps that answer's cards too much. The abstract says "about one-third before 1990" for prior misuse, while the Results say "generally below 40%" before 1994. The 40% and 10% age shares come from the abstract and Conclusion, not from Fig. 3.
+
+Checks: anchor check 36 anchors, 0 to fix; schema valid; 3 slim cards pass check_card. No patches. Every paper was used.
