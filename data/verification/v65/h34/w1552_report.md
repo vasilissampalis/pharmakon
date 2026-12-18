@@ -11,3 +11,24 @@ Rated low, single study. The answer leans on cl_gen_river_pollution without repe
 **cl_fent_teen_overdose_deaths** (myth 6, m-opioids; fentanyl-and-analogues, general): Tanz et al. 2022 (10 anchors). The paper's own figure is +109% in median monthly deaths. The 94% rise and the fall in school drug use are cited from other reports and marked second-hand. "Stronger drugs, not more use" is the authors' suggestion. Routes, the self-harm history and no-pulse details are left out under the children's rules. There is no help line: that is the senior author's text. Rated low.
 
 Checks: anchor check 30 of 30 clean; schema valid; the three slim cards pass check_card. Every paper was used. No filter stopped a step.
+
+## Fix pass (checker 1562)
+All corrections are carried through; the checker's fixed lines, cards and rate line are kept. There are three new anchors (ai-located):
+- `miller_2019b`: Materials and methods > Sample collection, 1st paragraph (July 2018 and the animals sampled).
+- `jones_2023c`: Results > Participants, 1st paragraph (the Results sentence on group differences, which conflicts with the Discussion).
+- `tanz_2022`: footnote ††† (the definition of a potential bystander).
+
+Dropped: "pooled", the spot-sampling limit, the competing interests, early death from natural causes, the 16% fentanyl classing and "point the other way".
+
+Changed:
+- The dry spell now says run-off was likely minimal.
+- The heroin answer says "people of African ancestry", uses the authors' own hedge and says "some long-term illnesses".
+- The teen answer dates the survey decline to 2019–2020 and says "no response was recorded".
+
+New cards, each drawn from the statement's checked anchors:
+- ketamine: likely the first report of ketamine in water animals;
+- benzodiazepines: the model rated alprazolam's chance of an effect above cocaine's.
+
+The heroin card statement was cut to 25 words.
+
+validate.py: 13 hard failures, all `cl_ghb_alcohol_medicine` / `sc_guiraud_2022` (writer 1556's), none mine.
