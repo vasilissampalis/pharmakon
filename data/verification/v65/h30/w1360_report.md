@@ -12,3 +12,10 @@
 - Left out: every morphine concentration, seed quantity, volume and medicine dose.
 
 Checks run: the v65 anchor check gives 29 anchors, 0 to fix. Both claims pass the schema, and both cards pass `check_card`. No patch was needed. No automatic filter stopped any step.
+
+## Fix pass (checker 1370), 18 December 2026
+- Anchor 5 (honey, Table 4) re-located. The locate now holds Table 4's column-heading row and the locator names that row and row 3. A packet test shows the headings, plus the 1,199-case row under its table title. It is ai-located again and needs a re-check.
+- Anchors 22 and 29 corrections carried through. The statement now says the nausea followed each buprenorphine/naloxone dose. The authors' conclusion now reads: people "may conclude the tea is relatively safe", and clinicians "may not be aware". The "harmless natural drink" wording is gone everywhere.
+- Honey: the question no longer asks about a high (the checker's line is kept). In the statement and plain paragraph, "on record" became "the literature reports no recent death", and "heart cells" became "nerve and muscle cells, including the heart's". The recovery caveat is added: the authors say symptoms last no more than a day, but full recovery can take several days.
+- Poppy tea: the baker's seizure is now given as his doctors' judgement of a toxic encephalopathy, with "the paper does not show that the tea caused it", and with the morphine found in his urine.
+- Card 3 kept as the checker fixed it. Weak card 4 removed and not replaced: no new surprising fact naming heroin is left that would not repeat card 3.
