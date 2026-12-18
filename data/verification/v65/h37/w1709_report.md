@@ -7,3 +7,12 @@ Three patches, one file: `data/claims/_incoming/patch_v65_w1709.json` (dry-run c
 3. **cl_opi_swiss_prescribed_heroin** + dobischok_2023 (9 anchors). m-opioids; pages heroin, methadone-buprenorphine, general. Very low, unchanged. **Status changed from replicated-same-team to replicated**: crime measures fell during treatment in two independent settings. The editor may revert this. The paper words the 2.61 as "more likely"; it is a ratio of charge rates. After adjustment, untreated periods after joining the trial were not clearly different (1.72, 0.99 to 2.97), nor was oral treatment (1.25). The paper calls the 25.5% recorded as victims "disproportionate" without giving a comparison rate.
 
 Papers that added nothing: none.
+
+## Fix pass after checker 1719 (18 December 2026)
+
+Checker corrections carried through statement, plain and lines (edits made by `w1709_fix.py`, directly in the published files; versions 0.2.2, 0.3.2, 0.4.1). Two new anchors (ai-located, anchor check clean):
+- cl_can_medical_laws_opioid_prescriptions [18], hsu_2021, Abstract > Conclusions: the associations cannot be assumed to be causal (replaces the abstract sentence cut from anchor 15).
+- cl_amph_smart_drugs [22], bowman_2023, Discussion, 3rd and 4th paragraphs: the reversal of gain per move; those below average gained "merely because they spent more effort" (replaces the sentence cut from anchor 18).
+Other carries: fentanyl caveat as "not clear whether"; pain as "not well established"; reversal worded as gain per move (statement, plain, how 3); smart-drugs opening names the three drugs taken together; Vancouver plain: property crime the largest group (118 of 259), not most, 2.6 as a ratio of rates, no comparison rate for victims. Anchor 21/27 corrections (models in MATLAB; author's conflicts) needed no carry.
+New cards for the five removed: cannabis (449 of 812 counties with no listed store), prescription-opioids (not every opioid lower: oxycodone, methadone not clear), heroin (recreational stores: no clear link with heroin deaths), methadone-buprenorphine (37 in 100 of Swiss departures with a reason were to methadone), amphetamine (pooled lab studies: at most small gains).
+Validate: only the batch's known fails (slim cards still in _incoming; new anchors not yet checked).
