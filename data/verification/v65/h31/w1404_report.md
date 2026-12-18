@@ -1,0 +1,11 @@
+# Writer 1404, batch h31: report (18 December 2026)
+
+Three new answers; no existing answer covered these findings (searched data/claims for hallucinogen deaths, news coverage of psilocybin, hydrocodone, darknet, rescheduling and supply restriction). Slim cards written for all three papers.
+
+**cl_xc_hallucinogen_hospital_deaths** (psilocybin.json, section 9; pages psilocybin, lsd; m-psychedelics). Myran et al. 2025, 12 anchors. Ontario cohort: 6.1% against 0.6% dead within 5 years; weighted HR 2.57; 3.25 without recent mental health or drug care; suicide HR 5.23 with a wide interval (18 against 9 deaths), said as uncertain, no method. Low certainty, worded as a link. Paper's own inconsistencies: Results text says the matched analysis was 77,101 people including the 7,953, but Tables 1 and 3 give 77,101 as the general population alone (the tables fit 460 deaths = 0.6%; followed the tables and said so). Text gives harmful use 2778, Table 2 2788. Table 3 gives the general population's 1-year deaths as "97 (1.9)", likely a typo (not used). Table 5 row "Substance-related" (which includes alcohol, per Methods) is called "unintentional drug poisoning" in the abstract; the lines say "drugs or alcohol". Type of hallucinogen unknown (the paper's group includes ketamine, PCP and MDMA), so pages kept to psilocybin and lsd, as notes.md says. Cards say "a group that includes" rather than claiming those drugs were involved.
+
+**cl_psi_news_vs_trials** (psilocybin.json, section 12; page psilocybin; m-psychedelics). Madden et al. 2026, 10 anchors. Low, describes. The risk-of-bias line "Most trials (19 [20%])" fits neither 70 trials nor 36 RCTs; not used. Funding and conflicts are not in the PMC text.
+
+**cl_opi_rescheduling_darknet** (prescription-opioids.json, section 10; pages prescription-opioids, fentanyl-and-analogues; m-opioids). Martin et al. 2018, 10 anchors. Low, worded as a link in time; shares, not absolute sales. The Discussion's "doubled from 6.7% to 13.7%" misreads 6.7% (the modelled counterfactual, not the start); the answer says so. The fentanyl ranking comes from the text (Figure 2 not read; no numbers).
+
+Checks: anchor check 32 anchors, 0 to fix; schema valid; check_card ok for all three cards.
