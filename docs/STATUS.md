@@ -1079,6 +1079,15 @@ page states the same in public terms. The project's history is in the GitHub rep
   1371-1372; the editor's full reads A-E (80 problems); final re-checks 1373-1374. Editor at publishing: two grades set to very low by the
   GRADE arithmetic, an unanchored NHS clause removed, the serotonin answer's debate box written from its anchored statement; the reply
   (jauhar_2023) added to the round's list and references; four reference ids aligned with the study keys.
+- 2.38.13 (18 December): batch h34, 25 checked myth answers and one patched answer from 29 open-access papers (round papers-2026-12-18g):
+  psilocybin for cocaine use, meth and ecstasy and feeling close to a stranger, heroin and ageing, race and pain relief in ambulances,
+  Ritalin-type medicine in amphetamine use, teenage overdose deaths, semaglutide and drinking, people in recovery at work, overdose deaths by
+  occupation, mass street drug testing in Georgia, krokodil's spread, cocaine in river shrimp, wine glass size, LSD and coping with job
+  loss, ayahuasca churches and drinking and smoking, kratom and the liver, meth use self-reports, police seizures without arrest, ketamine
+  against morphine in ambulances, prison and jobs in Taiwan, who prescribes benzodiazepines, picking up buprenorphine at pharmacies, ketamine
+  clinics' adverts, free crack pipes, warnings about strong ecstasy pills, and a newer trial of sodium oxybate for alcohol (guiraud_2022 added
+  to cl_ghb_alcohol_medicine). Writers 1551-1559; checkers 1561-1569; re-checks 1571-1572; the editor's full reads A-E (109 problems); final
+  re-checks 1573-1575.
 - 2.38.12 (18 December): batch h33, 25 checked myth answers and one patched answer from 31 open-access papers (round papers-2026-12-18f):
   CBD and THC's effects, "pseudoaddiction", heated tobacco (IQOS) in its maker's own data, Scotland's lower drink-drive limit, how much sleep
   Z-drugs give, coffee withdrawal and belief, very-low-nicotine cigarettes, plain packs and menthol bans and illicit tobacco, liver transplants
