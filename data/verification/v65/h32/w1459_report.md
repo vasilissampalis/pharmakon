@@ -13,3 +13,8 @@ Three new answers from PMC full texts; none repeats an existing answer (the firs
 - notes.md calls the Siddiqui sample "US adults"; the paper does not state a country (paid in Canadian dollars).
 
 Checks: v65_anchorcheck 29 anchors, 0 to fix; claims valid against the schema; check_card 3 ok.
+
+## Fix pass (checker 1469)
+- Pets: the checker's corrections for n=24, 27 and 28 were applied one anchor late. Moved to their anchors (nulls, Discussion, limits); bladder and e-cigarette anchors restored, ai-located for a check. Funding and conflicts out of the statement.
+- Coca: causal reading now from the Discussion; new anchors for ODC overflights, region names, eight model types.
+- Genetic: plain says "did not detectably differ"; new meth card (biological belief, kinder views: false).
