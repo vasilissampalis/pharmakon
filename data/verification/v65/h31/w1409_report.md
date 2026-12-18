@@ -12,3 +12,9 @@ Where the paper disagrees with itself (tables used where they differ):
 - wiggins_2009: comparison response at 18 months 338 = "39%" in Methods but "31% of baseline pool" in Table 2; counts used. Card design set to prospective-cohort (the schema has no non-randomised trial).
 
 No numbers taken from figures. No automatic filter stopped a step.
+
+## Fix pass after check c1419
+- cl_opi_pregnancy_school_skills: exclusion of mothers in opioid maintenance treatment removed (no checked anchor carries it); "1 SD below" as printed; plain hedge narrowed to the result by number of spans. No new anchor.
+- cl_gen_youth_programme_at_risk: 18-month denominators corrected (first two cohorts: 566 of 1,333 programme baseline; 338 comparison). New anchor 13: Methods, 3rd paragraph; Table 2 (ai-located).
+- n2, n12, n29 trims: nothing in statements leaned on them.
+- Cards: replaced removed opioid (n2), cannabis (n6) and alcohol (n8) cards with facts the statements carry (no clear drop against unexposed children; authors' riskier-peers suggestion; truancy at about 9 months); checker's general card trimmed to 25 words.
