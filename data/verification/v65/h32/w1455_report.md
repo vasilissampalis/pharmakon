@@ -1,0 +1,9 @@
+# Writer 1455, batch h32: report
+
+No existing answer covers these three myths (searched data/claims for closing/trading hours, outlet density, grows, wildlife, stigma in care, primary care); three new answers, section 10 (epidemiology fits better than 12 for all three).
+
+- **cl_opi_new_doctor_turned_away** (prescription-opioids; m-opioids): lagisetty_2019, 8 anchors. 79 of 194 eligible Michigan clinics (40.7%) would not accept; insurance no difference. Very low, single study. The finder's "doctor had retired" is not in the script as described in the text (only named in Limitations as an example); not used. The patient's tablet amount is left out.
+- **cl_can_grows_wildlife** (cannabis; m-cannabis): bauer_2015 (11 anchors), gabriel_2015 (7). Very low, single-study (two independent studies of different harms). Notes call Bauer's grows "illegal": the paper says private-land sites appear legal under state law and public-land "trespass grows" are illegal; worded "largely unregulated". Bauer's correction (PMC4559473, read) fixes only the flow equations; the journal says results are unaffected. Gabriel's abstract gives a "57% increase" in poisoning mortality that the Discussion's own figures (5.6% to 18.7% a year) do not match; the 57% is not used, the Discussion figures are.
+- **cl_alc_closing_hours_violence** (alcohol; m-policy): rossow_2012 (6), kypri_2011 (8). Low, replicated (no shared authors). Disagreements: Kypri's abstract prints the relative IRR's CI as 0.47-0.81, Table 2 as 0.49-0.81 (both given). Rossow's Methods says 10 cities extended and 3 restricted; its Results and Table 2 say the reverse (stated in the answer). Kypri's effect is of a package (lockout, service rules), said everywhere.
+
+Checks: anchor check 40 anchors, 0 to fix; schema valid; 5 cards pass check_card.py. Builder scripts: scripts/editor/w1455/.
