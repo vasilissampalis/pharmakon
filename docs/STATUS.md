@@ -1079,6 +1079,16 @@ page states the same in public terms. The project's history is in the GitHub rep
   1371-1372; the editor's full reads A-E (80 problems); final re-checks 1373-1374. Editor at publishing: two grades set to very low by the
   GRADE arithmetic, an unanchored NHS clause removed, the serotonin answer's debate box written from its anchored statement; the reply
   (jauhar_2023) added to the round's list and references; four reference ids aligned with the study keys.
+- 2.38.14 (18 December): batch h35, 22 checked myth answers and three patched answers from 30 open-access papers (round papers-2026-12-18h):
+  benzodiazepines and zolpidem waking people from catatonia, US overdose deaths falling in 2024, fatal asthma from cannabis dust at work,
+  ketamine treatment and the bladder, ayahuasca and memory, psilocybin for OCD, drug researchers' own drug use, ecstasy's risk beside GHB and
+  cocaine, illegal psilocybin shops in Canada, kratom and metabolic syndrome, a pharmacy chain's opioid dispensing, full moons and overdoses,
+  drinking after witnessing a crime, street meth purity, MDMA and psilocybin and punishing unfairness, control groups in psilocybin trials,
+  kratom strain colours, tapering GHB with medical GHB in inpatient care, supervised consumption sites and house prices, meth precursor rules in
+  Czechia, cannabis and prosocial traits, LSD and reading emotions; patches: andersano_2026 to cl_can_fentanyl_laced, dawudi_2024 to
+  cl_n2o_nerve_damage, johnson_2026 to cl_psi_smoking. Writer 1601 was stopped by an automatic filter before writing; by the standing rule its
+  three myths were not reassigned. Checkers 1612-1620; re-checks 1621-1622; the editor's full reads A-E (123 problems); final re-checks
+  1623-1625.
 - 2.38.13 (18 December): batch h34, 25 checked myth answers and one patched answer from 29 open-access papers (round papers-2026-12-18g):
   psilocybin for cocaine use, meth and ecstasy and feeling close to a stranger, heroin and ageing, race and pain relief in ambulances,
   Ritalin-type medicine in amphetamine use, teenage overdose deaths, semaglutide and drinking, people in recovery at work, overdose deaths by
