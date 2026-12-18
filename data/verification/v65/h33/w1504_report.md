@@ -13,3 +13,11 @@ Where the paper disagrees with itself (the table followed each time):
 - Greene: abstract says "by 2014" for a search done in November 2013; the answer uses November 2013.
 
 No paper added nothing. No automatic filter stopped a step. No amounts in any question, line or card.
+
+## Fix pass after checker 1514 (18 December 2026)
+- Dropped from statements: Salottolo's funding, Volaski's disclosure, Englund's funding and blood pressure.
+- Before-and-after wording in place of cause words for THC against baseline; "did not differ significantly" in place of "did not change"; ankle-study link now "not clearly linked". Pseudoaddiction plain: "found no study that had tested it".
+- Volaski: both versions stated; Table 4 (anchor 9) and the 4th Results paragraph, plus a new anchor for the abstract and Discussion.
+- New anchors (9, all exact): cl_can_opioids_after_injury[14] Volaski Abstract + Discussion 1st paragraph (longer opioid use); cl_can_cbd_no_shield[12] Methods > Design (randomised, double-blind, site, wash-out); [13] Introduction 3rd paragraph (ratios chosen to be typical); [14] Methods > PANSS-P, CAPE-state, PSI (who rates); [15] Methods > VAS (feelings rated); [16] Results > Pleasurable responses; [17] Results > Digit span and Spatial N-Back; [18] Discussion 2nd paragraph (completers possibly less sensitive); cl_opi_pseudoaddiction[10] Introduction 2nd paragraph (1989 definition).
+- Lines: the checker's fixes kept; pseudoaddiction "but" tightened; first cannabis card cut to 24 words. Removed card 10 replaced on page general: backers held a positive drug test not reliable proof of addiction (true).
+- validate.py: the 6 hard failures are sc_kajeepeta_2021 (writer 1505's patch), none mine.
