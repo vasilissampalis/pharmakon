@@ -17,3 +17,9 @@ Two new answers. No existing answer covered either. Myth sections were not given
 - The MADRS range is not in the text, so it is not stated.
 
 Checks: anchor check 26 anchors, 0 to fix. Both claims are valid against the schema. Both cards pass check_card.
+
+## Fix pass (checker 1662)
+Applied every correction. w1652_make.py no longer rebuilds the claims file, because the checked anchors were edited in place.
+- Cannabis: the statement and plain paragraph now say the gap appears only after adjustment and that the unadjusted levels were nearly equal. The past-week line names its comparison group. New card, carried by the statement: the plant soaks up metals from soil, water and fertilizers.
+- DMT: dropped the amount, and corrected "part B" to the 9-of-34 dropout wording. The sponsor "designed and supported" the trial (no longer "financed"). The plain paragraph compares side effects with the dummy (about 6 in 10 against 2 in 10).
+- New anchors: erritzoe_2026, Results > Safety 4th paragraph (regret and suicidal thinking); erritzoe_2026, Methods > Trial oversight 2nd paragraph (HMR supervised the trial; the sponsor reviewed the data).

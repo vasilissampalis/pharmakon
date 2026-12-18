@@ -126,7 +126,7 @@ erritzoe = {
         "gap_assessment": "minor",
     },
     "replication": {"status": "not-attempted", "where_it_stands": "The authors cite smaller open-label DMT studies in depression; this is the first placebo-controlled trial of DMT in major depression among the studies they cite."},
-    "funding": {"funder": "Small Pharma (now Cybin UK), which designed, financed and had full oversight of the trial and ran post hoc analyses (Methods > Trial oversight; Acknowledgments).", "declared_conflicts": "The competing-interests statement is not in the PMC text read."},
+    "funding": {"funder": "Small Pharma (now Cybin UK), the sponsor, which designed and supported the trial, supplied the DMT, reviewed the data, ran post hoc analyses and had overall responsibility for its initiation, management, financing and quality; Hammersmith Medicines Research supervised its execution (Methods > Trial oversight; Acknowledgments).", "declared_conflicts": "The competing-interests statement is not in the PMC text read."},
     "what_would_settle_it": "Larger, independent trials with an active placebo, checks of blinding and expectancy, longer controlled follow-up and comparison with existing treatments.",
     "risk_of_bias": {
         "instrument": "RoB 2",
