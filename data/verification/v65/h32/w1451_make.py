@@ -385,7 +385,7 @@ card_tuc = {
     "funding": {"funder": "Not stated in the PMC text read (authors from the California Department of Public Health).", "declared_conflicts": "Not stated in the PMC text read."},
     "what_would_settle_it": "Random purchase and testing of supplements from shops and online, with a known denominator, and linked reports of harm.",
     "risk_of_bias": {"instrument": "editors-qualitative", "domains": [
-        {"domain": "Selection of products", "judgment": "high", "note": "The FDA's own choices of what to test; number tested unknown."},
+        {"domain": "Selection of products", "judgment": "some-concerns", "note": "The FDA's own choices of what to test; number tested unknown."},
         {"domain": "Data extraction", "judgment": "low", "note": "Each entry reviewed; duplicate rule stated."}],
         "overall": "some-concerns", "reasoning": "Accurate counts of a selected set; not a sample of the market."},
     "key_findings": [
@@ -469,29 +469,29 @@ simple = {"claims": {
         "ghb-gbl": [
             {"claim": "cl_ghb_drink_spiking", "statement": "In an Oslo study of 100 people who feared their drink was spiked, GHB was found in none of them.", "answer": True,
              "why": "GHB was looked for in blood and urine and found in nobody. More than half were tested soon enough for GHB to show."},
-            {"claim": "cl_ghb_drink_spiking", "statement": "In the Oslo study, finding no GHB showed that nobody's drink had been spiked.", "answer": False,
+            {"claim": "cl_ghb_drink_spiking", "statement": "In an Oslo study of feared drink spiking, finding no GHB showed that nobody's drink had been spiked.", "answer": False,
              "why": "15 of the 100 had a drug they had not said they took, which the authors count as possible spiking."},
         ],
         "benzodiazepines": [
             {"claim": "cl_ghb_drink_spiking", "statement": "In an Oslo study of feared drink spiking, clonazepam was the only benzodiazepine found that people had not reported taking.", "answer": True,
              "why": "It turned up in 3 of the 100 people. The authors found this surprisingly few."},
-            {"claim": "cl_ghb_drink_spiking", "statement": "In the Oslo study, benzodiazepines were the drugs most often found that people had not reported taking.", "answer": False,
+            {"claim": "cl_ghb_drink_spiking", "statement": "In an Oslo study of feared drink spiking, benzodiazepines were the drugs most often found that people had not reported taking.", "answer": False,
              "why": "Clonazepam was in 3 of 100. Stimulants such as MDMA, amphetamine and cocaine turned up more often."},
         ],
         "alcohol": [
             {"claim": "cl_ghb_drink_spiking", "statement": "In an Oslo study of people who feared their drink was spiked, alcohol was found in most of them.", "answer": True,
              "why": "Alcohol was found in 69 of the 100, all of whom said they had been drinking."},
-            {"claim": "cl_ghb_drink_spiking", "statement": "In the Oslo study, people with an unreported drug had more alcohol in their blood than the others.", "answer": False,
+            {"claim": "cl_ghb_drink_spiking", "statement": "In an Oslo study of feared drink spiking, people with an unreported drug had more alcohol in their blood than the others.", "answer": False,
              "why": "It was the other way round, but those with no unreported drug had also come in sooner."},
             {"claim": "cl_alc_bar_serves_drunk", "statement": "In an English city, bar staff sold alcohol to actors playing very drunk in most attempts.", "answer": True,
              "why": "61 of 73 attempts ended in a sale, though UK law forbids serving people who are drunk."},
-            {"claim": "cl_alc_bar_serves_drunk", "statement": "In the same study, bars with door staff were less likely to serve the actors playing very drunk.", "answer": False,
+            {"claim": "cl_alc_bar_serves_drunk", "statement": "In an English test of bar staff, bars with door staff were less likely to serve actors playing very drunk.", "answer": False,
              "why": "Bars with door staff served more often: 95 in 100 against 69 in 100 without them."},
         ],
         "general": [
             {"claim": "cl_ghb_drink_spiking", "statement": "In an Oslo study, 15 of 100 people who feared their drink was spiked had a drug they had not reported taking.", "answer": True,
              "why": "The drugs included clonazepam, MDMA, amphetamine and cocaine. The authors count them as possible spiking, though some may have been taken knowingly."},
-            {"claim": "cl_ghb_drink_spiking", "statement": "In the Oslo study, most people who feared their drink was spiked needed hospital care.", "answer": False,
+            {"claim": "cl_ghb_drink_spiking", "statement": "In an Oslo study of feared drink spiking, most people who feared their drink was spiked needed hospital care.", "answer": False,
              "why": "64 of the 100 went home without observation or treatment; 6 were sent to hospital for further treatment of poisoning."},
             {"claim": "cl_gen_tainted_supplements", "statement": "Some US supplements sold for sex, weight loss or muscles were found to hide real drugs.", "answer": True,
              "why": "From 2007 to 2016 the US regulator found 776 such products holding unapproved drugs, almost always unnamed on the label."},
