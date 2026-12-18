@@ -20,3 +20,7 @@ answer covered these myths (searched data/claims for betel/areca, kratom contami
 Disagreements between abstract and paper: Prozialeck's abstract gives a different mitragynine range from its Results (not used). The
 finder's note for Yip says "several" patients were American Indian or Alaska Native; the paper gives no count, so none is given.
 Prozialeck's tables are absent from pmc.txt: no table cited. No step was stopped by a filter.
+
+Fix pass (checker 1513): carried into statement, plain and magnitude the kratom hedge (nothing at a level sufficient for a positive
+finding), the near-blind man described apart from the three discharged with sight problems, betel dependence as "may lead to", and the
+Karachi figure as a difference against its comparison group, not a shown cause. No new anchors; no cards removed or added.
