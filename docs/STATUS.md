@@ -1079,6 +1079,15 @@ page states the same in public terms. The project's history is in the GitHub rep
   1371-1372; the editor's full reads A-E (80 problems); final re-checks 1373-1374. Editor at publishing: two grades set to very low by the
   GRADE arithmetic, an unanchored NHS clause removed, the serotonin answer's debate box written from its anchored statement; the reply
   (jauhar_2023) added to the round's list and references; four reference ids aligned with the study keys.
+- 2.38.11 (18 December): batch h32, 26 checked myth answers and one patched answer from 35 open-access papers (round papers-2026-12-18e):
+  drink spiking (dalaker_2024 added to cl_ghb_drink_spiking), tainted supplements, bars serving people already drunk, painkillers before
+  marathons, paracetamol for back pain, open-label placebo pills, cannabis for cancer wasting, the cocaine user's brain after cutting down,
+  diclofenac and vultures, metals in vape aerosol, sweeps of homeless camps, drug testing of pregnant women by race, new patients on opioids
+  turned away, cannabis grows and wildlife, bar closing hours and assaults, psychedelics and the brain's networks, the brain after binge
+  drinking, cigarette butts and fish, older adults stopping sleeping pills, immigrants and drug deaths, anticholinergic medicines and dementia,
+  vodka-soaked feet, tobacco marketing in video games, welfare payday timing, genetic news stories and stigma, coca and deforestation, pets and
+  second-hand smoke. Writers 1451-1459; checkers 1461-1469 (three checkers' result numbers corrected; the pets anchors re-checked);
+  re-checks 1471-1472; the editor's full reads A-E (86 problems); final re-checks 1473-1475; one unanchored clause cut (editor.md).
 - 2.38.10 (18 December): batch h31, 27 checked myth answers and one patched answer from 33 open-access papers (round papers-2026-12-18d):
   fentanyl "lacing" of stimulants by sellers, police drug busts and nearby overdoses (kral_2025 added to cl_gen_drug_busts_overdoses, now
   replicated by the same team), opioid makers and children, second-hand cannabis smoke and arteries (rats), vape bans and taxes and smoking,
